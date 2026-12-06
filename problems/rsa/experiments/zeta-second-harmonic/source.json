@@ -10,7 +10,7 @@
   "source_venue": null,
   "source_kind": "user_supplied_screenshot_of_abstract",
   "source_sha256": "88e2cdee03b89bf8325798d882a45bfa6d189dc7cc2131624c76434c2e8221d2",
-  "source_status": "full_manuscript_not_located; proof_not_examined",
+  "source_status": "full_manuscript_not_located; exact_title_secondary_reference_found; proof_not_examined",
   "proof_independently_verified": false,
   "source_hypotheses": [
     "Riemann hypothesis",
@@ -46,10 +46,12 @@
   "source_search": {
     "date": "2026-12-06",
     "methods": [
-      "exact title",
-      "distinctive constants and phase terminology"
+      "exact title and distinctive formulas",
+      "primary repository catalogues and directory listings",
+      "indexed preprint and public GitHub searches"
     ],
-    "result": "No matching independently verifiable full source located; not a nonexistence claim"
+    "result": "Exact-title secondary reference found; original manuscript, author, and publication identifier remain unverified",
+    "limitations": "Some direct catalogues and recursive-tree requests were unavailable; search is not exhaustive"
   },
   "math_status": {
     "finite_implications": "proved in the integration note",
@@ -61,5 +63,21 @@
     "https://dlmf.nist.gov/25.10",
     "https://dlmf.nist.gov/25.18",
     "https://mpmath.org/doc/current/functions/zeta.html"
-  ]
+  ],
+  "secondary_provenance_lead": {
+    "url": "https://github.com/eliottcassidy2000/math/blob/c3f3ea98f89291a3e2d3d3970cb346ac2a78ad0e/05-knowledge/results/zeta_second_harmonic_tournament_moment_20261206/README.md",
+    "repository_commit": "c3f3ea98f89291a3e2d3d3970cb346ac2a78ad0e",
+    "readme_blob_sha": "9ada3f6f42543e3d2a6a16667e1f17389df7e1b1",
+    "reported_pages": 27,
+    "reported_month": "2026-12",
+    "original_manuscript_in_repository": false,
+    "primary_metadata_verified": false,
+    "status": "secondary provenance only"
+  },
+  "followup_files": {
+    "literature": "literature/README.md",
+    "parameter_audit": "literature/parameter_gate.json",
+    "transfer": "transfer/README.md",
+    "checks": "transfer/results.json"
+  }
 }

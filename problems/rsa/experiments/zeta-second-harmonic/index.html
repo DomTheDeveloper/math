@@ -102,15 +102,21 @@ elementary finite-sample consequences, sharp synthetic examples, and a
 bounded numerical diagnostic. It does not supply a new factor of
 RSA-280, an exact sawtooth locator, or a faster general factoring
 algorithm.</p>
-<p>The screenshot explicitly assumes the Riemann hypothesis (RH) and the
-generalized Riemann hypothesis for Dirichlet L-functions (GRH). Its
-author, date, version, venue, and full proof were not visible. Searches
-for the exact title and distinctive formulas did not locate an
-independently verifiable full source on December 6, 2026. This is a
-limitation of the source search, not evidence that the manuscript does
-not exist. The claimed analytic theorem remains unverified here. The
-byline above belongs to this integration note and does not attribute the
-source manuscript to its author.</p>
+<p>The screenshot explicitly assumes RH and GRH for Dirichlet
+L-functions. A second search found an exact-title reference describing a
+27-page December 2026 manuscript, but the original PDF, author, version,
+and publication identifier remain unavailable. The secondary note
+explicitly says that the manuscript was not copied into its repository.
+This is a provenance lead, not verification of the analytic theorem. The
+byline above belongs to this integration note, not the source
+manuscript. See the updated <a href="source.json">source record</a>.</p>
+<p>The follow-up adds a comparison of four primary research papers, an
+exact audit of the December 2 KeyBreak parameter schedule, and
+derivations for the suite’s actual coefficient observable. At 928 bits
+the published schedule fails its necessary guard for constructing
+descent levels. The transfer derivations identify the additional zero
+weights and coefficient accuracy needed; no factor of RSA-280 has been
+obtained.</p>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -144,6 +150,16 @@ enumeration</td>
 <tr class="odd">
 <td>Semiprime-specific factor information</td>
 <td>No new certified information supplied by this module</td>
+</tr>
+<tr class="even">
+<td>Published finite parameter schedule</td>
+<td>Exact rational audit at eight fixed input sizes; analytic theorem
+not verified</td>
+</tr>
+<tr class="odd">
+<td>Coefficient transfer</td>
+<td>Written identities and error implications, with separate exact and
+numerical checks</td>
 </tr>
 <tr class="even">
 <td>Lean formalization</td>
@@ -591,7 +607,603 @@ Reusing a zero list can amortize its build cost, but the first answer
 must include that cost. The supplied theorem provides no algorithmic
 bound relating the required zero count or precision to
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">\log N</annotation></semantics></math>.</p>
-<h2 id="paths-forward">Paths forward</h2>
+<h2 id="follow-up-research-and-mathematical-transfer">Follow-up research
+and mathematical transfer</h2>
+<p><a href="literature/README.md">Preprint comparison and parameter
+audit</a> reviews the primary papers and their finite applicability. <a
+href="transfer/README.md">Coefficient transfer derivations</a> gives
+proofs of the positivity, residue, conditioning, and Gaussian-response
+identities. Both notes are included in the HTML and PDF exports.</p>
+<p><a href="literature/parameter_gate.py">Exact parameter audit</a> · <a
+href="literature/parameter_gate.json">Audit results</a> · <a
+href="transfer/transfer_checks.py">Transfer checks</a> · <a
+href="transfer/results.json">Transfer results</a></p>
+<h2 id="recent-preprints-and-a-finite-parameter-audit">9. Recent
+Preprints and a Finite Parameter Audit</h2>
+<p>This review separates published mathematical claims from the finite
+arithmetic reproduced here. Four related papers clarify the available
+analytic and algorithmic ingredients. None of the sources reviewed
+supplies a verified RSA-280 factorization. Our concrete new check
+concerns a necessary parameter guard in KeyBreak’s December 2 schedule:
+the prescribed values fail that guard at every audited bit length,
+including 928 bits. This restricts the applicability of that particular
+schedule without refuting its asymptotic theorem.</p>
+<p><a href="literature/parameter_gate.py">Exact audit program</a> · <a
+href="literature/parameter_gate.json">Recorded arithmetic</a> · <a
+href="transfer/README.md">Coefficient-transfer analysis</a></p>
+<h3 id="four-related-papers">1. Four related papers</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Paper and version</th>
+<th>Mathematical object or claimed bound</th>
+<th>Evidence and qualification</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Durkan, Hughes, and Pearce-Crump, arXiv:2601.18025v1, January 25,
+2026</td>
+<td>Uniform asymptotics for a first-harmonic zero sum</td>
+<td>Theorem 5 has three parameter regimes and transition errors; its
+statement does not assume RH</td>
+</tr>
+<tr class="even">
+<td>Cogentic, November 25, 2026</td>
+<td>Unconditional expected time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>N</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mi>/</mi><mn>3</mn><mo>,</mo><mn>105</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">L_N[1/3,105]</annotation></semantics></math>,
+workspace
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>N</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mi>/</mi><mn>3</mn><mo>,</mo><mn>40</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">L_N[1/3,40]</annotation></semantics></math></td>
+<td>Preprint claim; the official README promises a companion Lean
+release</td>
+</tr>
+<tr class="odd">
+<td>Sulmone, Hexagon 2611.01427v1, November 30, 2026</td>
+<td>Conditional expected time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>N</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mi>/</mi><mn>3</mn><mo>,</mo><mn>1.9431417</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">L_N[1/3,1.9431417]</annotation></semantics></math></td>
+<td>RH, Dirichlet GRH, corrected KeyBreak estimates, and supporting
+analytic inputs; complete proof and cost transfer not replayed here</td>
+</tr>
+<tr class="even">
+<td>KeyBreak, Part III, December 2, 2026</td>
+<td>Conditional expected coefficient
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.943136523798923759</mn><annotation encoding="application/x-tex">1.943136523798923759</annotation></semantics></math></td>
+<td>Dirichlet GRH, including RH; the published finite schedule is
+audited below</td>
+</tr>
+</tbody>
+</table>
+<h4 id="first-harmonic-information">First-harmonic information</h4>
+<p><a href="https://arxiv.org/html/2601.18025v1">Generalisations of the
+Landau–Gonek Theorem and Applications to Mean Values of Zeta</a>, by
+Benjamin Durkan, Christopher Hughes, and Andrew Pearce-Crump,
+studies</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mrow><mi>T</mi><mo>&lt;</mo><mi>γ</mi><mo>≤</mo><mn>2</mn><mi>T</mi></mrow></munder><mi>χ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>X</mi><mi>ρ</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+S(X,T)=\sum_{T&lt;\gamma\le2T}\chi(\rho)X^\rho.
+</annotation></semantics></math></p>
+<p>Theorem 5 is uniform for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">X\ge1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">T&gt;1</annotation></semantics></math>.
+Its three regimes meet at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>T</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">X=T/(2\pi)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>T</mi><mi>/</mi><mi>π</mi></mrow><annotation encoding="application/x-tex">X=T/\pi</annotation></semantics></math>;
+the displayed transition errors can match the main terms there. The
+formulas involve arithmetic sums weighted by the von Mangoldt function.
+This supplies useful analytic structure, but it concerns a different
+observable from the screenshot’s
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>χ</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\chi(\rho)^2</annotation></semantics></math>
+sum and the residue weights of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi><mi>″</mi><mi>/</mi><mi>ζ</mi></mrow><annotation encoding="application/x-tex">\zeta&#39;&#39;/\zeta</annotation></semantics></math>.
+No inexpensive coefficient evaluator follows merely by identifying all
+three as harmonic expressions.</p>
+<h4 id="unconditional-versus-conditional-factoring-claims">Unconditional
+versus conditional factoring claims</h4>
+<p>The <a
+href="https://github.com/google-research/google-research/blob/master/cogentic_research_papers/integer_factorization/README.md">official
+Cogentic README</a> and <a
+href="https://github.com/google-research/google-research/blob/master/cogentic_research_papers/integer_factorization/paper.pdf">paper</a>
+claim a uniform, zero-error classical algorithm with effectively
+computable constants and certified complete factorizations. The README
+describes a complete Mathlib-only Lean formalization but places its
+release in a future companion submission. The inspected directory
+contained the README and PDF; an official released full formalization
+was not located. This review therefore does not claim to have replayed
+its proof. An asymptotic coefficient of 105 does not supply a measured
+runtime at 928 bits.</p>
+<p>The <a href="https://hexagonmath.org/2611.01427v1">Sulmone preprint
+and provenance</a> distinguish AI-reviewed paper arguments, Lean-checked
+finite ledgers, and conditional analytic formalization. Supporting
+inputs include the claimed Cureton–Thorner Dedekind-zeta zero-free strip
+and an RH-based smooth-number theorem. Formal ledgers do not verify the
+whole analytic chain. This review has not replayed the complete proof or
+cost transfer. No human referee review or cryptographic-size timing
+comparison is reported.</p>
+<p>The <a
+href="https://github.com/ai4crypt/factoring/blob/main/factoring_multilevel_1.9431.pdf">KeyBreak
+Part III PDF</a>, titled <em>Provable Integer Factorization via
+Multilevel Descent III</em>, claims proper-divisor recovery in Theorem
+1.1; Appendix H.2 extends the leading coefficient to complete
+factorization. It inherits the November 29 Part II sampler, descent
+estimates, and square certificate. Its number-field probes cite
+effective Chebotarev and Stark’s odd-degree argument. These dependencies
+must be checked on their own terms. The abbreviated 1.9431365 rounds
+downward: use the exact endpoint or 1.9431366 for a shortened upper
+bound.</p>
+<h3 id="exact-audit-of-the-published-schedule">2. Exact audit of the
+published schedule</h3>
+<p>Appendix A.1–A.2, printed page 18, specifies the following decimal
+rationals exactly:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>A</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>0.8505916474054201826709022</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>δ</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>1.0145263710679177180882196</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>κ</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>0.6035533905932737622004222</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>R</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msup><mn>10</mn><mn>24</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>m</mi><mo>=</mo><msup><mn>2</mn><mn>72</mn></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+A&amp;=0.8505916474054201826709022,\\
+\delta&amp;=1.0145263710679177180882196,\\
+\kappa&amp;=0.6035533905932737622004222,\\
+R&amp;=10^{24},\qquad m=2^{72}.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>The powers were checked visually in the PDF; plain text extraction
+can lose their superscripts. The mesh size is fixed before the
+asymptotic limit. It is not a measured operation count.</p>
+<p>For input bit length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>,
+put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>b</mi></msub><mo>=</mo><mo>bitlength</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">m_b=\operatorname{bitlength}(n)</annotation></semantics></math>.
+The paper chooses the least odd
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">d\ge3</annotation></semantics></math>
+satisfying
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mn>3</mn></msup><msub><mi>m</mi><mi>b</mi></msub><mo>≥</mo><msup><mi>δ</mi><mn>3</mn></msup><mi>n</mi></mrow><annotation encoding="application/x-tex">d^3m_b\ge\delta^3n</annotation></semantics></math>,
+then defines</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>t</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>d</mi><msub><mi>m</mi><mi>b</mi></msub><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right"><msub><mi>k</mi><mn>0</mn></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo stretchy="false" form="prefix">⌈</mo><mi>κ</mi><mi>d</mi><mo stretchy="false" form="postfix">⌉</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>e</mi><mi>A</mi></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo stretchy="false" form="prefix">⌈</mo><mi>A</mi><mi>t</mi><mi>/</mi><mi>δ</mi><mo stretchy="false" form="postfix">⌉</mo><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right"><msub><mi>e</mi><mi>R</mi></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo stretchy="false" form="prefix">⌈</mo><mi>R</mi><mi>t</mi><mi>/</mi><mi>δ</mi><mo stretchy="false" form="postfix">⌉</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>e</mi><mn>0</mn></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mrow><mo stretchy="true" form="prefix">⌊</mo><mfrac><mrow><mi>n</mi><mo>−</mo><mn>5</mn></mrow><mrow><mn>2</mn><msub><mi>k</mi><mn>0</mn></msub></mrow></mfrac><mo stretchy="true" form="postfix">⌋</mo></mrow><mo>−</mo><mn>1</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+t&amp;=dm_b,&amp; k_0&amp;=\lceil\kappa d\rceil,\\
+e_A&amp;=\lceil At/\delta\rceil,&amp;e_R&amp;=\lceil Rt/\delta\rceil,\\
+e_0&amp;=\left\lfloor\frac{n-5}{2k_0}\right\rfloor-1.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>Before constructing the descent levels, the finite program checks</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>e</mi><mn>0</mn></msub><mo>&gt;</mo><msub><mi>e</mi><mi>R</mi></msub><mo>≥</mo><msub><mi>e</mi><mi>A</mi></msub><mo>≥</mo><mn>1</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{e_0&gt;e_R\ge e_A\ge1.}
+</annotation></semantics></math></p>
+<p>The <a
+href="https://mysterytwister.org/media/challenges/pdf/mtc3-rsa-11-en.pdf">primary
+RSA-280 challenge document</a>, printed page 3, supplies the 280-digit
+integer. Its exact integer bit length is 928; that bit length is an
+arithmetic deduction, not a quoted statement from the document. Our
+standard-library Python audit uses <code>Fraction</code> throughout,
+checks each rounding inequality and the minimal odd degree, and
+reproduces independently reviewed values:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Quantity</th>
+<th style="text-align: right;">Exact value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></td>
+<td style="text-align: right;">928</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>b</mi></msub><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi><mo>,</mo><msub><mi>k</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">m_b,d,t,k_0</annotation></semantics></math></td>
+<td style="text-align: right;">10, 5, 50, 4</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>A</mi></msub><annotation encoding="application/x-tex">e_A</annotation></semantics></math></td>
+<td style="text-align: right;">42</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mn>0</mn></msub><annotation encoding="application/x-tex">e_0</annotation></semantics></math></td>
+<td style="text-align: right;">114</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>R</mi></msub><annotation encoding="application/x-tex">e_R</annotation></semantics></math></td>
+<td style="text-align: right;">49,284,081,149,481,266,337,878,756</td>
+</tr>
+<tr class="even">
+<td>Required
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mn>0</mn></msub><mo>&gt;</mo><msub><mi>e</mi><mi>R</mi></msub></mrow><annotation encoding="application/x-tex">e_0&gt;e_R</annotation></semantics></math></td>
+<td style="text-align: right;">False</td>
+</tr>
+</tbody>
+</table>
+<p>The same guard fails at all eight fixed audit lengths: 128, 256, 512,
+928, 1024, 2048, 4096, and 8192. Every rounding check passes. The audit
+accepts no target modulus and performs no factor search. Large integers
+in its JSON are decimal strings to prevent rounding by consumers using
+binary64 numbers.</p>
+<p>The conclusion is specific: this parameter witness cannot proceed to
+construct its descent levels under its stated guard at those sizes.
+Appendix A.5, page 21, provides for a deterministic backup and
+small-input trial division; pages 11 and 38 discuss interleaving trial
+division to ensure termination. A finite fallback is compatible with an
+asymptotic claim. This audit neither invalidates that claim nor excludes
+another schedule, and it gives no runtime estimate for either.</p>
+<p>To reproduce the arithmetic, run
+<code>python3 parameter_gate.py</code> from the <code>literature/</code>
+subdirectory of this research module. The <a
+href="literature/parameter_gate.json">JSON report</a> pins the source
+PDF by Git blob SHA-1 and SHA-256. No repository commit SHA was
+recorded; the report preserves that distinction.</p>
+<h3 id="provenance-and-what-remains-missing">3. Provenance and what
+remains missing</h3>
+<p>The original second-harmonic screenshot remains a separate source. A
+<a
+href="https://github.com/eliottcassidy2000/math/blob/c3f3ea98f89291a3e2d3d3970cb346ac2a78ad0e/05-knowledge/results/zeta_second_harmonic_tournament_moment_20261206/README.md">pinned
+external note</a> cites an exact-title, 27-page December 2026
+manuscript, but the original PDF is absent from that repository. The
+reference is pinned to commit
+<code>c3f3ea98f89291a3e2d3d3970cb346ac2a78ad0e</code> and README blob
+<code>9ada3f6f42543e3d2a6a16667e1f17389df7e1b1</code>, matching the <a
+href="source.json">source record</a>. This is a secondary provenance
+lead. The manuscript’s author, primary publication date, venue, version,
+and full proof remain unverified. The first-harmonic paper is relevant
+background; it does not establish the screenshot’s claimed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">8/9</annotation></semantics></math>
+bound. This note’s byline does not attribute that manuscript to Dom the
+Developer.</p>
+<p>The nearby factoring coefficients remain on the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mi>/</mi><mn>3</mn><mo>,</mo><mi>c</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">L[1/3,c]</annotation></semantics></math>
+scale, above the conventional heuristic GNFS coefficient
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>64</mn><mi>/</mi><mn>9</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup><mo>≈</mo><mn>1.9230</mn></mrow><annotation encoding="application/x-tex">(64/9)^{1/3}\approx1.9230</annotation></semantics></math>.
+Smaller constants within these claimed guarantees do not establish
+polynomial time or a finite practical speedup. The <a
+href="transfer/README.md">transfer note</a> identifies the actual
+additional weights, precision, and resolution obligations for the
+suite’s coefficient approach.</p>
+<h3 id="paths-forward">Paths forward</h3>
+<p>Obtain and inspect the complete second-harmonic source. Replay
+available formal proofs at their actual theorem boundaries, preserving
+unproved premises. Derive an effective bound for the weighted observable
+used by a proposed recovery method, then establish finite parameters and
+total evaluation cost. Any new parameter schedule needs its own
+justification. Numerical correlation, exact ledger arithmetic, analytic
+proof, and recovered factors should remain separately reported
+outcomes.</p>
+<h2 id="from-zeta-phase-bounds-to-coefficient-extraction">10. From Zeta
+Phase Bounds to Coefficient Extraction</h2>
+<p>This note identifies the analytic weights, precision, and frequency
+resolution needed to connect a second-harmonic bound to the suite’s
+ordinary-zeta coefficient experiment. The identities below have
+elementary written derivations. The accompanying checks use exact finite
+algebra and approximate numerical observations; they do not constitute a
+Lean proof, interval certification, or factor recovery.</p>
+<p><a href="transfer/transfer_checks.py">Validation program</a> · <a
+href="transfer/results.json">Recorded results</a> · <a href=".">Parent
+research module</a></p>
+<h3 id="the-coefficient-and-its-positivity">1. The coefficient and its
+positivity</h3>
+<p>For a real number
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sigma&gt;1</annotation></semantics></math>,
+absolute convergence gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>ζ</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>ζ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><munder><mo>∑</mo><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></munder><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>n</mi><mrow><mi>−</mi><mi>s</mi></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mrow><mi>d</mi><mo>∣</mo><mi>n</mi></mrow></munder><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mo>log</mo><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+F(s)=\frac{\zeta&#39;&#39;(s)}{\zeta(s)}
+=\sum_{n\ge1}a(n)n^{-s},
+\qquad
+a(n)=\sum_{d\mid n}\mu(d)\log^2(n/d).
+</annotation></semantics></math></p>
+<p>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>
+is the Mobius function. A second expression follows from</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>ζ</mi><mi>″</mi></mrow><mi>ζ</mi></mfrac><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>ζ</mi><mi>′</mi></mrow><mi>ζ</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>′</mi><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>ζ</mi><mi>′</mi></mrow><mi>ζ</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{\zeta&#39;&#39;}{\zeta}
+=\left(\frac{\zeta&#39;}{\zeta}\right)&#39;
++\left(\frac{\zeta&#39;}{\zeta}\right)^2.
+</annotation></semantics></math></p>
+<p>Using
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>ζ</mi><mi>′</mi><mi>/</mi><mi>ζ</mi><mo>=</mo><mo>∑</mo><mi>Λ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>n</mi><mrow><mi>−</mi><mi>s</mi></mrow></msup></mrow><annotation encoding="application/x-tex">-\zeta&#39;/\zeta=\sum\Lambda(n)n^{-s}</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Λ</mi><annotation encoding="application/x-tex">\Lambda</annotation></semantics></math>
+is the von Mangoldt function, yields</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Λ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>log</mo><mi>n</mi><mo>+</mo><munder><mo>∑</mo><mrow><mi>u</mi><mi>v</mi><mo>=</mo><mi>n</mi></mrow></munder><mi>Λ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>Λ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mn>0</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{a(n)=\Lambda(n)\log n+\sum_{uv=n}\Lambda(u)\Lambda(v)\ge0.}
+</annotation></semantics></math></p>
+<p>The inequality concerns every coefficient, including coefficients
+that vanish. For distinct primes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p,q</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mi>p</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">N=pq</annotation></semantics></math>,
+only the two ordered prime pairs contribute to the convolution, so</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mo>log</mo><mi>p</mi><mo>log</mo><mi>q</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+a(N)=2\log p\log q.
+</annotation></semantics></math></p>
+<p>For a prime square, the same coefficient identity instead gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>p</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>3</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">a(p^2)=3(\log p)^2</annotation></semantics></math>.
+The distinct-prime formula above must not be extended to that case. This
+coefficient contains factor information. Its identity does not supply an
+inexpensive procedure for extracting it.</p>
+<h3 id="the-additional-weight-at-a-zeta-zero">2. The additional weight
+at a zeta zero</h3>
+<p>Write Hardy’s real-valued function as</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi mathvariant="normal">H</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>ϑ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mi>ζ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>+</mo><mi>i</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+Z_{\mathrm H}(t)=e^{i\vartheta(t)}\zeta(1/2+it).
+</annotation></semantics></math></p>
+<p>The notation and phase convention are standard [T1]. Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>+</mo><mi>i</mi><mi>γ</mi></mrow><annotation encoding="application/x-tex">\rho=1/2+i\gamma</annotation></semantics></math>
+is a <strong>simple</strong> zero. Differentiation along the critical
+line uses
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>/</mi><mi>d</mi><mi>s</mi><mo>=</mo><mi>−</mi><mi>i</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>/</mi><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">d/ds=-i\,d/dt</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi mathvariant="normal">H</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Z_{\mathrm H}(\gamma)=0</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mi>i</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>i</mi><mi>ϑ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><msub><mi>Z</mi><mi mathvariant="normal">H</mi></msub><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\zeta&#39;(\rho)=-i e^{-i\vartheta(\gamma)}Z_{\mathrm H}&#39;(\gamma),
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>i</mi><mi>ϑ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mn>2</mn><mi>i</mi><mi>ϑ</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>Z</mi><mi mathvariant="normal">H</mi></msub><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>Z</mi><mi mathvariant="normal">H</mi></msub><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\zeta&#39;&#39;(\rho)=e^{-i\vartheta(\gamma)}
+\bigl(2i\vartheta&#39;(\gamma)Z_{\mathrm H}&#39;(\gamma)
+-Z_{\mathrm H}&#39;&#39;(\gamma)\bigr).
+</annotation></semantics></math></p>
+<p>Consequently,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mo>Res</mo><mrow><mi>s</mi><mo>=</mo><mi>ρ</mi></mrow></msub><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>ζ</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>ζ</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mi>−</mi><mn>2</mn><mi>ϑ</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>i</mi><mfrac><mrow><msub><mi>Z</mi><mi mathvariant="normal">H</mi></msub><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><msub><mi>Z</mi><mi mathvariant="normal">H</mi></msub><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{
+\operatorname{Res}_{s=\rho}F(s)
+=\frac{\zeta&#39;&#39;(\rho)}{\zeta&#39;(\rho)}
+=-2\vartheta&#39;(\gamma)
+-i\frac{Z_{\mathrm H}&#39;&#39;(\gamma)}{Z_{\mathrm H}&#39;(\gamma)}.
+}
+</annotation></semantics></math></p>
+<p>The real part is determined by the ordinary phase derivative. The
+imaginary part contains an additional derivative-amplitude ratio. A
+bound on sums of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>χ</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>4</mn><mi>i</mi><mi>ϑ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup></mrow><annotation encoding="application/x-tex">\chi(\rho)^2=e^{-4i\vartheta(\gamma)}</annotation></semantics></math>
+does not, by itself, bound this ratio or the differently weighted sums
+arising from coefficient extraction. This specifies an analytic quantity
+that a proposed transfer theorem must control.</p>
+<p>Simplicity is a real qualification. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>−</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>m</mi></msup><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\zeta(s)=(s-\rho)^m h(s)</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h(\rho)\ne0</annotation></semantics></math>,
+then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>−</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mo>+</mo><mfrac><mrow><mn>2</mn><mi>m</mi></mrow><mrow><mi>s</mi><mo>−</mo><mi>ρ</mi></mrow></mfrac><mfrac><mrow><mi>h</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>h</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+F(s)=\frac{m(m-1)}{(s-\rho)^2}
++\frac{2m}{s-\rho}\frac{h&#39;(s)}{h(s)}
++\frac{h&#39;&#39;(s)}{h(s)}.
+</annotation></semantics></math></p>
+<p>Multiple zeros can introduce double poles. A contour argument must
+handle those terms or explicitly assume simplicity; a numerically
+nonzero derivative is not a general simplicity theorem.</p>
+<h3 id="coefficient-precision-needed-for-the-factor-sum">3. Coefficient
+precision needed for the factor sum</h3>
+<p>For distinct primes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&gt;</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p&gt;q</annotation></semantics></math>,
+define</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mo>log</mo><mi>N</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>a</mi><mo>=</mo><mn>2</mn><mo>log</mo><mi>p</mi><mo>log</mo><mi>q</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>d</mi><mo>=</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mi>/</mi><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msqrt><mrow><msup><mi>L</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>a</mi></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">
+L=\log N,\qquad a=2\log p\log q,
+\qquad d=\log(p/q)=\sqrt{L^2-2a}.
+</annotation></semantics></math></p>
+<p>The factor sum is the explicit function</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>p</mi><mo>+</mo><mi>q</mi><mo>=</mo><mn>2</mn><msqrt><mi>N</mi></msqrt><mo>cosh</mo><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msqrt><mrow><msup><mi>L</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>a</mi></mrow></msqrt><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+S(a)=p+q=2\sqrt N\cosh\!\left(\frac{\sqrt{L^2-2a}}2\right).
+</annotation></semantics></math></p>
+<p>We regard
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+as a real function on the domain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≤</mo><msup><mi>L</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">a\le L^2/2</annotation></semantics></math>.
+Differentiating gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>S</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><msqrt><mi>N</mi></msqrt><mfrac><mrow><mo>sinh</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>d</mi></mfrac><mo>≥</mo><mfrac><msqrt><mi>N</mi></msqrt><mn>2</mn></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">
+|S&#39;(a)|=\sqrt N\frac{\sinh(d/2)}{d}\ge\frac{\sqrt N}{2},
+</annotation></semantics></math></p>
+<p>with the continuous limiting value at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d=0</annotation></semantics></math>.
+Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d=0</annotation></semantics></math>
+is only an endpoint of the real conditioning model; it is not the actual
+prime-square Dirichlet coefficient. The inequality follows from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>sinh</mo><mi>x</mi><mo>≥</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\sinh x\ge x</annotation></semantics></math>.
+If both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+and an estimate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>a</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\widehat a</annotation></semantics></math>
+are in the real domain, the mean-value theorem therefore implies</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>a</mi><mo accent="true">̂</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><mfrac><msqrt><mi>N</mi></msqrt><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">|</mo><mover><mi>a</mi><mo accent="true">̂</mo></mover><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+|S(\widehat a)-S(a)|\ge
+\frac{\sqrt N}{2}|\widehat a-a|.
+</annotation></semantics></math></p>
+<p>For this reconstruction route to have sum error below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>,
+its actual coefficient error must satisfy</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mover><mi>a</mi><mo accent="true">̂</mo></mover><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>&lt;</mo><msup><mi>N</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{|\widehat a-a|&lt;N^{-1/2}.}
+</annotation></semantics></math></p>
+<p>A sufficient bound is available under a ratio promise. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mo>log</mo><mi>R</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D=\log R&gt;0</annotation></semantics></math>,
+and require both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>a</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\widehat a</annotation></semantics></math>
+to lie in the ratio domain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>L</mi><mn>2</mn></msup><mo>−</mo><msup><mi>D</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>,</mo><msup><mi>L</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[(L^2-D^2)/2,L^2/2]</annotation></semantics></math>.
+Their joining interval then corresponds to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>d</mi><mo>≤</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">0\le d\le D</annotation></semantics></math>.
+The function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>sinh</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">\sinh(d/2)/d</annotation></semantics></math>
+is increasing, because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>cosh</mo><mi>x</mi><mo>−</mo><mo>sinh</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">x\cosh x-\sinh x</annotation></semantics></math>
+has nonnegative derivative for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x\ge0</annotation></semantics></math>.
+Thus</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>a</mi><mo accent="true">̂</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><msqrt><mi>N</mi></msqrt><mfrac><mrow><mo>sinh</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>D</mi></mfrac><mrow><mo stretchy="true" form="prefix">|</mo><mover><mi>a</mi><mo accent="true">̂</mo></mover><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+|S(\widehat a)-S(a)|\le
+\sqrt N\frac{\sinh(D/2)}{D}|\widehat a-a|.
+</annotation></semantics></math></p>
+<p>It suffices to establish</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mover><mi>a</mi><mo accent="true">̂</mo></mover><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>&lt;</mo><mfrac><mi>D</mi><mrow><mn>2</mn><msqrt><mi>N</mi></msqrt><mo>sinh</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+|\widehat a-a|&lt;\frac{D}{2\sqrt N\sinh(D/2)}.
+</annotation></semantics></math></p>
+<p>The function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+is decreasing. Therefore a certified coefficient enclosure
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>a</mi><mo>−</mo></msub><mo>,</mo><msub><mi>a</mi><mo>+</mo></msub><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">a\in[a_-,a_+]</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mo>−</mo></msub><mo>≤</mo><msub><mi>a</mi><mo>+</mo></msub><mo>≤</mo><msup><mi>L</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">a_-\le a_+\le L^2/2</annotation></semantics></math>,
+has the monotone image</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mo>+</mo></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mo>−</mo></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+S(a)\in[S(a_+),S(a_-)].
+</annotation></semantics></math></p>
+<p>Using this enclosure numerically requires certified evaluation with
+outward rounding at both endpoints. Agreement between two working
+precisions alone does not certify that interval. To apply the
+ratio-dependent error bound to the whole enclosure, both endpoints must
+also lie in its stated ratio domain.</p>
+<p>The domain condition must be checked when using this bound. Accuracy
+on the scale
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>N</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><annotation encoding="application/x-tex">N^{-1/2}</annotation></semantics></math>
+requires only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\log N)</annotation></semantics></math>
+precision bits. Precision alone is therefore not an exponential barrier.
+The unresolved resource question is how to evaluate the coefficient to
+that accuracy, including truncation and numerical errors.</p>
+<h3 id="exact-gaussian-smoothing-and-adjacent-frequency-resolution">4.
+Exact Gaussian smoothing and adjacent-frequency resolution</h3>
+<p>Consider the ideal Gaussian integral, before finite truncation or
+quadrature:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi>τ</mi><mo>,</mo><mi>σ</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><msup><mi>N</mi><mi>σ</mi></msup><mrow><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt><mi>τ</mi></mrow></mfrac><msubsup><mo>∫</mo><mrow><mi>−</mi><mi>∞</mi></mrow><mi>∞</mi></msubsup><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>σ</mi><mo>+</mo><mi>i</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>e</mi><mrow><mi>i</mi><mi>t</mi><mo>log</mo><mi>N</mi></mrow></msup><msup><mi>e</mi><mrow><mi>−</mi><msup><mi>t</mi><mn>2</mn></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><msup><mi>τ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>σ</mi><mo>&gt;</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+G_{\tau,\sigma}(N)=
+\frac{N^\sigma}{\sqrt{2\pi}\tau}
+\int_{-\infty}^{\infty}F(\sigma+it)e^{it\log N}
+e^{-t^2/(2\tau^2)}\,dt,
+\qquad \sigma&gt;1.
+</annotation></semantics></math></p>
+<p>Absolute convergence permits interchange of the series and integral.
+The Gaussian Fourier transform gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>G</mi><mrow><mi>τ</mi><mo>,</mo><mi>σ</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></munder><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>N</mi><mi>n</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>σ</mi></msup><mo>exp</mo><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mfrac><msup><mi>τ</mi><mn>2</mn></msup><mn>2</mn></mfrac><msup><mo>log</mo><mn>2</mn></msup><mfrac><mi>N</mi><mi>n</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{
+G_{\tau,\sigma}(N)=\sum_{n\ge1}a(n)
+\left(\frac Nn\right)^\sigma
+\exp\!\left(-\frac{\tau^2}{2}\log^2\frac Nn\right).
+}
+</annotation></semantics></math></p>
+<p>The target term is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a(N)</annotation></semantics></math>,
+and every other term is nonnegative. Hence the ideal smoothing bias
+satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi>τ</mi><mo>,</mo><mi>σ</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">G_{\tau,\sigma}(N)-a(N)\ge0</annotation></semantics></math>.
+Rewriting the integral through zeros does not remove this positive
+coefficient leakage.</p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mi>N</mi></msub><mo>=</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>1</mn><mi>/</mi><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\delta_N=\log(1+1/N)</annotation></semantics></math>.
+The adjacent Gaussian frequency response, excluding its coefficient and
+the prefactor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>σ</mi></msup><annotation encoding="application/x-tex">(N/(N+1))^\sigma</annotation></semantics></math>,
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><msup><mi>τ</mi><mn>2</mn></msup><msubsup><mi>δ</mi><mi>N</mi><mn>2</mn></msubsup><mi>/</mi><mn>2</mn></mrow></msup><annotation encoding="application/x-tex">e^{-\tau^2\delta_N^2/2}</annotation></semantics></math>.
+Requiring this response to be at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>ε</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;\varepsilon&lt;1</annotation></semantics></math>
+is equivalent to</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>τ</mi><mo>≥</mo><mfrac><msqrt><mrow><mn>2</mn><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt><mrow><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>1</mn><mi>/</mi><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>≥</mo><mi>N</mi><msqrt><mrow><mn>2</mn><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{
+\tau\ge\frac{\sqrt{2\log(1/\varepsilon)}}{\log(1+1/N)}
+\ge N\sqrt{2\log(1/\varepsilon)}.
+}
+</annotation></semantics></math></p>
+<p>The last inequality uses
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>1</mn><mi>/</mi><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>1</mn><mi>/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">\log(1+1/N)\le1/N</annotation></semantics></math>.
+With fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mn>12</mn><mi>N</mi></mrow><annotation encoding="application/x-tex">\tau=12N</annotation></semantics></math>,
+the adjacent response tends to</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>−</mi><mn>72</mn></mrow></msup><mo>=</mo><mn>5.3801861600211384</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>32</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+e^{-72}=5.3801861600211384\times10^{-32}.
+</annotation></semantics></math></p>
+<p>This is a resolution statement for the specified direct kernel. It is
+not a lower bound for factoring or every possible coefficient extractor.
+In particular, no assertion is made that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a(N+1)&gt;0</annotation></semantics></math>
+for an RSA challenge. Actual arithmetic sparsity can matter. When that
+coefficient is positive, its displayed term gives a positive lower
+contribution to the smoothing bias; otherwise it contributes zero.
+Truncation, quadrature, and evaluation errors remain separate
+obligations.</p>
+<h3 id="bounded-validation">5. Bounded validation</h3>
+<p>The program accepts no target modulus. It uses fixed cases and
+separates exact from approximate evidence.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>Recorded result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Formal coefficient polynomials for every n from 1 through 128</td>
+<td>All 128 identities matched; 113 were nonzero; all coefficients were
+nonnegative</td>
+</tr>
+<tr class="even">
+<td>Residue identity at the first four computed zeros</td>
+<td>Passed at 40 and 70 decimal digits</td>
+</tr>
+<tr class="odd">
+<td>Largest residue change between precision runs</td>
+<td>Approximately 4.7050e-40</td>
+</tr>
+<tr class="even">
+<td>Five supplied tiny prime pairs</td>
+<td>Ten perturbations, five interval checks, and five
+necessary-threshold checks passed</td>
+</tr>
+<tr class="odd">
+<td>Synthetic Gaussian cases</td>
+<td>Seven exponents checked, using log1p(1/N)</td>
+</tr>
+</tbody>
+</table>
+<p>The supplied pairs are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>7</mn><mo>,</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>17</mn><mo>,</mo><mn>11</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>101</mn><mo>,</mo><mn>97</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>17</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(7,5),(17,11),(101,97),(17,3),(3,2)</annotation></semantics></math>.
+The exact coefficient comparison independently uses a Mobius divisor
+recurrence and a Mangoldt prime-power table. Numerical repetition
+measures stability and provides no interval certificate.</p>
+<p>For synthetic
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><msup><mn>2</mn><mi>b</mi></msup></mrow><annotation encoding="application/x-tex">N=2^b</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>8</mn><mo>,</mo><mn>16</mn><mo>,</mo><mn>32</mn><mo>,</mo><mn>64</mn><mo>,</mo><mn>128</mn><mo>,</mo><mn>512</mn><mo>,</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">b=8,16,32,64,128,512,1024</annotation></semantics></math>,
+fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mi>/</mi><mi>N</mi><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">\tau/N=12</annotation></semantics></math>
+meets the response target
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><msup><mi>N</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\varepsilon=N^{-1/2}</annotation></semantics></math>
+in the first five cases. At exponents 512 and 1024 the required ratios
+are approximately 18.83856 and 26.64175. These are synthetic frequency
+responses, not factorization trials;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+denotes the exponent, not the bit length of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>b</mi></msup><annotation encoding="application/x-tex">2^b</annotation></semantics></math>.</p>
+<p>The complete validation took 0.570939 seconds in the recorded
+environment. Fresh zero generation is included in each precision run.
+The first residue run took 0.207517 seconds; the independent repeat and
+comparison took 0.357554 seconds. Whole-process peak RSS was 17,264,640
+bytes, with no persistent lookup index.</p>
+<h3 id="reproduction-and-remaining-obligation">Reproduction and
+remaining obligation</h3>
+<p>From the repository root, with this module’s mpmath 1.3.0 dependency
+installed:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> problems/rsa/experiments/zeta-second-harmonic/transfer/transfer_checks.py</span></code></pre></div>
+<p>The optional <code>--output</code> argument selects the results path.
+The remaining research target is a proved estimate for the actual
+weighted observable, with an effective finite error and complete
+evaluation cost. The present identities specify that target without
+establishing a fast evaluator.</p>
+<h3 id="references">References</h3>
+<p>[T1] NIST Digital Library of Mathematical Functions, <a
+href="https://dlmf.nist.gov/25.10">Section 25.10: Zeros</a> and <a
+href="https://dlmf.nist.gov/25.4">Section 25.4: Reflection Formulas</a>.
+Standard Hardy-function, phase, and functional-equation background.</p>
+<p>[T2] <a
+href="https://mpmath.org/doc/current/functions/zeta.html">mpmath
+zeta-function documentation</a>. Numerical implementation reference. The
+elementary derivations and their restricted scope are given above.</p>
+<h2 id="paths-forward-1">Paths forward</h2>
 <p><strong>Source verification.</strong> Obtain the full PDF, author
 identity, version, and citation. Check the proposed analytic proof and
 its precise hypotheses before using it as a trusted theorem.</p>
@@ -600,11 +1212,12 @@ its precise hypotheses before using it as a trusted theorem.</p>
 and threshold on the parameter domain actually needed. A formal
 statement should expose these assumptions instead of hiding them in an
 evaluator.</p>
-<p><strong>Constructive connection.</strong> Derive a specific
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>-dependent
-observable and prove what factor information follows. An improvement to
-a global zero statistic must be shown to improve the suite’s actual
-recovery objective.</p>
+<p><strong>Constructive connection.</strong> Control the
+derivative-weighted observable identified in the transfer note and
+provide a certified coefficient enclosure on the scale
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>N</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><annotation encoding="application/x-tex">N^{-1/2}</annotation></semantics></math>.
+An improvement to a global zero statistic must be shown to improve the
+suite’s actual recovery objective.</p>
 <p><strong>Bounded validation.</strong> Freeze parameters before
 comparison, charge all precomputation and precision, and test the
 proposed observable on independently generated small cases. Report exact

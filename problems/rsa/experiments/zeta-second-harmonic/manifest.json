@@ -5,13 +5,13 @@
   "files": [
     {
       "name": "README.md",
-      "bytes": 17185,
-      "sha256": "6516c2e98095850318272c101b5e261a3d50c6c4300f5acaf956504696fa7c78"
+      "bytes": 18442,
+      "sha256": "69f6b4d5898595b16c044ba41b737b0f6d86d2a9e21cb4d249bb831d04bec9e3"
     },
     {
       "name": "build.py",
-      "bytes": 2883,
-      "sha256": "db2bf50c0157132328540d9ec130e1cc43f9d7b2bc9af08c1cda8d2b14ddec70"
+      "bytes": 3986,
+      "sha256": "704d0fc7436da7371731ee4184bfbe79c494c8ea374e61ca255eb167f472a192"
     },
     {
       "name": "diagnostic.py",
@@ -20,18 +20,33 @@
     },
     {
       "name": "index.html",
-      "bytes": 53333,
-      "sha256": "3ed85881d15b82f2a2cc37278e30ef9146d6b10003287cc360f028ecb4059a32"
+      "bytes": 116609,
+      "sha256": "3921d9f749d3e9adac15f923e1267792305d2cafe8323c8b07917f2372047420"
+    },
+    {
+      "name": "literature/README.md",
+      "bytes": 9003,
+      "sha256": "b637deb75d4889b372facef036946831c3cb2384b0e450999aa13f94dd2114f1"
+    },
+    {
+      "name": "literature/parameter_gate.json",
+      "bytes": 6229,
+      "sha256": "1e351fe8aa15bafae2c9068b1bbd5f3ac0d40769224df23fd5a0c7a080e942c4"
+    },
+    {
+      "name": "literature/parameter_gate.py",
+      "bytes": 7269,
+      "sha256": "05a5910374b0c34b90e0e27d1146fc0d9371f029bd1f5b5de2a604528baf43cc"
     },
     {
       "name": "paper.pdf",
-      "bytes": 226661,
-      "sha256": "63ec455835cd779d913d2547f8f8c47ab7311eaf43f5e1112ae7d68c3e840088"
+      "bytes": 290875,
+      "sha256": "1238cee85e57a8bcd0b59660bfa37dddc316472d3f1d7b13ee3f291532504d04"
     },
     {
       "name": "paper.tex",
-      "bytes": 24373,
-      "sha256": "d6aea4ba466af5e9c32d4f029744237f9aab397e312b425be7e345603279ee43"
+      "bytes": 46563,
+      "sha256": "12c0f8212bc4fc755cd5a11240a2d7dfb2bfc7b3ff9f2db9ee4bfc1dc699e4b6"
     },
     {
       "name": "requirements.txt",
@@ -45,13 +60,28 @@
     },
     {
       "name": "source.json",
-      "bytes": 2243,
-      "sha256": "cc57dfaf60705867d997001cd0320a153de746514d352993b1228bc2ff87818a"
+      "bytes": 3261,
+      "sha256": "4801297d5f4ce02bbbfe0a072055753e15bd2c7d8b81c439e5ac98b76ccc05ab"
     },
     {
       "name": "style.css",
       "bytes": 1196,
       "sha256": "6e33b1ee8bbf62271138f48411eda052958ce587a3cda45298db98836f84f6a3"
+    },
+    {
+      "name": "transfer/README.md",
+      "bytes": 9671,
+      "sha256": "8c966f5a404afc4ad89065749d87ebc9efe3cecf665f712daa74bb8a81bf701d"
+    },
+    {
+      "name": "transfer/results.json",
+      "bytes": 44499,
+      "sha256": "67a9b0056f4f4b8c44223fd8bb13469b877decca5f43db879cd011660f795ea4"
+    },
+    {
+      "name": "transfer/transfer_checks.py",
+      "bytes": 17981,
+      "sha256": "c33ae84250f17363a8ac78027c9219ee73a60072bcf891bfa80e7c1799b24e41"
     },
     {
       "name": "verification.json",
@@ -65,11 +95,15 @@
     }
   ],
   "validation": {
-    "pdf_pages": 7,
-    "pdf_visual_review": "all pages rendered and inspected",
+    "pdf_pages": 14,
+    "pdf_visual_review": "all pages rendered and inspected; final changed pages re-inspected",
     "python_syntax": "passed",
     "finite_checks": "passed",
     "analytic_source_theorem": "unverified",
-    "lean": "not run"
+    "lean": "not run",
+    "parameter_audit": "eight fixed bit lengths; exact rational checks passed; all schedule guards fail",
+    "transfer_checks": "128 exact coefficient identities and bounded numerical checks passed; independent replay agreed",
+    "source_proof": "not verified",
+    "rsa_factor_found": false
   }
 }

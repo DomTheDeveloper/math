@@ -1,0 +1,1880 @@
+{
+  "all_checks_passed": true,
+  "author": "Dom the Developer",
+  "coefficient_conditioning": {
+    "absolute_tolerance": "1e-65",
+    "decimal_precision": 80,
+    "interval_cases": 5,
+    "known_pair_count": 5,
+    "measured_wall_seconds": 0.002571144000057757,
+    "necessary_boundary_cases": 5,
+    "rows": [
+      {
+        "absolute_derivative": "2.9720134119884614754356503217894049",
+        "chosen_radius": "0.014151695752110187987986476379907244",
+        "coefficient": "6.2636431361598250858378175910572281",
+        "coefficient_error_at_necessary_boundary": "0.16903085094570331550192366547318906",
+        "image_interval": [
+          "11.957965718194293202906876567072064",
+          "12.042083789017015233724052064860788"
+        ],
+        "known_p": 7,
+        "known_product": 35,
+        "known_q": 5,
+        "known_sum": 12,
+        "lower_derivative_bound": "2.9580398915498080212836641457808085",
+        "perturbations": [
+          {
+            "coefficient_error": "0.014151695752110187987986476379907244",
+            "sign": -1,
+            "sum_error": "0.042083789017015233724052064860787592"
+          },
+          {
+            "coefficient_error": "0.014151695752110187987986476379907244",
+            "sign": 1,
+            "sum_error": "0.042034281805706797093123432927936375"
+          }
+        ],
+        "ratio_promise_R": "2.8000000000000000000000000000000000",
+        "sufficient_coefficient_radius": "0.16178908265114174449620733576595653",
+        "sum_error_at_necessary_boundary": "0.50590336488049623091949632571313307",
+        "sum_identity_absolute_difference": "1.68675167091688e-80"
+      },
+      {
+        "absolute_derivative": "6.8915126618372206803356184635748868",
+        "chosen_radius": "0.0086733199118885313311508567296490758",
+        "coefficient": "13.587497769083327839956902821276113",
+        "coefficient_error_at_necessary_boundary": "0.073127242412713065019102486124857117",
+        "image_interval": [
+          "27.940249235990789639780376103023765",
+          "28.059793830193716623707413380947407"
+        ],
+        "known_p": 17,
+        "known_product": 187,
+        "known_q": 11,
+        "known_sum": 28,
+        "lower_derivative_bound": "6.8373971655886715792860824526741405",
+        "perturbations": [
+          {
+            "coefficient_error": "0.0086733199118885313311508567296490758",
+            "sign": -1,
+            "sum_error": "0.059793830193716623707413380947406871"
+          },
+          {
+            "coefficient_error": "0.0086733199118885313311508567296490758",
+            "sign": 1,
+            "sum_error": "0.059750764009210360219623896976234585"
+          }
+        ],
+        "ratio_promise_R": "3.0909090909090909090909090909090909",
+        "sufficient_coefficient_radius": "0.069386559295108250649206853837192606",
+        "sum_error_at_necessary_boundary": "0.50548989533900580498123805969054846",
+        "sum_identity_absolute_difference": "2.02410200510026e-79"
+      },
+      {
+        "absolute_derivative": "49.493265260230948128600222123378295",
+        "chosen_radius": "0.00020411634858504013164288719808108141",
+        "coefficient": "42.225684991019831766965059355761243",
+        "coefficient_error_at_necessary_boundary": "0.010103071952450439311712818738322448",
+        "image_interval": [
+          "197.98989770133214420824828750279811",
+          "198.01010247050166708398260631695449"
+        ],
+        "known_p": 101,
+        "known_product": 9797,
+        "known_q": 97,
+        "known_sum": 198,
+        "lower_derivative_bound": "49.489897959078476968425242589672509",
+        "perturbations": [
+          {
+            "coefficient_error": "0.00020411634858504013164288719808108141",
+            "sign": -1,
+            "sum_error": "0.010102470501667083982606316954492878"
+          },
+          {
+            "coefficient_error": "0.00020411634858504013164288719808108141",
+            "sign": 1,
+            "sum_error": "0.010102298667855791751712497201891485"
+          }
+        ],
+        "ratio_promise_R": "2.0824742268041237113402061855670103",
+        "sufficient_coefficient_radius": "0.0098800558155734081626469555435445466",
+        "sum_error_at_necessary_boundary": "0.50024454479005857534990315813808798",
+        "sum_identity_absolute_difference": "1.88916187142691e-78"
+      },
+      {
+        "absolute_derivative": "4.0355100547507696318480004449613473",
+        "chosen_radius": "0.013844171295585046313475684382797347",
+        "coefficient": "6.2252059923972560829992442578102189",
+        "coefficient_error_at_necessary_boundary": "0.14002800840280098035292940806602481",
+        "image_interval": [
+          "19.944162419268477778004206083749652",
+          "20.055899018075514556604129693177060"
+        ],
+        "known_p": 17,
+        "known_product": 51,
+        "known_q": 3,
+        "known_sum": 20,
+        "lower_derivative_bound": "3.5707142142714249989996999056836326",
+        "perturbations": [
+          {
+            "coefficient_error": "0.013844171295585046313475684382797347",
+            "sign": -1,
+            "sum_error": "0.055899018075514556604129693177059781"
+          },
+          {
+            "coefficient_error": "0.013844171295585046313475684382797347",
+            "sign": 1,
+            "sum_error": "0.055837580731522221995793916250348475"
+          }
+        ],
+        "ratio_promise_R": "11.333333333333333333333333333333333",
+        "sufficient_coefficient_radius": "0.11075337036468037050780547506237878",
+        "sum_error_at_necessary_boundary": "0.56823429322514317968260427504576845",
+        "sum_identity_absolute_difference": "3.37350334183377e-80"
+      },
+      {
+        "absolute_derivative": "1.2331517311882158430039550342453671",
+        "chosen_radius": "0.020550244236645678706579527062877889",
+        "coefficient": "1.5230000208376179728582454336730078",
+        "coefficient_error_at_necessary_boundary": "0.40824829046386301636621401245098190",
+        "image_interval": [
+          "4.9746800630940218453776157526637547",
+          "5.0253632164135739118928724210678167"
+        ],
+        "known_p": 3,
+        "known_product": 6,
+        "known_q": 2,
+        "known_sum": 5,
+        "lower_derivative_bound": "1.2247448713915890490986420373529457",
+        "perturbations": [
+          {
+            "coefficient_error": "0.020550244236645678706579527062877889",
+            "sign": -1,
+            "sum_error": "0.025363216413573911892872421067816719"
+          },
+          {
+            "coefficient_error": "0.020550244236645678706579527062877889",
+            "sign": 1,
+            "sum_error": "0.025319936905978154622384247336245310"
+          }
+        ],
+        "ratio_promise_R": "3.0000000000000000000000000000000000",
+        "sufficient_coefficient_radius": "0.38841809960604661198238846046388665",
+        "sum_error_at_necessary_boundary": "0.51203051924585232890167503069276790",
+        "sum_identity_absolute_difference": "8.43375835458442e-81"
+      }
+    ],
+    "small_perturbation_cases": 10,
+    "status": "approximate arithmetic checks with supplied factors; no factor recovery"
+  },
+  "exact_dirichlet_coefficients": {
+    "all_identities_equal": true,
+    "all_polynomials_nonnegative": true,
+    "arithmetic": "exact integer coefficients of formal quadratic log-prime polynomials",
+    "identities": [
+      "a(n)=sum_{d|n} mu(d)*log(n/d)^2",
+      "a(n)=Lambda(n)*log(n)+sum_{uv=n} Lambda(u)*Lambda(v)"
+    ],
+    "measured_wall_seconds": 0.001831747000096584,
+    "nonzero_polynomials": 113,
+    "range": [
+      1,
+      128
+    ],
+    "rows": [
+      {
+        "n": 1,
+        "terms": []
+      },
+      {
+        "n": 2,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              2,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "terms": [
+          {
+            "coefficient": 3,
+            "log_primes": [
+              2,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              5,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "n": 6,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "n": 7,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              7,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "n": 8,
+        "terms": [
+          {
+            "coefficient": 5,
+            "log_primes": [
+              2,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "n": 9,
+        "terms": [
+          {
+            "coefficient": 3,
+            "log_primes": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "n": 10,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "n": 11,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              11,
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "n": 12,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "n": 13,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              13,
+              13
+            ]
+          }
+        ]
+      },
+      {
+        "n": 14,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "n": 15,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              3,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "n": 16,
+        "terms": [
+          {
+            "coefficient": 7,
+            "log_primes": [
+              2,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "n": 17,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              17,
+              17
+            ]
+          }
+        ]
+      },
+      {
+        "n": 18,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "n": 19,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              19,
+              19
+            ]
+          }
+        ]
+      },
+      {
+        "n": 20,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "n": 21,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              3,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "n": 22,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "n": 23,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              23,
+              23
+            ]
+          }
+        ]
+      },
+      {
+        "n": 24,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "n": 25,
+        "terms": [
+          {
+            "coefficient": 3,
+            "log_primes": [
+              5,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "n": 26,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              13
+            ]
+          }
+        ]
+      },
+      {
+        "n": 27,
+        "terms": [
+          {
+            "coefficient": 5,
+            "log_primes": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "n": 28,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "n": 29,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              29,
+              29
+            ]
+          }
+        ]
+      },
+      {
+        "n": 30,
+        "terms": []
+      },
+      {
+        "n": 31,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              31,
+              31
+            ]
+          }
+        ]
+      },
+      {
+        "n": 32,
+        "terms": [
+          {
+            "coefficient": 9,
+            "log_primes": [
+              2,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "n": 33,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              3,
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "n": 34,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              17
+            ]
+          }
+        ]
+      },
+      {
+        "n": 35,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              5,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "n": 36,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "n": 37,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              37,
+              37
+            ]
+          }
+        ]
+      },
+      {
+        "n": 38,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              19
+            ]
+          }
+        ]
+      },
+      {
+        "n": 39,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              3,
+              13
+            ]
+          }
+        ]
+      },
+      {
+        "n": 40,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "n": 41,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              41,
+              41
+            ]
+          }
+        ]
+      },
+      {
+        "n": 42,
+        "terms": []
+      },
+      {
+        "n": 43,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              43,
+              43
+            ]
+          }
+        ]
+      },
+      {
+        "n": 44,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "n": 45,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              3,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "n": 46,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              23
+            ]
+          }
+        ]
+      },
+      {
+        "n": 47,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              47,
+              47
+            ]
+          }
+        ]
+      },
+      {
+        "n": 48,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "n": 49,
+        "terms": [
+          {
+            "coefficient": 3,
+            "log_primes": [
+              7,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "n": 50,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "n": 51,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              3,
+              17
+            ]
+          }
+        ]
+      },
+      {
+        "n": 52,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              13
+            ]
+          }
+        ]
+      },
+      {
+        "n": 53,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              53,
+              53
+            ]
+          }
+        ]
+      },
+      {
+        "n": 54,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "n": 55,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              5,
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "n": 56,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "n": 57,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              3,
+              19
+            ]
+          }
+        ]
+      },
+      {
+        "n": 58,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              29
+            ]
+          }
+        ]
+      },
+      {
+        "n": 59,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              59,
+              59
+            ]
+          }
+        ]
+      },
+      {
+        "n": 60,
+        "terms": []
+      },
+      {
+        "n": 61,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              61,
+              61
+            ]
+          }
+        ]
+      },
+      {
+        "n": 62,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              31
+            ]
+          }
+        ]
+      },
+      {
+        "n": 63,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              3,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "n": 64,
+        "terms": [
+          {
+            "coefficient": 11,
+            "log_primes": [
+              2,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "n": 65,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              5,
+              13
+            ]
+          }
+        ]
+      },
+      {
+        "n": 66,
+        "terms": []
+      },
+      {
+        "n": 67,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              67,
+              67
+            ]
+          }
+        ]
+      },
+      {
+        "n": 68,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              17
+            ]
+          }
+        ]
+      },
+      {
+        "n": 69,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              3,
+              23
+            ]
+          }
+        ]
+      },
+      {
+        "n": 70,
+        "terms": []
+      },
+      {
+        "n": 71,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              71,
+              71
+            ]
+          }
+        ]
+      },
+      {
+        "n": 72,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "n": 73,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              73,
+              73
+            ]
+          }
+        ]
+      },
+      {
+        "n": 74,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              37
+            ]
+          }
+        ]
+      },
+      {
+        "n": 75,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              3,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "n": 76,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              19
+            ]
+          }
+        ]
+      },
+      {
+        "n": 77,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              7,
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "n": 78,
+        "terms": []
+      },
+      {
+        "n": 79,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              79,
+              79
+            ]
+          }
+        ]
+      },
+      {
+        "n": 80,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "n": 81,
+        "terms": [
+          {
+            "coefficient": 7,
+            "log_primes": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "n": 82,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              41
+            ]
+          }
+        ]
+      },
+      {
+        "n": 83,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              83,
+              83
+            ]
+          }
+        ]
+      },
+      {
+        "n": 84,
+        "terms": []
+      },
+      {
+        "n": 85,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              5,
+              17
+            ]
+          }
+        ]
+      },
+      {
+        "n": 86,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              43
+            ]
+          }
+        ]
+      },
+      {
+        "n": 87,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              3,
+              29
+            ]
+          }
+        ]
+      },
+      {
+        "n": 88,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "n": 89,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              89,
+              89
+            ]
+          }
+        ]
+      },
+      {
+        "n": 90,
+        "terms": []
+      },
+      {
+        "n": 91,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              7,
+              13
+            ]
+          }
+        ]
+      },
+      {
+        "n": 92,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              23
+            ]
+          }
+        ]
+      },
+      {
+        "n": 93,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              3,
+              31
+            ]
+          }
+        ]
+      },
+      {
+        "n": 94,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              47
+            ]
+          }
+        ]
+      },
+      {
+        "n": 95,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              5,
+              19
+            ]
+          }
+        ]
+      },
+      {
+        "n": 96,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "n": 97,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              97,
+              97
+            ]
+          }
+        ]
+      },
+      {
+        "n": 98,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "n": 99,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              3,
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "n": 100,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "n": 101,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              101,
+              101
+            ]
+          }
+        ]
+      },
+      {
+        "n": 102,
+        "terms": []
+      },
+      {
+        "n": 103,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              103,
+              103
+            ]
+          }
+        ]
+      },
+      {
+        "n": 104,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              13
+            ]
+          }
+        ]
+      },
+      {
+        "n": 105,
+        "terms": []
+      },
+      {
+        "n": 106,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              53
+            ]
+          }
+        ]
+      },
+      {
+        "n": 107,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              107,
+              107
+            ]
+          }
+        ]
+      },
+      {
+        "n": 108,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "n": 109,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              109,
+              109
+            ]
+          }
+        ]
+      },
+      {
+        "n": 110,
+        "terms": []
+      },
+      {
+        "n": 111,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              3,
+              37
+            ]
+          }
+        ]
+      },
+      {
+        "n": 112,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "n": 113,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              113,
+              113
+            ]
+          }
+        ]
+      },
+      {
+        "n": 114,
+        "terms": []
+      },
+      {
+        "n": 115,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              5,
+              23
+            ]
+          }
+        ]
+      },
+      {
+        "n": 116,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              29
+            ]
+          }
+        ]
+      },
+      {
+        "n": 117,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              3,
+              13
+            ]
+          }
+        ]
+      },
+      {
+        "n": 118,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              59
+            ]
+          }
+        ]
+      },
+      {
+        "n": 119,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              7,
+              17
+            ]
+          }
+        ]
+      },
+      {
+        "n": 120,
+        "terms": []
+      },
+      {
+        "n": 121,
+        "terms": [
+          {
+            "coefficient": 3,
+            "log_primes": [
+              11,
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "n": 122,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              61
+            ]
+          }
+        ]
+      },
+      {
+        "n": 123,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              3,
+              41
+            ]
+          }
+        ]
+      },
+      {
+        "n": 124,
+        "terms": [
+          {
+            "coefficient": 2,
+            "log_primes": [
+              2,
+              31
+            ]
+          }
+        ]
+      },
+      {
+        "n": 125,
+        "terms": [
+          {
+            "coefficient": 5,
+            "log_primes": [
+              5,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "n": 126,
+        "terms": []
+      },
+      {
+        "n": 127,
+        "terms": [
+          {
+            "coefficient": 1,
+            "log_primes": [
+              127,
+              127
+            ]
+          }
+        ]
+      },
+      {
+        "n": 128,
+        "terms": [
+          {
+            "coefficient": 13,
+            "log_primes": [
+              2,
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "values_compared": 128
+  },
+  "gaussian_resolution": {
+    "case_count": 7,
+    "decimal_precision": 100,
+    "fixed_scale_limit_exp_minus_72": "5.38018616002113841381818727045418420830163493e-32",
+    "gap_evaluation": "log1p(1/N), never log(1+1/N) or a subtraction of logs",
+    "measured_wall_seconds": 0.0011338730000716168,
+    "relative_tolerance": "1e-85",
+    "rows": [
+      {
+        "adjacent_log_gap": "0.00389864041565732301393734309584290701072375410",
+        "fixed_scale_adjacent_response": "7.12043955874126671289963992748060729905377907e-32",
+        "fixed_scale_meets_requested_attenuation": true,
+        "fixed_tau_over_N": 12,
+        "lower_bound_sqrt_log_N": "2.35482004503094938202313865291939927549477138",
+        "requested_frequency_attenuation": "0.0625000000000000000000000000000000000000000000",
+        "synthetic_N": "2^8",
+        "synthetic_exponent_b": 8,
+        "threshold_relative_error": "2.14310135865427e-101",
+        "threshold_tau_over_N": "2.35941631445670205021364298371733455295502167"
+      },
+      {
+        "adjacent_log_gap": "0.0000152586726483623974057573251348888198826624801",
+        "fixed_scale_adjacent_response": "5.38610017442354438045943897341189327304974695e-32",
+        "fixed_scale_meets_requested_attenuation": true,
+        "fixed_tau_over_N": 12,
+        "lower_bound_sqrt_log_N": "3.33021844463079102541265857958080419052235541",
+        "requested_frequency_attenuation": "0.00390625000000000000000000000000000000000000000",
+        "synthetic_N": "2^16",
+        "synthetic_exponent_b": 16,
+        "threshold_relative_error": "7.14367119551422e-101",
+        "threshold_tau_over_N": "3.33024385211656611041961384587077667120170586"
+      },
+      {
+        "adjacent_log_gap": "0.000000000232830643626764574598319647310257725637986925",
+        "fixed_scale_adjacent_response": "5.38018625021353802685868118355617714390514712e-32",
+        "fixed_scale_meets_requested_attenuation": true,
+        "fixed_tau_over_N": 12,
+        "lower_bound_sqrt_log_N": "4.70964009006189876404627730583879855098954276",
+        "requested_frequency_attenuation": "0.0000152587890625000000000000000000000000000000000",
+        "synthetic_N": "2^32",
+        "synthetic_exponent_b": 32,
+        "threshold_relative_error": "7.85803831506564e-101",
+        "threshold_tau_over_N": "4.70964009061017303079859167260493644593959595"
+      },
+      {
+        "adjacent_log_gap": "5.42101086242752216989032721049692261863812449e-20",
+        "fixed_scale_adjacent_response": "5.38018616002113843481774155351108770258047047e-32",
+        "fixed_scale_meets_requested_attenuation": true,
+        "fixed_tau_over_N": 12,
+        "lower_bound_sqrt_log_N": "6.66043688926158205082531715916160838104471082",
+        "requested_frequency_attenuation": "0.000000000232830643653869628906250000000000000000000000",
+        "synthetic_N": "2^64",
+        "synthetic_exponent_b": 64,
+        "threshold_relative_error": "3.00034190211597e-100",
+        "threshold_tau_over_N": "6.66043688926158205100584866278760844048868789"
+      },
+      {
+        "adjacent_log_gap": "2.93873587705571876992184134305561419454234581e-39",
+        "fixed_scale_adjacent_response": "5.38018616002113841381818727045418420944002305e-32",
+        "fixed_scale_meets_requested_attenuation": true,
+        "fixed_tau_over_N": 12,
+        "lower_bound_sqrt_log_N": "9.41928018012379752809255461167759710197908552",
+        "requested_frequency_attenuation": "5.42101086242752217003726400434970855712890625e-20",
+        "synthetic_N": "2^128",
+        "synthetic_exponent_b": 128,
+        "threshold_relative_error": "3.07177861407111e-100",
+        "threshold_tau_over_N": "9.41928018012379752809255461167759710199292590"
+      },
+      {
+        "adjacent_log_gap": "7.45834073120020674329096531546293383737647153e-155",
+        "fixed_scale_adjacent_response": "5.38018616002113841381818727045418420830163493e-32",
+        "fixed_scale_meets_requested_attenuation": false,
+        "fixed_tau_over_N": 12,
+        "lower_bound_sqrt_log_N": "18.8385603602475950561851092233551942039581710",
+        "requested_frequency_attenuation": "8.63616855509444462538635186280039957111600036e-78",
+        "synthetic_N": "2^512",
+        "synthetic_exponent_b": 512,
+        "threshold_relative_error": "1.23585511682396e-99",
+        "threshold_tau_over_N": "18.8385603602475950561851092233551942039581710"
+      },
+      {
+        "adjacent_log_gap": "5.56268464626800345772558179333101016054803995e-309",
+        "fixed_scale_adjacent_response": "5.38018616002113841381818727045418420830163493e-32",
+        "fixed_scale_meets_requested_attenuation": false,
+        "fixed_tau_over_N": 12,
+        "lower_bound_sqrt_log_N": "26.6417475570463282033012686366464335241788433",
+        "requested_frequency_attenuation": "7.45834073120020674329096531546293383737647153e-155",
+        "synthetic_N": "2^1024",
+        "synthetic_exponent_b": 1024,
+        "threshold_relative_error": "4.84340907055864e-99",
+        "threshold_tau_over_N": "26.6417475570463282033012686366464335241788433"
+      }
+    ],
+    "scope": "Frequency response only. No assertion that a(N+1) is nonzero for any RSA challenge. No factoring lower bound.",
+    "status": "approximate response of a specified Gaussian kernel on synthetic frequencies"
+  },
+  "generated_at_utc": "2026-12-06T18:13:19.859678+00:00",
+  "mpmath_version": "1.3.0",
+  "python_version": "3.12.16",
+  "residue_identity_runs": [
+    {
+      "comparison_tolerance": "1.00000000000000e-30",
+      "conditional_identity": "zeta''(rho)/zeta'(rho)=-2*theta'(gamma)-i*HardyZ''(gamma)/HardyZ'(gamma)",
+      "decimal_precision": 40,
+      "derivative_evaluation_seconds": 0.1387152199999946,
+      "identity_hypothesis": "a simple zero rho=1/2+i*gamma; numerical nonzero derivative is not a simplicity proof",
+      "rows": [
+        {
+          "formula_value": {
+            "imag": "-0.1643162592232769869936499606217945407696",
+            "real": "-0.8105487443240473512485791667271383572211"
+          },
+          "gamma": "14.13472514173469379045725198356247027078",
+          "hardy_derivative_ratio": "0.1643162592232769869936499606217945407696",
+          "identity_absolute_difference": "2.86985925493723e-42",
+          "residue": {
+            "imag": "-0.1643162592232769869936499606217945407696",
+            "real": "-0.8105487443240473512485791667271383572211"
+          },
+          "theta_first_derivative": "0.4052743721620236756242895833635691786106",
+          "zero_index": 1
+        },
+        {
+          "formula_value": {
+            "imag": "0.1055655286149506132101528429267529048013",
+            "real": "-1.207600005964953087839987611335793965757"
+          },
+          "gamma": "21.02203963877155499262847959389690277733",
+          "hardy_derivative_ratio": "-0.1055655286149506132101528429267529048013",
+          "identity_absolute_difference": "3.87430999416525e-41",
+          "residue": {
+            "imag": "0.1055655286149506132101528429267529048013",
+            "real": "-1.207600005964953087839987611335793965757"
+          },
+          "theta_first_derivative": "0.6038000029824765439199938056678969828787",
+          "zero_index": 2
+        },
+        {
+          "formula_value": {
+            "imag": "-0.2592626785760698375844170163899065350704",
+            "real": "-1.381366339935062022064803180515138260074"
+          },
+          "gamma": "25.01085758014568876321379099256282181866",
+          "hardy_derivative_ratio": "0.2592626785760698375844170163899065350704",
+          "identity_absolute_difference": "9.25501800585758e-41",
+          "residue": {
+            "imag": "-0.2592626785760698375844170163899065350705",
+            "real": "-1.381366339935062022064803180515138260074"
+          },
+          "theta_first_derivative": "0.6906831699675310110324015902575691300368",
+          "zero_index": 3
+        },
+        {
+          "formula_value": {
+            "imag": "0.4550436906057866319962684032995880132985",
+            "real": "-1.577338480191129609015186865207718735593"
+          },
+          "gamma": "30.42487612585951321031189753058409132018",
+          "hardy_derivative_ratio": "-0.4550436906057866319962684032995880132985",
+          "identity_absolute_difference": "4.59177480789956e-41",
+          "residue": {
+            "imag": "0.4550436906057866319962684032995880132985",
+            "real": "-1.577338480191129609015186865207718735593"
+          },
+          "theta_first_derivative": "0.7886692400955648045075934326038593677963",
+          "zero_index": 4
+        }
+      ],
+      "status": "approximate observations, not certified simple-zero enclosures",
+      "total_measured_wall_seconds": 0.2075165989999732,
+      "zero_count": 4,
+      "zero_generation_seconds": 0.0687714139999116
+    },
+    {
+      "comparison_tolerance": "1.00000000000000e-60",
+      "conditional_identity": "zeta''(rho)/zeta'(rho)=-2*theta'(gamma)-i*HardyZ''(gamma)/HardyZ'(gamma)",
+      "decimal_precision": 70,
+      "derivative_evaluation_seconds": 0.2830166379999355,
+      "identity_hypothesis": "a simple zero rho=1/2+i*gamma; numerical nonzero derivative is not a simplicity proof",
+      "rows": [
+        {
+          "formula_value": {
+            "imag": "-0.1643162592232769869936499606217945407696132981434955853214002129186700",
+            "real": "-0.8105487443240473512485791667271383572211109143879209344133781169734188"
+          },
+          "gamma": "14.13472514173469379045725198356247027078425711569924317568556746014996",
+          "hardy_derivative_ratio": "0.1643162592232769869936499606217945407696132981434955853214002129186700",
+          "identity_absolute_difference": "4.52783953941336e-72",
+          "residue": {
+            "imag": "-0.1643162592232769869936499606217945407696132981434955853214002129186700",
+            "real": "-0.8105487443240473512485791667271383572211109143879209344133781169734188"
+          },
+          "theta_first_derivative": "0.4052743721620236756242895833635691786105554571939604672066890584867094",
+          "zero_index": 1
+        },
+        {
+          "formula_value": {
+            "imag": "0.1055655286149506132101528429267529048012811720427717052780872328749097",
+            "real": "-1.207600005964953087839987611335793965757336798079423801964584255361309"
+          },
+          "gamma": "21.02203963877155499262847959389690277733434052490278175462952040358760",
+          "hardy_derivative_ratio": "-0.1055655286149506132101528429267529048012811720427717052780872328749097",
+          "identity_absolute_difference": "4.87663242800018e-71",
+          "residue": {
+            "imag": "0.1055655286149506132101528429267529048012811720427717052780872328749098",
+            "real": "-1.207600005964953087839987611335793965757336798079423801964584255361309"
+          },
+          "theta_first_derivative": "0.6038000029824765439199938056678969828786683990397119009822921276806545",
+          "zero_index": 2
+        },
+        {
+          "formula_value": {
+            "imag": "-0.2592626785760698375844170163899065350704823413636393300944492883159703",
+            "real": "-1.381366339935062022064803180515138260073645048548552595124234506715748"
+          },
+          "gamma": "25.01085758014568876321379099256282181865954967255799667249654200674509",
+          "hardy_derivative_ratio": "0.2592626785760698375844170163899065350704823413636393300944492883159703",
+          "identity_absolute_difference": "4.04982280053584e-71",
+          "residue": {
+            "imag": "-0.2592626785760698375844170163899065350704823413636393300944492883159702",
+            "real": "-1.381366339935062022064803180515138260073645048548552595124234506715748"
+          },
+          "theta_first_derivative": "0.6906831699675310110324015902575691300368225242742762975621172533578738",
+          "zero_index": 3
+        },
+        {
+          "formula_value": {
+            "imag": "0.4550436906057866319962684032995880132984705553091541413541209244228392",
+            "real": "-1.577338480191129609015186865207718735592530421674088686836892301745072"
+          },
+          "gamma": "30.42487612585951321031189753058409132018156002371544018096214603699333",
+          "hardy_derivative_ratio": "-0.4550436906057866319962684032995880132984705553091541413541209244228392",
+          "identity_absolute_difference": "4.45940477730321e-71",
+          "residue": {
+            "imag": "0.4550436906057866319962684032995880132984705553091541413541209244228392",
+            "real": "-1.577338480191129609015186865207718735592530421674088686836892301745072"
+          },
+          "theta_first_derivative": "0.7886692400955648045075934326038593677962652108370443434184461508725360",
+          "zero_index": 4
+        }
+      ],
+      "status": "approximate observations, not certified simple-zero enclosures",
+      "total_measured_wall_seconds": 0.35724687799984167,
+      "zero_count": 4,
+      "zero_generation_seconds": 0.07421361400020032
+    }
+  ],
+  "residue_precision_comparison": {
+    "comparison_tolerance": "1.00000000000000e-30",
+    "maximum_ordinate_absolute_difference": "4.3405249027817546295e-39",
+    "maximum_residue_absolute_difference": "4.7050057809175924023e-40",
+    "passed": true,
+    "status": "numerical repeatability only"
+  },
+  "schema_version": 1,
+  "scope": {
+    "actual_factor_attempt": false,
+    "approximate_components": "zeta derivatives, conditioning, Gaussian frequency responses",
+    "exact_component": "formal Dirichlet-coefficient polynomials for n=1..128",
+    "formal_or_interval_certification": false,
+    "rsa_target_input": false,
+    "source_second_harmonic_theorem_verified": false,
+    "supplied_factors_used_only_for_known_tiny_identities": true
+  },
+  "storage": {
+    "persistent_lookup_index_bytes": 0,
+    "scope": "Interpreter and all working data; zero generation is fresh in each precision run.",
+    "whole_process_peak_rss_bytes": 17264640
+  },
+  "timings": {
+    "comparison_seconds": 0.00030717399999957706,
+    "first_residue_run_seconds": 0.2075165989999732,
+    "independent_residue_repeat_and_comparison_seconds": 0.35755405199984125,
+    "total_wall_seconds": 0.5709387940000852
+  }
+}

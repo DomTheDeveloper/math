@@ -2,12 +2,36 @@
 """Build the research note and accessible static page. By Dom the Developer."""
 from pathlib import Path
 import argparse
+import posixpath
+import re
 import shutil
 import subprocess
 import tempfile
 
 BASE = Path(__file__).resolve().parent
 TITLE = 'Second-Harmonic Bounds and the RSA Research Suite'
+
+
+def expanded_source():
+    source = (BASE/'README.md').read_text()
+    notes = []
+    for folder, number, prefix in [('literature', 9, 'L'), ('transfer', 10, 'T')]:
+        lines = (BASE/folder/'README.md').read_text().splitlines()
+        title = lines[0].removeprefix('# ')
+        body = '\n'.join(lines[5:]).lstrip()
+        body = re.sub(r'^##', '###', body, flags=re.MULTILINE)
+        body = re.sub(r'\[(\d+)\]', lambda m: '['+prefix+m[1]+']', body)
+        def local_link(match):
+            target = match[1]
+            if '://' in target or target.startswith(('#', 'mailto:')):
+                return match[0]
+            return ']('+posixpath.normpath(folder+'/'+target)+')'
+        body = re.sub(r'\]\(([^)]+)\)', local_link, body)
+        notes.append('## '+str(number)+'. '+title+'\n\n'+body)
+    marker = '<!-- FOLLOWUP_NOTES -->'
+    if source.count(marker) != 1:
+        raise ValueError('Expected one follow-up insertion marker')
+    return source.replace(marker, '\n\n'.join(notes))
 
 
 def main():
@@ -19,11 +43,13 @@ def main():
             raise SystemExit(f'Required document tool is unavailable: {tool}')
     with tempfile.TemporaryDirectory(prefix='second-harmonic-note-') as directory:
         temp = Path(directory)
+        combined = temp / 'combined.md'
+        combined.write_text(expanded_source())
         nav = temp / 'nav.html'
         nav.write_text('<nav aria-label="Breadcrumb"><a href="../../">RSA suite</a> / '
                        '<a href="../">Experiments</a> / '
                        '<a href="https://domthedeveloper.com">Dom the Developer</a></nav>\n')
-        subprocess.run(['pandoc', str(BASE/'README.md'), '--from=markdown',
+        subprocess.run(['pandoc', str(combined), '--from=markdown',
                         '--to=html5', '--standalone', '--mathml',
                         '--metadata', f'pagetitle={TITLE}', '--css=style.css',
                         '--include-before-body', str(nav),
@@ -31,7 +57,7 @@ def main():
         header = temp/'header.tex'
         header.write_text('\\AtBeginDocument{\\hypersetup{pdftitle={'+TITLE+'},pdfauthor={Dom the Developer}}}\n'
                           '\\setlength{\\emergencystretch}{3em}\n')
-        subprocess.run(['pandoc', str(BASE/'README.md'), '--from=markdown',
+        subprocess.run(['pandoc', str(combined), '--from=markdown',
                         '--to=latex', '--standalone', '-V', 'geometry:margin=0.85in',
                         '-V', 'papersize:letter', '-V', 'fontsize:11pt',
                         '-V', 'colorlinks:true', '--include-in-header', str(header),

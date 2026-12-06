@@ -7,7 +7,9 @@ December 6, 2026
 
 This module incorporates the user-supplied abstract *An upper bound for the second harmonic of the zeros of the Riemann zeta function* as a conditional spectral research input. It supplies elementary finite-sample consequences, sharp synthetic examples, and a bounded numerical diagnostic. It does not supply a new factor of RSA-280, an exact sawtooth locator, or a faster general factoring algorithm.
 
-The screenshot explicitly assumes the Riemann hypothesis (RH) and the generalized Riemann hypothesis for Dirichlet L-functions (GRH). Its author, date, version, venue, and full proof were not visible. Searches for the exact title and distinctive formulas did not locate an independently verifiable full source on December 6, 2026. This is a limitation of the source search, not evidence that the manuscript does not exist. The claimed analytic theorem remains unverified here. The byline above belongs to this integration note and does not attribute the source manuscript to its author.
+The screenshot explicitly assumes RH and GRH for Dirichlet L-functions. A second search found an exact-title reference describing a 27-page December 2026 manuscript, but the original PDF, author, version, and publication identifier remain unavailable. The secondary note explicitly says that the manuscript was not copied into its repository. This is a provenance lead, not verification of the analytic theorem. The byline above belongs to this integration note, not the source manuscript. See the updated [source record](source.json).
+
+The follow-up adds a comparison of four primary research papers, an exact audit of the December 2 KeyBreak parameter schedule, and derivations for the suite's actual coefficient observable. At 928 bits the published schedule fails its necessary guard for constructing descent levels. The transfer derivations identify the additional zero weights and coefficient accuracy needed; no factor of RSA-280 has been obtained.
 
 | Component | Evidence status |
 | --- | --- |
@@ -16,6 +18,8 @@ The screenshot explicitly assumes the Riemann hypothesis (RH) and the generalize
 | Sharpness and aliasing examples | Exact synthetic constructions; separately checked by bounded enumeration |
 | First 64 computed zeta zeros | Approximate numerical diagnostics, with a precision repeat |
 | Semiprime-specific factor information | No new certified information supplied by this module |
+| Published finite parameter schedule | Exact rational audit at eight fixed input sizes; analytic theorem not verified |
+| Coefficient transfer | Written identities and error implications, with separate exact and numerical checks |
 | Lean formalization | Not performed; no kernel-checked claim is made |
 
 [Research note (PDF)](paper.pdf) | [LaTeX](paper.tex) | [Source record](source.json) | [Diagnostic](diagnostic.py) | [Checks](verify.py) | [Numerical results](results.json) | [Verification receipt](verification.json)
@@ -220,13 +224,21 @@ Sharing the first run's zeros and phases among the three fixed twists amortizes 
 
 A single direct phase sum over $m$ stored terms requires $O(m)$ high-precision operations. Evaluating $r$ fixed twists directly takes $O(rm)$ such operations, plus the cost of logarithms and exponentials. These operation counts are not unit-cost bit-complexity bounds. Precision, zero generation, and any increased height are charged separately. Reusing a zero list can amortize its build cost, but the first answer must include that cost. The supplied theorem provides no algorithmic bound relating the required zero count or precision to $\log N$.
 
+## Follow-up research and mathematical transfer
+
+[Preprint comparison and parameter audit](literature/README.md) reviews the primary papers and their finite applicability. [Coefficient transfer derivations](transfer/README.md) gives proofs of the positivity, residue, conditioning, and Gaussian-response identities. Both notes are included in the HTML and PDF exports.
+
+[Exact parameter audit](literature/parameter_gate.py) · [Audit results](literature/parameter_gate.json) · [Transfer checks](transfer/transfer_checks.py) · [Transfer results](transfer/results.json)
+
+<!-- FOLLOWUP_NOTES -->
+
 ## Paths forward
 
 **Source verification.** Obtain the full PDF, author identity, version, and citation. Check the proposed analytic proof and its precise hypotheses before using it as a trusted theorem.
 
 **Effective form.** Establish an explicit remainder $E(T,x)$ and threshold on the parameter domain actually needed. A formal statement should expose these assumptions instead of hiding them in an evaluator.
 
-**Constructive connection.** Derive a specific $N$-dependent observable and prove what factor information follows. An improvement to a global zero statistic must be shown to improve the suite's actual recovery objective.
+**Constructive connection.** Control the derivative-weighted observable identified in the transfer note and provide a certified coefficient enclosure on the scale $N^{-1/2}$. An improvement to a global zero statistic must be shown to improve the suite's actual recovery objective.
 
 **Bounded validation.** Freeze parameters before comparison, charge all precomputation and precision, and test the proposed observable on independently generated small cases. Report exact recovery separately from descriptive correlation. Scale only when the correctness and resource bounds justify doing so.
 
