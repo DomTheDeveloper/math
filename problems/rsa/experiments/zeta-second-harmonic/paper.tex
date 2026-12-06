@@ -1,0 +1,3091 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+  letterpaper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\AtBeginDocument{\hypersetup{pdftitle={Second-Harmonic Bounds and the RSA Research Suite},pdfauthor={Dom the Developer}}}
+\setlength{\emergencystretch}{3em}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Second-Harmonic Bounds and the RSA Research
+Suite}\label{second-harmonic-bounds-and-the-rsa-research-suite}
+
+\textbf{Dom the Developer}\\
+December 6, 2026
+
+\subsection{Result and evidence
+status}\label{result-and-evidence-status}
+
+This module incorporates the user-supplied abstract \emph{An upper bound
+for the second harmonic of the zeros of the Riemann zeta function} as a
+conditional spectral research input. It supplies elementary
+finite-sample consequences, sharp synthetic examples, and a bounded
+numerical diagnostic. It does not supply a new factor of RSA-280, an
+exact sawtooth locator, or a faster general factoring algorithm.
+
+The screenshot explicitly assumes RH and GRH for Dirichlet L-functions.
+A second search found an exact-title reference describing a 27-page
+December 2026 manuscript, but the original PDF, author, version, and
+publication identifier remain unavailable. The secondary note explicitly
+says that the manuscript was not copied into its repository. This is a
+provenance lead, not verification of the analytic theorem. The byline
+above belongs to this integration note, not the source manuscript. See
+the updated \href{source.json}{source record}.
+
+The follow-up adds a comparison of four primary research papers, an
+exact audit of the December 2 KeyBreak parameter schedule, and
+derivations for the suite's actual coefficient observable. At 928 bits
+the published schedule fails its necessary guard for constructing
+descent levels. The transfer derivations identify the additional zero
+weights and coefficient accuracy needed; no factor of RSA-280 has been
+obtained.
+
+The further compression study proves sharp bandwidth-versus-variation
+bounds for normalized positive, real signed, and complex linear filters.
+Exact rational constructions attain the signed bounds. A separate source
+audit identifies the missing evaluators in existing suite modules and
+corrects a first-harmonic summary: two full-size coarse readings
+certified no midpoint directions. The acceleration literature supplies
+rigorous related algorithms, but the inspected results do not close the
+individual-coefficient evaluation gap.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Component
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidence status
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Claimed asymptotic constants 8/9 and 15/16 & Transcribed from the
+supplied abstract; conditional; full proof unavailable \\
+Finite occupancy and dispersion implications below & Elementary written
+proofs from an explicit finite moment bound \\
+Sharpness and aliasing examples & Exact synthetic constructions;
+separately checked by bounded enumeration \\
+First 64 computed zeta zeros & Approximate numerical diagnostics, with a
+precision repeat \\
+Semiprime-specific factor information & No new certified information
+supplied by this module \\
+Published finite parameter schedule & Exact rational audit at eight
+fixed input sizes; analytic theorem not verified \\
+Coefficient transfer & Written identities and error implications, with
+separate exact and numerical checks \\
+Effective coefficient enclosure & Unconditional analytic error bounds;
+numerical use requires certified evaluation errors \\
+Filter compression & Sharp written bounds for a stated linear-filter
+class; exact rational primal and dual examples \\
+Existing evaluator audit & Pinned source review; no Lean replay or
+target computation \\
+Lean formalization & Not performed; no kernel-checked claim is made \\
+\end{longtable}
+
+\href{paper.pdf}{Research note (PDF)} \textbar{} \href{paper.tex}{LaTeX}
+\textbar{} \href{source.json}{Source record} \textbar{}
+\href{diagnostic.py}{Diagnostic} \textbar{} \href{verify.py}{Checks}
+\textbar{} \href{results.json}{Numerical results} \textbar{}
+\href{verification.json}{Verification receipt}
+
+\subsection{1. The quantity being
+bounded}\label{the-quantity-being-bounded}
+
+Reserve \(N=pq\) for a semiprime. Write \(Z(T)\) for the number of
+nontrivial zeta zeros, with multiplicity, whose ordinates satisfy
+\(0<\gamma\le T\). The screenshot uses \(N(T)\) for this count; it is
+unrelated to an RSA modulus.
+
+Under the stated hypotheses, put
+
+\[
+\rho_j=\tfrac12+i\gamma_j,\qquad
+u_j=\frac{\vartheta(\gamma_j)}{\pi},\qquad
+w_j=\chi(\rho_j)^2=e^{-4i\vartheta(\gamma_j)}=e^{-4\pi i\nu_j}.
+\]
+
+Here \(\chi\) is the factor in the functional equation of the ordinary
+Riemann zeta function, rather than a selected Dirichlet character modulo
+\(N\). The Riemann-Siegel phase convention and its relation to the
+functional equation are standard {[}1{]}. The screenshot claims
+
+\[
+\left|\frac{1}{Z(T)}\sum_{0<\gamma_j\le T}w_j\right|
+\le \frac89+o(1).
+\]
+
+The leading constant is a bound on an aggregate Fourier coefficient. It
+is not an 8/9 factor-recovery success rate, an 11.11 percent improvement
+in factor prediction, or an error bar for a prime's position. As \(T\)
+grows, the displayed right side tends to \(8/9\), not to zero.
+
+No explicit remainder or effective threshold appears in the screenshot.
+A finite computation cannot replace \(8/9+o(1)\) by \(8/9\). Below,
+\(c\) always means a separately justified finite bound satisfying
+\(0\le c\le1\).
+
+\subsection{2. A sharp finite occupancy
+theorem}\label{a-sharp-finite-occupancy-theorem}
+
+Let \(\nu_1,\ldots,\nu_m\) be real numbers, \(m>0\), and assume
+
+\[
+\left|S_2\right|\le cm,\qquad S_2=\sum_{j=1}^m e^{-4\pi i\nu_j}.
+\]
+
+For a fixed real \(a\), let \(k\) of the points lie on the half-spacing
+lattice \(a+\tfrac12\mathbb Z\). All of these \(k\) points have the same
+second-harmonic phase \(z=e^{-4\pi ia}\). The remaining \(m-k\) unit
+vectors have sum of absolute value at most \(m-k\). The reverse triangle
+inequality therefore gives
+
+\[
+|S_2|\ge k-(m-k)=2k-m.
+\]
+
+Combining this with the assumed upper bound proves
+
+\[
+\boxed{\frac{k}{m}\le\frac{1+c}{2}.}
+\]
+
+If the source theorem is valid and supplies \(c(T)=8/9+\varepsilon(T)\),
+its stated lattice consequence follows:
+
+\[
+\frac{k}{m}\le\frac{17}{18}+\frac{\varepsilon(T)}2.
+\]
+
+\textbf{Sharpness.} With a=0, take 17 points with second-harmonic phase
+\(+1\) and one with phase \(-1\). Their sum is 16, so its normalized
+absolute value is exactly \(8/9\), while 17/18 of the points occupy the
+selected half-lattice. The unfolded points can all be distinct: use
+different points of \(a+\tfrac12\mathbb Z\) for the first group and one
+point of \(a+\tfrac14+\tfrac12\mathbb Z\) for the second. Consequently,
+the constant 17/18 cannot be improved from this single moment inequality
+alone. These are synthetic real configurations, not claimed
+configurations of actual zeta zeros.
+
+\subsection{3. Neighborhoods and average
+dispersion}\label{neighborhoods-and-average-dispersion}
+
+The same argument controls a thin neighborhood of a half-lattice.
+Suppose \(k\) points lie within distance \(\delta\) of
+\(a+\tfrac12\mathbb Z\), where \(0\le\delta<1/4\). Project onto
+\(z=e^{-4\pi ia}\). Each nearby point contributes at least
+\(\cos(4\pi\delta)\), and every remaining point contributes at least
+\(-1\). Thus
+
+\[
+cm\ge \operatorname{Re}(\overline z S_2)
+\ge k\cos(4\pi\delta)-(m-k),
+\]
+
+which proves
+
+\[
+\boxed{\frac{k}{m}\le
+\min\left(1,\frac{1+c}{1+\cos(4\pi\delta)}\right).}
+\]
+
+This bound is nontrivial only when \(\cos(4\pi\delta)>c\). At
+\(\delta=0\) it reduces to the exact occupancy theorem. A finite
+numerical evaluation of this formula inherits the quality of the
+supplied \(c\) and its arithmetic; it is not itself an interval
+certificate.
+
+There are also useful dispersion identities. For every unit complex
+number \(z\),
+
+\[
+\frac1m\sum_j|w_j-z|^2
+=2-\frac2m\operatorname{Re}(\overline z S_2)
+\ge2(1-c).
+\]
+
+Moreover,
+
+\[
+\sum_{j,k}|w_j-w_k|^2
+=2m^2-2|S_2|^2
+\ge2(1-c^2)m^2.
+\]
+
+If a finite bound with \(c=8/9\) were supplied, these right sides would
+be \(2/9\) and \(34m^2/81\), respectively. For the source's asymptotic
+statement the remainder must be retained. These results describe average
+spread of unit phases, not individual locations.
+
+\subsection{4. Why cancellation does not select a
+tooth}\label{why-cancellation-does-not-select-a-tooth}
+
+A completely cancelled second harmonic still allows a rigid pattern.
+Take equal multiplicities at
+
+\[
+\nu=0,\;\tfrac14,\;\tfrac12,\;\tfrac34.
+\]
+
+Then
+
+\[
+\frac1m\sum_j e^{-4\pi i\nu_j}=0,
+\qquad
+\frac1m\sum_j e^{-8\pi i\nu_j}=1.
+\]
+
+The second harmonic vanishes while the fourth is fully aligned. Nor can
+the second harmonic confine an individual point: for every real \(a\),
+
+\[
+e^{-4\pi ia}+e^{-4\pi i(a+1/4)}=0.
+\]
+
+Any chosen phase can be included in an exactly cancelling pair. Also,
+replacing any \(\nu_j\) by \(\nu_j+r_j/2\), with integer \(r_j\), leaves
+its second-harmonic contribution unchanged. The statistic loses absolute
+position information.
+
+These synthetic phase examples establish a precise limitation of an
+inference from the moment inequality alone. They do not establish a
+general impossibility theorem for spectral approaches to factoring;
+additional arithmetic structure could change the available information.
+
+\subsection{5. Twists and short
+intervals}\label{twists-and-short-intervals}
+
+The abstract separately claims a bound \(15/16+o(1)\) for the normalized
+twisted sum
+
+\[
+S_{2,x}(T)=\sum_{0<\gamma_j\le T}
+\exp\!\left(i\gamma_j\log x-4i\vartheta(\gamma_j)\right),
+\]
+
+uniformly when \(x\) lies in a fixed compact subset of \((0,\infty)\). A
+finite bound \(|S_{2,x}|\le cm\) yields the same unit-phase occupancy
+lemma. For \(c=15/16\), the corresponding constant is 31/32. This
+concerns alignment of the twisted phases, not automatically the original
+half-spacing lattice.
+
+A family \(x=N\to\infty\) is not contained in one fixed compact subset.
+For one fixed \(N\), the singleton \(\{N\}\) is compact, but unspecified
+constants and thresholds may depend on it. That observation provides no
+input-uniform computational complexity guarantee. Even choices that keep
+\(x\) in a fixed compact set still require a proved connection to the
+factors and an effective remainder.
+
+The screenshot also mentions a short-interval version for \((T,T+H]\)
+with \(H\ge T^{1/2+\delta}\). Its exact formulation, range of
+parameters, and remainder cannot be reconstructed from the abstract.
+This module does not use it as a finite exclusion rule.
+
+\subsection{6. Connection to the existing
+suite}\label{connection-to-the-existing-suite}
+
+The \href{../../papers/spectral-cancellation/paper.md}{existing
+spectral-cancellation note} studies finite modular collision and prefix
+sums. The
+\href{../../code/signed-midpoints/first-harmonic/ordinary_zeta.py}{ordinary-zeta
+experiment} instead evaluates a smoothed coefficient of
+\(\zeta''/\zeta\) on the small inputs 35 and 143. Those objects are
+different from the source's second harmonic \(\chi(\rho)^2\).
+
+For example, an exact Dirichlet-series calculation in
+\(\operatorname{Re}s>1\) gives, for distinct primes \(p,q\),
+
+\[
+[N^{-s}]\,\frac{\zeta''(s)}{\zeta(s)}
+=(\log(pq))^2-(\log p)^2-(\log q)^2
+=2\log p\log q.
+\]
+
+The equality follows by multiplying the absolutely convergent series for
+\(\zeta''\) and \(1/\zeta\): at \(pq\) the divisor terms have Mobius
+coefficients \(1,-1,-1,1\), and the last logarithm is zero. The notation
+denotes the Dirichlet coefficient at \(N=pq\). It explains why an
+accurately extracted coefficient would contain factor information. It
+does not make extraction inexpensive. At the existing program defaults,
+tau is 12N, the maximum height is 96N, and the mesh step is 0.20, giving
+approximately 480N positive-grid samples. Even its sample count is
+exponential in the bit length of N; the inner zeta evaluations add
+further work.
+
+A usable connection from the new bound to either existing approach must
+prove how the specific observable and its errors transfer. Merely
+calling all of these expressions harmonic does not establish that
+connection. The present module records diagnostics separately and does
+not register its coefficient as an exact solver answer or a certified
+candidate exclusion.
+
+A constructive factor-recovery result would need four ingredients:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  An explicitly defined observable depending on \(N\), computable
+  without the unknown factors or equivalent advice.
+\item
+  A theorem connecting that observable to a factor, a sufficiently
+  narrow interval, or a decisive comparison.
+\item
+  A uniform finite error bound, including truncation and numerical
+  errors.
+\item
+  A total resource bound including zero generation, precision, setup,
+  and decoding.
+\end{enumerate}
+
+An estimate of the integer \(p+q\) with certified absolute error below
+\(1/2\) illustrates the required precision: it would identify that
+integer by rounding, and its defining quadratic would then determine the
+factors. The screenshot gives no such estimator or accuracy guarantee.
+This is a missing constructive connection, not a proved lower bound on
+factoring complexity.
+
+\subsection{7. Reproducible bounded
+checks}\label{reproducible-bounded-checks}
+
+The Python diagnostic computes the first 64 zeta zeros at 40 and 70
+decimal digits, then measures the normalized second harmonic and twists
+at \(x=1/2,1,2\). Computation uses mpmath's documented zero and phase
+functions {[}2{]}. Repetition at higher precision measures numerical
+stability; it does not provide interval enclosures, certify completeness
+of a zero list, verify RH/GRH, or prove the source's asymptotic bound.
+
+The synthetic verifier checks the sharp 8/9 and 15/16 examples,
+quarter-lattice aliasing, and a bounded exhaustive family of
+eighth-lattice phase multisets. The occupancy comparisons in that
+enumeration use integer arithmetic and squared magnitudes, rather than
+floating point approximations. These are regression checks for the
+finite lemma and implementations; the general conclusion is established
+by the proof in Section 2.
+
+Run from this directory:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python3} \AttributeTok{{-}m}\NormalTok{ pip install }\AttributeTok{{-}r}\NormalTok{ requirements.txt}
+\ExtensionTok{python3}\NormalTok{ verify.py}
+\ExtensionTok{python3}\NormalTok{ diagnostic.py}
+\end{Highlighting}
+\end{Shaded}
+
+The document exports can be rebuilt with \texttt{python3\ build.py},
+using Pandoc and a working pdfLaTeX installation. The saved JSON reports
+record the exact command parameters, versions, measured values,
+precision comparisons, and timing scope. Numerical values are
+descriptive observations, never a finite-height pass/fail test against
+the source's unspecified \(o(1)\). No RSA factor-recovery trial is
+represented by these phase checks.
+
+\subsubsection{Recorded observations}\label{recorded-observations}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4286}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5714}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Statistic on the first 64 computed zeros
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Normalized modulus at 70 decimal digits
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Second harmonic, x = 1 & 0.0940862080846576790 \\
+Fixed twist, x = 1/2 & 0.1012846614071554251 \\
+Fixed twist, x = 2 & 0.0516352396194283144 \\
+\end{longtable}
+
+The largest absolute coefficient difference between 40- and 70-digit
+runs was approximately 1.103e-39; the maximum ordinate difference was
+approximately 4.597e-38. These values measure precision repeatability,
+not a certified error radius. The exact verifier checked 43,757
+eighth-lattice compositions, 262,542 rational-bound hypotheses, 1,680
+rational antipodal identities, both sharpness constructions, and 43
+invalid inputs. All applicable finite occupancy conclusions and
+implementation checks passed.
+
+\subsection{8. Cost accounting}\label{cost-accounting}
+
+Use the project's ledger
+\((T_{\mathrm{build}},T_{\mathrm{setup}},T_{\mathrm{online}},T_{\mathrm{verify}},S_{\mathrm{index}},S_{\mathrm{peak}})\).
+For this module, generating the zero list is the build cost; evaluating
+phase data is setup; summing a selected fixed twist is online work. The
+repeat at higher precision and exact synthetic checks belong to
+verification. This implementation uses no persistent lookup index and
+regenerates zeros on every run. Saved zero values are experimental
+output, not a reused index. Temporary zero and phase lists are included
+in process peak memory, whose measurement scope is stated.
+
+The recorded run used Python 3.12.16 and mpmath 1.3.0. Times are
+wall-clock seconds in the execution environment and are descriptive
+single-run measurements.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Ledger entry
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Measured value and scope
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Build & 2.582533 s to generate 64 zeros at 40 digits \\
+Setup & 0.005410 s for phase values \\
+Online & 0.002692 s for all three fixed-twist sums \\
+Verification & 3.015374 s for the complete 70-digit rerun plus
+comparison \\
+First answer & 2.590927 s, including build, setup, and all three sums \\
+Persistent lookup index & 0 bytes; no saved index is read \\
+Peak memory & 17,506,304 bytes of whole-process RSS, including
+interpreter \\
+Separate finite checks & 0.250974 s; not included in the
+precision-repeat cost \\
+\end{longtable}
+
+Sharing the first run's zeros and phases among the three fixed twists
+amortizes build plus setup to about 0.862648 s per twist, before online
+work. The complete two-precision diagnostic took 5.606607 s. These are
+costs of small spectral diagnostics, not RSA factoring times.
+
+A single direct phase sum over \(m\) stored terms requires \(O(m)\)
+high-precision operations. Evaluating \(r\) fixed twists directly takes
+\(O(rm)\) such operations, plus the cost of logarithms and exponentials.
+These operation counts are not unit-cost bit-complexity bounds.
+Precision, zero generation, and any increased height are charged
+separately. Reusing a zero list can amortize its build cost, but the
+first answer must include that cost. The supplied theorem provides no
+algorithmic bound relating the required zero count or precision to
+\(\log N\).
+
+\subsection{Follow-up research and mathematical
+transfer}\label{follow-up-research-and-mathematical-transfer}
+
+\href{literature/README.md}{Preprint comparison and parameter audit}
+reviews the primary papers and their finite applicability.
+\href{transfer/README.md}{Coefficient transfer derivations} gives proofs
+of the positivity, residue, conditioning, and Gaussian-response
+identities.
+
+The \href{enclosure/README.md}{total smoothing-bias proof},
+\href{enclosure/quadrature.md}{finite quadrature theorem}, and
+\href{enclosure/integer_schedule.md}{explicit integer parameter
+schedule} give a complete analytic error budget. Numerical use requires
+certified evaluation errors. Both inverse-square-root and inverse-linear
+coefficient tolerances have direct grids of \(\Theta(N(\log N)^2)\)
+nodes. A sufficient coefficient accuracy for every distinct-prime
+semiprime is now proved: error below \(1/N\), followed by projection
+into the physical coefficient interval, gives factor-sum error below
+\(1/4\). A fast evaluator remains unresolved.
+
+The \href{compression/README.md}{filter-compression theorem} gives sharp
+one-frequency bounds and exact signed extremizers, with a separate
+worst-case error-amplification identity. The
+\href{literature/acceleration.md}{acceleration literature review}
+distinguishes reusable zeta evaluation, smoothed prime counting, and
+model-specific superresolution. The \href{audit/README.md}{suite audit}
+identifies which existing interfaces still assume the costly
+measurement. All eight follow-up notes are included in the HTML and PDF
+exports.
+
+\href{compression/verify_filters.py}{Exact filter certificates} ·
+\href{compression/results.json}{Recorded filter checks}
+
+\href{enclosure/verify_bounds.py}{Exact parameter-budget checks} ·
+\href{enclosure/bounds_results.json}{Recorded budget checks}
+
+\href{literature/parameter_gate.py}{Exact parameter audit} ·
+\href{literature/parameter_gate.json}{Audit results} ·
+\href{transfer/transfer_checks.py}{Transfer checks} ·
+\href{transfer/results.json}{Transfer results}
+
+\subsection{9. Recent Preprints and a Finite Parameter
+Audit}\label{recent-preprints-and-a-finite-parameter-audit}
+
+This review separates published mathematical claims from the finite
+arithmetic reproduced here. Four related papers clarify the available
+analytic and algorithmic ingredients. None of the sources reviewed
+supplies a verified RSA-280 factorization. Our concrete new check
+concerns a necessary parameter guard in KeyBreak's December 2 schedule:
+the prescribed values fail that guard at every audited bit length,
+including 928 bits. This restricts the applicability of that particular
+schedule without refuting its asymptotic theorem.
+
+\href{literature/parameter_gate.py}{Exact audit program} ·
+\href{literature/parameter_gate.json}{Recorded arithmetic} ·
+\href{transfer/README.md}{Coefficient-transfer analysis}
+
+\subsubsection{1. Four related papers}\label{four-related-papers}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Paper and version
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Mathematical object or claimed bound
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidence and qualification
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Durkan, Hughes, and Pearce-Crump, arXiv:2601.18025v1, January 25, 2026 &
+Uniform asymptotics for a first-harmonic zero sum & Theorem 5 has three
+parameter regimes and transition errors; its statement does not assume
+RH \\
+Cogentic, November 25, 2026 & Unconditional expected time
+\(L_N[1/3,105]\), workspace \(L_N[1/3,40]\) & Preprint claim; the
+official README promises a companion Lean release \\
+Sulmone, Hexagon 2611.01427v1, November 30, 2026 & Conditional expected
+time \(L_N[1/3,1.9431417]\) & RH, Dirichlet GRH, corrected KeyBreak
+estimates, and supporting analytic inputs; complete proof and cost
+transfer not replayed here \\
+KeyBreak, Part III, December 2, 2026 & Conditional expected coefficient
+\(1.943136523798923759\) & Dirichlet GRH, including RH; the published
+finite schedule is audited below \\
+\end{longtable}
+
+\paragraph{First-harmonic information}\label{first-harmonic-information}
+
+\href{https://arxiv.org/html/2601.18025v1}{Generalisations of the
+Landau--Gonek Theorem and Applications to Mean Values of Zeta}, by
+Benjamin Durkan, Christopher Hughes, and Andrew Pearce-Crump, studies
+
+\[
+S(X,T)=\sum_{T<\gamma\le2T}\chi(\rho)X^\rho.
+\]
+
+Theorem 5 is uniform for \(X\ge1\) and \(T>1\). Its three regimes meet
+at \(X=T/(2\pi)\) and \(X=T/\pi\); the displayed transition errors can
+match the main terms there. The formulas involve arithmetic sums
+weighted by the von Mangoldt function. This supplies useful analytic
+structure, but it concerns a different observable from the screenshot's
+\(\chi(\rho)^2\) sum and the residue weights of \(\zeta''/\zeta\). No
+inexpensive coefficient evaluator follows merely by identifying all
+three as harmonic expressions.
+
+\paragraph{Unconditional versus conditional factoring
+claims}\label{unconditional-versus-conditional-factoring-claims}
+
+The
+\href{https://github.com/google-research/google-research/blob/master/cogentic_research_papers/integer_factorization/README.md}{official
+Cogentic README} and
+\href{https://github.com/google-research/google-research/blob/master/cogentic_research_papers/integer_factorization/paper.pdf}{paper}
+claim a uniform, zero-error classical algorithm with effectively
+computable constants and certified complete factorizations. The README
+describes a complete Mathlib-only Lean formalization but places its
+release in a future companion submission. The inspected directory
+contained the README and PDF; an official released full formalization
+was not located. This review therefore does not claim to have replayed
+its proof. An asymptotic coefficient of 105 does not supply a measured
+runtime at 928 bits.
+
+The \href{https://hexagonmath.org/2611.01427v1}{Sulmone preprint and
+provenance} distinguish AI-reviewed paper arguments, Lean-checked finite
+ledgers, and conditional analytic formalization. Supporting inputs
+include the claimed Cureton--Thorner Dedekind-zeta zero-free strip and
+an RH-based smooth-number theorem. Formal ledgers do not verify the
+whole analytic chain. This review has not replayed the complete proof or
+cost transfer. No human referee review or cryptographic-size timing
+comparison is reported.
+
+The
+\href{https://github.com/ai4crypt/factoring/blob/main/factoring_multilevel_1.9431.pdf}{KeyBreak
+Part III PDF}, titled \emph{Provable Integer Factorization via
+Multilevel Descent III}, claims proper-divisor recovery in Theorem 1.1;
+Appendix H.2 extends the leading coefficient to complete factorization.
+It inherits the November 29 Part II sampler, descent estimates, and
+square certificate. Its number-field probes cite effective Chebotarev
+and Stark's odd-degree argument. These dependencies must be checked on
+their own terms. The abbreviated 1.9431365 rounds downward: use the
+exact endpoint or 1.9431366 for a shortened upper bound.
+
+\subsubsection{2. Exact audit of the published
+schedule}\label{exact-audit-of-the-published-schedule}
+
+Appendix A.1--A.2, printed page 18, specifies the following decimal
+rationals exactly:
+
+\[
+\begin{aligned}
+A&=0.8505916474054201826709022,\\
+\delta&=1.0145263710679177180882196,\\
+\kappa&=0.6035533905932737622004222,\\
+R&=10^{24},\qquad m=2^{72}.
+\end{aligned}
+\]
+
+The powers were checked visually in the PDF; plain text extraction can
+lose their superscripts. The mesh size is fixed before the asymptotic
+limit. It is not a measured operation count.
+
+For input bit length \(n\), put \(m_b=\operatorname{bitlength}(n)\). The
+paper chooses the least odd \(d\ge3\) satisfying \(d^3m_b\ge\delta^3n\),
+then defines
+
+\[
+\begin{aligned}
+t&=dm_b,& k_0&=\lceil\kappa d\rceil,\\
+e_A&=\lceil At/\delta\rceil,&e_R&=\lceil Rt/\delta\rceil,\\
+e_0&=\left\lfloor\frac{n-5}{2k_0}\right\rfloor-1.
+\end{aligned}
+\]
+
+Before constructing the descent levels, the finite program checks
+
+\[
+\boxed{e_0>e_R\ge e_A\ge1.}
+\]
+
+The
+\href{https://mysterytwister.org/media/challenges/pdf/mtc3-rsa-11-en.pdf}{primary
+RSA-280 challenge document}, printed page 3, supplies the 280-digit
+integer. Its exact integer bit length is 928; that bit length is an
+arithmetic deduction, not a quoted statement from the document. Our
+standard-library Python audit uses \texttt{Fraction} throughout, checks
+each rounding inequality and the minimal odd degree, and reproduces
+independently reviewed values:
+
+\begin{longtable}[]{@{}lr@{}}
+\toprule\noalign{}
+Quantity & Exact value \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(n\) & 928 \\
+\(m_b,d,t,k_0\) & 10, 5, 50, 4 \\
+\(e_A\) & 42 \\
+\(e_0\) & 114 \\
+\(e_R\) & 49,284,081,149,481,266,337,878,756 \\
+Required \(e_0>e_R\) & False \\
+\end{longtable}
+
+The same guard fails at all eight fixed audit lengths: 128, 256, 512,
+928, 1024, 2048, 4096, and 8192. Every rounding check passes. The audit
+accepts no target modulus and performs no factor search. Large integers
+in its JSON are decimal strings to prevent rounding by consumers using
+binary64 numbers.
+
+The conclusion is specific: this parameter witness cannot proceed to
+construct its descent levels under its stated guard at those sizes.
+Appendix A.5, page 21, provides for a deterministic backup and
+small-input trial division; pages 11 and 38 discuss interleaving trial
+division to ensure termination. A finite fallback is compatible with an
+asymptotic claim. This audit neither invalidates that claim nor excludes
+another schedule, and it gives no runtime estimate for either.
+
+To reproduce the arithmetic, run \texttt{python3\ parameter\_gate.py}
+from the \texttt{literature/} subdirectory of this research module. The
+\href{literature/parameter_gate.json}{JSON report} pins the source PDF
+by Git blob SHA-1 and SHA-256. A later directory check also confirmed
+that PDF blob at
+\href{https://github.com/ai4crypt/factoring/tree/989ffd080926a99a8202f0a30639a2e9068b67d1}{repository
+commit 989ffd0}; its bytes are unchanged.
+
+\subsubsection{3. Provenance and what remains
+missing}\label{provenance-and-what-remains-missing}
+
+The original second-harmonic screenshot remains a separate source. A
+\href{https://github.com/eliottcassidy2000/math/blob/c3f3ea98f89291a3e2d3d3970cb346ac2a78ad0e/05-knowledge/results/zeta_second_harmonic_tournament_moment_20261206/README.md}{pinned
+external note} cites an exact-title, 27-page December 2026 manuscript,
+but the original PDF is absent from that repository. The reference is
+pinned to commit \texttt{c3f3ea98f89291a3e2d3d3970cb346ac2a78ad0e} and
+README blob \texttt{9ada3f6f42543e3d2a6a16667e1f17389df7e1b1}, matching
+the \href{source.json}{source record}. This is a secondary provenance
+lead. The manuscript's author, primary publication date, venue, version,
+and full proof remain unverified. The first-harmonic paper is relevant
+background; it does not establish the screenshot's claimed \(8/9\)
+bound. This note's byline does not attribute that manuscript to Dom the
+Developer.
+
+The nearby factoring coefficients remain on the \(L[1/3,c]\) scale,
+above the conventional heuristic GNFS coefficient
+\((64/9)^{1/3}\approx1.9230\). Smaller constants within these claimed
+guarantees do not establish polynomial time or a finite practical
+speedup. The \href{transfer/README.md}{transfer note} identifies the
+actual additional weights, precision, and resolution obligations for the
+suite's coefficient approach.
+
+\subsubsection{Paths forward}\label{paths-forward}
+
+Obtain and inspect the complete second-harmonic source. Replay available
+formal proofs at their actual theorem boundaries, preserving unproved
+premises. Derive an effective bound for the weighted observable used by
+a proposed recovery method, then establish finite parameters and total
+evaluation cost. Any new parameter schedule needs its own justification.
+Numerical correlation, exact ledger arithmetic, analytic proof, and
+recovered factors should remain separately reported outcomes.
+
+\subsection{10. From Zeta Phase Bounds to Coefficient
+Extraction}\label{from-zeta-phase-bounds-to-coefficient-extraction}
+
+This note identifies the analytic weights, precision, and frequency
+resolution needed to connect a second-harmonic bound to the suite's
+ordinary-zeta coefficient experiment. The identities below have
+elementary written derivations. The accompanying checks use exact finite
+algebra and approximate numerical observations; they do not constitute a
+Lean proof, interval certification, or factor recovery.
+
+\href{transfer/transfer_checks.py}{Validation program} ·
+\href{transfer/results.json}{Recorded results} · \href{.}{Parent
+research module}
+
+\subsubsection{1. The coefficient and its
+positivity}\label{the-coefficient-and-its-positivity}
+
+For a real number \(\sigma>1\), absolute convergence gives
+
+\[
+F(s)=\frac{\zeta''(s)}{\zeta(s)}
+=\sum_{n\ge1}a(n)n^{-s},
+\qquad
+a(n)=\sum_{d\mid n}\mu(d)\log^2(n/d).
+\]
+
+Here \(\mu\) is the Mobius function. A second expression follows from
+
+\[
+\frac{\zeta''}{\zeta}
+=\left(\frac{\zeta'}{\zeta}\right)'
++\left(\frac{\zeta'}{\zeta}\right)^2.
+\]
+
+Using \(-\zeta'/\zeta=\sum\Lambda(n)n^{-s}\), where \(\Lambda\) is the
+von Mangoldt function, yields
+
+\[
+\boxed{a(n)=\Lambda(n)\log n+\sum_{uv=n}\Lambda(u)\Lambda(v)\ge0.}
+\]
+
+The inequality concerns every coefficient, including coefficients that
+vanish. For distinct primes \(p,q\) and \(N=pq\), only the two ordered
+prime pairs contribute to the convolution, so
+
+\[
+a(N)=2\log p\log q.
+\]
+
+For a prime square, the same coefficient identity instead gives
+\(a(p^2)=3(\log p)^2\). The distinct-prime formula above must not be
+extended to that case. This coefficient contains factor information. Its
+identity does not supply an inexpensive procedure for extracting it.
+
+\subsubsection{2. The additional weight at a zeta
+zero}\label{the-additional-weight-at-a-zeta-zero}
+
+Write Hardy's real-valued function as
+
+\[
+Z_{\mathrm H}(t)=e^{i\vartheta(t)}\zeta(1/2+it).
+\]
+
+The notation and phase convention are standard {[}T1{]}. Suppose
+\(\rho=1/2+i\gamma\) is a \textbf{simple} zero. Differentiation along
+the critical line uses \(d/ds=-i\,d/dt\). Since
+\(Z_{\mathrm H}(\gamma)=0\),
+
+\[
+\zeta'(\rho)=-i e^{-i\vartheta(\gamma)}Z_{\mathrm H}'(\gamma),
+\]
+
+\[
+\zeta''(\rho)=e^{-i\vartheta(\gamma)}
+\bigl(2i\vartheta'(\gamma)Z_{\mathrm H}'(\gamma)
+-Z_{\mathrm H}''(\gamma)\bigr).
+\]
+
+Consequently,
+
+\[
+\boxed{
+\operatorname{Res}_{s=\rho}F(s)
+=\frac{\zeta''(\rho)}{\zeta'(\rho)}
+=-2\vartheta'(\gamma)
+-i\frac{Z_{\mathrm H}''(\gamma)}{Z_{\mathrm H}'(\gamma)}.
+}
+\]
+
+The real part is determined by the ordinary phase derivative. The
+imaginary part contains an additional derivative-amplitude ratio. A
+bound on sums of \(\chi(\rho)^2=e^{-4i\vartheta(\gamma)}\) does not, by
+itself, bound this ratio or the differently weighted sums arising from
+coefficient extraction. This specifies an analytic quantity that a
+proposed transfer theorem must control.
+
+Simplicity is a real qualification. If \(\zeta(s)=(s-\rho)^m h(s)\),
+with \(h(\rho)\ne0\), then
+
+\[
+F(s)=\frac{m(m-1)}{(s-\rho)^2}
++\frac{2m}{s-\rho}\frac{h'(s)}{h(s)}
++\frac{h''(s)}{h(s)}.
+\]
+
+Multiple zeros can introduce double poles. A contour argument must
+handle those terms or explicitly assume simplicity; a numerically
+nonzero derivative is not a general simplicity theorem.
+
+\subsubsection{3. Coefficient precision needed for the factor
+sum}\label{coefficient-precision-needed-for-the-factor-sum}
+
+For distinct primes \(p>q\), define
+
+\[
+L=\log N,\qquad a=2\log p\log q,
+\qquad d=\log(p/q)=\sqrt{L^2-2a}.
+\]
+
+The factor sum is the explicit function
+
+\[
+S(a)=p+q=2\sqrt N\cosh\!\left(\frac{\sqrt{L^2-2a}}2\right).
+\]
+
+We regard \(S\) as a real function on the domain \(a\le L^2/2\).
+Differentiating gives
+
+\[
+|S'(a)|=\sqrt N\frac{\sinh(d/2)}{d}\ge\frac{\sqrt N}{2},
+\]
+
+with the continuous limiting value at \(d=0\). Here \(d=0\) is only an
+endpoint of the real conditioning model; it is not the actual
+prime-square Dirichlet coefficient. The inequality follows from
+\(\sinh x\ge x\). If both \(a\) and an estimate \(\widehat a\) are in
+the real domain, the mean-value theorem therefore implies
+
+\[
+|S(\widehat a)-S(a)|\ge
+\frac{\sqrt N}{2}|\widehat a-a|.
+\]
+
+For this reconstruction route to have sum error below \(1/2\), its
+actual coefficient error must satisfy
+
+\[
+\boxed{|\widehat a-a|<N^{-1/2}.}
+\]
+
+A sufficient bound is available under a ratio promise. Let
+\(D=\log R>0\), and require both \(a\) and \(\widehat a\) to lie in the
+ratio domain \([(L^2-D^2)/2,L^2/2]\). Their joining interval then
+corresponds to \(0\le d\le D\). The function \(\sinh(d/2)/d\) is
+increasing, because \(x\cosh x-\sinh x\) has nonnegative derivative for
+\(x\ge0\). Thus
+
+\[
+|S(\widehat a)-S(a)|\le
+\sqrt N\frac{\sinh(D/2)}{D}|\widehat a-a|.
+\]
+
+It suffices to establish
+
+\[
+|\widehat a-a|<\frac{D}{2\sqrt N\sinh(D/2)}.
+\]
+
+The function \(S\) is decreasing. Therefore a certified coefficient
+enclosure \(a\in[a_-,a_+]\), with \(a_-\le a_+\le L^2/2\), has the
+monotone image
+
+\[
+S(a)\in[S(a_+),S(a_-)].
+\]
+
+Using this enclosure numerically requires certified evaluation with
+outward rounding at both endpoints. Agreement between two working
+precisions alone does not certify that interval. To apply the
+ratio-dependent error bound to the whole enclosure, both endpoints must
+also lie in its stated ratio domain.
+
+The domain condition must be checked when using this bound. Accuracy on
+the scale \(N^{-1/2}\) requires only \(O(\log N)\) precision bits.
+Precision alone is therefore not an exponential barrier. The unresolved
+resource question is how to evaluate the coefficient to that accuracy,
+including truncation and numerical errors.
+
+\subsubsection{4. Exact Gaussian smoothing and adjacent-frequency
+resolution}\label{exact-gaussian-smoothing-and-adjacent-frequency-resolution}
+
+Consider the ideal Gaussian integral, before finite truncation or
+quadrature:
+
+\[
+G_{\tau,\sigma}(N)=
+\frac{N^\sigma}{\sqrt{2\pi}\tau}
+\int_{-\infty}^{\infty}F(\sigma+it)e^{it\log N}
+e^{-t^2/(2\tau^2)}\,dt,
+\qquad \sigma>1.
+\]
+
+Absolute convergence permits interchange of the series and integral. The
+Gaussian Fourier transform gives
+
+\[
+\boxed{
+G_{\tau,\sigma}(N)=\sum_{n\ge1}a(n)
+\left(\frac Nn\right)^\sigma
+\exp\!\left(-\frac{\tau^2}{2}\log^2\frac Nn\right).
+}
+\]
+
+The target term is \(a(N)\), and every other term is nonnegative. Hence
+the ideal smoothing bias satisfies \(G_{\tau,\sigma}(N)-a(N)\ge0\).
+Rewriting the integral through zeros does not remove this positive
+coefficient leakage.
+
+Let \(\delta_N=\log(1+1/N)\). The adjacent Gaussian frequency response,
+excluding its coefficient and the prefactor \((N/(N+1))^\sigma\), is
+\(e^{-\tau^2\delta_N^2/2}\). Requiring this response to be at most
+\(0<\varepsilon<1\) is equivalent to
+
+\[
+\boxed{
+\tau\ge\frac{\sqrt{2\log(1/\varepsilon)}}{\log(1+1/N)}
+\ge N\sqrt{2\log(1/\varepsilon)}.
+}
+\]
+
+The last inequality uses \(\log(1+1/N)\le1/N\). With fixed \(\tau=12N\),
+the adjacent response tends to
+
+\[
+e^{-72}=5.3801861600211384\times10^{-32}.
+\]
+
+This is a resolution statement for the specified direct kernel. It is
+not a lower bound for factoring or every possible coefficient extractor.
+In particular, no assertion is made that \(a(N+1)>0\) for an RSA
+challenge. Actual arithmetic sparsity can matter. When that coefficient
+is positive, its displayed term gives a positive lower contribution to
+the smoothing bias; otherwise it contributes zero. Truncation,
+quadrature, and evaluation errors remain separate obligations.
+
+\subsubsection{5. Bounded validation}\label{bounded-validation}
+
+The program accepts no target modulus. It uses fixed cases and separates
+exact from approximate evidence.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Check
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Recorded result
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Formal coefficient polynomials for every n from 1 through 128 & All 128
+identities matched; 113 were nonzero; all coefficients were
+nonnegative \\
+Residue identity at the first four computed zeros & Passed at 40 and 70
+decimal digits \\
+Largest residue change between precision runs & Approximately
+4.7050e-40 \\
+Five supplied tiny prime pairs & Ten perturbations, five interval
+checks, and five necessary-threshold checks passed \\
+Synthetic Gaussian cases & Seven exponents checked, using log1p(1/N) \\
+\end{longtable}
+
+The supplied pairs are \((7,5),(17,11),(101,97),(17,3),(3,2)\). The
+exact coefficient comparison independently uses a Mobius divisor
+recurrence and a Mangoldt prime-power table. Numerical repetition
+measures stability and provides no interval certificate.
+
+For synthetic \(N=2^b\), with \(b=8,16,32,64,128,512,1024\), fixed
+\(\tau/N=12\) meets the response target \(\varepsilon=N^{-1/2}\) in the
+first five cases. At exponents 512 and 1024 the required ratios are
+approximately 18.83856 and 26.64175. These are synthetic frequency
+responses, not factorization trials; \(b\) denotes the exponent, not the
+bit length of \(2^b\).
+
+The complete validation took 0.570939 seconds in the recorded
+environment. Fresh zero generation is included in each precision run.
+The first residue run took 0.207517 seconds; the independent repeat and
+comparison took 0.357554 seconds. Whole-process peak RSS was 17,264,640
+bytes, with no persistent lookup index.
+
+\subsubsection{Reproduction and remaining
+obligation}\label{reproduction-and-remaining-obligation}
+
+From the repository root, with this module's mpmath 1.3.0 dependency
+installed:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python3}\NormalTok{ problems/rsa/experiments/zeta{-}second{-}harmonic/transfer/transfer\_checks.py}
+\end{Highlighting}
+\end{Shaded}
+
+The optional \texttt{-\/-output} argument selects the results path. The
+remaining research target is a proved estimate for the actual weighted
+observable, with an effective finite error and complete evaluation cost.
+The present identities specify that target without establishing a fast
+evaluator.
+
+\subsubsection{References}\label{references}
+
+{[}T1{]} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/25.10}{Section 25.10: Zeros} and
+\href{https://dlmf.nist.gov/25.4}{Section 25.4: Reflection Formulas}.
+Standard Hardy-function, phase, and functional-equation background.
+
+{[}T2{]}
+\href{https://mpmath.org/doc/current/functions/zeta.html}{mpmath
+zeta-function documentation}. Numerical implementation reference. The
+elementary derivations and their restricted scope are given above.
+
+\subsection{11. Effective Bounds for the Total Gaussian Smoothing
+Bias}\label{effective-bounds-for-the-total-gaussian-smoothing-bias}
+
+This note gives explicit upper bounds for the complete smoothing bias in
+an ordinary-zeta coefficient observable. The bounds include all unwanted
+Dirichlet coefficients, not only the adjacent frequency. The arguments
+use absolutely convergent series in the half-plane \(\Re s>1\); they
+require neither RH nor a simplicity assumption about zeta zeros.
+
+The status is \textbf{written mathematical proof}. No novelty or
+fast-factoring claim is made. Bounding the bias of an ideal integral
+does not provide an inexpensive method for evaluating that integral.
+Finite-height truncation, quadrature, and numerical evaluation errors
+are separate questions.
+
+\href{.}{Parent research module} · \href{transfer/README.md}{Coefficient
+identities and conditioning}
+
+\subsubsection{1. Coefficient support and a universal
+majorant}\label{coefficient-support-and-a-universal-majorant}
+
+For \(\Re s>1\), define
+
+\[
+F(s)=\frac{\zeta''(s)}{\zeta(s)}
+=\sum_{n\ge1}a(n)n^{-s}.
+\]
+
+The two absolutely convergent Dirichlet-series identities
+
+\[
+a(n)=\sum_{d\mid n}\mu(d)\log^2(n/d)
+\]
+
+and
+
+\[
+a(n)=\Lambda(n)\log n+
+\sum_{uv=n}\Lambda(u)\Lambda(v)
+\]
+
+follow by multiplying the series for \(\zeta''\) and \(1/\zeta\), and by
+differentiating \(\zeta'/\zeta\), respectively. Here \(\mu\) is the
+Mobius function and \(\Lambda\) the von Mangoldt function. The second
+identity proves \(a(n)\ge0\).
+
+It also gives an exact classification. For primes \(p\ne q\) and
+positive integers \(k,\alpha,\beta\),
+
+\[
+\boxed{
+\begin{aligned}
+a(1)&=0,\\
+a(p^k)&=(2k-1)(\log p)^2,\\
+a(p^\alpha q^\beta)&=2\log p\log q,\\
+a(n)&=0\quad\text{if }n\text{ has at least three distinct prime divisors}.
+\end{aligned}
+}
+\]
+
+\textbf{Proof.} At a prime power, the first term is \(k(\log p)^2\),
+while the convolution contains \(k-1\) nonzero ordered decompositions.
+At a number with exactly two distinct prime divisors, the only nonzero
+convolution terms place one complete prime power on each side, in the
+two possible orders. Three distinct prime divisors cannot be distributed
+between two prime powers. This proves every case, including arbitrary
+exponents.
+
+A useful bound needs no factorization of \(n\). From
+\(F(s)\zeta(s)=\zeta''(s)\), coefficient comparison gives
+
+\[
+\log^2 n=\sum_{d\mid n}a(d).
+\]
+
+Every summand is nonnegative, so
+
+\[
+\boxed{0\le a(n)\le\log^2 n\quad(n\ge1).}
+\]
+
+In particular, the series defining \(F(\sigma)\) converges for every
+real \(\sigma>1\).
+
+\subsubsection{2. The ideal observable and a universal total-bias
+bound}\label{the-ideal-observable-and-a-universal-total-bias-bound}
+
+Let \(N\ge2\) be an integer, \(\sigma>1\) real, and \(\tau>0\). Define
+
+\[
+G_{\tau,\sigma}(N)=
+\frac{N^\sigma}{\sqrt{2\pi}\tau}
+\int_{-\infty}^{\infty}
+F(\sigma+it)e^{it\log N}e^{-t^2/(2\tau^2)}\,dt.
+\]
+
+Absolute convergence and the Gaussian Fourier transform imply
+
+\[
+G_{\tau,\sigma}(N)=
+\sum_{n\ge1}a(n)\left(\frac Nn\right)^\sigma
+\exp\!\left(-\frac{\tau^2}{2}\log^2\frac nN\right).
+\]
+
+Interchange is justified because the integral of the absolute series is
+at most \(\sqrt{2\pi}\tau F(\sigma)\). Thus the total smoothing bias is
+the nonnegative real quantity
+
+\[
+B_{\tau,\sigma}(N)=G_{\tau,\sigma}(N)-a(N)
+=\sum_{n\ne N}a(n)\left(\frac Nn\right)^\sigma
+ e^{-\tau^2\log^2(n/N)/2}.
+\]
+
+Set \(\delta_{N,r}=\log(1+r/N)\) for positive integers \(r\). Every
+integer \(n\ne N\) has \(|\log(n/N)|\ge\delta_{N,1}\): this is immediate
+above \(N\), while below \(N\) one uses \(-\log(1-x)\ge\log(1+x)\).
+Therefore
+
+\[
+\boxed{
+0\le B_{\tau,\sigma}(N)
+\le\bigl(N^\sigma F(\sigma)-a(N)\bigr)e^{-\tau^2\delta_{N,1}^2/2}
+\le N^\sigma F(\sigma)e^{-\tau^2\delta_{N,1}^2/2}.
+}
+\]
+
+This is an effective bound on the entire infinite sum. It does not
+assume that the adjacent coefficients are nonzero.
+
+\subsubsection{3. Separating finitely many nearby
+coefficients}\label{separating-finitely-many-nearby-coefficients}
+
+Fix an integer \(K\ge0\), and let
+
+\[
+\mathcal N_{N,K}=\{n\ge1:0<|n-N|\le K\}.
+\]
+
+Every remaining unwanted integer satisfies \(|n-N|\ge K+1\), hence its
+logarithmic gap is at least \(\delta_{N,K+1}\). Applying the coefficient
+majorant to the nearby terms and the preceding global bound to the rest
+proves
+
+\[
+\boxed{
+\begin{aligned}
+B_{\tau,\sigma}(N)\le{}&
+\sum_{n\in\mathcal N_{N,K}}
+\log^2 n\left(\frac Nn\right)^\sigma
+ e^{-\tau^2\log^2(n/N)/2}\\
+&+N^\sigma F(\sigma)e^{-\tau^2\delta_{N,K+1}^2/2}.
+\end{aligned}
+}
+\]
+
+The far-term majorant may include coefficients already treated nearby;
+that overcounting preserves the upper bound. This formula is valid for
+all \(N\ge2\), with nonexistent lower neighbors simply absent. For fixed
+\(K\), its finite part contains at most \(2K\) elementary expressions.
+Computing this error bound is distinct from computing the observable
+itself.
+
+\subsubsection{4. A fully explicit four-neighbor
+bound}\label{a-fully-explicit-four-neighbor-bound}
+
+Take \(\sigma=2\) and \(K=2\). We first obtain a rational constant for
+\(F(2)\).
+
+The function \(f(x)=(\log x)^2/x^2\) increases up to \(x=e\), decreases
+afterwards, and has maximum \(e^{-2}\). Since \(2<e<3\),
+
+\[
+f(2)+f(3)\le\int_2^3 f(x)\,dx+e^{-2},
+\qquad
+\sum_{n\ge4}f(n)\le\int_3^\infty f(x)\,dx.
+\]
+
+Together with \(f(1)=0\) and \(\int_1^\infty f(x)\,dx=2\), this gives
+
+\[
+\zeta''(2)\le2+e^{-2}<\frac94.
+\]
+
+Also \(\zeta(2)\ge1+1/4=5/4\). Consequently,
+
+\[
+\boxed{F(2)<\frac95.}
+\]
+
+For \(N\ge4\), each of the four neighbors satisfies \(N/2\le n\le2N\).
+Its prefactor is therefore bounded by \(4\log^2(2N)\), and its
+logarithmic gap is at least \(\delta_{N,1}\). We obtain the completely
+explicit inequality
+
+\[
+\boxed{
+B_{\tau,2}(N)\le
+16\log^2(2N)e^{-\tau^2\delta_{N,1}^2/2}
++\frac95N^2e^{-\tau^2\delta_{N,3}^2/2}.
+}
+\]
+
+Using the four individual terms from Section 3 is sharper; the displayed
+version is convenient for a simple closed-form guarantee.
+
+\subsubsection{5. Explicit sufficient scale for any requested
+error}\label{explicit-sufficient-scale-for-any-requested-error}
+
+For \(N\ge4\) and \(0<\varepsilon<1\), define
+
+\[
+\tau_*(N,\varepsilon)=
+\max\left\{
+\frac{\sqrt{2\log(32\log^2(2N)/\varepsilon)}}{\log(1+1/N)},
+\frac{\sqrt{2\log((18/5)N^2/\varepsilon)}}{\log(1+3/N)}
+\right\}.
+\]
+
+All radicands are positive under these hypotheses. Substitution shows
+that each term in the four-neighbor bound is at most \(\varepsilon/2\)
+whenever \(\tau\ge\tau_*\). Thus
+
+\[
+\boxed{\tau\ge\tau_*(N,\varepsilon)\quad\Longrightarrow\quad
+0\le G_{\tau,2}(N)-a(N)\le\varepsilon.}
+\]
+
+In particular, let \(\varepsilon=N^{-1/2}\). The two expressions in the
+maximum have asymptotic forms
+
+\[
+\begin{aligned}
+&(N+O(1))\sqrt{\log N+4\log\log(2N)+2\log32},\\
+&\left(\frac N3+O(1)\right)
+\sqrt{5\log N+2\log(18/5)}.
+\end{aligned}
+\]
+
+The first eventually dominates. This explicit construction therefore
+supplies
+
+\[
+\boxed{\tau_*(N,N^{-1/2})=(1+o(1))N\sqrt{\log N}.}
+\]
+
+This is a sufficient scale, not an optimality assertion. It controls the
+complete ideal smoothing bias without requiring the arithmetic support
+near \(N\) to be known. The scale still grows exponentially in the bit
+length of \(N\). No statement here bounds the cost of evaluating the
+integral at that scale, or covers finite-height truncation, quadrature,
+and numerical evaluation errors. Those errors must be certified
+separately before an enclosure for the coefficient can be used.
+
+\subsubsection{6. Sufficient accuracy for every distinct-prime
+semiprime}\label{sufficient-accuracy-for-every-distinct-prime-semiprime}
+
+Suppose \(N=pq\) with distinct primes \(p>q\ge2\), so \(N\ge6\). Put
+
+\[
+L=\log N,\qquad D=\log(N/4)>0,\qquad
+I=\left[2\log2\log(N/2),\frac{L^2}{2}\right].
+\]
+
+The true coefficient \(a=2\log p\log q\) lies in \(I\): indeed
+\(d=\log(p/q)\) satisfies \(0<d\le D\), and \(a=(L^2-d^2)/2\). The upper
+endpoint is the \(d=0\) endpoint of the real conditioning model; it does
+not replace the different prime-square coefficient from Section 1.
+
+On \(I\), define
+
+\[
+S(a)=2\sqrt N\cosh\!\left(\frac{\sqrt{L^2-2a}}2\right).
+\]
+
+At the true coefficient, \(S(a)=p+q\). The increasing function
+\(\sinh(d/2)/d\), with continuous value \(1/2\) at \(d=0\), gives
+
+\[
+\sup_{a\in I}|S'(a)|
+=\sqrt N\frac{\sinh(D/2)}{D}
+=\frac{N-4}{4\log(N/4)}
+\le\frac N4.
+\]
+
+The last step uses \(\log x\ge(x-1)/x\) at \(x=N/4>1\). Therefore the
+mean-value theorem applies uniformly to any two coefficient values in
+\(I\).
+
+For any real estimate \(\widehat a\), let
+\(\widetilde a=\Pi_I(\widehat a)\) be its projection onto \(I\). Since
+the true \(a\) is in \(I\), projection cannot increase the error:
+\(|\widetilde a-a|\le|\widehat a-a|\). Consequently,
+
+\[
+\boxed{
+|\widehat a-a|<\frac1N
+\quad\Longrightarrow\quad
+|S(\widetilde a)-(p+q)|
+\le\frac N4|\widetilde a-a|<\frac14.
+}
+\]
+
+This sufficient accuracy needs no fixed bound on \(p/q\). The
+\(N^{-1/2}\) threshold in the \href{transfer/README.md}{conditioning
+note} was a necessary condition for sum error below \(1/2\), not a
+universal sufficient condition across all factor ratios. Both accuracy
+scales require only \(O(\log N)\) precision bits; neither establishes an
+efficient coefficient evaluator.
+
+An enclosure can be used directly. Intersect a certified coefficient
+enclosure with \(I\) to obtain a nonempty \([a_-,a_+]\subseteq I\).
+Since \(S\) decreases, its exact image is
+
+\[
+[S(a_+),S(a_-)],\qquad
+S(a_-)-S(a_+)\le\frac N4(a_+-a_-).
+\]
+
+Numerical use requires certified domain and coefficient enclosures and
+outward-rounded endpoint evaluation; the final width must include the
+evaluation padding. The projection statement above is an exact
+real-arithmetic statement, not permission to ignore numerical projection
+error. These conclusions concern arithmetic sufficiency only and
+introduce no factor routine or fast evaluation claim.
+
+\subsection{12. Finite Quadrature and a Certified Coefficient
+Enclosure}\label{finite-quadrature-and-a-certified-coefficient-enclosure}
+
+This note bounds the discretization, finite-grid tail, and numerical
+evaluation errors for the Gaussian coefficient observable. Together with
+a bound for its smoothing bias, these estimates give a finite enclosure
+for one Dirichlet coefficient. All analytic arguments stay in the
+absolutely convergent half-plane \(\Re s>1\) and require neither RH nor
+information about individual zeta zeros.
+
+The status is \textbf{written mathematical proof}. No numerical
+evaluation of a large-target observable has been certified here. The
+explicit sampling prescription below has exponentially many nodes in the
+bit length of its integer argument; evaluating those nodes is additional
+work.
+
+\href{enclosure/README.md}{Total smoothing-bias bounds} ·
+\href{transfer/README.md}{Coefficient identities and conditioning} ·
+\href{.}{Parent research module}
+
+\subsubsection{1. Observable and
+assumptions}\label{observable-and-assumptions}
+
+For \(\Re s>1\), let
+
+\[
+F(s)=\frac{\zeta''(s)}{\zeta(s)}=\sum_{n\ge1}a(n)n^{-s}.
+\]
+
+The coefficient identities proved in the linked notes imply
+
+\[
+0\le a(n)\le\log^2 n,
+\qquad |F(\sigma+it)|\le F(\sigma)\quad(\sigma>1).
+\]
+
+Fix an integer \(N\ge2\), real \(\sigma>1\), and \(\tau>0\). Write
+
+\[
+C=\frac{N^\sigma}{\sqrt{2\pi}\tau},\qquad
+g(t)=F(\sigma+it)e^{it\log N}e^{-t^2/(2\tau^2)},\qquad
+G=C\int_{\mathbb R}g(t)\,dt.
+\]
+
+Termwise integration is justified by absolute convergence and gives
+
+\[
+G=\sum_{n\ge1}a(n)\left(\frac Nn\right)^\sigma
+e^{-\tau^2\log^2(N/n)/2}=a(N)+B,
+\qquad B\ge0.
+\]
+
+Here \(B\) is the total smoothing bias. Define the infinite and finite
+grid sums by
+
+\[
+Q_h=Ch\sum_{j\in\mathbb Z}g(jh),\qquad
+Q_{h,m}=Ch\sum_{j=-m}^{m}g(jh),\qquad T=mh,
+\]
+
+where \(h>0\) and \(m\ge1\) is an integer. The finite sum uses
+\textbf{full endpoint weights}. This convention is needed for the tail
+estimate below. Since \(g(-t)=\overline{g(t)}\), both exact grid sums
+and \(G\) are real.
+
+\subsubsection{2. Infinite-grid error from an analytic
+strip}\label{infinite-grid-error-from-an-analytic-strip}
+
+Choose a strip half-width \(\alpha\) with \(0<\alpha<\sigma-1\). For
+real \(x\) and \(|y|\le\alpha\),
+
+\[
+|g(x+iy)|\le
+F(\sigma-y)N^{-y}e^{y^2/(2\tau^2)}e^{-x^2/(2\tau^2)}.
+\]
+
+Consequently, the normalized boundary integrals satisfy
+
+\[
+\begin{aligned}
+C\int_{\mathbb R}|g(x+i\alpha)|\,dx
+&\le e^{\alpha^2/(2\tau^2)}N^{\sigma-\alpha}F(\sigma-\alpha)=M_+,\\
+C\int_{\mathbb R}|g(x-i\alpha)|\,dx
+&\le e^{\alpha^2/(2\tau^2)}N^{\sigma+\alpha}F(\sigma+\alpha)=M_-.
+\end{aligned}
+\]
+
+Use the Fourier-transform convention
+
+\[
+\widehat g(\xi)=\int_{\mathbb R}g(t)e^{-i\xi t}\,dt.
+\]
+
+For \(\xi>0\), shifting the contour to \(\Im t=-\alpha\) gives
+\(C|\widehat g(\xi)|\le M_-e^{-\alpha\xi}\). For \(\xi<0\), shift to
+\(\Im t=+\alpha\) to obtain
+\(C|\widehat g(\xi)|\le M_+e^{-\alpha|\xi|}\). The Gaussian majorant
+makes the vertical contour edges vanish.
+
+Every derivative of \(F(\sigma+it)\) is bounded on the real line: the
+absolutely convergent majorant is \(\sum_n(\log n)^{k+2}n^{-\sigma}\)
+for the \(k\)th derivative. Thus \(g\) is a Schwartz function, and
+Poisson summation applies without an additional regularity assumption:
+
+\[
+h\sum_{j\in\mathbb Z}g(jh)
+=\sum_{k\in\mathbb Z}\widehat g(2\pi k/h).
+\]
+
+The \(k=0\) term is the integral. Bounding the positive and negative
+Fourier aliases separately and summing their geometric series proves
+
+\[
+\boxed{
+|Q_h-G|\le E_{\mathrm{alias}}:=
+\frac{e^{\alpha^2/(2\tau^2)}N^\sigma
+\left(N^{-\alpha}F(\sigma-\alpha)+N^\alpha F(\sigma+\alpha)\right)}
+{e^{2\pi\alpha/h}-1}.
+}
+\]
+
+There is no further factor of two: the two boundary contributions
+already occur in the numerator. This is an explicit adaptation of the
+analytic-strip trapezoidal-rule argument in Trefethen and Weideman,
+Section 5; the adapted boundary constants and regularity verification
+are given above.
+
+\subsubsection{3. Elementary rational
+constants}\label{elementary-rational-constants}
+
+A nonnegative unimodal function satisfies
+\(\sum_{n\ge1}f(n)\le\int_1^\infty f(x)\,dx+\max f\). One proof
+integrates the statement that an interval contains at most its length
+plus one integers over the superlevel sets of \(f\).
+
+For \(f(x)=(\log x)^2x^{-s}\), \(s>1\), its integral is \(2/(s-1)^3\)
+and its maximum is \((2/(es))^2\). Hence
+
+\[
+F(s)\le\sum_{n\ge1}\frac{\log^2n}{n^s}
+\le\frac{2}{(s-1)^3}+\left(\frac{2}{es}\right)^2.
+\]
+
+Using \(e>5/2\) gives the convenient rational bounds
+
+\[
+F(2)\le\frac94,\qquad
+F(3/2)\le\frac{33}{2},\qquad
+F(5/2)\le\frac7{10}.
+\]
+
+For example, the last inequality follows from \(16/27+64/625<7/10\). The
+\href{enclosure/README.md}{bias note} proves the sharper \(F(2)<9/5\);
+the looser \(9/4\) makes the self-contained prescription below
+particularly simple.
+
+Set \(\sigma=2\) and \(\alpha=1/2\). For \(N\ge2\) and \(\tau\ge1\),
+
+\[
+E_{\mathrm{alias}}\le
+\frac{e^{1/(8\tau^2)}\left((33/2)N^{3/2}+(7/10)N^{5/2}\right)}
+{e^{\pi/h}-1}
+\le\boxed{\frac{11N^{5/2}}{e^{\pi/h}-1}}.
+\]
+
+Indeed, \(e^{1/(8\tau^2)}\le8/7\), using \(e^x\le(1-x)^{-1}\) for
+\(0\le x<1\), and \(N^{3/2}\le N^{5/2}/2\). The remaining constant is
+\((8/7)(33/4+7/10)=358/35<11\).
+
+\subsubsection{4. Finite-grid tail and endpoint
+convention}\label{finite-grid-tail-and-endpoint-convention}
+
+Positivity of the coefficient majorant yields
+
+\[
+|Q_h-Q_{h,m}|
+\le 2ChF(\sigma)\sum_{j=m+1}^\infty e^{-(jh)^2/(2\tau^2)}.
+\]
+
+The Gaussian decreases on the positive real axis, so its right-endpoint
+sum is bounded by the corresponding integral from \(T=mh\). It follows
+that
+
+\[
+\boxed{
+|Q_h-Q_{h,m}|\le E_{\mathrm{tail}}:=
+N^\sigma F(\sigma)\operatorname{erfc}\!\left(\frac{T}{\sqrt2\tau}\right)
+\le \sqrt{\frac2\pi}\,N^\sigma F(\sigma)
+\frac{\tau}{T}e^{-T^2/(2\tau^2)}.
+}
+\]
+
+Here \(\operatorname{erfc}(u)=(2/\sqrt\pi)\int_u^\infty e^{-v^2}\,dv\);
+the final inequality is the elementary Gaussian tail bound, valid for
+\(T>0\).
+
+If the finite sum instead gives the endpoints \(\pm T\) half weight, its
+difference from \(Q_{h,m}\) is bounded by
+
+\[
+E_{\mathrm{end}}=\frac{hN^\sigma F(\sigma)}{\sqrt{2\pi}\tau}
+e^{-T^2/(2\tau^2)}.
+\]
+
+Add this term for that alternative convention. For the full-weight sum,
+the decomposition is simply \(G-Q_h+Q_h-Q_{h,m}\). No separate
+continuous-integral tail needs to be added to that decomposition.
+
+\subsubsection{5. Certified evaluation and arithmetic
+errors}\label{certified-evaluation-and-arithmetic-errors}
+
+Suppose the node evaluations satisfy certified bounds
+
+\[
+|\widetilde F_j-F(\sigma+ijh)|\le\delta_j.
+\]
+
+With exact weights and arithmetic, their propagated contribution is at
+most
+
+\[
+E_{\mathrm{nodes}}=Ch\sum_{j=-m}^m e^{-(jh)^2/(2\tau^2)}\delta_j.
+\]
+
+If every \(\delta_j\le\delta\), monotonicity of the Gaussian also gives
+\(h\sum_{j\in\mathbb Z}e^{-(jh)^2/(2\tau^2)}\le h+\sqrt{2\pi}\tau\).
+Therefore
+
+\[
+\boxed{
+E_{\mathrm{nodes}}\le
+N^\sigma\delta\left(1+\frac{h}{\sqrt{2\pi}\tau}\right).
+}
+\]
+
+Let \(\rho\ge0\) be an additional certified absolute error covering the
+evaluation of phase and Gaussian weights, the normalization, and the
+final summation. Equivalently, those operations can be included directly
+in interval enclosures for the summands. If nodes or parameters are
+approximated, their displacement errors also belong in this
+certification. Agreement between repeated floating-point calculations is
+not itself such a bound.
+
+For a computed complex result \(\widehat Q\), use \(q=\Re\widehat Q\)
+and define
+
+\[
+E_{\mathrm{num}}=E_{\mathrm{alias}}+E_{\mathrm{tail}}+E_{\mathrm{nodes}}+\rho.
+\]
+
+Under the stated evaluation assumptions, \(|q-G|\le E_{\mathrm{num}}\).
+Include \(E_{\mathrm{end}}\) when using half endpoint weights.
+
+\subsubsection{6. A complete coefficient
+interval}\label{a-complete-coefficient-interval}
+
+Any proved upper bound \(B\le E_{\mathrm{bias}}\) can now be combined
+with the numerical error. The positivity \(B\ge0\) gives the asymmetric
+enclosure
+
+\[
+\boxed{
+a(N)\in
+\left[
+\max\{0,q-E_{\mathrm{num}}-E_{\mathrm{bias}}\},\;
+\min\{\log^2N,q+E_{\mathrm{num}}\}
+\right].
+}
+\]
+
+A simple, fully explicit choice at \(\sigma=2\) follows from integer
+spacing. For every \(n\ne N\),
+
+\[
+|\log(N/n)|\ge\log(1+1/N)\ge\frac1{N+1}.
+\]
+
+Consequently,
+
+\[
+\boxed{
+0\le B\le E_{\mathrm{bias}}:=
+\frac94N^2\exp\!\left(-\frac{\tau^2}{2(N+1)^2}\right).
+}
+\]
+
+This global majorant is conservative. The nearby-coefficient separation
+in the \href{enclosure/README.md}{companion note} can replace it without
+changing the quadrature proof. The enclosure theorem is conditional on
+the specified certified node and arithmetic errors being supplied; it
+does not assert that they have already been computed.
+
+\subsubsection{7. One explicit sufficient prescription and its node
+count}\label{one-explicit-sufficient-prescription-and-its-node-count}
+
+Take \(N\ge2\), \(0<\varepsilon\le1\), \(\sigma=2\), and \(\alpha=1/2\).
+Define
+
+\[
+\begin{aligned}
+r&=\sqrt{2\log(9N^2/\varepsilon)},&
+\tau&=(N+1)r,\\
+h&=\frac{\pi}{\log(1+44N^{5/2}/\varepsilon)},&
+m&=\left\lceil\frac{\tau r}{h}\right\rceil,
+\qquad T=mh.
+\end{aligned}
+\]
+
+These definitions give \(r>1\), \(\tau>1\), and \(T\ge\tau r\). Direct
+substitution proves
+
+\[
+E_{\mathrm{bias}}\le\frac\varepsilon4,\qquad
+E_{\mathrm{alias}}\le\frac\varepsilon4,\qquad
+E_{\mathrm{tail}}\le\frac\varepsilon{4r}\le\frac\varepsilon4.
+\]
+
+For the full-weight finite sum, it therefore suffices to require
+
+\[
+\delta\le
+\frac{\varepsilon}
+{8N^2(1+h/(\sqrt{2\pi}\tau))},\qquad
+\rho\le\frac\varepsilon8.
+\]
+
+Then \(E_{\mathrm{nodes}}+\rho\le\varepsilon/4\), and
+\(|q-a(N)|\le\varepsilon\). Parameter rounding must preserve the
+displayed error bounds; the prescription itself is in exact real
+arithmetic.
+
+For the tolerance \(\varepsilon=N^{-1/2}\),
+
+\[
+r^2=5\log N+2\log9,\qquad
+\tau=\Theta(N\sqrt{\log N}),\qquad
+T=\Theta(N\log N),\qquad
+h=\Theta(1/\log N).
+\]
+
+Thus this particular direct prescription uses
+
+\[
+\boxed{2m+1=\Theta\!\left(N(\log N)^2\right)}
+\]
+
+grid nodes. Conjugate symmetry roughly halves the number of distinct
+evaluations and leaves the asymptotic order unchanged. If the integer
+has \(b\) bits, this node count is \(\Theta(2^b b^2)\). It is a
+sufficient construction, not a lower bound on other quadratures or
+algorithms.
+
+The count does not charge the cost of producing certified values of
+\(F(2+it)\) at heights up to \(T\), nor the cost of accurate weights and
+accumulation. The displayed upper limit for the uniform absolute node
+error \(\delta\) is \(\Theta(N^{-5/2})\) for this choice of
+\(\varepsilon\); its logarithm is \(O(\log N)\), but that observation
+alone does not provide an efficient evaluation algorithm. The result
+closes the mathematical error budget while leaving the finite evaluation
+cost explicit.
+
+\subsubsection{Reference}\label{reference}
+
+L. N. Trefethen and J. A. C. Weideman, \emph{The Exponentially
+Convergent Trapezoidal Rule}, \textbf{SIAM Review 56}(3), 385--458
+(2014), DOI \href{https://doi.org/10.1137/130932132}{10.1137/130932132}.
+See Section 5, especially Theorem 5.1 and the Fourier-transform and
+asymmetric-strip arguments on printed pages 400--403; Section 6
+separates discretization from truncation.
+\href{https://people.maths.ox.ac.uk/trefethen/publication/PDF/2014_149.pdf}{Primary
+author-hosted PDF}.
+
+\subsection{13. An Integer Schedule for Coefficient Error
+Bounds}\label{an-integer-schedule-for-coefficient-error-bounds}
+
+This note proves an integer schedule for Gaussian smoothing,
+infinite-grid alias error, and discrete tail error, with an arbitrary
+requested accuracy parameter. The final coefficient enclosure remains
+\textbf{conditional on a certified evaluation radius for the complete
+finite weighted sum}. The \href{enclosure/verify_bounds.py}{fixed
+parameter checks} and \href{enclosure/bounds_results.json}{recorded
+results} use exact integer and rational arithmetic. They evaluate no
+integrand values, allocate no quadrature grid, and produce no
+coefficient enclosure.
+
+The status is a written mathematical proof with finite exact parameter
+checks. No formal proof replay or bound on the cost of certified
+function evaluation is claimed.
+
+\href{enclosure/README.md}{Total Gaussian bias} ·
+\href{enclosure/quadrature.md}{Quadrature and evaluation errors} ·
+\href{transfer/README.md}{Coefficient identities}
+
+\subsubsection{1. Observable and analytic
+constants}\label{observable-and-analytic-constants}
+
+For \(\Re z>1\), write
+
+\[
+\begin{aligned}
+F(z)&=\frac{\zeta''(z)}{\zeta(z)}=\sum_{n\ge1}a(n)n^{-z},\\
+a(n)&=\Lambda(n)\log n+\sum_{uv=n}\Lambda(u)\Lambda(v)\ge0.
+\end{aligned}
+\]
+
+Absolute convergence gives \(|F(\sigma+it)|\le F(\sigma)\) for real
+\(\sigma>1\). We use
+
+\[
+F(2)<2,\qquad F(3/2)<17,\qquad F(5/2)<1.
+\]
+
+These constants have elementary analytic bounds, without numerical zeta
+evaluation. The function \(f_\sigma(x)=(\log x)^2/x^\sigma\) first
+increases and then decreases. Its integral over \([1,\infty)\) is
+\(2/(\sigma-1)^3\) and its maximum is \(4/(\sigma^2e^2)\). Comparing
+rectangles with the integral on each monotone side, with at most one
+maximum-height correction across the peak, yields
+
+\[
+\zeta''(\sigma)=\sum_{n\ge1}f_\sigma(n)
+\le \frac{2}{(\sigma-1)^3}+\frac{4}{\sigma^2e^2}.
+\]
+
+Using \(e>2\), \(\zeta(2)\ge5/4\), and \(\zeta(\sigma)>1\), this gives
+
+\[
+\begin{aligned}
+F(2)&<\frac{9/4}{5/4}=\frac95<2,\\
+F(3/2)&<16+\frac49<17,\\
+F(5/2)&<\frac{16}{27}+\frac4{25}=\frac{508}{675}<1.
+\end{aligned}
+\]
+
+For integer \(N\ge2\) and \(\tau>0\), define
+
+\[
+g(t)=\frac{N^2}{\sqrt{2\pi}\tau}
+ F(2+it)e^{it\log N}e^{-t^2/(2\tau^2)},
+\qquad
+G=\int_{-\infty}^{\infty}g(t)\,dt.
+\]
+
+For a positive step \(h\) and a nonnegative integer \(M\), put
+
+\[
+Q_\infty=h\sum_{j\in\mathbb Z}g(jh),
+\qquad
+Q_M=h\sum_{j=-M}^{M}g(jh).
+\]
+
+The finite sum truncates the infinite trapezoidal sum: both endpoints
+have full weight, and the omitted indices are \(|j|>M\). This convention
+is used in the tail estimate.
+
+\subsubsection{2. Integer parameter
+corollary}\label{integer-parameter-corollary}
+
+Let \(b\ge2\) and \(r\ge0\) be integers, and let \(2\le N<2^b\) be an
+integer. Set
+
+\[
+\begin{aligned}
+\varepsilon&=2^{-r}, & s&=\left\lceil\sqrt{4b+2r+8}\right\rceil,\\
+k&=\left\lceil\frac{5b+2r}{6}\right\rceil+3,
+&\tau&=(N+1)s,\qquad h=\frac1k.
+\end{aligned}
+\]
+
+The cutoff is
+
+\[
+M=\left\lceil\frac{\tau s}{h}\right\rceil.
+\]
+
+All factors inside this last ceiling are integers. Therefore
+
+\[
+\boxed{M=(N+1)s^2k,\qquad Mh=\tau s.}
+\]
+
+Then
+
+\[
+\boxed{
+0\le G-a(N)\le\frac\varepsilon8,\qquad
+|Q_\infty-Q_M|\le\frac\varepsilon8,\qquad
+|G-Q_\infty|\le\frac\varepsilon8.
+}
+\]
+
+Consequently, \textbf{if an external certified evaluator supplies}
+\(\widetilde Q_M\) \textbf{with}
+
+\[
+\boxed{|\widetilde Q_M-Q_M|\le\frac\varepsilon8,}
+\]
+
+then
+
+\[
+\boxed{|\widetilde Q_M-a(N)|\le\frac\varepsilon2.}
+\]
+
+The evaluation premise applies to the complete finite weighted sum,
+including its function values, phases, weights, and arithmetic. A
+separate radius of \(\varepsilon/8\) at each node does not establish
+that premise. Since \(a(N)\) is real, the conclusion also gives
+
+\[
+a(N)\in
+\left[\Re\widetilde Q_M-\frac\varepsilon2,
+      \Re\widetilde Q_M+\frac\varepsilon2\right].
+\]
+
+For even \(b\), the choice \(r=b/2\) recovers
+\(s=\lceil\sqrt{5b+8}\rceil\) and \(k=b+3\). The stricter choice \(r=b\)
+gives \(s=\lceil\sqrt{6b+8}\rceil\), \(k=\lceil7b/6\rceil+3\), and a
+conditional coefficient-error bound of \(2^{-b-1}\).
+
+\subsubsection{3. Smoothing and discrete-tail
+budgets}\label{smoothing-and-discrete-tail-budgets}
+
+The Gaussian identity and nonnegative coefficients give the total-bias
+bound
+
+\[
+0\le G-a(N)
+\le N^2F(2)\exp\!\left[-\frac{\tau^2}{2}
+                         \log^2(1+1/N)\right].
+\]
+
+Using \(\log(1+1/N)\ge1/(N+1)\) and \(F(2)<2\),
+
+\[
+G-a(N)
+\le2N^2\exp\!\left[-\frac{\tau^2}{2(N+1)^2}\right]
+=2N^2e^{-s^2/2}.
+\]
+
+For the discrete tail, monotonicity of the Gaussian gives
+
+\[
+\begin{aligned}
+|Q_\infty-Q_M|
+&\le\frac{2hN^2F(2)}{\sqrt{2\pi}\tau}
+       \sum_{j>M}e^{-(jh)^2/(2\tau^2)}\\
+&\le N^2F(2)\sqrt{\frac2\pi}
+       \int_{Mh/\tau}^{\infty}e^{-u^2/2}\,du.
+\end{aligned}
+\]
+
+For \(x>0\), replacing \(1\) with \(u/x\) proves the Mills estimate
+
+\[
+\int_x^\infty e^{-u^2/2}\,du
+\le\frac1x\int_x^\infty u e^{-u^2/2}\,du
+=\frac{e^{-x^2/2}}x.
+\]
+
+Here \(Mh/\tau=s\ge1\) and \(\sqrt{2/\pi}<1\). Hence
+
+\[
+|Q_\infty-Q_M|
+\le2N^2\frac{\sqrt{2/\pi}}s e^{-s^2/2}
+\le2N^2e^{-s^2/2}.
+\]
+
+Finally, \(s^2\ge4b+2r+8\), \(N<2^b\), and \(e>2\) give the common
+budget
+
+\[
+2N^2e^{-s^2/2}
+\le2\,2^{2b}\,2^{-(4b+2r+8)/2}
+=2^{-r-3}=\frac\varepsilon8.
+\]
+
+The proof holds for every integer \(b\ge2\) and \(r\ge0\); it does not
+require \(b\) to be even.
+
+\subsubsection{4. Analytic-strip alias
+budget}\label{analytic-strip-alias-budget}
+
+The function \(g\) is analytic on a neighborhood of \(|\Im t|\le1/2\),
+because \(2+it\) stays in \(\Re z>1\) there. On the two boundary lines,
+
+\[
+\int_{-\infty}^{\infty}|g(t\pm i/2)|\,dt
+\le e^{1/(8\tau^2)}N^2N^{\mp1/2}F(2\mp1/2).
+\]
+
+With the Fourier-transform convention
+
+\[
+\widehat g(\xi)=\int_{-\infty}^{\infty}g(t)e^{-i\xi t}\,dt,
+\]
+
+Poisson summation gives \(Q_\infty-G=\sum_{m\ne0}\widehat g(2\pi m/h)\).
+It applies because the Gaussian and absolutely convergent differentiated
+Dirichlet series make \(g\) a Schwartz function on the real line. For
+\(m>0\), shift the Fourier contour down by \(i/2\); for \(m<0\), shift
+it up by \(i/2\). The vertical segments vanish by Gaussian decay. Each
+shift contributes \(e^{-\pi|m|/h}\), and summing the geometric series
+proves
+
+\[
+|G-Q_\infty|
+\le
+\frac{e^{1/(8\tau^2)}N^2
+       \bigl(17N^{-1/2}+N^{1/2}\bigr)}
+     {e^{\pi/h}-1}.
+\]
+
+Since \(N\ge2\) and \(\tau\ge1\), the inequality \(e^{1/8}<2\) gives
+
+\[
+e^{1/(8\tau^2)}N^2(17N^{-1/2}+N^{1/2})
+\le2N^{5/2}(1+17/N)
+\le19N^{5/2}<19\,2^{5b/2}.
+\]
+
+For example, \(e<3<2^8\) proves \(e^{1/8}<2\). Also \(e>2\), \(\pi>3\),
+and \(h=1/k\) imply
+
+\[
+e^{\pi/h}-1>2^{3k}-1\ge2^{3k-1}.
+\]
+
+The integer definition of \(k\) gives precisely the exponent needed:
+
+\[
+3k-1\ge\frac{5b}{2}+r+8.
+\]
+
+Consequently,
+
+\[
+\boxed{
+|G-Q_\infty|
+\le\frac{19\,2^{5b/2}}{2^{3k}-1}
+\le\frac{19}{256}\,2^{-r}
+<\frac\varepsilon8.
+}
+\]
+
+The exact checks retain the slightly sharper denominator \(2^{3k}-1\).
+
+\subsubsection{5. Adding the errors and counting the
+grid}\label{adding-the-errors-and-counting-the-grid}
+
+The triangle inequality yields
+
+\[
+|\widetilde Q_M-a(N)|
+\le|G-a(N)|+|G-Q_\infty|+|Q_\infty-Q_M|
+   +|Q_M-\widetilde Q_M|
+\le\frac\varepsilon2.
+\]
+
+The last term is the external certified-evaluation premise. The first
+three are the analytic estimates proved above.
+
+Let \(d=b+r\ge2\). Then \(4b+2r+8\le8d\), so
+
+\[
+s\le\sqrt{8d}+1\le(\sqrt8+1)\sqrt d<4\sqrt d,
+\qquad s^2\le16d.
+\]
+
+Also
+
+\[
+k\le\frac{5b+2r}{6}+4
+\le\frac{5d}{6}+2d<3d.
+\]
+
+Together with \(N+1\le3N/2\), these imply the explicit estimate
+
+\[
+\boxed{M=(N+1)s^2k\le72N(b+r)^2.}
+\]
+
+Thus the \(2M+1\) node count is \(O(N(b+r)^2)\). For \(r=b/2\) or
+\(r=b\), this is \(O(Nb^2)\). This counts nodes only; it does not bound
+the cost of certified evaluations. When \(N\) is near \(2^b\), the
+schedule has exponentially many nodes in \(b\). Computing its parameters
+and checking the envelopes requires far less work than evaluating that
+grid.
+
+\subsubsection{6. Fixed exact checks and their
+scope}\label{fixed-exact-checks-and-their-scope}
+
+The program fixes
+
+\[
+\begin{aligned}
+b&\in\{2,4,8,16,32,64,128,512,1024,2048,8192\},\\
+N&=2^b-1,\qquad r\in\{b/2,b\}.
+\end{aligned}
+\]
+
+These are 22 synthetic parameter cases. It uses \texttt{isqrt} for \(s\)
+and integer division for \(k\), verifies both ceilings and the cutoff
+identities, and compares rational envelopes with the budgets. In
+particular,
+
+\[
+2N^2e^{-s^2/2}
+\le\frac{2N^2}{2^{\lfloor s^2/2\rfloor}},
+\]
+
+and, for the fixed even \(b\) cases,
+
+\[
+\frac{19\,2^{5b/2}}{2^{3k}-1}
+\]
+
+is also an exact rational number. No floating-point exponential,
+logarithm, square root, or value of \(F\) is used. The JSON keeps \(N\),
+\(\tau\), and \(M=2^b s^2k\) symbolic and records the bit lengths of the
+grid cutoff and node count. Large rational results are represented by
+exact comparison outcomes, numerator/denominator bit lengths, and exact
+dyadic upper bounds for their budget ratios.
+
+These cases validate finite arithmetic. The written inequalities
+establish the full-domain statement; the finite cases do not replace
+that proof or supply the missing evaluator.
+
+From the repository root, run:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python3}\NormalTok{ problems/rsa/experiments/zeta{-}second{-}harmonic/enclosure/verify\_bounds.py}
+\end{Highlighting}
+\end{Shaded}
+
+The optional \texttt{-\/-output} argument changes only the JSON
+destination. Reported time and memory concern the fixed parameter checks
+and the Python process. They do not measure integral evaluation or the
+symbolic quadrature grid.
+
+\subsection{14. Resolution and Conditioning of Normalized Fourier
+Filters}\label{resolution-and-conditioning-of-normalized-fourier-filters}
+
+This note proves resolution and norm bounds for a specified class of
+linear Fourier filters. It gives sharp one-frequency extremizers and
+exact finite checks of their algebra. The analytic results have
+\textbf{written mathematical proofs}; the program verifies rational
+witnesses, not a machine-formalized version of those proofs. No novelty
+or fast-factoring claim is made.
+
+\href{compression/verify_filters.py}{Validation program} ·
+\href{compression/results.json}{Recorded results} ·
+\href{enclosure/README.md}{Total Gaussian bias} · \href{.}{Parent
+research module}
+
+\subsubsection{1. The filter class}\label{the-filter-class}
+
+Let \(\mu\) be a finite Borel measure supported on \([-T,T]\), with
+\(T\ge0\), and define
+
+\[
+K(u)=\int e^{itu}\,d\mu(t),\qquad K(0)=\mu([-T,T])=1.
+\]
+
+The normalization is exact. Write \(W=\|\mu\|_{\mathrm{TV}}\) for total
+variation; necessarily \(W\ge1\). Throughout, \(\delta>0\) and
+\(0\le\varepsilon<1\). The prescribed response condition is
+\(|K(\delta)|\le\varepsilon\).
+
+We distinguish positive probability measures, real signed measures, and
+complex measures. A finite weighted sample formula is included as an
+atomic measure. The support radius \(T\) measures the available
+frequencies; it is not a sample count.
+
+\subsubsection{2. A sharp bound for positive probability
+weights}\label{a-sharp-bound-for-positive-probability-weights}
+
+For a positive probability measure,
+
+\[
+\boxed{
+|K(\delta)|\le\varepsilon
+\quad\Longrightarrow\quad
+T\ge\frac{\arccos\varepsilon}{\delta}.
+}
+\]
+
+\textbf{Proof.} If \(T\delta<\arccos\varepsilon\le\pi/2\), then
+
+\[
+\Re K(\delta)
+=\int\cos(t\delta)\,d\mu(t)
+\ge\cos(T\delta)>\varepsilon,
+\]
+
+contradicting the prescribed modulus. Equality is attained when
+\(T\delta=\arccos\varepsilon\) by \(\mu=(\delta_{-T}+\delta_T)/2\), for
+which \(K(u)=\cos(Tu)\). Here \(\delta_x\) denotes a unit point mass at
+\(x\).
+
+The extremizer suppresses the specified frequency and has large
+responses elsewhere. It proves sharpness of this one-frequency statement
+without providing a complete isolation filter.
+
+\subsubsection{3. Signed and complex weights: exact norm
+tradeoffs}\label{signed-and-complex-weights-exact-norm-tradeoffs}
+
+For either a real signed or a complex measure,
+
+\[
+\begin{aligned}
+1-\varepsilon
+&\le |K(0)-K(\delta)|\\
+&\le\int|1-e^{it\delta}|\,d|\mu|(t)\\
+&\le\delta\int|t|\,d|\mu|(t)
+\le T\delta W.
+\end{aligned}
+\]
+
+Consequently,
+
+\[
+\boxed{TW\ge\frac{1-\varepsilon}{\delta}.}
+\]
+
+There is a sharper exact answer. Put \(\alpha=T\delta\),
+\(c=\cos\alpha\), and \(s=\sin\alpha\). In the regime
+\(0<\alpha<\arccos\varepsilon\), the minimum possible total variations
+are
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Measure class
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Exact minimum \(W\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Real signed &
+\(\displaystyle \frac{1+c-2\varepsilon}{1-c}=\frac{2(1-\varepsilon)}{1-c}-1\) \\
+Complex &
+\(\displaystyle \frac{\sqrt{1-2\varepsilon c+\varepsilon^2}}{s}\) \\
+\end{longtable}
+
+For \(\alpha\ge\arccos\varepsilon\), both minima are \(1\): a feasible
+positive measure is supported at \(\pm\arccos(\varepsilon)/\delta\),
+inside the available interval. At \(T=0\), no measure with mass one can
+satisfy the response condition.
+
+\paragraph{Real signed proof and
+extremizer}\label{real-signed-proof-and-extremizer}
+
+In the Jordan decomposition \(\mu=\mu^+-\mu^-\), the positive and
+negative masses are \((W+1)/2\) and \((W-1)/2\). Since
+\(c\le\cos(t\delta)\le1\),
+
+\[
+\Re K(\delta)\ge c\frac{W+1}{2}-\frac{W-1}{2}.
+\]
+
+Together with \(\Re K(\delta)\le\varepsilon\), this gives the claimed
+lower bound. It is attained by
+
+\[
+\mu=
+\frac{1-\varepsilon}{2(1-c)}(\delta_{-T}+\delta_T)
++\frac{\varepsilon-c}{1-c}\delta_0.
+\]
+
+The center weight is negative, the mass is one, and
+\(K(\delta)=K(-\delta)=\varepsilon\).
+
+\paragraph{Complex proof and
+extremizer}\label{complex-proof-and-extremizer}
+
+Let \(r=\sqrt{1-2\varepsilon c+\varepsilon^2}\). For every
+\(|\theta|\le\alpha\),
+
+\[
+|(1-\varepsilon c)+(\varepsilon-c)e^{i\theta}|\le sr.
+\]
+
+The two real coefficients have opposite signs, so the maximum squared
+modulus occurs at \(\cos\theta=c\); direct substitution gives
+\(s^2r^2\). Integrating against \(\mu\) yields
+
+\[
+|(1-\varepsilon c)+(\varepsilon-c)K(\delta)|\le Wsr.
+\]
+
+Because \(\varepsilon-c<0\) and \(\Re K(\delta)\le\varepsilon\), the
+real part on the left is at least \(r^2\). Thus \(W\ge r/s\). Equality
+is attained by
+
+\[
+\mu=
+\left(\frac12+\frac{i(c-\varepsilon)}{2s}\right)\delta_T
++
+\left(\frac12-\frac{i(c-\varepsilon)}{2s}\right)\delta_{-T}.
+\]
+
+Its atom norms sum to \(r/s\), and its prescribed moment is
+\(\varepsilon\). For fixed \(\varepsilon<1\) as \(\alpha\to0\), the
+sharp costs are
+
+\[
+W_{\mathbb R,\min}\sim\frac{4(1-\varepsilon)}{\alpha^2},
+\qquad
+W_{\mathbb C,\min}\sim\frac{1-\varepsilon}{\alpha}.
+\]
+
+\paragraph{Requiring both signs of the
+frequency}\label{requiring-both-signs-of-the-frequency}
+
+The complex extremizer has
+
+\[
+K(-\delta)=2c-\varepsilon,
+\]
+
+so its one-sided success does not establish two-sided suppression.
+Suppose a complex measure must satisfy both
+\(|K(\delta)|\le\varepsilon\) and \(|K(-\delta)|\le\varepsilon\). First
+take its even symmetrization, and then its real part:
+
+\[
+\mu_{\mathrm e}(A)=\frac{\mu(A)+\mu(-A)}2,
+\qquad
+\nu(A)=\Re\mu_{\mathrm e}(A).
+\]
+
+Both have mass one, \(\nu\) is real and even, and
+
+\[
+\|\nu\|_{\mathrm{TV}}\le\|\mu_{\mathrm e}\|_{\mathrm{TV}}\le W.
+\]
+
+Evenness cancels the sine integral, so taking the real part of the
+measure now gives
+
+\[
+K_\nu(\delta)
+=\Re K_{\mu_{\mathrm e}}(\delta)
+=\Re\frac{K_\mu(\delta)+K_\mu(-\delta)}2,
+\qquad |K_\nu(\delta)|\le\varepsilon.
+\]
+
+The real signed lower bound applies to \(\nu\), hence to the original
+norm \(W\). It is sharp because the real three-atom construction
+suppresses both signs. These are symmetric frequency constraints; the
+logarithmic gaps to \(N-1\) and \(N+1\) are not exactly symmetric.
+
+\subsubsection{4. Variance and the Gaussian
+family}\label{variance-and-the-gaussian-family}
+
+For any positive probability measure with finite variance \(V\), bounded
+support is unnecessary for the stronger statement
+
+\[
+\boxed{|K(\delta)|\le\varepsilon
+\quad\Longrightarrow\quad
+\delta\sqrt V\ge\arccos\varepsilon.}
+\]
+
+\textbf{Proof.} For \(X\) with law \(\mu\), center it and write
+
+\[
+H(u)=\mathbb E e^{iu(X-\mathbb EX)}.
+\]
+
+Its modulus equals \(|K(u)|\). Since \(\mathbb E(X-\mathbb EX)=0\),
+
+\[
+H'(u)=i\,\mathbb E\!\left[
+(X-\mathbb EX)\bigl(e^{iu(X-\mathbb EX)}-H(u)\bigr)
+\right].
+\]
+
+Cauchy--Schwarz gives
+
+\[
+|H'(u)|\le\sqrt V\sqrt{1-|H(u)|^2}.
+\]
+
+Integrating the corresponding modulus inequality up to its first passage
+through \(\varepsilon\) proves the assertion. For \(\varepsilon=0\),
+take a limit through positive levels. A symmetric two-point distribution
+attains equality. When the support is \([-T,T]\), \(V\le T^2\), so this
+also implies Section 2.
+
+For a Gaussian with variance \(\tau^2\), the exact response is
+
+\[
+|K(\delta)|=e^{-\tau^2\delta^2/2}.
+\]
+
+For \(0<\varepsilon<1\), its suppression condition is equivalent to
+
+\[
+\tau\ge\frac{\sqrt{2\log(1/\varepsilon)}}{\delta}.
+\]
+
+A finite-variance Gaussian never gives an exact zero. Its logarithmic
+accuracy factor is a property of this family, not a consequence of the
+general one-frequency support theorem.
+
+\subsubsection{5. Norm cost and numerical
+error}\label{norm-cost-and-numerical-error}
+
+For the linear functional \(\mathcal L_\mu(f)=\int f\,d\mu\), the exact
+worst-case absolute-error amplification is
+
+\[
+\boxed{
+\sup_{\|e\|_\infty\le\eta}|\mathcal L_\mu(e)|=\eta W.
+}
+\]
+
+The upper bound is the total-variation inequality. For equality, write
+\(d\mu=h\,d|\mu|\) with \(|h|=1\) almost everywhere and choose
+\(e=\eta\overline h\). This gives the supremum for bounded measurable
+perturbations. Continuous perturbations approximate the same supremum
+for a finite regular measure on the compact interval. The finite
+examples below attain it exactly.
+
+To guarantee output error at most \(E\) against every perturbation
+bounded by \(\eta\), one needs \(\eta W\le E\). In this model, the
+additional precision attributable to the norm is approximately
+\(\log_2 W\) bits, or its ceiling for an integer bit budget. This is a
+conditioning statement: a large numerical value of \(W\) does not imply
+a runtime lower bound proportional to \(W\). External scaling factors
+must also be included when applying the norm to a larger observable.
+
+The worst-case error model allows arbitrary error phases. It does not
+describe every statistical or structured-noise model. Tang, Garg, and
+Kempf study preparation sensitivity for a particular minimum-energy
+superoscillation construction {[}C1{]}. White and colleagues use known
+frequency-comb support to remove noise outside the occupied frequencies
+{[}C2{]}. Such prior structure is compatible with the operator-norm
+identity; it restricts the allowed perturbations.
+
+\subsubsection{6. What follows for adjacent logarithmic
+frequencies}\label{what-follows-for-adjacent-logarithmic-frequencies}
+
+Set \(\delta_N=\log(1+1/N)\) for an integer \(N\ge2\). Since
+\(\delta_N\le1/N\), a positive normalized filter satisfying the
+adjacent-frequency requirement obeys
+
+\[
+T\ge\frac{\arccos\varepsilon}{\delta_N}
+\ge N\arccos\varepsilon.
+\]
+
+A signed or complex filter obeys
+
+\[
+TW\ge\frac{1-\varepsilon}{\delta_N}
+\ge N(1-\varepsilon).
+\]
+
+These statements concern a filter required to suppress that frequency.
+They do not assert that the actual coefficient \(a(N+1)\) is nonzero. A
+uniform filter for all potentially occupied neighboring frequencies must
+meet the corresponding demands; known arithmetic sparsity may remove
+some demands.
+
+Suppressing one frequency does not bound the full unwanted coefficient
+sum. That needs control of the remaining filter response and coefficient
+weights, together with all evaluation errors. Signed kernels also lose
+the positive-bias interpretation of the Gaussian observable. The
+\href{enclosure/README.md}{Gaussian enclosure note} proves a separate
+bound on its complete ideal bias.
+
+These theorems neither count samples nor establish the cost of
+high-frequency evaluation. Adaptive, nonlinear, and number-theoretic
+methods can use information outside this fixed linear-filter model. No
+general factoring lower bound follows.
+
+\subsubsection{7. Exact finite
+validation}\label{exact-finite-validation}
+
+The program uses Python's standard-library Fraction arithmetic, with
+
+\[
+t=2^{-j},\qquad
+c=\frac{1-t^2}{1+t^2},\qquad
+s=\frac{2t}{1+t^2},\qquad
+\varepsilon=0.
+\]
+
+The fixed values are \(j=1,2,4,8,16,32,64,128,512,1024,4096,8192\). Here
+\(j\) parameterizes a rational point on the unit circle; it is
+\textbf{not an RSA bit length or a target size}. The corresponding angle
+\(\alpha=2\arctan t\) is recorded symbolically and never evaluated
+numerically.
+
+For these cases the sharp norms are rational:
+
+\[
+W_{\mathbb C}=\frac1s=\frac{2^{2j}+1}{2^{j+1}},
+\qquad
+W_{\mathbb R}=\frac1{t^2}=2^{2j}.
+\]
+
+The exact dual witnesses at \(\varepsilon=0\) are
+
+\[
+q_{\mathbb R}(\theta)=\frac{1+c-2\cos\theta}{1-c},
+\qquad
+q_{\mathbb C}(\theta)=\frac{1-ce^{i\theta}}s.
+\]
+
+Both have modulus at most one on \([-\alpha,\alpha]\), by the
+inequalities used above. Their integrals against their extremizing
+measures equal the respective norms. The program verifies their support
+values and objectives, the unit-circle identity, normalized masses,
+forward and backward moments, atom-norm squares, and matching
+primal/dual values. It checks perturbations of norm one and \(1/8\) that
+attain full norm amplification. It also checks the positive two-point
+covariance identity and the positive zero-response boundary with phases
+\(\pm i\).
+
+The continuous feasibility inequalities and variance theorem remain
+written proofs. Finite support checks alone would not prove inequalities
+over an entire arc.
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Recorded check & Result \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Fixed rational cases & 12, with 41 exact checks per case \\
+Positive zero-response boundary & 5 exact checks \\
+Total & All 497 exact checks passed \\
+Mathematical floating-point evaluations & None \\
+Largest recorded numerator or denominator & 16,385 bits \\
+Validation wall time & 0.037322 seconds \\
+Whole-process peak resident memory & 11,927,552 bytes \\
+\end{longtable}
+
+The timing and memory are observations from CPython 3.12.16, not
+complexity guarantees. Validation time includes constructing and
+checking the rational witnesses and result rows after argument parsing.
+It excludes interpreter startup, imports, JSON serialization, and output
+writing. Peak resident memory is sampled after validation and before
+serialization and includes the interpreter. Construction, setup,
+evaluation, and verification are not separately timed. No persistent
+index is used.
+
+Large outputs are symbolic: for example, \(j=8192\) has
+\(W_{\mathbb R}=2^{16384}\) and
+\(W_{\mathbb C}=(2^{16384}+1)/2^{8193}\). Their norm-only precision
+overheads are respectively 16,384 bits and a value strictly between
+8,191 and 8,192 bits. The latter's ceiling is 8,192. Those are
+properties of this synthetic filter example.
+
+From the repository root, reproduce the fixed exact checks with
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python3}\NormalTok{ problems/rsa/experiments/zeta{-}second{-}harmonic/compression/verify\_filters.py}
+\end{Highlighting}
+\end{Shaded}
+
+The optional output-path argument changes only where the JSON is
+written. There is no target, modulus, factor-recovery, or general
+filter-design input.
+
+\subsubsection{References}\label{references-1}
+
+{[}C1{]} Eugene Tang, Lovneesh Garg, and Achim Kempf,
+\href{https://arxiv.org/abs/1512.00109}{Scaling Properties of
+Superoscillations and the Extension to Periodic Signals},
+arXiv:1512.00109 (2015). Sensitivity results for a specified
+minimum-energy construction.
+
+{[}C2{]} Derek D. White et al.,
+\href{https://arxiv.org/abs/2410.05399}{Reconstructing Superoscillations
+Buried Deeply in Noise}, arXiv:2410.05399v2 (2024). Frequency-comb
+reconstruction using known spectral support. These references provide
+context; the filter-class bounds above have their own written
+derivations.
+
+\subsection{15. Analytic Acceleration: Proven Costs and Limits of
+Transfer}\label{analytic-acceleration-proven-costs-and-limits-of-transfer}
+
+The primary sources inspected here contain rigorous acceleration results
+for prime counting, batches of zeta evaluations, and general factoring.
+They do not establish a faster, fully costed method for extracting an
+isolated coefficient of
+
+\[
+F(z)=\frac{\zeta''(z)}{\zeta(z)}=\sum_{n\ge1}a(n)n^{-z}\qquad(\Re z>1)
+\]
+
+at the precision required by this research module. This is a bounded
+conclusion about the inspected sources, not a claim that no relevant
+theorem exists elsewhere. The module's \(O(N\log^2N)\) construction
+counts quadrature nodes; comparing it with a bit-complexity theorem also
+requires charging certified evaluation, preprocessing, storage, and
+arithmetic.
+
+\subsubsection{1. Lagarias--Odlyzko: sublinear analytic prime
+counting}\label{lagariasodlyzko-sublinear-analytic-prime-counting}
+
+J. C. Lagarias and A. M. Odlyzko, \emph{Computing \(\pi(x)\): An
+Analytic Method}, Journal of Algorithms \textbf{8} (1987), 173--191,
+provides a rigorous example of analytic inversion with a complete
+complexity analysis. See the
+\href{https://websites.umich.edu/lagarias/doc/compute.pdf}{author-hosted
+manuscript}, especially Section 3 and Algorithm \(A(\beta)\); the
+parameter is renamed here to avoid confusion with input bit length.
+
+For fixed \(0\le\beta\le1/4\) and every fixed \(\epsilon>0\), the
+algorithm computes the exact prime count in
+
+\[
+O\!\left(x^{(3-2\beta)/5+\epsilon}\right)
+\quad\text{bit operations},\qquad
+O(x^{\beta+\epsilon})\quad\text{space}.
+\]
+
+At \(\beta=1/4\), these become \(O(x^{1/2+\epsilon})\) time and
+\(O(x^{1/4+\epsilon})\) space. The proof charges numerical integration
+and arithmetic corrections. It smooths a counting cutoff, then handles
+prime powers in the transition interval explicitly; Section 3, Lemma 2,
+bounds that correction work.
+
+This is a theorem about an exact summatory count. Replacing its
+integrand with \(F\) does not automatically preserve the correction cost
+or deliver an isolated coefficient. A transfer would require a separate
+proof for the new observable, its correction terms, and its accuracy.
+The asymptotic theorem supplies no practical runtime estimate for a
+particular large input.
+
+\subsubsection{2. Odlyzko--Schönhage: evaluation reuse after
+preprocessing}\label{odlyzkoschuxf6nhage-evaluation-reuse-after-preprocessing}
+
+A. M. Odlyzko and A. Schönhage, \emph{Fast Algorithms for Multiple
+Evaluations of the Riemann Zeta Function}, Transactions of the AMS
+\textbf{309} (1988), 797--809, proves an explicit
+preprocessing-versus-reuse theorem. The
+\href{https://www.ams.org/tran/1988-309-02/S0002-9947-1988-0961614-2/S0002-9947-1988-0961614-2.pdf}{publisher
+PDF} is also available as a
+\href{https://www.linux.ime.usp.br/~tmacedo/Stat/Fast\%20Algorithms\%20for\%20Multiple\%20Evaluations\%20of\%20the\%20Riemann\%20Zeta\%20Function.pdf}{published-paper
+copy}.
+
+\textbf{Theorem 1.1} fixes positive constants \(\delta,\sigma,c\). After
+\(O(T^{1/2+\delta})\) arithmetic operations and \(O(T^{1/2+\delta})\)
+bits of storage, each additional value
+
+\[
+\zeta(\sigma+it),\qquad T\le t\le T+T^{1/2},
+\]
+
+can be computed to error \(T^{-c}\) in \(O(T^\delta)\) operations on
+\(O(\log T)\)-bit numbers. The constants are effectively computable. The
+paper expressly notes that the method offers no advantage for one
+isolated evaluation; Section 5 discusses storage tradeoffs.
+
+This can accelerate a batch of samples. It does not eliminate the number
+of samples required by a chosen quadrature. Nor is the stated theorem
+itself a certified error-and-cost theorem for the quotient
+\(\zeta''/\zeta\) or for inverse coefficient extraction. Derivatives,
+division, all preprocessing intervals, and propagated errors remain part
+of that analysis.
+
+\subsubsection{3. A rigorous general
+benchmark}\label{a-rigorous-general-benchmark}
+
+David Harvey and Markus Hittmeir, \emph{A Log-Log Speedup for Exponent
+One-Fifth Deterministic Integer Factorisation},
+\href{https://arxiv.org/pdf/2105.11105}{arXiv:2105.11105},
+\textbf{Theorem 1.1}, proves a general deterministic factoring bound of
+
+\[
+O\!\left(\frac{N^{1/5}\log^{16/5}N}{(\log\log N)^{3/5}}\right)
+\]
+
+bit operations on a fixed multitape Turing machine with binary input.
+This established benchmark already grows more slowly than the module's
+sampling count. No assertion that it is the latest or practically
+fastest method is needed.
+
+Obtaining factor information first and then using the coefficient
+identity is not an independent spectral shortcut. Likewise, an assumed
+high-accuracy coefficient oracle must have its own evaluation cost
+proved before an oracle reduction demonstrates an acceleration. No
+factoring implementation or input-specific schedule is supplied here.
+
+\subsubsection{4. Resolution and conditioning have model-specific
+meanings}\label{resolution-and-conditioning-have-model-specific-meanings}
+
+Ferreira and Kempf's
+\href{https://sweet.ua.pt/pjf/PDF/Ferreira2006a.pdf}{\emph{Superoscillations:
+Faster Than the Nyquist Rate}}, IEEE Transactions on Signal Processing
+\textbf{54} (2006), 3732--3740, \textbf{Theorem 2}, gives the unique
+minimum-energy bandlimited interpolant through prescribed points. Its
+energy is an inverse-Gram quadratic form. The
+reciprocal-smallest-eigenvalue bound is attained for the corresponding
+data eigenvector. The paper explicitly identifies this as an upper bound
+on required energy, not a universal lower bound for every prescribed
+vector. Its conditioning analysis therefore must not be converted into
+an unconditional computational impossibility claim.
+
+Demanet and Nguyen's
+\href{https://math.mit.edu/icg/papers/scaling-superres.pdf}{\emph{The
+Recoverability Limit for Superresolution via Sparsity}},
+arXiv:1502.01385, \textbf{Theorems 1--2 and Corollary 3}, gives matching
+minimax error scaling
+
+\[
+E(k,\eta)\asymp_k\mathrm{SRF}^{2k-1}\eta
+\]
+
+for fixed sparsity \(k\), sufficiently large superresolution factor, and
+deterministic noise of norm \(\eta\) in its Fourier-grid model. The
+upper argument uses sparse minimization and does not prove a generally
+efficient reconstruction algorithm. It is not a lower bound for a
+special arithmetic coefficient.
+
+Morgenshtern and Candès's
+\href{https://candes.su.domains/publications/downloads/SuperResPositive.pdf}{\emph{Super-Resolution
+of Positive Sources: The Discrete Setup}}, arXiv:1504.00717,
+\textbf{Theorem 1}, proves positive-source reconstruction stability
+proportional to \(C(r)\mathrm{SRF}^{2r}\|z\|_1\), under specified
+Rayleigh-regularity and bandwidth assumptions. Positivity of unknown
+sources differs from positivity of extraction weights. The Dirichlet
+measure has not been shown to meet this theorem's complete model.
+
+\subsubsection{5. Elementary filter bounds and their
+limits}\label{elementary-filter-bounds-and-their-limits}
+
+For a normalized nonnegative measure \(\mu\) supported in \([-T,T]\),
+let \(K(\omega)=\int e^{it\omega}\,d\mu(t)\). The inequality
+\(\cos u\ge1-u^2/2\) gives
+
+\[
+\Re K(\delta)\ge1-T^2\delta^2/2.
+\]
+
+Thus requiring \(|K(\delta)|\le\eta<1\) forces
+\(T|\delta|\ge\sqrt{2(1-\eta)}\). For signed or complex weights of total
+variation \(A\), with \(K(0)=1\), the triangle inequality instead gives
+
+\[
+|1-K(\delta)|\le AT|\delta|,
+\qquad AT|\delta|\ge1-\eta.
+\]
+
+These are elementary norm inequalities, with no novelty claim. They
+constrain the stated linear-filter class, not every arithmetic
+algorithm. Adjacent logarithmic frequencies have separation of order
+\(1/N\), but a requirement to suppress their response is not an
+actual-bias lower bound when their coefficients vanish.
+
+Large \(A\) also amplifies arbitrary bounded sample errors. It does not
+alone imply exponential bit complexity: the additional precision scales
+with \(\log_2 A\). Structured noise can behave differently;
+\href{https://arxiv.org/html/2410.05399v2}{White and coauthors,
+arXiv:2410.05399v2}, use known frequency-comb support to remove noise
+outside that support. Their reconstruction model does not promise
+immunity to arbitrary errors at the retained frequencies.
+
+The inspected results support careful accounting and possible changes of
+observable. They supply no proved transfer that turns the present
+second-harmonic information into faster certified extraction of the
+isolated coefficient.
+
+\subsection{16. Audit of Existing Coefficient and Locator
+Evaluators}\label{audit-of-existing-coefficient-and-locator-evaluators}
+
+This bounded source review found genuine identities, exact local
+computations, and conditional reductions, but no generally applicable
+cheap certified evaluator for the individual ordinary-zeta coefficient
+or a broad factor-location decision. The strongest implemented
+improvement inspected is classical consecutive-product interpolation on
+a supplied interval.
+
+All primary links pin the RSA suite's main commit
+\href{https://github.com/DomTheDeveloper/math/commit/d103e028189cea65a4b2587039c6519686cf57e6}{d103e028189c},
+dated December 4, 2026. Blob identifiers below are twelve-character
+prefixes. This was \textbf{source review}, without Lean replay,
+experimental execution, target searches, or certified evaluation of an
+integral. Recorded performance remains the source's reported evidence.
+
+\subsubsection{1. Efficiency contracts in
+better.lean}\label{efficiency-contracts-in-better.lean}
+
+\href{https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/lean/better.lean}{better.lean},
+blob 10330f251ca2, defines the faster, polynomial-time, and linear-time
+goals as explicitly open propositions. Their statements require one
+fixed machine, correctness on every admitted input containing only N,
+and bounds on actual executions.
+
+The theorem charged\_phases\_suffice\_for\_main requires both all-input
+phased execution certificates and a FasterThanConventionalGNFS rate
+proof. Neither is constructed by that implication. The proved rate
+equivalences organize the questions without supplying an evaluator.
+
+Dynamic preprocessing is charged. Fixed program description and offline
+synthesis are outside this asymptotic model; the source therefore
+requires additional program-size and construction-cost accounting for
+finite-range claims.
+
+\subsubsection{2. Spectral identities and conditional
+decoders}\label{spectral-identities-and-conditional-decoders}
+
+\href{https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/papers/spectral-cancellation/lean/SpectralCancellation.lean}{SpectralCancellation.lean},
+blob afb06f7ce066, proves shifted\_count:
+
+\[
+\#\{(x,y)\bmod n:x^2-y^2=1\}=\varphi(n)
+\]
+
+for nonzero odd n.~Its semiprime\_decoder derives the factor sum from
+that cardinality under primality, coprimality, and oddness assumptions.
+No fast cardinality evaluator accompanies the statement.
+
+The collision decoder is a polynomial identity; the mixed-conic decoder
+assumes opposite sign cases; the Dedekind decoder assumes its decisive
+scalar identity. These are useful reconstruction interfaces. The
+\href{https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/papers/spectral-cancellation/paper.md}{paper},
+blob 8a7858576f93, explicitly describes the spectral coefficient as an
+oracle identity.
+
+\subsubsection{3. A genuine local improvement: interval
+products}\label{a-genuine-local-improvement-interval-products}
+
+That paper and
+\href{https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/papers/spectral-cancellation/interval.c}{interval.c},
+blob e6bc6b2c7a79, give consecutive-product interpolation with exact GMP
+convolution. For a supplied interval of width \(W\), the written
+scalable construction uses softly \(O(\sqrt W)\) arithmetic work. It is
+cheaper than scanning every position.
+
+The implementation validates inversions and distinguishes an empty
+interval, a verified divisor, and unresolved work. Its block parameter
+is capped at 65,536. Reusable setup constructs an N-specific polynomial
+rather than stored factor locations; setup, storage, and query costs are
+disclosed separately.
+
+The scope is local. Covering the full interval below \(\sqrt N\) returns
+the classical softly \(O(N^{1/4})\) scale. Efficient selection or
+coverage of useful intervals remains a separate obligation; this
+construction establishes no new general factoring exponent.
+
+\subsubsection{4. Ordinary-zeta extraction and arithmetic
+correction}\label{ordinary-zeta-extraction-and-arithmetic-correction}
+
+\href{https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/code/signed-midpoints/first-harmonic/ordinary_zeta.py}{ordinary\_zeta.py},
+blob e2a40be17568, uses approximately 480N nonnegative-height samples at
+its defaults, with an approximately 48N-term dense sum at each height.
+Its numerical checks compare meshes and three mpmath values. The file
+supplies no certified Euler--Maclaurin remainder or complete quadrature
+error.
+
+\href{https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/code/signed-midpoints/first-harmonic/verify.py}{verify.py},
+blob 79409290798d, checks the two tiny numerical reconstructions by
+exact division. That validates those outputs without certifying the
+numerical procedure generally.
+
+\href{https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/code/signed-midpoints/first-harmonic/corrected_filter.py}{corrected\_filter.py},
+blob cd75620da83c, loads a selected case and an existing
+neighbor-primality receipt, screens nearby offsets, and certifies a
+reduced smoothing-bias envelope. The subtraction depends on the
+separately established neighboring coefficient. The script supplies
+neither a full integral evaluation nor a sublinear-in-N height scale.
+
+\subsubsection{5. Sawtooth decisions, prime ranks, and saved
+work}\label{sawtooth-decisions-prime-ranks-and-saved-work}
+
+\href{https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/lean/Research/Hilo.lean}{Research/Hilo.lean},
+blob ad9d0beec059, proves exact isolation with b queries assuming
+test(t) is true exactly when t is at most the target. Its bC
+query-charge bound also assumes every query costs at most C. Comparator
+construction and arithmetic overhead remain separate.
+
+The actual
+\href{https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/sawtooth-search/code/sawtooth_search.py}{sawtooth\_search.py},
+blob 5b87397438ce, performs cofactor batches and wheel-filtered half-sum
+tests, preserving certified state across cuts. Exhausted finite work
+raises an exception.
+
+The large-input default avoids exact prime ranks. Explicit rank requests
+can invoke costly prime counting; historical rank selection enumerates
+primes. The
+\href{https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/sawtooth-search/FORMULAS.md}{formula
+catalogue}, blob 2dfd296de15a, charges quadratic-size inverse tables and
+records \(O(N^{3/4})\) sieve updates with \(O(\sqrt N)\) table entries
+for the archived cumulative-rank implementation.
+
+\subsubsection{6. Prime counts and Hurwitz
+cutoffs}\label{prime-counts-and-hurwitz-cutoffs}
+
+\href{https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/lean/Research/SawtoothTipCount.lean}{SawtoothTipCount.lean},
+blob c169fcb0058c, uses canonical Mathlib primes and proves that the tip
+count differs from the prime count at \(\sqrt y\) by at most one. It
+provides no execution-cost theorem. Its final RH equivalence takes the
+classical von Koch equivalence as an explicit premise.
+
+The
+\href{https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/papers/hurwitz-cutoff/paper.tex}{Hurwitz
+cutoff paper}, blob a926b5fb7ba9, proves in writing that a suitably
+padded truncated moment rounds to a value changing when its prime cutoff
+reaches a divisor. Trial division computes this value. Below the smaller
+factor, the omitted normalized contribution still contains the factor
+sum; direct trace enumeration is exponential in padded bit length.
+
+\href{https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/lean/RSA/CutoffEvaluator.lean}{CutoffEvaluator.lean},
+blob 8c74fe347392, contains elementary arithmetic results, including a
+prefix comparison assuming a unique accepted candidate. It does not
+supply the full analytic proof or an efficient evaluator.
+
+\subsubsection{A specific first-harmonic summary
+discrepancy}\label{a-specific-first-harmonic-summary-discrepancy}
+
+The
+\href{https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/artifacts/signed-midpoints/first-harmonic-README.md}{first-harmonic
+README}, blob 0535cb327e40, says in its opening: ``Both of those
+certificates crossed the first midpoint threshold.'' Its cohort table
+instead reports: ``Two certified first readings, zero certified first
+directions.''
+
+The displayed public enclosures start at zero and have upper endpoints
+0.005627884 and 0.003266056. Their respective cutoff values,
+approximately 0.00141330248 and 0.00081925966, lie inside them. Thus
+those enclosures certify neither direction. Later withheld-factor
+comparisons establish the true sides, but cannot turn these coarse
+intervals into direction certificates. The accompanying documentation
+correction makes the opening agree with these intervals and the cohort
+table.
+
+These findings identify the remaining computational obligations in the
+inspected routes. They neither exclude other representations nor prove a
+lower bound for general factoring.
+
+\subsection{Paths forward}\label{paths-forward-1}
+
+\textbf{Source verification.} Obtain the full PDF, author identity,
+version, and citation. Check the proposed analytic proof and its precise
+hypotheses before using it as a trusted theorem.
+
+\textbf{Effective form.} Establish an explicit remainder \(E(T,x)\) and
+threshold on the parameter domain actually needed. A formal statement
+should expose these assumptions instead of hiding them in an evaluator.
+
+\textbf{Constructive connection.} The enclosure theorem now bounds the
+analytic errors of the direct coefficient observable. Certified node
+evaluations and an improvement to its exponential sample count remain
+necessary. Any use of the new harmonic theorem must improve this actual
+weighted computation with an effective error guarantee.
+
+\textbf{Filter compression.} A signed filter proposal must control the
+complete off-target sum, construction cost, evaluation error, and
+cancellation. The sharp one-frequency norm bound is a design constraint,
+not a lower bound for general algorithms. Its additional precision cost
+grows as the logarithm of the variation, so large variation alone does
+not settle runtime.
+
+\textbf{Bounded validation.} Freeze parameters before comparison, charge
+all precomputation and precision, and test the proposed observable on
+independently generated small cases. Report exact recovery separately
+from descriptive correlation. Scale only when the correctness and
+resource bounds justify doing so.
+
+\textbf{Complexity target.} A polynomial-time claim requires polynomial
+total cost in the input bit length, with the needed error guarantee. A
+claimed improvement over a general factoring baseline needs the full
+asymptotic and measured comparison; a constant decrease in one Fourier
+bound is insufficient on its own. No such speedup is established here.
+
+\subsection{References and provenance}\label{references-and-provenance}
+
+{[}1{]} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/25.10}{Section 25.10: Zeros} and
+\href{https://dlmf.nist.gov/25.18}{Section 25.18: Methods of
+Computation}. These support standard definitions and computational
+background, not the new 8/9 claim.
+
+{[}2{]} mpmath documentation,
+\href{https://mpmath.org/doc/current/functions/zeta.html}{Zeta
+functions, L-series and polylogarithms}. Numerical implementation
+reference.
+
+{[}3{]} User-supplied screenshot titled \emph{An upper bound for the
+second harmonic of the zeros of the Riemann zeta function}, received
+December 6, 2026. Author, publication date, version, and full-source URL
+not verified. \href{source.json}{Machine-readable provenance} records
+the screenshot SHA-256, claimed constants, assumptions, and unresolved
+source fields. The source image remains the user-supplied attachment;
+its private attachment identifiers are not published.
+
+\end{document}

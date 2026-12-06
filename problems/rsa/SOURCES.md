@@ -49,3 +49,15 @@ The hull arguments combine sparse prescribed prime digits, arithmetic progressio
 The algebraic background for the other two subjects includes Lucas congruences, binary carries, and polynomial factorization over the rationals. [Rowland](https://arxiv.org/abs/1001.1783) · [Lenstra, Lenstra and Lovász](https://doi.org/10.1007/BF01457454)
 
 [Numerical verification receipt](verification.json) · [Formal source catalogue](lean/CATALOG.md) · [Research threads](RESEARCH-INDEX.md)
+
+## Second-harmonic source intake (December 6, 2026)
+
+The user supplied a screenshot of the abstract titled *An upper bound for the second harmonic of the zeros of the Riemann zeta function*. It explicitly assumes RH and GRH for Dirichlet L-functions and claims normalized asymptotic constants 8/9 and 15/16. The screenshot does not identify an author, date, version, or venue; a matching original manuscript was not located during source review. A pinned secondary note references the exact title and describes a 27-page December 2026 manuscript, but does not supply the original PDF or its author. The updated source record distinguishes that lead from primary verification. The analytic proof has not been examined, and no effective finite remainder is known from the screenshot. This source remains an unverified conditional research input.
+
+[Source record and screenshot fingerprint](experiments/zeta-second-harmonic/source.json) · [Integration note by Dom the Developer](experiments/zeta-second-harmonic/) · [Standard Riemann-Siegel definitions](https://dlmf.nist.gov/25.10). The note byline does not attribute the source manuscript to Dom the Developer.
+
+The [December preprint comparison](experiments/zeta-second-harmonic/literature/README.md) records four primary papers, their assumptions, and an exact finite-parameter audit. The [coefficient transfer note](experiments/zeta-second-harmonic/transfer/README.md) records separate mathematical derivations and bounded checks.
+
+The effective Gaussian enclosure uses the analytic-strip quadrature method of [Trefethen and Weideman, SIAM Review 56 (2014), Section 5](https://doi.org/10.1137/130932132). The adapted proof and constants are written out in the [quadrature note](experiments/zeta-second-harmonic/enclosure/quadrature.md); certified numerical node evaluations remain a separate premise.
+
+The [acceleration review](experiments/zeta-second-harmonic/literature/acceleration.md) records primary theorems of Lagarias–Odlyzko, Odlyzko–Schönhage, Harvey–Hittmeir, and the superresolution literature, with preprocessing, storage, and model assumptions. The [filter note](experiments/zeta-second-harmonic/compression/README.md) supplies elementary sharp bounds and exact rational certificates. The [suite audit](experiments/zeta-second-harmonic/audit/README.md) pins the inspected files to the December 4 main commit and explains a corrected first-harmonic summary.

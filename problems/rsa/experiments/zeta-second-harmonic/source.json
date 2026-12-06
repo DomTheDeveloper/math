@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "record_date": "2026-12-06",
+  "integration_note_author": "Dom the Developer",
+  "source_title": "An upper bound for the second harmonic of the zeros of the Riemann zeta function",
+  "source_author": null,
+  "source_date": null,
+  "source_version": null,
+  "source_url": null,
+  "source_venue": null,
+  "source_kind": "user_supplied_screenshot_of_abstract",
+  "source_sha256": "88e2cdee03b89bf8325798d882a45bfa6d189dc7cc2131624c76434c2e8221d2",
+  "source_status": "full_manuscript_not_located; exact_title_secondary_reference_found; proof_not_examined",
+  "proof_independently_verified": false,
+  "source_hypotheses": [
+    "Riemann hypothesis",
+    "Generalized Riemann hypothesis for Dirichlet L-functions"
+  ],
+  "claims": [
+    {
+      "quantity": "absolute normalized second harmonic of unfolded ordinary zeta zeros",
+      "asymptotic_upper_constant": "8/9",
+      "remainder": "o(1)",
+      "finite_remainder_verified": false
+    },
+    {
+      "quantity": "proportion on any fixed half-spacing lattice",
+      "asymptotic_upper_constant": "17/18",
+      "remainder": "o(1)",
+      "status": "elementary consequence of the claimed moment bound"
+    },
+    {
+      "quantity": "absolute normalized twisted second harmonic",
+      "asymptotic_upper_constant": "15/16",
+      "remainder": "o(1)",
+      "uniformity": "x in a fixed compact subset of (0,infinity)",
+      "finite_remainder_verified": false
+    },
+    {
+      "quantity": "short-interval variant",
+      "interval": "(T,T+H]",
+      "stated_length_condition": "H >= T^(1/2+delta)",
+      "full_statement_verified": false
+    }
+  ],
+  "source_search": {
+    "date": "2026-12-06",
+    "methods": [
+      "exact title and distinctive formulas",
+      "primary repository catalogues and directory listings",
+      "indexed preprint and public GitHub searches"
+    ],
+    "result": "Exact-title secondary reference found; original manuscript, author, and publication identifier remain unverified",
+    "limitations": "Some direct catalogues and recursive-tree requests were unavailable; search is not exhaustive",
+    "followup": "Bounded update check found no new original manuscript or revised PDF among the named sources",
+    "compression_review": "Further primary-source review covered analytic prime counting, batched zeta evaluation, and superresolution; no inspected theorem supplied faster fully costed extraction of the required isolated coefficient"
+  },
+  "math_status": {
+    "finite_implications": "proved in the integration note",
+    "formal_verification": "not performed",
+    "numerical_zeros": "approximate diagnostics only",
+    "factor_recovery": "no new factor or recovery algorithm",
+    "effective_enclosure": "Written unconditional analytic error theorem; numerical use requires externally certified evaluation errors; no target coefficient computed",
+    "filter_compression": "Written sharp extremal bounds for normalized linear filters; 497 exact checks of fixed rational witnesses; no general algorithm lower bound",
+    "suite_audit": "Source review at pinned main commit; no Lean replay or target execution; first-harmonic summary corrected"
+  },
+  "background_references": [
+    "https://dlmf.nist.gov/25.10",
+    "https://dlmf.nist.gov/25.18",
+    "https://mpmath.org/doc/current/functions/zeta.html"
+  ],
+  "secondary_provenance_lead": {
+    "url": "https://github.com/eliottcassidy2000/math/blob/c3f3ea98f89291a3e2d3d3970cb346ac2a78ad0e/05-knowledge/results/zeta_second_harmonic_tournament_moment_20261206/README.md",
+    "repository_commit": "c3f3ea98f89291a3e2d3d3970cb346ac2a78ad0e",
+    "readme_blob_sha": "9ada3f6f42543e3d2a6a16667e1f17389df7e1b1",
+    "reported_pages": 27,
+    "reported_month": "2026-12",
+    "original_manuscript_in_repository": false,
+    "primary_metadata_verified": false,
+    "status": "secondary provenance only"
+  },
+  "followup_files": {
+    "literature": "literature/README.md",
+    "parameter_audit": "literature/parameter_gate.json",
+    "transfer": "transfer/README.md",
+    "checks": "transfer/results.json",
+    "total_bias": "enclosure/README.md",
+    "quadrature": "enclosure/quadrature.md",
+    "integer_schedule": "enclosure/integer_schedule.md",
+    "budget_checks": "enclosure/bounds_results.json",
+    "filter_compression": "compression/README.md",
+    "filter_checks": "compression/results.json",
+    "acceleration_literature": "literature/acceleration.md",
+    "suite_audit": "audit/README.md"
+  }
+}

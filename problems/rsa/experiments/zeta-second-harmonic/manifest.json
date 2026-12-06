@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "author": "Dom the Developer",
+  "base_commit": "d103e028189cea65a4b2587039c6519686cf57e6",
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 21064,
+      "sha256": "39aecf578cfa85e9337f40057e895c7833c71116316448b7dbc36773faae4384"
+    },
+    {
+      "name": "audit/README.md",
+      "bytes": 8839,
+      "sha256": "9bd936547ef35208cfc772f0b3dc4eceabd78f39c0ab11f3aeaa92036c257c78"
+    },
+    {
+      "name": "build.py",
+      "bytes": 4331,
+      "sha256": "2e71c8984bc26465a8801327bf0800563df49783fc363dd8fa20b928e3c9df66"
+    },
+    {
+      "name": "compression/README.md",
+      "bytes": 13202,
+      "sha256": "8069cdb381dee9cfabf973eb340b70e4a32afa732ba1f10a103c137397aa3e29"
+    },
+    {
+      "name": "compression/results.json",
+      "bytes": 31930,
+      "sha256": "4a83ef866ae4feb3bbd61bbb3931b70325c72bceacf676e41be77fff9eeb532c"
+    },
+    {
+      "name": "compression/verify_filters.py",
+      "bytes": 13981,
+      "sha256": "2f489414c1d86e3a69202a5456fee1e31a69783758af3afd07a7d5517d23129b"
+    },
+    {
+      "name": "diagnostic.py",
+      "bytes": 9963,
+      "sha256": "466ddd8fcc88b2733fdda19c591b1a2fad8dcabf76fc2980bdd513e0fc9df191"
+    },
+    {
+      "name": "enclosure/README.md",
+      "bytes": 9226,
+      "sha256": "6924acc163530b31a238eedbebde57ee29d15aa31b5aba6c7c6e10f053356323"
+    },
+    {
+      "name": "enclosure/bounds_results.json",
+      "bytes": 51202,
+      "sha256": "93fe75004dbb92e70f665ee4ccfb1d50d946177b55541e47777eb1b9c52726b4"
+    },
+    {
+      "name": "enclosure/integer_schedule.md",
+      "bytes": 8864,
+      "sha256": "09a33eb239b287b825474a84cc0a81013639b48afe6e4c61bb92f0e4e6104d52"
+    },
+    {
+      "name": "enclosure/quadrature.md",
+      "bytes": 10615,
+      "sha256": "0b86e18adb68b5a96f78785acdb38c8b1975127e7fecdb7579c36d17525a774a"
+    },
+    {
+      "name": "enclosure/verify_bounds.py",
+      "bytes": 7877,
+      "sha256": "18c5dbfe4323ad792a8cef13f9811e57ca5472f8459f0b90094a4639d0c72e5e"
+    },
+    {
+      "name": "index.html",
+      "bytes": 380372,
+      "sha256": "5d435ccc52794518bf428d2bab1093c0cf1170be6b1e4a4100868cdb55eca31d"
+    },
+    {
+      "name": "literature/README.md",
+      "bytes": 9120,
+      "sha256": "5d962dd306044c2c9cfbb276467cca40bfb4d63cbfedfeca5a7252146519c058"
+    },
+    {
+      "name": "literature/acceleration.md",
+      "bytes": 7826,
+      "sha256": "3ac640addd6f9b0de3c0a756478cb45136cbe44906e2ec5627a25adff0359e69"
+    },
+    {
+      "name": "literature/parameter_gate.json",
+      "bytes": 6272,
+      "sha256": "9ba4d800cb79fc1612f58633a0b938852fb9b80e46e208583811cba42744dc56"
+    },
+    {
+      "name": "literature/parameter_gate.py",
+      "bytes": 7312,
+      "sha256": "5289a907a7420347a76f0146fe5fd8f6f9e63cb71c84dbc7e7481cf646fd39a0"
+    },
+    {
+      "name": "paper.pdf",
+      "bytes": 420912,
+      "sha256": "6ef45cec1ddde26fb2f398e31f638f3e32b08a61a0eec1f62055986e8c59a77c"
+    },
+    {
+      "name": "paper.tex",
+      "bytes": 112553,
+      "sha256": "349d9e0c608edcab42e6540316c6eb60de571207616b042a806410a7cafe2960"
+    },
+    {
+      "name": "requirements.txt",
+      "bytes": 14,
+      "sha256": "a699f46ed76bd216f1081b6b2330e4fb45d7c8c5a5354b208694d6590a5a8645"
+    },
+    {
+      "name": "results.json",
+      "bytes": 14781,
+      "sha256": "e39587c0efa9dca2957f5fcf807dc583344a19987082498ac4b36b39e8602379"
+    },
+    {
+      "name": "source.json",
+      "bytes": 4472,
+      "sha256": "188ddef4fb7be0e41b8f5f8a1e946334220ac66c51de360fa266f81cbab7ce1c"
+    },
+    {
+      "name": "style.css",
+      "bytes": 1196,
+      "sha256": "6e33b1ee8bbf62271138f48411eda052958ce587a3cda45298db98836f84f6a3"
+    },
+    {
+      "name": "transfer/README.md",
+      "bytes": 9671,
+      "sha256": "8c966f5a404afc4ad89065749d87ebc9efe3cecf665f712daa74bb8a81bf701d"
+    },
+    {
+      "name": "transfer/results.json",
+      "bytes": 44499,
+      "sha256": "67a9b0056f4f4b8c44223fd8bb13469b877decca5f43db879cd011660f795ea4"
+    },
+    {
+      "name": "transfer/transfer_checks.py",
+      "bytes": 17981,
+      "sha256": "c33ae84250f17363a8ac78027c9219ee73a60072bcf891bfa80e7c1799b24e41"
+    },
+    {
+      "name": "verification.json",
+      "bytes": 2707,
+      "sha256": "e8c69f089af647f7a479e8d1974c00e3bd914f341fe2d5b3fd94463552022b51"
+    },
+    {
+      "name": "verify.py",
+      "bytes": 9553,
+      "sha256": "970a5a8d418cb0989d6b4ba1bf1b0c05659aa06acc435fb8a2b128abf87aa2b5"
+    }
+  ],
+  "validation": {
+    "pdf_pages": 39,
+    "pdf_visual_review": "all 39 pages rendered and inspected; new theorem, symmetrization, validation, and audit pages inspected at full page size",
+    "python_syntax": "passed",
+    "finite_checks": "passed",
+    "analytic_source_theorem": "unverified",
+    "lean": "not run",
+    "parameter_audit": "eight fixed bit lengths; exact rational checks passed; all schedule guards fail",
+    "transfer_checks": "128 exact coefficient identities and bounded numerical checks passed; independent replay agreed",
+    "source_proof": "not verified",
+    "rsa_factor_found": false,
+    "effective_error_theorem": "written proof; not Lean-checked",
+    "integer_parameter_budgets": {
+      "cases": 22,
+      "all_passed": true,
+      "certified_evaluation_radius_supplied": false,
+      "coefficient_enclosure_produced": false
+    },
+    "filter_compression": {
+      "written_proofs": true,
+      "lean_checked": false,
+      "rational_cases": 12,
+      "exact_checks": 497,
+      "all_passed": true,
+      "independent_replay_mathematical_fields_match": true,
+      "target_coefficient_evaluated": false,
+      "general_factoring_lower_bound_claimed": false
+    },
+    "suite_audit": {
+      "snapshot_commit": "d103e028189cea65a4b2587039c6519686cf57e6",
+      "mode": "bounded source review",
+      "lean_replayed": false,
+      "target_experiments_executed": false
+    }
+  },
+  "documentation_correction": {
+    "path": "problems/rsa/artifacts/signed-midpoints/first-harmonic-README.md",
+    "baseline_blob_sha": "0535cb327e407e27a815881bcd19dc161e63470b",
+    "sha256": "29acd246a81f136c66fcf0a8ed9e70faff8874c304ae849b8d12016b191648ea",
+    "claim": "Two certified full-size coarse readings, zero certified first midpoint directions"
+  }
+}

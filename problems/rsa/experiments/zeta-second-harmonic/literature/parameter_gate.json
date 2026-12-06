@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "author": "Dom the Developer",
+  "audit_kind": "exact arithmetic evaluation of a published parameter guard",
+  "scope": "Fixed bit lengths only; no target integer, factor search, or factor-recovery routine is present.",
+  "interpretation": "A failed gate means that the specific published schedule does not satisfy this necessary large-input guard at that bit length. It does not refute the asymptotic theorem, establish factoring hardness, rule out other schedules, or predict runtime.",
+  "theorem_status": "The paper's claimed bound assumes Dirichlet GRH, including RH. This audit does not verify the analytic theorem.",
+  "source": {
+    "title": "Provable Integer Factorization via Multilevel Descent III",
+    "author": "The KeyBreak Cryptanalysis Agent",
+    "paper_date": "2026-12-02",
+    "retrieved_date": "2026-12-06",
+    "url": "https://github.com/ai4crypt/factoring/blob/main/factoring_multilevel_1.9431.pdf",
+    "sections": [
+      "Appendix A.1",
+      "Appendix A.2"
+    ],
+    "printed_page": 18,
+    "pdf_page_index_zero_based": 17,
+    "repository": "ai4crypt/factoring",
+    "repository_commit_sha": "989ffd080926a99a8202f0a30639a2e9068b67d1",
+    "commit_note": "The source directory at this commit confirms the recorded PDF blob.",
+    "git_blob_sha1": "fa1503cf7a900f2fbfd8521e5e3b95ae10db3335",
+    "pdf_sha256": "b35358ba44487ab537edc3fa9dac39357249743933fd5ccd7be5ef47d3afeab9",
+    "pdf_size_bytes": 655268,
+    "source_checks": [
+      "PDF retrieved through the GitHub connector.",
+      "Printed page 18 visually inspected, including R = 10^24 and m = 2^72.",
+      "Git blob SHA-1 independently recomputed from the downloaded PDF bytes.",
+      "PDF SHA-256 independently computed from the downloaded PDF bytes."
+    ]
+  },
+  "arithmetic": "Python standard-library fractions.Fraction; no floating point",
+  "large_integer_encoding": "R, mesh_size, rational numerators and denominators, and e_R are decimal strings. Other integer fields fit exactly in binary64.",
+  "exact_decimal_constants": {
+    "C_star": {
+      "decimal": "1.943136523798923759",
+      "numerator": "1943136523798923759",
+      "denominator": "1000000000000000000"
+    },
+    "A": {
+      "decimal": "0.8505916474054201826709022",
+      "numerator": "4252958237027100913354511",
+      "denominator": "5000000000000000000000000"
+    },
+    "delta": {
+      "decimal": "1.0145263710679177180882196",
+      "numerator": "2536315927669794295220549",
+      "denominator": "2500000000000000000000000"
+    },
+    "kappa": {
+      "decimal": "0.6035533905932737622004222",
+      "numerator": "3017766952966368811002111",
+      "denominator": "5000000000000000000000000"
+    }
+  },
+  "R": "1000000000000000000000000",
+  "mesh_size": "4722366482869645213696",
+  "definitions": {
+    "m_b": "bit_length(n)",
+    "d": "least odd integer d >= 3 satisfying d^3*m_b >= delta^3*n",
+    "t": "d*m_b",
+    "k0": "ceil(kappa*d)",
+    "e_A": "ceil(A*t/delta)",
+    "e_R": "ceil(R*t/delta)",
+    "e0": "floor((n-5)/(2*k0))-1",
+    "gate": "e0 > e_R >= e_A >= 1"
+  },
+  "cases": [
+    {
+      "input_bit_length": 128,
+      "m_b": 8,
+      "d": 3,
+      "t": 24,
+      "k0": 2,
+      "e_A": 21,
+      "e_R": "23656358951751007842181803",
+      "e0": 29,
+      "guards": {
+        "e0_gt_e_R": false,
+        "e_R_ge_e_A": true,
+        "e_A_ge_1": true
+      },
+      "published_schedule_gate_passes": false,
+      "rounding_checks_passed": true
+    },
+    {
+      "input_bit_length": 256,
+      "m_b": 9,
+      "d": 5,
+      "t": 45,
+      "k0": 4,
+      "e_A": 38,
+      "e_R": "44355673034533139704090880",
+      "e0": 30,
+      "guards": {
+        "e0_gt_e_R": false,
+        "e_R_ge_e_A": true,
+        "e_A_ge_1": true
+      },
+      "published_schedule_gate_passes": false,
+      "rounding_checks_passed": true
+    },
+    {
+      "input_bit_length": 512,
+      "m_b": 10,
+      "d": 5,
+      "t": 50,
+      "k0": 4,
+      "e_A": 42,
+      "e_R": "49284081149481266337878756",
+      "e0": 62,
+      "guards": {
+        "e0_gt_e_R": false,
+        "e_R_ge_e_A": true,
+        "e_A_ge_1": true
+      },
+      "published_schedule_gate_passes": false,
+      "rounding_checks_passed": true
+    },
+    {
+      "input_bit_length": 928,
+      "m_b": 10,
+      "d": 5,
+      "t": 50,
+      "k0": 4,
+      "e_A": 42,
+      "e_R": "49284081149481266337878756",
+      "e0": 114,
+      "guards": {
+        "e0_gt_e_R": false,
+        "e_R_ge_e_A": true,
+        "e_A_ge_1": true
+      },
+      "published_schedule_gate_passes": false,
+      "rounding_checks_passed": true
+    },
+    {
+      "input_bit_length": 1024,
+      "m_b": 11,
+      "d": 5,
+      "t": 55,
+      "k0": 4,
+      "e_A": 47,
+      "e_R": "54212489264429392971666631",
+      "e0": 126,
+      "guards": {
+        "e0_gt_e_R": false,
+        "e_R_ge_e_A": true,
+        "e_A_ge_1": true
+      },
+      "published_schedule_gate_passes": false,
+      "rounding_checks_passed": true
+    },
+    {
+      "input_bit_length": 2048,
+      "m_b": 12,
+      "d": 7,
+      "t": 84,
+      "k0": 5,
+      "e_A": 71,
+      "e_R": "82797256331128527447636310",
+      "e0": 203,
+      "guards": {
+        "e0_gt_e_R": false,
+        "e_R_ge_e_A": true,
+        "e_A_ge_1": true
+      },
+      "published_schedule_gate_passes": false,
+      "rounding_checks_passed": true
+    },
+    {
+      "input_bit_length": 4096,
+      "m_b": 13,
+      "d": 7,
+      "t": 91,
+      "k0": 5,
+      "e_A": 77,
+      "e_R": "89697027692055904734939335",
+      "e0": 408,
+      "guards": {
+        "e0_gt_e_R": false,
+        "e_R_ge_e_A": true,
+        "e_A_ge_1": true
+      },
+      "published_schedule_gate_passes": false,
+      "rounding_checks_passed": true
+    },
+    {
+      "input_bit_length": 8192,
+      "m_b": 14,
+      "d": 9,
+      "t": 126,
+      "k0": 6,
+      "e_A": 106,
+      "e_R": "124195884496692791171454464",
+      "e0": 681,
+      "guards": {
+        "e0_gt_e_R": false,
+        "e_R_ge_e_A": true,
+        "e_A_ge_1": true
+      },
+      "published_schedule_gate_passes": false,
+      "rounding_checks_passed": true
+    }
+  ],
+  "summary": {
+    "case_count": 8,
+    "passing_gate_count": 0,
+    "failing_gate_count": 8,
+    "all_rounding_checks_passed": true,
+    "reviewed_928_bit_values_matched": true
+  }
+}
