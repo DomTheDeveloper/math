@@ -80,7 +80,7 @@ The same guard fails at all eight fixed audit lengths: 128, 256, 512, 928, 1024,
 
 The conclusion is specific: this parameter witness cannot proceed to construct its descent levels under its stated guard at those sizes. Appendix A.5, page 21, provides for a deterministic backup and small-input trial division; pages 11 and 38 discuss interleaving trial division to ensure termination. A finite fallback is compatible with an asymptotic claim. This audit neither invalidates that claim nor excludes another schedule, and it gives no runtime estimate for either.
 
-To reproduce the arithmetic, run `python3 parameter_gate.py` from the `literature/` subdirectory of this research module. The [JSON report](parameter_gate.json) pins the source PDF by Git blob SHA-1 and SHA-256. No repository commit SHA was recorded; the report preserves that distinction.
+To reproduce the arithmetic, run `python3 parameter_gate.py` from the `literature/` subdirectory of this research module. The [JSON report](parameter_gate.json) pins the source PDF by Git blob SHA-1 and SHA-256. A later directory check also confirmed that PDF blob at [repository commit 989ffd0](https://github.com/ai4crypt/factoring/tree/989ffd080926a99a8202f0a30639a2e9068b67d1); its bytes are unchanged.
 
 ## 3. Provenance and what remains missing
 

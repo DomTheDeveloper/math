@@ -51,13 +51,15 @@
       "indexed preprint and public GitHub searches"
     ],
     "result": "Exact-title secondary reference found; original manuscript, author, and publication identifier remain unverified",
-    "limitations": "Some direct catalogues and recursive-tree requests were unavailable; search is not exhaustive"
+    "limitations": "Some direct catalogues and recursive-tree requests were unavailable; search is not exhaustive",
+    "followup": "Bounded update check found no new original manuscript or revised PDF among the named sources"
   },
   "math_status": {
     "finite_implications": "proved in the integration note",
     "formal_verification": "not performed",
     "numerical_zeros": "approximate diagnostics only",
-    "factor_recovery": "no new factor or recovery algorithm"
+    "factor_recovery": "no new factor or recovery algorithm",
+    "effective_enclosure": "Written unconditional analytic error theorem; numerical use requires externally certified evaluation errors; no target coefficient computed"
   },
   "background_references": [
     "https://dlmf.nist.gov/25.10",
@@ -78,6 +80,10 @@
     "literature": "literature/README.md",
     "parameter_audit": "literature/parameter_gate.json",
     "transfer": "transfer/README.md",
-    "checks": "transfer/results.json"
+    "checks": "transfer/results.json",
+    "total_bias": "enclosure/README.md",
+    "quadrature": "enclosure/quadrature.md",
+    "integer_schedule": "enclosure/integer_schedule.md",
+    "budget_checks": "enclosure/bounds_results.json"
   }
 }

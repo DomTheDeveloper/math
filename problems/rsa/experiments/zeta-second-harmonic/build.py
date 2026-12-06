@@ -15,8 +15,14 @@ TITLE = 'Second-Harmonic Bounds and the RSA Research Suite'
 def expanded_source():
     source = (BASE/'README.md').read_text()
     notes = []
-    for folder, number, prefix in [('literature', 9, 'L'), ('transfer', 10, 'T')]:
-        lines = (BASE/folder/'README.md').read_text().splitlines()
+    for folder, filename, number, prefix in [
+        ('literature', 'README.md', 9, 'L'),
+        ('transfer', 'README.md', 10, 'T'),
+        ('enclosure', 'README.md', 11, 'E'),
+        ('enclosure', 'quadrature.md', 12, 'Q'),
+        ('enclosure', 'integer_schedule.md', 13, 'I'),
+    ]:
+        lines = (BASE/folder/filename).read_text().splitlines()
         title = lines[0].removeprefix('# ')
         body = '\n'.join(lines[5:]).lstrip()
         body = re.sub(r'^##', '###', body, flags=re.MULTILINE)

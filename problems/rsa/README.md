@@ -246,7 +246,7 @@ Pages, experiments, analytic proofs, and original Lean console records are docum
 
 ## Experiments
 
-[Second-harmonic bounds for zeta zeros](experiments/zeta-second-harmonic/) adds a conditional source record, sharp finite occupancy and dispersion proofs, exact synthetic checks, and a 64-zero numerical diagnostic. The follow-up includes four-paper comparison, a finite parameter audit, and coefficient-transfer derivations with bounded validation. The source assumes RH and Dirichlet GRH; its full manuscript remains unverified. A second-harmonic bound does not itself supply a semiprime locator or a new factor. [Research note](experiments/zeta-second-harmonic/paper.pdf) · [Code and results](experiments/zeta-second-harmonic/README.md)
+[Second-harmonic bounds for zeta zeros](experiments/zeta-second-harmonic/) adds a conditional source record, sharp finite occupancy and dispersion proofs, exact synthetic checks, and a 64-zero numerical diagnostic. The follow-up includes four-paper comparison, a finite parameter audit, and coefficient-transfer derivations with bounded validation. The latest addition proves a complete analytic error budget and universal sufficient coefficient accuracy, with exact parameter-budget checks. The source assumes RH and Dirichlet GRH; its full manuscript remains unverified. A second-harmonic bound does not itself supply a semiprime locator or a new factor. [Research note](experiments/zeta-second-harmonic/paper.pdf) · [Code and results](experiments/zeta-second-harmonic/README.md)
 
 [RSA experiment records and data](experiments/)
 

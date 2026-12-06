@@ -20,6 +20,7 @@ The follow-up adds a comparison of four primary research papers, an exact audit 
 | Semiprime-specific factor information | No new certified information supplied by this module |
 | Published finite parameter schedule | Exact rational audit at eight fixed input sizes; analytic theorem not verified |
 | Coefficient transfer | Written identities and error implications, with separate exact and numerical checks |
+| Effective coefficient enclosure | Unconditional analytic error bounds; numerical use requires certified evaluation errors |
 | Lean formalization | Not performed; no kernel-checked claim is made |
 
 [Research note (PDF)](paper.pdf) | [LaTeX](paper.tex) | [Source record](source.json) | [Diagnostic](diagnostic.py) | [Checks](verify.py) | [Numerical results](results.json) | [Verification receipt](verification.json)
@@ -226,7 +227,11 @@ A single direct phase sum over $m$ stored terms requires $O(m)$ high-precision o
 
 ## Follow-up research and mathematical transfer
 
-[Preprint comparison and parameter audit](literature/README.md) reviews the primary papers and their finite applicability. [Coefficient transfer derivations](transfer/README.md) gives proofs of the positivity, residue, conditioning, and Gaussian-response identities. Both notes are included in the HTML and PDF exports.
+[Preprint comparison and parameter audit](literature/README.md) reviews the primary papers and their finite applicability. [Coefficient transfer derivations](transfer/README.md) gives proofs of the positivity, residue, conditioning, and Gaussian-response identities.
+
+The new [total smoothing-bias proof](enclosure/README.md), [finite quadrature theorem](enclosure/quadrature.md), and [explicit integer parameter schedule](enclosure/integer_schedule.md) give a complete analytic error budget. Numerical use requires certified evaluation errors. Both inverse-square-root and inverse-linear coefficient tolerances have direct grids of $\Theta(N(\log N)^2)$ nodes. A sufficient coefficient accuracy for every distinct-prime semiprime is now proved: error below $1/N$, followed by projection into the physical coefficient interval, gives factor-sum error below $1/4$. A fast evaluator remains unresolved. All five follow-up notes are included in the HTML and PDF exports.
+
+[Exact parameter-budget checks](enclosure/verify_bounds.py) · [Recorded budget checks](enclosure/bounds_results.json)
 
 [Exact parameter audit](literature/parameter_gate.py) · [Audit results](literature/parameter_gate.json) · [Transfer checks](transfer/transfer_checks.py) · [Transfer results](transfer/results.json)
 
@@ -238,7 +243,7 @@ A single direct phase sum over $m$ stored terms requires $O(m)$ high-precision o
 
 **Effective form.** Establish an explicit remainder $E(T,x)$ and threshold on the parameter domain actually needed. A formal statement should expose these assumptions instead of hiding them in an evaluator.
 
-**Constructive connection.** Control the derivative-weighted observable identified in the transfer note and provide a certified coefficient enclosure on the scale $N^{-1/2}$. An improvement to a global zero statistic must be shown to improve the suite's actual recovery objective.
+**Constructive connection.** The enclosure theorem now bounds the analytic errors of the direct coefficient observable. Certified node evaluations and an improvement to its exponential sample count remain necessary. Any use of the new harmonic theorem must improve this actual weighted computation with an effective error guarantee.
 
 **Bounded validation.** Freeze parameters before comparison, charge all precomputation and precision, and test the proposed observable on independently generated small cases. Report exact recovery separately from descriptive correlation. Scale only when the correctness and resource bounds justify doing so.
 

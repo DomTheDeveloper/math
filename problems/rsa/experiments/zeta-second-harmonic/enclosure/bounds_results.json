@@ -1,0 +1,1860 @@
+{
+  "schema_version": 1,
+  "author": "Dom the Developer",
+  "generated_at_utc": "2026-12-06T18:48:18.522774+00:00",
+  "verification_kind": "exact_finite_parameter_arithmetic",
+  "all_passed": true,
+  "case_count": 22,
+  "fixed_even_b": [
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    512,
+    1024,
+    2048,
+    8192
+  ],
+  "r_modes": [
+    "b/2",
+    "b"
+  ],
+  "arithmetic": "Python integers, math.isqrt, and fractions.Fraction; no floating-point bounds",
+  "analytic_premises": [
+    "F(z)=zeta''(z)/zeta(z) has a nonnegative absolutely convergent Dirichlet series for Re(z)>1",
+    "F(2)<2, F(3/2)<17, F(5/2)<1",
+    "e>2, exp(1/8)<2, pi>3",
+    "The Gaussian identity, the stated Mills tail bound, and the analytic-strip alias bound"
+  ],
+  "evaluation_radius_verified": false,
+  "coefficient_enclosure_produced": false,
+  "scope": "Finite exact parameter envelopes only. The written proof covers the full domain. The coefficient-error conclusion is conditional on an external certified radius for the complete finite weighted sum.",
+  "cost": {
+    "parameter_checks_seconds": 0.008503646000008303,
+    "timing_scope": "Fixed parameter arithmetic and result construction only; excludes JSON file writing.",
+    "whole_process_peak_rss_bytes": 10616832,
+    "memory_scope": "Whole Python process including imports; only fixed parameter arithmetic was executed. No grid nodes or integrand values were allocated.",
+    "persistent_lookup_index_bytes": 0,
+    "integrand_evaluations": 0,
+    "allocated_quadrature_nodes": 0
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "cases": [
+    {
+      "b": 2,
+      "r": 1,
+      "mode": "half_bit_accuracy",
+      "synthetic_N": {
+        "expression": "2^2 - 1",
+        "bit_length": 2
+      },
+      "epsilon": {
+        "expression": "2^(-1)"
+      },
+      "radicand": 18,
+      "s": 5,
+      "s_squared": 25,
+      "floor_s_squared_over_two": 12,
+      "k": 5,
+      "tau": {
+        "expression": "2^2 * 5",
+        "bit_length": 5
+      },
+      "h": {
+        "numerator": 1,
+        "denominator": 5
+      },
+      "M": {
+        "expression": "2^2 * 25 * 5",
+        "bit_length": 9,
+        "ceiling_is_redundant": true
+      },
+      "grid_node_count": {
+        "expression": "2 * (2^2 * 25 * 5) + 1",
+        "bit_length": 10,
+        "allocated_nodes": 0
+      },
+      "node_index_bit_length": 9,
+      "dyadic_envelope": {
+        "covers": [
+          "global_smoothing",
+          "discrete_tail"
+        ],
+        "expression": "2 * (2^2 - 1)^2 / 2^12",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 4,
+          "denominator_bit_length": 8,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -3
+          },
+          "exact_fraction": "9/128"
+        },
+        "budget_passed": true
+      },
+      "alias_envelope": {
+        "expression": "19 * 2^5 / (2^15 - 1)",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 14,
+          "denominator_bit_length": 15,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          },
+          "exact_fraction": "9728/32767"
+        },
+        "budget_passed": true
+      },
+      "conditional_total": {
+        "assumed_evaluation_radius": "epsilon/8 for the complete finite weighted sum",
+        "ratio_to_epsilon_over_two": {
+          "numerator_bit_length": 22,
+          "denominator_bit_length": 23,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          },
+          "exact_fraction": "3014583/8388352"
+        },
+        "budget_passed": true
+      },
+      "integer_parameter_relations_passed": true,
+      "M_at_most_72_N_b_plus_r_squared": true
+    },
+    {
+      "b": 2,
+      "r": 2,
+      "mode": "full_bit_accuracy",
+      "synthetic_N": {
+        "expression": "2^2 - 1",
+        "bit_length": 2
+      },
+      "epsilon": {
+        "expression": "2^(-2)"
+      },
+      "radicand": 20,
+      "s": 5,
+      "s_squared": 25,
+      "floor_s_squared_over_two": 12,
+      "k": 6,
+      "tau": {
+        "expression": "2^2 * 5",
+        "bit_length": 5
+      },
+      "h": {
+        "numerator": 1,
+        "denominator": 6
+      },
+      "M": {
+        "expression": "2^2 * 25 * 6",
+        "bit_length": 10,
+        "ceiling_is_redundant": true
+      },
+      "grid_node_count": {
+        "expression": "2 * (2^2 * 25 * 6) + 1",
+        "bit_length": 11,
+        "allocated_nodes": 0
+      },
+      "node_index_bit_length": 10,
+      "dyadic_envelope": {
+        "covers": [
+          "global_smoothing",
+          "discrete_tail"
+        ],
+        "expression": "2 * (2^2 - 1)^2 / 2^12",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 4,
+          "denominator_bit_length": 7,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -2
+          },
+          "exact_fraction": "9/64"
+        },
+        "budget_passed": true
+      },
+      "alias_envelope": {
+        "expression": "19 * 2^5 / (2^18 - 1)",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 11,
+          "denominator_bit_length": 14,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -3
+          },
+          "exact_fraction": "1024/13797"
+        },
+        "budget_passed": true
+      },
+      "conditional_total": {
+        "assumed_evaluation_radius": "epsilon/8 for the complete finite weighted sum",
+        "ratio_to_epsilon_over_two": {
+          "numerator_bit_length": 20,
+          "denominator_bit_length": 21,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          },
+          "exact_fraction": "598445/1766016"
+        },
+        "budget_passed": true
+      },
+      "integer_parameter_relations_passed": true,
+      "M_at_most_72_N_b_plus_r_squared": true
+    },
+    {
+      "b": 4,
+      "r": 2,
+      "mode": "half_bit_accuracy",
+      "synthetic_N": {
+        "expression": "2^4 - 1",
+        "bit_length": 4
+      },
+      "epsilon": {
+        "expression": "2^(-2)"
+      },
+      "radicand": 28,
+      "s": 6,
+      "s_squared": 36,
+      "floor_s_squared_over_two": 18,
+      "k": 7,
+      "tau": {
+        "expression": "2^4 * 6",
+        "bit_length": 7
+      },
+      "h": {
+        "numerator": 1,
+        "denominator": 7
+      },
+      "M": {
+        "expression": "2^4 * 36 * 7",
+        "bit_length": 12,
+        "ceiling_is_redundant": true
+      },
+      "grid_node_count": {
+        "expression": "2 * (2^4 * 36 * 7) + 1",
+        "bit_length": 13,
+        "allocated_nodes": 0
+      },
+      "node_index_bit_length": 12,
+      "dyadic_envelope": {
+        "covers": [
+          "global_smoothing",
+          "discrete_tail"
+        ],
+        "expression": "2 * (2^4 - 1)^2 / 2^18",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 8,
+          "denominator_bit_length": 13,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -4
+          },
+          "exact_fraction": "225/4096"
+        },
+        "budget_passed": true
+      },
+      "alias_envelope": {
+        "expression": "19 * 2^10 / (2^21 - 1)",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 20,
+          "denominator_bit_length": 21,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          },
+          "exact_fraction": "622592/2097151"
+        },
+        "budget_passed": true
+      },
+      "conditional_total": {
+        "assumed_evaluation_radius": "epsilon/8 for the complete finite weighted sum",
+        "ratio_to_epsilon_over_two": {
+          "numerator_bit_length": 33,
+          "denominator_bit_length": 34,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          },
+          "exact_fraction": "6041892639/17179860992"
+        },
+        "budget_passed": true
+      },
+      "integer_parameter_relations_passed": true,
+      "M_at_most_72_N_b_plus_r_squared": true
+    },
+    {
+      "b": 4,
+      "r": 4,
+      "mode": "full_bit_accuracy",
+      "synthetic_N": {
+        "expression": "2^4 - 1",
+        "bit_length": 4
+      },
+      "epsilon": {
+        "expression": "2^(-4)"
+      },
+      "radicand": 32,
+      "s": 6,
+      "s_squared": 36,
+      "floor_s_squared_over_two": 18,
+      "k": 8,
+      "tau": {
+        "expression": "2^4 * 6",
+        "bit_length": 7
+      },
+      "h": {
+        "numerator": 1,
+        "denominator": 8
+      },
+      "M": {
+        "expression": "2^4 * 36 * 8",
+        "bit_length": 13,
+        "ceiling_is_redundant": true
+      },
+      "grid_node_count": {
+        "expression": "2 * (2^4 * 36 * 8) + 1",
+        "bit_length": 14,
+        "allocated_nodes": 0
+      },
+      "node_index_bit_length": 13,
+      "dyadic_envelope": {
+        "covers": [
+          "global_smoothing",
+          "discrete_tail"
+        ],
+        "expression": "2 * (2^4 - 1)^2 / 2^18",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 8,
+          "denominator_bit_length": 11,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -2
+          },
+          "exact_fraction": "225/1024"
+        },
+        "budget_passed": true
+      },
+      "alias_envelope": {
+        "expression": "19 * 2^10 / (2^24 - 1)",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 22,
+          "denominator_bit_length": 24,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -2
+          },
+          "exact_fraction": "2490368/16777215"
+        },
+        "budget_passed": true
+      },
+      "conditional_total": {
+        "assumed_evaluation_radius": "epsilon/8 for the complete finite weighted sum",
+        "ratio_to_epsilon_over_two": {
+          "numerator_bit_length": 34,
+          "denominator_bit_length": 35,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          },
+          "exact_fraction": "13639875871/34359736320"
+        },
+        "budget_passed": true
+      },
+      "integer_parameter_relations_passed": true,
+      "M_at_most_72_N_b_plus_r_squared": true
+    },
+    {
+      "b": 8,
+      "r": 4,
+      "mode": "half_bit_accuracy",
+      "synthetic_N": {
+        "expression": "2^8 - 1",
+        "bit_length": 8
+      },
+      "epsilon": {
+        "expression": "2^(-4)"
+      },
+      "radicand": 48,
+      "s": 7,
+      "s_squared": 49,
+      "floor_s_squared_over_two": 24,
+      "k": 11,
+      "tau": {
+        "expression": "2^8 * 7",
+        "bit_length": 11
+      },
+      "h": {
+        "numerator": 1,
+        "denominator": 11
+      },
+      "M": {
+        "expression": "2^8 * 49 * 11",
+        "bit_length": 18,
+        "ceiling_is_redundant": true
+      },
+      "grid_node_count": {
+        "expression": "2 * (2^8 * 49 * 11) + 1",
+        "bit_length": 19,
+        "allocated_nodes": 0
+      },
+      "node_index_bit_length": 18,
+      "dyadic_envelope": {
+        "covers": [
+          "global_smoothing",
+          "discrete_tail"
+        ],
+        "expression": "2 * (2^8 - 1)^2 / 2^24",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 16,
+          "denominator_bit_length": 17,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": 0
+          },
+          "exact_fraction": "65025/65536"
+        },
+        "budget_passed": true
+      },
+      "alias_envelope": {
+        "expression": "19 * 2^20 / (2^33 - 1)",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 32,
+          "denominator_bit_length": 33,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          },
+          "exact_fraction": "2550136832/8589934591"
+        },
+        "budget_passed": true
+      },
+      "conditional_total": {
+        "assumed_evaluation_radius": "epsilon/8 for the complete finite weighted sum",
+        "ratio_to_epsilon_over_two": {
+          "numerator_bit_length": 50,
+          "denominator_bit_length": 50,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": 0
+          },
+          "exact_fraction": "923598357168639/1125899906711552"
+        },
+        "budget_passed": true
+      },
+      "integer_parameter_relations_passed": true,
+      "M_at_most_72_N_b_plus_r_squared": true
+    },
+    {
+      "b": 8,
+      "r": 8,
+      "mode": "full_bit_accuracy",
+      "synthetic_N": {
+        "expression": "2^8 - 1",
+        "bit_length": 8
+      },
+      "epsilon": {
+        "expression": "2^(-8)"
+      },
+      "radicand": 56,
+      "s": 8,
+      "s_squared": 64,
+      "floor_s_squared_over_two": 32,
+      "k": 13,
+      "tau": {
+        "expression": "2^8 * 8",
+        "bit_length": 12
+      },
+      "h": {
+        "numerator": 1,
+        "denominator": 13
+      },
+      "M": {
+        "expression": "2^8 * 64 * 13",
+        "bit_length": 18,
+        "ceiling_is_redundant": true
+      },
+      "grid_node_count": {
+        "expression": "2 * (2^8 * 64 * 13) + 1",
+        "bit_length": 19,
+        "allocated_nodes": 0
+      },
+      "node_index_bit_length": 18,
+      "dyadic_envelope": {
+        "covers": [
+          "global_smoothing",
+          "discrete_tail"
+        ],
+        "expression": "2 * (2^8 - 1)^2 / 2^32",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 16,
+          "denominator_bit_length": 21,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -4
+          },
+          "exact_fraction": "65025/1048576"
+        },
+        "budget_passed": true
+      },
+      "alias_envelope": {
+        "expression": "19 * 2^20 / (2^39 - 1)",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 36,
+          "denominator_bit_length": 39,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -3
+          },
+          "exact_fraction": "40802189312/549755813887"
+        },
+        "budget_passed": true
+      },
+      "conditional_total": {
+        "assumed_evaluation_radius": "epsilon/8 for the complete finite weighted sum",
+        "ratio_to_epsilon_over_two": {
+          "numerator_bit_length": 59,
+          "denominator_bit_length": 60,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          },
+          "exact_fraction": "345370346179199487/1152921504604749824"
+        },
+        "budget_passed": true
+      },
+      "integer_parameter_relations_passed": true,
+      "M_at_most_72_N_b_plus_r_squared": true
+    },
+    {
+      "b": 16,
+      "r": 8,
+      "mode": "half_bit_accuracy",
+      "synthetic_N": {
+        "expression": "2^16 - 1",
+        "bit_length": 16
+      },
+      "epsilon": {
+        "expression": "2^(-8)"
+      },
+      "radicand": 88,
+      "s": 10,
+      "s_squared": 100,
+      "floor_s_squared_over_two": 50,
+      "k": 19,
+      "tau": {
+        "expression": "2^16 * 10",
+        "bit_length": 20
+      },
+      "h": {
+        "numerator": 1,
+        "denominator": 19
+      },
+      "M": {
+        "expression": "2^16 * 100 * 19",
+        "bit_length": 27,
+        "ceiling_is_redundant": true
+      },
+      "grid_node_count": {
+        "expression": "2 * (2^16 * 100 * 19) + 1",
+        "bit_length": 28,
+        "allocated_nodes": 0
+      },
+      "node_index_bit_length": 27,
+      "dyadic_envelope": {
+        "covers": [
+          "global_smoothing",
+          "discrete_tail"
+        ],
+        "expression": "2 * (2^16 - 1)^2 / 2^50",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 32,
+          "denominator_bit_length": 39,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -6
+          },
+          "exact_fraction": "4294836225/274877906944"
+        },
+        "budget_passed": true
+      },
+      "alias_envelope": {
+        "expression": "19 * 2^40 / (2^57 - 1)",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 56,
+          "denominator_bit_length": 57,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          },
+          "exact_fraction": "42784196460019712/144115188075855871"
+        },
+        "budget_passed": true
+      },
+      "conditional_total": {
+        "assumed_evaluation_radius": "epsilon/8 for the complete finite weighted sum",
+        "ratio_to_epsilon_over_two": {
+          "numerator_bit_length": 95,
+          "denominator_bit_length": 96,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          },
+          "exact_fraction": "26306206945492514409367601151/79228162514264337043788136448"
+        },
+        "budget_passed": true
+      },
+      "integer_parameter_relations_passed": true,
+      "M_at_most_72_N_b_plus_r_squared": true
+    },
+    {
+      "b": 16,
+      "r": 16,
+      "mode": "full_bit_accuracy",
+      "synthetic_N": {
+        "expression": "2^16 - 1",
+        "bit_length": 16
+      },
+      "epsilon": {
+        "expression": "2^(-16)"
+      },
+      "radicand": 104,
+      "s": 11,
+      "s_squared": 121,
+      "floor_s_squared_over_two": 60,
+      "k": 22,
+      "tau": {
+        "expression": "2^16 * 11",
+        "bit_length": 20
+      },
+      "h": {
+        "numerator": 1,
+        "denominator": 22
+      },
+      "M": {
+        "expression": "2^16 * 121 * 22",
+        "bit_length": 28,
+        "ceiling_is_redundant": true
+      },
+      "grid_node_count": {
+        "expression": "2 * (2^16 * 121 * 22) + 1",
+        "bit_length": 29,
+        "allocated_nodes": 0
+      },
+      "node_index_bit_length": 28,
+      "dyadic_envelope": {
+        "covers": [
+          "global_smoothing",
+          "discrete_tail"
+        ],
+        "expression": "2 * (2^16 - 1)^2 / 2^60",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 32,
+          "denominator_bit_length": 41,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -8
+          },
+          "exact_fraction": "4294836225/1099511627776"
+        },
+        "budget_passed": true
+      },
+      "alias_envelope": {
+        "expression": "19 * 2^40 / (2^66 - 1)",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 64,
+          "denominator_bit_length": 66,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -2
+          },
+          "exact_fraction": "10952754293765046272/73786976294838206463"
+        },
+        "budget_passed": true
+      },
+      "conditional_total": {
+        "assumed_evaluation_radius": "epsilon/8 for the complete finite weighted sum",
+        "ratio_to_epsilon_over_two": {
+          "numerator_bit_length": 106,
+          "denominator_bit_length": 107,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          },
+          "exact_fraction": "46903062537111717914085408505855/162259276829213363389378987032576"
+        },
+        "budget_passed": true
+      },
+      "integer_parameter_relations_passed": true,
+      "M_at_most_72_N_b_plus_r_squared": true
+    },
+    {
+      "b": 32,
+      "r": 16,
+      "mode": "half_bit_accuracy",
+      "synthetic_N": {
+        "expression": "2^32 - 1",
+        "bit_length": 32
+      },
+      "epsilon": {
+        "expression": "2^(-16)"
+      },
+      "radicand": 168,
+      "s": 13,
+      "s_squared": 169,
+      "floor_s_squared_over_two": 84,
+      "k": 35,
+      "tau": {
+        "expression": "2^32 * 13",
+        "bit_length": 36
+      },
+      "h": {
+        "numerator": 1,
+        "denominator": 35
+      },
+      "M": {
+        "expression": "2^32 * 169 * 35",
+        "bit_length": 45,
+        "ceiling_is_redundant": true
+      },
+      "grid_node_count": {
+        "expression": "2 * (2^32 * 169 * 35) + 1",
+        "bit_length": 46,
+        "allocated_nodes": 0
+      },
+      "node_index_bit_length": 45,
+      "dyadic_envelope": {
+        "covers": [
+          "global_smoothing",
+          "discrete_tail"
+        ],
+        "expression": "2 * (2^32 - 1)^2 / 2^84",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 64,
+          "denominator_bit_length": 65,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": 0
+          },
+          "exact_fraction": "18446744065119617025/18446744073709551616"
+        },
+        "budget_passed": true
+      },
+      "alias_envelope": {
+        "expression": "19 * 2^80 / (2^105 - 1)",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 104,
+          "denominator_bit_length": 105,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          },
+          "exact_fraction": "12042680702168179314218680451072/40564819207303340847894502572031"
+        },
+        "budget_passed": true
+      },
+      "conditional_total": {
+        "assumed_evaluation_radius": "epsilon/8 for the complete finite weighted sum",
+        "ratio_to_epsilon_over_two": {
+          "numerator_bit_length": 170,
+          "denominator_bit_length": 170,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": 0
+          }
+        },
+        "budget_passed": true
+      },
+      "integer_parameter_relations_passed": true,
+      "M_at_most_72_N_b_plus_r_squared": true
+    },
+    {
+      "b": 32,
+      "r": 32,
+      "mode": "full_bit_accuracy",
+      "synthetic_N": {
+        "expression": "2^32 - 1",
+        "bit_length": 32
+      },
+      "epsilon": {
+        "expression": "2^(-32)"
+      },
+      "radicand": 200,
+      "s": 15,
+      "s_squared": 225,
+      "floor_s_squared_over_two": 112,
+      "k": 41,
+      "tau": {
+        "expression": "2^32 * 15",
+        "bit_length": 36
+      },
+      "h": {
+        "numerator": 1,
+        "denominator": 41
+      },
+      "M": {
+        "expression": "2^32 * 225 * 41",
+        "bit_length": 46,
+        "ceiling_is_redundant": true
+      },
+      "grid_node_count": {
+        "expression": "2 * (2^32 * 225 * 41) + 1",
+        "bit_length": 47,
+        "allocated_nodes": 0
+      },
+      "node_index_bit_length": 46,
+      "dyadic_envelope": {
+        "covers": [
+          "global_smoothing",
+          "discrete_tail"
+        ],
+        "expression": "2 * (2^32 - 1)^2 / 2^112",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 64,
+          "denominator_bit_length": 77,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -12
+          },
+          "exact_fraction": "18446744065119617025/75557863725914323419136"
+        },
+        "budget_passed": true
+      },
+      "alias_envelope": {
+        "expression": "19 * 2^80 / (2^123 - 1)",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 120,
+          "denominator_bit_length": 123,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -3
+          },
+          "exact_fraction": "789229122497293799536635442041454592/10633823966279326983230456482242756607"
+        },
+        "budget_passed": true
+      },
+      "conditional_total": {
+        "assumed_evaluation_radius": "epsilon/8 for the complete finite weighted sum",
+        "ratio_to_epsilon_over_two": {
+          "numerator_bit_length": 199,
+          "denominator_bit_length": 200,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          }
+        },
+        "budget_passed": true
+      },
+      "integer_parameter_relations_passed": true,
+      "M_at_most_72_N_b_plus_r_squared": true
+    },
+    {
+      "b": 64,
+      "r": 32,
+      "mode": "half_bit_accuracy",
+      "synthetic_N": {
+        "expression": "2^64 - 1",
+        "bit_length": 64
+      },
+      "epsilon": {
+        "expression": "2^(-32)"
+      },
+      "radicand": 328,
+      "s": 19,
+      "s_squared": 361,
+      "floor_s_squared_over_two": 180,
+      "k": 67,
+      "tau": {
+        "expression": "2^64 * 19",
+        "bit_length": 69
+      },
+      "h": {
+        "numerator": 1,
+        "denominator": 67
+      },
+      "M": {
+        "expression": "2^64 * 361 * 67",
+        "bit_length": 79,
+        "ceiling_is_redundant": true
+      },
+      "grid_node_count": {
+        "expression": "2 * (2^64 * 361 * 67) + 1",
+        "bit_length": 80,
+        "allocated_nodes": 0
+      },
+      "node_index_bit_length": 79,
+      "dyadic_envelope": {
+        "covers": [
+          "global_smoothing",
+          "discrete_tail"
+        ],
+        "expression": "2 * (2^64 - 1)^2 / 2^180",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 128,
+          "denominator_bit_length": 145,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -16
+          }
+        },
+        "budget_passed": true
+      },
+      "alias_envelope": {
+        "expression": "19 * 2^160 / (2^201 - 1)",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 200,
+          "denominator_bit_length": 201,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          }
+        },
+        "budget_passed": true
+      },
+      "conditional_total": {
+        "assumed_evaluation_radius": "epsilon/8 for the complete finite weighted sum",
+        "ratio_to_epsilon_over_two": {
+          "numerator_bit_length": 345,
+          "denominator_bit_length": 346,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          }
+        },
+        "budget_passed": true
+      },
+      "integer_parameter_relations_passed": true,
+      "M_at_most_72_N_b_plus_r_squared": true
+    },
+    {
+      "b": 64,
+      "r": 64,
+      "mode": "full_bit_accuracy",
+      "synthetic_N": {
+        "expression": "2^64 - 1",
+        "bit_length": 64
+      },
+      "epsilon": {
+        "expression": "2^(-64)"
+      },
+      "radicand": 392,
+      "s": 20,
+      "s_squared": 400,
+      "floor_s_squared_over_two": 200,
+      "k": 78,
+      "tau": {
+        "expression": "2^64 * 20",
+        "bit_length": 69
+      },
+      "h": {
+        "numerator": 1,
+        "denominator": 78
+      },
+      "M": {
+        "expression": "2^64 * 400 * 78",
+        "bit_length": 79,
+        "ceiling_is_redundant": true
+      },
+      "grid_node_count": {
+        "expression": "2 * (2^64 * 400 * 78) + 1",
+        "bit_length": 80,
+        "allocated_nodes": 0
+      },
+      "node_index_bit_length": 79,
+      "dyadic_envelope": {
+        "covers": [
+          "global_smoothing",
+          "discrete_tail"
+        ],
+        "expression": "2 * (2^64 - 1)^2 / 2^200",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 128,
+          "denominator_bit_length": 133,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -4
+          }
+        },
+        "budget_passed": true
+      },
+      "alias_envelope": {
+        "expression": "19 * 2^160 / (2^234 - 1)",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 228,
+          "denominator_bit_length": 230,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -2
+          }
+        },
+        "budget_passed": true
+      },
+      "conditional_total": {
+        "assumed_evaluation_radius": "epsilon/8 for the complete finite weighted sum",
+        "ratio_to_epsilon_over_two": {
+          "numerator_bit_length": 362,
+          "denominator_bit_length": 363,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          }
+        },
+        "budget_passed": true
+      },
+      "integer_parameter_relations_passed": true,
+      "M_at_most_72_N_b_plus_r_squared": true
+    },
+    {
+      "b": 128,
+      "r": 64,
+      "mode": "half_bit_accuracy",
+      "synthetic_N": {
+        "expression": "2^128 - 1",
+        "bit_length": 128
+      },
+      "epsilon": {
+        "expression": "2^(-64)"
+      },
+      "radicand": 648,
+      "s": 26,
+      "s_squared": 676,
+      "floor_s_squared_over_two": 338,
+      "k": 131,
+      "tau": {
+        "expression": "2^128 * 26",
+        "bit_length": 133
+      },
+      "h": {
+        "numerator": 1,
+        "denominator": 131
+      },
+      "M": {
+        "expression": "2^128 * 676 * 131",
+        "bit_length": 145,
+        "ceiling_is_redundant": true
+      },
+      "grid_node_count": {
+        "expression": "2 * (2^128 * 676 * 131) + 1",
+        "bit_length": 146,
+        "allocated_nodes": 0
+      },
+      "node_index_bit_length": 145,
+      "dyadic_envelope": {
+        "covers": [
+          "global_smoothing",
+          "discrete_tail"
+        ],
+        "expression": "2 * (2^128 - 1)^2 / 2^338",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 256,
+          "denominator_bit_length": 271,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -14
+          }
+        },
+        "budget_passed": true
+      },
+      "alias_envelope": {
+        "expression": "19 * 2^320 / (2^393 - 1)",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 392,
+          "denominator_bit_length": 393,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          }
+        },
+        "budget_passed": true
+      },
+      "conditional_total": {
+        "assumed_evaluation_radius": "epsilon/8 for the complete finite weighted sum",
+        "ratio_to_epsilon_over_two": {
+          "numerator_bit_length": 663,
+          "denominator_bit_length": 664,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          }
+        },
+        "budget_passed": true
+      },
+      "integer_parameter_relations_passed": true,
+      "M_at_most_72_N_b_plus_r_squared": true
+    },
+    {
+      "b": 128,
+      "r": 128,
+      "mode": "full_bit_accuracy",
+      "synthetic_N": {
+        "expression": "2^128 - 1",
+        "bit_length": 128
+      },
+      "epsilon": {
+        "expression": "2^(-128)"
+      },
+      "radicand": 776,
+      "s": 28,
+      "s_squared": 784,
+      "floor_s_squared_over_two": 392,
+      "k": 153,
+      "tau": {
+        "expression": "2^128 * 28",
+        "bit_length": 133
+      },
+      "h": {
+        "numerator": 1,
+        "denominator": 153
+      },
+      "M": {
+        "expression": "2^128 * 784 * 153",
+        "bit_length": 145,
+        "ceiling_is_redundant": true
+      },
+      "grid_node_count": {
+        "expression": "2 * (2^128 * 784 * 153) + 1",
+        "bit_length": 146,
+        "allocated_nodes": 0
+      },
+      "node_index_bit_length": 145,
+      "dyadic_envelope": {
+        "covers": [
+          "global_smoothing",
+          "discrete_tail"
+        ],
+        "expression": "2 * (2^128 - 1)^2 / 2^392",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 256,
+          "denominator_bit_length": 261,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -4
+          }
+        },
+        "budget_passed": true
+      },
+      "alias_envelope": {
+        "expression": "19 * 2^320 / (2^459 - 1)",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 456,
+          "denominator_bit_length": 459,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -3
+          }
+        },
+        "budget_passed": true
+      },
+      "conditional_total": {
+        "assumed_evaluation_radius": "epsilon/8 for the complete finite weighted sum",
+        "ratio_to_epsilon_over_two": {
+          "numerator_bit_length": 719,
+          "denominator_bit_length": 720,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          }
+        },
+        "budget_passed": true
+      },
+      "integer_parameter_relations_passed": true,
+      "M_at_most_72_N_b_plus_r_squared": true
+    },
+    {
+      "b": 512,
+      "r": 256,
+      "mode": "half_bit_accuracy",
+      "synthetic_N": {
+        "expression": "2^512 - 1",
+        "bit_length": 512
+      },
+      "epsilon": {
+        "expression": "2^(-256)"
+      },
+      "radicand": 2568,
+      "s": 51,
+      "s_squared": 2601,
+      "floor_s_squared_over_two": 1300,
+      "k": 515,
+      "tau": {
+        "expression": "2^512 * 51",
+        "bit_length": 518
+      },
+      "h": {
+        "numerator": 1,
+        "denominator": 515
+      },
+      "M": {
+        "expression": "2^512 * 2601 * 515",
+        "bit_length": 533,
+        "ceiling_is_redundant": true
+      },
+      "grid_node_count": {
+        "expression": "2 * (2^512 * 2601 * 515) + 1",
+        "bit_length": 534,
+        "allocated_nodes": 0
+      },
+      "node_index_bit_length": 533,
+      "dyadic_envelope": {
+        "covers": [
+          "global_smoothing",
+          "discrete_tail"
+        ],
+        "expression": "2 * (2^512 - 1)^2 / 2^1300",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 1024,
+          "denominator_bit_length": 1041,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -16
+          }
+        },
+        "budget_passed": true
+      },
+      "alias_envelope": {
+        "expression": "19 * 2^1280 / (2^1545 - 1)",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 1544,
+          "denominator_bit_length": 1545,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          }
+        },
+        "budget_passed": true
+      },
+      "conditional_total": {
+        "assumed_evaluation_radius": "epsilon/8 for the complete finite weighted sum",
+        "ratio_to_epsilon_over_two": {
+          "numerator_bit_length": 2585,
+          "denominator_bit_length": 2586,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          }
+        },
+        "budget_passed": true
+      },
+      "integer_parameter_relations_passed": true,
+      "M_at_most_72_N_b_plus_r_squared": true
+    },
+    {
+      "b": 512,
+      "r": 512,
+      "mode": "full_bit_accuracy",
+      "synthetic_N": {
+        "expression": "2^512 - 1",
+        "bit_length": 512
+      },
+      "epsilon": {
+        "expression": "2^(-512)"
+      },
+      "radicand": 3080,
+      "s": 56,
+      "s_squared": 3136,
+      "floor_s_squared_over_two": 1568,
+      "k": 601,
+      "tau": {
+        "expression": "2^512 * 56",
+        "bit_length": 518
+      },
+      "h": {
+        "numerator": 1,
+        "denominator": 601
+      },
+      "M": {
+        "expression": "2^512 * 3136 * 601",
+        "bit_length": 533,
+        "ceiling_is_redundant": true
+      },
+      "grid_node_count": {
+        "expression": "2 * (2^512 * 3136 * 601) + 1",
+        "bit_length": 534,
+        "allocated_nodes": 0
+      },
+      "node_index_bit_length": 533,
+      "dyadic_envelope": {
+        "covers": [
+          "global_smoothing",
+          "discrete_tail"
+        ],
+        "expression": "2 * (2^512 - 1)^2 / 2^1568",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 1024,
+          "denominator_bit_length": 1053,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -28
+          }
+        },
+        "budget_passed": true
+      },
+      "alias_envelope": {
+        "expression": "19 * 2^1280 / (2^1803 - 1)",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 1800,
+          "denominator_bit_length": 1803,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -3
+          }
+        },
+        "budget_passed": true
+      },
+      "conditional_total": {
+        "assumed_evaluation_radius": "epsilon/8 for the complete finite weighted sum",
+        "ratio_to_epsilon_over_two": {
+          "numerator_bit_length": 2855,
+          "denominator_bit_length": 2856,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          }
+        },
+        "budget_passed": true
+      },
+      "integer_parameter_relations_passed": true,
+      "M_at_most_72_N_b_plus_r_squared": true
+    },
+    {
+      "b": 1024,
+      "r": 512,
+      "mode": "half_bit_accuracy",
+      "synthetic_N": {
+        "expression": "2^1024 - 1",
+        "bit_length": 1024
+      },
+      "epsilon": {
+        "expression": "2^(-512)"
+      },
+      "radicand": 5128,
+      "s": 72,
+      "s_squared": 5184,
+      "floor_s_squared_over_two": 2592,
+      "k": 1027,
+      "tau": {
+        "expression": "2^1024 * 72",
+        "bit_length": 1031
+      },
+      "h": {
+        "numerator": 1,
+        "denominator": 1027
+      },
+      "M": {
+        "expression": "2^1024 * 5184 * 1027",
+        "bit_length": 1047,
+        "ceiling_is_redundant": true
+      },
+      "grid_node_count": {
+        "expression": "2 * (2^1024 * 5184 * 1027) + 1",
+        "bit_length": 1048,
+        "allocated_nodes": 0
+      },
+      "node_index_bit_length": 1047,
+      "dyadic_envelope": {
+        "covers": [
+          "global_smoothing",
+          "discrete_tail"
+        ],
+        "expression": "2 * (2^1024 - 1)^2 / 2^2592",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 2048,
+          "denominator_bit_length": 2077,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -28
+          }
+        },
+        "budget_passed": true
+      },
+      "alias_envelope": {
+        "expression": "19 * 2^2560 / (2^3081 - 1)",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 3080,
+          "denominator_bit_length": 3081,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          }
+        },
+        "budget_passed": true
+      },
+      "conditional_total": {
+        "assumed_evaluation_radius": "epsilon/8 for the complete finite weighted sum",
+        "ratio_to_epsilon_over_two": {
+          "numerator_bit_length": 5157,
+          "denominator_bit_length": 5158,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          }
+        },
+        "budget_passed": true
+      },
+      "integer_parameter_relations_passed": true,
+      "M_at_most_72_N_b_plus_r_squared": true
+    },
+    {
+      "b": 1024,
+      "r": 1024,
+      "mode": "full_bit_accuracy",
+      "synthetic_N": {
+        "expression": "2^1024 - 1",
+        "bit_length": 1024
+      },
+      "epsilon": {
+        "expression": "2^(-1024)"
+      },
+      "radicand": 6152,
+      "s": 79,
+      "s_squared": 6241,
+      "floor_s_squared_over_two": 3120,
+      "k": 1198,
+      "tau": {
+        "expression": "2^1024 * 79",
+        "bit_length": 1031
+      },
+      "h": {
+        "numerator": 1,
+        "denominator": 1198
+      },
+      "M": {
+        "expression": "2^1024 * 6241 * 1198",
+        "bit_length": 1047,
+        "ceiling_is_redundant": true
+      },
+      "grid_node_count": {
+        "expression": "2 * (2^1024 * 6241 * 1198) + 1",
+        "bit_length": 1048,
+        "allocated_nodes": 0
+      },
+      "node_index_bit_length": 1047,
+      "dyadic_envelope": {
+        "covers": [
+          "global_smoothing",
+          "discrete_tail"
+        ],
+        "expression": "2 * (2^1024 - 1)^2 / 2^3120",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 2048,
+          "denominator_bit_length": 2093,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -44
+          }
+        },
+        "budget_passed": true
+      },
+      "alias_envelope": {
+        "expression": "19 * 2^2560 / (2^3594 - 1)",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 3592,
+          "denominator_bit_length": 3594,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -2
+          }
+        },
+        "budget_passed": true
+      },
+      "conditional_total": {
+        "assumed_evaluation_radius": "epsilon/8 for the complete finite weighted sum",
+        "ratio_to_epsilon_over_two": {
+          "numerator_bit_length": 5686,
+          "denominator_bit_length": 5687,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          }
+        },
+        "budget_passed": true
+      },
+      "integer_parameter_relations_passed": true,
+      "M_at_most_72_N_b_plus_r_squared": true
+    },
+    {
+      "b": 2048,
+      "r": 1024,
+      "mode": "half_bit_accuracy",
+      "synthetic_N": {
+        "expression": "2^2048 - 1",
+        "bit_length": 2048
+      },
+      "epsilon": {
+        "expression": "2^(-1024)"
+      },
+      "radicand": 10248,
+      "s": 102,
+      "s_squared": 10404,
+      "floor_s_squared_over_two": 5202,
+      "k": 2051,
+      "tau": {
+        "expression": "2^2048 * 102",
+        "bit_length": 2055
+      },
+      "h": {
+        "numerator": 1,
+        "denominator": 2051
+      },
+      "M": {
+        "expression": "2^2048 * 10404 * 2051",
+        "bit_length": 2073,
+        "ceiling_is_redundant": true
+      },
+      "grid_node_count": {
+        "expression": "2 * (2^2048 * 10404 * 2051) + 1",
+        "bit_length": 2074,
+        "allocated_nodes": 0
+      },
+      "node_index_bit_length": 2073,
+      "dyadic_envelope": {
+        "covers": [
+          "global_smoothing",
+          "discrete_tail"
+        ],
+        "expression": "2 * (2^2048 - 1)^2 / 2^5202",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 4096,
+          "denominator_bit_length": 4175,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -78
+          }
+        },
+        "budget_passed": true
+      },
+      "alias_envelope": {
+        "expression": "19 * 2^5120 / (2^6153 - 1)",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 6152,
+          "denominator_bit_length": 6153,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          }
+        },
+        "budget_passed": true
+      },
+      "conditional_total": {
+        "assumed_evaluation_radius": "epsilon/8 for the complete finite weighted sum",
+        "ratio_to_epsilon_over_two": {
+          "numerator_bit_length": 10327,
+          "denominator_bit_length": 10328,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          }
+        },
+        "budget_passed": true
+      },
+      "integer_parameter_relations_passed": true,
+      "M_at_most_72_N_b_plus_r_squared": true
+    },
+    {
+      "b": 2048,
+      "r": 2048,
+      "mode": "full_bit_accuracy",
+      "synthetic_N": {
+        "expression": "2^2048 - 1",
+        "bit_length": 2048
+      },
+      "epsilon": {
+        "expression": "2^(-2048)"
+      },
+      "radicand": 12296,
+      "s": 111,
+      "s_squared": 12321,
+      "floor_s_squared_over_two": 6160,
+      "k": 2393,
+      "tau": {
+        "expression": "2^2048 * 111",
+        "bit_length": 2055
+      },
+      "h": {
+        "numerator": 1,
+        "denominator": 2393
+      },
+      "M": {
+        "expression": "2^2048 * 12321 * 2393",
+        "bit_length": 2073,
+        "ceiling_is_redundant": true
+      },
+      "grid_node_count": {
+        "expression": "2 * (2^2048 * 12321 * 2393) + 1",
+        "bit_length": 2074,
+        "allocated_nodes": 0
+      },
+      "node_index_bit_length": 2073,
+      "dyadic_envelope": {
+        "covers": [
+          "global_smoothing",
+          "discrete_tail"
+        ],
+        "expression": "2 * (2^2048 - 1)^2 / 2^6160",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 4096,
+          "denominator_bit_length": 4109,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -12
+          }
+        },
+        "budget_passed": true
+      },
+      "alias_envelope": {
+        "expression": "19 * 2^5120 / (2^7179 - 1)",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 7176,
+          "denominator_bit_length": 7179,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -3
+          }
+        },
+        "budget_passed": true
+      },
+      "conditional_total": {
+        "assumed_evaluation_radius": "epsilon/8 for the complete finite weighted sum",
+        "ratio_to_epsilon_over_two": {
+          "numerator_bit_length": 11287,
+          "denominator_bit_length": 11288,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          }
+        },
+        "budget_passed": true
+      },
+      "integer_parameter_relations_passed": true,
+      "M_at_most_72_N_b_plus_r_squared": true
+    },
+    {
+      "b": 8192,
+      "r": 4096,
+      "mode": "half_bit_accuracy",
+      "synthetic_N": {
+        "expression": "2^8192 - 1",
+        "bit_length": 8192
+      },
+      "epsilon": {
+        "expression": "2^(-4096)"
+      },
+      "radicand": 40968,
+      "s": 203,
+      "s_squared": 41209,
+      "floor_s_squared_over_two": 20604,
+      "k": 8195,
+      "tau": {
+        "expression": "2^8192 * 203",
+        "bit_length": 8200
+      },
+      "h": {
+        "numerator": 1,
+        "denominator": 8195
+      },
+      "M": {
+        "expression": "2^8192 * 41209 * 8195",
+        "bit_length": 8221,
+        "ceiling_is_redundant": true
+      },
+      "grid_node_count": {
+        "expression": "2 * (2^8192 * 41209 * 8195) + 1",
+        "bit_length": 8222,
+        "allocated_nodes": 0
+      },
+      "node_index_bit_length": 8221,
+      "dyadic_envelope": {
+        "covers": [
+          "global_smoothing",
+          "discrete_tail"
+        ],
+        "expression": "2 * (2^8192 - 1)^2 / 2^20604",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 16384,
+          "denominator_bit_length": 16505,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -120
+          }
+        },
+        "budget_passed": true
+      },
+      "alias_envelope": {
+        "expression": "19 * 2^20480 / (2^24585 - 1)",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 24584,
+          "denominator_bit_length": 24585,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          }
+        },
+        "budget_passed": true
+      },
+      "conditional_total": {
+        "assumed_evaluation_radius": "epsilon/8 for the complete finite weighted sum",
+        "ratio_to_epsilon_over_two": {
+          "numerator_bit_length": 41089,
+          "denominator_bit_length": 41090,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          }
+        },
+        "budget_passed": true
+      },
+      "integer_parameter_relations_passed": true,
+      "M_at_most_72_N_b_plus_r_squared": true
+    },
+    {
+      "b": 8192,
+      "r": 8192,
+      "mode": "full_bit_accuracy",
+      "synthetic_N": {
+        "expression": "2^8192 - 1",
+        "bit_length": 8192
+      },
+      "epsilon": {
+        "expression": "2^(-8192)"
+      },
+      "radicand": 49160,
+      "s": 222,
+      "s_squared": 49284,
+      "floor_s_squared_over_two": 24642,
+      "k": 9561,
+      "tau": {
+        "expression": "2^8192 * 222",
+        "bit_length": 8200
+      },
+      "h": {
+        "numerator": 1,
+        "denominator": 9561
+      },
+      "M": {
+        "expression": "2^8192 * 49284 * 9561",
+        "bit_length": 8221,
+        "ceiling_is_redundant": true
+      },
+      "grid_node_count": {
+        "expression": "2 * (2^8192 * 49284 * 9561) + 1",
+        "bit_length": 8222,
+        "allocated_nodes": 0
+      },
+      "node_index_bit_length": 8221,
+      "dyadic_envelope": {
+        "covers": [
+          "global_smoothing",
+          "discrete_tail"
+        ],
+        "expression": "2 * (2^8192 - 1)^2 / 2^24642",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 16384,
+          "denominator_bit_length": 16447,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -62
+          }
+        },
+        "budget_passed": true
+      },
+      "alias_envelope": {
+        "expression": "19 * 2^20480 / (2^28683 - 1)",
+        "ratio_to_epsilon_over_eight": {
+          "numerator_bit_length": 28680,
+          "denominator_bit_length": 28683,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -3
+          }
+        },
+        "budget_passed": true
+      },
+      "conditional_total": {
+        "assumed_evaluation_radius": "epsilon/8 for the complete finite weighted sum",
+        "ratio_to_epsilon_over_two": {
+          "numerator_bit_length": 45129,
+          "denominator_bit_length": 45130,
+          "at_most_one": true,
+          "exact_dyadic_upper_bound": {
+            "base": 2,
+            "exponent": -1
+          }
+        },
+        "budget_passed": true
+      },
+      "integer_parameter_relations_passed": true,
+      "M_at_most_72_N_b_plus_r_squared": true
+    }
+  ]
+}

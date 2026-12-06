@@ -57,3 +57,5 @@ The user supplied a screenshot of the abstract titled *An upper bound for the se
 [Source record and screenshot fingerprint](experiments/zeta-second-harmonic/source.json) · [Integration note by Dom the Developer](experiments/zeta-second-harmonic/) · [Standard Riemann-Siegel definitions](https://dlmf.nist.gov/25.10). The note byline does not attribute the source manuscript to Dom the Developer.
 
 The [December preprint comparison](experiments/zeta-second-harmonic/literature/README.md) records four primary papers, their assumptions, and an exact finite-parameter audit. The [coefficient transfer note](experiments/zeta-second-harmonic/transfer/README.md) records separate mathematical derivations and bounded checks.
+
+The effective Gaussian enclosure uses the analytic-strip quadrature method of [Trefethen and Weideman, SIAM Review 56 (2014), Section 5](https://doi.org/10.1137/130932132). The adapted proof and constants are written out in the [quadrature note](experiments/zeta-second-harmonic/enclosure/quadrature.md); certified numerical node evaluations remain a separate premise.

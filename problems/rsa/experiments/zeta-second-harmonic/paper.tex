@@ -173,6 +173,8 @@ Published finite parameter schedule & Exact rational audit at eight
 fixed input sizes; analytic theorem not verified \\
 Coefficient transfer & Written identities and error implications, with
 separate exact and numerical checks \\
+Effective coefficient enclosure & Unconditional analytic error bounds;
+numerical use requires certified evaluation errors \\
 Lean formalization & Not performed; no kernel-checked claim is made \\
 \end{longtable}
 
@@ -567,7 +569,22 @@ transfer}\label{follow-up-research-and-mathematical-transfer}
 reviews the primary papers and their finite applicability.
 \href{transfer/README.md}{Coefficient transfer derivations} gives proofs
 of the positivity, residue, conditioning, and Gaussian-response
-identities. Both notes are included in the HTML and PDF exports.
+identities.
+
+The new \href{enclosure/README.md}{total smoothing-bias proof},
+\href{enclosure/quadrature.md}{finite quadrature theorem}, and
+\href{enclosure/integer_schedule.md}{explicit integer parameter
+schedule} give a complete analytic error budget. Numerical use requires
+certified evaluation errors. Both inverse-square-root and inverse-linear
+coefficient tolerances have direct grids of \(\Theta(N(\log N)^2)\)
+nodes. A sufficient coefficient accuracy for every distinct-prime
+semiprime is now proved: error below \(1/N\), followed by projection
+into the physical coefficient interval, gives factor-sum error below
+\(1/4\). A fast evaluator remains unresolved. All five follow-up notes
+are included in the HTML and PDF exports.
+
+\href{enclosure/verify_bounds.py}{Exact parameter-budget checks} ·
+\href{enclosure/bounds_results.json}{Recorded budget checks}
 
 \href{literature/parameter_gate.py}{Exact parameter audit} ·
 \href{literature/parameter_gate.json}{Audit results} ·
@@ -757,8 +774,10 @@ another schedule, and it gives no runtime estimate for either.
 To reproduce the arithmetic, run \texttt{python3\ parameter\_gate.py}
 from the \texttt{literature/} subdirectory of this research module. The
 \href{literature/parameter_gate.json}{JSON report} pins the source PDF
-by Git blob SHA-1 and SHA-256. No repository commit SHA was recorded;
-the report preserves that distinction.
+by Git blob SHA-1 and SHA-256. A later directory check also confirmed
+that PDF blob at
+\href{https://github.com/ai4crypt/factoring/tree/989ffd080926a99a8202f0a30639a2e9068b67d1}{repository
+commit 989ffd0}; its bytes are unchanged.
 
 \subsubsection{3. Provenance and what remains
 missing}\label{provenance-and-what-remains-missing}
@@ -1117,6 +1136,1073 @@ Standard Hardy-function, phase, and functional-equation background.
 zeta-function documentation}. Numerical implementation reference. The
 elementary derivations and their restricted scope are given above.
 
+\subsection{11. Effective Bounds for the Total Gaussian Smoothing
+Bias}\label{effective-bounds-for-the-total-gaussian-smoothing-bias}
+
+This note gives explicit upper bounds for the complete smoothing bias in
+an ordinary-zeta coefficient observable. The bounds include all unwanted
+Dirichlet coefficients, not only the adjacent frequency. The arguments
+use absolutely convergent series in the half-plane \(\Re s>1\); they
+require neither RH nor a simplicity assumption about zeta zeros.
+
+The status is \textbf{written mathematical proof}. No novelty or
+fast-factoring claim is made. Bounding the bias of an ideal integral
+does not provide an inexpensive method for evaluating that integral.
+Finite-height truncation, quadrature, and numerical evaluation errors
+are separate questions.
+
+\href{.}{Parent research module} · \href{transfer/README.md}{Coefficient
+identities and conditioning}
+
+\subsubsection{1. Coefficient support and a universal
+majorant}\label{coefficient-support-and-a-universal-majorant}
+
+For \(\Re s>1\), define
+
+\[
+F(s)=\frac{\zeta''(s)}{\zeta(s)}
+=\sum_{n\ge1}a(n)n^{-s}.
+\]
+
+The two absolutely convergent Dirichlet-series identities
+
+\[
+a(n)=\sum_{d\mid n}\mu(d)\log^2(n/d)
+\]
+
+and
+
+\[
+a(n)=\Lambda(n)\log n+
+\sum_{uv=n}\Lambda(u)\Lambda(v)
+\]
+
+follow by multiplying the series for \(\zeta''\) and \(1/\zeta\), and by
+differentiating \(\zeta'/\zeta\), respectively. Here \(\mu\) is the
+Mobius function and \(\Lambda\) the von Mangoldt function. The second
+identity proves \(a(n)\ge0\).
+
+It also gives an exact classification. For primes \(p\ne q\) and
+positive integers \(k,\alpha,\beta\),
+
+\[
+\boxed{
+\begin{aligned}
+a(1)&=0,\\
+a(p^k)&=(2k-1)(\log p)^2,\\
+a(p^\alpha q^\beta)&=2\log p\log q,\\
+a(n)&=0\quad\text{if }n\text{ has at least three distinct prime divisors}.
+\end{aligned}
+}
+\]
+
+\textbf{Proof.} At a prime power, the first term is \(k(\log p)^2\),
+while the convolution contains \(k-1\) nonzero ordered decompositions.
+At a number with exactly two distinct prime divisors, the only nonzero
+convolution terms place one complete prime power on each side, in the
+two possible orders. Three distinct prime divisors cannot be distributed
+between two prime powers. This proves every case, including arbitrary
+exponents.
+
+A useful bound needs no factorization of \(n\). From
+\(F(s)\zeta(s)=\zeta''(s)\), coefficient comparison gives
+
+\[
+\log^2 n=\sum_{d\mid n}a(d).
+\]
+
+Every summand is nonnegative, so
+
+\[
+\boxed{0\le a(n)\le\log^2 n\quad(n\ge1).}
+\]
+
+In particular, the series defining \(F(\sigma)\) converges for every
+real \(\sigma>1\).
+
+\subsubsection{2. The ideal observable and a universal total-bias
+bound}\label{the-ideal-observable-and-a-universal-total-bias-bound}
+
+Let \(N\ge2\) be an integer, \(\sigma>1\) real, and \(\tau>0\). Define
+
+\[
+G_{\tau,\sigma}(N)=
+\frac{N^\sigma}{\sqrt{2\pi}\tau}
+\int_{-\infty}^{\infty}
+F(\sigma+it)e^{it\log N}e^{-t^2/(2\tau^2)}\,dt.
+\]
+
+Absolute convergence and the Gaussian Fourier transform imply
+
+\[
+G_{\tau,\sigma}(N)=
+\sum_{n\ge1}a(n)\left(\frac Nn\right)^\sigma
+\exp\!\left(-\frac{\tau^2}{2}\log^2\frac nN\right).
+\]
+
+Interchange is justified because the integral of the absolute series is
+at most \(\sqrt{2\pi}\tau F(\sigma)\). Thus the total smoothing bias is
+the nonnegative real quantity
+
+\[
+B_{\tau,\sigma}(N)=G_{\tau,\sigma}(N)-a(N)
+=\sum_{n\ne N}a(n)\left(\frac Nn\right)^\sigma
+ e^{-\tau^2\log^2(n/N)/2}.
+\]
+
+Set \(\delta_{N,r}=\log(1+r/N)\) for positive integers \(r\). Every
+integer \(n\ne N\) has \(|\log(n/N)|\ge\delta_{N,1}\): this is immediate
+above \(N\), while below \(N\) one uses \(-\log(1-x)\ge\log(1+x)\).
+Therefore
+
+\[
+\boxed{
+0\le B_{\tau,\sigma}(N)
+\le\bigl(N^\sigma F(\sigma)-a(N)\bigr)e^{-\tau^2\delta_{N,1}^2/2}
+\le N^\sigma F(\sigma)e^{-\tau^2\delta_{N,1}^2/2}.
+}
+\]
+
+This is an effective bound on the entire infinite sum. It does not
+assume that the adjacent coefficients are nonzero.
+
+\subsubsection{3. Separating finitely many nearby
+coefficients}\label{separating-finitely-many-nearby-coefficients}
+
+Fix an integer \(K\ge0\), and let
+
+\[
+\mathcal N_{N,K}=\{n\ge1:0<|n-N|\le K\}.
+\]
+
+Every remaining unwanted integer satisfies \(|n-N|\ge K+1\), hence its
+logarithmic gap is at least \(\delta_{N,K+1}\). Applying the coefficient
+majorant to the nearby terms and the preceding global bound to the rest
+proves
+
+\[
+\boxed{
+\begin{aligned}
+B_{\tau,\sigma}(N)\le{}&
+\sum_{n\in\mathcal N_{N,K}}
+\log^2 n\left(\frac Nn\right)^\sigma
+ e^{-\tau^2\log^2(n/N)/2}\\
+&+N^\sigma F(\sigma)e^{-\tau^2\delta_{N,K+1}^2/2}.
+\end{aligned}
+}
+\]
+
+The far-term majorant may include coefficients already treated nearby;
+that overcounting preserves the upper bound. This formula is valid for
+all \(N\ge2\), with nonexistent lower neighbors simply absent. For fixed
+\(K\), its finite part contains at most \(2K\) elementary expressions.
+Computing this error bound is distinct from computing the observable
+itself.
+
+\subsubsection{4. A fully explicit four-neighbor
+bound}\label{a-fully-explicit-four-neighbor-bound}
+
+Take \(\sigma=2\) and \(K=2\). We first obtain a rational constant for
+\(F(2)\).
+
+The function \(f(x)=(\log x)^2/x^2\) increases up to \(x=e\), decreases
+afterwards, and has maximum \(e^{-2}\). Since \(2<e<3\),
+
+\[
+f(2)+f(3)\le\int_2^3 f(x)\,dx+e^{-2},
+\qquad
+\sum_{n\ge4}f(n)\le\int_3^\infty f(x)\,dx.
+\]
+
+Together with \(f(1)=0\) and \(\int_1^\infty f(x)\,dx=2\), this gives
+
+\[
+\zeta''(2)\le2+e^{-2}<\frac94.
+\]
+
+Also \(\zeta(2)\ge1+1/4=5/4\). Consequently,
+
+\[
+\boxed{F(2)<\frac95.}
+\]
+
+For \(N\ge4\), each of the four neighbors satisfies \(N/2\le n\le2N\).
+Its prefactor is therefore bounded by \(4\log^2(2N)\), and its
+logarithmic gap is at least \(\delta_{N,1}\). We obtain the completely
+explicit inequality
+
+\[
+\boxed{
+B_{\tau,2}(N)\le
+16\log^2(2N)e^{-\tau^2\delta_{N,1}^2/2}
++\frac95N^2e^{-\tau^2\delta_{N,3}^2/2}.
+}
+\]
+
+Using the four individual terms from Section 3 is sharper; the displayed
+version is convenient for a simple closed-form guarantee.
+
+\subsubsection{5. Explicit sufficient scale for any requested
+error}\label{explicit-sufficient-scale-for-any-requested-error}
+
+For \(N\ge4\) and \(0<\varepsilon<1\), define
+
+\[
+\tau_*(N,\varepsilon)=
+\max\left\{
+\frac{\sqrt{2\log(32\log^2(2N)/\varepsilon)}}{\log(1+1/N)},
+\frac{\sqrt{2\log((18/5)N^2/\varepsilon)}}{\log(1+3/N)}
+\right\}.
+\]
+
+All radicands are positive under these hypotheses. Substitution shows
+that each term in the four-neighbor bound is at most \(\varepsilon/2\)
+whenever \(\tau\ge\tau_*\). Thus
+
+\[
+\boxed{\tau\ge\tau_*(N,\varepsilon)\quad\Longrightarrow\quad
+0\le G_{\tau,2}(N)-a(N)\le\varepsilon.}
+\]
+
+In particular, let \(\varepsilon=N^{-1/2}\). The two expressions in the
+maximum have asymptotic forms
+
+\[
+\begin{aligned}
+&(N+O(1))\sqrt{\log N+4\log\log(2N)+2\log32},\\
+&\left(\frac N3+O(1)\right)
+\sqrt{5\log N+2\log(18/5)}.
+\end{aligned}
+\]
+
+The first eventually dominates. This explicit construction therefore
+supplies
+
+\[
+\boxed{\tau_*(N,N^{-1/2})=(1+o(1))N\sqrt{\log N}.}
+\]
+
+This is a sufficient scale, not an optimality assertion. It controls the
+complete ideal smoothing bias without requiring the arithmetic support
+near \(N\) to be known. The scale still grows exponentially in the bit
+length of \(N\). No statement here bounds the cost of evaluating the
+integral at that scale, or covers finite-height truncation, quadrature,
+and numerical evaluation errors. Those errors must be certified
+separately before an enclosure for the coefficient can be used.
+
+\subsubsection{6. Sufficient accuracy for every distinct-prime
+semiprime}\label{sufficient-accuracy-for-every-distinct-prime-semiprime}
+
+Suppose \(N=pq\) with distinct primes \(p>q\ge2\), so \(N\ge6\). Put
+
+\[
+L=\log N,\qquad D=\log(N/4)>0,\qquad
+I=\left[2\log2\log(N/2),\frac{L^2}{2}\right].
+\]
+
+The true coefficient \(a=2\log p\log q\) lies in \(I\): indeed
+\(d=\log(p/q)\) satisfies \(0<d\le D\), and \(a=(L^2-d^2)/2\). The upper
+endpoint is the \(d=0\) endpoint of the real conditioning model; it does
+not replace the different prime-square coefficient from Section 1.
+
+On \(I\), define
+
+\[
+S(a)=2\sqrt N\cosh\!\left(\frac{\sqrt{L^2-2a}}2\right).
+\]
+
+At the true coefficient, \(S(a)=p+q\). The increasing function
+\(\sinh(d/2)/d\), with continuous value \(1/2\) at \(d=0\), gives
+
+\[
+\sup_{a\in I}|S'(a)|
+=\sqrt N\frac{\sinh(D/2)}{D}
+=\frac{N-4}{4\log(N/4)}
+\le\frac N4.
+\]
+
+The last step uses \(\log x\ge(x-1)/x\) at \(x=N/4>1\). Therefore the
+mean-value theorem applies uniformly to any two coefficient values in
+\(I\).
+
+For any real estimate \(\widehat a\), let
+\(\widetilde a=\Pi_I(\widehat a)\) be its projection onto \(I\). Since
+the true \(a\) is in \(I\), projection cannot increase the error:
+\(|\widetilde a-a|\le|\widehat a-a|\). Consequently,
+
+\[
+\boxed{
+|\widehat a-a|<\frac1N
+\quad\Longrightarrow\quad
+|S(\widetilde a)-(p+q)|
+\le\frac N4|\widetilde a-a|<\frac14.
+}
+\]
+
+This sufficient accuracy needs no fixed bound on \(p/q\). The
+\(N^{-1/2}\) threshold in the \href{transfer/README.md}{conditioning
+note} was a necessary condition for sum error below \(1/2\), not a
+universal sufficient condition across all factor ratios. Both accuracy
+scales require only \(O(\log N)\) precision bits; neither establishes an
+efficient coefficient evaluator.
+
+An enclosure can be used directly. Intersect a certified coefficient
+enclosure with \(I\) to obtain a nonempty \([a_-,a_+]\subseteq I\).
+Since \(S\) decreases, its exact image is
+
+\[
+[S(a_+),S(a_-)],\qquad
+S(a_-)-S(a_+)\le\frac N4(a_+-a_-).
+\]
+
+Numerical use requires certified domain and coefficient enclosures and
+outward-rounded endpoint evaluation; the final width must include the
+evaluation padding. The projection statement above is an exact
+real-arithmetic statement, not permission to ignore numerical projection
+error. These conclusions concern arithmetic sufficiency only and
+introduce no factor routine or fast evaluation claim.
+
+\subsection{12. Finite Quadrature and a Certified Coefficient
+Enclosure}\label{finite-quadrature-and-a-certified-coefficient-enclosure}
+
+This note bounds the discretization, finite-grid tail, and numerical
+evaluation errors for the Gaussian coefficient observable. Together with
+a bound for its smoothing bias, these estimates give a finite enclosure
+for one Dirichlet coefficient. All analytic arguments stay in the
+absolutely convergent half-plane \(\Re s>1\) and require neither RH nor
+information about individual zeta zeros.
+
+The status is \textbf{written mathematical proof}. No numerical
+evaluation of a large-target observable has been certified here. The
+explicit sampling prescription below has exponentially many nodes in the
+bit length of its integer argument; evaluating those nodes is additional
+work.
+
+\href{enclosure/README.md}{Total smoothing-bias bounds} ·
+\href{transfer/README.md}{Coefficient identities and conditioning} ·
+\href{.}{Parent research module}
+
+\subsubsection{1. Observable and
+assumptions}\label{observable-and-assumptions}
+
+For \(\Re s>1\), let
+
+\[
+F(s)=\frac{\zeta''(s)}{\zeta(s)}=\sum_{n\ge1}a(n)n^{-s}.
+\]
+
+The coefficient identities proved in the linked notes imply
+
+\[
+0\le a(n)\le\log^2 n,
+\qquad |F(\sigma+it)|\le F(\sigma)\quad(\sigma>1).
+\]
+
+Fix an integer \(N\ge2\), real \(\sigma>1\), and \(\tau>0\). Write
+
+\[
+C=\frac{N^\sigma}{\sqrt{2\pi}\tau},\qquad
+g(t)=F(\sigma+it)e^{it\log N}e^{-t^2/(2\tau^2)},\qquad
+G=C\int_{\mathbb R}g(t)\,dt.
+\]
+
+Termwise integration is justified by absolute convergence and gives
+
+\[
+G=\sum_{n\ge1}a(n)\left(\frac Nn\right)^\sigma
+e^{-\tau^2\log^2(N/n)/2}=a(N)+B,
+\qquad B\ge0.
+\]
+
+Here \(B\) is the total smoothing bias. Define the infinite and finite
+grid sums by
+
+\[
+Q_h=Ch\sum_{j\in\mathbb Z}g(jh),\qquad
+Q_{h,m}=Ch\sum_{j=-m}^{m}g(jh),\qquad T=mh,
+\]
+
+where \(h>0\) and \(m\ge1\) is an integer. The finite sum uses
+\textbf{full endpoint weights}. This convention is needed for the tail
+estimate below. Since \(g(-t)=\overline{g(t)}\), both exact grid sums
+and \(G\) are real.
+
+\subsubsection{2. Infinite-grid error from an analytic
+strip}\label{infinite-grid-error-from-an-analytic-strip}
+
+Choose a strip half-width \(\alpha\) with \(0<\alpha<\sigma-1\). For
+real \(x\) and \(|y|\le\alpha\),
+
+\[
+|g(x+iy)|\le
+F(\sigma-y)N^{-y}e^{y^2/(2\tau^2)}e^{-x^2/(2\tau^2)}.
+\]
+
+Consequently, the normalized boundary integrals satisfy
+
+\[
+\begin{aligned}
+C\int_{\mathbb R}|g(x+i\alpha)|\,dx
+&\le e^{\alpha^2/(2\tau^2)}N^{\sigma-\alpha}F(\sigma-\alpha)=M_+,\\
+C\int_{\mathbb R}|g(x-i\alpha)|\,dx
+&\le e^{\alpha^2/(2\tau^2)}N^{\sigma+\alpha}F(\sigma+\alpha)=M_-.
+\end{aligned}
+\]
+
+Use the Fourier-transform convention
+
+\[
+\widehat g(\xi)=\int_{\mathbb R}g(t)e^{-i\xi t}\,dt.
+\]
+
+For \(\xi>0\), shifting the contour to \(\Im t=-\alpha\) gives
+\(C|\widehat g(\xi)|\le M_-e^{-\alpha\xi}\). For \(\xi<0\), shift to
+\(\Im t=+\alpha\) to obtain
+\(C|\widehat g(\xi)|\le M_+e^{-\alpha|\xi|}\). The Gaussian majorant
+makes the vertical contour edges vanish.
+
+Every derivative of \(F(\sigma+it)\) is bounded on the real line: the
+absolutely convergent majorant is \(\sum_n(\log n)^{k+2}n^{-\sigma}\)
+for the \(k\)th derivative. Thus \(g\) is a Schwartz function, and
+Poisson summation applies without an additional regularity assumption:
+
+\[
+h\sum_{j\in\mathbb Z}g(jh)
+=\sum_{k\in\mathbb Z}\widehat g(2\pi k/h).
+\]
+
+The \(k=0\) term is the integral. Bounding the positive and negative
+Fourier aliases separately and summing their geometric series proves
+
+\[
+\boxed{
+|Q_h-G|\le E_{\mathrm{alias}}:=
+\frac{e^{\alpha^2/(2\tau^2)}N^\sigma
+\left(N^{-\alpha}F(\sigma-\alpha)+N^\alpha F(\sigma+\alpha)\right)}
+{e^{2\pi\alpha/h}-1}.
+}
+\]
+
+There is no further factor of two: the two boundary contributions
+already occur in the numerator. This is an explicit adaptation of the
+analytic-strip trapezoidal-rule argument in Trefethen and Weideman,
+Section 5; the adapted boundary constants and regularity verification
+are given above.
+
+\subsubsection{3. Elementary rational
+constants}\label{elementary-rational-constants}
+
+A nonnegative unimodal function satisfies
+\(\sum_{n\ge1}f(n)\le\int_1^\infty f(x)\,dx+\max f\). One proof
+integrates the statement that an interval contains at most its length
+plus one integers over the superlevel sets of \(f\).
+
+For \(f(x)=(\log x)^2x^{-s}\), \(s>1\), its integral is \(2/(s-1)^3\)
+and its maximum is \((2/(es))^2\). Hence
+
+\[
+F(s)\le\sum_{n\ge1}\frac{\log^2n}{n^s}
+\le\frac{2}{(s-1)^3}+\left(\frac{2}{es}\right)^2.
+\]
+
+Using \(e>5/2\) gives the convenient rational bounds
+
+\[
+F(2)\le\frac94,\qquad
+F(3/2)\le\frac{33}{2},\qquad
+F(5/2)\le\frac7{10}.
+\]
+
+For example, the last inequality follows from \(16/27+64/625<7/10\). The
+\href{enclosure/README.md}{bias note} proves the sharper \(F(2)<9/5\);
+the looser \(9/4\) makes the self-contained prescription below
+particularly simple.
+
+Set \(\sigma=2\) and \(\alpha=1/2\). For \(N\ge2\) and \(\tau\ge1\),
+
+\[
+E_{\mathrm{alias}}\le
+\frac{e^{1/(8\tau^2)}\left((33/2)N^{3/2}+(7/10)N^{5/2}\right)}
+{e^{\pi/h}-1}
+\le\boxed{\frac{11N^{5/2}}{e^{\pi/h}-1}}.
+\]
+
+Indeed, \(e^{1/(8\tau^2)}\le8/7\), using \(e^x\le(1-x)^{-1}\) for
+\(0\le x<1\), and \(N^{3/2}\le N^{5/2}/2\). The remaining constant is
+\((8/7)(33/4+7/10)=358/35<11\).
+
+\subsubsection{4. Finite-grid tail and endpoint
+convention}\label{finite-grid-tail-and-endpoint-convention}
+
+Positivity of the coefficient majorant yields
+
+\[
+|Q_h-Q_{h,m}|
+\le 2ChF(\sigma)\sum_{j=m+1}^\infty e^{-(jh)^2/(2\tau^2)}.
+\]
+
+The Gaussian decreases on the positive real axis, so its right-endpoint
+sum is bounded by the corresponding integral from \(T=mh\). It follows
+that
+
+\[
+\boxed{
+|Q_h-Q_{h,m}|\le E_{\mathrm{tail}}:=
+N^\sigma F(\sigma)\operatorname{erfc}\!\left(\frac{T}{\sqrt2\tau}\right)
+\le \sqrt{\frac2\pi}\,N^\sigma F(\sigma)
+\frac{\tau}{T}e^{-T^2/(2\tau^2)}.
+}
+\]
+
+Here \(\operatorname{erfc}(u)=(2/\sqrt\pi)\int_u^\infty e^{-v^2}\,dv\);
+the final inequality is the elementary Gaussian tail bound, valid for
+\(T>0\).
+
+If the finite sum instead gives the endpoints \(\pm T\) half weight, its
+difference from \(Q_{h,m}\) is bounded by
+
+\[
+E_{\mathrm{end}}=\frac{hN^\sigma F(\sigma)}{\sqrt{2\pi}\tau}
+e^{-T^2/(2\tau^2)}.
+\]
+
+Add this term for that alternative convention. For the full-weight sum,
+the decomposition is simply \(G-Q_h+Q_h-Q_{h,m}\). No separate
+continuous-integral tail needs to be added to that decomposition.
+
+\subsubsection{5. Certified evaluation and arithmetic
+errors}\label{certified-evaluation-and-arithmetic-errors}
+
+Suppose the node evaluations satisfy certified bounds
+
+\[
+|\widetilde F_j-F(\sigma+ijh)|\le\delta_j.
+\]
+
+With exact weights and arithmetic, their propagated contribution is at
+most
+
+\[
+E_{\mathrm{nodes}}=Ch\sum_{j=-m}^m e^{-(jh)^2/(2\tau^2)}\delta_j.
+\]
+
+If every \(\delta_j\le\delta\), monotonicity of the Gaussian also gives
+\(h\sum_{j\in\mathbb Z}e^{-(jh)^2/(2\tau^2)}\le h+\sqrt{2\pi}\tau\).
+Therefore
+
+\[
+\boxed{
+E_{\mathrm{nodes}}\le
+N^\sigma\delta\left(1+\frac{h}{\sqrt{2\pi}\tau}\right).
+}
+\]
+
+Let \(\rho\ge0\) be an additional certified absolute error covering the
+evaluation of phase and Gaussian weights, the normalization, and the
+final summation. Equivalently, those operations can be included directly
+in interval enclosures for the summands. If nodes or parameters are
+approximated, their displacement errors also belong in this
+certification. Agreement between repeated floating-point calculations is
+not itself such a bound.
+
+For a computed complex result \(\widehat Q\), use \(q=\Re\widehat Q\)
+and define
+
+\[
+E_{\mathrm{num}}=E_{\mathrm{alias}}+E_{\mathrm{tail}}+E_{\mathrm{nodes}}+\rho.
+\]
+
+Under the stated evaluation assumptions, \(|q-G|\le E_{\mathrm{num}}\).
+Include \(E_{\mathrm{end}}\) when using half endpoint weights.
+
+\subsubsection{6. A complete coefficient
+interval}\label{a-complete-coefficient-interval}
+
+Any proved upper bound \(B\le E_{\mathrm{bias}}\) can now be combined
+with the numerical error. The positivity \(B\ge0\) gives the asymmetric
+enclosure
+
+\[
+\boxed{
+a(N)\in
+\left[
+\max\{0,q-E_{\mathrm{num}}-E_{\mathrm{bias}}\},\;
+\min\{\log^2N,q+E_{\mathrm{num}}\}
+\right].
+}
+\]
+
+A simple, fully explicit choice at \(\sigma=2\) follows from integer
+spacing. For every \(n\ne N\),
+
+\[
+|\log(N/n)|\ge\log(1+1/N)\ge\frac1{N+1}.
+\]
+
+Consequently,
+
+\[
+\boxed{
+0\le B\le E_{\mathrm{bias}}:=
+\frac94N^2\exp\!\left(-\frac{\tau^2}{2(N+1)^2}\right).
+}
+\]
+
+This global majorant is conservative. The nearby-coefficient separation
+in the \href{enclosure/README.md}{companion note} can replace it without
+changing the quadrature proof. The enclosure theorem is conditional on
+the specified certified node and arithmetic errors being supplied; it
+does not assert that they have already been computed.
+
+\subsubsection{7. One explicit sufficient prescription and its node
+count}\label{one-explicit-sufficient-prescription-and-its-node-count}
+
+Take \(N\ge2\), \(0<\varepsilon\le1\), \(\sigma=2\), and \(\alpha=1/2\).
+Define
+
+\[
+\begin{aligned}
+r&=\sqrt{2\log(9N^2/\varepsilon)},&
+\tau&=(N+1)r,\\
+h&=\frac{\pi}{\log(1+44N^{5/2}/\varepsilon)},&
+m&=\left\lceil\frac{\tau r}{h}\right\rceil,
+\qquad T=mh.
+\end{aligned}
+\]
+
+These definitions give \(r>1\), \(\tau>1\), and \(T\ge\tau r\). Direct
+substitution proves
+
+\[
+E_{\mathrm{bias}}\le\frac\varepsilon4,\qquad
+E_{\mathrm{alias}}\le\frac\varepsilon4,\qquad
+E_{\mathrm{tail}}\le\frac\varepsilon{4r}\le\frac\varepsilon4.
+\]
+
+For the full-weight finite sum, it therefore suffices to require
+
+\[
+\delta\le
+\frac{\varepsilon}
+{8N^2(1+h/(\sqrt{2\pi}\tau))},\qquad
+\rho\le\frac\varepsilon8.
+\]
+
+Then \(E_{\mathrm{nodes}}+\rho\le\varepsilon/4\), and
+\(|q-a(N)|\le\varepsilon\). Parameter rounding must preserve the
+displayed error bounds; the prescription itself is in exact real
+arithmetic.
+
+For the tolerance \(\varepsilon=N^{-1/2}\),
+
+\[
+r^2=5\log N+2\log9,\qquad
+\tau=\Theta(N\sqrt{\log N}),\qquad
+T=\Theta(N\log N),\qquad
+h=\Theta(1/\log N).
+\]
+
+Thus this particular direct prescription uses
+
+\[
+\boxed{2m+1=\Theta\!\left(N(\log N)^2\right)}
+\]
+
+grid nodes. Conjugate symmetry roughly halves the number of distinct
+evaluations and leaves the asymptotic order unchanged. If the integer
+has \(b\) bits, this node count is \(\Theta(2^b b^2)\). It is a
+sufficient construction, not a lower bound on other quadratures or
+algorithms.
+
+The count does not charge the cost of producing certified values of
+\(F(2+it)\) at heights up to \(T\), nor the cost of accurate weights and
+accumulation. The displayed upper limit for the uniform absolute node
+error \(\delta\) is \(\Theta(N^{-5/2})\) for this choice of
+\(\varepsilon\); its logarithm is \(O(\log N)\), but that observation
+alone does not provide an efficient evaluation algorithm. The result
+closes the mathematical error budget while leaving the finite evaluation
+cost explicit.
+
+\subsubsection{Reference}\label{reference}
+
+L. N. Trefethen and J. A. C. Weideman, \emph{The Exponentially
+Convergent Trapezoidal Rule}, \textbf{SIAM Review 56}(3), 385--458
+(2014), DOI \href{https://doi.org/10.1137/130932132}{10.1137/130932132}.
+See Section 5, especially Theorem 5.1 and the Fourier-transform and
+asymmetric-strip arguments on printed pages 400--403; Section 6
+separates discretization from truncation.
+\href{https://people.maths.ox.ac.uk/trefethen/publication/PDF/2014_149.pdf}{Primary
+author-hosted PDF}.
+
+\subsection{13. An Integer Schedule for Coefficient Error
+Bounds}\label{an-integer-schedule-for-coefficient-error-bounds}
+
+This note proves an integer schedule for Gaussian smoothing,
+infinite-grid alias error, and discrete tail error, with an arbitrary
+requested accuracy parameter. The final coefficient enclosure remains
+\textbf{conditional on a certified evaluation radius for the complete
+finite weighted sum}. The \href{enclosure/verify_bounds.py}{fixed
+parameter checks} and \href{enclosure/bounds_results.json}{recorded
+results} use exact integer and rational arithmetic. They evaluate no
+integrand values, allocate no quadrature grid, and produce no
+coefficient enclosure.
+
+The status is a written mathematical proof with finite exact parameter
+checks. No formal proof replay or bound on the cost of certified
+function evaluation is claimed.
+
+\href{enclosure/README.md}{Total Gaussian bias} ·
+\href{enclosure/quadrature.md}{Quadrature and evaluation errors} ·
+\href{transfer/README.md}{Coefficient identities}
+
+\subsubsection{1. Observable and analytic
+constants}\label{observable-and-analytic-constants}
+
+For \(\Re z>1\), write
+
+\[
+\begin{aligned}
+F(z)&=\frac{\zeta''(z)}{\zeta(z)}=\sum_{n\ge1}a(n)n^{-z},\\
+a(n)&=\Lambda(n)\log n+\sum_{uv=n}\Lambda(u)\Lambda(v)\ge0.
+\end{aligned}
+\]
+
+Absolute convergence gives \(|F(\sigma+it)|\le F(\sigma)\) for real
+\(\sigma>1\). We use
+
+\[
+F(2)<2,\qquad F(3/2)<17,\qquad F(5/2)<1.
+\]
+
+These constants have elementary analytic bounds, without numerical zeta
+evaluation. The function \(f_\sigma(x)=(\log x)^2/x^\sigma\) first
+increases and then decreases. Its integral over \([1,\infty)\) is
+\(2/(\sigma-1)^3\) and its maximum is \(4/(\sigma^2e^2)\). Comparing
+rectangles with the integral on each monotone side, with at most one
+maximum-height correction across the peak, yields
+
+\[
+\zeta''(\sigma)=\sum_{n\ge1}f_\sigma(n)
+\le \frac{2}{(\sigma-1)^3}+\frac{4}{\sigma^2e^2}.
+\]
+
+Using \(e>2\), \(\zeta(2)\ge5/4\), and \(\zeta(\sigma)>1\), this gives
+
+\[
+\begin{aligned}
+F(2)&<\frac{9/4}{5/4}=\frac95<2,\\
+F(3/2)&<16+\frac49<17,\\
+F(5/2)&<\frac{16}{27}+\frac4{25}=\frac{508}{675}<1.
+\end{aligned}
+\]
+
+For integer \(N\ge2\) and \(\tau>0\), define
+
+\[
+g(t)=\frac{N^2}{\sqrt{2\pi}\tau}
+ F(2+it)e^{it\log N}e^{-t^2/(2\tau^2)},
+\qquad
+G=\int_{-\infty}^{\infty}g(t)\,dt.
+\]
+
+For a positive step \(h\) and a nonnegative integer \(M\), put
+
+\[
+Q_\infty=h\sum_{j\in\mathbb Z}g(jh),
+\qquad
+Q_M=h\sum_{j=-M}^{M}g(jh).
+\]
+
+The finite sum truncates the infinite trapezoidal sum: both endpoints
+have full weight, and the omitted indices are \(|j|>M\). This convention
+is used in the tail estimate.
+
+\subsubsection{2. Integer parameter
+corollary}\label{integer-parameter-corollary}
+
+Let \(b\ge2\) and \(r\ge0\) be integers, and let \(2\le N<2^b\) be an
+integer. Set
+
+\[
+\begin{aligned}
+\varepsilon&=2^{-r}, & s&=\left\lceil\sqrt{4b+2r+8}\right\rceil,\\
+k&=\left\lceil\frac{5b+2r}{6}\right\rceil+3,
+&\tau&=(N+1)s,\qquad h=\frac1k.
+\end{aligned}
+\]
+
+The cutoff is
+
+\[
+M=\left\lceil\frac{\tau s}{h}\right\rceil.
+\]
+
+All factors inside this last ceiling are integers. Therefore
+
+\[
+\boxed{M=(N+1)s^2k,\qquad Mh=\tau s.}
+\]
+
+Then
+
+\[
+\boxed{
+0\le G-a(N)\le\frac\varepsilon8,\qquad
+|Q_\infty-Q_M|\le\frac\varepsilon8,\qquad
+|G-Q_\infty|\le\frac\varepsilon8.
+}
+\]
+
+Consequently, \textbf{if an external certified evaluator supplies}
+\(\widetilde Q_M\) \textbf{with}
+
+\[
+\boxed{|\widetilde Q_M-Q_M|\le\frac\varepsilon8,}
+\]
+
+then
+
+\[
+\boxed{|\widetilde Q_M-a(N)|\le\frac\varepsilon2.}
+\]
+
+The evaluation premise applies to the complete finite weighted sum,
+including its function values, phases, weights, and arithmetic. A
+separate radius of \(\varepsilon/8\) at each node does not establish
+that premise. Since \(a(N)\) is real, the conclusion also gives
+
+\[
+a(N)\in
+\left[\Re\widetilde Q_M-\frac\varepsilon2,
+      \Re\widetilde Q_M+\frac\varepsilon2\right].
+\]
+
+For even \(b\), the choice \(r=b/2\) recovers
+\(s=\lceil\sqrt{5b+8}\rceil\) and \(k=b+3\). The stricter choice \(r=b\)
+gives \(s=\lceil\sqrt{6b+8}\rceil\), \(k=\lceil7b/6\rceil+3\), and a
+conditional coefficient-error bound of \(2^{-b-1}\).
+
+\subsubsection{3. Smoothing and discrete-tail
+budgets}\label{smoothing-and-discrete-tail-budgets}
+
+The Gaussian identity and nonnegative coefficients give the total-bias
+bound
+
+\[
+0\le G-a(N)
+\le N^2F(2)\exp\!\left[-\frac{\tau^2}{2}
+                         \log^2(1+1/N)\right].
+\]
+
+Using \(\log(1+1/N)\ge1/(N+1)\) and \(F(2)<2\),
+
+\[
+G-a(N)
+\le2N^2\exp\!\left[-\frac{\tau^2}{2(N+1)^2}\right]
+=2N^2e^{-s^2/2}.
+\]
+
+For the discrete tail, monotonicity of the Gaussian gives
+
+\[
+\begin{aligned}
+|Q_\infty-Q_M|
+&\le\frac{2hN^2F(2)}{\sqrt{2\pi}\tau}
+       \sum_{j>M}e^{-(jh)^2/(2\tau^2)}\\
+&\le N^2F(2)\sqrt{\frac2\pi}
+       \int_{Mh/\tau}^{\infty}e^{-u^2/2}\,du.
+\end{aligned}
+\]
+
+For \(x>0\), replacing \(1\) with \(u/x\) proves the Mills estimate
+
+\[
+\int_x^\infty e^{-u^2/2}\,du
+\le\frac1x\int_x^\infty u e^{-u^2/2}\,du
+=\frac{e^{-x^2/2}}x.
+\]
+
+Here \(Mh/\tau=s\ge1\) and \(\sqrt{2/\pi}<1\). Hence
+
+\[
+|Q_\infty-Q_M|
+\le2N^2\frac{\sqrt{2/\pi}}s e^{-s^2/2}
+\le2N^2e^{-s^2/2}.
+\]
+
+Finally, \(s^2\ge4b+2r+8\), \(N<2^b\), and \(e>2\) give the common
+budget
+
+\[
+2N^2e^{-s^2/2}
+\le2\,2^{2b}\,2^{-(4b+2r+8)/2}
+=2^{-r-3}=\frac\varepsilon8.
+\]
+
+The proof holds for every integer \(b\ge2\) and \(r\ge0\); it does not
+require \(b\) to be even.
+
+\subsubsection{4. Analytic-strip alias
+budget}\label{analytic-strip-alias-budget}
+
+The function \(g\) is analytic on a neighborhood of \(|\Im t|\le1/2\),
+because \(2+it\) stays in \(\Re z>1\) there. On the two boundary lines,
+
+\[
+\int_{-\infty}^{\infty}|g(t\pm i/2)|\,dt
+\le e^{1/(8\tau^2)}N^2N^{\mp1/2}F(2\mp1/2).
+\]
+
+With the Fourier-transform convention
+
+\[
+\widehat g(\xi)=\int_{-\infty}^{\infty}g(t)e^{-i\xi t}\,dt,
+\]
+
+Poisson summation gives \(Q_\infty-G=\sum_{m\ne0}\widehat g(2\pi m/h)\).
+It applies because the Gaussian and absolutely convergent differentiated
+Dirichlet series make \(g\) a Schwartz function on the real line. For
+\(m>0\), shift the Fourier contour down by \(i/2\); for \(m<0\), shift
+it up by \(i/2\). The vertical segments vanish by Gaussian decay. Each
+shift contributes \(e^{-\pi|m|/h}\), and summing the geometric series
+proves
+
+\[
+|G-Q_\infty|
+\le
+\frac{e^{1/(8\tau^2)}N^2
+       \bigl(17N^{-1/2}+N^{1/2}\bigr)}
+     {e^{\pi/h}-1}.
+\]
+
+Since \(N\ge2\) and \(\tau\ge1\), the inequality \(e^{1/8}<2\) gives
+
+\[
+e^{1/(8\tau^2)}N^2(17N^{-1/2}+N^{1/2})
+\le2N^{5/2}(1+17/N)
+\le19N^{5/2}<19\,2^{5b/2}.
+\]
+
+For example, \(e<3<2^8\) proves \(e^{1/8}<2\). Also \(e>2\), \(\pi>3\),
+and \(h=1/k\) imply
+
+\[
+e^{\pi/h}-1>2^{3k}-1\ge2^{3k-1}.
+\]
+
+The integer definition of \(k\) gives precisely the exponent needed:
+
+\[
+3k-1\ge\frac{5b}{2}+r+8.
+\]
+
+Consequently,
+
+\[
+\boxed{
+|G-Q_\infty|
+\le\frac{19\,2^{5b/2}}{2^{3k}-1}
+\le\frac{19}{256}\,2^{-r}
+<\frac\varepsilon8.
+}
+\]
+
+The exact checks retain the slightly sharper denominator \(2^{3k}-1\).
+
+\subsubsection{5. Adding the errors and counting the
+grid}\label{adding-the-errors-and-counting-the-grid}
+
+The triangle inequality yields
+
+\[
+|\widetilde Q_M-a(N)|
+\le|G-a(N)|+|G-Q_\infty|+|Q_\infty-Q_M|
+   +|Q_M-\widetilde Q_M|
+\le\frac\varepsilon2.
+\]
+
+The last term is the external certified-evaluation premise. The first
+three are the analytic estimates proved above.
+
+Let \(d=b+r\ge2\). Then \(4b+2r+8\le8d\), so
+
+\[
+s\le\sqrt{8d}+1\le(\sqrt8+1)\sqrt d<4\sqrt d,
+\qquad s^2\le16d.
+\]
+
+Also
+
+\[
+k\le\frac{5b+2r}{6}+4
+\le\frac{5d}{6}+2d<3d.
+\]
+
+Together with \(N+1\le3N/2\), these imply the explicit estimate
+
+\[
+\boxed{M=(N+1)s^2k\le72N(b+r)^2.}
+\]
+
+Thus the \(2M+1\) node count is \(O(N(b+r)^2)\). For \(r=b/2\) or
+\(r=b\), this is \(O(Nb^2)\). This counts nodes only; it does not bound
+the cost of certified evaluations. When \(N\) is near \(2^b\), the
+schedule has exponentially many nodes in \(b\). Computing its parameters
+and checking the envelopes requires far less work than evaluating that
+grid.
+
+\subsubsection{6. Fixed exact checks and their
+scope}\label{fixed-exact-checks-and-their-scope}
+
+The program fixes
+
+\[
+\begin{aligned}
+b&\in\{2,4,8,16,32,64,128,512,1024,2048,8192\},\\
+N&=2^b-1,\qquad r\in\{b/2,b\}.
+\end{aligned}
+\]
+
+These are 22 synthetic parameter cases. It uses \texttt{isqrt} for \(s\)
+and integer division for \(k\), verifies both ceilings and the cutoff
+identities, and compares rational envelopes with the budgets. In
+particular,
+
+\[
+2N^2e^{-s^2/2}
+\le\frac{2N^2}{2^{\lfloor s^2/2\rfloor}},
+\]
+
+and, for the fixed even \(b\) cases,
+
+\[
+\frac{19\,2^{5b/2}}{2^{3k}-1}
+\]
+
+is also an exact rational number. No floating-point exponential,
+logarithm, square root, or value of \(F\) is used. The JSON keeps \(N\),
+\(\tau\), and \(M=2^b s^2k\) symbolic and records the bit lengths of the
+grid cutoff and node count. Large rational results are represented by
+exact comparison outcomes, numerator/denominator bit lengths, and exact
+dyadic upper bounds for their budget ratios.
+
+These cases validate finite arithmetic. The written inequalities
+establish the full-domain statement; the finite cases do not replace
+that proof or supply the missing evaluator.
+
+From the repository root, run:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python3}\NormalTok{ problems/rsa/experiments/zeta{-}second{-}harmonic/enclosure/verify\_bounds.py}
+\end{Highlighting}
+\end{Shaded}
+
+The optional \texttt{-\/-output} argument changes only the JSON
+destination. Reported time and memory concern the fixed parameter checks
+and the Python process. They do not measure integral evaluation or the
+symbolic quadrature grid.
+
 \subsection{Paths forward}\label{paths-forward-1}
 
 \textbf{Source verification.} Obtain the full PDF, author identity,
@@ -1127,11 +2213,11 @@ hypotheses before using it as a trusted theorem.
 threshold on the parameter domain actually needed. A formal statement
 should expose these assumptions instead of hiding them in an evaluator.
 
-\textbf{Constructive connection.} Control the derivative-weighted
-observable identified in the transfer note and provide a certified
-coefficient enclosure on the scale \(N^{-1/2}\). An improvement to a
-global zero statistic must be shown to improve the suite's actual
-recovery objective.
+\textbf{Constructive connection.} The enclosure theorem now bounds the
+analytic errors of the direct coefficient observable. Certified node
+evaluations and an improvement to its exponential sample count remain
+necessary. Any use of the new harmonic theorem must improve this actual
+weighted computation with an effective error guarantee.
 
 \textbf{Bounded validation.} Freeze parameters before comparison, charge
 all precomputation and precision, and test the proposed observable on
