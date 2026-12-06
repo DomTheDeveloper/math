@@ -246,6 +246,8 @@ Pages, experiments, analytic proofs, and original Lean console records are docum
 
 ## Experiments
 
+[Second-harmonic bounds for zeta zeros](experiments/zeta-second-harmonic/) adds a conditional source record, sharp finite occupancy and dispersion proofs, exact synthetic checks, and a 64-zero numerical diagnostic. The source assumes RH and Dirichlet GRH; its full manuscript remains unverified. A second-harmonic bound does not itself supply a semiprime locator or a new factor. [Research note](experiments/zeta-second-harmonic/paper.pdf) · [Code and results](experiments/zeta-second-harmonic/README.md)
+
 [RSA experiment records and data](experiments/)
 
 [Reciprocal exponents in semiprime factoring](papers/factoring-exponents/paper.pdf) · [Formal results](lean/projects/factoring-exponents/README.md) · [Data](artifacts/factoring-exponents/README.md)

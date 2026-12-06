@@ -1,0 +1,600 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+  letterpaper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\AtBeginDocument{\hypersetup{pdftitle={Second-Harmonic Bounds and the RSA Research Suite},pdfauthor={Dom the Developer}}}
+\setlength{\emergencystretch}{3em}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Second-Harmonic Bounds and the RSA Research
+Suite}\label{second-harmonic-bounds-and-the-rsa-research-suite}
+
+\textbf{Dom the Developer}\\
+December 6, 2026
+
+\subsection{Result and evidence
+status}\label{result-and-evidence-status}
+
+This module incorporates the user-supplied abstract \emph{An upper bound
+for the second harmonic of the zeros of the Riemann zeta function} as a
+conditional spectral research input. It supplies elementary
+finite-sample consequences, sharp synthetic examples, and a bounded
+numerical diagnostic. It does not supply a new factor of RSA-280, an
+exact sawtooth locator, or a faster general factoring algorithm.
+
+The screenshot explicitly assumes the Riemann hypothesis (RH) and the
+generalized Riemann hypothesis for Dirichlet L-functions (GRH). Its
+author, date, version, venue, and full proof were not visible. Searches
+for the exact title and distinctive formulas did not locate an
+independently verifiable full source on December 6, 2026. This is a
+limitation of the source search, not evidence that the manuscript does
+not exist. The claimed analytic theorem remains unverified here. The
+byline above belongs to this integration note and does not attribute the
+source manuscript to its author.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Component
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidence status
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Claimed asymptotic constants 8/9 and 15/16 & Transcribed from the
+supplied abstract; conditional; full proof unavailable \\
+Finite occupancy and dispersion implications below & Elementary written
+proofs from an explicit finite moment bound \\
+Sharpness and aliasing examples & Exact synthetic constructions;
+separately checked by bounded enumeration \\
+First 64 computed zeta zeros & Approximate numerical diagnostics, with a
+precision repeat \\
+Semiprime-specific factor information & No new certified information
+supplied by this module \\
+Lean formalization & Not performed; no kernel-checked claim is made \\
+\end{longtable}
+
+\href{paper.pdf}{Research note (PDF)} \textbar{} \href{paper.tex}{LaTeX}
+\textbar{} \href{source.json}{Source record} \textbar{}
+\href{diagnostic.py}{Diagnostic} \textbar{} \href{verify.py}{Checks}
+\textbar{} \href{results.json}{Numerical results} \textbar{}
+\href{verification.json}{Verification receipt}
+
+\subsection{1. The quantity being
+bounded}\label{the-quantity-being-bounded}
+
+Reserve \(N=pq\) for a semiprime. Write \(Z(T)\) for the number of
+nontrivial zeta zeros, with multiplicity, whose ordinates satisfy
+\(0<\gamma\le T\). The screenshot uses \(N(T)\) for this count; it is
+unrelated to an RSA modulus.
+
+Under the stated hypotheses, put
+
+\[
+\rho_j=\tfrac12+i\gamma_j,\qquad
+u_j=\frac{\vartheta(\gamma_j)}{\pi},\qquad
+w_j=\chi(\rho_j)^2=e^{-4i\vartheta(\gamma_j)}=e^{-4\pi i\nu_j}.
+\]
+
+Here \(\chi\) is the factor in the functional equation of the ordinary
+Riemann zeta function, rather than a selected Dirichlet character modulo
+\(N\). The Riemann-Siegel phase convention and its relation to the
+functional equation are standard {[}1{]}. The screenshot claims
+
+\[
+\left|\frac{1}{Z(T)}\sum_{0<\gamma_j\le T}w_j\right|
+\le \frac89+o(1).
+\]
+
+The leading constant is a bound on an aggregate Fourier coefficient. It
+is not an 8/9 factor-recovery success rate, an 11.11 percent improvement
+in factor prediction, or an error bar for a prime's position. As \(T\)
+grows, the displayed right side tends to \(8/9\), not to zero.
+
+No explicit remainder or effective threshold appears in the screenshot.
+A finite computation cannot replace \(8/9+o(1)\) by \(8/9\). Below,
+\(c\) always means a separately justified finite bound satisfying
+\(0\le c\le1\).
+
+\subsection{2. A sharp finite occupancy
+theorem}\label{a-sharp-finite-occupancy-theorem}
+
+Let \(\nu_1,\ldots,\nu_m\) be real numbers, \(m>0\), and assume
+
+\[
+\left|S_2\right|\le cm,\qquad S_2=\sum_{j=1}^m e^{-4\pi i\nu_j}.
+\]
+
+For a fixed real \(a\), let \(k\) of the points lie on the half-spacing
+lattice \(a+\tfrac12\mathbb Z\). All of these \(k\) points have the same
+second-harmonic phase \(z=e^{-4\pi ia}\). The remaining \(m-k\) unit
+vectors have sum of absolute value at most \(m-k\). The reverse triangle
+inequality therefore gives
+
+\[
+|S_2|\ge k-(m-k)=2k-m.
+\]
+
+Combining this with the assumed upper bound proves
+
+\[
+\boxed{\frac{k}{m}\le\frac{1+c}{2}.}
+\]
+
+If the source theorem is valid and supplies \(c(T)=8/9+\varepsilon(T)\),
+its stated lattice consequence follows:
+
+\[
+\frac{k}{m}\le\frac{17}{18}+\frac{\varepsilon(T)}2.
+\]
+
+\textbf{Sharpness.} With a=0, take 17 points with second-harmonic phase
+\(+1\) and one with phase \(-1\). Their sum is 16, so its normalized
+absolute value is exactly \(8/9\), while 17/18 of the points occupy the
+selected half-lattice. The unfolded points can all be distinct: use
+different points of \(a+\tfrac12\mathbb Z\) for the first group and one
+point of \(a+\tfrac14+\tfrac12\mathbb Z\) for the second. Consequently,
+the constant 17/18 cannot be improved from this single moment inequality
+alone. These are synthetic real configurations, not claimed
+configurations of actual zeta zeros.
+
+\subsection{3. Neighborhoods and average
+dispersion}\label{neighborhoods-and-average-dispersion}
+
+The same argument controls a thin neighborhood of a half-lattice.
+Suppose \(k\) points lie within distance \(\delta\) of
+\(a+\tfrac12\mathbb Z\), where \(0\le\delta<1/4\). Project onto
+\(z=e^{-4\pi ia}\). Each nearby point contributes at least
+\(\cos(4\pi\delta)\), and every remaining point contributes at least
+\(-1\). Thus
+
+\[
+cm\ge \operatorname{Re}(\overline z S_2)
+\ge k\cos(4\pi\delta)-(m-k),
+\]
+
+which proves
+
+\[
+\boxed{\frac{k}{m}\le
+\min\left(1,\frac{1+c}{1+\cos(4\pi\delta)}\right).}
+\]
+
+This bound is nontrivial only when \(\cos(4\pi\delta)>c\). At
+\(\delta=0\) it reduces to the exact occupancy theorem. A finite
+numerical evaluation of this formula inherits the quality of the
+supplied \(c\) and its arithmetic; it is not itself an interval
+certificate.
+
+There are also useful dispersion identities. For every unit complex
+number \(z\),
+
+\[
+\frac1m\sum_j|w_j-z|^2
+=2-\frac2m\operatorname{Re}(\overline z S_2)
+\ge2(1-c).
+\]
+
+Moreover,
+
+\[
+\sum_{j,k}|w_j-w_k|^2
+=2m^2-2|S_2|^2
+\ge2(1-c^2)m^2.
+\]
+
+If a finite bound with \(c=8/9\) were supplied, these right sides would
+be \(2/9\) and \(34m^2/81\), respectively. For the source's asymptotic
+statement the remainder must be retained. These results describe average
+spread of unit phases, not individual locations.
+
+\subsection{4. Why cancellation does not select a
+tooth}\label{why-cancellation-does-not-select-a-tooth}
+
+A completely cancelled second harmonic still allows a rigid pattern.
+Take equal multiplicities at
+
+\[
+\nu=0,\;\tfrac14,\;\tfrac12,\;\tfrac34.
+\]
+
+Then
+
+\[
+\frac1m\sum_j e^{-4\pi i\nu_j}=0,
+\qquad
+\frac1m\sum_j e^{-8\pi i\nu_j}=1.
+\]
+
+The second harmonic vanishes while the fourth is fully aligned. Nor can
+the second harmonic confine an individual point: for every real \(a\),
+
+\[
+e^{-4\pi ia}+e^{-4\pi i(a+1/4)}=0.
+\]
+
+Any chosen phase can be included in an exactly cancelling pair. Also,
+replacing any \(\nu_j\) by \(\nu_j+r_j/2\), with integer \(r_j\), leaves
+its second-harmonic contribution unchanged. The statistic loses absolute
+position information.
+
+These synthetic phase examples establish a precise limitation of an
+inference from the moment inequality alone. They do not establish a
+general impossibility theorem for spectral approaches to factoring;
+additional arithmetic structure could change the available information.
+
+\subsection{5. Twists and short
+intervals}\label{twists-and-short-intervals}
+
+The abstract separately claims a bound \(15/16+o(1)\) for the normalized
+twisted sum
+
+\[
+S_{2,x}(T)=\sum_{0<\gamma_j\le T}
+\exp\!\left(i\gamma_j\log x-4i\vartheta(\gamma_j)\right),
+\]
+
+uniformly when \(x\) lies in a fixed compact subset of \((0,\infty)\). A
+finite bound \(|S_{2,x}|\le cm\) yields the same unit-phase occupancy
+lemma. For \(c=15/16\), the corresponding constant is 31/32. This
+concerns alignment of the twisted phases, not automatically the original
+half-spacing lattice.
+
+A family \(x=N\to\infty\) is not contained in one fixed compact subset.
+For one fixed \(N\), the singleton \(\{N\}\) is compact, but unspecified
+constants and thresholds may depend on it. That observation provides no
+input-uniform computational complexity guarantee. Even choices that keep
+\(x\) in a fixed compact set still require a proved connection to the
+factors and an effective remainder.
+
+The screenshot also mentions a short-interval version for \((T,T+H]\)
+with \(H\ge T^{1/2+\delta}\). Its exact formulation, range of
+parameters, and remainder cannot be reconstructed from the abstract.
+This module does not use it as a finite exclusion rule.
+
+\subsection{6. Connection to the existing
+suite}\label{connection-to-the-existing-suite}
+
+The \href{../../papers/spectral-cancellation/paper.md}{existing
+spectral-cancellation note} studies finite modular collision and prefix
+sums. The
+\href{../../code/signed-midpoints/first-harmonic/ordinary_zeta.py}{ordinary-zeta
+experiment} instead evaluates a smoothed coefficient of
+\(\zeta''/\zeta\) on the small inputs 35 and 143. Those objects are
+different from the source's second harmonic \(\chi(\rho)^2\).
+
+For example, an exact Dirichlet-series calculation in
+\(\operatorname{Re}s>1\) gives, for distinct primes \(p,q\),
+
+\[
+[N^{-s}]\,\frac{\zeta''(s)}{\zeta(s)}
+=(\log(pq))^2-(\log p)^2-(\log q)^2
+=2\log p\log q.
+\]
+
+The equality follows by multiplying the absolutely convergent series for
+\(\zeta''\) and \(1/\zeta\): at \(pq\) the divisor terms have Mobius
+coefficients \(1,-1,-1,1\), and the last logarithm is zero. The notation
+denotes the Dirichlet coefficient at \(N=pq\). It explains why an
+accurately extracted coefficient would contain factor information. It
+does not make extraction inexpensive. At the existing program defaults,
+tau is 12N, the maximum height is 96N, and the mesh step is 0.20, giving
+approximately 480N positive-grid samples. Even its sample count is
+exponential in the bit length of N; the inner zeta evaluations add
+further work.
+
+A usable connection from the new bound to either existing approach must
+prove how the specific observable and its errors transfer. Merely
+calling all of these expressions harmonic does not establish that
+connection. The present module records diagnostics separately and does
+not register its coefficient as an exact solver answer or a certified
+candidate exclusion.
+
+A constructive factor-recovery result would need four ingredients:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  An explicitly defined observable depending on \(N\), computable
+  without the unknown factors or equivalent advice.
+\item
+  A theorem connecting that observable to a factor, a sufficiently
+  narrow interval, or a decisive comparison.
+\item
+  A uniform finite error bound, including truncation and numerical
+  errors.
+\item
+  A total resource bound including zero generation, precision, setup,
+  and decoding.
+\end{enumerate}
+
+An estimate of the integer \(p+q\) with certified absolute error below
+\(1/2\) illustrates the required precision: it would identify that
+integer by rounding, and its defining quadratic would then determine the
+factors. The screenshot gives no such estimator or accuracy guarantee.
+This is a missing constructive connection, not a proved lower bound on
+factoring complexity.
+
+\subsection{7. Reproducible bounded
+checks}\label{reproducible-bounded-checks}
+
+The Python diagnostic computes the first 64 zeta zeros at 40 and 70
+decimal digits, then measures the normalized second harmonic and twists
+at \(x=1/2,1,2\). Computation uses mpmath's documented zero and phase
+functions {[}2{]}. Repetition at higher precision measures numerical
+stability; it does not provide interval enclosures, certify completeness
+of a zero list, verify RH/GRH, or prove the source's asymptotic bound.
+
+The synthetic verifier checks the sharp 8/9 and 15/16 examples,
+quarter-lattice aliasing, and a bounded exhaustive family of
+eighth-lattice phase multisets. The occupancy comparisons in that
+enumeration use integer arithmetic and squared magnitudes, rather than
+floating point approximations. These are regression checks for the
+finite lemma and implementations; the general conclusion is established
+by the proof in Section 2.
+
+Run from this directory:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python3} \AttributeTok{{-}m}\NormalTok{ pip install }\AttributeTok{{-}r}\NormalTok{ requirements.txt}
+\ExtensionTok{python3}\NormalTok{ verify.py}
+\ExtensionTok{python3}\NormalTok{ diagnostic.py}
+\end{Highlighting}
+\end{Shaded}
+
+The document exports can be rebuilt with \texttt{python3\ build.py},
+using Pandoc and a working pdfLaTeX installation. The saved JSON reports
+record the exact command parameters, versions, measured values,
+precision comparisons, and timing scope. Numerical values are
+descriptive observations, never a finite-height pass/fail test against
+the source's unspecified \(o(1)\). No RSA factor-recovery trial is
+represented by these phase checks.
+
+\subsubsection{Recorded observations}\label{recorded-observations}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4286}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5714}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Statistic on the first 64 computed zeros
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Normalized modulus at 70 decimal digits
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Second harmonic, x = 1 & 0.0940862080846576790 \\
+Fixed twist, x = 1/2 & 0.1012846614071554251 \\
+Fixed twist, x = 2 & 0.0516352396194283144 \\
+\end{longtable}
+
+The largest absolute coefficient difference between 40- and 70-digit
+runs was approximately 1.103e-39; the maximum ordinate difference was
+approximately 4.597e-38. These values measure precision repeatability,
+not a certified error radius. The exact verifier checked 43,757
+eighth-lattice compositions, 262,542 rational-bound hypotheses, 1,680
+rational antipodal identities, both sharpness constructions, and 43
+invalid inputs. All applicable finite occupancy conclusions and
+implementation checks passed.
+
+\subsection{8. Cost accounting}\label{cost-accounting}
+
+Use the project's ledger
+\((T_{\mathrm{build}},T_{\mathrm{setup}},T_{\mathrm{online}},T_{\mathrm{verify}},S_{\mathrm{index}},S_{\mathrm{peak}})\).
+For this module, generating the zero list is the build cost; evaluating
+phase data is setup; summing a selected fixed twist is online work. The
+repeat at higher precision and exact synthetic checks belong to
+verification. This implementation uses no persistent lookup index and
+regenerates zeros on every run. Saved zero values are experimental
+output, not a reused index. Temporary zero and phase lists are included
+in process peak memory, whose measurement scope is stated.
+
+The recorded run used Python 3.12.16 and mpmath 1.3.0. Times are
+wall-clock seconds in the execution environment and are descriptive
+single-run measurements.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Ledger entry
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Measured value and scope
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Build & 2.582533 s to generate 64 zeros at 40 digits \\
+Setup & 0.005410 s for phase values \\
+Online & 0.002692 s for all three fixed-twist sums \\
+Verification & 3.015374 s for the complete 70-digit rerun plus
+comparison \\
+First answer & 2.590927 s, including build, setup, and all three sums \\
+Persistent lookup index & 0 bytes; no saved index is read \\
+Peak memory & 17,506,304 bytes of whole-process RSS, including
+interpreter \\
+Separate finite checks & 0.250974 s; not included in the
+precision-repeat cost \\
+\end{longtable}
+
+Sharing the first run's zeros and phases among the three fixed twists
+amortizes build plus setup to about 0.862648 s per twist, before online
+work. The complete two-precision diagnostic took 5.606607 s. These are
+costs of small spectral diagnostics, not RSA factoring times.
+
+A single direct phase sum over \(m\) stored terms requires \(O(m)\)
+high-precision operations. Evaluating \(r\) fixed twists directly takes
+\(O(rm)\) such operations, plus the cost of logarithms and exponentials.
+These operation counts are not unit-cost bit-complexity bounds.
+Precision, zero generation, and any increased height are charged
+separately. Reusing a zero list can amortize its build cost, but the
+first answer must include that cost. The supplied theorem provides no
+algorithmic bound relating the required zero count or precision to
+\(\log N\).
+
+\subsection{Paths forward}\label{paths-forward}
+
+\textbf{Source verification.} Obtain the full PDF, author identity,
+version, and citation. Check the proposed analytic proof and its precise
+hypotheses before using it as a trusted theorem.
+
+\textbf{Effective form.} Establish an explicit remainder \(E(T,x)\) and
+threshold on the parameter domain actually needed. A formal statement
+should expose these assumptions instead of hiding them in an evaluator.
+
+\textbf{Constructive connection.} Derive a specific \(N\)-dependent
+observable and prove what factor information follows. An improvement to
+a global zero statistic must be shown to improve the suite's actual
+recovery objective.
+
+\textbf{Bounded validation.} Freeze parameters before comparison, charge
+all precomputation and precision, and test the proposed observable on
+independently generated small cases. Report exact recovery separately
+from descriptive correlation. Scale only when the correctness and
+resource bounds justify doing so.
+
+\textbf{Complexity target.} A polynomial-time claim requires polynomial
+total cost in the input bit length, with the needed error guarantee. A
+claimed improvement over a general factoring baseline needs the full
+asymptotic and measured comparison; a constant decrease in one Fourier
+bound is insufficient on its own. No such speedup is established here.
+
+\subsection{References and provenance}\label{references-and-provenance}
+
+{[}1{]} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/25.10}{Section 25.10: Zeros} and
+\href{https://dlmf.nist.gov/25.18}{Section 25.18: Methods of
+Computation}. These support standard definitions and computational
+background, not the new 8/9 claim.
+
+{[}2{]} mpmath documentation,
+\href{https://mpmath.org/doc/current/functions/zeta.html}{Zeta
+functions, L-series and polylogarithms}. Numerical implementation
+reference.
+
+{[}3{]} User-supplied screenshot titled \emph{An upper bound for the
+second harmonic of the zeros of the Riemann zeta function}, received
+December 6, 2026. Author, publication date, version, and full-source URL
+not verified. \href{source.json}{Machine-readable provenance} records
+the screenshot SHA-256, claimed constants, assumptions, and unresolved
+source fields. The source image remains the user-supplied attachment;
+its private attachment identifiers are not published.
+
+\end{document}

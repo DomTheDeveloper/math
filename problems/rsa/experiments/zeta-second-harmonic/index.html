@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Second-Harmonic Bounds and the RSA Research Suite</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav aria-label="Breadcrumb"><a href="../../">RSA suite</a> / <a href="../">Experiments</a> / <a href="https://domthedeveloper.com">Dom the Developer</a></nav>
+<h1
+id="second-harmonic-bounds-and-the-rsa-research-suite">Second-Harmonic
+Bounds and the RSA Research Suite</h1>
+<p><strong>Dom the Developer</strong><br />
+December 6, 2026</p>
+<h2 id="result-and-evidence-status">Result and evidence status</h2>
+<p>This module incorporates the user-supplied abstract <em>An upper
+bound for the second harmonic of the zeros of the Riemann zeta
+function</em> as a conditional spectral research input. It supplies
+elementary finite-sample consequences, sharp synthetic examples, and a
+bounded numerical diagnostic. It does not supply a new factor of
+RSA-280, an exact sawtooth locator, or a faster general factoring
+algorithm.</p>
+<p>The screenshot explicitly assumes the Riemann hypothesis (RH) and the
+generalized Riemann hypothesis for Dirichlet L-functions (GRH). Its
+author, date, version, venue, and full proof were not visible. Searches
+for the exact title and distinctive formulas did not locate an
+independently verifiable full source on December 6, 2026. This is a
+limitation of the source search, not evidence that the manuscript does
+not exist. The claimed analytic theorem remains unverified here. The
+byline above belongs to this integration note and does not attribute the
+source manuscript to its author.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Evidence status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Claimed asymptotic constants 8/9 and 15/16</td>
+<td>Transcribed from the supplied abstract; conditional; full proof
+unavailable</td>
+</tr>
+<tr class="even">
+<td>Finite occupancy and dispersion implications below</td>
+<td>Elementary written proofs from an explicit finite moment bound</td>
+</tr>
+<tr class="odd">
+<td>Sharpness and aliasing examples</td>
+<td>Exact synthetic constructions; separately checked by bounded
+enumeration</td>
+</tr>
+<tr class="even">
+<td>First 64 computed zeta zeros</td>
+<td>Approximate numerical diagnostics, with a precision repeat</td>
+</tr>
+<tr class="odd">
+<td>Semiprime-specific factor information</td>
+<td>No new certified information supplied by this module</td>
+</tr>
+<tr class="even">
+<td>Lean formalization</td>
+<td>Not performed; no kernel-checked claim is made</td>
+</tr>
+</tbody>
+</table>
+<p><a href="paper.pdf">Research note (PDF)</a> | <a
+href="paper.tex">LaTeX</a> | <a href="source.json">Source record</a> |
+<a href="diagnostic.py">Diagnostic</a> | <a href="verify.py">Checks</a>
+| <a href="results.json">Numerical results</a> | <a
+href="verification.json">Verification receipt</a></p>
+<h2 id="the-quantity-being-bounded">1. The quantity being bounded</h2>
+<p>Reserve
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mi>p</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">N=pq</annotation></semantics></math>
+for a semiprime. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Z(T)</annotation></semantics></math>
+for the number of nontrivial zeta zeros, with multiplicity, whose
+ordinates satisfy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>γ</mi><mo>≤</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">0&lt;\gamma\le T</annotation></semantics></math>.
+The screenshot uses
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">N(T)</annotation></semantics></math>
+for this count; it is unrelated to an RSA modulus.</p>
+<p>Under the stated hypotheses, put</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mi>j</mi></msub><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mi>i</mi><msub><mi>γ</mi><mi>j</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>u</mi><mi>j</mi></msub><mo>=</mo><mfrac><mrow><mi>ϑ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>γ</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>π</mi></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>w</mi><mi>j</mi></msub><mo>=</mo><mi>χ</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ρ</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>4</mn><mi>i</mi><mi>ϑ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>γ</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>4</mn><mi>π</mi><mi>i</mi><msub><mi>ν</mi><mi>j</mi></msub></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\rho_j=\tfrac12+i\gamma_j,\qquad
+u_j=\frac{\vartheta(\gamma_j)}{\pi},\qquad
+w_j=\chi(\rho_j)^2=e^{-4i\vartheta(\gamma_j)}=e^{-4\pi i\nu_j}.
+</annotation></semantics></math></p>
+<p>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>χ</mi><annotation encoding="application/x-tex">\chi</annotation></semantics></math>
+is the factor in the functional equation of the ordinary Riemann zeta
+function, rather than a selected Dirichlet character modulo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>.
+The Riemann-Siegel phase convention and its relation to the functional
+equation are standard [1]. The screenshot claims</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mfrac><mn>1</mn><mrow><mi>Z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><munder><mo>∑</mo><mrow><mn>0</mn><mo>&lt;</mo><msub><mi>γ</mi><mi>j</mi></msub><mo>≤</mo><mi>T</mi></mrow></munder><msub><mi>w</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mfrac><mn>8</mn><mn>9</mn></mfrac><mo>+</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\left|\frac{1}{Z(T)}\sum_{0&lt;\gamma_j\le T}w_j\right|
+\le \frac89+o(1).
+</annotation></semantics></math></p>
+<p>The leading constant is a bound on an aggregate Fourier coefficient.
+It is not an 8/9 factor-recovery success rate, an 11.11 percent
+improvement in factor prediction, or an error bar for a prime’s
+position. As
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+grows, the displayed right side tends to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">8/9</annotation></semantics></math>,
+not to zero.</p>
+<p>No explicit remainder or effective threshold appears in the
+screenshot. A finite computation cannot replace
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mn>9</mn><mo>+</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">8/9+o(1)</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">8/9</annotation></semantics></math>.
+Below,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+always means a separately justified finite bound satisfying
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>c</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le c\le1</annotation></semantics></math>.</p>
+<h2 id="a-sharp-finite-occupancy-theorem">2. A sharp finite occupancy
+theorem</h2>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ν</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>ν</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">\nu_1,\ldots,\nu_m</annotation></semantics></math>
+be real numbers,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">m&gt;0</annotation></semantics></math>,
+and assume</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>S</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>c</mi><mi>m</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>S</mi><mn>2</mn></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><msup><mi>e</mi><mrow><mi>−</mi><mn>4</mn><mi>π</mi><mi>i</mi><msub><mi>ν</mi><mi>j</mi></msub></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\left|S_2\right|\le cm,\qquad S_2=\sum_{j=1}^m e^{-4\pi i\nu_j}.
+</annotation></semantics></math></p>
+<p>For a fixed real
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+of the points lie on the half-spacing lattice
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mi>ℤ</mi></mrow><annotation encoding="application/x-tex">a+\tfrac12\mathbb Z</annotation></semantics></math>.
+All of these
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+points have the same second-harmonic phase
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>4</mn><mi>π</mi><mi>i</mi><mi>a</mi></mrow></msup></mrow><annotation encoding="application/x-tex">z=e^{-4\pi ia}</annotation></semantics></math>.
+The remaining
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">m-k</annotation></semantics></math>
+unit vectors have sum of absolute value at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">m-k</annotation></semantics></math>.
+The reverse triangle inequality therefore gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>S</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><mi>k</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>−</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>k</mi><mo>−</mo><mi>m</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+|S_2|\ge k-(m-k)=2k-m.
+</annotation></semantics></math></p>
+<p>Combining this with the assumed upper bound proves</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mfrac><mi>k</mi><mi>m</mi></mfrac><mo>≤</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mi>c</mi></mrow><mn>2</mn></mfrac><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{\frac{k}{m}\le\frac{1+c}{2}.}
+</annotation></semantics></math></p>
+<p>If the source theorem is valid and supplies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>8</mn><mi>/</mi><mn>9</mn><mo>+</mo><mi>ε</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">c(T)=8/9+\varepsilon(T)</annotation></semantics></math>,
+its stated lattice consequence follows:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>k</mi><mi>m</mi></mfrac><mo>≤</mo><mfrac><mn>17</mn><mn>18</mn></mfrac><mo>+</mo><mfrac><mrow><mi>ε</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{k}{m}\le\frac{17}{18}+\frac{\varepsilon(T)}2.
+</annotation></semantics></math></p>
+<p><strong>Sharpness.</strong> With a=0, take 17 points with
+second-harmonic phase
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math>
+and one with phase
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>.
+Their sum is 16, so its normalized absolute value is exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">8/9</annotation></semantics></math>,
+while 17/18 of the points occupy the selected half-lattice. The unfolded
+points can all be distinct: use different points of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mi>ℤ</mi></mrow><annotation encoding="application/x-tex">a+\tfrac12\mathbb Z</annotation></semantics></math>
+for the first group and one point of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mi>ℤ</mi></mrow><annotation encoding="application/x-tex">a+\tfrac14+\tfrac12\mathbb Z</annotation></semantics></math>
+for the second. Consequently, the constant 17/18 cannot be improved from
+this single moment inequality alone. These are synthetic real
+configurations, not claimed configurations of actual zeta zeros.</p>
+<h2 id="neighborhoods-and-average-dispersion">3. Neighborhoods and
+average dispersion</h2>
+<p>The same argument controls a thin neighborhood of a half-lattice.
+Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+points lie within distance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mi>ℤ</mi></mrow><annotation encoding="application/x-tex">a+\tfrac12\mathbb Z</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>δ</mi><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">0\le\delta&lt;1/4</annotation></semantics></math>.
+Project onto
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>4</mn><mi>π</mi><mi>i</mi><mi>a</mi></mrow></msup></mrow><annotation encoding="application/x-tex">z=e^{-4\pi ia}</annotation></semantics></math>.
+Each nearby point contributes at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>π</mi><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\cos(4\pi\delta)</annotation></semantics></math>,
+and every remaining point contributes at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>.
+Thus</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>m</mi><mo>≥</mo><mo>Re</mo><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>z</mi><mo accent="true">¯</mo></mover><msub><mi>S</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mi>k</mi><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>π</mi><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>−</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+cm\ge \operatorname{Re}(\overline z S_2)
+\ge k\cos(4\pi\delta)-(m-k),
+</annotation></semantics></math></p>
+<p>which proves</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mfrac><mi>k</mi><mi>m</mi></mfrac><mo>≤</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mi>c</mi></mrow><mrow><mn>1</mn><mo>+</mo><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>π</mi><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{\frac{k}{m}\le
+\min\left(1,\frac{1+c}{1+\cos(4\pi\delta)}\right).}
+</annotation></semantics></math></p>
+<p>This bound is nontrivial only when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>π</mi><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">\cos(4\pi\delta)&gt;c</annotation></semantics></math>.
+At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\delta=0</annotation></semantics></math>
+it reduces to the exact occupancy theorem. A finite numerical evaluation
+of this formula inherits the quality of the supplied
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+and its arithmetic; it is not itself an interval certificate.</p>
+<p>There are also useful dispersion identities. For every unit complex
+number
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mi>m</mi></mfrac><munder><mo>∑</mo><mi>j</mi></munder><msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>w</mi><mi>j</mi></msub><mo>−</mo><mi>z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>2</mn><mo>−</mo><mfrac><mn>2</mn><mi>m</mi></mfrac><mo>Re</mo><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>z</mi><mo accent="true">¯</mo></mover><msub><mi>S</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac1m\sum_j|w_j-z|^2
+=2-\frac2m\operatorname{Re}(\overline z S_2)
+\ge2(1-c).
+</annotation></semantics></math></p>
+<p>Moreover,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>,</mo><mi>k</mi></mrow></munder><msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>w</mi><mi>j</mi></msub><mo>−</mo><msub><mi>w</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>2</mn><msup><mi>m</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>S</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>≥</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>c</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>m</mi><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sum_{j,k}|w_j-w_k|^2
+=2m^2-2|S_2|^2
+\ge2(1-c^2)m^2.
+</annotation></semantics></math></p>
+<p>If a finite bound with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>8</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">c=8/9</annotation></semantics></math>
+were supplied, these right sides would be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">2/9</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>34</mn><msup><mi>m</mi><mn>2</mn></msup><mi>/</mi><mn>81</mn></mrow><annotation encoding="application/x-tex">34m^2/81</annotation></semantics></math>,
+respectively. For the source’s asymptotic statement the remainder must
+be retained. These results describe average spread of unit phases, not
+individual locations.</p>
+<h2 id="why-cancellation-does-not-select-a-tooth">4. Why cancellation
+does not select a tooth</h2>
+<p>A completely cancelled second harmonic still allows a rigid pattern.
+Take equal multiplicities at</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="0.278em"></mspace><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac><mo>,</mo><mspace width="0.278em"></mspace><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>,</mo><mspace width="0.278em"></mspace><mfrac displaystyle="false"><mn>3</mn><mn>4</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\nu=0,\;\tfrac14,\;\tfrac12,\;\tfrac34.
+</annotation></semantics></math></p>
+<p>Then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mi>m</mi></mfrac><munder><mo>∑</mo><mi>j</mi></munder><msup><mi>e</mi><mrow><mi>−</mi><mn>4</mn><mi>π</mi><mi>i</mi><msub><mi>ν</mi><mi>j</mi></msub></mrow></msup><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><mfrac><mn>1</mn><mi>m</mi></mfrac><munder><mo>∑</mo><mi>j</mi></munder><msup><mi>e</mi><mrow><mi>−</mi><mn>8</mn><mi>π</mi><mi>i</mi><msub><mi>ν</mi><mi>j</mi></msub></mrow></msup><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac1m\sum_j e^{-4\pi i\nu_j}=0,
+\qquad
+\frac1m\sum_j e^{-8\pi i\nu_j}=1.
+</annotation></semantics></math></p>
+<p>The second harmonic vanishes while the fourth is fully aligned. Nor
+can the second harmonic confine an individual point: for every real
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>−</mi><mn>4</mn><mi>π</mi><mi>i</mi><mi>a</mi></mrow></msup><mo>+</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>4</mn><mi>π</mi><mi>i</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+e^{-4\pi ia}+e^{-4\pi i(a+1/4)}=0.
+</annotation></semantics></math></p>
+<p>Any chosen phase can be included in an exactly cancelling pair. Also,
+replacing any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ν</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\nu_j</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ν</mi><mi>j</mi></msub><mo>+</mo><msub><mi>r</mi><mi>j</mi></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\nu_j+r_j/2</annotation></semantics></math>,
+with integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>j</mi></msub><annotation encoding="application/x-tex">r_j</annotation></semantics></math>,
+leaves its second-harmonic contribution unchanged. The statistic loses
+absolute position information.</p>
+<p>These synthetic phase examples establish a precise limitation of an
+inference from the moment inequality alone. They do not establish a
+general impossibility theorem for spectral approaches to factoring;
+additional arithmetic structure could change the available
+information.</p>
+<h2 id="twists-and-short-intervals">5. Twists and short intervals</h2>
+<p>The abstract separately claims a bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mi>/</mi><mn>16</mn><mo>+</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">15/16+o(1)</annotation></semantics></math>
+for the normalized twisted sum</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mn>2</mn><mo>,</mo><mi>x</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mrow><mn>0</mn><mo>&lt;</mo><msub><mi>γ</mi><mi>j</mi></msub><mo>≤</mo><mi>T</mi></mrow></munder><mo>exp</mo><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><msub><mi>γ</mi><mi>j</mi></msub><mo>log</mo><mi>x</mi><mo>−</mo><mn>4</mn><mi>i</mi><mi>ϑ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>γ</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+S_{2,x}(T)=\sum_{0&lt;\gamma_j\le T}
+\exp\!\left(i\gamma_j\log x-4i\vartheta(\gamma_j)\right),
+</annotation></semantics></math></p>
+<p>uniformly when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+lies in a fixed compact subset of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,\infty)</annotation></semantics></math>.
+A finite bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>S</mi><mrow><mn>2</mn><mo>,</mo><mi>x</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>c</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">|S_{2,x}|\le cm</annotation></semantics></math>
+yields the same unit-phase occupancy lemma. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>15</mn><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">c=15/16</annotation></semantics></math>,
+the corresponding constant is 31/32. This concerns alignment of the
+twisted phases, not automatically the original half-spacing lattice.</p>
+<p>A family
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>N</mi><mo>→</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">x=N\to\infty</annotation></semantics></math>
+is not contained in one fixed compact subset. For one fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>,
+the singleton
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>N</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{N\}</annotation></semantics></math>
+is compact, but unspecified constants and thresholds may depend on it.
+That observation provides no input-uniform computational complexity
+guarantee. Even choices that keep
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+in a fixed compact set still require a proved connection to the factors
+and an effective remainder.</p>
+<p>The screenshot also mentions a short-interval version for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>,</mo><mi>T</mi><mo>+</mo><mi>H</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">(T,T+H]</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>≥</mo><msup><mi>T</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn><mo>+</mo><mi>δ</mi></mrow></msup></mrow><annotation encoding="application/x-tex">H\ge T^{1/2+\delta}</annotation></semantics></math>.
+Its exact formulation, range of parameters, and remainder cannot be
+reconstructed from the abstract. This module does not use it as a finite
+exclusion rule.</p>
+<h2 id="connection-to-the-existing-suite">6. Connection to the existing
+suite</h2>
+<p>The <a href="../../papers/spectral-cancellation/paper.md">existing
+spectral-cancellation note</a> studies finite modular collision and
+prefix sums. The <a
+href="../../code/signed-midpoints/first-harmonic/ordinary_zeta.py">ordinary-zeta
+experiment</a> instead evaluates a smoothed coefficient of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi><mi>″</mi><mi>/</mi><mi>ζ</mi></mrow><annotation encoding="application/x-tex">\zeta&#39;&#39;/\zeta</annotation></semantics></math>
+on the small inputs 35 and 143. Those objects are different from the
+source’s second harmonic
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>χ</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\chi(\rho)^2</annotation></semantics></math>.</p>
+<p>For example, an exact Dirichlet-series calculation in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Re</mo><mi>s</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\operatorname{Re}s&gt;1</annotation></semantics></math>
+gives, for distinct primes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p,q</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>N</mi><mrow><mi>−</mi><mi>s</mi></mrow></msup><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="0.167em"></mspace><mfrac><mrow><mi>ζ</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>ζ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>2</mn><mo>log</mo><mi>p</mi><mo>log</mo><mi>q</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+[N^{-s}]\,\frac{\zeta&#39;&#39;(s)}{\zeta(s)}
+=(\log(pq))^2-(\log p)^2-(\log q)^2
+=2\log p\log q.
+</annotation></semantics></math></p>
+<p>The equality follows by multiplying the absolutely convergent series
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi><mi>″</mi></mrow><annotation encoding="application/x-tex">\zeta&#39;&#39;</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>ζ</mi></mrow><annotation encoding="application/x-tex">1/\zeta</annotation></semantics></math>:
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">pq</annotation></semantics></math>
+the divisor terms have Mobius coefficients
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1,-1,-1,1</annotation></semantics></math>,
+and the last logarithm is zero. The notation denotes the Dirichlet
+coefficient at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mi>p</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">N=pq</annotation></semantics></math>.
+It explains why an accurately extracted coefficient would contain factor
+information. It does not make extraction inexpensive. At the existing
+program defaults, tau is 12N, the maximum height is 96N, and the mesh
+step is 0.20, giving approximately 480N positive-grid samples. Even its
+sample count is exponential in the bit length of N; the inner zeta
+evaluations add further work.</p>
+<p>A usable connection from the new bound to either existing approach
+must prove how the specific observable and its errors transfer. Merely
+calling all of these expressions harmonic does not establish that
+connection. The present module records diagnostics separately and does
+not register its coefficient as an exact solver answer or a certified
+candidate exclusion.</p>
+<p>A constructive factor-recovery result would need four
+ingredients:</p>
+<ol type="1">
+<li>An explicitly defined observable depending on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>,
+computable without the unknown factors or equivalent advice.</li>
+<li>A theorem connecting that observable to a factor, a sufficiently
+narrow interval, or a decisive comparison.</li>
+<li>A uniform finite error bound, including truncation and numerical
+errors.</li>
+<li>A total resource bound including zero generation, precision, setup,
+and decoding.</li>
+</ol>
+<p>An estimate of the integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>+</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p+q</annotation></semantics></math>
+with certified absolute error below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>
+illustrates the required precision: it would identify that integer by
+rounding, and its defining quadratic would then determine the factors.
+The screenshot gives no such estimator or accuracy guarantee. This is a
+missing constructive connection, not a proved lower bound on factoring
+complexity.</p>
+<h2 id="reproducible-bounded-checks">7. Reproducible bounded checks</h2>
+<p>The Python diagnostic computes the first 64 zeta zeros at 40 and 70
+decimal digits, then measures the normalized second harmonic and twists
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x=1/2,1,2</annotation></semantics></math>.
+Computation uses mpmath’s documented zero and phase functions [2].
+Repetition at higher precision measures numerical stability; it does not
+provide interval enclosures, certify completeness of a zero list, verify
+RH/GRH, or prove the source’s asymptotic bound.</p>
+<p>The synthetic verifier checks the sharp 8/9 and 15/16 examples,
+quarter-lattice aliasing, and a bounded exhaustive family of
+eighth-lattice phase multisets. The occupancy comparisons in that
+enumeration use integer arithmetic and squared magnitudes, rather than
+floating point approximations. These are regression checks for the
+finite lemma and implementations; the general conclusion is established
+by the proof in Section 2.</p>
+<p>Run from this directory:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> pip install <span class="at">-r</span> requirements.txt</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> verify.py</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> diagnostic.py</span></code></pre></div>
+<p>The document exports can be rebuilt with
+<code>python3 build.py</code>, using Pandoc and a working pdfLaTeX
+installation. The saved JSON reports record the exact command
+parameters, versions, measured values, precision comparisons, and timing
+scope. Numerical values are descriptive observations, never a
+finite-height pass/fail test against the source’s unspecified
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">o(1)</annotation></semantics></math>.
+No RSA factor-recovery trial is represented by these phase checks.</p>
+<h3 id="recorded-observations">Recorded observations</h3>
+<table>
+<colgroup>
+<col style="width: 42%" />
+<col style="width: 57%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Statistic on the first 64 computed zeros</th>
+<th style="text-align: right;">Normalized modulus at 70 decimal
+digits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Second harmonic, x = 1</td>
+<td style="text-align: right;">0.0940862080846576790</td>
+</tr>
+<tr class="even">
+<td>Fixed twist, x = 1/2</td>
+<td style="text-align: right;">0.1012846614071554251</td>
+</tr>
+<tr class="odd">
+<td>Fixed twist, x = 2</td>
+<td style="text-align: right;">0.0516352396194283144</td>
+</tr>
+</tbody>
+</table>
+<p>The largest absolute coefficient difference between 40- and 70-digit
+runs was approximately 1.103e-39; the maximum ordinate difference was
+approximately 4.597e-38. These values measure precision repeatability,
+not a certified error radius. The exact verifier checked 43,757
+eighth-lattice compositions, 262,542 rational-bound hypotheses, 1,680
+rational antipodal identities, both sharpness constructions, and 43
+invalid inputs. All applicable finite occupancy conclusions and
+implementation checks passed.</p>
+<h2 id="cost-accounting">8. Cost accounting</h2>
+<p>Use the project’s ledger
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>T</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>,</mo><msub><mi>T</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">p</mi></mrow></msub><mo>,</mo><msub><mi>T</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>,</mo><msub><mi>T</mi><mrow><mi mathvariant="normal">v</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">y</mi></mrow></msub><mo>,</mo><msub><mi>S</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi></mrow></msub><mo>,</mo><msub><mi>S</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">k</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(T_{\mathrm{build}},T_{\mathrm{setup}},T_{\mathrm{online}},T_{\mathrm{verify}},S_{\mathrm{index}},S_{\mathrm{peak}})</annotation></semantics></math>.
+For this module, generating the zero list is the build cost; evaluating
+phase data is setup; summing a selected fixed twist is online work. The
+repeat at higher precision and exact synthetic checks belong to
+verification. This implementation uses no persistent lookup index and
+regenerates zeros on every run. Saved zero values are experimental
+output, not a reused index. Temporary zero and phase lists are included
+in process peak memory, whose measurement scope is stated.</p>
+<p>The recorded run used Python 3.12.16 and mpmath 1.3.0. Times are
+wall-clock seconds in the execution environment and are descriptive
+single-run measurements.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ledger entry</th>
+<th>Measured value and scope</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Build</td>
+<td>2.582533 s to generate 64 zeros at 40 digits</td>
+</tr>
+<tr class="even">
+<td>Setup</td>
+<td>0.005410 s for phase values</td>
+</tr>
+<tr class="odd">
+<td>Online</td>
+<td>0.002692 s for all three fixed-twist sums</td>
+</tr>
+<tr class="even">
+<td>Verification</td>
+<td>3.015374 s for the complete 70-digit rerun plus comparison</td>
+</tr>
+<tr class="odd">
+<td>First answer</td>
+<td>2.590927 s, including build, setup, and all three sums</td>
+</tr>
+<tr class="even">
+<td>Persistent lookup index</td>
+<td>0 bytes; no saved index is read</td>
+</tr>
+<tr class="odd">
+<td>Peak memory</td>
+<td>17,506,304 bytes of whole-process RSS, including interpreter</td>
+</tr>
+<tr class="even">
+<td>Separate finite checks</td>
+<td>0.250974 s; not included in the precision-repeat cost</td>
+</tr>
+</tbody>
+</table>
+<p>Sharing the first run’s zeros and phases among the three fixed twists
+amortizes build plus setup to about 0.862648 s per twist, before online
+work. The complete two-precision diagnostic took 5.606607 s. These are
+costs of small spectral diagnostics, not RSA factoring times.</p>
+<p>A single direct phase sum over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+stored terms requires
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(m)</annotation></semantics></math>
+high-precision operations. Evaluating
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+fixed twists directly takes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(rm)</annotation></semantics></math>
+such operations, plus the cost of logarithms and exponentials. These
+operation counts are not unit-cost bit-complexity bounds. Precision,
+zero generation, and any increased height are charged separately.
+Reusing a zero list can amortize its build cost, but the first answer
+must include that cost. The supplied theorem provides no algorithmic
+bound relating the required zero count or precision to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">\log N</annotation></semantics></math>.</p>
+<h2 id="paths-forward">Paths forward</h2>
+<p><strong>Source verification.</strong> Obtain the full PDF, author
+identity, version, and citation. Check the proposed analytic proof and
+its precise hypotheses before using it as a trusted theorem.</p>
+<p><strong>Effective form.</strong> Establish an explicit remainder
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo>,</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">E(T,x)</annotation></semantics></math>
+and threshold on the parameter domain actually needed. A formal
+statement should expose these assumptions instead of hiding them in an
+evaluator.</p>
+<p><strong>Constructive connection.</strong> Derive a specific
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>-dependent
+observable and prove what factor information follows. An improvement to
+a global zero statistic must be shown to improve the suite’s actual
+recovery objective.</p>
+<p><strong>Bounded validation.</strong> Freeze parameters before
+comparison, charge all precomputation and precision, and test the
+proposed observable on independently generated small cases. Report exact
+recovery separately from descriptive correlation. Scale only when the
+correctness and resource bounds justify doing so.</p>
+<p><strong>Complexity target.</strong> A polynomial-time claim requires
+polynomial total cost in the input bit length, with the needed error
+guarantee. A claimed improvement over a general factoring baseline needs
+the full asymptotic and measured comparison; a constant decrease in one
+Fourier bound is insufficient on its own. No such speedup is established
+here.</p>
+<h2 id="references-and-provenance">References and provenance</h2>
+<p>[1] NIST Digital Library of Mathematical Functions, <a
+href="https://dlmf.nist.gov/25.10">Section 25.10: Zeros</a> and <a
+href="https://dlmf.nist.gov/25.18">Section 25.18: Methods of
+Computation</a>. These support standard definitions and computational
+background, not the new 8/9 claim.</p>
+<p>[2] mpmath documentation, <a
+href="https://mpmath.org/doc/current/functions/zeta.html">Zeta
+functions, L-series and polylogarithms</a>. Numerical implementation
+reference.</p>
+<p>[3] User-supplied screenshot titled <em>An upper bound for the second
+harmonic of the zeros of the Riemann zeta function</em>, received
+December 6, 2026. Author, publication date, version, and full-source URL
+not verified. <a href="source.json">Machine-readable provenance</a>
+records the screenshot SHA-256, claimed constants, assumptions, and
+unresolved source fields. The source image remains the user-supplied
+attachment; its private attachment identifiers are not published.</p>
+</body>
+</html>

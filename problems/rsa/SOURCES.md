@@ -49,3 +49,9 @@ The hull arguments combine sparse prescribed prime digits, arithmetic progressio
 The algebraic background for the other two subjects includes Lucas congruences, binary carries, and polynomial factorization over the rationals. [Rowland](https://arxiv.org/abs/1001.1783) · [Lenstra, Lenstra and Lovász](https://doi.org/10.1007/BF01457454)
 
 [Numerical verification receipt](verification.json) · [Formal source catalogue](lean/CATALOG.md) · [Research threads](RESEARCH-INDEX.md)
+
+## Second-harmonic source intake (December 6, 2026)
+
+The user supplied a screenshot of the abstract titled *An upper bound for the second harmonic of the zeros of the Riemann zeta function*. It explicitly assumes RH and GRH for Dirichlet L-functions and claims normalized asymptotic constants 8/9 and 15/16. The screenshot does not identify an author, date, version, or venue; a matching full manuscript was not located during source review. The analytic proof has not been examined, and no effective finite remainder is known from the screenshot. This source remains an unverified conditional research input.
+
+[Source record and screenshot fingerprint](experiments/zeta-second-harmonic/source.json) · [Integration note by Dom the Developer](experiments/zeta-second-harmonic/) · [Standard Riemann-Siegel definitions](https://dlmf.nist.gov/25.10). The note byline does not attribute the source manuscript to Dom the Developer.

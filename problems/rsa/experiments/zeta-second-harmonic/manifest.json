@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "author": "Dom the Developer",
+  "base_commit": "d103e028189cea65a4b2587039c6519686cf57e6",
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 17185,
+      "sha256": "6516c2e98095850318272c101b5e261a3d50c6c4300f5acaf956504696fa7c78"
+    },
+    {
+      "name": "build.py",
+      "bytes": 2883,
+      "sha256": "db2bf50c0157132328540d9ec130e1cc43f9d7b2bc9af08c1cda8d2b14ddec70"
+    },
+    {
+      "name": "diagnostic.py",
+      "bytes": 9963,
+      "sha256": "466ddd8fcc88b2733fdda19c591b1a2fad8dcabf76fc2980bdd513e0fc9df191"
+    },
+    {
+      "name": "index.html",
+      "bytes": 53333,
+      "sha256": "3ed85881d15b82f2a2cc37278e30ef9146d6b10003287cc360f028ecb4059a32"
+    },
+    {
+      "name": "paper.pdf",
+      "bytes": 226661,
+      "sha256": "63ec455835cd779d913d2547f8f8c47ab7311eaf43f5e1112ae7d68c3e840088"
+    },
+    {
+      "name": "paper.tex",
+      "bytes": 24373,
+      "sha256": "d6aea4ba466af5e9c32d4f029744237f9aab397e312b425be7e345603279ee43"
+    },
+    {
+      "name": "requirements.txt",
+      "bytes": 14,
+      "sha256": "a699f46ed76bd216f1081b6b2330e4fb45d7c8c5a5354b208694d6590a5a8645"
+    },
+    {
+      "name": "results.json",
+      "bytes": 14781,
+      "sha256": "e39587c0efa9dca2957f5fcf807dc583344a19987082498ac4b36b39e8602379"
+    },
+    {
+      "name": "source.json",
+      "bytes": 2243,
+      "sha256": "cc57dfaf60705867d997001cd0320a153de746514d352993b1228bc2ff87818a"
+    },
+    {
+      "name": "style.css",
+      "bytes": 1196,
+      "sha256": "6e33b1ee8bbf62271138f48411eda052958ce587a3cda45298db98836f84f6a3"
+    },
+    {
+      "name": "verification.json",
+      "bytes": 2707,
+      "sha256": "e8c69f089af647f7a479e8d1974c00e3bd914f341fe2d5b3fd94463552022b51"
+    },
+    {
+      "name": "verify.py",
+      "bytes": 9553,
+      "sha256": "970a5a8d418cb0989d6b4ba1bf1b0c05659aa06acc435fb8a2b128abf87aa2b5"
+    }
+  ],
+  "validation": {
+    "pdf_pages": 7,
+    "pdf_visual_review": "all pages rendered and inspected",
+    "python_syntax": "passed",
+    "finite_checks": "passed",
+    "analytic_source_theorem": "unverified",
+    "lean": "not run"
+  }
+}

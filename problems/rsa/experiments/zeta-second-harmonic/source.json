@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "record_date": "2026-12-06",
+  "integration_note_author": "Dom the Developer",
+  "source_title": "An upper bound for the second harmonic of the zeros of the Riemann zeta function",
+  "source_author": null,
+  "source_date": null,
+  "source_version": null,
+  "source_url": null,
+  "source_venue": null,
+  "source_kind": "user_supplied_screenshot_of_abstract",
+  "source_sha256": "88e2cdee03b89bf8325798d882a45bfa6d189dc7cc2131624c76434c2e8221d2",
+  "source_status": "full_manuscript_not_located; proof_not_examined",
+  "proof_independently_verified": false,
+  "source_hypotheses": [
+    "Riemann hypothesis",
+    "Generalized Riemann hypothesis for Dirichlet L-functions"
+  ],
+  "claims": [
+    {
+      "quantity": "absolute normalized second harmonic of unfolded ordinary zeta zeros",
+      "asymptotic_upper_constant": "8/9",
+      "remainder": "o(1)",
+      "finite_remainder_verified": false
+    },
+    {
+      "quantity": "proportion on any fixed half-spacing lattice",
+      "asymptotic_upper_constant": "17/18",
+      "remainder": "o(1)",
+      "status": "elementary consequence of the claimed moment bound"
+    },
+    {
+      "quantity": "absolute normalized twisted second harmonic",
+      "asymptotic_upper_constant": "15/16",
+      "remainder": "o(1)",
+      "uniformity": "x in a fixed compact subset of (0,infinity)",
+      "finite_remainder_verified": false
+    },
+    {
+      "quantity": "short-interval variant",
+      "interval": "(T,T+H]",
+      "stated_length_condition": "H >= T^(1/2+delta)",
+      "full_statement_verified": false
+    }
+  ],
+  "source_search": {
+    "date": "2026-12-06",
+    "methods": [
+      "exact title",
+      "distinctive constants and phase terminology"
+    ],
+    "result": "No matching independently verifiable full source located; not a nonexistence claim"
+  },
+  "math_status": {
+    "finite_implications": "proved in the integration note",
+    "formal_verification": "not performed",
+    "numerical_zeros": "approximate diagnostics only",
+    "factor_recovery": "no new factor or recovery algorithm"
+  },
+  "background_references": [
+    "https://dlmf.nist.gov/25.10",
+    "https://dlmf.nist.gov/25.18",
+    "https://mpmath.org/doc/current/functions/zeta.html"
+  ]
+}
