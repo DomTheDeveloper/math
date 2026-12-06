@@ -11,6 +11,8 @@ The screenshot explicitly assumes RH and GRH for Dirichlet L-functions. A second
 
 The follow-up adds a comparison of four primary research papers, an exact audit of the December 2 KeyBreak parameter schedule, and derivations for the suite's actual coefficient observable. At 928 bits the published schedule fails its necessary guard for constructing descent levels. The transfer derivations identify the additional zero weights and coefficient accuracy needed; no factor of RSA-280 has been obtained.
 
+The further compression study proves sharp bandwidth-versus-variation bounds for normalized positive, real signed, and complex linear filters. Exact rational constructions attain the signed bounds. A separate source audit identifies the missing evaluators in existing suite modules and corrects a first-harmonic summary: two full-size coarse readings certified no midpoint directions. The acceleration literature supplies rigorous related algorithms, but the inspected results do not close the individual-coefficient evaluation gap.
+
 | Component | Evidence status |
 | --- | --- |
 | Claimed asymptotic constants 8/9 and 15/16 | Transcribed from the supplied abstract; conditional; full proof unavailable |
@@ -21,6 +23,8 @@ The follow-up adds a comparison of four primary research papers, an exact audit 
 | Published finite parameter schedule | Exact rational audit at eight fixed input sizes; analytic theorem not verified |
 | Coefficient transfer | Written identities and error implications, with separate exact and numerical checks |
 | Effective coefficient enclosure | Unconditional analytic error bounds; numerical use requires certified evaluation errors |
+| Filter compression | Sharp written bounds for a stated linear-filter class; exact rational primal and dual examples |
+| Existing evaluator audit | Pinned source review; no Lean replay or target computation |
 | Lean formalization | Not performed; no kernel-checked claim is made |
 
 [Research note (PDF)](paper.pdf) | [LaTeX](paper.tex) | [Source record](source.json) | [Diagnostic](diagnostic.py) | [Checks](verify.py) | [Numerical results](results.json) | [Verification receipt](verification.json)
@@ -229,7 +233,11 @@ A single direct phase sum over $m$ stored terms requires $O(m)$ high-precision o
 
 [Preprint comparison and parameter audit](literature/README.md) reviews the primary papers and their finite applicability. [Coefficient transfer derivations](transfer/README.md) gives proofs of the positivity, residue, conditioning, and Gaussian-response identities.
 
-The new [total smoothing-bias proof](enclosure/README.md), [finite quadrature theorem](enclosure/quadrature.md), and [explicit integer parameter schedule](enclosure/integer_schedule.md) give a complete analytic error budget. Numerical use requires certified evaluation errors. Both inverse-square-root and inverse-linear coefficient tolerances have direct grids of $\Theta(N(\log N)^2)$ nodes. A sufficient coefficient accuracy for every distinct-prime semiprime is now proved: error below $1/N$, followed by projection into the physical coefficient interval, gives factor-sum error below $1/4$. A fast evaluator remains unresolved. All five follow-up notes are included in the HTML and PDF exports.
+The [total smoothing-bias proof](enclosure/README.md), [finite quadrature theorem](enclosure/quadrature.md), and [explicit integer parameter schedule](enclosure/integer_schedule.md) give a complete analytic error budget. Numerical use requires certified evaluation errors. Both inverse-square-root and inverse-linear coefficient tolerances have direct grids of $\Theta(N(\log N)^2)$ nodes. A sufficient coefficient accuracy for every distinct-prime semiprime is now proved: error below $1/N$, followed by projection into the physical coefficient interval, gives factor-sum error below $1/4$. A fast evaluator remains unresolved.
+
+The [filter-compression theorem](compression/README.md) gives sharp one-frequency bounds and exact signed extremizers, with a separate worst-case error-amplification identity. The [acceleration literature review](literature/acceleration.md) distinguishes reusable zeta evaluation, smoothed prime counting, and model-specific superresolution. The [suite audit](audit/README.md) identifies which existing interfaces still assume the costly measurement. All eight follow-up notes are included in the HTML and PDF exports.
+
+[Exact filter certificates](compression/verify_filters.py) · [Recorded filter checks](compression/results.json)
 
 [Exact parameter-budget checks](enclosure/verify_bounds.py) · [Recorded budget checks](enclosure/bounds_results.json)
 
@@ -244,6 +252,8 @@ The new [total smoothing-bias proof](enclosure/README.md), [finite quadrature th
 **Effective form.** Establish an explicit remainder $E(T,x)$ and threshold on the parameter domain actually needed. A formal statement should expose these assumptions instead of hiding them in an evaluator.
 
 **Constructive connection.** The enclosure theorem now bounds the analytic errors of the direct coefficient observable. Certified node evaluations and an improvement to its exponential sample count remain necessary. Any use of the new harmonic theorem must improve this actual weighted computation with an effective error guarantee.
+
+**Filter compression.** A signed filter proposal must control the complete off-target sum, construction cost, evaluation error, and cancellation. The sharp one-frequency norm bound is a design constraint, not a lower bound for general algorithms. Its additional precision cost grows as the logarithm of the variation, so large variation alone does not settle runtime.
 
 **Bounded validation.** Freeze parameters before comparison, charge all precomputation and precision, and test the proposed observable on independently generated small cases. Report exact recovery separately from descriptive correlation. Scale only when the correctness and resource bounds justify doing so.
 

@@ -146,6 +146,15 @@ descent levels. The transfer derivations identify the additional zero
 weights and coefficient accuracy needed; no factor of RSA-280 has been
 obtained.
 
+The further compression study proves sharp bandwidth-versus-variation
+bounds for normalized positive, real signed, and complex linear filters.
+Exact rational constructions attain the signed bounds. A separate source
+audit identifies the missing evaluators in existing suite modules and
+corrects a first-harmonic summary: two full-size coarse readings
+certified no midpoint directions. The acceleration literature supplies
+rigorous related algorithms, but the inspected results do not close the
+individual-coefficient evaluation gap.
+
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
@@ -175,6 +184,10 @@ Coefficient transfer & Written identities and error implications, with
 separate exact and numerical checks \\
 Effective coefficient enclosure & Unconditional analytic error bounds;
 numerical use requires certified evaluation errors \\
+Filter compression & Sharp written bounds for a stated linear-filter
+class; exact rational primal and dual examples \\
+Existing evaluator audit & Pinned source review; no Lean replay or
+target computation \\
 Lean formalization & Not performed; no kernel-checked claim is made \\
 \end{longtable}
 
@@ -571,7 +584,7 @@ reviews the primary papers and their finite applicability.
 of the positivity, residue, conditioning, and Gaussian-response
 identities.
 
-The new \href{enclosure/README.md}{total smoothing-bias proof},
+The \href{enclosure/README.md}{total smoothing-bias proof},
 \href{enclosure/quadrature.md}{finite quadrature theorem}, and
 \href{enclosure/integer_schedule.md}{explicit integer parameter
 schedule} give a complete analytic error budget. Numerical use requires
@@ -580,8 +593,20 @@ coefficient tolerances have direct grids of \(\Theta(N(\log N)^2)\)
 nodes. A sufficient coefficient accuracy for every distinct-prime
 semiprime is now proved: error below \(1/N\), followed by projection
 into the physical coefficient interval, gives factor-sum error below
-\(1/4\). A fast evaluator remains unresolved. All five follow-up notes
-are included in the HTML and PDF exports.
+\(1/4\). A fast evaluator remains unresolved.
+
+The \href{compression/README.md}{filter-compression theorem} gives sharp
+one-frequency bounds and exact signed extremizers, with a separate
+worst-case error-amplification identity. The
+\href{literature/acceleration.md}{acceleration literature review}
+distinguishes reusable zeta evaluation, smoothed prime counting, and
+model-specific superresolution. The \href{audit/README.md}{suite audit}
+identifies which existing interfaces still assume the costly
+measurement. All eight follow-up notes are included in the HTML and PDF
+exports.
+
+\href{compression/verify_filters.py}{Exact filter certificates} ·
+\href{compression/results.json}{Recorded filter checks}
 
 \href{enclosure/verify_bounds.py}{Exact parameter-budget checks} ·
 \href{enclosure/bounds_results.json}{Recorded budget checks}
@@ -2203,6 +2228,810 @@ destination. Reported time and memory concern the fixed parameter checks
 and the Python process. They do not measure integral evaluation or the
 symbolic quadrature grid.
 
+\subsection{14. Resolution and Conditioning of Normalized Fourier
+Filters}\label{resolution-and-conditioning-of-normalized-fourier-filters}
+
+This note proves resolution and norm bounds for a specified class of
+linear Fourier filters. It gives sharp one-frequency extremizers and
+exact finite checks of their algebra. The analytic results have
+\textbf{written mathematical proofs}; the program verifies rational
+witnesses, not a machine-formalized version of those proofs. No novelty
+or fast-factoring claim is made.
+
+\href{compression/verify_filters.py}{Validation program} ·
+\href{compression/results.json}{Recorded results} ·
+\href{enclosure/README.md}{Total Gaussian bias} · \href{.}{Parent
+research module}
+
+\subsubsection{1. The filter class}\label{the-filter-class}
+
+Let \(\mu\) be a finite Borel measure supported on \([-T,T]\), with
+\(T\ge0\), and define
+
+\[
+K(u)=\int e^{itu}\,d\mu(t),\qquad K(0)=\mu([-T,T])=1.
+\]
+
+The normalization is exact. Write \(W=\|\mu\|_{\mathrm{TV}}\) for total
+variation; necessarily \(W\ge1\). Throughout, \(\delta>0\) and
+\(0\le\varepsilon<1\). The prescribed response condition is
+\(|K(\delta)|\le\varepsilon\).
+
+We distinguish positive probability measures, real signed measures, and
+complex measures. A finite weighted sample formula is included as an
+atomic measure. The support radius \(T\) measures the available
+frequencies; it is not a sample count.
+
+\subsubsection{2. A sharp bound for positive probability
+weights}\label{a-sharp-bound-for-positive-probability-weights}
+
+For a positive probability measure,
+
+\[
+\boxed{
+|K(\delta)|\le\varepsilon
+\quad\Longrightarrow\quad
+T\ge\frac{\arccos\varepsilon}{\delta}.
+}
+\]
+
+\textbf{Proof.} If \(T\delta<\arccos\varepsilon\le\pi/2\), then
+
+\[
+\Re K(\delta)
+=\int\cos(t\delta)\,d\mu(t)
+\ge\cos(T\delta)>\varepsilon,
+\]
+
+contradicting the prescribed modulus. Equality is attained when
+\(T\delta=\arccos\varepsilon\) by \(\mu=(\delta_{-T}+\delta_T)/2\), for
+which \(K(u)=\cos(Tu)\). Here \(\delta_x\) denotes a unit point mass at
+\(x\).
+
+The extremizer suppresses the specified frequency and has large
+responses elsewhere. It proves sharpness of this one-frequency statement
+without providing a complete isolation filter.
+
+\subsubsection{3. Signed and complex weights: exact norm
+tradeoffs}\label{signed-and-complex-weights-exact-norm-tradeoffs}
+
+For either a real signed or a complex measure,
+
+\[
+\begin{aligned}
+1-\varepsilon
+&\le |K(0)-K(\delta)|\\
+&\le\int|1-e^{it\delta}|\,d|\mu|(t)\\
+&\le\delta\int|t|\,d|\mu|(t)
+\le T\delta W.
+\end{aligned}
+\]
+
+Consequently,
+
+\[
+\boxed{TW\ge\frac{1-\varepsilon}{\delta}.}
+\]
+
+There is a sharper exact answer. Put \(\alpha=T\delta\),
+\(c=\cos\alpha\), and \(s=\sin\alpha\). In the regime
+\(0<\alpha<\arccos\varepsilon\), the minimum possible total variations
+are
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Measure class
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Exact minimum \(W\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Real signed &
+\(\displaystyle \frac{1+c-2\varepsilon}{1-c}=\frac{2(1-\varepsilon)}{1-c}-1\) \\
+Complex &
+\(\displaystyle \frac{\sqrt{1-2\varepsilon c+\varepsilon^2}}{s}\) \\
+\end{longtable}
+
+For \(\alpha\ge\arccos\varepsilon\), both minima are \(1\): a feasible
+positive measure is supported at \(\pm\arccos(\varepsilon)/\delta\),
+inside the available interval. At \(T=0\), no measure with mass one can
+satisfy the response condition.
+
+\paragraph{Real signed proof and
+extremizer}\label{real-signed-proof-and-extremizer}
+
+In the Jordan decomposition \(\mu=\mu^+-\mu^-\), the positive and
+negative masses are \((W+1)/2\) and \((W-1)/2\). Since
+\(c\le\cos(t\delta)\le1\),
+
+\[
+\Re K(\delta)\ge c\frac{W+1}{2}-\frac{W-1}{2}.
+\]
+
+Together with \(\Re K(\delta)\le\varepsilon\), this gives the claimed
+lower bound. It is attained by
+
+\[
+\mu=
+\frac{1-\varepsilon}{2(1-c)}(\delta_{-T}+\delta_T)
++\frac{\varepsilon-c}{1-c}\delta_0.
+\]
+
+The center weight is negative, the mass is one, and
+\(K(\delta)=K(-\delta)=\varepsilon\).
+
+\paragraph{Complex proof and
+extremizer}\label{complex-proof-and-extremizer}
+
+Let \(r=\sqrt{1-2\varepsilon c+\varepsilon^2}\). For every
+\(|\theta|\le\alpha\),
+
+\[
+|(1-\varepsilon c)+(\varepsilon-c)e^{i\theta}|\le sr.
+\]
+
+The two real coefficients have opposite signs, so the maximum squared
+modulus occurs at \(\cos\theta=c\); direct substitution gives
+\(s^2r^2\). Integrating against \(\mu\) yields
+
+\[
+|(1-\varepsilon c)+(\varepsilon-c)K(\delta)|\le Wsr.
+\]
+
+Because \(\varepsilon-c<0\) and \(\Re K(\delta)\le\varepsilon\), the
+real part on the left is at least \(r^2\). Thus \(W\ge r/s\). Equality
+is attained by
+
+\[
+\mu=
+\left(\frac12+\frac{i(c-\varepsilon)}{2s}\right)\delta_T
++
+\left(\frac12-\frac{i(c-\varepsilon)}{2s}\right)\delta_{-T}.
+\]
+
+Its atom norms sum to \(r/s\), and its prescribed moment is
+\(\varepsilon\). For fixed \(\varepsilon<1\) as \(\alpha\to0\), the
+sharp costs are
+
+\[
+W_{\mathbb R,\min}\sim\frac{4(1-\varepsilon)}{\alpha^2},
+\qquad
+W_{\mathbb C,\min}\sim\frac{1-\varepsilon}{\alpha}.
+\]
+
+\paragraph{Requiring both signs of the
+frequency}\label{requiring-both-signs-of-the-frequency}
+
+The complex extremizer has
+
+\[
+K(-\delta)=2c-\varepsilon,
+\]
+
+so its one-sided success does not establish two-sided suppression.
+Suppose a complex measure must satisfy both
+\(|K(\delta)|\le\varepsilon\) and \(|K(-\delta)|\le\varepsilon\). First
+take its even symmetrization, and then its real part:
+
+\[
+\mu_{\mathrm e}(A)=\frac{\mu(A)+\mu(-A)}2,
+\qquad
+\nu(A)=\Re\mu_{\mathrm e}(A).
+\]
+
+Both have mass one, \(\nu\) is real and even, and
+
+\[
+\|\nu\|_{\mathrm{TV}}\le\|\mu_{\mathrm e}\|_{\mathrm{TV}}\le W.
+\]
+
+Evenness cancels the sine integral, so taking the real part of the
+measure now gives
+
+\[
+K_\nu(\delta)
+=\Re K_{\mu_{\mathrm e}}(\delta)
+=\Re\frac{K_\mu(\delta)+K_\mu(-\delta)}2,
+\qquad |K_\nu(\delta)|\le\varepsilon.
+\]
+
+The real signed lower bound applies to \(\nu\), hence to the original
+norm \(W\). It is sharp because the real three-atom construction
+suppresses both signs. These are symmetric frequency constraints; the
+logarithmic gaps to \(N-1\) and \(N+1\) are not exactly symmetric.
+
+\subsubsection{4. Variance and the Gaussian
+family}\label{variance-and-the-gaussian-family}
+
+For any positive probability measure with finite variance \(V\), bounded
+support is unnecessary for the stronger statement
+
+\[
+\boxed{|K(\delta)|\le\varepsilon
+\quad\Longrightarrow\quad
+\delta\sqrt V\ge\arccos\varepsilon.}
+\]
+
+\textbf{Proof.} For \(X\) with law \(\mu\), center it and write
+
+\[
+H(u)=\mathbb E e^{iu(X-\mathbb EX)}.
+\]
+
+Its modulus equals \(|K(u)|\). Since \(\mathbb E(X-\mathbb EX)=0\),
+
+\[
+H'(u)=i\,\mathbb E\!\left[
+(X-\mathbb EX)\bigl(e^{iu(X-\mathbb EX)}-H(u)\bigr)
+\right].
+\]
+
+Cauchy--Schwarz gives
+
+\[
+|H'(u)|\le\sqrt V\sqrt{1-|H(u)|^2}.
+\]
+
+Integrating the corresponding modulus inequality up to its first passage
+through \(\varepsilon\) proves the assertion. For \(\varepsilon=0\),
+take a limit through positive levels. A symmetric two-point distribution
+attains equality. When the support is \([-T,T]\), \(V\le T^2\), so this
+also implies Section 2.
+
+For a Gaussian with variance \(\tau^2\), the exact response is
+
+\[
+|K(\delta)|=e^{-\tau^2\delta^2/2}.
+\]
+
+For \(0<\varepsilon<1\), its suppression condition is equivalent to
+
+\[
+\tau\ge\frac{\sqrt{2\log(1/\varepsilon)}}{\delta}.
+\]
+
+A finite-variance Gaussian never gives an exact zero. Its logarithmic
+accuracy factor is a property of this family, not a consequence of the
+general one-frequency support theorem.
+
+\subsubsection{5. Norm cost and numerical
+error}\label{norm-cost-and-numerical-error}
+
+For the linear functional \(\mathcal L_\mu(f)=\int f\,d\mu\), the exact
+worst-case absolute-error amplification is
+
+\[
+\boxed{
+\sup_{\|e\|_\infty\le\eta}|\mathcal L_\mu(e)|=\eta W.
+}
+\]
+
+The upper bound is the total-variation inequality. For equality, write
+\(d\mu=h\,d|\mu|\) with \(|h|=1\) almost everywhere and choose
+\(e=\eta\overline h\). This gives the supremum for bounded measurable
+perturbations. Continuous perturbations approximate the same supremum
+for a finite regular measure on the compact interval. The finite
+examples below attain it exactly.
+
+To guarantee output error at most \(E\) against every perturbation
+bounded by \(\eta\), one needs \(\eta W\le E\). In this model, the
+additional precision attributable to the norm is approximately
+\(\log_2 W\) bits, or its ceiling for an integer bit budget. This is a
+conditioning statement: a large numerical value of \(W\) does not imply
+a runtime lower bound proportional to \(W\). External scaling factors
+must also be included when applying the norm to a larger observable.
+
+The worst-case error model allows arbitrary error phases. It does not
+describe every statistical or structured-noise model. Tang, Garg, and
+Kempf study preparation sensitivity for a particular minimum-energy
+superoscillation construction {[}C1{]}. White and colleagues use known
+frequency-comb support to remove noise outside the occupied frequencies
+{[}C2{]}. Such prior structure is compatible with the operator-norm
+identity; it restricts the allowed perturbations.
+
+\subsubsection{6. What follows for adjacent logarithmic
+frequencies}\label{what-follows-for-adjacent-logarithmic-frequencies}
+
+Set \(\delta_N=\log(1+1/N)\) for an integer \(N\ge2\). Since
+\(\delta_N\le1/N\), a positive normalized filter satisfying the
+adjacent-frequency requirement obeys
+
+\[
+T\ge\frac{\arccos\varepsilon}{\delta_N}
+\ge N\arccos\varepsilon.
+\]
+
+A signed or complex filter obeys
+
+\[
+TW\ge\frac{1-\varepsilon}{\delta_N}
+\ge N(1-\varepsilon).
+\]
+
+These statements concern a filter required to suppress that frequency.
+They do not assert that the actual coefficient \(a(N+1)\) is nonzero. A
+uniform filter for all potentially occupied neighboring frequencies must
+meet the corresponding demands; known arithmetic sparsity may remove
+some demands.
+
+Suppressing one frequency does not bound the full unwanted coefficient
+sum. That needs control of the remaining filter response and coefficient
+weights, together with all evaluation errors. Signed kernels also lose
+the positive-bias interpretation of the Gaussian observable. The
+\href{enclosure/README.md}{Gaussian enclosure note} proves a separate
+bound on its complete ideal bias.
+
+These theorems neither count samples nor establish the cost of
+high-frequency evaluation. Adaptive, nonlinear, and number-theoretic
+methods can use information outside this fixed linear-filter model. No
+general factoring lower bound follows.
+
+\subsubsection{7. Exact finite
+validation}\label{exact-finite-validation}
+
+The program uses Python's standard-library Fraction arithmetic, with
+
+\[
+t=2^{-j},\qquad
+c=\frac{1-t^2}{1+t^2},\qquad
+s=\frac{2t}{1+t^2},\qquad
+\varepsilon=0.
+\]
+
+The fixed values are \(j=1,2,4,8,16,32,64,128,512,1024,4096,8192\). Here
+\(j\) parameterizes a rational point on the unit circle; it is
+\textbf{not an RSA bit length or a target size}. The corresponding angle
+\(\alpha=2\arctan t\) is recorded symbolically and never evaluated
+numerically.
+
+For these cases the sharp norms are rational:
+
+\[
+W_{\mathbb C}=\frac1s=\frac{2^{2j}+1}{2^{j+1}},
+\qquad
+W_{\mathbb R}=\frac1{t^2}=2^{2j}.
+\]
+
+The exact dual witnesses at \(\varepsilon=0\) are
+
+\[
+q_{\mathbb R}(\theta)=\frac{1+c-2\cos\theta}{1-c},
+\qquad
+q_{\mathbb C}(\theta)=\frac{1-ce^{i\theta}}s.
+\]
+
+Both have modulus at most one on \([-\alpha,\alpha]\), by the
+inequalities used above. Their integrals against their extremizing
+measures equal the respective norms. The program verifies their support
+values and objectives, the unit-circle identity, normalized masses,
+forward and backward moments, atom-norm squares, and matching
+primal/dual values. It checks perturbations of norm one and \(1/8\) that
+attain full norm amplification. It also checks the positive two-point
+covariance identity and the positive zero-response boundary with phases
+\(\pm i\).
+
+The continuous feasibility inequalities and variance theorem remain
+written proofs. Finite support checks alone would not prove inequalities
+over an entire arc.
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Recorded check & Result \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Fixed rational cases & 12, with 41 exact checks per case \\
+Positive zero-response boundary & 5 exact checks \\
+Total & All 497 exact checks passed \\
+Mathematical floating-point evaluations & None \\
+Largest recorded numerator or denominator & 16,385 bits \\
+Validation wall time & 0.037322 seconds \\
+Whole-process peak resident memory & 11,927,552 bytes \\
+\end{longtable}
+
+The timing and memory are observations from CPython 3.12.16, not
+complexity guarantees. Validation time includes constructing and
+checking the rational witnesses and result rows after argument parsing.
+It excludes interpreter startup, imports, JSON serialization, and output
+writing. Peak resident memory is sampled after validation and before
+serialization and includes the interpreter. Construction, setup,
+evaluation, and verification are not separately timed. No persistent
+index is used.
+
+Large outputs are symbolic: for example, \(j=8192\) has
+\(W_{\mathbb R}=2^{16384}\) and
+\(W_{\mathbb C}=(2^{16384}+1)/2^{8193}\). Their norm-only precision
+overheads are respectively 16,384 bits and a value strictly between
+8,191 and 8,192 bits. The latter's ceiling is 8,192. Those are
+properties of this synthetic filter example.
+
+From the repository root, reproduce the fixed exact checks with
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python3}\NormalTok{ problems/rsa/experiments/zeta{-}second{-}harmonic/compression/verify\_filters.py}
+\end{Highlighting}
+\end{Shaded}
+
+The optional output-path argument changes only where the JSON is
+written. There is no target, modulus, factor-recovery, or general
+filter-design input.
+
+\subsubsection{References}\label{references-1}
+
+{[}C1{]} Eugene Tang, Lovneesh Garg, and Achim Kempf,
+\href{https://arxiv.org/abs/1512.00109}{Scaling Properties of
+Superoscillations and the Extension to Periodic Signals},
+arXiv:1512.00109 (2015). Sensitivity results for a specified
+minimum-energy construction.
+
+{[}C2{]} Derek D. White et al.,
+\href{https://arxiv.org/abs/2410.05399}{Reconstructing Superoscillations
+Buried Deeply in Noise}, arXiv:2410.05399v2 (2024). Frequency-comb
+reconstruction using known spectral support. These references provide
+context; the filter-class bounds above have their own written
+derivations.
+
+\subsection{15. Analytic Acceleration: Proven Costs and Limits of
+Transfer}\label{analytic-acceleration-proven-costs-and-limits-of-transfer}
+
+The primary sources inspected here contain rigorous acceleration results
+for prime counting, batches of zeta evaluations, and general factoring.
+They do not establish a faster, fully costed method for extracting an
+isolated coefficient of
+
+\[
+F(z)=\frac{\zeta''(z)}{\zeta(z)}=\sum_{n\ge1}a(n)n^{-z}\qquad(\Re z>1)
+\]
+
+at the precision required by this research module. This is a bounded
+conclusion about the inspected sources, not a claim that no relevant
+theorem exists elsewhere. The module's \(O(N\log^2N)\) construction
+counts quadrature nodes; comparing it with a bit-complexity theorem also
+requires charging certified evaluation, preprocessing, storage, and
+arithmetic.
+
+\subsubsection{1. Lagarias--Odlyzko: sublinear analytic prime
+counting}\label{lagariasodlyzko-sublinear-analytic-prime-counting}
+
+J. C. Lagarias and A. M. Odlyzko, \emph{Computing \(\pi(x)\): An
+Analytic Method}, Journal of Algorithms \textbf{8} (1987), 173--191,
+provides a rigorous example of analytic inversion with a complete
+complexity analysis. See the
+\href{https://websites.umich.edu/lagarias/doc/compute.pdf}{author-hosted
+manuscript}, especially Section 3 and Algorithm \(A(\beta)\); the
+parameter is renamed here to avoid confusion with input bit length.
+
+For fixed \(0\le\beta\le1/4\) and every fixed \(\epsilon>0\), the
+algorithm computes the exact prime count in
+
+\[
+O\!\left(x^{(3-2\beta)/5+\epsilon}\right)
+\quad\text{bit operations},\qquad
+O(x^{\beta+\epsilon})\quad\text{space}.
+\]
+
+At \(\beta=1/4\), these become \(O(x^{1/2+\epsilon})\) time and
+\(O(x^{1/4+\epsilon})\) space. The proof charges numerical integration
+and arithmetic corrections. It smooths a counting cutoff, then handles
+prime powers in the transition interval explicitly; Section 3, Lemma 2,
+bounds that correction work.
+
+This is a theorem about an exact summatory count. Replacing its
+integrand with \(F\) does not automatically preserve the correction cost
+or deliver an isolated coefficient. A transfer would require a separate
+proof for the new observable, its correction terms, and its accuracy.
+The asymptotic theorem supplies no practical runtime estimate for a
+particular large input.
+
+\subsubsection{2. Odlyzko--Schönhage: evaluation reuse after
+preprocessing}\label{odlyzkoschuxf6nhage-evaluation-reuse-after-preprocessing}
+
+A. M. Odlyzko and A. Schönhage, \emph{Fast Algorithms for Multiple
+Evaluations of the Riemann Zeta Function}, Transactions of the AMS
+\textbf{309} (1988), 797--809, proves an explicit
+preprocessing-versus-reuse theorem. The
+\href{https://www.ams.org/tran/1988-309-02/S0002-9947-1988-0961614-2/S0002-9947-1988-0961614-2.pdf}{publisher
+PDF} is also available as a
+\href{https://www.linux.ime.usp.br/~tmacedo/Stat/Fast\%20Algorithms\%20for\%20Multiple\%20Evaluations\%20of\%20the\%20Riemann\%20Zeta\%20Function.pdf}{published-paper
+copy}.
+
+\textbf{Theorem 1.1} fixes positive constants \(\delta,\sigma,c\). After
+\(O(T^{1/2+\delta})\) arithmetic operations and \(O(T^{1/2+\delta})\)
+bits of storage, each additional value
+
+\[
+\zeta(\sigma+it),\qquad T\le t\le T+T^{1/2},
+\]
+
+can be computed to error \(T^{-c}\) in \(O(T^\delta)\) operations on
+\(O(\log T)\)-bit numbers. The constants are effectively computable. The
+paper expressly notes that the method offers no advantage for one
+isolated evaluation; Section 5 discusses storage tradeoffs.
+
+This can accelerate a batch of samples. It does not eliminate the number
+of samples required by a chosen quadrature. Nor is the stated theorem
+itself a certified error-and-cost theorem for the quotient
+\(\zeta''/\zeta\) or for inverse coefficient extraction. Derivatives,
+division, all preprocessing intervals, and propagated errors remain part
+of that analysis.
+
+\subsubsection{3. A rigorous general
+benchmark}\label{a-rigorous-general-benchmark}
+
+David Harvey and Markus Hittmeir, \emph{A Log-Log Speedup for Exponent
+One-Fifth Deterministic Integer Factorisation},
+\href{https://arxiv.org/pdf/2105.11105}{arXiv:2105.11105},
+\textbf{Theorem 1.1}, proves a general deterministic factoring bound of
+
+\[
+O\!\left(\frac{N^{1/5}\log^{16/5}N}{(\log\log N)^{3/5}}\right)
+\]
+
+bit operations on a fixed multitape Turing machine with binary input.
+This established benchmark already grows more slowly than the module's
+sampling count. No assertion that it is the latest or practically
+fastest method is needed.
+
+Obtaining factor information first and then using the coefficient
+identity is not an independent spectral shortcut. Likewise, an assumed
+high-accuracy coefficient oracle must have its own evaluation cost
+proved before an oracle reduction demonstrates an acceleration. No
+factoring implementation or input-specific schedule is supplied here.
+
+\subsubsection{4. Resolution and conditioning have model-specific
+meanings}\label{resolution-and-conditioning-have-model-specific-meanings}
+
+Ferreira and Kempf's
+\href{https://sweet.ua.pt/pjf/PDF/Ferreira2006a.pdf}{\emph{Superoscillations:
+Faster Than the Nyquist Rate}}, IEEE Transactions on Signal Processing
+\textbf{54} (2006), 3732--3740, \textbf{Theorem 2}, gives the unique
+minimum-energy bandlimited interpolant through prescribed points. Its
+energy is an inverse-Gram quadratic form. The
+reciprocal-smallest-eigenvalue bound is attained for the corresponding
+data eigenvector. The paper explicitly identifies this as an upper bound
+on required energy, not a universal lower bound for every prescribed
+vector. Its conditioning analysis therefore must not be converted into
+an unconditional computational impossibility claim.
+
+Demanet and Nguyen's
+\href{https://math.mit.edu/icg/papers/scaling-superres.pdf}{\emph{The
+Recoverability Limit for Superresolution via Sparsity}},
+arXiv:1502.01385, \textbf{Theorems 1--2 and Corollary 3}, gives matching
+minimax error scaling
+
+\[
+E(k,\eta)\asymp_k\mathrm{SRF}^{2k-1}\eta
+\]
+
+for fixed sparsity \(k\), sufficiently large superresolution factor, and
+deterministic noise of norm \(\eta\) in its Fourier-grid model. The
+upper argument uses sparse minimization and does not prove a generally
+efficient reconstruction algorithm. It is not a lower bound for a
+special arithmetic coefficient.
+
+Morgenshtern and Candès's
+\href{https://candes.su.domains/publications/downloads/SuperResPositive.pdf}{\emph{Super-Resolution
+of Positive Sources: The Discrete Setup}}, arXiv:1504.00717,
+\textbf{Theorem 1}, proves positive-source reconstruction stability
+proportional to \(C(r)\mathrm{SRF}^{2r}\|z\|_1\), under specified
+Rayleigh-regularity and bandwidth assumptions. Positivity of unknown
+sources differs from positivity of extraction weights. The Dirichlet
+measure has not been shown to meet this theorem's complete model.
+
+\subsubsection{5. Elementary filter bounds and their
+limits}\label{elementary-filter-bounds-and-their-limits}
+
+For a normalized nonnegative measure \(\mu\) supported in \([-T,T]\),
+let \(K(\omega)=\int e^{it\omega}\,d\mu(t)\). The inequality
+\(\cos u\ge1-u^2/2\) gives
+
+\[
+\Re K(\delta)\ge1-T^2\delta^2/2.
+\]
+
+Thus requiring \(|K(\delta)|\le\eta<1\) forces
+\(T|\delta|\ge\sqrt{2(1-\eta)}\). For signed or complex weights of total
+variation \(A\), with \(K(0)=1\), the triangle inequality instead gives
+
+\[
+|1-K(\delta)|\le AT|\delta|,
+\qquad AT|\delta|\ge1-\eta.
+\]
+
+These are elementary norm inequalities, with no novelty claim. They
+constrain the stated linear-filter class, not every arithmetic
+algorithm. Adjacent logarithmic frequencies have separation of order
+\(1/N\), but a requirement to suppress their response is not an
+actual-bias lower bound when their coefficients vanish.
+
+Large \(A\) also amplifies arbitrary bounded sample errors. It does not
+alone imply exponential bit complexity: the additional precision scales
+with \(\log_2 A\). Structured noise can behave differently;
+\href{https://arxiv.org/html/2410.05399v2}{White and coauthors,
+arXiv:2410.05399v2}, use known frequency-comb support to remove noise
+outside that support. Their reconstruction model does not promise
+immunity to arbitrary errors at the retained frequencies.
+
+The inspected results support careful accounting and possible changes of
+observable. They supply no proved transfer that turns the present
+second-harmonic information into faster certified extraction of the
+isolated coefficient.
+
+\subsection{16. Audit of Existing Coefficient and Locator
+Evaluators}\label{audit-of-existing-coefficient-and-locator-evaluators}
+
+This bounded source review found genuine identities, exact local
+computations, and conditional reductions, but no generally applicable
+cheap certified evaluator for the individual ordinary-zeta coefficient
+or a broad factor-location decision. The strongest implemented
+improvement inspected is classical consecutive-product interpolation on
+a supplied interval.
+
+All primary links pin the RSA suite's main commit
+\href{https://github.com/DomTheDeveloper/math/commit/d103e028189cea65a4b2587039c6519686cf57e6}{d103e028189c},
+dated December 4, 2026. Blob identifiers below are twelve-character
+prefixes. This was \textbf{source review}, without Lean replay,
+experimental execution, target searches, or certified evaluation of an
+integral. Recorded performance remains the source's reported evidence.
+
+\subsubsection{1. Efficiency contracts in
+better.lean}\label{efficiency-contracts-in-better.lean}
+
+\href{https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/lean/better.lean}{better.lean},
+blob 10330f251ca2, defines the faster, polynomial-time, and linear-time
+goals as explicitly open propositions. Their statements require one
+fixed machine, correctness on every admitted input containing only N,
+and bounds on actual executions.
+
+The theorem charged\_phases\_suffice\_for\_main requires both all-input
+phased execution certificates and a FasterThanConventionalGNFS rate
+proof. Neither is constructed by that implication. The proved rate
+equivalences organize the questions without supplying an evaluator.
+
+Dynamic preprocessing is charged. Fixed program description and offline
+synthesis are outside this asymptotic model; the source therefore
+requires additional program-size and construction-cost accounting for
+finite-range claims.
+
+\subsubsection{2. Spectral identities and conditional
+decoders}\label{spectral-identities-and-conditional-decoders}
+
+\href{https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/papers/spectral-cancellation/lean/SpectralCancellation.lean}{SpectralCancellation.lean},
+blob afb06f7ce066, proves shifted\_count:
+
+\[
+\#\{(x,y)\bmod n:x^2-y^2=1\}=\varphi(n)
+\]
+
+for nonzero odd n.~Its semiprime\_decoder derives the factor sum from
+that cardinality under primality, coprimality, and oddness assumptions.
+No fast cardinality evaluator accompanies the statement.
+
+The collision decoder is a polynomial identity; the mixed-conic decoder
+assumes opposite sign cases; the Dedekind decoder assumes its decisive
+scalar identity. These are useful reconstruction interfaces. The
+\href{https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/papers/spectral-cancellation/paper.md}{paper},
+blob 8a7858576f93, explicitly describes the spectral coefficient as an
+oracle identity.
+
+\subsubsection{3. A genuine local improvement: interval
+products}\label{a-genuine-local-improvement-interval-products}
+
+That paper and
+\href{https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/papers/spectral-cancellation/interval.c}{interval.c},
+blob e6bc6b2c7a79, give consecutive-product interpolation with exact GMP
+convolution. For a supplied interval of width \(W\), the written
+scalable construction uses softly \(O(\sqrt W)\) arithmetic work. It is
+cheaper than scanning every position.
+
+The implementation validates inversions and distinguishes an empty
+interval, a verified divisor, and unresolved work. Its block parameter
+is capped at 65,536. Reusable setup constructs an N-specific polynomial
+rather than stored factor locations; setup, storage, and query costs are
+disclosed separately.
+
+The scope is local. Covering the full interval below \(\sqrt N\) returns
+the classical softly \(O(N^{1/4})\) scale. Efficient selection or
+coverage of useful intervals remains a separate obligation; this
+construction establishes no new general factoring exponent.
+
+\subsubsection{4. Ordinary-zeta extraction and arithmetic
+correction}\label{ordinary-zeta-extraction-and-arithmetic-correction}
+
+\href{https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/code/signed-midpoints/first-harmonic/ordinary_zeta.py}{ordinary\_zeta.py},
+blob e2a40be17568, uses approximately 480N nonnegative-height samples at
+its defaults, with an approximately 48N-term dense sum at each height.
+Its numerical checks compare meshes and three mpmath values. The file
+supplies no certified Euler--Maclaurin remainder or complete quadrature
+error.
+
+\href{https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/code/signed-midpoints/first-harmonic/verify.py}{verify.py},
+blob 79409290798d, checks the two tiny numerical reconstructions by
+exact division. That validates those outputs without certifying the
+numerical procedure generally.
+
+\href{https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/code/signed-midpoints/first-harmonic/corrected_filter.py}{corrected\_filter.py},
+blob cd75620da83c, loads a selected case and an existing
+neighbor-primality receipt, screens nearby offsets, and certifies a
+reduced smoothing-bias envelope. The subtraction depends on the
+separately established neighboring coefficient. The script supplies
+neither a full integral evaluation nor a sublinear-in-N height scale.
+
+\subsubsection{5. Sawtooth decisions, prime ranks, and saved
+work}\label{sawtooth-decisions-prime-ranks-and-saved-work}
+
+\href{https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/lean/Research/Hilo.lean}{Research/Hilo.lean},
+blob ad9d0beec059, proves exact isolation with b queries assuming
+test(t) is true exactly when t is at most the target. Its bC
+query-charge bound also assumes every query costs at most C. Comparator
+construction and arithmetic overhead remain separate.
+
+The actual
+\href{https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/sawtooth-search/code/sawtooth_search.py}{sawtooth\_search.py},
+blob 5b87397438ce, performs cofactor batches and wheel-filtered half-sum
+tests, preserving certified state across cuts. Exhausted finite work
+raises an exception.
+
+The large-input default avoids exact prime ranks. Explicit rank requests
+can invoke costly prime counting; historical rank selection enumerates
+primes. The
+\href{https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/sawtooth-search/FORMULAS.md}{formula
+catalogue}, blob 2dfd296de15a, charges quadratic-size inverse tables and
+records \(O(N^{3/4})\) sieve updates with \(O(\sqrt N)\) table entries
+for the archived cumulative-rank implementation.
+
+\subsubsection{6. Prime counts and Hurwitz
+cutoffs}\label{prime-counts-and-hurwitz-cutoffs}
+
+\href{https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/lean/Research/SawtoothTipCount.lean}{SawtoothTipCount.lean},
+blob c169fcb0058c, uses canonical Mathlib primes and proves that the tip
+count differs from the prime count at \(\sqrt y\) by at most one. It
+provides no execution-cost theorem. Its final RH equivalence takes the
+classical von Koch equivalence as an explicit premise.
+
+The
+\href{https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/papers/hurwitz-cutoff/paper.tex}{Hurwitz
+cutoff paper}, blob a926b5fb7ba9, proves in writing that a suitably
+padded truncated moment rounds to a value changing when its prime cutoff
+reaches a divisor. Trial division computes this value. Below the smaller
+factor, the omitted normalized contribution still contains the factor
+sum; direct trace enumeration is exponential in padded bit length.
+
+\href{https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/lean/RSA/CutoffEvaluator.lean}{CutoffEvaluator.lean},
+blob 8c74fe347392, contains elementary arithmetic results, including a
+prefix comparison assuming a unique accepted candidate. It does not
+supply the full analytic proof or an efficient evaluator.
+
+\subsubsection{A specific first-harmonic summary
+discrepancy}\label{a-specific-first-harmonic-summary-discrepancy}
+
+The
+\href{https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/artifacts/signed-midpoints/first-harmonic-README.md}{first-harmonic
+README}, blob 0535cb327e40, says in its opening: ``Both of those
+certificates crossed the first midpoint threshold.'' Its cohort table
+instead reports: ``Two certified first readings, zero certified first
+directions.''
+
+The displayed public enclosures start at zero and have upper endpoints
+0.005627884 and 0.003266056. Their respective cutoff values,
+approximately 0.00141330248 and 0.00081925966, lie inside them. Thus
+those enclosures certify neither direction. Later withheld-factor
+comparisons establish the true sides, but cannot turn these coarse
+intervals into direction certificates. The accompanying documentation
+correction makes the opening agree with these intervals and the cohort
+table.
+
+These findings identify the remaining computational obligations in the
+inspected routes. They neither exclude other representations nor prove a
+lower bound for general factoring.
+
 \subsection{Paths forward}\label{paths-forward-1}
 
 \textbf{Source verification.} Obtain the full PDF, author identity,
@@ -2218,6 +3047,13 @@ analytic errors of the direct coefficient observable. Certified node
 evaluations and an improvement to its exponential sample count remain
 necessary. Any use of the new harmonic theorem must improve this actual
 weighted computation with an effective error guarantee.
+
+\textbf{Filter compression.} A signed filter proposal must control the
+complete off-target sum, construction cost, evaluation error, and
+cancellation. The sharp one-frequency norm bound is a design constraint,
+not a lower bound for general algorithms. Its additional precision cost
+grows as the logarithm of the variation, so large variation alone does
+not settle runtime.
 
 \textbf{Bounded validation.} Freeze parameters before comparison, charge
 all precomputation and precision, and test the proposed observable on

@@ -21,6 +21,9 @@ def expanded_source():
         ('enclosure', 'README.md', 11, 'E'),
         ('enclosure', 'quadrature.md', 12, 'Q'),
         ('enclosure', 'integer_schedule.md', 13, 'I'),
+        ('compression', 'README.md', 14, 'C'),
+        ('literature', 'acceleration.md', 15, 'A'),
+        ('audit', 'README.md', 16, 'S'),
     ]:
         lines = (BASE/folder/filename).read_text().splitlines()
         title = lines[0].removeprefix('# ')

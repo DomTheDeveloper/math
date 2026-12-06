@@ -5,13 +5,33 @@
   "files": [
     {
       "name": "README.md",
-      "bytes": 19388,
-      "sha256": "d6ef1d6982c4ac534ea86d934f0e9fb47ad57ea493c24103065d318418ee6e0b"
+      "bytes": 21064,
+      "sha256": "39aecf578cfa85e9337f40057e895c7833c71116316448b7dbc36773faae4384"
+    },
+    {
+      "name": "audit/README.md",
+      "bytes": 8839,
+      "sha256": "9bd936547ef35208cfc772f0b3dc4eceabd78f39c0ab11f3aeaa92036c257c78"
     },
     {
       "name": "build.py",
-      "bytes": 4191,
-      "sha256": "742f9ef13afcb087d17c9372509d5b0915b9e914fe659334f97885fe89c2478d"
+      "bytes": 4331,
+      "sha256": "2e71c8984bc26465a8801327bf0800563df49783fc363dd8fa20b928e3c9df66"
+    },
+    {
+      "name": "compression/README.md",
+      "bytes": 13202,
+      "sha256": "8069cdb381dee9cfabf973eb340b70e4a32afa732ba1f10a103c137397aa3e29"
+    },
+    {
+      "name": "compression/results.json",
+      "bytes": 31930,
+      "sha256": "4a83ef866ae4feb3bbd61bbb3931b70325c72bceacf676e41be77fff9eeb532c"
+    },
+    {
+      "name": "compression/verify_filters.py",
+      "bytes": 13981,
+      "sha256": "2f489414c1d86e3a69202a5456fee1e31a69783758af3afd07a7d5517d23129b"
     },
     {
       "name": "diagnostic.py",
@@ -45,13 +65,18 @@
     },
     {
       "name": "index.html",
-      "bytes": 289539,
-      "sha256": "2fe8a5b78ef296cea943d6739142e51d2e7accde782c02e532f9d018ded38cb6"
+      "bytes": 380372,
+      "sha256": "5d435ccc52794518bf428d2bab1093c0cf1170be6b1e4a4100868cdb55eca31d"
     },
     {
       "name": "literature/README.md",
       "bytes": 9120,
       "sha256": "5d962dd306044c2c9cfbb276467cca40bfb4d63cbfedfeca5a7252146519c058"
+    },
+    {
+      "name": "literature/acceleration.md",
+      "bytes": 7826,
+      "sha256": "3ac640addd6f9b0de3c0a756478cb45136cbe44906e2ec5627a25adff0359e69"
     },
     {
       "name": "literature/parameter_gate.json",
@@ -65,13 +90,13 @@
     },
     {
       "name": "paper.pdf",
-      "bytes": 363710,
-      "sha256": "f2884b95d294e5f431b699655daf213ccceda3863f594feeadd61eb286432060"
+      "bytes": 420912,
+      "sha256": "6ef45cec1ddde26fb2f398e31f638f3e32b08a61a0eec1f62055986e8c59a77c"
     },
     {
       "name": "paper.tex",
-      "bytes": 78404,
-      "sha256": "5b5adc01a74e6da0c225d35823285ae2c6720b8ef7d0df845a952a4847d307f3"
+      "bytes": 112553,
+      "sha256": "349d9e0c608edcab42e6540316c6eb60de571207616b042a806410a7cafe2960"
     },
     {
       "name": "requirements.txt",
@@ -85,8 +110,8 @@
     },
     {
       "name": "source.json",
-      "bytes": 3740,
-      "sha256": "57bebe97fa7a1fb059e9bdb2732bc70d1189c90f579b92907d7f9953b0b190fd"
+      "bytes": 4472,
+      "sha256": "188ddef4fb7be0e41b8f5f8a1e946334220ac66c51de360fa266f81cbab7ce1c"
     },
     {
       "name": "style.css",
@@ -120,8 +145,8 @@
     }
   ],
   "validation": {
-    "pdf_pages": 28,
-    "pdf_visual_review": "all pages rendered and inspected; final changed pages re-inspected",
+    "pdf_pages": 39,
+    "pdf_visual_review": "all 39 pages rendered and inspected; new theorem, symmetrization, validation, and audit pages inspected at full page size",
     "python_syntax": "passed",
     "finite_checks": "passed",
     "analytic_source_theorem": "unverified",
@@ -136,6 +161,28 @@
       "all_passed": true,
       "certified_evaluation_radius_supplied": false,
       "coefficient_enclosure_produced": false
+    },
+    "filter_compression": {
+      "written_proofs": true,
+      "lean_checked": false,
+      "rational_cases": 12,
+      "exact_checks": 497,
+      "all_passed": true,
+      "independent_replay_mathematical_fields_match": true,
+      "target_coefficient_evaluated": false,
+      "general_factoring_lower_bound_claimed": false
+    },
+    "suite_audit": {
+      "snapshot_commit": "d103e028189cea65a4b2587039c6519686cf57e6",
+      "mode": "bounded source review",
+      "lean_replayed": false,
+      "target_experiments_executed": false
     }
+  },
+  "documentation_correction": {
+    "path": "problems/rsa/artifacts/signed-midpoints/first-harmonic-README.md",
+    "baseline_blob_sha": "0535cb327e407e27a815881bcd19dc161e63470b",
+    "sha256": "29acd246a81f136c66fcf0a8ed9e70faff8874c304ae849b8d12016b191648ea",
+    "claim": "Two certified full-size coarse readings, zero certified first midpoint directions"
   }
 }

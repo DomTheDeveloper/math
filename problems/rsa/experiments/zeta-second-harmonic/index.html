@@ -117,6 +117,14 @@ the published schedule fails its necessary guard for constructing
 descent levels. The transfer derivations identify the additional zero
 weights and coefficient accuracy needed; no factor of RSA-280 has been
 obtained.</p>
+<p>The further compression study proves sharp bandwidth-versus-variation
+bounds for normalized positive, real signed, and complex linear filters.
+Exact rational constructions attain the signed bounds. A separate source
+audit identifies the missing evaluators in existing suite modules and
+corrects a first-harmonic summary: two full-size coarse readings
+certified no midpoint directions. The acceleration literature supplies
+rigorous related algorithms, but the inspected results do not close the
+individual-coefficient evaluation gap.</p>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -165,6 +173,15 @@ numerical checks</td>
 <td>Effective coefficient enclosure</td>
 <td>Unconditional analytic error bounds; numerical use requires
 certified evaluation errors</td>
+</tr>
+<tr class="odd">
+<td>Filter compression</td>
+<td>Sharp written bounds for a stated linear-filter class; exact
+rational primal and dual examples</td>
+</tr>
+<tr class="even">
+<td>Existing evaluator audit</td>
+<td>Pinned source review; no Lean replay or target computation</td>
 </tr>
 <tr class="odd">
 <td>Lean formalization</td>
@@ -619,8 +636,8 @@ audit</a> reviews the primary papers and their finite applicability. <a
 href="transfer/README.md">Coefficient transfer derivations</a> gives
 proofs of the positivity, residue, conditioning, and Gaussian-response
 identities.</p>
-<p>The new <a href="enclosure/README.md">total smoothing-bias proof</a>,
-<a href="enclosure/quadrature.md">finite quadrature theorem</a>, and <a
+<p>The <a href="enclosure/README.md">total smoothing-bias proof</a>, <a
+href="enclosure/quadrature.md">finite quadrature theorem</a>, and <a
 href="enclosure/integer_schedule.md">explicit integer parameter
 schedule</a> give a complete analytic error budget. Numerical use
 requires certified evaluation errors. Both inverse-square-root and
@@ -632,8 +649,18 @@ semiprime is now proved: error below
 followed by projection into the physical coefficient interval, gives
 factor-sum error below
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>.
-A fast evaluator remains unresolved. All five follow-up notes are
-included in the HTML and PDF exports.</p>
+A fast evaluator remains unresolved.</p>
+<p>The <a href="compression/README.md">filter-compression theorem</a>
+gives sharp one-frequency bounds and exact signed extremizers, with a
+separate worst-case error-amplification identity. The <a
+href="literature/acceleration.md">acceleration literature review</a>
+distinguishes reusable zeta evaluation, smoothed prime counting, and
+model-specific superresolution. The <a href="audit/README.md">suite
+audit</a> identifies which existing interfaces still assume the costly
+measurement. All eight follow-up notes are included in the HTML and PDF
+exports.</p>
+<p><a href="compression/verify_filters.py">Exact filter certificates</a>
+· <a href="compression/results.json">Recorded filter checks</a></p>
 <p><a href="enclosure/verify_bounds.py">Exact parameter-budget
 checks</a> · <a href="enclosure/bounds_results.json">Recorded budget
 checks</a></p>
@@ -2418,6 +2445,853 @@ that proof or supply the missing evaluator.</p>
 destination. Reported time and memory concern the fixed parameter checks
 and the Python process. They do not measure integral evaluation or the
 symbolic quadrature grid.</p>
+<h2 id="resolution-and-conditioning-of-normalized-fourier-filters">14.
+Resolution and Conditioning of Normalized Fourier Filters</h2>
+<p>This note proves resolution and norm bounds for a specified class of
+linear Fourier filters. It gives sharp one-frequency extremizers and
+exact finite checks of their algebra. The analytic results have
+<strong>written mathematical proofs</strong>; the program verifies
+rational witnesses, not a machine-formalized version of those proofs. No
+novelty or fast-factoring claim is made.</p>
+<p><a href="compression/verify_filters.py">Validation program</a> · <a
+href="compression/results.json">Recorded results</a> · <a
+href="enclosure/README.md">Total Gaussian bias</a> · <a href=".">Parent
+research module</a></p>
+<h3 id="the-filter-class">1. The filter class</h3>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>
+be a finite Borel measure supported on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mi>T</mi><mo>,</mo><mi>T</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-T,T]</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T\ge0</annotation></semantics></math>,
+and define</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>∫</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>t</mi><mi>u</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mi>T</mi><mo>,</mo><mi>T</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+K(u)=\int e^{itu}\,d\mu(t),\qquad K(0)=\mu([-T,T])=1.
+</annotation></semantics></math></p>
+<p>The normalization is exact. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>μ</mi><msub><mo stretchy="false" form="postfix">∥</mo><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">V</mi></mrow></msub></mrow><annotation encoding="application/x-tex">W=\|\mu\|_{\mathrm{TV}}</annotation></semantics></math>
+for total variation; necessarily
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">W\ge1</annotation></semantics></math>.
+Throughout,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\delta&gt;0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>ε</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le\varepsilon&lt;1</annotation></semantics></math>.
+The prescribed response condition is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">|K(\delta)|\le\varepsilon</annotation></semantics></math>.</p>
+<p>We distinguish positive probability measures, real signed measures,
+and complex measures. A finite weighted sample formula is included as an
+atomic measure. The support radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+measures the available frequencies; it is not a sample count.</p>
+<h3 id="a-sharp-bound-for-positive-probability-weights">2. A sharp bound
+for positive probability weights</h3>
+<p>For a positive probability measure,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>ε</mi><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mi>T</mi><mo>≥</mo><mfrac><mrow><mo>arccos</mo><mi>ε</mi></mrow><mi>δ</mi></mfrac><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{
+|K(\delta)|\le\varepsilon
+\quad\Longrightarrow\quad
+T\ge\frac{\arccos\varepsilon}{\delta}.
+}
+</annotation></semantics></math></p>
+<p><strong>Proof.</strong> If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>δ</mi><mo>&lt;</mo><mo>arccos</mo><mi>ε</mi><mo>≤</mo><mi>π</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">T\delta&lt;\arccos\varepsilon\le\pi/2</annotation></semantics></math>,
+then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℜ</mi><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>∫</mo><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mi>ε</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\Re K(\delta)
+=\int\cos(t\delta)\,d\mu(t)
+\ge\cos(T\delta)&gt;\varepsilon,
+</annotation></semantics></math></p>
+<p>contradicting the prescribed modulus. Equality is attained when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>δ</mi><mo>=</mo><mo>arccos</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">T\delta=\arccos\varepsilon</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>δ</mi><mrow><mi>−</mi><mi>T</mi></mrow></msub><mo>+</mo><msub><mi>δ</mi><mi>T</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\mu=(\delta_{-T}+\delta_T)/2</annotation></semantics></math>,
+for which
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">K(u)=\cos(Tu)</annotation></semantics></math>.
+Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>δ</mi><mi>x</mi></msub><annotation encoding="application/x-tex">\delta_x</annotation></semantics></math>
+denotes a unit point mass at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.</p>
+<p>The extremizer suppresses the specified frequency and has large
+responses elsewhere. It proves sharpness of this one-frequency statement
+without providing a complete isolation filter.</p>
+<h3 id="signed-and-complex-weights-exact-norm-tradeoffs">3. Signed and
+complex weights: exact norm tradeoffs</h3>
+<p>For either a real signed or a complex measure,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mn>1</mn><mo>−</mo><mi>ε</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>≤</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>≤</mo><mo>∫</mo><mrow><mo stretchy="true" form="prefix">|</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>t</mi><mi>δ</mi></mrow></msup><mo stretchy="true" form="postfix">|</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>μ</mi><mo stretchy="true" form="postfix">|</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>≤</mo><mi>δ</mi><mo>∫</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>t</mi><mo stretchy="true" form="postfix">|</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>μ</mi><mo stretchy="true" form="postfix">|</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>T</mi><mi>δ</mi><mi>W</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+1-\varepsilon
+&amp;\le |K(0)-K(\delta)|\\
+&amp;\le\int|1-e^{it\delta}|\,d|\mu|(t)\\
+&amp;\le\delta\int|t|\,d|\mu|(t)
+\le T\delta W.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>Consequently,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>T</mi><mi>W</mi><mo>≥</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>ε</mi></mrow><mi>δ</mi></mfrac><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{TW\ge\frac{1-\varepsilon}{\delta}.}
+</annotation></semantics></math></p>
+<p>There is a sharper exact answer. Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>T</mi><mi>δ</mi></mrow><annotation encoding="application/x-tex">\alpha=T\delta</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mo>cos</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">c=\cos\alpha</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mo>sin</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">s=\sin\alpha</annotation></semantics></math>.
+In the regime
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><mo>arccos</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">0&lt;\alpha&lt;\arccos\varepsilon</annotation></semantics></math>,
+the minimum possible total variations are</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Measure class</th>
+<th>Exact minimum
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Real signed</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>1</mn><mo>+</mo><mi>c</mi><mo>−</mo><mn>2</mn><mi>ε</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>c</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mn>1</mn><mo>−</mo><mi>c</mi></mrow></mfrac><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\displaystyle \frac{1+c-2\varepsilon}{1-c}=\frac{2(1-\varepsilon)}{1-c}-1</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>Complex</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><msqrt><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mi>ε</mi><mi>c</mi><mo>+</mo><msup><mi>ε</mi><mn>2</mn></msup></mrow></msqrt><mi>s</mi></mfrac><annotation encoding="application/x-tex">\displaystyle \frac{\sqrt{1-2\varepsilon c+\varepsilon^2}}{s}</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>≥</mo><mo>arccos</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">\alpha\ge\arccos\varepsilon</annotation></semantics></math>,
+both minima are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>:
+a feasible positive measure is supported at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mo>arccos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>δ</mi></mrow><annotation encoding="application/x-tex">\pm\arccos(\varepsilon)/\delta</annotation></semantics></math>,
+inside the available interval. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T=0</annotation></semantics></math>,
+no measure with mass one can satisfy the response condition.</p>
+<h4 id="real-signed-proof-and-extremizer">Real signed proof and
+extremizer</h4>
+<p>In the Jordan decomposition
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><msup><mi>μ</mi><mo>+</mo></msup><mo>−</mo><msup><mi>μ</mi><mo>−</mo></msup></mrow><annotation encoding="application/x-tex">\mu=\mu^+-\mu^-</annotation></semantics></math>,
+the positive and negative masses are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>W</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(W+1)/2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>W</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(W-1)/2</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>≤</mo><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c\le\cos(t\delta)\le1</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℜ</mi><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mi>c</mi><mfrac><mrow><mi>W</mi><mo>+</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mo>−</mo><mfrac><mrow><mi>W</mi><mo>−</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Re K(\delta)\ge c\frac{W+1}{2}-\frac{W-1}{2}.
+</annotation></semantics></math></p>
+<p>Together with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℜ</mi><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">\Re K(\delta)\le\varepsilon</annotation></semantics></math>,
+this gives the claimed lower bound. It is attained by</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>ε</mi></mrow><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>δ</mi><mrow><mi>−</mi><mi>T</mi></mrow></msub><mo>+</mo><msub><mi>δ</mi><mi>T</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mfrac><mrow><mi>ε</mi><mo>−</mo><mi>c</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>c</mi></mrow></mfrac><msub><mi>δ</mi><mn>0</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mu=
+\frac{1-\varepsilon}{2(1-c)}(\delta_{-T}+\delta_T)
++\frac{\varepsilon-c}{1-c}\delta_0.
+</annotation></semantics></math></p>
+<p>The center weight is negative, the mass is one, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">K(\delta)=K(-\delta)=\varepsilon</annotation></semantics></math>.</p>
+<h4 id="complex-proof-and-extremizer">Complex proof and extremizer</h4>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><msqrt><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mi>ε</mi><mi>c</mi><mo>+</mo><msup><mi>ε</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">r=\sqrt{1-2\varepsilon c+\varepsilon^2}</annotation></semantics></math>.
+For every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>θ</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">|\theta|\le\alpha</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ε</mi><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo>−</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>s</mi><mi>r</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+|(1-\varepsilon c)+(\varepsilon-c)e^{i\theta}|\le sr.
+</annotation></semantics></math></p>
+<p>The two real coefficients have opposite signs, so the maximum squared
+modulus occurs at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><mi>θ</mi><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">\cos\theta=c</annotation></semantics></math>;
+direct substitution gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mn>2</mn></msup><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">s^2r^2</annotation></semantics></math>.
+Integrating against
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>
+yields</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ε</mi><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo>−</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>W</mi><mi>s</mi><mi>r</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+|(1-\varepsilon c)+(\varepsilon-c)K(\delta)|\le Wsr.
+</annotation></semantics></math></p>
+<p>Because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>−</mo><mi>c</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon-c&lt;0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℜ</mi><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">\Re K(\delta)\le\varepsilon</annotation></semantics></math>,
+the real part on the left is at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>r</mi><mn>2</mn></msup><annotation encoding="application/x-tex">r^2</annotation></semantics></math>.
+Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>≥</mo><mi>r</mi><mi>/</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">W\ge r/s</annotation></semantics></math>.
+Equality is attained by</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mrow><mi>i</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>−</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mn>2</mn><mi>s</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>δ</mi><mi>T</mi></msub><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>−</mo><mfrac><mrow><mi>i</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>−</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mn>2</mn><mi>s</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>δ</mi><mrow><mi>−</mi><mi>T</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mu=
+\left(\frac12+\frac{i(c-\varepsilon)}{2s}\right)\delta_T
++
+\left(\frac12-\frac{i(c-\varepsilon)}{2s}\right)\delta_{-T}.
+</annotation></semantics></math></p>
+<p>Its atom norms sum to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>/</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">r/s</annotation></semantics></math>,
+and its prescribed moment is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>.
+For fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\varepsilon&lt;1</annotation></semantics></math>
+as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\alpha\to0</annotation></semantics></math>,
+the sharp costs are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mrow><mi>ℝ</mi><mo>,</mo><mo>min</mo></mrow></msub><mo>∼</mo><mfrac><mrow><mn>4</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mi>α</mi><mn>2</mn></msup></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>W</mi><mrow><mi>ℂ</mi><mo>,</mo><mo>min</mo></mrow></msub><mo>∼</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>ε</mi></mrow><mi>α</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+W_{\mathbb R,\min}\sim\frac{4(1-\varepsilon)}{\alpha^2},
+\qquad
+W_{\mathbb C,\min}\sim\frac{1-\varepsilon}{\alpha}.
+</annotation></semantics></math></p>
+<h4 id="requiring-both-signs-of-the-frequency">Requiring both signs of
+the frequency</h4>
+<p>The complex extremizer has</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>c</mi><mo>−</mo><mi>ε</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+K(-\delta)=2c-\varepsilon,
+</annotation></semantics></math></p>
+<p>so its one-sided success does not establish two-sided suppression.
+Suppose a complex measure must satisfy both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">|K(\delta)|\le\varepsilon</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">|K(-\delta)|\le\varepsilon</annotation></semantics></math>.
+First take its even symmetrization, and then its real part:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi mathvariant="normal">e</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>2</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>ν</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>ℜ</mi><msub><mi>μ</mi><mi mathvariant="normal">e</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mu_{\mathrm e}(A)=\frac{\mu(A)+\mu(-A)}2,
+\qquad
+\nu(A)=\Re\mu_{\mathrm e}(A).
+</annotation></semantics></math></p>
+<p>Both have mass one,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math>
+is real and even, and</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>ν</mi><msub><mo stretchy="false" form="postfix">∥</mo><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">V</mi></mrow></msub><mo>≤</mo><mo stretchy="false" form="postfix">∥</mo><msub><mi>μ</mi><mi mathvariant="normal">e</mi></msub><msub><mo stretchy="false" form="postfix">∥</mo><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">V</mi></mrow></msub><mo>≤</mo><mi>W</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\|\nu\|_{\mathrm{TV}}\le\|\mu_{\mathrm e}\|_{\mathrm{TV}}\le W.
+</annotation></semantics></math></p>
+<p>Evenness cancels the sine integral, so taking the real part of the
+measure now gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>ν</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>ℜ</mi><msub><mi>K</mi><msub><mi>μ</mi><mi mathvariant="normal">e</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>ℜ</mi><mfrac><mrow><msub><mi>K</mi><mi>μ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>K</mi><mi>μ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>2</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>K</mi><mi>ν</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>ε</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+K_\nu(\delta)
+=\Re K_{\mu_{\mathrm e}}(\delta)
+=\Re\frac{K_\mu(\delta)+K_\mu(-\delta)}2,
+\qquad |K_\nu(\delta)|\le\varepsilon.
+</annotation></semantics></math></p>
+<p>The real signed lower bound applies to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math>,
+hence to the original norm
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>.
+It is sharp because the real three-atom construction suppresses both
+signs. These are symmetric frequency constraints; the logarithmic gaps
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N-1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N+1</annotation></semantics></math>
+are not exactly symmetric.</p>
+<h3 id="variance-and-the-gaussian-family">4. Variance and the Gaussian
+family</h3>
+<p>For any positive probability measure with finite variance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>,
+bounded support is unnecessary for the stronger statement</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>ε</mi><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mi>δ</mi><msqrt><mi>V</mi></msqrt><mo>≥</mo><mo>arccos</mo><mi>ε</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{|K(\delta)|\le\varepsilon
+\quad\Longrightarrow\quad
+\delta\sqrt V\ge\arccos\varepsilon.}
+</annotation></semantics></math></p>
+<p><strong>Proof.</strong> For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+with law
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>,
+center it and write</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>𝔼</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>−</mo><mi>𝔼</mi><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+H(u)=\mathbb E e^{iu(X-\mathbb EX)}.
+</annotation></semantics></math></p>
+<p>Its modulus equals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|K(u)|</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>−</mo><mi>𝔼</mi><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mathbb E(X-\mathbb EX)=0</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>i</mi><mspace width="0.167em"></mspace><mi>𝔼</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>−</mo><mi>𝔼</mi><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>−</mo><mi>𝔼</mi><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo>−</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+H&#39;(u)=i\,\mathbb E\!\left[
+(X-\mathbb EX)\bigl(e^{iu(X-\mathbb EX)}-H(u)\bigr)
+\right].
+</annotation></semantics></math></p>
+<p>Cauchy–Schwarz gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>H</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><msqrt><mi>V</mi></msqrt><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">
+|H&#39;(u)|\le\sqrt V\sqrt{1-|H(u)|^2}.
+</annotation></semantics></math></p>
+<p>Integrating the corresponding modulus inequality up to its first
+passage through
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+proves the assertion. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon=0</annotation></semantics></math>,
+take a limit through positive levels. A symmetric two-point distribution
+attains equality. When the support is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mi>T</mi><mo>,</mo><mi>T</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-T,T]</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>≤</mo><msup><mi>T</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">V\le T^2</annotation></semantics></math>,
+so this also implies Section 2.</p>
+<p>For a Gaussian with variance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>τ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\tau^2</annotation></semantics></math>,
+the exact response is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><msup><mi>τ</mi><mn>2</mn></msup><msup><mi>δ</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+|K(\delta)|=e^{-\tau^2\delta^2/2}.
+</annotation></semantics></math></p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>ε</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;\varepsilon&lt;1</annotation></semantics></math>,
+its suppression condition is equivalent to</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>≥</mo><mfrac><msqrt><mrow><mn>2</mn><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt><mi>δ</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\tau\ge\frac{\sqrt{2\log(1/\varepsilon)}}{\delta}.
+</annotation></semantics></math></p>
+<p>A finite-variance Gaussian never gives an exact zero. Its logarithmic
+accuracy factor is a property of this family, not a consequence of the
+general one-frequency support theorem.</p>
+<h3 id="norm-cost-and-numerical-error">5. Norm cost and numerical
+error</h3>
+<p>For the linear functional
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℒ</mi><mi>μ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>∫</mo><mi>f</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mathcal L_\mu(f)=\int f\,d\mu</annotation></semantics></math>,
+the exact worst-case absolute-error amplification is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><munder><mo>sup</mo><mrow><mo stretchy="false" form="postfix">∥</mo><mi>e</mi><msub><mo stretchy="false" form="postfix">∥</mo><mi>∞</mi></msub><mo>≤</mo><mi>η</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>ℒ</mi><mi>μ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mi>η</mi><mi>W</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{
+\sup_{\|e\|_\infty\le\eta}|\mathcal L_\mu(e)|=\eta W.
+}
+</annotation></semantics></math></p>
+<p>The upper bound is the total-variation inequality. For equality,
+write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>μ</mi><mo>=</mo><mi>h</mi><mspace width="0.167em"></mspace><mi>d</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>μ</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">d\mu=h\,d|\mu|</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>h</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|h|=1</annotation></semantics></math>
+almost everywhere and choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mi>η</mi><mover><mi>h</mi><mo accent="true">¯</mo></mover></mrow><annotation encoding="application/x-tex">e=\eta\overline h</annotation></semantics></math>.
+This gives the supremum for bounded measurable perturbations. Continuous
+perturbations approximate the same supremum for a finite regular measure
+on the compact interval. The finite examples below attain it
+exactly.</p>
+<p>To guarantee output error at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
+against every perturbation bounded by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>,
+one needs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mi>W</mi><mo>≤</mo><mi>E</mi></mrow><annotation encoding="application/x-tex">\eta W\le E</annotation></semantics></math>.
+In this model, the additional precision attributable to the norm is
+approximately
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>2</mn></msub><mi>W</mi></mrow><annotation encoding="application/x-tex">\log_2 W</annotation></semantics></math>
+bits, or its ceiling for an integer bit budget. This is a conditioning
+statement: a large numerical value of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+does not imply a runtime lower bound proportional to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>.
+External scaling factors must also be included when applying the norm to
+a larger observable.</p>
+<p>The worst-case error model allows arbitrary error phases. It does not
+describe every statistical or structured-noise model. Tang, Garg, and
+Kempf study preparation sensitivity for a particular minimum-energy
+superoscillation construction [C1]. White and colleagues use known
+frequency-comb support to remove noise outside the occupied frequencies
+[C2]. Such prior structure is compatible with the operator-norm
+identity; it restricts the allowed perturbations.</p>
+<h3 id="what-follows-for-adjacent-logarithmic-frequencies">6. What
+follows for adjacent logarithmic frequencies</h3>
+<p>Set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mi>N</mi></msub><mo>=</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>1</mn><mi>/</mi><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\delta_N=\log(1+1/N)</annotation></semantics></math>
+for an integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">N\ge2</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mi>N</mi></msub><mo>≤</mo><mn>1</mn><mi>/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">\delta_N\le1/N</annotation></semantics></math>,
+a positive normalized filter satisfying the adjacent-frequency
+requirement obeys</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>≥</mo><mfrac><mrow><mo>arccos</mo><mi>ε</mi></mrow><msub><mi>δ</mi><mi>N</mi></msub></mfrac><mo>≥</mo><mi>N</mi><mo>arccos</mo><mi>ε</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+T\ge\frac{\arccos\varepsilon}{\delta_N}
+\ge N\arccos\varepsilon.
+</annotation></semantics></math></p>
+<p>A signed or complex filter obeys</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>W</mi><mo>≥</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>ε</mi></mrow><msub><mi>δ</mi><mi>N</mi></msub></mfrac><mo>≥</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+TW\ge\frac{1-\varepsilon}{\delta_N}
+\ge N(1-\varepsilon).
+</annotation></semantics></math></p>
+<p>These statements concern a filter required to suppress that
+frequency. They do not assert that the actual coefficient
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a(N+1)</annotation></semantics></math>
+is nonzero. A uniform filter for all potentially occupied neighboring
+frequencies must meet the corresponding demands; known arithmetic
+sparsity may remove some demands.</p>
+<p>Suppressing one frequency does not bound the full unwanted
+coefficient sum. That needs control of the remaining filter response and
+coefficient weights, together with all evaluation errors. Signed kernels
+also lose the positive-bias interpretation of the Gaussian observable.
+The <a href="enclosure/README.md">Gaussian enclosure note</a> proves a
+separate bound on its complete ideal bias.</p>
+<p>These theorems neither count samples nor establish the cost of
+high-frequency evaluation. Adaptive, nonlinear, and number-theoretic
+methods can use information outside this fixed linear-filter model. No
+general factoring lower bound follows.</p>
+<h3 id="exact-finite-validation">7. Exact finite validation</h3>
+<p>The program uses Python’s standard-library Fraction arithmetic,
+with</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><msup><mn>2</mn><mrow><mi>−</mi><mi>j</mi></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>c</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><mrow><mn>1</mn><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>s</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>t</mi></mrow><mrow><mn>1</mn><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>ε</mi><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+t=2^{-j},\qquad
+c=\frac{1-t^2}{1+t^2},\qquad
+s=\frac{2t}{1+t^2},\qquad
+\varepsilon=0.
+</annotation></semantics></math></p>
+<p>The fixed values are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>16</mn><mo>,</mo><mn>32</mn><mo>,</mo><mn>64</mn><mo>,</mo><mn>128</mn><mo>,</mo><mn>512</mn><mo>,</mo><mn>1024</mn><mo>,</mo><mn>4096</mn><mo>,</mo><mn>8192</mn></mrow><annotation encoding="application/x-tex">j=1,2,4,8,16,32,64,128,512,1024,4096,8192</annotation></semantics></math>.
+Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+parameterizes a rational point on the unit circle; it is <strong>not an
+RSA bit length or a target size</strong>. The corresponding angle
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>2</mn><mo>arctan</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">\alpha=2\arctan t</annotation></semantics></math>
+is recorded symbolically and never evaluated numerically.</p>
+<p>For these cases the sharp norms are rational:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>ℂ</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>s</mi></mfrac><mo>=</mo><mfrac><mrow><msup><mn>2</mn><mrow><mn>2</mn><mi>j</mi></mrow></msup><mo>+</mo><mn>1</mn></mrow><msup><mn>2</mn><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msup></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>W</mi><mi>ℝ</mi></msub><mo>=</mo><mfrac><mn>1</mn><msup><mi>t</mi><mn>2</mn></msup></mfrac><mo>=</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>j</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+W_{\mathbb C}=\frac1s=\frac{2^{2j}+1}{2^{j+1}},
+\qquad
+W_{\mathbb R}=\frac1{t^2}=2^{2j}.
+</annotation></semantics></math></p>
+<p>The exact dual witnesses at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon=0</annotation></semantics></math>
+are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>ℝ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mi>c</mi><mo>−</mo><mn>2</mn><mo>cos</mo><mi>θ</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>c</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>q</mi><mi>ℂ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>c</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup></mrow><mi>s</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+q_{\mathbb R}(\theta)=\frac{1+c-2\cos\theta}{1-c},
+\qquad
+q_{\mathbb C}(\theta)=\frac{1-ce^{i\theta}}s.
+</annotation></semantics></math></p>
+<p>Both have modulus at most one on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mi>α</mi><mo>,</mo><mi>α</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-\alpha,\alpha]</annotation></semantics></math>,
+by the inequalities used above. Their integrals against their
+extremizing measures equal the respective norms. The program verifies
+their support values and objectives, the unit-circle identity,
+normalized masses, forward and backward moments, atom-norm squares, and
+matching primal/dual values. It checks perturbations of norm one and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">1/8</annotation></semantics></math>
+that attain full norm amplification. It also checks the positive
+two-point covariance identity and the positive zero-response boundary
+with phases
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mi>i</mi></mrow><annotation encoding="application/x-tex">\pm i</annotation></semantics></math>.</p>
+<p>The continuous feasibility inequalities and variance theorem remain
+written proofs. Finite support checks alone would not prove inequalities
+over an entire arc.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Recorded check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fixed rational cases</td>
+<td>12, with 41 exact checks per case</td>
+</tr>
+<tr class="even">
+<td>Positive zero-response boundary</td>
+<td>5 exact checks</td>
+</tr>
+<tr class="odd">
+<td>Total</td>
+<td>All 497 exact checks passed</td>
+</tr>
+<tr class="even">
+<td>Mathematical floating-point evaluations</td>
+<td>None</td>
+</tr>
+<tr class="odd">
+<td>Largest recorded numerator or denominator</td>
+<td>16,385 bits</td>
+</tr>
+<tr class="even">
+<td>Validation wall time</td>
+<td>0.037322 seconds</td>
+</tr>
+<tr class="odd">
+<td>Whole-process peak resident memory</td>
+<td>11,927,552 bytes</td>
+</tr>
+</tbody>
+</table>
+<p>The timing and memory are observations from CPython 3.12.16, not
+complexity guarantees. Validation time includes constructing and
+checking the rational witnesses and result rows after argument parsing.
+It excludes interpreter startup, imports, JSON serialization, and output
+writing. Peak resident memory is sampled after validation and before
+serialization and includes the interpreter. Construction, setup,
+evaluation, and verification are not separately timed. No persistent
+index is used.</p>
+<p>Large outputs are symbolic: for example,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>8192</mn></mrow><annotation encoding="application/x-tex">j=8192</annotation></semantics></math>
+has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>ℝ</mi></msub><mo>=</mo><msup><mn>2</mn><mn>16384</mn></msup></mrow><annotation encoding="application/x-tex">W_{\mathbb R}=2^{16384}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>ℂ</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mn>2</mn><mn>16384</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msup><mn>2</mn><mn>8193</mn></msup></mrow><annotation encoding="application/x-tex">W_{\mathbb C}=(2^{16384}+1)/2^{8193}</annotation></semantics></math>.
+Their norm-only precision overheads are respectively 16,384 bits and a
+value strictly between 8,191 and 8,192 bits. The latter’s ceiling is
+8,192. Those are properties of this synthetic filter example.</p>
+<p>From the repository root, reproduce the fixed exact checks with</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> problems/rsa/experiments/zeta-second-harmonic/compression/verify_filters.py</span></code></pre></div>
+<p>The optional output-path argument changes only where the JSON is
+written. There is no target, modulus, factor-recovery, or general
+filter-design input.</p>
+<h3 id="references-1">References</h3>
+<p>[C1] Eugene Tang, Lovneesh Garg, and Achim Kempf, <a
+href="https://arxiv.org/abs/1512.00109">Scaling Properties of
+Superoscillations and the Extension to Periodic Signals</a>,
+arXiv:1512.00109 (2015). Sensitivity results for a specified
+minimum-energy construction.</p>
+<p>[C2] Derek D. White et al., <a
+href="https://arxiv.org/abs/2410.05399">Reconstructing Superoscillations
+Buried Deeply in Noise</a>, arXiv:2410.05399v2 (2024). Frequency-comb
+reconstruction using known spectral support. These references provide
+context; the filter-class bounds above have their own written
+derivations.</p>
+<h2 id="analytic-acceleration-proven-costs-and-limits-of-transfer">15.
+Analytic Acceleration: Proven Costs and Limits of Transfer</h2>
+<p>The primary sources inspected here contain rigorous acceleration
+results for prime counting, batches of zeta evaluations, and general
+factoring. They do not establish a faster, fully costed method for
+extracting an isolated coefficient of</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>ζ</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>ζ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><munder><mo>∑</mo><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></munder><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>n</mi><mrow><mi>−</mi><mi>z</mi></mrow></msup><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>ℜ</mi><mi>z</mi><mo>&gt;</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+F(z)=\frac{\zeta&#39;&#39;(z)}{\zeta(z)}=\sum_{n\ge1}a(n)n^{-z}\qquad(\Re z&gt;1)
+</annotation></semantics></math></p>
+<p>at the precision required by this research module. This is a bounded
+conclusion about the inspected sources, not a claim that no relevant
+theorem exists elsewhere. The module’s
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><msup><mo>log</mo><mn>2</mn></msup><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(N\log^2N)</annotation></semantics></math>
+construction counts quadrature nodes; comparing it with a bit-complexity
+theorem also requires charging certified evaluation, preprocessing,
+storage, and arithmetic.</p>
+<h3 id="lagariasodlyzko-sublinear-analytic-prime-counting">1.
+Lagarias–Odlyzko: sublinear analytic prime counting</h3>
+<p>J. C. Lagarias and A. M. Odlyzko, <em>Computing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\pi(x)</annotation></semantics></math>:
+An Analytic Method</em>, Journal of Algorithms <strong>8</strong>
+(1987), 173–191, provides a rigorous example of analytic inversion with
+a complete complexity analysis. See the <a
+href="https://websites.umich.edu/lagarias/doc/compute.pdf">author-hosted
+manuscript</a>, especially Section 3 and Algorithm
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A(\beta)</annotation></semantics></math>;
+the parameter is renamed here to avoid confusion with input bit
+length.</p>
+<p>For fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>β</mi><mo>≤</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">0\le\beta\le1/4</annotation></semantics></math>
+and every fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\epsilon&gt;0</annotation></semantics></math>,
+the algorithm computes the exact prime count in</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>−</mo><mn>2</mn><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>5</mn><mo>+</mo><mi>ϵ</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mtext mathvariant="normal">bit operations</mtext><mo>,</mo><mspace width="2.0em"></mspace><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mrow><mi>β</mi><mo>+</mo><mi>ϵ</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mtext mathvariant="normal">space</mtext><mi>.</mi></mrow><annotation encoding="application/x-tex">
+O\!\left(x^{(3-2\beta)/5+\epsilon}\right)
+\quad\text{bit operations},\qquad
+O(x^{\beta+\epsilon})\quad\text{space}.
+</annotation></semantics></math></p>
+<p>At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\beta=1/4</annotation></semantics></math>,
+these become
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn><mo>+</mo><mi>ϵ</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(x^{1/2+\epsilon})</annotation></semantics></math>
+time and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mrow><mn>1</mn><mi>/</mi><mn>4</mn><mo>+</mo><mi>ϵ</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(x^{1/4+\epsilon})</annotation></semantics></math>
+space. The proof charges numerical integration and arithmetic
+corrections. It smooths a counting cutoff, then handles prime powers in
+the transition interval explicitly; Section 3, Lemma 2, bounds that
+correction work.</p>
+<p>This is a theorem about an exact summatory count. Replacing its
+integrand with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+does not automatically preserve the correction cost or deliver an
+isolated coefficient. A transfer would require a separate proof for the
+new observable, its correction terms, and its accuracy. The asymptotic
+theorem supplies no practical runtime estimate for a particular large
+input.</p>
+<h3 id="odlyzkoschönhage-evaluation-reuse-after-preprocessing">2.
+Odlyzko–Schönhage: evaluation reuse after preprocessing</h3>
+<p>A. M. Odlyzko and A. Schönhage, <em>Fast Algorithms for Multiple
+Evaluations of the Riemann Zeta Function</em>, Transactions of the AMS
+<strong>309</strong> (1988), 797–809, proves an explicit
+preprocessing-versus-reuse theorem. The <a
+href="https://www.ams.org/tran/1988-309-02/S0002-9947-1988-0961614-2/S0002-9947-1988-0961614-2.pdf">publisher
+PDF</a> is also available as a <a
+href="https://www.linux.ime.usp.br/~tmacedo/Stat/Fast%20Algorithms%20for%20Multiple%20Evaluations%20of%20the%20Riemann%20Zeta%20Function.pdf">published-paper
+copy</a>.</p>
+<p><strong>Theorem 1.1</strong> fixes positive constants
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>,</mo><mi>σ</mi><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">\delta,\sigma,c</annotation></semantics></math>.
+After
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>T</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn><mo>+</mo><mi>δ</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(T^{1/2+\delta})</annotation></semantics></math>
+arithmetic operations and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>T</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn><mo>+</mo><mi>δ</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(T^{1/2+\delta})</annotation></semantics></math>
+bits of storage, each additional value</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>σ</mi><mo>+</mo><mi>i</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>T</mi><mo>≤</mo><mi>t</mi><mo>≤</mo><mi>T</mi><mo>+</mo><msup><mi>T</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\zeta(\sigma+it),\qquad T\le t\le T+T^{1/2},
+</annotation></semantics></math></p>
+<p>can be computed to error
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>T</mi><mrow><mi>−</mi><mi>c</mi></mrow></msup><annotation encoding="application/x-tex">T^{-c}</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>T</mi><mi>δ</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(T^\delta)</annotation></semantics></math>
+operations on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\log T)</annotation></semantics></math>-bit
+numbers. The constants are effectively computable. The paper expressly
+notes that the method offers no advantage for one isolated evaluation;
+Section 5 discusses storage tradeoffs.</p>
+<p>This can accelerate a batch of samples. It does not eliminate the
+number of samples required by a chosen quadrature. Nor is the stated
+theorem itself a certified error-and-cost theorem for the quotient
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi><mi>″</mi><mi>/</mi><mi>ζ</mi></mrow><annotation encoding="application/x-tex">\zeta&#39;&#39;/\zeta</annotation></semantics></math>
+or for inverse coefficient extraction. Derivatives, division, all
+preprocessing intervals, and propagated errors remain part of that
+analysis.</p>
+<h3 id="a-rigorous-general-benchmark">3. A rigorous general
+benchmark</h3>
+<p>David Harvey and Markus Hittmeir, <em>A Log-Log Speedup for Exponent
+One-Fifth Deterministic Integer Factorisation</em>, <a
+href="https://arxiv.org/pdf/2105.11105">arXiv:2105.11105</a>,
+<strong>Theorem 1.1</strong>, proves a general deterministic factoring
+bound of</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><msup><mi>N</mi><mrow><mn>1</mn><mi>/</mi><mn>5</mn></mrow></msup><msup><mo>log</mo><mrow><mn>16</mn><mi>/</mi><mn>5</mn></mrow></msup><mi>N</mi></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mo>log</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>3</mn><mi>/</mi><mn>5</mn></mrow></msup></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+O\!\left(\frac{N^{1/5}\log^{16/5}N}{(\log\log N)^{3/5}}\right)
+</annotation></semantics></math></p>
+<p>bit operations on a fixed multitape Turing machine with binary input.
+This established benchmark already grows more slowly than the module’s
+sampling count. No assertion that it is the latest or practically
+fastest method is needed.</p>
+<p>Obtaining factor information first and then using the coefficient
+identity is not an independent spectral shortcut. Likewise, an assumed
+high-accuracy coefficient oracle must have its own evaluation cost
+proved before an oracle reduction demonstrates an acceleration. No
+factoring implementation or input-specific schedule is supplied
+here.</p>
+<h3 id="resolution-and-conditioning-have-model-specific-meanings">4.
+Resolution and conditioning have model-specific meanings</h3>
+<p>Ferreira and Kempf’s <a
+href="https://sweet.ua.pt/pjf/PDF/Ferreira2006a.pdf"><em>Superoscillations:
+Faster Than the Nyquist Rate</em></a>, IEEE Transactions on Signal
+Processing <strong>54</strong> (2006), 3732–3740, <strong>Theorem
+2</strong>, gives the unique minimum-energy bandlimited interpolant
+through prescribed points. Its energy is an inverse-Gram quadratic form.
+The reciprocal-smallest-eigenvalue bound is attained for the
+corresponding data eigenvector. The paper explicitly identifies this as
+an upper bound on required energy, not a universal lower bound for every
+prescribed vector. Its conditioning analysis therefore must not be
+converted into an unconditional computational impossibility claim.</p>
+<p>Demanet and Nguyen’s <a
+href="https://math.mit.edu/icg/papers/scaling-superres.pdf"><em>The
+Recoverability Limit for Superresolution via Sparsity</em></a>,
+arXiv:1502.01385, <strong>Theorems 1–2 and Corollary 3</strong>, gives
+matching minimax error scaling</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>,</mo><mi>η</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mo>≍</mo><mi>k</mi></msub><msup><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">F</mi></mrow><mrow><mn>2</mn><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>η</mi></mrow><annotation encoding="application/x-tex">
+E(k,\eta)\asymp_k\mathrm{SRF}^{2k-1}\eta
+</annotation></semantics></math></p>
+<p>for fixed sparsity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>,
+sufficiently large superresolution factor, and deterministic noise of
+norm
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>
+in its Fourier-grid model. The upper argument uses sparse minimization
+and does not prove a generally efficient reconstruction algorithm. It is
+not a lower bound for a special arithmetic coefficient.</p>
+<p>Morgenshtern and Candès’s <a
+href="https://candes.su.domains/publications/downloads/SuperResPositive.pdf"><em>Super-Resolution
+of Positive Sources: The Discrete Setup</em></a>, arXiv:1504.00717,
+<strong>Theorem 1</strong>, proves positive-source reconstruction
+stability proportional to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">F</mi></mrow><mrow><mn>2</mn><mi>r</mi></mrow></msup><mo stretchy="false" form="postfix">∥</mo><mi>z</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">C(r)\mathrm{SRF}^{2r}\|z\|_1</annotation></semantics></math>,
+under specified Rayleigh-regularity and bandwidth assumptions.
+Positivity of unknown sources differs from positivity of extraction
+weights. The Dirichlet measure has not been shown to meet this theorem’s
+complete model.</p>
+<h3 id="elementary-filter-bounds-and-their-limits">5. Elementary filter
+bounds and their limits</h3>
+<p>For a normalized nonnegative measure
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>
+supported in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mi>T</mi><mo>,</mo><mi>T</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-T,T]</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>∫</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>t</mi><mi>ω</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">K(\omega)=\int e^{it\omega}\,d\mu(t)</annotation></semantics></math>.
+The inequality
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><mi>u</mi><mo>≥</mo><mn>1</mn><mo>−</mo><msup><mi>u</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\cos u\ge1-u^2/2</annotation></semantics></math>
+gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℜ</mi><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mn>1</mn><mo>−</mo><msup><mi>T</mi><mn>2</mn></msup><msup><mi>δ</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Re K(\delta)\ge1-T^2\delta^2/2.
+</annotation></semantics></math></p>
+<p>Thus requiring
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>η</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|K(\delta)|\le\eta&lt;1</annotation></semantics></math>
+forces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>δ</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><msqrt><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>η</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt></mrow><annotation encoding="application/x-tex">T|\delta|\ge\sqrt{2(1-\eta)}</annotation></semantics></math>.
+For signed or complex weights of total variation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">K(0)=1</annotation></semantics></math>,
+the triangle inequality instead gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mn>1</mn><mo>−</mo><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>A</mi><mi>T</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>δ</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>A</mi><mi>T</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>δ</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><mn>1</mn><mo>−</mo><mi>η</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+|1-K(\delta)|\le AT|\delta|,
+\qquad AT|\delta|\ge1-\eta.
+</annotation></semantics></math></p>
+<p>These are elementary norm inequalities, with no novelty claim. They
+constrain the stated linear-filter class, not every arithmetic
+algorithm. Adjacent logarithmic frequencies have separation of order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">1/N</annotation></semantics></math>,
+but a requirement to suppress their response is not an actual-bias lower
+bound when their coefficients vanish.</p>
+<p>Large
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+also amplifies arbitrary bounded sample errors. It does not alone imply
+exponential bit complexity: the additional precision scales with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>2</mn></msub><mi>A</mi></mrow><annotation encoding="application/x-tex">\log_2 A</annotation></semantics></math>.
+Structured noise can behave differently; <a
+href="https://arxiv.org/html/2410.05399v2">White and coauthors,
+arXiv:2410.05399v2</a>, use known frequency-comb support to remove noise
+outside that support. Their reconstruction model does not promise
+immunity to arbitrary errors at the retained frequencies.</p>
+<p>The inspected results support careful accounting and possible changes
+of observable. They supply no proved transfer that turns the present
+second-harmonic information into faster certified extraction of the
+isolated coefficient.</p>
+<h2 id="audit-of-existing-coefficient-and-locator-evaluators">16. Audit
+of Existing Coefficient and Locator Evaluators</h2>
+<p>This bounded source review found genuine identities, exact local
+computations, and conditional reductions, but no generally applicable
+cheap certified evaluator for the individual ordinary-zeta coefficient
+or a broad factor-location decision. The strongest implemented
+improvement inspected is classical consecutive-product interpolation on
+a supplied interval.</p>
+<p>All primary links pin the RSA suite’s main commit <a
+href="https://github.com/DomTheDeveloper/math/commit/d103e028189cea65a4b2587039c6519686cf57e6">d103e028189c</a>,
+dated December 4, 2026. Blob identifiers below are twelve-character
+prefixes. This was <strong>source review</strong>, without Lean replay,
+experimental execution, target searches, or certified evaluation of an
+integral. Recorded performance remains the source’s reported
+evidence.</p>
+<h3 id="efficiency-contracts-in-better.lean">1. Efficiency contracts in
+better.lean</h3>
+<p><a
+href="https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/lean/better.lean">better.lean</a>,
+blob 10330f251ca2, defines the faster, polynomial-time, and linear-time
+goals as explicitly open propositions. Their statements require one
+fixed machine, correctness on every admitted input containing only N,
+and bounds on actual executions.</p>
+<p>The theorem charged_phases_suffice_for_main requires both all-input
+phased execution certificates and a FasterThanConventionalGNFS rate
+proof. Neither is constructed by that implication. The proved rate
+equivalences organize the questions without supplying an evaluator.</p>
+<p>Dynamic preprocessing is charged. Fixed program description and
+offline synthesis are outside this asymptotic model; the source
+therefore requires additional program-size and construction-cost
+accounting for finite-range claims.</p>
+<h3 id="spectral-identities-and-conditional-decoders">2. Spectral
+identities and conditional decoders</h3>
+<p><a
+href="https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/papers/spectral-cancellation/lean/SpectralCancellation.lean">SpectralCancellation.lean</a>,
+blob afb06f7ce066, proves shifted_count:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>#</mi><mo stretchy="false" form="prefix">{</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mi>n</mi></mrow><mo>:</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mo>=</mo><mi>φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\#\{(x,y)\bmod n:x^2-y^2=1\}=\varphi(n)
+</annotation></semantics></math></p>
+<p>for nonzero odd n. Its semiprime_decoder derives the factor sum from
+that cardinality under primality, coprimality, and oddness assumptions.
+No fast cardinality evaluator accompanies the statement.</p>
+<p>The collision decoder is a polynomial identity; the mixed-conic
+decoder assumes opposite sign cases; the Dedekind decoder assumes its
+decisive scalar identity. These are useful reconstruction interfaces.
+The <a
+href="https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/papers/spectral-cancellation/paper.md">paper</a>,
+blob 8a7858576f93, explicitly describes the spectral coefficient as an
+oracle identity.</p>
+<h3 id="a-genuine-local-improvement-interval-products">3. A genuine
+local improvement: interval products</h3>
+<p>That paper and <a
+href="https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/papers/spectral-cancellation/interval.c">interval.c</a>,
+blob e6bc6b2c7a79, give consecutive-product interpolation with exact GMP
+convolution. For a supplied interval of width
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>,
+the written scalable construction uses softly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mi>W</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\sqrt W)</annotation></semantics></math>
+arithmetic work. It is cheaper than scanning every position.</p>
+<p>The implementation validates inversions and distinguishes an empty
+interval, a verified divisor, and unresolved work. Its block parameter
+is capped at 65,536. Reusable setup constructs an N-specific polynomial
+rather than stored factor locations; setup, storage, and query costs are
+disclosed separately.</p>
+<p>The scope is local. Covering the full interval below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>N</mi></msqrt><annotation encoding="application/x-tex">\sqrt N</annotation></semantics></math>
+returns the classical softly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>N</mi><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(N^{1/4})</annotation></semantics></math>
+scale. Efficient selection or coverage of useful intervals remains a
+separate obligation; this construction establishes no new general
+factoring exponent.</p>
+<h3 id="ordinary-zeta-extraction-and-arithmetic-correction">4.
+Ordinary-zeta extraction and arithmetic correction</h3>
+<p><a
+href="https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/code/signed-midpoints/first-harmonic/ordinary_zeta.py">ordinary_zeta.py</a>,
+blob e2a40be17568, uses approximately 480N nonnegative-height samples at
+its defaults, with an approximately 48N-term dense sum at each height.
+Its numerical checks compare meshes and three mpmath values. The file
+supplies no certified Euler–Maclaurin remainder or complete quadrature
+error.</p>
+<p><a
+href="https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/code/signed-midpoints/first-harmonic/verify.py">verify.py</a>,
+blob 79409290798d, checks the two tiny numerical reconstructions by
+exact division. That validates those outputs without certifying the
+numerical procedure generally.</p>
+<p><a
+href="https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/code/signed-midpoints/first-harmonic/corrected_filter.py">corrected_filter.py</a>,
+blob cd75620da83c, loads a selected case and an existing
+neighbor-primality receipt, screens nearby offsets, and certifies a
+reduced smoothing-bias envelope. The subtraction depends on the
+separately established neighboring coefficient. The script supplies
+neither a full integral evaluation nor a sublinear-in-N height
+scale.</p>
+<h3 id="sawtooth-decisions-prime-ranks-and-saved-work">5. Sawtooth
+decisions, prime ranks, and saved work</h3>
+<p><a
+href="https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/lean/Research/Hilo.lean">Research/Hilo.lean</a>,
+blob ad9d0beec059, proves exact isolation with b queries assuming
+test(t) is true exactly when t is at most the target. Its bC
+query-charge bound also assumes every query costs at most C. Comparator
+construction and arithmetic overhead remain separate.</p>
+<p>The actual <a
+href="https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/sawtooth-search/code/sawtooth_search.py">sawtooth_search.py</a>,
+blob 5b87397438ce, performs cofactor batches and wheel-filtered half-sum
+tests, preserving certified state across cuts. Exhausted finite work
+raises an exception.</p>
+<p>The large-input default avoids exact prime ranks. Explicit rank
+requests can invoke costly prime counting; historical rank selection
+enumerates primes. The <a
+href="https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/sawtooth-search/FORMULAS.md">formula
+catalogue</a>, blob 2dfd296de15a, charges quadratic-size inverse tables
+and records
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>N</mi><mrow><mn>3</mn><mi>/</mi><mn>4</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(N^{3/4})</annotation></semantics></math>
+sieve updates with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mi>N</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\sqrt N)</annotation></semantics></math>
+table entries for the archived cumulative-rank implementation.</p>
+<h3 id="prime-counts-and-hurwitz-cutoffs">6. Prime counts and Hurwitz
+cutoffs</h3>
+<p><a
+href="https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/lean/Research/SawtoothTipCount.lean">SawtoothTipCount.lean</a>,
+blob c169fcb0058c, uses canonical Mathlib primes and proves that the tip
+count differs from the prime count at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>y</mi></msqrt><annotation encoding="application/x-tex">\sqrt y</annotation></semantics></math>
+by at most one. It provides no execution-cost theorem. Its final RH
+equivalence takes the classical von Koch equivalence as an explicit
+premise.</p>
+<p>The <a
+href="https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/papers/hurwitz-cutoff/paper.tex">Hurwitz
+cutoff paper</a>, blob a926b5fb7ba9, proves in writing that a suitably
+padded truncated moment rounds to a value changing when its prime cutoff
+reaches a divisor. Trial division computes this value. Below the smaller
+factor, the omitted normalized contribution still contains the factor
+sum; direct trace enumeration is exponential in padded bit length.</p>
+<p><a
+href="https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/lean/RSA/CutoffEvaluator.lean">CutoffEvaluator.lean</a>,
+blob 8c74fe347392, contains elementary arithmetic results, including a
+prefix comparison assuming a unique accepted candidate. It does not
+supply the full analytic proof or an efficient evaluator.</p>
+<h3 id="a-specific-first-harmonic-summary-discrepancy">A specific
+first-harmonic summary discrepancy</h3>
+<p>The <a
+href="https://github.com/DomTheDeveloper/math/blob/d103e028189cea65a4b2587039c6519686cf57e6/problems/rsa/artifacts/signed-midpoints/first-harmonic-README.md">first-harmonic
+README</a>, blob 0535cb327e40, says in its opening: “Both of those
+certificates crossed the first midpoint threshold.” Its cohort table
+instead reports: “Two certified first readings, zero certified first
+directions.”</p>
+<p>The displayed public enclosures start at zero and have upper
+endpoints 0.005627884 and 0.003266056. Their respective cutoff values,
+approximately 0.00141330248 and 0.00081925966, lie inside them. Thus
+those enclosures certify neither direction. Later withheld-factor
+comparisons establish the true sides, but cannot turn these coarse
+intervals into direction certificates. The accompanying documentation
+correction makes the opening agree with these intervals and the cohort
+table.</p>
+<p>These findings identify the remaining computational obligations in
+the inspected routes. They neither exclude other representations nor
+prove a lower bound for general factoring.</p>
 <h2 id="paths-forward-1">Paths forward</h2>
 <p><strong>Source verification.</strong> Obtain the full PDF, author
 identity, version, and citation. Check the proposed analytic proof and
@@ -2432,6 +3306,12 @@ bounds the analytic errors of the direct coefficient observable.
 Certified node evaluations and an improvement to its exponential sample
 count remain necessary. Any use of the new harmonic theorem must improve
 this actual weighted computation with an effective error guarantee.</p>
+<p><strong>Filter compression.</strong> A signed filter proposal must
+control the complete off-target sum, construction cost, evaluation
+error, and cancellation. The sharp one-frequency norm bound is a design
+constraint, not a lower bound for general algorithms. Its additional
+precision cost grows as the logarithm of the variation, so large
+variation alone does not settle runtime.</p>
 <p><strong>Bounded validation.</strong> Freeze parameters before
 comparison, charge all precomputation and precision, and test the
 proposed observable on independently generated small cases. Report exact

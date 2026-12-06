@@ -52,14 +52,17 @@
     ],
     "result": "Exact-title secondary reference found; original manuscript, author, and publication identifier remain unverified",
     "limitations": "Some direct catalogues and recursive-tree requests were unavailable; search is not exhaustive",
-    "followup": "Bounded update check found no new original manuscript or revised PDF among the named sources"
+    "followup": "Bounded update check found no new original manuscript or revised PDF among the named sources",
+    "compression_review": "Further primary-source review covered analytic prime counting, batched zeta evaluation, and superresolution; no inspected theorem supplied faster fully costed extraction of the required isolated coefficient"
   },
   "math_status": {
     "finite_implications": "proved in the integration note",
     "formal_verification": "not performed",
     "numerical_zeros": "approximate diagnostics only",
     "factor_recovery": "no new factor or recovery algorithm",
-    "effective_enclosure": "Written unconditional analytic error theorem; numerical use requires externally certified evaluation errors; no target coefficient computed"
+    "effective_enclosure": "Written unconditional analytic error theorem; numerical use requires externally certified evaluation errors; no target coefficient computed",
+    "filter_compression": "Written sharp extremal bounds for normalized linear filters; 497 exact checks of fixed rational witnesses; no general algorithm lower bound",
+    "suite_audit": "Source review at pinned main commit; no Lean replay or target execution; first-harmonic summary corrected"
   },
   "background_references": [
     "https://dlmf.nist.gov/25.10",
@@ -84,6 +87,10 @@
     "total_bias": "enclosure/README.md",
     "quadrature": "enclosure/quadrature.md",
     "integer_schedule": "enclosure/integer_schedule.md",
-    "budget_checks": "enclosure/bounds_results.json"
+    "budget_checks": "enclosure/bounds_results.json",
+    "filter_compression": "compression/README.md",
+    "filter_checks": "compression/results.json",
+    "acceleration_literature": "literature/acceleration.md",
+    "suite_audit": "audit/README.md"
   }
 }

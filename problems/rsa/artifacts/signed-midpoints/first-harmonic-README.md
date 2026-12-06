@@ -2,7 +2,7 @@
 
 28 November 2026 · Computational number theory
 
-We recovered both factors on all 48 generated products from 24 through 96 bits. We also ran a separate, inexpensive size test on 4,096 new 2048-bit products. It certified the first harmonic to absolute error \(1/256\) on two. Both of those certificates crossed the first midpoint threshold. The larger prime was on the left in one case and on the right in the other. The 2048-bit trial produced zero factorizations.
+We recovered both factors on all 48 generated products from 24 through 96 bits. We also ran a separate, inexpensive size test on 4,096 new 2048-bit products. It certified the first harmonic to absolute error \(1/256\) on two. Neither public enclosure excluded the first midpoint threshold, so these certificates established zero first directions. A later comparison with the withheld factors placed the larger prime on the left in one case and on the right in the other; those answer-key comparisons were not directions certified by the public readings. The 2048-bit trial produced zero factorizations.
 
 ## Inputs and measurements
 
@@ -43,7 +43,7 @@ For \(k=1024\) the right side is approximately 0.980662641842. Products at the u
 | 00146 | 0.983565 | 0.00281394170 | 0.005627884 | 0.00018570820 | 0.00141330248 | Left |
 | 01913 | 0.987456 | 0.00163302761 | 0.003266056 | 0.00177447100 | 0.00081925966 | Right |
 
-Both public enclosures have zero as a lower endpoint after outward rounding. In case 01913 the nearest \(1/128\)-grid value is provably zero, although the true scalar is positive. A simple guess \(\min(1/256,\text{public interval midpoint})\) happened to fall within tolerance on 265 of 4,096 inputs. Only two received the interval guarantee. The unrounded size-midpoint estimate landed within tolerance on 25. Outcomes can be checked in [the full-size audit](data/full-audit.json).
+Both public enclosures have zero as a lower endpoint after outward rounding, and each contains its first cutoff value. They therefore certify the stated coarse readings but do not decide either first midpoint direction. In case 01913 the nearest \(1/128\)-grid value is provably zero, although the true scalar is positive. A simple guess \(\min(1/256,\text{public interval midpoint})\) happened to fall within tolerance on 265 of 4,096 inputs. Only two received the interval guarantee. The unrounded size-midpoint estimate landed within tolerance on 25. Outcomes can be checked in [the full-size audit](data/full-audit.json).
 
 ## A true midpoint predicate and complete paths
 
@@ -140,3 +140,4 @@ python3 certify_selected.py
 ~~~
 
 The score and replay commands read the packaged data in place. The first, second-reader and trace examples write independent copies into /tmp. Timings may differ. To regenerate the 4,096 moduli use `python3 generate_cohort.py /tmp/first-reading-inputs`. Adding `--small` generates the 48 smaller cases. The lower-width cohort was generated separately. The window and harmonic algorithms described in the earlier guide belong to earlier experiments.
+
