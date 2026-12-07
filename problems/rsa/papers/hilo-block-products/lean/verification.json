@@ -1,0 +1,24 @@
+{
+  "byline": "Dom the Developer",
+  "verified_at_utc": "2026-12-07T06:31:59.559428+00:00",
+  "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "compiler_release_url": "https://github.com/leanprover/lean4/releases/tag/v4.35.0",
+  "command": [
+    "lean",
+    "HiloBlockProducts.lean"
+  ],
+  "source_file": "HiloBlockProducts.lean",
+  "source_sha256": "0e1d03a0257989aaf5c2c2dbe1eda483cd64483dbbaa0fcbc4c9c4e31ae71064",
+  "exit_code": 0,
+  "audited_theorem_count": 16,
+  "standard_axioms_observed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "nonstandard_axioms_observed": [],
+  "admitted_proofs": false,
+  "warnings": 0,
+  "scope": "Elementary correctness identities; conditional divisor-support theorems. No evaluator runtime theorem or semiprime support proof."
+}

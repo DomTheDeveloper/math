@@ -1,0 +1,8 @@
+phase,calls,elapsed_ns,polynomial_multiplications,monic_remainders,scalar_modular_multiplications,gcd_operations,integer_divisions
+block_polynomial_build,8458,35843028,22355,0,0,0,0
+block_tail_aggregation,8458,6958142,0,0,33487,0,0
+direct_interval_product,6226,9216075,0,0,86529,0,0
+floor_difference_reference,3045,4995152,0,0,0,0,82130
+gcd,8866,3490673,0,0,0,8866,0
+monic_remainder_evaluation,8462,41254041,0,35432,0,0,0
+point_tree_build,8462,23440589,13485,0,0,0,0

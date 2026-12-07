@@ -1,0 +1,21 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Command: lean HiloBlockProducts.lean
+Source SHA-256: 0e1d03a0257989aaf5c2c2dbe1eda483cd64483dbbaa0fcbc4c9c4e31ae71064
+Exit code: 0
+
+'HiloBlockProducts.intervalProduct_add' depends on axioms: [propext]
+'HiloBlockProducts.blockProduct_eq_prefix' depends on axioms: [propext]
+'HiloBlockProducts.blockProduct_with_tail' depends on axioms: [propext]
+'HiloBlockProducts.quotient_blocks_with_tail' depends on axioms: [propext]
+'HiloBlockProducts.quotient_tail_lt' does not depend on any axioms
+'HiloBlockProducts.prefixContainsDivisor_iff' does not depend on any axioms
+'HiloBlockProducts.strict_comparison_via_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiloBlockProducts.hilo_via_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiloBlockProducts.thresholdMass_eq' depends on axioms: [propext, Quot.sound]
+'HiloBlockProducts.recover_threshold_from_mass' depends on axioms: [propext, Quot.sound]
+'HiloBlockProducts.lower_half_contains' does not depend on any axioms
+'HiloBlockProducts.upper_half_contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiloBlockProducts.suffix_support_threshold' depends on axioms: [propext, Quot.sound]
+'HiloBlockProducts.unshifted_endpoint_example' does not depend on any axioms
+'HiloBlockProducts.shifted_endpoint_example' does not depend on any axioms
+'HiloBlockProducts.suffix_multiple_counterexample' does not depend on any axioms

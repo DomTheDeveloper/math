@@ -1,0 +1,536 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{graphicx,xcolor,microtype,fancyhdr,placeins}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setlength{\headheight}{14pt}\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Selecting the Sawtooth}\rhead{\small Dom the Developer}\cfoot{\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\MM}{\mathsf M}\newcommand{\MN}{\mathsf M_N}\newcommand{\GG}{\mathsf G}
+\DeclareMathOperator{\poly}{poly}
+\hypersetup{pdftitle={Selecting the Sawtooth: Block Products and the Fourth-Root Bound},pdfauthor={Dom the Developer},pdfsubject={Sawtooth selection and classical block-product factorization}}
+\title{\textbf{Selecting the Sawtooth:}\\\textbf{Block Products and the Fourth-Root Bound}}
+\author{Dom the Developer}\date{December 6, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For a product of two distinct primes, selecting the correct row of a prime-product
+sawtooth is a discrete arithmetic problem. We distinguish its unique discrete
+inverse from the multiple intersections of its continuous drawing, and show
+what a binary-search transcript encodes. A divisor-threshold predicate supplies
+a precise high/low question from public inputs. We prove its factorial-gcd
+evaluation, arbitrary-length block products, and monic remainder trees over a
+composite modulus. Shorter-side threshold evaluation, an upper-half product,
+and an odd-only interval improve lengths while retaining the fourth-root
+exponent. We prove sharp cutoff constants within two specified suffix families. The central
+algorithm is an expository adaptation of the classical Pollard--Strassen
+approach, already discussed in an earlier repository paper. It is not a new
+factoring algorithm or a state-of-the-art improvement. Input-dependent
+construction costs are counted, and finite checks are separated from asymptotic
+claims.
+\end{abstract}
+
+\section{The discrete target and the binary-search word}
+Throughout, the mathematical promise is
+\begin{equation}\label{eq:promise}
+ N=pq,\quad p>q\text{ distinct primes},\qquad
+ S=\floor{\sqrt N},\qquad n=\floor{\log_2N}+1.
+\end{equation}
+Thus $q\le S<p$. A program receives $N$ alone; $p,q$ in proofs describe
+unknown factors, not auxiliary inputs. Other composites require separate
+specifications.
+
+Let $P_r$ be the $r$-th prime, with $P_1=2$. Row $r$ lists
+$P_rP_1,\ldots,P_rP_{r-1}$. With $T_j=j(j+1)/2$, its address is
+\begin{equation}\label{eq:address}
+ I(P_rP_s)=T_{r-2}+s,\qquad 1\le s<r.
+\end{equation}
+The discrete map $f(I(P_rP_s))=P_rP_s$ is a bijection from positive integer
+addresses to distinct-prime semiprimes. The row intervals partition the
+addresses, and unique factorization identifies the prime pair, ordered by
+$r>s$. Given $i$, its row is the unique $r$ with $T_{r-2}<i\le T_{r-1}$,
+and $s=i-T_{r-2}$. Computing primes at those ranks has its own cost.
+
+Connecting consecutive samples produces a continuous function $F$.
+A horizontal line can intersect several segments, so $F^{-1}(N)$ is a
+set. Exactly one intersection has an integer address: any interior point
+of a segment lies between consecutive integers. The drawing creates
+additional crossings without creating additional discrete factorizations.
+Swapping the axes displays this inverse relation (Figure~\ref{fig:sawtooth}).
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.98\textwidth]{figures/sawtooth-maps.png}
+\caption{The prime-row map and its inverse relation. Connecting segments create
+additional crossings; the exact integer-address vertex remains unique.
+This is a finite illustration, not an enumeration at cryptographic size.}
+\label{fig:sawtooth}\end{figure}
+
+\begin{proposition}[Transcript encoding]\label{prop:transcript}
+Fix rows $[A,A+2^k-1]$ containing the target $r$. At step $j$, use the lower
+midpoint $m_j$ and bit $b_j=\ind{r>m_j}$, retaining the indicated half.
+Perform all $k$ steps, including equality in the lower half. Then
+\begin{equation}\label{eq:bits}
+ r-A=\sum_{j=1}^k b_j2^{k-j},\quad
+ m_1=A+2^{k-1}-1,\quad
+ m_{j+1}-m_j=(2b_j-1)2^{k-j-1}.
+\end{equation}
+The recurrence applies for $j<k$, and $r=m_k+b_k$.
+\end{proposition}
+\begin{proof}
+At step $j$, choosing the upper half adds $2^{k-j}$ to the lower endpoint.
+After $k$ steps the interval has one address, giving the first identity.
+Each new midpoint is half the previous half-width to the left or right,
+giving the recurrence and final two-address comparison.
+\end{proof}
+For $N=91=13\cdot7$, $r=6$ and $I(N)=14$. On rows $[2,9]$, the word is
+$100_2=4=r-2$, and the midpoints are $5,7,6$. Row $7$ visits the same
+midpoints but has word $101_2$: the list alone omits the final outcome.
+The jump magnitudes follow from binary search; the signs remain unknown.
+An exact rank oracle also needs prime-unranking costs before implying
+polynomial-time factor recovery. Numeric thresholds avoid that issue.
+
+\section{An exact high/low predicate from public inputs}
+For $d\ge2$, define
+\begin{equation}\label{eq:delta}
+ \delta_N(d)=\floor{N/d}-\floor{(N-1)/d},\qquad
+ D_N(B)=\sum_{d=2}^{B}\delta_N(d)\quad(0\le B\le S),
+\end{equation}
+with an empty sum zero and $0!=1$.
+\begin{theorem}[Threshold and gcd identities]\label{thm:threshold}
+Under~\eqref{eq:promise},
+\begin{equation}\label{eq:threshold}
+ D_N(B)=\ind{q\le B},\qquad
+ \gcd(N,B!)=\begin{cases}1,&B<q,\\q,&q\le B\le S.\end{cases}
+\end{equation}
+Thus $D_N(B)=\ind{\gcd(N,B!)>1}$.
+\end{theorem}
+\begin{proof}
+Writing $N=ad+r$, $0\le r<d$, shows that $\delta_N(d)=1$ exactly when
+$d\mid N$. The only divisor in $[2,S]$ is $q$. Since $B<p$, no factor
+in $B!$ is divisible by $p$. The product is divisible by the prime $q$
+exactly when $B\ge q$; squarefreeness of $N$ gives the asserted gcd.
+\end{proof}
+The endpoint distinguishes a Boolean answer from factor recovery:
+\begin{equation}\label{eq:endpoint}
+ D_N(S)=1\text{ is already known},\qquad
+ \gcd(N,S!)=q\text{ returns the unknown factor}.
+\end{equation}
+Uniform evaluation over all requested thresholds is the substantive target.
+For an integer $t\ge S$, put $B_t=\floor{N/(t+1)}\le S$. Then
+\begin{equation}\label{eq:hilo}
+ H_p(N,t):=\ind{p>t}=D_N(B_t),
+\end{equation}
+because $p>t$ is equivalent to $q\le N/(t+1)$. The threshold is known
+search state, not secret information. A function called only
+$\mathrm{hilo}(N)$ must return a full word or specify how that state is supplied.
+
+\begin{corollary}[Uniform decision-to-search equivalence]\label{cor:equivalence}
+A uniformly correct $\poly(n)$-time evaluator for $D_N(B)$ gives
+polynomial-time factorization on~\eqref{eq:promise}; conversely, known
+factors give all threshold answers in polynomial time.
+\end{corollary}
+\begin{proof}
+Binary search for the first $B\in[2,S]$ with $D_N(B)=1$ uses $O(n)$
+queries and returns $q$. Division gives $p$. Conversely, compare $q$
+with $B$. All thresholds have $O(n)$ bits.
+\end{proof}
+
+\section{Exact block products, including the tail}
+The factorial kernel is classical. Costa and Harvey describe its
+Pollard--Strassen provenance and refinements~\cite{CH12}. The earlier
+repository article \emph{Batched Public Evaluation and the Remaining
+Factoring Bottlenecks} already presents this kernel~\cite{Internal26}.
+Here it connects sawtooth selection to an explicit cost model.
+The related \emph{Exact Recovery, Explicit Costs} audit~\cite{Audit26}
+also discusses the fourth-root bound and an upper-half interval; its
+separate numerical records are not imported here.
+
+\begin{lemma}[Arbitrary-length interval identity]\label{lem:blocks}
+For $a\ge0$, $L\ge1$, and any modulus $N\ge2$, set
+\begin{equation}\label{eq:blockparameters}
+ m=\ceil{\sqrt L},\quad k=\floor{L/m},\quad r=L-km,\qquad
+ P_{a,m}(X)=\prod_{j=1}^{m}(X+a+j)\in(\Z/N\Z)[X].
+\end{equation}
+Then $0\le r<m$, $k\le m$, and
+\begin{equation}\label{eq:blockidentity}
+ \prod_{j=1}^{L}(a+j)\equiv
+ \left(\prod_{i=0}^{k-1}P_{a,m}(im)\right)
+ \left(\prod_{j=km+1}^{L}(a+j)\right)\pmod N.
+\end{equation}
+For $L=0$, the product is $1$ and no block is constructed.
+\end{lemma}
+\begin{proof}
+The factors of $P_{a,m}(im)$ have indices $im+1,\ldots,(i+1)m$.
+These intervals partition $1,\ldots,km$, and the tail contains exactly
+the remaining indices. The identity holds over the integers before reduction.
+\end{proof}
+Taking $a=0$, $L=B$ gives $B!\bmod N$ for arbitrary $B$. For $N=91$,
+$B=8$ gives $m=3$, $k=2$, $r=2$ and $P_{0,3}(X)=(X+1)(X+2)(X+3)$:
+\[
+ P_{0,3}(0)P_{0,3}(3)\cdot7\cdot8
+ =6\cdot120\cdot7\cdot8\equiv7\pmod{91},\qquad\gcd(91,7)=7.
+\]
+Truncation matters: for $N=101\cdot103$, $S=101$ and $m=11$, extending
+the product to $m^2=121$ includes both primes and changes the gcd to $N$.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.98\textwidth]{figures/block-products.pdf}
+\caption{Complete polynomial blocks and an exact tail partition a consecutive
+product. Building and evaluating the polynomial remain part of the cost.}
+\label{fig:blocks}\end{figure}
+
+\section{Polynomial arithmetic modulo a composite}
+Let $R=\Z/N\Z$. Build $P_{a,m}$ by multiplying its linear factors in a
+balanced tree. To evaluate it at $x_i=im$, build another tree with leaves
+$X-x_i$, reduce $P_{a,m}$ modulo the root, and pass remainders downward.
+At a leaf, the constant remainder is $P_{a,m}(x_i)$.
+
+\begin{lemma}[Monic remainder trees]\label{lem:monic}
+This construction works over any commutative ring with identity. It
+requires neither a prime modulus nor invertible differences between points.
+\end{lemma}
+\begin{proof}
+Division by a monic polynomial cancels its highest term using leading
+coefficient $1$, without dividing by a nonunit. If $Q$ divides a node
+polynomial, reducing its remainder modulo $Q$ agrees with reducing the
+original polynomial modulo $Q$. This proves the downward invariant.
+At a leaf, $P(X)-P(x_i)$ is divisible by $X-x_i$.
+
+For fast division, reverse the monic divisor to obtain a series $A$ with
+constant coefficient $1$. Its truncated inverse can be doubled by
+$g\leftarrow g(2-Ag)$, since
+\begin{equation}\label{eq:newton}
+ 1-A\bigl(g(2-Ag)\bigr)=(1-Ag)^2.
+\end{equation}
+The identity holds in $R[X]$ without division by $2$. Reversal, truncated
+multiplication, and this inverse give the quotient and remainder.
+\end{proof}
+Fast convolution also needs no field assumption. Represent coefficients
+in $[0,N)$. For lists of lengths $u,v$, an unreduced convolution coefficient
+is at most $\min(u,v)(N-1)^2$. Packing in an integer radix above that
+bound prevents carries between positions. Integer multiplication,
+unpacking, and coefficient reduction give exact polynomial multiplication.
+The packed operand lengths and reduction work must be counted.
+
+\section{Complexity and shorter intervals}
+Write $\MM(n)$ for $n$-bit integer multiplication, $\GG(n)$ for an
+$n$-bit gcd, and $\MN(d)$ for multiplication of degree-at-most-$d$
+polynomials over $R$. Use regular multiplication bounds, so a balanced
+tree of total degree $O(m)$ costs $O(\MN(m)\log(m+1))$. Fast integer
+arithmetic and the packing construction allow $\MN(m)=m\poly(n)$ when
+$\log m=O(n)$; a schoolbook backend need not attain that bound.
+
+\begin{theorem}[Block-product bound]\label{thm:cost}
+For $1\le B\le S$, the factorial-gcd evaluator has bit complexity
+\begin{equation}\label{eq:cost}
+ O\!\left(\MN(m)\log(m+1)+m\MM(n)+\GG(n)+\poly(n)\right),
+ \qquad m=\ceil{\sqrt B}.
+\end{equation}
+This is $\sqrt B\poly(n)$ with fast polynomial arithmetic. At $B=S$ it
+recovers $q$ in $N^{1/4}\poly(n)=2^{n/4+O(\log n)}$ bit operations.
+\end{theorem}
+\begin{proof}
+The product and remainder trees have $O(\log(m+1))$ levels, with total
+degree $O(m)$ at each level. This gives the first term. Combining $k\le m$
+values and fewer than $m$ tail factors gives the scalar term. The gcd and
+integer parameters give the remaining terms. Theorem~\ref{thm:threshold}
+proves correctness, and $\sqrt S\le N^{1/4}$ proves the final estimate.
+\end{proof}
+
+\subsection{A shorter-side predicate retains the gcd value}
+A suffix may contain a multiple of $q$ even when $q$ is below the threshold.
+Consequently its nontrivial-gcd bit must not simply be negated.
+
+\begin{samepage}
+\begin{proposition}[Shorter-side threshold evaluation]\label{prop:short}
+For $1\le B\le S$, put $L=\min(B-1,S-B)$. If $B-1\le S-B$, compute
+\[
+ g=\gcd\!\left(N,\prod_{j=2}^{B}j\right),\qquad D_N(B)=\ind{g>1}.
+\]
+Otherwise compute
+\begin{equation}\label{eq:suffix}
+ g=\gcd\!\left(N,\prod_{j=B+1}^{S}j\right),\qquad D_N(B)=\ind{g\le B}.
+\end{equation}
+For $L\ge1$ this costs $O(\sqrt L\poly(n))$. Length-zero cases return
+known bits directly: $D_N(0)=D_N(1)=0$ and $D_N(S)=1$.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+All product terms are below $p$, so each gcd is either $1$ or $q$.
+The prefix assertion follows from Theorem~\ref{thm:threshold}.
+For the suffix, if $q>B$, its interval contains $q$, so $g=q>B$.
+If $q\le B$, either possible value of $g$ is at most $B$.
+Use $(a,L)=(1,B-1)$ for the prefix and $(a,L)=(B,S-B)$ for the suffix
+in Lemma~\ref{lem:blocks}; its tree construction has the asserted bound.
+\end{proof}
+For $N=39$, $S=6$, $B=4$, the suffix $5\cdot6$ has gcd $3$ and the
+correct answer is $D_{39}(4)=1$, since $3\le4$. Negating $g>1$ would
+give the wrong answer. Since $\max_B L=\floor{(S-1)/2}$, endpoint
+savings retain the worst-case fourth-root exponent.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.98\textwidth]{figures/threshold-cost.pdf}
+\caption{The shorter length $L=\min(B-1,S-B)$ changes the block parameter
+$\ceil{\sqrt L}$ across thresholds. The central queries retain exponent
+$1/4$ in $N$; endpoint bits are already determined by the promise.}
+\label{fig:threshold}\end{figure}
+
+\subsection{Direct recovery from the upper half}
+\begin{theorem}[Upper-half product]\label{thm:upperhalf}
+With $a=\floor{S/2}$,
+\begin{equation}\label{eq:upperhalf}
+ q=\gcd\!\left(N,\prod_{j=a+1}^{S}j\right).
+\end{equation}
+Thus one interval of length $S-a=\ceil{S/2}$ suffices for factor recovery.
+\end{theorem}
+\begin{proof}
+If $q>a$, then $q\le S$ occurs in the interval. If $q\le a$, the interval
+has $S-a\ge q$ consecutive integers, which contain a multiple of $q$:
+any $q$ consecutive integers contain every residue modulo $q$.
+No interval term is divisible by $p>S$. Its gcd with $pq$ is therefore $q$.
+\end{proof}
+Applying Lemma~\ref{lem:blocks} reduces the balanced block-size parameter
+by an asymptotic factor $1/\sqrt2$ compared with $S!$. This is a constant
+refinement within the same method, not a new exponent or a guaranteed
+wall-clock speedup. Further shortening needs a new coverage argument:
+for $N=95$, $S=9$, the upper-third product $7\cdot8\cdot9$ has gcd $1$.
+
+\subsection{Keeping only odd terms}
+Removing even terms from factorial products is an established refinement
+described by Costa and Harvey~\cite{CH12}. Combining that filter with
+interval coverage gives another elementary constant reduction.
+\begin{proposition}[Odd suffix certificate]\label{prop:oddsuffix}
+If $N$ is odd, then
+\begin{equation}\label{eq:oddsuffix}
+ q=\gcd\!\left(N,
+ \prod_{\substack{\floor{S/3}<d\le S\\d\ \mathrm{odd}}}d\right).
+\end{equation}
+The product has $S/3+O(1)$ terms in one arithmetic progression. If $N$
+is even, $\gcd(N,2)=2=q$ handles that case separately.
+\end{proposition}
+\begin{proof}
+Put $a=\floor{S/3}$. If $q>a$, the odd prime $q$ itself is retained.
+Otherwise $S\ge3q$, and the interval has $S-a\ge2q$ consecutive
+integers. Every $2q$ consecutive integers contain an integer congruent
+to $q$ modulo $2q$, hence an odd multiple of $q$. As before, $p>S$
+divides no retained term, so the gcd is $q$.
+\end{proof}
+Let $h$ be the first retained odd number and $K$ the number of terms.
+The polynomial $\prod_{j=0}^{m-1}(X+h+2j)$, evaluated at $2im$, covers
+successive blocks; the exact tail is handled as in Lemma~\ref{lem:blocks}.
+No inverse of $2$ or of point differences is required. With
+$m=\ceil{\sqrt K}$, the cost is $\sqrt K\poly(n)$.
+Its principal block parameter is asymptotically $N^{1/4}/\sqrt3$,
+versus $N^{1/4}/\sqrt2$ for the upper-half product and $N^{1/4}$ for
+the full factorial. These compare parameters, not measured speedups or
+new asymptotic exponents; no novelty is claimed for the refinement.
+
+\begin{proposition}[Sharpness within fixed fractional suffixes]\label{prop:sharp}
+For every fixed $c\in(1/2,1)$, infinitely many distinct-prime semiprimes
+have gcd $1$ with $\prod_{\floor{cS}<d\le S}d$.
+For every fixed $c\in(1/3,1)$, infinitely many odd distinct-prime
+semiprimes have gcd $1$ with the odd terms of that product.
+Thus $1/2$ and $1/3$ are the largest uniformly valid cutoff fractions
+in these respective families.
+\end{proposition}
+\begin{proof}
+Set $\nu=2$ in the first case and $\nu=3$ in the second. Choose a fixed
+$\lambda$ with $c^{-2}<\lambda<\nu^2$. For each sufficiently large
+prime $q$, there is a prime $p$ with
+$\lambda q<p<\nu^2q$: for example, apply the unconditional short-interval
+prime bound in Dusart~\cite[Proposition 6.8]{Dusart10} at $x=\lambda q$;
+its relative interval length tends to zero.
+Now $S<\nu q$ and
+$cS>c\sqrt\lambda\,q-c>q$ for sufficiently large $q$, so
+$\floor{cS}\ge q$. The retained terms lie strictly between $q$ and
+$\nu q$. For $\nu=2$ there is no multiple of $q$; for $\nu=3$ the
+only possible multiple is $2q$, which is even and removed. Also $p>S$.
+Therefore the corresponding gcd is $1$. Unbounded primes $q$ give
+infinitely many counterexamples.
+\end{proof}
+This is a coverage obstruction for two fixed interval families, not a
+lower bound for arbitrary products, adaptive sieves, or factoring algorithms.
+
+\subsection{Construction, reuse, and verification}
+For a nonempty interval, put $m=\ceil{\sqrt L}$. A conservative
+implementation retaining its trees has the following accounting. Time
+entries count bit operations, and space entries count bits.
+\begin{center}\small
+\begin{tabular}{@{}p{0.17\textwidth}p{0.35\textwidth}p{0.42\textwidth}@{}}
+\toprule
+Quantity & Bound & Included work or data\\
+\midrule
+$T_{\rm build}$ & $O(\MN(m)\log(m+1))$ & Polynomial and evaluation product trees\\
+$T_{\rm setup}$ & $\poly(n)$ & Integer bounds, interval choice, parameters\\
+$T_{\rm online}$ & $O(\MN(m)\log(m+1)+m\MM(n)+\GG(n))$ & Remainders, values, tail, gcd\\
+$T_{\rm verify}$ & $O(\MM(n))$ & Proper-factor and exact cofactor checks\\
+$S_{\rm index}$ & $O(mn\log(m+1))$ & Retained trees, if cached for reuse\\
+$S_{\rm peak}$ & $O(mn\log(m+1))+S_{\rm arith}$ & Trees plus arithmetic workspace\\
+\bottomrule
+\end{tabular}\end{center}
+Here $S_{\rm arith}$ is the chosen backend's workspace; standard
+implementations keep the total within $m\poly(n)$. Verification certifies
+a returned proper factor. The semiprime promise is assumed; prime
+certification, if requested, adds separate polynomial-time work.
+
+First-answer time is the sum of all four time entries. If the same
+input-dependent structures serve $J$ queries, their amortized build charge
+is $T_{\rm build}/J$, while per-query work remains. A changed modulus,
+block size, or evaluation structure can require rebuilding. No
+exponential construction is assigned to unreported preprocessing.
+
+\section{Scope, comparisons, and bounded verification}
+\paragraph{Quotient grouping.}
+For $2\le d<B\le S$, $d(d+1)<N$ and $d(d+1)<N-1$, since $N$ is
+nonsquare. Therefore $\floor{N/d}$ and $\floor{(N-1)/d}$ both strictly
+decrease across the range. Consecutive equal-quotient grouping produces
+singleton groups. This limits that procedure, not every possible evaluator.
+
+\paragraph{The block-size balance.}
+A degree-$m$ polynomial and approximately $L/m$ explicit values have
+the relaxed work proxy
+\begin{equation}\label{eq:balance}
+ m+\frac Lm\ge2\sqrt L,
+\end{equation}
+by $(\sqrt m-\sqrt{L/m})^2\ge0$. This explains the balanced choice
+within that representation. It is neither a universal factoring lower
+bound nor a proof that every method must construct those objects.
+
+\paragraph{Existing faster bounds.}
+Harvey and Hittmeir prove deterministic factorization in
+\begin{equation}\label{eq:onefifth}
+ O\!\left(\frac{N^{1/5}\log^{16/5}N}{(\log\log N)^{3/5}}\right)
+\end{equation}
+bit operations~\cite{HH21}, already improving on the fourth-root exponent.
+Their December 2026 large-order paper explains the role of that subroutine
+in deterministic factoring and distinguishes those bounds from the
+heuristic general number field sieve estimate~\cite{HH26},
+\begin{equation}\label{eq:gnfs}
+ L_N[1/3,(64/9)^{1/3}]
+ =\exp\!\left(\bigl((64/9)^{1/3}+o(1)\bigr)
+ (\log N)^{1/3}(\log\log N)^{2/3}\right).
+\end{equation}
+This exposition establishes no state-of-the-art improvement under either
+comparison. It connects the sawtooth question, an exact decision predicate,
+and a completely charged classical evaluation.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.98\textwidth]{figures/complexity.pdf}
+\caption{Asymptotic principal terms are not wall-clock predictions. The
+deterministic one-fifth bound and the heuristic number-field-sieve estimate
+have different guarantees; neither supports a new state-of-the-art claim
+for the fourth-root construction. Constants and polynomial factors matter.}
+\label{fig:complexity}\end{figure}
+
+\paragraph{The 2048-bit scale.}
+For $n=2048$,
+\[
+ 2^{2047}\le N<2^{2048}\quad\Longrightarrow\quad
+ 2^{511.75}\le N^{1/4}<2^{512}.
+\]
+The principal fourth-root parameter is therefore about $2^{512}$ before
+polynomial factors; upper-half recovery reduces its constant by
+$1/\sqrt2$. These are symbolic scale estimates, not observed operation
+counts or elapsed runtimes. No 2048-bit factor-recovery run is claimed.
+
+\paragraph{Bounded reference-code checks.}
+The accompanying harness uses actual product and monic remainder trees
+with \texttt{python-flint 0.9.0}. Its fixed corpus contains the 136 pairs
+of distinct primes at most 59, with maximum product 3127. It checks all
+3,045 thresholds from zero through the integer square root; 6,090 interval
+products and gcds; 16,728 block values; 136 upper-half factor certificates;
+and 408 Boolean endpoint cases. It also checks 16 row transcripts
+containing 64 bits, and 24 evaluation values in four fixtures with
+composite moduli, nonunit point differences, or repeated points. Two
+regressions cover the suffix-multiple issue at $N=39,B=4$ and the
+upper-third failure at $N=95$.
+
+A separate supplementary run checks the odd-suffix certificate on all 120
+odd pairs of the same corpus, the 16 even cases by $\gcd(N,2)$, and six
+counterexamples above the stated cutoff constants. It uses stride-two
+product and remainder trees and independently checks 255 block values.
+The odd products contain 958 factors in total, compared with 1,434 in
+the upper-half products for those same 120 fixtures; this is an input-count
+comparison, not a measured speedup.
+
+These finite checks support the reported cases, not asymptotic scaling.
+Their instrumented duration is not a cryptographic-size runtime estimate.
+The complexity proof separately requires the stated multiplication
+backend. No timing or success-rate claim from the earlier repository
+article is imported here.
+\paragraph{Lean companion.}
+Lean 4.35.0 checks 16 elementary theorems in
+\texttt{lean/HiloBlockProducts.lean}, with no admitted proofs or nonstandard
+axioms. The companion proves interval and block--tail identities, conditional
+least-divisor thresholds, an equivalent strict comparison using
+$\floor{(N-1)/t}$, threshold-mass recovery, interval preservation, and the
+corrected suffix comparison under explicit support assumptions. It also
+checks the $N=39$ counterexample. The source hash, compiler output, and
+axiom dependencies are recorded in \texttt{lean/verification.json} and
+\texttt{lean/verification.log}. The factorial-gcd theorem, derivation of
+support assumptions from primality, polynomial evaluator, upper-half
+and odd-suffix coverage proofs, the restricted sharpness proposition, and
+complexity analysis remain paper-level arguments;
+they are not claimed as Lean-verified results.
+
+\section{Paths forward}
+The open target is a uniform exact evaluator for $D_N(B)$, or an equivalent
+numeric high/low predicate, with a proved total cost below the intended
+factoring benchmark. A polynomial-time evaluator would give polynomial-time
+semiprime factoring by Corollary~\ref{cor:equivalence}. None is proved here,
+and no impossibility theorem is claimed.
+
+A proposed improvement must identify an expense it actually removes:
+explicit polynomial construction, the number of evaluations, or another
+factor-dependent computation. A compressed representation needs a proof
+that its threshold or gcd can be extracted without expanding it. A
+search-bit predictor needs an exactness argument: one incorrect ordinary
+binary-search branch discards the factor, even if final multiplication
+later detects failure. Useful next experiments compare complete bounded
+calls, record build costs and memory, and test a specific complexity claim
+that matches the arithmetic actually implemented.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{CH12}
+Edgar Costa and David Harvey.
+\emph{Faster deterministic integer factorization}.
+arXiv:1201.2116, 2012.
+\href{https://arxiv.org/abs/1201.2116}{arxiv.org/abs/1201.2116}.
+\bibitem{HH21}
+David Harvey and Markus Hittmeir.
+\emph{A log-log speedup for exponent one-fifth deterministic integer factorisation}.
+arXiv:2105.11105, 2021; journal DOI 10.1090/mcom/3708.
+\href{https://arxiv.org/abs/2105.11105}{arxiv.org/abs/2105.11105}.
+\bibitem{HH26}
+David Harvey and Markus Hittmeir.
+\emph{Deterministic methods for finding elements of large multiplicative order}.
+Research in Number Theory \textbf{12}, article 123, December 1, 2026.
+\href{https://doi.org/10.1007/s40993-026-00824-0}{doi:10.1007/s40993-026-00824-0}.
+\bibitem{Internal26}
+Dom the Developer.
+\emph{Batched Public Evaluation and the Remaining Factoring Bottlenecks}.
+Repository research note, December 1, 2026.
+\href{https://github.com/DomTheDeveloper/math/blob/main/problems/rsa/papers/batched-evaluation/paper.tex}{Earlier article source in the repository}.
+\bibitem{Dusart10}
+Pierre Dusart.
+\emph{Estimates of Some Functions Over Primes without R.H.}
+arXiv:1002.0442, 2010, Proposition 6.8.
+\href{https://arxiv.org/abs/1002.0442}{arxiv.org/abs/1002.0442}.
+\bibitem{Audit26}
+Dom the Developer.
+\emph{Exact Recovery, Explicit Costs: A Complexity Audit of Factorial and
+Binomial Selectors}. Repository research note, December 6, 2026.
+\href{https://github.com/DomTheDeveloper/math/blob/main/problems/rsa/papers/factorial-audit/paper.tex}{Related audit source in the repository}.
+\end{thebibliography}
+\end{document}
