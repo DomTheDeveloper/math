@@ -147,7 +147,7 @@ Since ρ=tan(θ/2),
 =\frac{1+\rho^2}{2}\le1
 \]
 
-throughout the balanced interval. After clipping an angular estimate to that interval, its absolute error bounds the ratio error. With exact angle-to-ratio conversion, the sufficient angular error 2⁻¹⁰²⁷ radians supports the conditional rounding conclusion for a 2048-bit product. For finite arithmetic, one explicit budget is angular error at most 2⁻¹⁰²⁸ radians and additional certified tangent-evaluation error at most 2⁻¹⁰²⁸; their sum bounds the ratio error by 2⁻¹⁰²⁷. The stated square-root error budget must also be enforced.
+throughout the balanced interval. Clip an angular estimate to the closed interval [2 arctan(1/2), π/2]; this cannot increase its distance to the true angle. Its absolute error then bounds the ratio error. With exact angle-to-ratio conversion, the sufficient angular error 2⁻¹⁰²⁷ radians supports the conditional rounding conclusion for a 2048-bit product. For finite arithmetic, one explicit budget is angular error at most 2⁻¹⁰²⁸ radians and additional certified tangent-evaluation error at most 2⁻¹⁰²⁸; their sum bounds the ratio error by 2⁻¹⁰²⁷. The stated square-root error budget must also be enforced.
 
 ## 6. Product-only measurements have at most one continuous differential direction
 
