@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Dom the Developer"><title>Factor Recovery: 2048-bit verification</title><style>body{max-width:820px;margin:auto;padding:28px 22px;font:18px/1.6 Georgia,serif;color:#183047}a{color:#174d79}li{margin:10px 0}h1{line-height:1.2}table{border-collapse:collapse;width:100%;font-size:16px}td,th{text-align:left;padding:9px;border-bottom:1px solid #d8e0e6}@media(max-width:600px){table{display:block;overflow:auto}}</style></head><body>
+<p><a href="../../../papers/factor-recovery/">Paper</a> · <a href="../../../code/factor-recovery/implementation/">Python program</a> · <a href="../">Original research record</a></p>
+<h1>2048-bit implementation verification</h1><p>By Dom the Developer · December 6, 2026</p>
+<table><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody>
+<tr><td>Regression suite</td><td>20 tests passed; 1,124 small semiprimes</td></tr>
+<tr><td>Historical replay</td><td>335 deterministic fields matched across six cases</td></tr>
+<tr><td>Full synthetic 2048-bit window</td><td>4,194,305 multiplications; 4,097 checkpoint gcds; gcd 1</td></tr>
+<tr><td>Dyadic evaluation</td><td>13 evaluated; 1,010 symbolic</td></tr>
+<tr><td>Historical elapsed time</td><td>22.4059 seconds</td></tr>
+<tr><td>Independent replay elapsed time</td><td>22.5931 seconds</td></tr>
+<tr><td>Lean scope</td><td>54 theorems, 4 definitions, 58 audited public declarations</td></tr>
+</tbody></table>
+<h2>Records</h2><ul>
+<li><a href="recorded-run.json">Unchanged original observations</a> · <a href="recorded-tests.log">Original test log</a> · <a href="original-bundle.zip">Original delivered package</a></li>
+<li><a href="replay.json">Independent replay and source fingerprints</a> · <a href="tests.log">Fresh test log</a></li>
+<li><a href="lean/verification.json">Lean compiler receipt and formal inventory</a> · <a href="lean/build.log">Build record</a> · <a href="lean/axioms.log">Complete axiom audit</a></li>
+<li><a href="figure-data.json">Exact selector-coverage figure data</a></li>
+</ul><p>The full semiprime run is an explicit unresolved result. The successful near-square control demonstrates integer arithmetic and has a composite larger factor. Individual timings are observations of unchanged code, not a success-rate estimate or a performance improvement claim.</p>
+<p>The formal declarations prove arithmetic contracts, not the complete operational semantics or bit complexity of the Python program.</p></body></html>

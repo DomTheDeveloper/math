@@ -1,0 +1,25 @@
+test_2048_bit_near_square_integer_factor_pair (test_factor_recovery.LargeInputAndInterfaceTests.test_2048_bit_near_square_integer_factor_pair) ... ok
+test_cli_json_and_bit_length_validation (test_factor_recovery.LargeInputAndInterfaceTests.test_cli_json_and_bit_length_validation) ... ok
+test_parsing_validation_and_json_integer_precision (test_factor_recovery.LargeInputAndInterfaceTests.test_parsing_validation_and_json_integer_precision) ... ok
+test_square_even_prime_and_general_composite (test_factor_recovery.LargeInputAndInterfaceTests.test_square_even_prime_and_general_composite) ... ok
+test_synthetic_2048_prime_certificates_and_unresolved_result (test_factor_recovery.LargeInputAndInterfaceTests.test_synthetic_2048_prime_certificates_and_unresolved_result) ... ok
+test_compressed_2048_bit_relation (test_factor_recovery.ResidueTests.test_compressed_2048_bit_relation) ... ok
+test_documented_base_five_example (test_factor_recovery.ResidueTests.test_documented_base_five_example) ... ok
+test_invalid_residue_inputs (test_factor_recovery.ResidueTests.test_invalid_residue_inputs) ... ok
+test_modular_relation_count_and_lifts (test_factor_recovery.ResidueTests.test_modular_relation_count_and_lifts) ... ok
+test_balanced_example (test_factor_recovery.SelectorTests.test_balanced_example) ... ok
+test_odd_correction_and_unbalanced_input (test_factor_recovery.SelectorTests.test_odd_correction_and_unbalanced_input) ... ok
+test_selector_against_exact_factorials (test_factor_recovery.SelectorTests.test_selector_against_exact_factorials) ... ok
+test_symbolic_limit_is_not_reported_as_evaluation (test_factor_recovery.SelectorTests.test_symbolic_limit_is_not_reported_as_evaluation) ... ok
+test_unweighted_recovery_for_small_semiprimes (test_factor_recovery.SelectorTests.test_unweighted_recovery_for_small_semiprimes) ... ok
+test_weighted_dyadic_identity (test_factor_recovery.SelectorTests.test_weighted_dyadic_identity) ... ok
+test_budget_and_partial_residue (test_factor_recovery.WindowTests.test_budget_and_partial_residue) ... ok
+test_documented_failure_and_endpoint (test_factor_recovery.WindowTests.test_documented_failure_and_endpoint) ... ok
+test_early_success_marks_partial_window (test_factor_recovery.WindowTests.test_early_success_marks_partial_window) ... ok
+test_exact_criterion_on_small_semiprimes (test_factor_recovery.WindowTests.test_exact_criterion_on_small_semiprimes) ... ok
+test_saturated_general_composite_yields_proper_divisor (test_factor_recovery.WindowTests.test_saturated_general_composite_yields_proper_divisor) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.098s
+
+OK

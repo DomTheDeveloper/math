@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Dom the Developer"><title>Factor Recovery Python Program</title><style>body{max-width:820px;margin:auto;padding:28px 22px;font:18px/1.6 Georgia,serif;color:#183047}a{color:#174d79}nav{font:14px system-ui,sans-serif}pre{overflow:auto;background:#f1f5f8;padding:18px;font-size:14px}li{margin:9px 0}h1{line-height:1.15}code{font-size:.9em}.scope{border-left:4px solid #8b3f42;padding:12px 18px;background:#f8f4f4}</style></head><body>
+<nav><a href="../../../papers/factor-recovery/">Paper</a> · <a href="../../../artifacts/factor-recovery/implementation/">Verification</a> · <a href="https://domthedeveloper.com">Dom the Developer</a></nav>
+<h1>Factor Recovery: Python implementation</h1><p>By Dom the Developer · December 6, 2026</p>
+<p>An exact-integer implementation of modular lifting, bounded terminal products, and affordable dyadic selectors. Python 3.10 or later; no additional packages.</p>
+<p><a href="factor_recovery.py" download>Download the program</a> · <a href="README.md">Usage and mathematics</a> · <a href="../../../papers/factor-recovery/source.zip">Complete publication source</a></p>
+<h2>Run with your integer</h2><p>Put one decimal integer in <code>N.txt</code>, then run:</p><pre>python factor_recovery.py --file N.txt --require-bits 2048 --json</pre>
+<p class="scope">A successful result includes ordered integer factors and an exact multiplication check. An unresolved result means these bounded evaluations found no proper divisor. Large binomial expressions remain explicitly unevaluated.</p>
+<h2>Reproduce the controls</h2><ul>
+<li><a href="example_2048.txt">Certified synthetic 2048-bit semiprime</a>: the complete default window misses.</li>
+<li><a href="example_close_2048.txt">Constructed 2048-bit close integer factors</a>: width zero returns a verified split. The larger factor is composite.</li>
+<li><a href="run_examples.py">Example driver</a> and <a href="test_factor_recovery.py">20-test regression suite</a>.</li>
+<li><a href="verify_publication.py">Independent publication verifier</a>: checks preserved hashes, prime certificates, tests, and 335 deterministic result fields.</li>
+</ul><pre>python run_examples.py --full --output results.json
+python -m unittest -v test_factor_recovery.py
+python verify_publication.py</pre>
+<p>The paper and Lean companion state the exact assumptions and proof coverage. The general efficient binomial-gcd evaluator remains open.</p></body></html>

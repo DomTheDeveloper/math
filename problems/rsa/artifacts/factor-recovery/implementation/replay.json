@@ -1,0 +1,709 @@
+{
+  "title": "Independent replay of the bounded factor-recovery implementation",
+  "byline": "Dom the Developer",
+  "created_utc": "2026-12-07T04:25:37.815715+00:00",
+  "status": "PASS",
+  "source_hashes": {
+    "factor_recovery.py": {
+      "expected_sha256": "178ba81da48db83c4c93b8caf7f8c2f9fba73c4ca2c61baee23f112095e6741c",
+      "actual_sha256": "178ba81da48db83c4c93b8caf7f8c2f9fba73c4ca2c61baee23f112095e6741c",
+      "match": true
+    },
+    "test_factor_recovery.py": {
+      "expected_sha256": "5353dacffc57ed69d8dae9cccccf4f890da05dacd6bc5426c637c60f9e56ce27",
+      "actual_sha256": "5353dacffc57ed69d8dae9cccccf4f890da05dacd6bc5426c637c60f9e56ce27",
+      "match": true
+    },
+    "run_examples.py": {
+      "expected_sha256": "5b4df9880275149e4184438366545783ca7969bf14c367d8f0331949ff29cdbc",
+      "actual_sha256": "5b4df9880275149e4184438366545783ca7969bf14c367d8f0331949ff29cdbc",
+      "match": true
+    },
+    "example_2048.txt": {
+      "expected_sha256": "797fd9ee9a10422f32293f1e84aa77c93a36afa46c5b986ad12046b1b16846b2",
+      "actual_sha256": "797fd9ee9a10422f32293f1e84aa77c93a36afa46c5b986ad12046b1b16846b2",
+      "match": true
+    },
+    "example_close_2048.txt": {
+      "expected_sha256": "c1b8735a5c344159c7a1b533f8a447b6e251c9b01758ac8ef159dd152f4772fd",
+      "actual_sha256": "c1b8735a5c344159c7a1b533f8a447b6e251c9b01758ac8ef159dd152f4772fd",
+      "match": true
+    }
+  },
+  "verifier_sha256": "90dcf51b9449554780b689aa55614bd4a512abf98f471f65a9debab773459366",
+  "historical_artifact_hashes": {
+    "recorded-run.json": {
+      "expected_sha256": "b7b939afdc84269f83fb0edff77be9dfac4ee882bce3aeb67ef0eb4c9f382bab",
+      "actual_sha256": "b7b939afdc84269f83fb0edff77be9dfac4ee882bce3aeb67ef0eb4c9f382bab",
+      "match": true
+    },
+    "recorded-tests.log": {
+      "expected_sha256": "6ca95ad4690259a60c1a68fb6b9e1daf284318dd6f89a349dae50d263009ae0e",
+      "actual_sha256": "6ca95ad4690259a60c1a68fb6b9e1daf284318dd6f89a349dae50d263009ae0e",
+      "match": true
+    },
+    "original-bundle.zip": {
+      "expected_sha256": "68a02df994999c063b5bad80a18ebd10ee9c940255d80a1fc2f92004ad7d23fa",
+      "actual_sha256": "68a02df994999c063b5bad80a18ebd10ee9c940255d80a1fc2f92004ad7d23fa",
+      "match": true
+    }
+  },
+  "immutable_files_unchanged_during_run": true,
+  "tests": {
+    "passed": 20,
+    "returncode": 0,
+    "log": "tests.log",
+    "unittest_reported_seconds": 0.098,
+    "fresh_subprocess_elapsed_seconds": 0.1732762850006111,
+    "semiprimes_through_4096": 1124,
+    "prime_squares": 18,
+    "balanced_cases": 186
+  },
+  "deterministic_comparison": {
+    "match": true,
+    "compared_scalar_fields": 335,
+    "compared_case_count": 6,
+    "ignored_fields": [
+      "$.created_utc",
+      "$.python",
+      "$.platform",
+      "$.cases[0].result.window.elapsed_seconds",
+      "$.cases[0].result.costs.T_build_seconds",
+      "$.cases[0].result.costs.T_setup_seconds",
+      "$.cases[0].result.costs.T_online_seconds",
+      "$.cases[0].result.costs.T_verify_seconds",
+      "$.cases[0].result.costs.T_total_seconds",
+      "$.cases[1].result.window.elapsed_seconds",
+      "$.cases[1].result.dyadic.elapsed_seconds",
+      "$.cases[1].result.costs.T_build_seconds",
+      "$.cases[1].result.costs.T_setup_seconds",
+      "$.cases[1].result.costs.T_online_seconds",
+      "$.cases[1].result.costs.T_verify_seconds",
+      "$.cases[1].result.costs.T_total_seconds",
+      "$.cases[2].result.window.elapsed_seconds",
+      "$.cases[2].result.dyadic.elapsed_seconds",
+      "$.cases[2].result.costs.T_build_seconds",
+      "$.cases[2].result.costs.T_setup_seconds",
+      "$.cases[2].result.costs.T_online_seconds",
+      "$.cases[2].result.costs.T_verify_seconds",
+      "$.cases[2].result.costs.T_total_seconds",
+      "$.cases[3].result.window.elapsed_seconds",
+      "$.cases[3].result.costs.T_build_seconds",
+      "$.cases[3].result.costs.T_setup_seconds",
+      "$.cases[3].result.costs.T_online_seconds",
+      "$.cases[3].result.costs.T_verify_seconds",
+      "$.cases[3].result.costs.T_total_seconds",
+      "$.cases[4].result.costs.T_build_seconds",
+      "$.cases[4].result.costs.T_setup_seconds",
+      "$.cases[4].result.costs.T_online_seconds",
+      "$.cases[4].result.costs.T_verify_seconds",
+      "$.cases[4].result.costs.T_total_seconds",
+      "$.cases[5].result.window.elapsed_seconds",
+      "$.cases[5].result.dyadic.elapsed_seconds",
+      "$.cases[5].result.costs.T_build_seconds",
+      "$.cases[5].result.costs.T_setup_seconds",
+      "$.cases[5].result.costs.T_online_seconds",
+      "$.cases[5].result.costs.T_verify_seconds",
+      "$.cases[5].result.costs.T_total_seconds"
+    ],
+    "rule": "All fields and list lengths must match; only recorded timing, date, Python and platform metadata are ignored."
+  },
+  "input_boundary": {
+    "solver_signature": "(N: 'int', *, exponent: 'int' = 2, width: 'int | None' = None, max_terms: 'int' = 4194305, batch_size: 'int' = 1024, exact_limit: 'int' = 20000, progress: 'Progress | None' = None) -> 'dict'",
+    "observed_calls": [
+      {
+        "input_bits": 9,
+        "resource_options": {}
+      },
+      {
+        "input_bits": 20,
+        "resource_options": {
+          "exact_limit": 0
+        }
+      },
+      {
+        "input_bits": 20,
+        "resource_options": {}
+      },
+      {
+        "input_bits": 2048,
+        "resource_options": {
+          "width": 0
+        }
+      },
+      {
+        "input_bits": 2048,
+        "resource_options": {}
+      },
+      {
+        "input_bits": 2048,
+        "resource_options": {
+          "max_terms": 4194305
+        }
+      }
+    ],
+    "factor_arguments_supplied": false,
+    "solver_imports": [
+      "__future__",
+      "argparse",
+      "json",
+      "math",
+      "pathlib",
+      "sys",
+      "time",
+      "typing"
+    ],
+    "scope": "Source/API review plus instrumentation of all six example calls; not a formal information-flow proof."
+  },
+  "fixture_checks": {
+    "synthetic": true,
+    "modulus_bits": 2048,
+    "proth_certificates": [
+      {
+        "k": 787423,
+        "exponent": 1004,
+        "witness": 3,
+        "bits": 1024,
+        "proth_parameters_valid": true,
+        "witness_residue_is_minus_one": true
+      },
+      {
+        "k": 789223,
+        "exponent": 1004,
+        "witness": 3,
+        "bits": 1024,
+        "proth_parameters_valid": true,
+        "witness_residue_is_minus_one": true
+      }
+    ],
+    "input_files_match_constructed_values": true,
+    "B_minus_q": "154209161603311022545453075654724100238775201914281247832352280758569959793809324301572232844882118258872079834303044207642579075979368293844323549461792724505579634971730737729691676913378466094095897975423114856064026735472510930954629607831104585571369218087382320379075539099492063027495240426706895264",
+    "q_le_B_lt_2q": true,
+    "B_minus_q_gt_quadratic_width": true,
+    "near_square_factors_prime_certified": false
+  },
+  "full_window_counts": {
+    "full_window_evaluations_in_replay": 1,
+    "width": 4194304,
+    "required_terms": 4194305,
+    "modular_multiplications": 4194305,
+    "gcd_calls": 4097,
+    "complete": true,
+    "product_gcd": 1,
+    "dyadic_terms": 1023,
+    "dyadic_evaluated": 13,
+    "dyadic_skipped": 1010
+  },
+  "timings": {
+    "historical_full_window_total_seconds": 22.405889609999576,
+    "fresh_full_window_total_seconds": 22.59309673700045,
+    "fresh_six_case_replay_seconds": 22.611506050998287,
+    "fresh_verification_elapsed_seconds": 22.82119030100148,
+    "interpretation": "Independent wall-clock measurements; no speedup or comparative benchmark is claimed."
+  },
+  "fresh_results": {
+    "created_utc": "2026-12-07T04:25:37.793361+00:00",
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "full_window": true,
+    "fixture": {
+      "q_formula": "(787423 << 1004) + 1",
+      "p_formula": "(789223 << 1004) + 1",
+      "primality_certificate": "Both satisfy Proth's criterion with witness 3.",
+      "B_minus_q": "154209161603311022545453075654724100238775201914281247832352280758569959793809324301572232844882118258872079834303044207642579075979368293844323549461792724505579634971730737729691676913378466094095897975423114856064026735472510930954629607831104585571369218087382320379075539099492063027495240426706895264",
+      "small_factor": "134996883519429147626107471584955808908430889767617022363868841929879509716792092221113879526750668751104796821241352245204694000367311840184388544441630013885417106575286726963731501259872439546415429055575973031535952687017583035963852961770429425782086323904789921492570858229270471240904207980291076128769",
+      "large_factor": "135305477998298792614540617999085089429872574353388216042812642041730170819516073824391920659849589158245544087041607551490347898209591226628944900275781332839770422127201664816111628208498235835301514136021980770015479846926084120469556929436076445194025974363347293906999478608422066823245119503531474157569",
+      "inputs_are_synthetic": true
+    },
+    "cases": [
+      {
+        "label": "small_success",
+        "options": {},
+        "result": {
+          "status": "FACTORED",
+          "N": 437,
+          "bits": 9,
+          "B": 20,
+          "p": 23,
+          "q": 19,
+          "verified": true,
+          "method": "terminal_window",
+          "factor_primality": "not tested",
+          "window": {
+            "status": "FACTOR_FOUND",
+            "factor": 19,
+            "B": 20,
+            "width": 81,
+            "requested_low": 2,
+            "requested_high": 20,
+            "low": 2,
+            "high": 20,
+            "terms": 19,
+            "required_terms": 19,
+            "complete": true,
+            "residue": 57,
+            "product_gcd": 19,
+            "gcd_calls": 1,
+            "elapsed_seconds": 6.079000741010532e-06
+          },
+          "dyadic": null,
+          "plan": {
+            "width": 81,
+            "max_terms": 4194305,
+            "exact_index_limit": 20000,
+            "nontrivial_dyadic_terms": 4,
+            "first_selector": "binom(B,B/2)",
+            "first_selector_within_limit": true,
+            "balanced_theorem": "If N=p*q with prime q<=p<4*q, gcd(N,A(B))=q."
+          },
+          "costs": {
+            "T_build_seconds": 0.0,
+            "T_setup_seconds": 6.769998435629532e-06,
+            "T_online_seconds": 9.774998034117743e-06,
+            "T_verify_seconds": 3.254997864132747e-06,
+            "T_total_seconds": 2.0570998458424583e-05,
+            "S_index_bytes": 0,
+            "S_peak_bytes": null,
+            "S_peak_note": "not measured; no precomputed index is used",
+            "window_modular_multiplications": 19
+          }
+        }
+      },
+      {
+        "label": "documented_window_miss",
+        "options": {
+          "exact_limit": 0
+        },
+        "result": {
+          "status": "UNRESOLVED",
+          "N": 657263,
+          "bits": 20,
+          "B": 810,
+          "p": null,
+          "q": null,
+          "verified": false,
+          "method": null,
+          "factor_primality": "not tested",
+          "window": {
+            "status": "WINDOW_EXHAUSTED",
+            "factor": null,
+            "B": 810,
+            "width": 400,
+            "requested_low": 410,
+            "requested_high": 810,
+            "low": 410,
+            "high": 810,
+            "terms": 401,
+            "required_terms": 401,
+            "complete": true,
+            "residue": 269751,
+            "product_gcd": 1,
+            "gcd_calls": 1,
+            "elapsed_seconds": 3.7445999623741955e-05
+          },
+          "dyadic": {
+            "factor": null,
+            "complete": false,
+            "first_selector_evaluated": false,
+            "first_index": 810,
+            "total_indices": 9,
+            "evaluated": 0,
+            "skipped": 9,
+            "odd_correction_checks": 4,
+            "odd_correction_factor": null,
+            "product_residue": 1,
+            "product_gcd": 1,
+            "rows": [],
+            "elapsed_seconds": 3.3760006772354245e-06
+          },
+          "plan": {
+            "width": 400,
+            "max_terms": 4194305,
+            "exact_index_limit": 0,
+            "nontrivial_dyadic_terms": 9,
+            "first_selector": "binom(B,B/2)",
+            "first_selector_within_limit": false,
+            "balanced_theorem": "If N=p*q with prime q<=p<4*q, gcd(N,A(B))=q."
+          },
+          "costs": {
+            "T_build_seconds": 0.0,
+            "T_setup_seconds": 3.1249983294401318e-06,
+            "T_online_seconds": 4.865300070377998e-05,
+            "T_verify_seconds": 5.999754648655653e-08,
+            "T_total_seconds": 5.224900087341666e-05,
+            "S_index_bytes": 0,
+            "S_peak_bytes": null,
+            "S_peak_note": "not measured; no precomputed index is used",
+            "window_modular_multiplications": 401
+          },
+          "reason": "No proper divisor found by these bounded evaluations. Any skipped binomial expressions remain unevaluated. This result does not certify primality or security."
+        }
+      },
+      {
+        "label": "small_exact_selector_recovery",
+        "options": {},
+        "result": {
+          "status": "FACTORED",
+          "N": 657263,
+          "bits": 20,
+          "B": 810,
+          "p": 1607,
+          "q": 409,
+          "verified": true,
+          "method": "dyadic_selector_or_odd_correction",
+          "factor_primality": "not tested",
+          "window": {
+            "status": "WINDOW_EXHAUSTED",
+            "factor": null,
+            "B": 810,
+            "width": 400,
+            "requested_low": 410,
+            "requested_high": 810,
+            "low": 410,
+            "high": 810,
+            "terms": 401,
+            "required_terms": 401,
+            "complete": true,
+            "residue": 269751,
+            "product_gcd": 1,
+            "gcd_calls": 1,
+            "elapsed_seconds": 3.7306999729480594e-05
+          },
+          "dyadic": {
+            "factor": 409,
+            "complete": true,
+            "first_selector_evaluated": true,
+            "first_index": 810,
+            "total_indices": 9,
+            "evaluated": 9,
+            "skipped": 0,
+            "odd_correction_checks": 4,
+            "odd_correction_factor": null,
+            "product_residue": 576690,
+            "product_gcd": 409,
+            "rows": [
+              {
+                "j": 0,
+                "n": 810,
+                "A_bits": 805,
+                "gcd": 409
+              },
+              {
+                "j": 1,
+                "n": 405,
+                "A_bits": 409,
+                "gcd": 1
+              },
+              {
+                "j": 2,
+                "n": 202,
+                "A_bits": 198,
+                "gcd": 1
+              },
+              {
+                "j": 3,
+                "n": 101,
+                "A_bits": 104,
+                "gcd": 1
+              },
+              {
+                "j": 4,
+                "n": 50,
+                "A_bits": 47,
+                "gcd": 1
+              },
+              {
+                "j": 5,
+                "n": 25,
+                "A_bits": 27,
+                "gcd": 1
+              },
+              {
+                "j": 6,
+                "n": 12,
+                "A_bits": 10,
+                "gcd": 1
+              },
+              {
+                "j": 7,
+                "n": 6,
+                "A_bits": 5,
+                "gcd": 1
+              },
+              {
+                "j": 8,
+                "n": 3,
+                "A_bits": 3,
+                "gcd": 1
+              }
+            ],
+            "elapsed_seconds": 4.887400064035319e-05
+          },
+          "plan": {
+            "width": 400,
+            "max_terms": 4194305,
+            "exact_index_limit": 20000,
+            "nontrivial_dyadic_terms": 9,
+            "first_selector": "binom(B,B/2)",
+            "first_selector_within_limit": true,
+            "balanced_theorem": "If N=p*q with prime q<=p<4*q, gcd(N,A(B))=q."
+          },
+          "costs": {
+            "T_build_seconds": 0.0,
+            "T_setup_seconds": 2.073000359814614e-06,
+            "T_online_seconds": 8.91839990799781e-05,
+            "T_verify_seconds": 1.5529985830653459e-06,
+            "T_total_seconds": 9.307000073022209e-05,
+            "S_index_bytes": 0,
+            "S_peak_bytes": null,
+            "S_peak_note": "not measured; no precomputed index is used",
+            "window_modular_multiplications": 401
+          }
+        }
+      },
+      {
+        "label": "2048_integer_split_not_prime_certified",
+        "options": {
+          "width": 0
+        },
+        "result": {
+          "status": "FACTORED",
+          "N": "18178315915112441606652118137376847977749807751714959768073319302982618515613188627423425793981638823324903853018567635965442252022151143115987085717377159255354868519106810301609486234594179310072782421591038007155695622986473612841033928065392845889702175791770421586624261438991849517341748224507210841856616120472147137383954089874679277760941992113553748129489055926846900260815011816107645890453322236221703618731248974836625441829612925688705622199362146440698561877924432823799307528525137151810053429057874409894977825510475950378417972237716540212733327733234950547332833382030724732273381236645093695291395",
+          "bits": 2048,
+          "B": "134826985114673693079697889309176855021348273420672992955072560868299506854125722349531357991805652015840085409903545018244092326610812466869635572979605593283325920068649113957226664700934570589589812214063754326628613011756847161105434832905620427872512883013439723679960434453859787228626517247218168102913",
+          "p": "134826985114673693079697889309176855021348273420672992955072560868299506854125722349531357991805652015840085409903545018244092326610812466869635572979605593283325920068649113957226664700934570589589812214063754326628613011756847161105434832905620427872512883013439723679960434453859787228626517247218168102915",
+          "q": "134826985114673693079697889309176855021348273420672992955072560868299506854125722349531357991805652015840085409903545018244092326610812466869635572979605593283325920068649113957226664700934570589589812214063754326628613011756847161105434832905620427872512883013439723679960434453859787228626517247218168102913",
+          "verified": true,
+          "method": "terminal_window",
+          "factor_primality": "not tested",
+          "window": {
+            "status": "FACTOR_FOUND",
+            "factor": "134826985114673693079697889309176855021348273420672992955072560868299506854125722349531357991805652015840085409903545018244092326610812466869635572979605593283325920068649113957226664700934570589589812214063754326628613011756847161105434832905620427872512883013439723679960434453859787228626517247218168102913",
+            "B": "134826985114673693079697889309176855021348273420672992955072560868299506854125722349531357991805652015840085409903545018244092326610812466869635572979605593283325920068649113957226664700934570589589812214063754326628613011756847161105434832905620427872512883013439723679960434453859787228626517247218168102913",
+            "width": 0,
+            "requested_low": "134826985114673693079697889309176855021348273420672992955072560868299506854125722349531357991805652015840085409903545018244092326610812466869635572979605593283325920068649113957226664700934570589589812214063754326628613011756847161105434832905620427872512883013439723679960434453859787228626517247218168102913",
+            "requested_high": "134826985114673693079697889309176855021348273420672992955072560868299506854125722349531357991805652015840085409903545018244092326610812466869635572979605593283325920068649113957226664700934570589589812214063754326628613011756847161105434832905620427872512883013439723679960434453859787228626517247218168102913",
+            "low": "134826985114673693079697889309176855021348273420672992955072560868299506854125722349531357991805652015840085409903545018244092326610812466869635572979605593283325920068649113957226664700934570589589812214063754326628613011756847161105434832905620427872512883013439723679960434453859787228626517247218168102913",
+            "high": "134826985114673693079697889309176855021348273420672992955072560868299506854125722349531357991805652015840085409903545018244092326610812466869635572979605593283325920068649113957226664700934570589589812214063754326628613011756847161105434832905620427872512883013439723679960434453859787228626517247218168102913",
+            "terms": 1,
+            "required_terms": 1,
+            "complete": true,
+            "residue": "134826985114673693079697889309176855021348273420672992955072560868299506854125722349531357991805652015840085409903545018244092326610812466869635572979605593283325920068649113957226664700934570589589812214063754326628613011756847161105434832905620427872512883013439723679960434453859787228626517247218168102913",
+            "product_gcd": "134826985114673693079697889309176855021348273420672992955072560868299506854125722349531357991805652015840085409903545018244092326610812466869635572979605593283325920068649113957226664700934570589589812214063754326628613011756847161105434832905620427872512883013439723679960434453859787228626517247218168102913",
+            "gcd_calls": 1,
+            "elapsed_seconds": 7.301001460291445e-06
+          },
+          "dyadic": null,
+          "plan": {
+            "width": 0,
+            "max_terms": 4194305,
+            "exact_index_limit": 20000,
+            "nontrivial_dyadic_terms": 1023,
+            "first_selector": "B*binom(B-1,(B-1)/2)",
+            "first_selector_within_limit": false,
+            "balanced_theorem": "If N=p*q with prime q<=p<4*q, gcd(N,A(B))=q."
+          },
+          "costs": {
+            "T_build_seconds": 0.0,
+            "T_setup_seconds": 6.179998308653012e-06,
+            "T_online_seconds": 9.724000847199932e-06,
+            "T_verify_seconds": 3.8049984141252935e-06,
+            "T_total_seconds": 1.993000114453025e-05,
+            "S_index_bytes": 0,
+            "S_peak_bytes": null,
+            "S_peak_note": "not measured; no precomputed index is used",
+            "window_modular_multiplications": 1
+          }
+        }
+      },
+      {
+        "label": "2048_prime_square",
+        "options": {},
+        "result": {
+          "status": "FACTORED",
+          "N": "18224158559958321007549355577544756974174838761598546741623015578077167356882686887378421991370288679085889793798440956175472175423711201530914537543599460207356204277751213194234003273227087125957257984835314448968300229061580774922189369190839693354653758198223624597705952187427742420423162653456687960801810397880327425662564395044263246334978353452550625804029288259607765956620376013142151526567983101563819467222561516438972123770580660274751906071926634407294545760656345591389731407645092856641725695474081984778177415171521975188714028222711787242277932232907108561554532494789169324045600065979147469455361",
+          "bits": 2048,
+          "B": "134996883519429147626107471584955808908430889767617022363868841929879509716792092221113879526750668751104796821241352245204694000367311840184388544441630013885417106575286726963731501259872439546415429055575973031535952687017583035963852961770429425782086323904789921492570858229270471240904207980291076128769",
+          "p": "134996883519429147626107471584955808908430889767617022363868841929879509716792092221113879526750668751104796821241352245204694000367311840184388544441630013885417106575286726963731501259872439546415429055575973031535952687017583035963852961770429425782086323904789921492570858229270471240904207980291076128769",
+          "q": "134996883519429147626107471584955808908430889767617022363868841929879509716792092221113879526750668751104796821241352245204694000367311840184388544441630013885417106575286726963731501259872439546415429055575973031535952687017583035963852961770429425782086323904789921492570858229270471240904207980291076128769",
+          "verified": true,
+          "method": "perfect_square",
+          "factor_primality": "not tested",
+          "window": null,
+          "dyadic": null,
+          "plan": {
+            "width": 4194304,
+            "max_terms": 4194305,
+            "exact_index_limit": 20000,
+            "nontrivial_dyadic_terms": 1023,
+            "first_selector": "B*binom(B-1,(B-1)/2)",
+            "first_selector_within_limit": false,
+            "balanced_theorem": "If N=p*q with prime q<=p<4*q, gcd(N,A(B))=q."
+          },
+          "costs": {
+            "T_build_seconds": 0.0,
+            "T_setup_seconds": 4.737001290777698e-06,
+            "T_online_seconds": 1.2019991117995232e-06,
+            "T_verify_seconds": 3.434997779550031e-06,
+            "T_total_seconds": 9.614002919988707e-06,
+            "S_index_bytes": 0,
+            "S_peak_bytes": null,
+            "S_peak_note": "not measured; no precomputed index is used",
+            "window_modular_multiplications": 0
+          }
+        }
+      },
+      {
+        "label": "2048_certified_semiprime_full_window",
+        "options": {
+          "max_terms": 4194305
+        },
+        "result": {
+          "status": "UNRESOLVED",
+          "N": "18265817852877025411425783926779641607406932197745163470033185750958247667265275199374999637164819089833803687130026639754839110242433387906922916988419435021875517490217641256088459144965414247246226003768852796220213038837661541416005197360125466627771735149311924690890772435169261192870451712547192096862660812107235014587102907276736543308710294049425506796592367767003181375784442151745745614833977641193806001025514155992996811103293044885288074727845337579424565370925979455216374520471989450658882367910057706621638876968386059557439542102125640335303780503323649827877857481417459097058387922752950040002561",
+          "bits": 2048,
+          "B": "135151092681032458648652924660610533008669664969531303611701194210638079676585901545415451759595550869363668901075655289412336579443291208478232867991091806609922686210258457701461192936785818012509524953551396146392016713753055546894807591378260530367657693122877303812949933768369963303931703220717783024033",
+          "p": null,
+          "q": null,
+          "verified": false,
+          "method": null,
+          "factor_primality": "not tested",
+          "window": {
+            "status": "WINDOW_EXHAUSTED",
+            "factor": null,
+            "B": "135151092681032458648652924660610533008669664969531303611701194210638079676585901545415451759595550869363668901075655289412336579443291208478232867991091806609922686210258457701461192936785818012509524953551396146392016713753055546894807591378260530367657693122877303812949933768369963303931703220717783024033",
+            "width": 4194304,
+            "requested_low": "135151092681032458648652924660610533008669664969531303611701194210638079676585901545415451759595550869363668901075655289412336579443291208478232867991091806609922686210258457701461192936785818012509524953551396146392016713753055546894807591378260530367657693122877303812949933768369963303931703220717778829729",
+            "requested_high": "135151092681032458648652924660610533008669664969531303611701194210638079676585901545415451759595550869363668901075655289412336579443291208478232867991091806609922686210258457701461192936785818012509524953551396146392016713753055546894807591378260530367657693122877303812949933768369963303931703220717783024033",
+            "low": "135151092681032458648652924660610533008669664969531303611701194210638079676585901545415451759595550869363668901075655289412336579443291208478232867991091806609922686210258457701461192936785818012509524953551396146392016713753055546894807591378260530367657693122877303812949933768369963303931703220717778829729",
+            "high": "135151092681032458648652924660610533008669664969531303611701194210638079676585901545415451759595550869363668901075655289412336579443291208478232867991091806609922686210258457701461192936785818012509524953551396146392016713753055546894807591378260530367657693122877303812949933768369963303931703220717783024033",
+            "terms": 4194305,
+            "required_terms": 4194305,
+            "complete": true,
+            "residue": "6122422812900240773920112185701791861834570477421647053544475939495130481240763641717214986045296694784005921745709232589476426417169118529431114039025590848572706286169918425301726208271730258175135559929910893904715795547584539237479400297646917558600002141780637436611099732506044152230615795587066152048939061525050249868452410286615952307113147711402760556987139173303588838402478111650221148174219400882526349560668929381382675132144003382946282614086676239624572701277001596438858607389736318232830090142030200089784562215934506499482834661513899891318024573396161464906187057349745930999640090751132669087702",
+            "product_gcd": 1,
+            "gcd_calls": 4097,
+            "elapsed_seconds": 22.58499387700067
+          },
+          "dyadic": {
+            "factor": null,
+            "complete": false,
+            "first_selector_evaluated": false,
+            "first_index": "135151092681032458648652924660610533008669664969531303611701194210638079676585901545415451759595550869363668901075655289412336579443291208478232867991091806609922686210258457701461192936785818012509524953551396146392016713753055546894807591378260530367657693122877303812949933768369963303931703220717783024033",
+            "total_indices": 1023,
+            "evaluated": 13,
+            "skipped": 1010,
+            "odd_correction_checks": 485,
+            "odd_correction_factor": null,
+            "product_residue": "10322325567984925696237142829311559706521216770604174094542713495074997330507397183179478597707623366740890897500952089793303543221077434521277886553129965288106316413186743192953580009490194807315960177428507142020883231129774478896185321547392416059114851065440679078835082051347623222194423689682533204790845326378844727610564372696413125305630750544865832608377345462757811606928432265681267593995353891503316116602395354127008407687971888582559987405791661823375374661983395744110860823314209004399791341389408808700595824929655117649920012443954899597001171442859554427482226532719260900564830668056564734623495",
+            "product_gcd": 1,
+            "rows": [
+              {
+                "j": 1010,
+                "n": 12317,
+                "A_bits": 12323,
+                "gcd": 1
+              },
+              {
+                "j": 1011,
+                "n": 6158,
+                "A_bits": 6152,
+                "gcd": 1
+              },
+              {
+                "j": 1012,
+                "n": 3079,
+                "A_bits": 3084,
+                "gcd": 1
+              },
+              {
+                "j": 1013,
+                "n": 1539,
+                "A_bits": 1543,
+                "gcd": 1
+              },
+              {
+                "j": 1014,
+                "n": 769,
+                "A_bits": 773,
+                "gcd": 1
+              },
+              {
+                "j": 1015,
+                "n": 384,
+                "A_bits": 380,
+                "gcd": 1
+              },
+              {
+                "j": 1016,
+                "n": 192,
+                "A_bits": 188,
+                "gcd": 1
+              },
+              {
+                "j": 1017,
+                "n": 96,
+                "A_bits": 93,
+                "gcd": 1
+              },
+              {
+                "j": 1018,
+                "n": 48,
+                "A_bits": 45,
+                "gcd": 1
+              },
+              {
+                "j": 1019,
+                "n": 24,
+                "A_bits": 22,
+                "gcd": 1
+              },
+              {
+                "j": 1020,
+                "n": 12,
+                "A_bits": 10,
+                "gcd": 1
+              },
+              {
+                "j": 1021,
+                "n": 6,
+                "A_bits": 5,
+                "gcd": 1
+              },
+              {
+                "j": 1022,
+                "n": 3,
+                "A_bits": 3,
+                "gcd": 1
+              }
+            ],
+            "elapsed_seconds": 0.006963347997952951
+          },
+          "plan": {
+            "width": 4194304,
+            "max_terms": 4194305,
+            "exact_index_limit": 20000,
+            "nontrivial_dyadic_terms": 1023,
+            "first_selector": "B*binom(B-1,(B-1)/2)",
+            "first_selector_within_limit": false,
+            "balanced_theorem": "If N=p*q with prime q<=p<4*q, gcd(N,A(B))=q."
+          },
+          "costs": {
+            "T_build_seconds": 0.0,
+            "T_setup_seconds": 4.907000402454287e-06,
+            "T_online_seconds": 22.593091288999858,
+            "T_verify_seconds": 2.1099913283251226e-07,
+            "T_total_seconds": 22.59309673700045,
+            "S_index_bytes": 0,
+            "S_peak_bytes": null,
+            "S_peak_note": "not measured; no precomputed index is used",
+            "window_modular_multiplications": 4194305
+          },
+          "reason": "No proper divisor found by these bounded evaluations. Any skipped binomial expressions remain unevaluated. This result does not certify primality or security."
+        }
+      }
+    ],
+    "scope": "Exact correctness and one full-width timing; not a random-input success-rate study."
+  },
+  "scope": "Exactly the preserved 20 tests and six example cases, including one full synthetic 2048-bit window. No other targets, factor hints, random-input study, or general fast-factoring claim."
+}

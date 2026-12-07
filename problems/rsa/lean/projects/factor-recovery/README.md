@@ -4,7 +4,9 @@
 **Paper date: December 6, 2026**
 **Toolchain: Lean 4.19.0 / Mathlib v4.19.0**
 
-This standalone companion contains **36 proved theorems and 3 definitions**. The
+This standalone companion contains **54 proved theorems and 4 definitions**:
+the original 36 theorems and 3 definitions, plus 18 implementation-contract
+theorems and one streaming-product definition. The
 [paper](../../../papers/factor-recovery/) gives the broader modular-sequence
 framework. These formal results certify arithmetic correctness; they do not
 supply a fast evaluator of the displayed factorial or binomial expressions.
@@ -28,9 +30,31 @@ an individual theorem explicitly assumes strict inequalities.
 | Counterexamples and controls | Seven `*_witness` declarations | Nonmonotonicity at 39, the odd correction at 9, the higher-prime-power case at 159, unrelated-CRT reduction at 437, filter intersection at 69, terminal failure at 657263, and terminal success at 677713. |
 
 The remaining declarations prove the supporting inequalities, divisibility, and
-interval membership statements. Every public declaration is named in
-`Audit.lean`; the [verification receipt](../../../artifacts/factor-recovery/lean/verification.json)
+interval membership statements. Every public declaration in the original module is named in
+`Audit.lean`; the original [verification receipt](../../../artifacts/factor-recovery/lean/verification.json)
 contains the complete inventory and source hashes.
+
+## Implementation contracts
+
+`Implementation.lean` imports the unchanged original module. Its 19 public
+declarations are listed in `ImplementationAudit.lean` and recorded in the
+[implementation receipt](../../../artifacts/factor-recovery/implementation/lean/verification.json).
+
+| Contract | Formal scope |
+| --- | --- |
+| Modular streaming | A list fold of modular multiplications equals its exact product modulo N; its gcd agrees with the unreduced product and does not depend on reversing the list. |
+| Prefix budgets | The selected prefix has length at most both the budget and the source list; a covered prefix is the entire list. |
+| Verified split | A proper divisor, including a proper gcd, gives a nontrivial quotient and an exact multiplication identity. |
+| Saturated batches | A product of positive terms smaller than N whose gcd with N is N contains an individual proper gcd probe. |
+| Near-square control | The square root of q(q+2) is q; the width-zero terminal selector returns q for every integer q at least 2. No primality hypothesis is used. |
+| Balanced gap cutoff | If q and p are ordered primes, p < 4q, and (w+1)^2 < q, the terminal window succeeds exactly when p-q <= 2w+2. At w=2048^2 the cutoff is 8,388,610. |
+| Concrete contracts | The inclusive quadratic-window term count and a saturated composite example are checked. |
+
+These are arithmetic contracts supporting the Python implementation. They are
+not a formal operational-semantics or complexity proof of the Python source.
+Both modules and both complete declaration audits passed Lean 4.19.0 with
+warnings treated as errors. The union of observed axioms is limited to
+`propext`, `Classical.choice`, and `Quot.sound`.
 
 ## What remains a paper proof
 
@@ -57,15 +81,15 @@ lake exe cache get
 ./check.sh
 ```
 
-`check.sh` builds the project, checks the source with warnings treated as errors,
-and audits every public declaration. The recorded validation compiled the
-source and the audit against an existing Mathlib v4.19.0 cache. A fresh Lake
+`check.sh` builds both modules, checks the sources with warnings treated as errors,
+and audits all 58 public declarations. The recorded validation compiled the
+sources and audits against an existing Mathlib v4.19.0 cache. A fresh Lake
 dependency build was not performed for this receipt.
 
 ## Verification
 
-The [build log](../../../artifacts/factor-recovery/lean/build.log) and
-[axiom audit](../../../artifacts/factor-recovery/lean/axioms.log) record successful
-Lean checks. The source has no `sorry`, `admit`, custom axiom declarations, or
+The original [build log](../../../artifacts/factor-recovery/lean/build.log) and
+[axiom audit](../../../artifacts/factor-recovery/lean/axioms.log) record the first module's successful
+Lean checks. The combined implementation receipt linked above covers the updated project and both modules. The sources have no `sorry`, `admit`, custom axiom declarations, or
 `native_decide`. The dependency audit reports only the standard Lean foundations
 `propext`, `Classical.choice`, and `Quot.sound`.

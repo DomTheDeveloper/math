@@ -1,6 +1,6 @@
 name = "factor-recovery"
-version = "1.0.0"
-defaultTargets = ["FactorRecovery"]
+version = "1.1.0"
+defaultTargets = ["FactorRecovery", "Implementation"]
 
 [[require]]
 name = "mathlib"
@@ -9,3 +9,6 @@ rev = "v4.19.0"
 
 [[lean_lib]]
 name = "FactorRecovery"
+
+[[lean_lib]]
+name = "Implementation"

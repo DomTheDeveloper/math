@@ -15,9 +15,9 @@ INTRO = r"""
 
 This is the edited mathematical edition of the material recovered for the conversation titled **Prove Factor Recovery**. The complete saved framework, original programs, numerical records, and checksums accompany the edition. The available conversation summary supplies the request sequence; a complete message-by-message transcript was not recovered. This is a documented research publication, not a verbatim chat export.
 
-The original framework is preserved byte for byte with its December 6, 2026 date. This edition adds the general-modulus observation, upper-half proof, explicit treatment of the RSA-2048 and optimality requests, three exact figures, a fresh numerical replay, and a separately scoped Lean companion. These additions do not establish a general polynomial-time factorization algorithm. Classical valuation and carry results are attributed to their sources [1, 2]; no historical-priority claim is made.
+The original framework is preserved byte for byte with its December 6, 2026 date. This edition adds the general-modulus observation, upper-half proof, explicit treatment of the RSA-2048 and optimality requests, exact figures, a fresh numerical replay, and a separately scoped Lean companion. The implementation extension adds an executable bounded solver, its exact 2048-bit window boundary, certified synthetic controls, and separately preserved timing and regression records. These additions do not establish a general polynomial-time factorization algorithm. Classical valuation and carry results are attributed to their sources [1, 2]; no historical-priority claim is made.
 
-**Abstract.** A product determines its prime factors, but an exact expression for those factors need not be inexpensive to evaluate. We develop the proposed modular-sequence construction from its low-digit lifts through factorial and binomial selectors. The raw congruence relation has an exact candidate count; a dyadic product of logarithmically many indexed expressions preserves the smaller prime; and, for factors satisfying \(p<4q\), the first expression alone suffices. Evaluation of a promised binomial-gcd function is polynomial-time equivalent to semiprime factoring. A short terminal product is polynomial-time on explicit families, with an exact success criterion and an infinite counterfamily against any fixed polynomial-width terminal window. Exhaustive checks on 15,658 semiprimes and five deliberately close-factor examples are reproduced. The missing operation is efficient, factor-independent evaluation or extraction.
+**Abstract.** A product determines its prime factors, but an exact expression for those factors need not be inexpensive to evaluate. We develop the proposed modular-sequence construction from its low-digit lifts through factorial and binomial selectors. The raw congruence relation has an exact candidate count; a dyadic product of logarithmically many indexed expressions preserves the smaller prime; and, for factors satisfying \(p<4q\), the first expression alone suffices. Evaluation of a promised binomial-gcd function is polynomial-time equivalent to semiprime factoring. A short terminal product is polynomial-time on explicit families, with an exact success criterion and an infinite counterfamily against any fixed polynomial-width terminal window. Exhaustive checks on 15,658 semiprimes and five deliberately close-factor examples are reproduced. A bounded Python implementation accepts arbitrary 2048-bit integers, verifies returned splits, and completes a 4,194,305-term window on a certified synthetic semiprime without recovering a factor. Its arithmetic contracts, budgets, and unevaluated selectors are explicit. The missing operation is efficient, factor-independent evaluation or extraction.
 
 """
 
@@ -58,6 +58,8 @@ REFS = r"""
 4. A. Menezes, P. van Oorschot, and S. Vanstone, *Handbook of Applied Cryptography*, Chapter 3, CRC Press, 1996. <https://cacr.uwaterloo.ca/hac/about/chap3.pdf>. Definitions of polynomial reductions, factoring, and RSA inversion.
 5. P. W. Shor, “Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer,” *SIAM Journal on Computing*, 26(5), 1484–1509, 1997. <https://arxiv.org/abs/quant-ph/9508027>. DOI: <https://doi.org/10.1137/S0097539795293172>.
 6. M. Agrawal, N. Kayal, and N. Saxena, “PRIMES is in P,” *Annals of Mathematics*, 160(2), 781–793, 2004. <https://annals.math.princeton.edu/2004/160-2/p12>.
+7. Python Software Foundation, *Python 3.10 Library Reference: Mathematical Functions*. <https://docs.python.org/3.10/library/math.html>. Definitions of exact integer square roots, gcds, and binomial coefficients used by the implementation.
+8. Python Software Foundation, *Python 3.10 Library Reference: Built-in Functions*. <https://docs.python.org/3.10/library/functions.html#pow>. Modular exponentiation and inverses under the stated coprimality condition.
 
 The application proofs, restrictions, and experiments are supplied in this edition and its preserved record. References support the stated classical background; they do not validate a new general factoring or security claim.
 """
@@ -73,7 +75,10 @@ def main():
         r"The input promise is that \(N\) is a semiprime and \(m\) lies in the displayed range. Both inputs are binary encoded. On this promise, a uniform polynomial-time evaluator of \(D\) gives")
     body = body.replace("### Infinite counterfamily",
         "![Equal-width terminal products with different outcomes. The failure misses both neighboring multiples of 409; the success includes 818. Both intervals contain 401 integers.](figures/terminal-windows.pdf){width=98%}\n\n### Infinite counterfamily")
-    body = body.replace("## 10. Paths forward", (HERE / "additions.md").read_text() + "\n## 12. Paths forward")
+    body = body.replace("## 10. Paths forward", (HERE / "additions.md").read_text()
+        + "\n" + (HERE / "implementation.md").read_text() + "\n## 13. Paths forward")
+    body = body.replace("The accompanying Lean 4.19.0 project contains **36 proved theorems and 3 definitions**",
+        "The original Lean 4.19.0 arithmetic module contains **36 proved theorems and 3 definitions**")
     body = INTRO + body + REFS
     body = re.sub(r"\{\\rm\s+([^{}]+)\}", lambda match: r"{\mathrm{" + match.group(1) + "}}", body)
     body = "\n".join(line[1:] if line.startswith("##") else line for line in body.splitlines())
@@ -83,7 +88,7 @@ def main():
     for fmt, target, template in [("latex", "paper.tex", "paper-template.tex"), ("html5", "index.html", "web-template.html")]:
         content = metadata + body
         if fmt == "html5":
-            content = content.replace("figures/residue-counts.pdf", "figures/residue-counts.svg").replace("figures/base-five-lifts.pdf", "figures/base-five-lifts.svg").replace("figures/terminal-windows.pdf", "figures/terminal-windows.svg")
+            content = content.replace("figures/residue-counts.pdf", "figures/residue-counts.svg").replace("figures/base-five-lifts.pdf", "figures/base-five-lifts.svg").replace("figures/terminal-windows.pdf", "figures/terminal-windows.svg").replace("figures/2048-selector-budget.pdf", "figures/2048-selector-budget.svg")
         subprocess.run(["pandoc", "--from=markdown+tex_math_single_backslash", "--to="+fmt, "--standalone", "--template="+str(HERE/template), "--mathml" if fmt=="html5" else "--wrap=none", "--output", str(PAPER/target)], input=content, text=True, check=True, cwd=PAPER)
     print("Wrote paper.md, paper.tex, and the complete index.html.")
 
