@@ -2,17 +2,26 @@
   "title": "Locating the Sawtooth: Universal Selectors from N",
   "author": "Dom the Developer",
   "manuscript_date": "2026-12-06",
-  "pdf_pages": 5,
-  "compiler": "Tectonic",
+  "edition": "Expanded calculus and cost edition",
+  "built_utc": "2026-12-07T06:12:54.496352+00:00",
+  "pdf_pages": 10,
+  "compiler": "Tectonic 0.17.0",
   "compilation_exit_code": 0,
   "overfull_boxes": 0,
   "undefined_references": 0,
-  "visual_review": "All five pages reviewed in a contact sheet; mathematical layout and figure pages inspected at larger scale.",
+  "remaining_warnings": "Underfull paragraph boxes only; visually reviewed.",
+  "visual_review": "All ten PDF pages reviewed; all five figure groups inspected, with equation, table, and caption readability checked.",
   "new_analytic_results_lean_formalized": false,
   "proof_review_files": [
     "final-review.md",
-    "cost-final-review.md"
+    "cost-final-review.md",
+    "revision-math-audit.md"
   ],
-  "tex_sha256": "45e80839fa578073a1b5b07d4500b5d90869db743bafb41e2f249dc057a136ab",
-  "pdf_sha256": "a33dbed9de12ce0bc58d69348e0de46dd707456f4c13316f63cfbeefe226e5dd"
+  "toy_integral_input_cap": 4096,
+  "per_query_callback_budget_cap": 250000,
+  "rsa_2048_recovery_performed": false,
+  "polynomial_time_classical_algorithm_established": false,
+  "tex_sha256": "a22b22aa4a44bc9750402a7a1b5dfde6b0caf1422bfebb3978dbf638e88534ce",
+  "pdf_sha256": "4d8a5ca6951b4c5c4588d156cc52afed3324d38f3f923b4258b84bc59b3211a0",
+  "report_sha256": "d3524bcd9dc25d46718f11dceda3ad636f56624b0853597d230b36ba01c31c56"
 }

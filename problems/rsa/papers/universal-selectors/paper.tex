@@ -40,9 +40,12 @@ $\beta=4N^2\operatorname{bitlength}(N)$ have a proved decision gap,
 supporting binary search with logarithmically many queries and linearly
 many accuracy bits. A continuous triangular map permits selection
 at constant area accuracy. A balanced coordinate and explicit quadrature
-bound give an $N\,\mathrm{poly}(\log N)$ evaluator, still exponential in
-input length. Separate interval-certified toy computations verify selected
-inputs through $3599$. Negative, imaginary, and rotated coordinates are
+bound give a prescribed $\Theta(Nn^{3/2})$ sample count, where $n$ is
+binary input length, and a conservative $O(Nn^{11/2})$ bit-operation
+realization. These costs remain exponential in input length. Derivatives
+and cumulative integrals explain the distinction between a curve's local
+features and a certified divisor. Separate interval-certified toy computations
+verify selected inputs through $4087$. Negative, imaginary, and rotated coordinates are
 checked, including nonreal cancellation zeros of the holomorphic energy.
 These results separate exact specification, numerical precision, and cost;
 they establish no classical speed breakthrough or novelty claim.
@@ -102,6 +105,122 @@ compactness makes the contribution exponentially small, justifying the
 local rescaling. All sufficiently large finite $\beta$ therefore round
 this mean to $3$, a nondivisor. A universal construction must select a
 root or a first crossing.
+
+\section{Energy, Derivatives, and Integral Curves}
+\subsection{Exact Differential Identities}
+On $t>0$, the chain rule gives
+\begin{equation}
+ E_N'(t)=\pi\sin(2\pi t)
+       -\frac{\pi N}{t^2}\sin(2\pi N/t),
+ \label{eq:energy-first}
+\end{equation}
+and
+\begin{equation}
+ \begin{aligned}
+ E_N''(t)={}&2\pi^2\cos(2\pi t)
+       +\frac{2\pi N}{t^3}\sin(2\pi N/t)\\
+       &+\frac{2\pi^2N^2}{t^4}\cos(2\pi N/t).
+ \end{aligned}
+ \label{eq:energy-second}
+\end{equation}
+At any divisor $d$, both sine terms vanish and both cosine terms equal
+one. Therefore
+\begin{equation}
+ E_N(d)=E_N'(d)=0,\qquad
+ E_N''(d)=2\pi^2(1+N^2/d^4)>0.
+ \label{eq:divisor-curvature}
+\end{equation}
+Every divisor is an isolated strict local minimum of zero energy, and
+Taylor's theorem gives \eqref{eq:local}. This identifies a local shape
+once the divisor is known; it does not locate that shape globally.
+
+Stationarity alone gives a different condition. The two terms of
+\eqref{eq:energy-first} can cancel without both phases being integers.
+Even adding positive curvature is insufficient. For $N=45$ and $t=5/2$,
+\begin{equation}
+ \begin{aligned}
+ E_{45}(5/2)&=1,& E_{45}'(5/2)&=0,\\
+ E_{45}''(5/2)&=2\pi^2\left[1296/25-1\right]>0.
+ \end{aligned}
+ \label{eq:false-energy-minimum}
+\end{equation}
+Thus $5/2$ is a strict interior local minimum, although it is not an
+integer divisor. In comparison, $3$ and $5$ are zero-energy minima.
+A derivative root,
+Newton iteration, or a local-minimum test needs a separate energy or
+arithmetic certificate before it can be decoded as a factor.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{figures/energy-derivatives.pdf}
+ \caption{Energy and differential structure for $N=45$.
+ The curves evaluate \eqref{eq:energy}, \eqref{eq:energy-first}, and
+ \eqref{eq:energy-second}. Exact divisor locations have zero energy and
+ positive curvature; other stationary points need not be divisors.
+ The strict positive-energy local minimum at $t=5/2$ is an
+ exact counterexample to using stationarity and positive curvature alone.
+ The fourth panel compares $E_{45}(3+h)$ with its quadratic term
+ $26\pi^2h^2$. Sampled curves illustrate the formulas; they are not
+ interval certificates for unseen roots.}
+ \label{fig:derivatives}
+\end{figure*}
+
+\subsection{The Kernel and Its Cumulative Integral}
+For fixed $\beta>0$, define
+\begin{equation}
+ w_{N,\beta}(t)=e^{-\beta E_N(t)},\qquad
+ C_{N,\beta}(x)=\int_{3/2}^{x}w_{N,\beta}(t)\,dt.
+ \label{eq:cumulative}
+\end{equation}
+The fundamental theorem of calculus and the chain rule yield
+\begin{align}
+ C_{N,\beta}'(x)&=w_{N,\beta}(x)>0,\label{eq:integral-derivative}\\
+ w_{N,\beta}'(t)&=-\beta E_N'(t)w_{N,\beta}(t),\\
+ w_{N,\beta}''(t)&=
+ [\beta^2E_N'(t)^2-\beta E_N''(t)]w_{N,\beta}(t).
+ \label{eq:kernel-second}
+\end{align}
+The cumulative curve is strictly increasing, including in intervals
+without divisors. It does not have exact flat plateaus at finite
+$\beta$. At a divisor $d$, $w_{N,\beta}(d)=1$,
+$w_{N,\beta}'(d)=0$, and
+$w_{N,\beta}''(d)=-\beta E_N''(d)<0$.
+Thus divisors give unit-height kernel peaks and points of maximal
+possible slope of $C_{N,\beta}$. Nondivisor local minima of the energy
+also give kernel peaks, but below height one.
+
+The padded integer prefix used later is
+$J_N(k)=C_{N,\beta}(k+1/2)$, with the specified finite $\beta$.
+If it is extended to a real endpoint $x$, its derivative is
+$w_{N,\beta}(x+1/2)$, not $w_{N,\beta}(x)$.
+The finite-gap theorem supplies a threshold for these padded prefixes;
+strict monotonicity of $C_{N,\beta}$ alone supplies no divisor test.
+
+Equation~\eqref{eq:local} predicts the local width scale
+\begin{equation}
+ \sigma_d=
+ \frac1{\pi\sqrt{\beta}\sqrt{1+(N/d^2)^2}},
+ \label{eq:peak-width}
+\end{equation}
+for which the leading local kernel is
+$\exp[-((t-d)/\sigma_d)^2]$. Its integrated leading shape is an error
+function. The plotted local integral makes this rise visible after
+rescaling; finite quadrature and rounding require the separate bounds
+proved below. A coarse grid can miss a narrow peak while visually
+suggesting a flat cumulative curve.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{figures/integral-local-peak.pdf}
+ \caption{The $N=45$ kernel near divisor $3$, with $\beta=48{,}600$
+ and width $w=(26\pi^2\beta)^{-1/2}$. The horizontal coordinate is
+ $(t-3)/w$. The local cumulative integral is
+ $L(t)=C_{45,\beta}(t)-C_{45,\beta}(3-6w)$, so $L'(t)$ is the kernel.
+ The displayed integral and sampled curves illustrate the local rise;
+ certified decisions use finite integral enclosures and the prefix gap,
+ not these plot samples.}
+ \label{fig:local-integral}
+\end{figure*}
 
 \section{A Global Minimum at Fixed Required Accuracy}
 For every real $u$,
@@ -290,33 +409,173 @@ $\sum_{a=2}^k\ell_a<10/3$. These intervals require no factor information.
 Set $s=\lceil\sqrt n\rceil$ and use rational panel width at most
 $h_0=1/(32Ns)<\rho$. Fewer than $108Ns$ panels cover the retained
 intervals. Cauchy's coefficient estimate and \eqref{eq:strip} bound the
-Taylor remainder after degree $2q-1$ by $4\,4^{-q}$ on each panel.
-A positive $q$-node Gauss--Legendre rule is exact to that degree, with
+Taylor remainder after degree $2m-1$ by $4\,4^{-m}$ on each panel.
+A positive $m$-node Gauss--Legendre rule is exact to that degree, with
 weights summing to the panel length~\cite{dlmf}. Total quadrature error
-is therefore less than $32\,4^{-q}$. Choosing $q=4n+4$ makes it at most
+is therefore less than $32\,4^{-m}$. Choosing $m=4n+4$ makes it at most
 $1/(16N^7)$. Allocate another $1/(8N^7)$ to certified nodes, weights,
 function values, and summation. Including the tail, the error is below
 \eqref{eq:accuracy}, with sufficient sample count
 \begin{equation}
- 108N\lceil\sqrt n\rceil(4n+4)=O(Nn^{3/2}).
+ Q_{\rm G}<108N\lceil\sqrt n\rceil(4n+4)=O(Nn^{3/2}).
  \label{eq:cost}
 \end{equation}
-A positive Clenshaw--Curtis rule with $2q$ nodes and degree $2q-1$
+A positive Clenshaw--Curtis rule with $2m$ nodes and degree $2m-1$
 gives the same argument up to a constant; its finite cosine formulas
 make coefficient generation explicit~\cite{dlmf}. Only $O(n)$ working
 bits, including suitable guard bits, are required; elementary functions
 can be certified at polynomial bit cost per sample~\cite{brent}.
 For negative real $z$, use $t(z)=2N/(\sqrt{z^2+4N}-z)$ to avoid cancellation.
 
-The construction has an $N\,\mathrm{poly}(n)$ bit-operation upper bound,
-still exponential in input length and worse than elementary trial
-division's $O(\sqrt N)$ candidate tests. A cumulative prefix table has
-the same sample order and $O(Nn)$ stored bits. Its later cheap lookups
-must be charged this input-specific construction first.
-This exact quadrature scheme has not been implemented in the experiments
-below. Its upper bound is not a lower bound on all integrators.
-The accompanying \code{integration-cost-audit.md} gives detailed numerical
-error allocations.
+\subsection{A Matching Count for the Prescribed Mesh}
+The upper bound has a matching lower bound for this particular mesh.
+Every retained interval is subdivided into
+$P_a=\lceil\ell_a/h_0\rceil$ equal panels, and every panel is assigned the
+same quadrature order. This prescription is independent of whether a
+cheaper interval-specific certificate might be available.
+
+\begin{proposition}[Fixed-mesh sample count]
+For the full prefix $k=N$, let
+$P=\sum_{a=2}^N\lceil\ell_a/h_0\rceil$, $s=\lceil\sqrt n\rceil$, and
+$m=4n+4$. Then
+\begin{equation}
+ 16Ns<P<108Ns.
+ \label{eq:panel-sandwich}
+\end{equation}
+The assigned Gaussian and Clenshaw--Curtis node counts satisfy
+\begin{align}
+ 16Nsm<Q_{\rm G}=mP&<108Nsm,\label{eq:gauss-sandwich}\\
+ 32Nsm<Q_{\rm CC}=2mP&<216Nsm.
+ \label{eq:cc-sandwich}
+\end{align}
+Both prescribed counts are $\Theta(Nn^{3/2})$.
+\label{prop:matching-count}
+\end{proposition}
+\begin{proof}
+The first retained interval alone has
+\[
+ \ell_2=\frac2N+\frac2{4-N^{-2}}>\frac12,
+\]
+so its panel count exceeds $(1/2)/h_0=16Ns$. Conversely,
+\[
+ P<\frac{\sum_{a=2}^N\ell_a}{h_0}+N
+ <\frac{320}{3}Ns+N<108Ns.
+\]
+Multiplication by the prescribed nodes per panel proves the result.
+\end{proof}
+
+The lower bound does not require $2$ to divide $N$: that interval is
+included by construction. Reusing shared Clenshaw--Curtis endpoints
+changes constants but preserves the order. A different mesh, pruning
+rule, transform, or integration algorithm is outside this lower-bound
+statement. It is not a universal lower bound for integration or factoring.
+
+\subsection{Precision and a Concrete Bit-Operation Bound}
+Let $Q$ be the total number of assigned nodes, using $Q_{\rm CC}$ for
+the constructive cosine rule. The strip bound gives $|G'(z)|\le2/\rho$
+on the real axis. Exact affine-scaled weights are positive and sum to
+less than four. A sufficient allocation is
+\begin{equation}
+ \begin{aligned}
+ \eta_x&=\rho/(256N^7)&&\text{sample location error},\\
+ \eta_f&=1/(128N^7)&&\text{function-value error},\\
+ \eta_w&=1/(64QN^7)&&\text{error per scaled weight}.
+ \end{aligned}
+ \label{eq:numerical-budget}
+\end{equation}
+Reserve $1/(32N^7)$ for multiplication and addition errors. Telescoping
+exact-weight location error, exact-weight value error, and approximate-value
+weight error gives bounds $8\eta_x/\rho$, $4\eta_f$, and $2Q\eta_w$.
+Each is at most $1/(32N^7)$, using the bound two for approximate values.
+The four contributions total at most $1/(8N^7)$.
+
+These requirements use $O(n)$ bits, since $\rho^{-1}=O(N\sqrt n)$ and
+$\log Q=O(n)$. Computing the energy before multiplication by
+$\beta=4N^2n$ requires another $2n+O(\log n)$ accuracy bits.
+Trigonometric argument reduction for arguments of size $O(N)$ likewise
+uses only $O(n)$ extra bits. These affect the constant multiplying $n$.
+
+\begin{proposition}[Conservative elementary realization]
+There is a fixed-dyadic implementation of the full-prefix
+Clenshaw--Curtis construction with bit-operation cost
+\begin{equation}
+ O(Nn^{11/2})\subseteq O(Nn^6)
+ \label{eq:explicit-bit-cost}
+\end{equation}
+and an $O(Nn)$-bit stored prefix table. These bounds include coefficient
+generation, interval setup, and certified accumulation.
+\label{prop:bit-cost}
+\end{proposition}
+\begin{proof}
+Use $B=O(n)$ total bits, with a sufficiently large fixed constant to meet
+\eqref{eq:numerical-budget} and the guard requirements.
+Schoolbook multiplication and division cost $O(n^2)$ per operation.
+After range reduction, $O(n)$ series terms suffice for each elementary
+function at this precision, using rounded recurrences and explicit
+remainder bounds. A sine or cosine therefore costs $O(n^3)$.
+Square roots can be enclosed by $O(n)$ bisection steps with $O(n)$-bit
+squared comparisons, also costing $O(n^3)$.
+
+For $e^{-x}$ with $x\ge0$, a certified comparison with an $O(n)$ cutoff
+permits replacing a sufficiently small result by a negligible interval.
+Otherwise halving, a bounded-argument series, and repeated squaring fit
+the same conservative $O(n^3)$ bound. The real energy is nonnegative
+and the kernel is at most one; a large exponent argument does not
+require its result to be computed at relative accuracy.
+For $\pi$, Machin's identity
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ gives geometrically convergent
+$O(n)$-term series and $O(n^3)$ schoolbook setup cost.
+
+Each Clenshaw--Curtis weight is a finite sum of $O(m)=O(n)$ cosine terms.
+Even regenerating a weight for every node therefore costs at most
+$O(n^4)$ per node. Mapping nodes into panels, evaluating the kernel,
+scaling weights, and accumulating products fit below this bound.
+Multiplication by $Q_{\rm CC}=O(Nn^{3/2})$ proves the time claim.
+Precomputing normalized nodes and weights once can reduce work; the
+bound deliberately charges the less economical realization.
+
+Rational endpoints and panel counts have $O(n)$-bit descriptions.
+Setup for all $N-1$ intervals is dominated by the node work.
+Outward-rounded dyadic accumulation uses the global error budget,
+with $\log Q=O(n)$ guard bits already included in $B$.
+Unrestricted exact-rational denominator growth is not part of this
+implementation. One cumulative enclosure per integer endpoint requires
+$O(Nn)$ stored bits.
+\end{proof}
+
+A full table supplies every padded integer prefix with the same uniform
+omitted-tail bound. Numerical errors are allocated globally, so each
+prefix inherits at most the full-table error. Bisection then uses
+$O(n)$ comparisons. If those queries instead regenerate quadratures
+independently, the conservative upper bound acquires another factor
+$n$: $O(Nn^{13/2})\subseteq O(Nn^7)$. Preprocessing is charged in both
+accountings.
+
+For complete factorization, rebuild the table for successive quotients
+$N_j$. Since $N_{j+1}\le N_j/2$ and each bit length is at most $n$,
+$\sum_jN_jn^{11/2}\le2Nn^{11/2}$. Thus the conservative full-table
+bound also covers repeated extraction. It remains exponential in input
+length and worse than elementary trial division's $O(\sqrt N)$
+candidate tests.
+
+\subsection{What the 2048-Bit Specialization Means}
+For an integer with exactly $2048$ bits, $s=46$ and $m=8196$.
+Equation~\eqref{eq:gauss-sandwich} gives
+\begin{equation}
+ 6{,}032{,}256\,N<Q_{\rm G}<40{,}717{,}728\,N.
+ \label{eq:2048-count}
+\end{equation}
+The assigned Clenshaw--Curtis count is twice the Gaussian count.
+These are prescribed node counts for the fixed numerical scheme.
+They are not measured runtimes, processor-instruction counts, or
+predictions for an adaptive library. Big-$O$ constants do not provide a
+conversion to seconds. No 2048-bit factor recovery is reported here.
+
+The fixed-mesh realization above has not been implemented in the
+experiments below. The executable uses adaptive Arb integration, whose
+callback measurements have a separate scope. The accompanying
+\code{integration-cost-audit.md} and numerical receipts distinguish
+these proofs from the measured implementation.
 
 \section{A Literal Triangular Map and Its Area}
 For integer $k\ge2$, define
@@ -416,13 +675,14 @@ requested tolerance alone~\cite{flint}.
  323  & 9  & 17 & 8  & 52\,086  & 0.201\\
  1147 & 11 & 31 & 10 & 222\,601 & 0.864\\
  3599 & 12 & 59 & 12 & 856\,845 & 3.337\\
+ 4087 & 12 & 61 & 12 & 957\,135 & 3.823\\
  \bottomrule
  \end{tabular}
 \end{table}
 
 All eleven fixed prefix queries matched subsequently checked truth values.
 All $63$ searches for integers $2$ through $64$ completed, taking about
-$1.055$ seconds in this run. Table~\ref{tab:experiments} gives four
+$1.055$ seconds in this run. Table~\ref{tab:experiments} gives five
 additional completed searches. The initial $N=3599$ attempt did not
 separate the threshold with a per-query evaluation limit of $50\,000$.
 One bounded retry raised that limit to $250\,000$ and completed twelve
@@ -431,10 +691,55 @@ completed searches also had radius below \eqref{eq:accuracy}.
 Including the original inconclusive attempt, the $3599$ example used
 $906\,848$ callbacks and about $3.53$ seconds in total.
 
+\subsection{A Fresh Certified Twelve-Bit Search}
+The separately recorded input $N=4087$ used $\beta=801{,}771{,}312$,
+working precision $208$ bits, and a $250{,}000$ per-query evaluation
+limit. The twelve integer prefix queries were
+\[
+ 2044,\ 1022,\ 511,\ 256,\ 128,\ 64,\ 32,\ 48,\ 56,\ 60,\ 62,\ 61.
+\]
+The final certified bracket was false at $60$ and true at $61$.
+The result therefore decoded $\ds(4087)=61$, with cofactor $67$;
+the exact product $61\cdot67=4087$ was checked afterward.
+Every accepted integral enclosure had radius below the sufficient
+tolerance \eqref{eq:accuracy}.
+
+The run used $957{,}135$ callbacks. Elapsed time including validation was
+$3.822864918$ seconds, rounded to $3.823$ in
+Table~\ref{tab:experiments}. The inner search timer was
+$3.822855163$ seconds; these are distinct recorded fields.
+The receipt \code{certified-4087-result.json} records the query enclosures,
+software versions, source hash, and validation. This is a fresh bounded
+twelve-bit example; it is not a 2048-bit recovery or a demonstration of
+the fixed-mesh bit bound.
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=\columnwidth]{figures/selector-search-4087.pdf}
+ \caption{The twelve actual certified prefix decisions for $N=4087$.
+ True and false labels come from interval separation of the rational
+ threshold, not from divisibility supplied to the integrator. The final
+ bracket identifies the least divisor $61$, and exact multiplication
+ subsequently checks the cofactor $67$.}
+ \label{fig:search-4087}
+\end{figure}
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{figures/certified-evaluation-cost.pdf}
+ \caption{Measured callback counts for the displayed completed adaptive
+ integral searches. These counts describe the executable and are distinct
+ from the prescribed Gaussian or Clenshaw--Curtis counts in
+ Proposition~\ref{prop:matching-count}. Resource-limited incomplete work,
+ including the first $3599$ attempt, is retained separately in the receipts.}
+ \label{fig:measured-cost}
+\end{figure*}
+
 The integrator received no divisor locations and used none to place nodes.
 Trial divisibility was used after a completed search for validation.
 Measurements are in \code{certified-toy-results.json}, with the retry
-in \code{certified-toy-retry.json}. Callback counts are implementation
+in \code{certified-toy-retry.json}; the fresh run is in
+\code{certified-4087-result.json}. Callback counts are implementation
 measurements, not bit operations; timings are observations on one host.
 They certify these toy answers while showing that logarithmically many
 queries can contain substantial evaluation work.
@@ -510,35 +815,108 @@ in polynomial time. Producing that interval from $N$ is an additional
 task. The immediately available parabola $t^2-N$ instead has roots
 $\pm\sqrt N$.
 
-\section{Cost Separation and Paths Forward}
-The remaining task is a uniform evaluator with time polynomial in $n$,
-including search or subdivision, function evaluation, precision, and
-verification. Analyticity alone is not such a bound: uniform numerical
-complexity depends on representation and quantitative
-parameters~\cite{numerics}. An established deterministic comparison
-point is the Harvey--Hittmeir bound
-$O(N^{1/5}\log^{16/5}N/(\log\log N)^{3/5})$ bit operations~\cite{harvey},
-which remains exponential in $n$. This is not a claim about the latest
-possible bound. Shor's polynomial-time quantum factorization theorem
-uses a different model~\cite{shor}; a classical formula with imaginary
-coordinates does not implement it.
+\section{Comparison with Established Factoring Bounds}
+Different guarantees must be distinguished when comparing the selector
+with the factoring literature. Our construction has a proved exact
+target, finite accuracy guarantee, fixed-mesh sample count, and
+conservative classical bit-operation upper bound. Its stated cost does
+not improve the established arithmetic methods.
+
+\subsection{Deterministic and Heuristic Classical Bounds}
+An established deterministic comparison point is Harvey and Hittmeir's
+rigorous bound
+\begin{equation}
+ O\!\left(\frac{N^{1/5}\log^{16/5}N}{(\log\log N)^{3/5}}\right)
+ \label{eq:hh-bound}
+\end{equation}
+bit operations~\cite{harvey}. This is exponential in $n$, but its
+dependence on $N$ is much smaller than the present construction.
+It is a specific proved benchmark, without a claim to catalogue every
+subsequent improvement.
 The December 2026 Harvey--Hittmeir large-order theorem removes an earlier
 restriction on its order parameter~\cite{order2026}. It supplies a factor
 or a suitable large-order element, not a factor in every case; it does
 not provide the missing factor-sum interval or a polynomial-time
 classical factorization result.
 
-Three research tasks follow. First, a certified global optimizer must
-exclude smaller values throughout $[2,N]$; the false endpoint minimum
-is a useful test. Second, an improved integrator must bound total
-certified work, not only requested accuracy. The balanced coordinate
-and support pruning provide implementable baselines, but their current
-bound is exponential. Third, special-family claims must state their
-promises, such as small least factors or close odd factors, and retain
-unresolved cases in comparisons.
+For number-field-sieve comparisons, write
+\begin{equation}
+ L_N[\alpha,c]=
+ \exp\!\left((c+o(1))(\ln N)^\alpha(\ln\ln N)^{1-\alpha}\right).
+ \label{eq:lnotation}
+\end{equation}
+The general number field sieve has standard heuristic time
+$L_N[1/3,(64/9)^{1/3}]$, with constant approximately
+$1.9230$~\cite{gnfs}. Coppersmith's multiple number field sieve gives
+the heuristic constant
+\begin{equation}
+ \left(\frac{92+26\sqrt{13}}{27}\right)^{1/3}\simeq1.9019.
+\end{equation}
+These estimates rely on the stated NFS heuristics and differ from a
+deterministic worst-case guarantee~\cite{coppersmith}.
+Both $L_N[1/3,c]$ forms are subexponential in $n$ while still
+superpolynomial. The prescribed selector's $\Theta(Nn^{3/2})$ sample
+count is exponential in $n$.
+
+\subsection{Preprocessing and Amortized Cost}
+The November 5, 2026 working paper \emph{Fan Factories} studies shared
+preprocessing for many integers of the same size under standard NFS
+heuristics. A budget $L_N[1/3,1.9230]$ gives reported per-additional-target
+cost $L_N[1/3,1.7929]$. The paper states that no fan factory has been
+implemented; its concrete-size comparisons are leading-order estimates,
+not measured factor recoveries~\cite{fan2026}.
+For preprocessing $T_{\rm pre}$, per-target cost $T_{\rm target}$, and
+$M$ targets, the accounting is
+\begin{equation}
+ \begin{aligned}
+ T_{\rm total}&=T_{\rm pre}+M T_{\rm target},\\
+ T_{\rm amortized}&=T_{\rm pre}/M+T_{\rm target}.
+ \end{aligned}
+\end{equation}
+The preprocessing charge remains in a first-target comparison.
+Our kernel and prefix table depend on the actual integer $N$. Reusing
+that table for several queries about one $N$ does not establish reusable
+preprocessing for unrelated integers.
+
+\subsection{The Quantum Model and the Present Evidence}
+Shor proves randomized quantum factorization algorithms polynomial in
+input length~\cite{shor}. This is a distinct computation model, not a
+runtime inherited by writing classical formulas with complex coordinates.
+Neither the toy adaptive measurements nor the 2048-bit fixed-mesh counts
+are a quantum implementation or a benchmark against NFS software.
+Figure~\ref{fig:measured-cost} measures only the stated callback workload.
+
+\section{Paths Forward}
+The remaining goal is a uniform evaluator with time polynomial in $n$,
+including setup, search or subdivision, function evaluation, precision,
+and verification. Uniform numerical complexity depends on representation
+and quantitative analytic parameters; analyticity alone does not give
+the required bound~\cite{numerics}.
+
+\emph{Replace the fixed-mesh cost.}
+Proposition~\ref{prop:matching-count} explains why changing a constant
+or reusing endpoints cannot make that prescription polynomial in $n$.
+A different representation, cancellation argument, or global certificate
+would have to reduce the operations required. The lower bound is confined
+to the prescription and leaves such alternatives open.
+
+\emph{Certify global information.}
+An optimizer must exclude smaller values throughout $[2,N]$. The
+positive-energy minimum in \eqref{eq:false-energy-minimum} and the
+tilted objective's false endpoint minimum are exact tests for proposed
+local rules. An integrator must certify its threshold even when probes
+miss a narrow peak; requested tolerance and visual smoothness are not
+certificates.
+
+\emph{Charge reuse and state promises.}
+Preprocessing belongs in the first answer, with its reuse domain stated.
+Restricted-family claims should state their promises, such as small
+least factors or close odd factors, and retain unresolved cases.
+The $4087$ example records a completed bounded computation without
+extending its timing claim to larger inputs.
 
 The formalization task is to mechanize the compact-minimum argument,
-prefix gap, real-analysis bounds, and rounding decoders. These analytic
+prefix gap, derivatives, quadrature bounds, and rounding decoders. These analytic
 results have paper proofs here and are not yet Lean formalized.
 The original Lean artifact checks prime-row coordinates and arithmetic;
 its existing theorem count does not cover this companion.
@@ -547,7 +925,7 @@ using $N$ alone and finite certified accuracy. A uniformly fast classical
 evaluator for these measurements has not been established, and no
 impossibility result is inferred.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{12}
 \bibitem{dlmf}
 NIST, \emph{Numerical quadrature, Digital Library of Mathematical
 Functions}, Sec.~3.5(iv)--(v).
@@ -589,5 +967,24 @@ elements of large multiplicative order}, Research in Number Theory,
 Dec.~1, 2026, doi: 10.1007/s40993-026-00824-0.
 [Online]. Available:
 \url{https://link.springer.com/article/10.1007/s40993-026-00824-0}.
+\bibitem{gnfs}
+J. P. Buhler, H. W. Lenstra, Jr., and C. Pomerance,
+\emph{Factoring integers with the number field sieve},
+in The Development of the Number Field Sieve, Lecture Notes in
+Mathematics, vol.~1554, Springer, 1993.
+[Online]. Available:
+\url{https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1993e/art.pdf}.
+\bibitem{coppersmith}
+D. Coppersmith, \emph{Modifications to the number field sieve},
+Journal of Cryptology, vol.~6, pp.~169--180, 1993,
+doi: 10.1007/BF00198464.
+[Online]. Available:
+\url{https://link.springer.com/content/pdf/10.1007/BF00198464.pdf}.
+\bibitem{fan2026}
+K. (Dj) Dvijotham \emph{et al.},
+\emph{Fan Factories: Multiple Number Fields in Factorization Factories
+and Batch NFS}, Google DeepMind working paper, Nov.~5, 2026.
+[Online]. Available:
+\url{https://storage.googleapis.com/deepmind-media/papers/Fan_Factories_Multiple_Number_Fields_in_Factorization_Factories_and_Batch_NFS.pdf}.
 \end{thebibliography}
 \end{document}

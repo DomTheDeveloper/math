@@ -20,7 +20,22 @@ The universal mathematical specification covers every integer N>=2;
 the numerical implementation and measurements are bounded toy examples.
 The new analytic results do not extend the original Lean theorem count.
 
-paper-build-receipt.json records the source and PDF hashes, five-page
+paper-build-receipt.json records the source and PDF hashes, ten-page
 build, visual review, and formalization status; paper.log is its compiler
 log. The public source and PDF use the repository's canonical paper.tex
 and paper.pdf filenames while retaining their verified content.
+
+## Expanded edition
+
+- [Fresh 4087 execution](certified-4087-result.json): original twelve-query,
+  957135-callback result, with recovered factors 61 and 67.
+- [Calculus and cost supplement](calculus-and-cost.md): analytic derivatives,
+  shaded-area identities, matching prescribed-mesh sample count, explicit
+  conservative bit costs, and state-of-the-art comparison.
+- [Figure inputs](revision-figure-data.json): local plotting choices and
+  measured trace data, kept distinct from interval certification.
+- [Revision proof review](revision-math-audit.md): scope of the new analysis.
+
+The `*-v1` build and publication audit files are historical records for
+the first five-page release. The unsuffixed build receipt and publication
+audit describe the current expanded edition.

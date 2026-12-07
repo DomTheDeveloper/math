@@ -63,17 +63,21 @@ plt.close(fig)
 data=json.loads((ROOT/'certified-toy-results.json').read_text())
 rows=[r for r in data['growth_examples'] if r['complete']]
 rows.append(json.loads((ROOT/'certified-toy-retry.json').read_text())['result'])
-fig,ax=plt.subplots(figsize=(9.4,4.7),layout='constrained')
+rows.append(json.loads((ROOT/'certified-4087-result.json').read_text())['result'])
+assert [r['N'] for r in rows] == [91,323,1147,3599,4087]
+assert all(r['complete'] for r in rows)
+fig,ax=plt.subplots(figsize=(7.1,3.6),layout='constrained')
 xi=np.arange(len(rows)); yy=[r['callbacks'] for r in rows]
-ax.bar(xi,yy,color=[blue,blue,blue,teal],width=.58,zorder=3)
-ax.set_yscale('log');ax.set_ylim(5e3,2e6)
+ax.bar(xi,yy,color=[blue,blue,blue,teal,gold],width=.58,zorder=3)
+ax.set_yscale('log');ax.set_ylim(5e3,3e6)
 for i,r in enumerate(rows):
-    ax.text(i,r['callbacks']*1.12,f"{r['callbacks']:,}\n{r['query_count']} queries",ha='center',fontsize=10)
-ax.set_xticks(xi,[f"N = {r['N']:,}\n{r['bits']} bits" for r in rows])
-ax.set(ylabel='Integrand callback evaluations (log scale)',
-       title='Certified integral search: measured work on four toy inputs')
+    ax.text(i,r['callbacks']*1.12,f"{r['callbacks']:,}\n{r['query_count']} queries",ha='center',fontsize=8)
+ax.set_xticks(xi,[f"N = {r['N']:,}\n{r['bits']} bits" for r in rows],fontsize=8.5)
+ax.set_ylabel('Integrand callback evaluations (log scale)',fontsize=9)
+ax.set_title('Measured callback work on five certified toy searches',fontsize=10)
+ax.tick_params(axis='y',labelsize=8.5)
 ax.grid(axis='y',which='major',alpha=.65,zorder=0)
-fig.supxlabel('Final case used a 250,000-evaluation budget per query after the 50,000 budget was inconclusive.\nCounts include the successful search only. These four observations do not establish a scaling law.',fontsize=9)
+fig.supxlabel('N = 3599 shows its successful retry; the initial inconclusive attempt is retained separately.\nN = 4087 is a fresh bounded run. These five observations do not establish a scaling law.',fontsize=7.3)
 for ext in ['png','pdf','svg']:
     fig.savefig(OUT/f'certified-evaluation-cost.{ext}',dpi=200,bbox_inches='tight')
 plt.close(fig)

@@ -6,7 +6,7 @@ ROOT = RSA_ROOT/'artifacts'/'universal-selectors'
 INTRO=r'''# Locating the Sawtooth: Universal N-Only Selectors
 
 **Dom the Developer**  
-**Research companion, December 6, 2026**
+**Expanded research companion, December 6, 2026**
 
 ## Outcome
 
@@ -134,8 +134,9 @@ All 11 fixed queries were correctly certified. Actual integral binary search als
 | 323 | 9 | 17 | 8 | 52,086 | 0.201 | -38 |
 | 1147 | 11 | 31 | 10 | 222,601 | 0.864 | -74 |
 | 3599 | 12 | 59 | 12 | 856,845 | 3.337 | -122 |
+| 4087 | 12 | 61 | 12 | 957,135 | 3.823 | -134 |
 
-The original 3599 attempt exhausted a 50,000-callback per-query budget and correctly refused to decide from its wide enclosure. One bounded retry with a 250,000-callback budget per query succeeded. The table gives the successful run; both receipts are preserved. Including the first inconclusive attempt, that example cost 906,848 callbacks and about 3.53 seconds. Timing is environment-specific. Four observations do not establish a scaling law.
+The original 3599 attempt exhausted a 50,000-callback per-query budget and correctly refused to decide from its wide enclosure. One bounded retry with a 250,000-callback budget per query succeeded. The table gives the successful run; both receipts are preserved. Including the first inconclusive attempt, that example cost 906,848 callbacks and about 3.53 seconds. Timing is environment-specific. A fresh separate N=4087 run recovered q=61 and p=67 using 12 certified decisions and 957,135 callbacks in 3.822864918 seconds including post-search validation. Its original receipt and a replay script are retained. No 2048-bit recovery was performed. These five observations do not establish a scaling law.
 
 ![Measured evaluation cost](figures/certified-evaluation-cost.png)
 
@@ -159,7 +160,7 @@ At every divisor zero, its transformed curvature lies between \(\pi^2\) and \(2\
 
 Appendix C derives a sufficient certified scheme using O(N n^(3/2)) elementary-function samples, each with polynomial bit cost. It retains only intervals [a−1/N,a+1/N] around candidate integers, bounds their omitted tails, and integrates their images in z. Their total transformed length is below 10/3. A complex-strip bound controls a high-order quadrature rule.
 
-This is a paper-level, fully costed **upper bound**, not a benchmark of an implemented algorithm. It improves the first midpoint bound substantially but still costs N times a polynomial in n, and is worse than elementary trial division. No lower bound for all possible integrators is claimed. A direct uniform polynomial approximation of sin²(πN/t) on [2,3] needs Ω(N) degree because of its alternating extrema; that limitation likewise applies to one representation, not all algorithms.
+This is a paper-level, fully costed **upper bound**, not a benchmark of an implemented algorithm. Appendix E sharpens the literal prescribed-node sample count to Theta(N n^(3/2)): the retained interval around 2 alone has transformed length above 1/2. A specified elementary Clenshaw-Curtis realization has conservative bit cost O(N n^(11/2)), contained in O(N n^6), with interval work reused across prefixes. Independently recomputing every query adds a factor O(n). It improves the first midpoint bound substantially but still costs N times a polynomial in n, and is worse than elementary trial division. No lower bound for all possible integrators is claimed. A direct uniform polynomial approximation of sin²(πN/t) on [2,3] needs Ω(N) degree because of its alternating extrema; that limitation likewise applies to one representation, not all algorithms.
 
 For any acceleration, charge construction, setup, online work, verification, index storage, and peak memory. The present experiment uses no factor index. Peak integration memory was not measured. A precomputed N-dependent prefix table must charge its O(Nn)-bit storage and its construction; lookup time alone is not the first-answer runtime.
 
@@ -223,7 +224,7 @@ The appendices retain the independently reviewed derivations, including conserva
 '''
 
 parts=[INTRO]
-for letter,name in [('A','global-minimum-audit.md'),('B','all-n-selector-audit.md'),('C','integration-cost-audit.md'),('D','complex-geometry-audit.md')]:
+for letter,name in [('A','global-minimum-audit.md'),('B','all-n-selector-audit.md'),('C','integration-cost-audit.md'),('D','complex-geometry-audit.md'),('E','calculus-and-cost.md')]:
     lines=(ROOT/name).read_text().splitlines()
     title=lines[0].lstrip('# ')
     rest='\n'.join('#'+line if line.startswith('#') else line for line in lines[1:])

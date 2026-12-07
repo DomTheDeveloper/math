@@ -1,11 +1,11 @@
 # Locating the Sawtooth: Universal Selectors from N
 
 **Dom the Developer**  
-**Manuscript dated December 6, 2026**
+**Manuscript dated December 6, 2026 - expanded edition**
 
 This research companion gives three explicit N-only constructions for the least divisor of every integer N ≥ 2: a smooth global minimum, a finite prefix integral, and a continuous triangular divisor map. It proves their recovery guarantees, records bounded interval-certified computations, and includes an explicit sufficient evaluation-cost bound.
 
-The strongest completed evaluator bound here is **N · poly(log N)**, still exponential in the number of input bits. A general polynomial-time classical factorization algorithm is not established.
+The expanded edition adds energy and derivative curves, a resolved shaded integral peak, the actual 4087 search trace, and a matching sample-count proof for the prescribed mesh. A specified elementary realization gives a conservative **O(N n^6)** first-answer upper bound, where n is input bit length, still exponential in n. A general polynomial-time classical factorization algorithm is not established.
 
 ## Read and reproduce
 
@@ -27,7 +27,8 @@ The report and bundle include the detailed mathematical audits, independent revi
 | Global-minimum recovery at absolute accuracy 1/4 | Paper-level proof |
 | Finite prefix-integral decision gap and binary search | Paper-level proof |
 | Triangular-map area recovery at absolute accuracy 1/8 | Paper-level proof |
-| O(N n^(3/2)) sufficient quadrature samples, with n the input bit length | Paper-level cost analysis; this specific scheme was not implemented |
+| Theta(N n^(3/2)) prescribed-node sample count | Matching paper-level bound for the fixed mesh, not all integrators |
+| O(N n^6) conservative first-answer bit cost | Specified elementary realization; not the adaptive Arb executable |
 | Adaptive certified integration | Fixed small experiments, with retained numerical receipts |
 | New analytic results in Lean | Not formalized; no new Lean theorem claim |
 | Polynomial-time classical evaluation for all N | Not established |
@@ -108,7 +109,7 @@ $$
 108N\lceil\sqrt n\rceil(4n+4)=O(Nn^{3/2})
 $$
 
-elementary-function samples, each at polynomial bit cost. The resulting **N · poly(n)** upper bound remains exponential in input length and is worse than elementary trial division. It is not a lower bound on other possible integrators.
+elementary-function samples, each at polynomial bit cost. The interval around 2 also forces more than 16N ceil(sqrt(n))(4n+4) Gaussian visits for the literal prescription, giving a matching Theta(N n^(3/2)) sample count. The conservative Clenshaw-Curtis bit realization costs O(N n^(11/2)), contained in **O(N n^6)**. This remains exponential in input length and is worse than elementary trial division. The lower bound concerns the prescribed mesh only.
 
 This particular high-order scheme was not used in the recorded experiments. An input-specific prefix table can share the same sample order across all endpoints and requires O(Nn) stored bits. Its construction belongs in the first-answer runtime.
 
@@ -124,12 +125,30 @@ All 11 fixed prefix queries were correctly certified. All 63 integral binary sea
 | 323 | 9 | 17 | 8 | 52,086 | 0.201 |
 | 1147 | 11 | 31 | 10 | 222,601 | 0.864 |
 | 3599 | 12 | 59 | 12 | 856,845 | 3.337 |
+| 4087 | 12 | 61 | 12 | 957,135 | 3.823 |
 
-The table records completed searches. The original N = 3599 attempt was inconclusive at a 50,000-callback per-query budget. One retry at 250,000 per query succeeded. Both receipts are preserved; together those attempts used 906,848 callbacks and about 3.53 seconds. Timings are observations on one host, and callback counts are not bit-operation counts. Four observations do not establish a scaling law.
+The table records completed searches. The original N = 3599 attempt was inconclusive at a 50,000-callback per-query budget. One retry at 250,000 per query succeeded. Both receipts are preserved; together those attempts used 906,848 callbacks and about 3.53 seconds. Timings are observations on one host, and callback counts are not bit-operation counts. The fresh 4087 run recovered 61 and 67 from N-only integral decisions. Its separate receipt records 3.822864918 seconds including validation. No 2048-bit recovery was performed. These five observations do not establish a scaling law.
 
-![Measured callback costs for four completed certified searches](figures/certified-evaluation-cost.png)
+![Measured callback costs for five completed certified searches](figures/certified-evaluation-cost.png)
 
 A separate 511-case decoder check used an explicit divisibility oracle and is not an integral experiment.
+
+## Curves, integrals, and derivatives
+
+The expanded paper includes the exact first and second derivatives of E_N,
+their curvature at divisors, and a strict nondivisor local minimum. For
+C_N(x)=integral from 3/2 to x of exp(-beta E_N(t)), the fundamental theorem
+gives C_N'(x)=exp(-beta E_N(x)). The discrete prefix is J_N(B)=C_N(B+1/2).
+The local shaded-area drawing is an illustrative numerical plot, while the
+4087 search trace comes from the retained certified computation.
+
+![Energy and analytic derivative curves](figures/energy-derivatives.png)
+
+![Resolved local integral and cumulative area](figures/integral-local-peak.png)
+
+![Certified search trace for 4087](figures/selector-search-4087.png)
+
+[Full calculus and cost supplement](../../artifacts/universal-selectors/calculus-and-cost.md)
 
 ## Further routes and the open evaluation task
 

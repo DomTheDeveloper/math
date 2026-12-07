@@ -48,3 +48,13 @@ tectonic paper.tex
 
 The [self-contained archive](../../papers/universal-selectors/research.zip)
 also includes the original standalone programs and all their inputs.
+
+## Expanded-edition additions
+
+Run `python run_4087.py` to replay the fixed 12-bit example. It writes
+`certified-4087-replay.json` and preserves `certified-4087-result.json`.
+Run `python make_revision_figures.py` for the energy/derivative, shaded
+local-integral, and certified search figures. These local curves are
+illustrations; the search trace uses the original interval receipts.
+The expanded paper separates the prescribed-mesh time proof from these
+adaptive measurements. No 2048-bit recovery was performed.

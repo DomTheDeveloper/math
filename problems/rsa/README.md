@@ -4,7 +4,7 @@
 
 [Reading page](papers/universal-selectors/) · [IEEE PDF](papers/universal-selectors/paper.pdf) · [LaTeX](papers/universal-selectors/paper.tex) · [Complete report](papers/universal-selectors/REPORT.md) · [Research archive](papers/universal-selectors/research.zip) · [Code](code/universal-selectors/) · [Proof and computation records](artifacts/universal-selectors/)
 
-For every integer N >= 2, a smooth global-minimum value within absolute error 1/4 recovers the least divisor. Finite prefix integrals and a continuous triangular area give monotone existence predicates. The paper proves a sufficient O(N n^(3/2)) quadrature-sample bound, still exponential in bit length, and records certified numerical experiments for N=2,...,64 and four additional toy examples. These analytic proofs are not yet Lean formalized. A fast general classical evaluator remains open.
+For every integer N >= 2, a smooth global-minimum value within absolute error 1/4 recovers the least divisor. Finite prefix integrals and a continuous triangular area give monotone existence predicates. The expanded paper plots energy, derivatives, and shaded integrals; proves a matching Theta(N n^(3/2)) sample count for its prescribed mesh; and gives a conservative O(N n^6) bit realization. Certified experiments cover N=2,...,64 and five additional examples through 4087, whose factors 61 and 67 were recovered in 3.823 seconds. No 2048-bit recovery was performed. These analytic proofs are not yet Lean formalized. A fast general classical evaluator remains open.
 
 ## Factor Recovery: modular sequences and exact selectors
 

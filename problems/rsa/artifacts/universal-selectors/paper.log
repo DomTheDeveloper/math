@@ -1,5 +1,5 @@
 **
-(universal-selectors.tex
+(paper.tex
 LaTeX2e <2021-11-15> patch level 1
 L3 programming layer <2022-02-24> (fontenc.sty
 Package: fontenc 2021/04/29 v2.0v Standard LaTeX package
@@ -400,8 +400,8 @@ File: l3backend-xetex.def 2022-02-07 L3 backend support: XeTeX
 \g__pdf_backend_annotation_int=\count300
 \g__pdf_backend_link_int=\count301
 )
-(universal-selectors.aux)
-\openout1 = `universal-selectors.aux'.
+(paper.aux)
+\openout1 = `paper.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 20.
 LaTeX Font Info:    ... okay on input line 20.
@@ -443,10 +443,9 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 LaTeX Info: Redefining \ref on input line 20.
 LaTeX Info: Redefining \pageref on input line 20.
 LaTeX Info: Redefining \nameref on input line 20.
- (universal-selectors.out)
-(universal-selectors.out)
+ (paper.out) (paper.out)
 \@outlinefile=\write3
-\openout3 = `universal-selectors.out'.
+\openout3 = `paper.out'.
 
 LaTeX Info: Redefining \microtypecontext on input line 20.
 Package microtype Info: Applying patch `item' on input line 20.
@@ -458,7 +457,8 @@ Package microtype Info: Using default protrusion set `alltext'.
 Package microtype Info: No adjustment of tracking.
 Package microtype Info: No adjustment of spacing.
 Package microtype Info: No adjustment of kerning.
- (mt-ptm.cfg
+
+(mt-ptm.cfg
 File: mt-ptm.cfg 2006/04/20 v1.7 microtype config. file: Times (RS)
 )
 LaTeX Font Info:    Calculating math sizes for size <24> on input line 31.
@@ -475,13 +475,12 @@ File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
 LaTeX Font Info:    Trying to load font information for U+msb on input line 31.
 
-
-(umsb.fd
+ (umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
-Underfull \hbox (badness 3240) in paragraph at lines 89--93
+Underfull \hbox (badness 3240) in paragraph at lines 92--96
 \T1/ptm/m/n/10 Gaussian rescal-ing gives weights pro-por-tional to $\OT1/cmr/m/
 n/10 (1 +
  []
@@ -490,20 +489,25 @@ n/10 (1 +
 
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 172--177
+File: figures/energy-derivatives.pdf Graphic file (type pdf)
+<use figures/energy-derivatives.pdf>
+File: figures/integral-local-peak.pdf Graphic file (type pdf)
+<use figures/integral-local-peak.pdf>
+
+Underfull \hbox (badness 10000) in paragraph at lines 291--296
 []\T1/ptm/m/n/10 Conversely, $\OML/cmm/m/it/10 d[]\OT1/cmr/m/n/10 (\OML/cmm/m/i
 t/10 N\OT1/cmr/m/n/10 )$ \T1/ptm/m/n/10 it-self ap-prox-i-mates $\OML/cmm/m/it/
 10 M[]$ \T1/ptm/m/n/10 within
  []
 
 
-Underfull \hbox (badness 4832) in paragraph at lines 172--177
+Underfull \hbox (badness 4832) in paragraph at lines 291--296
 \T1/ptm/m/n/10 time equiv-a-lent. Re-peated ex-trac-tion gives the Tur-ing
  []
 
-[2]
-LaTeX Font Info:    Trying to load font information for T1+pcr on input line 31
-8.
+[2] [3] [4] [5]
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 57
+7.
  (t1pcr.fd
 File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
 )
@@ -514,24 +518,47 @@ Package microtype Info: Loading generic protrusion settings for font family
 File: figures/universal-divisor-map.pdf Graphic file (type pdf)
 <use figures/universal-divisor-map.pdf>
 
-Underfull \hbox (badness 2065) in paragraph at lines 423--433
+Underfull \hbox (badness 2065) in paragraph at lines 683--693
 []\T1/ptm/m/n/10 All eleven fixed pre-fix queries matched sub-se-quently
  []
 
-[3]
-Underfull \hbox (badness 5064) in paragraph at lines 434--441
+
+Underfull \hbox (badness 3088) in paragraph at lines 707--715
+\T1/ptm/m/n/10 in Ta-ble []I[]. The in-ner search timer was $\OT1/cmr/m/n/10 3\
+OML/cmm/m/it/10 :\OT1/cmr/m/n/10 822855163$
+ []
+
+
+Underfull \hbox (badness 2088) in paragraph at lines 707--715
+\T1/ptm/m/n/10 sec-onds; these are dis-tinct recorded fields. The re-ceipt
+ []
+
+File: figures/selector-search-4087.pdf Graphic file (type pdf)
+<use figures/selector-search-4087.pdf>
+[6]
+File: figures/certified-evaluation-cost.pdf Graphic file (type pdf)
+<use figures/certified-evaluation-cost.pdf>
+
+Underfull \hbox (badness 5064) in paragraph at lines 738--746
 \T1/ptm/m/n/10 none to place nodes. Trial di-vis-i-bil-ity was used af-
  []
 
-[4]
-Underfull \hbox (badness 1694) in paragraph at lines 540--549
+
+Underfull \hbox (badness 5050) in paragraph at lines 738--746
+\T1/pcr/m/n/10 certified-toy-retry.json\T1/ptm/m/n/10 ; the fresh run is in
+ []
+
+[7] [8]
+Underfull \hbox (badness 1694) in paragraph at lines 918--927
 []\T1/ptm/m/n/10 The for-mal-iza-tion task is to mech-a-nize the compact-
  []
 
 LaTeX Font Info:    Font shape `T1/pcr/m/it' in size <8> not available
-(Font)              Font shape `T1/pcr/m/sl' tried instead on input line 561.
-[5] (universal-selectors.aux)
-Package rerunfilecheck Info: File `universal-selectors.out' has not changed.
-(rerunfilecheck)             Checksum: 4D98DC5558A818A18A4B84A401AEF33E;4199.
+(Font)              Font shape `T1/pcr/m/sl' tried instead on input line 939.
+[9] [10
+
+] (paper.aux)
+Package rerunfilecheck Info: File `paper.out' has not changed.
+(rerunfilecheck)             Checksum: 3A64C36CF7C5B442DA7BD6D9320527A1;6972.
  )
-Output written on universal-selectors.xdv (5 pages, 54740 bytes).
+Output written on paper.xdv (10 pages, 89608 bytes).
