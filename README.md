@@ -117,6 +117,8 @@ by Dom the Developer
 
 ## RSA and integer factorization
 
+- [Exact Recovery, Explicit Costs](problems/rsa/papers/factorial-audit/) · [PDF](problems/rsa/papers/factorial-audit/paper.pdf) · [LaTeX](problems/rsa/papers/factorial-audit/paper.tex) · [Verification](problems/rsa/papers/factorial-audit/artifacts/verification.json) — A complexity audit distinguishing the known fourth-root factorial evaluator, unresolved binomial-gcd evaluation, and restricted polynomial windows. Includes current classical comparisons and 157,411 fresh exact checks; no new general factoring speedup.
+
 - [Locating the Sawtooth: Universal Selectors from N](problems/rsa/papers/universal-selectors/) · [IEEE PDF](problems/rsa/papers/universal-selectors/paper.pdf) · [TeX](problems/rsa/papers/universal-selectors/paper.tex) · [Full report and proofs](problems/rsa/papers/universal-selectors/REPORT.md) — Exact all-integer selectors, energy and derivative curves, shaded integrals, and certified small-input experiments through 4087; matching prescribed-mesh sample bounds and explicit exponential bit-cost accounting. New analytic results are paper-level, with efficient general classical evaluation still open.
 
 - [Locating the Sawtooth: Coordinates and Rotations](problems/rsa/papers/locating-sawtooth/) · [IEEE PDF](problems/rsa/papers/locating-sawtooth/paper.pdf) · [LaTeX](problems/rsa/papers/locating-sawtooth/paper.tex) · [39-theorem Lean companion](problems/rsa/lean/projects/locating-sawtooth/) — Exact feature coordinates at 0° and 90°, conditional recovery from the selected cavity or peak, and complete toy crossing data. The efficient general N-only selector remains open.

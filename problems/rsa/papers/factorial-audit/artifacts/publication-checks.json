@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "pdf_pages": 8,
+  "pdf_author": "Dom the Developer",
+  "local_html_links_checked": 17,
+  "broken_links": [],
+  "latex_warnings": [],
+  "root_homepage_changed": false,
+  "fresh_lean_compile": false
+}

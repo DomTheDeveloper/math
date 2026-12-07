@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## Exact Recovery, Explicit Costs
+
+[Complexity audit](papers/factorial-audit/) · [PDF](papers/factorial-audit/paper.pdf) · [LaTeX](papers/factorial-audit/paper.tex) · [Fresh verification](papers/factorial-audit/artifacts/verification.json) · [Existing formal scope](papers/factorial-audit/lean/README.md)
+
+The final supported general evaluation bound is soft-O(N^(1/4)), with leading growth 2^(b/4). The companion audit distinguishes that bound from one-call symbolic selectors and polynomial-time routines with restricted success. It compares established deterministic one-fifth methods and heuristic GNFS, with 157,411 fresh bounded checks and no new general factoring-speedup claim.
+
 ## Locating the Sawtooth: universal selectors from N
 
 [Reading page](papers/universal-selectors/) · [IEEE PDF](papers/universal-selectors/paper.pdf) · [LaTeX](papers/universal-selectors/paper.tex) · [Complete report](papers/universal-selectors/REPORT.md) · [Research archive](papers/universal-selectors/research.zip) · [Code](code/universal-selectors/) · [Proof and computation records](artifacts/universal-selectors/)

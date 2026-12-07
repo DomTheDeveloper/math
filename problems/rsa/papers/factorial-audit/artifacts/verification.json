@@ -1,0 +1,263 @@
+{
+  "author": "Dom the Developer",
+  "checks_by_group": {
+    "balanced_denominator_invertible": 723,
+    "balanced_first_selector": 723,
+    "balanced_later_selectors": 723,
+    "balanced_valid_modular_division": 723,
+    "binomial_gcd_valuation_reference": 41846,
+    "dyadic_binary_valuation_identity": 11474,
+    "dyadic_factorial_identity": 1081,
+    "dyadic_individual_gcd_values": 1081,
+    "dyadic_product_gcd": 1081,
+    "dyadic_successful_selector_exists": 1081,
+    "factorial_gcd": 1081,
+    "factorial_residue_gcd": 1081,
+    "fixed_domain_count": 2,
+    "individual_correction_identity": 5862,
+    "named_crt_example": 3,
+    "named_crt_residues": 5,
+    "named_nonmonotone_example": 1,
+    "named_window_example": 3,
+    "polynomial_width_criterion": 2162,
+    "reported_80_bit_arithmetic_only": 2,
+    "terminal_window_close_gap_guarantee": 1340,
+    "terminal_window_exact_criterion": 85333
+  },
+  "complexity_scales": {
+    "dense_batch": "2^(b/4), suppressing polynomial factors in b",
+    "direct_factorial": "2^(b/2), suppressing arithmetic costs",
+    "gnfs_caveat": "Heuristic asymptotic leading expression only. It does not give a proven worst-case bound, an elapsed-time forecast, or a NIST security-strength estimate.",
+    "gnfs_heuristic": "exp((64/9)^(1/3)*(b*ln(2))^(1/3)*(ln(b*ln(2)))^(2/3)); the o(1) term is omitted",
+    "interpretation": "Structural leading scales at the boundary proxy N=2^b. Actual b-bit inputs satisfy 2^(b-1)<=N<2^b. Values are neither measured runtimes nor calibrated operation counts.",
+    "rows": [
+      {
+        "b": 64,
+        "dense_batch_log2_scale": 16.0,
+        "dense_batch_scale": "6.553600000e+4",
+        "direct_factorial_log2_scale": 32.0,
+        "direct_factorial_scale": "4.294967296e+9",
+        "gnfs_heuristic_leading_log2_scale": 23.883390864516,
+        "gnfs_heuristic_leading_scale": "1.547451507e+7"
+      },
+      {
+        "b": 80,
+        "dense_batch_log2_scale": 20.0,
+        "dense_batch_scale": "1.048576000e+6",
+        "direct_factorial_log2_scale": 40.0,
+        "direct_factorial_scale": "1.099511628e+12",
+        "gnfs_heuristic_leading_log2_scale": 26.727166478543,
+        "gnfs_heuristic_leading_scale": "1.110909829e+8"
+      },
+      {
+        "b": 128,
+        "dense_batch_log2_scale": 32.0,
+        "dense_batch_scale": "4.294967296e+9",
+        "direct_factorial_log2_scale": 64.0,
+        "direct_factorial_scale": "1.844674407e+19",
+        "gnfs_heuristic_leading_log2_scale": 33.654297602863,
+        "gnfs_heuristic_leading_scale": "1.351926439e+10"
+      },
+      {
+        "b": 256,
+        "dense_batch_log2_scale": 64.0,
+        "dense_batch_scale": "1.844674407e+19",
+        "direct_factorial_log2_scale": 128.0,
+        "direct_factorial_scale": "3.402823669e+38",
+        "gnfs_heuristic_leading_log2_scale": 46.66457928329,
+        "gnfs_heuristic_leading_scale": "1.115419158e+14"
+      },
+      {
+        "b": 512,
+        "dense_batch_log2_scale": 128.0,
+        "dense_batch_scale": "3.402823669e+38",
+        "direct_factorial_log2_scale": 256.0,
+        "direct_factorial_scale": "1.157920892e+77",
+        "gnfs_heuristic_leading_log2_scale": 63.929343999042,
+        "gnfs_heuristic_leading_scale": "1.756508059e+19"
+      },
+      {
+        "b": 1024,
+        "dense_batch_log2_scale": 256.0,
+        "dense_batch_scale": "1.157920892e+77",
+        "direct_factorial_log2_scale": 512.0,
+        "direct_factorial_scale": "1.340780793e+154",
+        "gnfs_heuristic_leading_log2_scale": 86.766119250281,
+        "gnfs_heuristic_leading_scale": "1.315844294e+26"
+      },
+      {
+        "b": 2048,
+        "dense_batch_log2_scale": 512.0,
+        "dense_batch_scale": "1.340780793e+154",
+        "direct_factorial_log2_scale": 1024.0,
+        "direct_factorial_scale": "1.797693135e+308",
+        "gnfs_heuristic_leading_log2_scale": 116.883813295816,
+        "gnfs_heuristic_leading_scale": "1.532970543e+35"
+      },
+      {
+        "b": 4096,
+        "dense_batch_log2_scale": 1024.0,
+        "dense_batch_scale": "1.797693135e+308",
+        "direct_factorial_log2_scale": 2048.0,
+        "direct_factorial_scale": "3.231700607e+616",
+        "gnfs_heuristic_leading_log2_scale": 156.49695341792,
+        "gnfs_heuristic_leading_scale": "1.289072100e+47"
+      }
+    ]
+  },
+  "definitions": {
+    "A(n)": "n! / (floor(n/2)!)^2; equals C(n,n/2) for even n and n*C(n-1,(n-1)/2) for odd n",
+    "B": "floor(sqrt(N))",
+    "N": "p*q for primes q<=p",
+    "b": "N.bit_length()",
+    "dyadic_sequence": "n_j=floor(B/2^j), retaining n_j>=2",
+    "terminal_product": "product of integers j from max(2,B-w) through B, reduced modulo N",
+    "window_success_criterion": "gcd(N,terminal_product)=q iff B mod q <= w"
+  },
+  "failed_checks": 0,
+  "limitations": [
+    "Finite exact-arithmetic checks supplement the mathematical proofs; they do not prove universal statements or an asymptotic runtime.",
+    "The fixtures use known generating factors for expected answers. No general factoring benchmark is performed.",
+    "No runtime or memory claims are measured here. Historical benchmark figures in the thread remain unverified by this appendix.",
+    "The script accepts no input moduli and provides no arbitrary-target factoring interface."
+  ],
+  "named_examples": {
+    "crt_counterexample": {
+      "C": 184756,
+      "C_mod_L": 2266,
+      "L": 2310,
+      "N": 437,
+      "gcd_N_C": 19,
+      "gcd_N_representative": 1,
+      "small_moduli": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ]
+    },
+    "nonmonotone_binomial_predicate": {
+      "N": 39,
+      "gcds": [
+        1,
+        3,
+        1
+      ],
+      "m_values": [
+        1,
+        2,
+        3
+      ]
+    },
+    "reported_80_bit_example_arithmetic_only": {
+      "B": 810005898487,
+      "N": 656109555584843877422161,
+      "b": 80,
+      "full_blocks": 424265,
+      "given_p": 909593556701,
+      "given_q": 721321683461,
+      "odd_factor_count": 405002949244,
+      "reported_polynomial_degree": 954598,
+      "scope": "Checks multiplication, bit length, integer square root and block counts only. Does not rerun factor recovery, primality certification, benchmark timings or memory measurements.",
+      "tail_length": 428774
+    },
+    "terminal_window_counterexample": {
+      "B": 810,
+      "N": 657263,
+      "b": 20,
+      "gcd": 1,
+      "interval": [
+        410,
+        810
+      ],
+      "known_p": 1607,
+      "known_q": 409,
+      "modular_product": 269751,
+      "neighboring_q_multiples": [
+        409,
+        818
+      ],
+      "w": 400
+    }
+  },
+  "python_version": "3.12.16",
+  "small_domain": {
+    "domain": "All unordered pairs (q,p) of primes with 2 <= q <= p <= 199, including squares. This is not every semiprime below 199^2.",
+    "first_fixture_losing_factor_if_odd_corrections_are_omitted": {
+      "B": 3,
+      "N": 9,
+      "p": 3,
+      "q": 3
+    },
+    "polynomial_width_statistics": {
+      "width_b_failures": 455,
+      "width_b_squared_failures": 0,
+      "width_b_squared_successes": 1081,
+      "width_b_successes": 626
+    },
+    "prime_bound": 199,
+    "primes": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43,
+      47,
+      53,
+      59,
+      61,
+      67,
+      71,
+      73,
+      79,
+      83,
+      89,
+      97,
+      101,
+      103,
+      107,
+      109,
+      113,
+      127,
+      131,
+      137,
+      139,
+      149,
+      151,
+      157,
+      163,
+      167,
+      173,
+      179,
+      181,
+      191,
+      193,
+      197,
+      199
+    ],
+    "statistics": {
+      "balanced_fixtures_p_lt_4q": 723,
+      "distinct_prime_pairs": 1035,
+      "even_semiprimes": 46,
+      "fixtures_losing_factor_without_odd_corrections": 102,
+      "prime_squares": 46,
+      "semiprime_fixtures": 1081,
+      "window_failures": 15273,
+      "window_successes": 70060
+    }
+  },
+  "status": "PASS",
+  "title": "Bounded reproducibility appendix: factorial/binomial complexity audit",
+  "total_checks": 157411,
+  "verifier_sha256": "7b44e61c9f456205e8218dc4b7af30248b952db68a21717a76951074be0a06ad"
+}
