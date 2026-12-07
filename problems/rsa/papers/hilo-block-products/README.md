@@ -2,7 +2,7 @@
 
 **Dom the Developer · December 6, 2026**
 
-[Reading page](index.html) · [Paper PDF](paper.pdf) · [LaTeX source](paper.tex) · [Sources and attribution](REFERENCES.md) · [Fixed experiments](experiment/) · [Lean companion](lean/)
+[Reading page](index.html) · [Paper PDF](paper.pdf) · [LaTeX source](paper.tex) · [Sources and attribution](REFERENCES.md) · [Fixed experiments](experiment/) · [Lean companion](lean/) · [Polynomial-time research supplement](polynomial-targets.md)
 
 This companion connects the sawtooth row-selection question to an exact divisor threshold and the classical Pollard–Strassen block-product method. It proves the fourth-root bound with construction costs included, improves the product length by constant factors, and identifies sharp cutoff constants for two restricted interval families. The fourth-root method is established work; this publication makes no new factoring-exponent or state-of-the-art claim.
 
@@ -92,3 +92,5 @@ The related [Exact Recovery, Explicit Costs](../factorial-audit/) audit, publish
 ## Paths forward
 
 A smaller exponent needs an evaluator or search construction whose **total** cost beats the chosen benchmark, including polynomial construction, evaluation, gcd, verification, and memory. Merely shortening these fixed suffixes further cannot preserve their universal coverage. A proposed compressed product or transcript predictor must supply an exact extraction rule and a proved cost; the current results establish neither a polynomial-time selector nor an obstruction to one.
+
+The [polynomial-time research supplement](polynomial-targets.md) develops two exact targets: extracting the first nonzero coefficient of a compact binomial circuit, and evaluating signed binomial residues along a logarithmic halving chain. It includes all-input proofs and a separate fixed verifier. The binomial identity is classical; the supplement does not claim a polynomial-time evaluator or a new factoring exponent.
