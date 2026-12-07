@@ -115,6 +115,8 @@ by Dom the Developer
 
 ## RSA and integer factorization
 
+- [From Repeated Addition to the Factor Sum](problems/rsa/factor-sum/) · [PDF](problems/rsa/factor-sum/paper.pdf) · [LaTeX](problems/rsa/factor-sum/paper.tex) · [Lean](problems/rsa/factor-sum/lean/) — Repeated-addition identities, the factor sum and gap, and exact non-coprime counting; complete elementary proofs with explicit counting costs.
+
 - [Prime-Pair Function Map](problems/rsa/papers/pq-function-map/) · [Lean](problems/rsa/lean/RSA/FunctionMap.lean) — Fixed-polynomial classification and rounded-norm recovery when N and an additional observation are supplied; no fast N-only evaluator is claimed.
 
 - [Sawtooth Search V: A Map of 100 Functions of p and q](problems/rsa/papers/sawtooth-search-v/) · [Lean](problems/rsa/lean/RSA/FunctionMapResidues.lean) — A finite 100-row reconstruction map, local sum and gap residues, and explicit inverse inputs. The residue identities do not recover unknown factors.

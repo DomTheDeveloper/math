@@ -1,0 +1,45 @@
+{
+  "author": "Dom the Developer",
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "requested_mathlib_release": "v4.19.0",
+  "dependency_source_sha256": {
+    "Mathlib.Data.Nat.Totient": "693818cf26693fe0a962d0cfbe3ad7bb768c37f65eaa17c0ce1a2e8b0742b1ff",
+    "Mathlib.Data.Nat.Prime.Basic": "2e5f3c16a6e74b44fce13e1d73ef2d3a4c838548fdee3289cccb70d6e48bdf4a",
+    "Mathlib.Tactic.Ring": "5a3e267047718ad293e87d1d6fde600e704d3a7d280ed921bd605f5d2a4a6e2c",
+    "Mathlib.Tactic.Linarith": "1080aa2ac21e7cee050f2c4cb14dc5ad82c4bfb5f1dc5a99336005c222fca025",
+    "Mathlib.Tactic.NormNum": "9348e2bdbbe926fd04afc96e43c20982e287dda4eb3c77c96f9e7b1e366019d4"
+  },
+  "source_sha256": "71360acc1fdbf8c75747c5e213c8b65b2ea6bb81a8cea51fb62b14905c893400",
+  "exit_code": 0,
+  "verified": true,
+  "named_theorems": [
+    "repeat_q",
+    "repeat_p",
+    "alternating_pairs",
+    "paired_lists",
+    "sum_gap_square",
+    "prime_pair_coprime",
+    "mixed_sum_endpoints",
+    "no_positive_mixed_sum",
+    "totient_product",
+    "totient_sum_identity",
+    "sum_from_totient",
+    "count_on_one_to_n",
+    "count_gcd_predicate",
+    "count_complement",
+    "count_eq_sub_totient",
+    "factor_sum_from_count",
+    "decoding_sum_and_gap",
+    "decoding_product",
+    "recover_original_pair"
+  ],
+  "numeric_examples": 4,
+  "axiom_audit": [
+    "'FactorSum.mixed_sum_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FactorSum.totient_sum_identity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FactorSum.factor_sum_from_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FactorSum.decoding_product' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FactorSum.count_gcd_predicate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "scope": "Exact identities, counting equivalence, and conditional decoding; no efficiency theorem."
+}

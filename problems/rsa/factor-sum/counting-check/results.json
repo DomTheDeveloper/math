@@ -1,0 +1,111 @@
+{
+  "author": "Dom the Developer",
+  "candidate_count_histogram": {
+    "1": 854,
+    "10": 16,
+    "11": 25,
+    "12": 35,
+    "13": 30,
+    "14": 20,
+    "15": 7,
+    "2": 782,
+    "3": 33,
+    "4": 386,
+    "5": 37,
+    "6": 183,
+    "7": 35,
+    "8": 192,
+    "9": 10
+  },
+  "candidate_discriminant_tests": 8845,
+  "classification_bound_inclusive": 300,
+  "distinct_odd_prime_pairs": 276,
+  "example_prefix_gcd_tests": 42,
+  "examples": [
+    {
+      "N": 77,
+      "N_mod_24": 5,
+      "prefix_count": 0,
+      "prefix_endpoint": 3
+    },
+    {
+      "N": 143,
+      "N_mod_24": 23,
+      "derived_pair": [
+        13,
+        11
+      ],
+      "derived_sum": 24,
+      "prefix_count": 0,
+      "prefix_endpoint": 5
+    },
+    {
+      "N": 323,
+      "N_mod_24": 11,
+      "prefix_count": 0,
+      "prefix_endpoint": 13
+    },
+    {
+      "N": 527,
+      "N_mod_24": 23,
+      "derived_pair": [
+        31,
+        17
+      ],
+      "derived_sum": 48,
+      "prefix_count": 1,
+      "prefix_endpoint": 21
+    }
+  ],
+  "limitations": [
+    "Finite checks support but do not replace the written proofs.",
+    "Direct prefix counting uses one gcd test for each prefix position.",
+    "Time includes local runtime effects and is not a performance claim.",
+    "No general polynomial-time factoring or cryptographic-scale success is claimed.",
+    "The moduli-dividing-24 classification is established prior mathematics."
+  ],
+  "maximum_candidates_in_cohort": 15,
+  "maximum_product": 8633,
+  "minimum_product": 15,
+  "moduli": [
+    2,
+    3,
+    4,
+    6,
+    8,
+    12,
+    24,
+    32,
+    48,
+    64
+  ],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "prefix_gcd_tests_in_cohort": 824454,
+  "prefix_identity_checks": 2760,
+  "prime_bound_exclusive": 100,
+  "python": "3.12.16",
+  "residue_positions_considered_in_unit_cases": 51244,
+  "scope": "Fixed toy cohort; no cryptographic challenge inputs",
+  "seconds": {
+    "cohort_verification": 0.0035635029680634034,
+    "finite_classification_check": 0.9977993209995475,
+    "prefix_counting": 0.05658328998561046,
+    "residue_construction": 0.0075702080021073925,
+    "setup": 0.00011271900075371377,
+    "total": 1.0785450920002404
+  },
+  "self_inverse_unit_moduli": [
+    2,
+    3,
+    4,
+    6,
+    8,
+    12,
+    24
+  ],
+  "singleton_candidate_sets": 854,
+  "singleton_classification_checks": 27397,
+  "special_mod24_checks": 33,
+  "status": "PASS",
+  "unit_residue_recovery_checks": 2645
+}

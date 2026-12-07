@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prefix Counts and the Factor Sum | Dom the Developer</title>
+<meta name="author" content="Dom the Developer">
+<meta name="description" content="Exact shortened-count identities, residue-sum classification, proofs, and bounded verification.">
+<link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/factor-sum/counting-followup.html">
+<style>
+:root{color-scheme:light;--ink:#16283c;--muted:#5b6774;--line:#dbe3eb;--accent:#165b78}
+*{box-sizing:border-box}body{margin:0;background:#fafbfc;color:var(--ink);font:18px/1.7 Georgia,"Times New Roman",serif}
+.page{max-width:850px;margin:0 auto;padding:32px 34px 64px}a{color:var(--accent);text-underline-offset:.18em}
+nav,.byline,.files,footer{font:14px/1.7 system-ui,sans-serif}nav{margin-bottom:34px}
+header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:32px}
+h1{font-size:clamp(30px,5vw,43px);line-height:1.2;letter-spacing:-.025em;max-width:760px;margin:.2em 0 .5em}
+h2{font-size:27px;line-height:1.3;margin:2em 0 .7em}h3{font-size:21px;line-height:1.4;margin:1.6em 0 .5em}
+p{margin:1em 0}.byline{color:var(--muted)}.files{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:20px}
+.math.display{display:block;overflow-x:auto;overflow-y:hidden;padding:12px 0}
+blockquote{border-left:3px solid #74a6b7;padding:3px 20px;margin:24px 0;background:#f0f5f7}
+li{margin:.25em 0}table{border-collapse:collapse;width:100%;font-size:.9em}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}pre{overflow:auto;padding:14px;background:#eef2f5;font-size:14px}code{font-size:.85em}footer{border-top:1px solid var(--line);margin-top:42px;padding-top:20px;color:var(--muted)}
+@media(max-width:540px){body{font-size:17px}.page{padding:22px 18px 48px}h2{font-size:23px}}
+@media print{body{background:white}.page{max-width:none;padding:0}.files,nav{display:none}a{color:inherit}.math.display{overflow:visible}}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body><div class="page">
+<nav><a href="../../../">Mathematics work</a> / <a href="../">RSA and integer factorization</a></nav>
+<header>
+<h1>Prefix Counts and the Factor Sum</h1>
+<p class="byline">By <a href="https://domthedeveloper.com">Dom the Developer</a> · December 6, 2026</p>
+<div class="files"><a href="./">Original article</a><a href="counting-followup.md">Companion source</a><a href="counting-check/results.json">Verification results</a><a href="https://github.com/DomTheDeveloper/math/tree/main/problems/rsa/factor-sum/counting-check">Reproduce the checks</a></div>
+</header><main>
+<h2 id="scope">Scope</h2>
+<p>This is a follow-up to <em>From Repeated Addition to the Factor
+Sum</em>. It preserves the original article as a separate work and
+investigates exact ways to shorten the non-coprime count. All statements
+below concern ordinary integer arithmetic. The worked computations use
+only small, fixed examples.</p>
+<p>The central results are an exact prefix-count identity, a
+residue-based decoder, and a complete classification of when that
+decoder has a singleton remainder sum. The classification uses the
+established theorem that every unit modulo <code>m</code> is
+self-inverse exactly when <code>m</code> divides 24; Chebolu’s
+exposition is cited below. No novelty or priority claim is made for that
+theorem or for the elementary identities. The result is not a
+polynomial-time factoring algorithm and does not establish a
+cryptographic-scale factorization.</p>
+<h2 id="definitions-and-the-original-count">1. Definitions and the
+original count</h2>
+<p>Assume</p>
+<p><span class="math display">\[
+N=pq,\qquad p&gt;q,\qquad p,q\text{ distinct primes},\qquad S=p+q.
+\]</span></p>
+<p>The repeated-addition argument establishes</p>
+<p><span class="math display">\[
+C(N)=\#\{1\le a\le N:\gcd(a,N)&gt;1\}=p+q-1.
+\]</span></p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+S=C(N)+1=N+1-\varphi(N),
+\qquad
+p,q=\frac{S\pm\sqrt{S^2-4N}}2.
+\]</span></p>
+<p>The count is defined from <code>N</code> alone. A direct
+implementation nevertheless makes one gcd test per integer in the
+counting range. The question investigated here is how much of that range
+can be removed while retaining exact recovery.</p>
+<p>Define a prefix count for an integer <code>x &gt;= 0</code>:</p>
+<p><span class="math display">\[
+B_N(x)=\#\{1\le a\le x:\gcd(a,N)&gt;1\}.
+\]</span></p>
+<p>By inclusion-exclusion,</p>
+<p><span class="math display">\[
+B_N(x)=\left\lfloor\frac{x}{p}\right\rfloor
+      +\left\lfloor\frac{x}{q}\right\rfloor
+      -\left\lfloor\frac{x}{N}\right\rfloor.
+\tag{1}
+\]</span></p>
+<p>Indeed, a non-coprime integer is a multiple of <code>p</code> or
+<code>q</code>, and their common multiples are precisely multiples of
+<code>N</code>. In particular, for <code>0 &lt;= x &lt; N</code>,</p>
+<p><span class="math display">\[
+B_N(x)=\left\lfloor\frac{x}{p}\right\rfloor
+      +\left\lfloor\frac{x}{q}\right\rfloor.
+\tag{2}
+\]</span></p>
+<p>The formulas identify the exact count but do not give its fast public
+evaluation, because the denominators <code>p</code> and <code>q</code>
+are hidden.</p>
+<h2 id="the-prefix-and-remainder-theorem">2. The prefix-and-remainder
+theorem</h2>
+<p><strong>Theorem 1.</strong> Let <code>k &gt;= 2</code> be an integer,
+and define</p>
+<p><span class="math display">\[
+B_k=B_N\!\left(\left\lfloor\frac Nk\right\rfloor\right),
+\qquad r=p\bmod k,\qquad s=q\bmod k,
+\]</span></p>
+<p>with canonical remainders <code>0 &lt;= r,s &lt; k</code>. Then</p>
+<p><span class="math display">\[
+\boxed{
+B_k=\left\lfloor\frac pk\right\rfloor
+    +\left\lfloor\frac qk\right\rfloor,
+\qquad
+S=kB_k+r+s.
+}
+\tag{3}
+\]</span></p>
+<p><strong>Proof.</strong> Since <code>k &gt;= 2</code>, the prefix
+endpoint is below <code>N</code>, so (2) applies. Nested integer
+division gives</p>
+<p><span class="math display">\[
+\left\lfloor\frac{\lfloor N/k\rfloor}{p}\right\rfloor
+=\left\lfloor\frac{N}{kp}\right\rfloor
+=\left\lfloor\frac qk\right\rfloor.
+\]</span></p>
+<p>The corresponding identity with <code>p</code> and <code>q</code>
+exchanged gives the first equality. Writing <code>p=ku+r</code> and
+<code>q=kv+s</code> then gives <code>S=k(u+v)+r+s</code>.
+<strong>QED.</strong></p>
+<p>The product supplies the public constraint</p>
+<p><span class="math display">\[
+rs\equiv N\pmod k.
+\tag{4}
+\]</span></p>
+<p>Thus the exact count through <code>floor(N/k)</code> places the sum
+in the interval</p>
+<p><span class="math display">\[
+\boxed{kB_k\le S\le kB_k+2k-2.}
+\tag{5}
+\]</span></p>
+<p>There are at most <code>2k-1</code> integer possibilities before
+applying (4). If <code>gcd(N,k)=1</code>, both remainders are nonzero,
+sharpening the lower bound to <code>k B_k + 2</code>.</p>
+<h3 id="a-public-residue-decoder">A public residue decoder</h3>
+<p>Suppose <code>gcd(N,k)=1</code>. Let</p>
+<p><span class="math display">\[
+T_k(N)=
+\left\{r+(Nr^{-1}\bmod k):
+1\le r&lt;k,\ \gcd(r,k)=1\right\},
+\tag{6}
+\]</span></p>
+<p>where the parenthesized remainder is canonical. The true sum belongs
+to</p>
+<p><span class="math display">\[
+\boxed{\{kB_k+t:t\in T_k(N)\}.}
+\tag{7}
+\]</span></p>
+<p>For each candidate <code>s</code>, the decoder checks whether
+<code>s^2-4N</code> is a nonnegative perfect square <code>d^2</code>,
+whether <code>(s-d)/2</code> is an integer greater than one, and whether
+the two resulting roots multiply to <code>N</code>. Under the
+distinct-semiprime promise there is exactly one nontrivial unordered
+factor pair, so the true factor sum is the unique surviving sum.</p>
+<p>This is a conditional exact decoder: its uncomputed input is
+<code>B_k</code>.</p>
+<h2 id="exact-one-count-formulas">3. Exact one-count formulas</h2>
+<p>For distinct odd primes, <code>k=2</code> has <code>r=s=1</code>,
+so</p>
+<p><span class="math display">\[
+\boxed{S=2(B_2+1).}
+\tag{8}
+\]</span></p>
+<p>More generally, suppose <code>k &gt;= 2</code>, <code>k</code>
+divides 24, and</p>
+<p><span class="math display">\[
+N\equiv-1\pmod k.
+\]</span></p>
+<p>Every unit modulo such a <code>k</code> is self-inverse. Hence</p>
+<p><span class="math display">\[
+s\equiv-r^{-1}\equiv-r\pmod k.
+\]</span></p>
+<p>Since both canonical residues lie in <code>1,...,k-1</code>, this
+implies <code>r+s=k</code>, and Theorem 1 yields</p>
+<p><span class="math display">\[
+\boxed{
+S=k\left(B_N\!\left(\left\lfloor\frac Nk\right\rfloor\right)+1\right).
+}
+\tag{9}
+\]</span></p>
+<p>The largest such modulus is 24. In particular,</p>
+<p><span class="math display">\[
+\boxed{
+N\equiv23\pmod{24}
+\quad\Longrightarrow\quad
+S=24\left(B_N\!\left(\left\lfloor\frac
+N{24}\right\rfloor\right)+1\right).
+}
+\tag{10}
+\]</span></p>
+<h3 id="example-527">Example: 527</h3>
+<p>For <code>N=527</code>, we have <code>N mod 24 = 23</code> and
+<code>floor(N/24)=21</code>. Among the integers <code>1,...,21</code>,
+exactly one has nontrivial gcd with 527: the integer 17. Thus</p>
+<p><span class="math display">\[
+B_{24}=1,\qquad S=24(1+1)=48.
+\]</span></p>
+<p>The discriminant is</p>
+<p><span class="math display">\[
+48^2-4(527)=196=14^2,
+\]</span></p>
+<p>and the factors are <code>(48+14)/2=31</code> and
+<code>(48-14)/2=17</code>.</p>
+<p>Counting 21 positions instead of 527 is a concrete reduction for this
+literal implementation. For growing <code>N</code>, division by the
+fixed constant 24 does not change the exponential dependence on binary
+input length.</p>
+<h2 id="exactly-when-is-the-residue-sum-unique">4. Exactly when is the
+residue sum unique?</h2>
+<p><strong>Theorem 2: scoped singleton classification.</strong> Let
+<code>m &gt;= 2</code> and <code>gcd(n,m)=1</code>. Define
+<code>T_m(n)</code> by (6). Then</p>
+<p><span class="math display">\[
+\boxed{
+|T_m(n)|=1
+\quad\Longleftrightarrow\quad
+m\mid24\ \text{and}\ n\equiv-1\pmod m.
+}
+\tag{11}
+\]</span></p>
+<p>When the set is a singleton, it is <code>{m}</code>.</p>
+<p><strong>Proof.</strong> Put <code>b=n mod m</code>, where
+<code>1 &lt;= b &lt; m</code>. The choices <code>r=1</code> and
+<code>r=m-1</code> in (6) produce</p>
+<p><span class="math display">\[
+1+b\qquad\text{and}\qquad2m-1-b.
+\]</span></p>
+<p>If the set is a singleton, these values are equal. Thus
+<code>b=m-1</code>, and the common value is <code>m</code>. For every
+unit <code>r</code>, equality of its canonical residue sum to
+<code>m</code> now implies</p>
+<p><span class="math display">\[
+(-r^{-1}\bmod m)=m-r,
+\]</span></p>
+<p>so <code>r^{-1} == r (mod m)</code>, or
+<code>r^2 == 1 (mod m)</code>.</p>
+<p>We recall the elementary classification of moduli with this property
+[1]. If an odd prime <code>ell &gt;= 5</code> divides <code>m</code>,
+the Chinese remainder theorem supplies a unit equal to 2 modulo that
+prime power and 1 modulo the other prime powers. Its square is not 1
+modulo <code>ell</code>. The same construction modulo 9 rules out a
+factor 9, since <code>2^2-1=3</code>. A unit congruent to 3 modulo the
+2-power part rules out a factor 16, since <code>3^2-1=8</code>.
+Therefore the only possible prime powers in <code>m</code> are
+<code>2^a</code> with <code>a &lt;= 3</code> and <code>3^b</code> with
+<code>b &lt;= 1</code>, so <code>m</code> divides 24.</p>
+<p>Conversely, every odd integer has square 1 modulo 8, and every
+integer not divisible by 3 has square 1 modulo 3. Therefore every unit
+modulo a divisor of 24 is self-inverse. If additionally
+<code>n == -1 (mod m)</code>, the canonical partner of <code>r</code> is
+<code>m-r</code>; all residue sums are <code>m</code>.
+<strong>QED.</strong></p>
+<p><strong>Scope of the conclusion.</strong> This theorem classifies the
+sums admitted by the local unit-product congruence alone. It does not
+prove that 24 is the best modulus for general factoring, that larger
+moduli are useless, or that other counting algorithms face a lower
+bound. Larger moduli can produce several candidate sums, which can still
+be tested. Global product information can eliminate candidates beyond
+this local congruence.</p>
+<p>The classification of self-inverse units is established prior
+mathematics; see Chebolu [1]. Its use here is a derived application to
+prefix counts.</p>
+<h2 id="account-for-both-counting-and-reconstruction">5. Account for
+both counting and reconstruction</h2>
+<p>The straightforward implementation has two costs:</p>
+<ol type="1">
+<li>A direct prefix count uses <code>floor(N/k)</code> gcd tests.</li>
+<li>Enumerating the residue construction (6) examines <code>k-1</code>
+residue positions, computes the inverses of units, and performs exact
+candidate checks.</li>
+</ol>
+<p>Ignoring polynomial factors for bit arithmetic, these terms yield</p>
+<p><span class="math display">\[
+O(N/k+k)
+\tag{12}
+\]</span></p>
+<p>work for this implementation. Balancing the terms chooses
+<code>k</code> near <code>sqrt(N)</code> and gives order
+<code>sqrt(N)</code> work. Taking <code>k</code> very large shortens the
+prefix but increases the explicit residue search. The construction
+therefore does not turn the exact count into a polynomial-time
+algorithm.</p>
+<p>This cost analysis is about the specified direct scan and explicit
+residue enumeration. It is not a lower bound against implicit or
+algebraically compressed evaluations of either component.</p>
+<h2 id="other-exact-aggregation-routes">6. Other exact aggregation
+routes</h2>
+<h3 id="block-counts-and-bounded-discrepancy">6.1 Block counts and
+bounded discrepancy</h3>
+<p>For <code>0 &lt;= L &lt;= R &lt; N</code>, write <code>w=R-L</code>.
+Equation (2) gives</p>
+<p><span class="math display">\[
+B_N(R)-B_N(L)
+=\left\lfloor\frac Rp\right\rfloor-\left\lfloor\frac Lp\right\rfloor
++\left\lfloor\frac Rq\right\rfloor-\left\lfloor\frac Lq\right\rfloor.
+\tag{13}
+\]</span></p>
+<p>Subtract <code>w(1/p+1/q)=wS/N</code>. Each pair of fractional parts
+contributes a number strictly between -1 and 1. Hence</p>
+<p><span class="math display">\[
+\boxed{
+\left|B_N(R)-B_N(L)-\frac{wS}{N}\right|&lt;2.
+}
+\tag{14}
+\]</span></p>
+<p>For a prefix the error is one-sided:</p>
+<p><span class="math display">\[
+0\le\frac{xS}{N}-B_N(x)&lt;2\qquad(0\le x&lt;N).
+\tag{15}
+\]</span></p>
+<p>An exact block count therefore restricts the factor sum. These
+inequalities do not provide the count without the hidden
+denominators.</p>
+<h3 id="summatory-totients-an-exact-factorization-free-route">6.2
+Summatory totients: an exact factorization-free route</h3>
+<p>Let</p>
+<p><span class="math display">\[
+\Phi(x)=\sum_{n=1}^{x}\varphi(n).
+\]</span></p>
+<p>Then <code>phi(N)=Phi(N)-Phi(N-1)</code>. The classical divisor
+identity <code>sum_{d|n} phi(d)=n</code> gives</p>
+<p><span class="math display">\[
+\sum_{k=1}^{x}\Phi\!\left(\left\lfloor\frac xk\right\rfloor\right)
+=\sum_{n=1}^{x}\sum_{d\mid n}\varphi(d)
+=\frac{x(x+1)}2.
+\]</span></p>
+<p>Isolating the term <code>k=1</code> yields the exact recurrence</p>
+<p><span class="math display">\[
+\boxed{
+\Phi(x)=\frac{x(x+1)}2-
+\sum_{k=2}^{x}\Phi\!\left(\left\lfloor\frac xk\right\rfloor\right).
+}
+\tag{16}
+\]</span></p>
+<p>Equal floor quotients can be grouped and intermediate values reused.
+The number of distinct quotients in one such sum is of order
+<code>sqrt(x)</code>, but that observation alone does not bound the
+total recursive work or setup cost.</p>
+<p>Brown [2] reports a summatory algorithm with soft-Theta
+<code>x^(2/3)</code> time and soft-Theta <code>x^(1/3)</code> space, and
+a computation at <code>10^19</code>. Applying an exact summatory
+algorithm at <code>N</code> and <code>N-1</code> is a genuine route to
+an individual totient without supplied factors. That stated cost remains
+exponential in the bit length of <code>N</code>. It also computes a much
+larger object than the one local count sought here. Brown’s algorithm
+was not implemented or benchmarked in the toy validation accompanying
+this note.</p>
+<h3 id="mobius-inversion">6.3 Mobius inversion</h3>
+<p>The indicator identity</p>
+<p><span class="math display">\[
+\mathbf1_{\gcd(a,N)=1}
+=\sum_{d\mid\gcd(a,N)}\mu(d)
+\]</span></p>
+<p>gives</p>
+<p><span class="math display">\[
+\#\{1\le a\le x:\gcd(a,N)=1\}
+=\sum_{d\mid N}\mu(d)\left\lfloor\frac xd\right\rfloor.
+\tag{17}
+\]</span></p>
+<p>For a distinct semiprime the divisor set is <code>{1,p,q,N}</code>.
+This compresses the formal sum to four terms, but two of their
+denominators are the hidden factors. Merely writing the divisor sum does
+not supply those denominators. NIST records the associated standard
+divisor and inversion identities [3,4].</p>
+<h3 id="block-product-certificates">6.4 Block-product certificates</h3>
+<p>For <code>0 &lt;= L &lt; R &lt;= N</code>, put</p>
+<p><span class="math display">\[
+G=\gcd\!\left(N,\prod_{a=L+1}^{R}a\right).
+\]</span></p>
+<p>If <code>G=1</code>, the block has no non-coprime entries. If
+<code>1&lt;G&lt;N</code>, a proper factor has already been found. If
+<code>G=N</code>, the count is not determined: for example, the blocks
+<code>1,...,11</code> and <code>1,...,77</code> both give gcd 77 with
+<code>N=77</code>, while their non-coprime counts are respectively 2 and
+17.</p>
+<p>Fast polynomial and product methods are established tools for sharing
+work across candidate checks. Their construction and evaluation must
+both be counted. Harvey and Hittmeir [5] provide a rigorous
+deterministic factoring bound of</p>
+<p><span class="math display">\[
+O\!\left(
+\frac{N^{1/5}\log^{16/5}N}{(\log\log N)^{3/5}}
+\right)
+\]</span></p>
+<p>bit operations, a useful documented comparison. This note neither
+implements that algorithm nor asserts that it is the current practical
+record.</p>
+<h3
+id="why-elementary-sampling-does-not-cheaply-give-the-exact-count">6.5
+Why elementary sampling does not cheaply give the exact count</h3>
+<p>Let <code>a</code> be uniform on <code>1,...,N-1</code>, and set
+<code>Y=1</code> if <code>gcd(a,N)&gt;1</code>, otherwise 0. There are
+<code>S-2</code> successes in this range, so</p>
+<p><span class="math display">\[
+\delta=\mathbb P(Y=1)=\frac{S-2}{N-1}.
+\]</span></p>
+<p>For <code>m</code> independent samples with replacement, the unbiased
+estimate</p>
+<p><span class="math display">\[
+\widehat K=\frac{N-1}{m}\sum_{i=1}^{m}Y_i
+\]</span></p>
+<p>of <code>K=S-2</code> has variance</p>
+<p><span class="math display">\[
+\operatorname{Var}(\widehat K)
+=\frac{(N-1)^2\delta(1-\delta)}m.
+\tag{18}
+\]</span></p>
+<p>For balanced factors, meaning a fixed bound on <code>p/q</code>, this
+particular estimator needs order <code>N^(3/2)</code> samples for a
+constant root-mean-square count error. This follows from
+<code>delta=Theta(N^(-1/2))</code>. It is a statement about the
+specified estimator, not all probabilistic methods. Moreover, a
+successful non-coprime sample in <code>1,...,N-1</code> already has a
+proper gcd, so exact-count estimation is an unnecessarily demanding
+objective for that elementary sampling procedure.</p>
+<h2 id="reproducible-bounded-validation">7. Reproducible bounded
+validation</h2>
+<p>The accompanying <code>counting-check/verify.py</code> uses only
+Python’s standard library. Run:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> counting-check/verify.py</span></code></pre></div>
+<p>The script constructs all 276 unordered pairs of distinct odd primes
+below 100 and evaluates the prefix counts using only <code>N</code> and
+each selected modulus. Known factors are used to audit the identities
+and recovered results.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Check</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Distinct odd-prime pairs below 100</td>
+<td style="text-align: right;">276</td>
+</tr>
+<tr class="even">
+<td>Prefix identities across ten moduli</td>
+<td style="text-align: right;">2,760 / 2,760</td>
+</tr>
+<tr class="odd">
+<td>Coprime-modulus candidate recoveries</td>
+<td style="text-align: right;">2,645 / 2,645</td>
+</tr>
+<tr class="even">
+<td>Singleton candidate sets in that cohort</td>
+<td style="text-align: right;">854</td>
+</tr>
+<tr class="odd">
+<td>Largest candidate set in that cohort</td>
+<td style="text-align: right;">15 sums</td>
+</tr>
+<tr class="even">
+<td>Direct gcd tests in the cohort’s prefix counts</td>
+<td style="text-align: right;">824,454</td>
+</tr>
+<tr class="odd">
+<td>Residue positions considered in coprime-modulus cases</td>
+<td style="text-align: right;">51,244</td>
+</tr>
+</tbody>
+</table>
+<p>The ten moduli are <code>2,3,4,6,8,12,24,32,48,64</code>. The script
+also checks the singleton criterion for every unit product class modulo
+each integer from 2 through 300: 27,397 cases. The self-inverse-unit
+moduli in that range are exactly <code>2,3,4,6,8,12,24</code>.</p>
+<p>The JSON receipt records the candidate histogram, exact operation
+counters, toy examples, incidental runtime observations, and software
+version. The additional four displayed examples use a further 42 prefix
+gcd tests, recorded separately. No cryptographic challenge is included.
+Finite checks support the implementation and examples; the proofs
+establish the general identities.</p>
+<h2 id="paths-forward">Paths forward</h2>
+<p>The useful target is an exact public evaluator for
+<code>B_N(floor(N/k))</code> or an implicit decoder for the
+remainder-sum set, with construction-inclusive cost better than the
+direct <code>N/k + k</code> tradeoff. A proposed improvement should
+state its admissible inputs, correctness proof, total bit cost, memory
+and reusable precomputation. It should first be checked against the
+fixed toy cohort without using the factors inside its counting or
+decoding function.</p>
+<p>The strongest conclusion established here is exact shortened-count
+recovery and a scoped classification of residue ambiguity. General fast
+factor selection remains unresolved by this construction.</p>
+<h2 id="references">References</h2>
+<ol type="1">
+<li>Sunil K. Chebolu, <em>What is special about the divisors of
+24?</em>, Mathematics Magazine 85(5), 2012, 366-372. <a
+href="https://arxiv.org/abs/1104.5052">arXiv:1104.5052</a>. The
+self-inverse-unit classification used in Theorem 2 is prior
+mathematics.</li>
+<li>Lucas Augustus Brown, <em>Computation of the Totient Summatory
+Function</em>, 2025. <a
+href="https://arxiv.org/abs/2506.07386">arXiv:2506.07386</a>.</li>
+<li>NIST Digital Library of Mathematical Functions, <a
+href="https://dlmf.nist.gov/27.6">Section 27.6: Divisor Sums</a>.</li>
+<li>NIST Digital Library of Mathematical Functions, <a
+href="https://dlmf.nist.gov/27.5">Section 27.5: Inversion
+Formulas</a>.</li>
+<li>David Harvey and Markus Hittmeir, <em>A log-log speedup for exponent
+one-fifth deterministic integer factorisation</em>, 2021 preprint;
+Mathematics of Computation. <a
+href="https://arxiv.org/abs/2105.11105">arXiv:2105.11105</a>, <a
+href="https://doi.org/10.1090/mcom/3708">DOI:10.1090/mcom/3708</a>.</li>
+</ol>
+
+</main>
+<footer>Mathematics work — by <a href="https://domthedeveloper.com">Dom the Developer</a>.<br>
+<a href="https://github.com/DomTheDeveloper/math/tree/main/problems/rsa/factor-sum">Publication sources and proof scope</a></footer>
+</div></body></html>
