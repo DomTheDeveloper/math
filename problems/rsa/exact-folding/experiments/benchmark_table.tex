@@ -1,0 +1,16 @@
+\begin{table}[tb]
+\centering\small
+\begin{tabular}{rrrrr}
+\toprule
+$b$ & \multicolumn{2}{c}{$k=10^{12}$ (ms)} & \multicolumn{2}{c}{$k=2^b+1$ (ms)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+& Median & Largest & Median & Largest \\
+\midrule
+2048 & 0.158478 & 0.246440 & 13.283234 & 17.885539 \\
+4096 & 0.532815 & 0.935515 & 94.609443 & 127.185346 \\
+8192 & 2.664765 & 3.293674 & 704.064662 & 974.327941 \\
+\bottomrule
+\end{tabular}
+\caption{Measured call times on eight standard denominator fixtures at each width, with three repetitions per case. Median means the median of the eight case medians; Largest is the largest case median. The extra public 2048-bit product is recorded separately. These measurements are not universal wall-clock bounds.}
+\label{tab:measurements}
+\end{table}

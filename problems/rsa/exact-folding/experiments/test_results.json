@@ -1,0 +1,12 @@
+{
+  "author_label": "Dom the Developer",
+  "tests_run": 7,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "all_passed": true,
+  "independent_fraction_grid_checks": 70752,
+  "odd_denominator_gcd_checks": 24960,
+  "elapsed_ns": 509936800,
+  "scope": "Exact tent-fold evaluation; no cryptographic factor recovery."
+}

@@ -1,0 +1,129 @@
+{
+  "author_label": "Dom the Developer",
+  "source_sha256": {
+    "exact_tent.py": "6a60af6dc853b4ca4ff9b44dc64a084fceb0497aed4165f81b7812786a12f5a4",
+    "benchmark_folds.py": "1554edfab3a9206d87577fe2e87612572b5e01c9df926fcefd8c66ef89ff59b5",
+    "test_exact_tent.py": "d52825ae41edd4f2d96ed56086eee21eb8270a3f03972e974cb4a7797296bd2b"
+  },
+  "measurements": [
+    {
+      "bits": 2048,
+      "depth_label": "bit_length",
+      "main_fixture_count": 8,
+      "median_of_case_medians_ms": 0.0026635,
+      "min_case_median_ms": 0.002534,
+      "max_case_median_ms": 0.004106,
+      "hash_fixture_count": 3,
+      "hash_median_of_case_medians_ms": 0.002583,
+      "max_verification_ms": 0.142293
+    },
+    {
+      "bits": 2048,
+      "depth_label": "10^12",
+      "main_fixture_count": 8,
+      "median_of_case_medians_ms": 0.158478,
+      "min_case_median_ms": 0.009604,
+      "max_case_median_ms": 0.24644,
+      "hash_fixture_count": 3,
+      "hash_median_of_case_medians_ms": 0.245839,
+      "max_verification_ms": 1.420142
+    },
+    {
+      "bits": 2048,
+      "depth_label": "2^b+1",
+      "main_fixture_count": 8,
+      "median_of_case_medians_ms": 13.283234499999999,
+      "min_case_median_ms": 0.018879,
+      "max_case_median_ms": 17.885539,
+      "hash_fixture_count": 3,
+      "hash_median_of_case_medians_ms": 17.450126,
+      "max_verification_ms": 77.419608
+    },
+    {
+      "bits": 4096,
+      "depth_label": "bit_length",
+      "main_fixture_count": 8,
+      "median_of_case_medians_ms": 0.004963,
+      "min_case_median_ms": 0.004758,
+      "max_case_median_ms": 0.00635,
+      "hash_fixture_count": 3,
+      "hash_median_of_case_medians_ms": 0.004968,
+      "max_verification_ms": 0.29953
+    },
+    {
+      "bits": 4096,
+      "depth_label": "10^12",
+      "main_fixture_count": 8,
+      "median_of_case_medians_ms": 0.532815,
+      "min_case_median_ms": 0.028523,
+      "max_case_median_ms": 0.935515,
+      "hash_fixture_count": 3,
+      "hash_median_of_case_medians_ms": 0.880252,
+      "max_verification_ms": 4.10345
+    },
+    {
+      "bits": 4096,
+      "depth_label": "2^b+1",
+      "main_fixture_count": 8,
+      "median_of_case_medians_ms": 94.6094435,
+      "min_case_median_ms": 0.05971,
+      "max_case_median_ms": 127.185346,
+      "hash_fixture_count": 3,
+      "hash_median_of_case_medians_ms": 123.570459,
+      "max_verification_ms": 519.222326
+    },
+    {
+      "bits": 8192,
+      "depth_label": "bit_length",
+      "main_fixture_count": 8,
+      "median_of_case_medians_ms": 0.013094999999999999,
+      "min_case_median_ms": 0.012739,
+      "max_case_median_ms": 0.018838,
+      "hash_fixture_count": 3,
+      "hash_median_of_case_medians_ms": 0.01283,
+      "max_verification_ms": 0.977358
+    },
+    {
+      "bits": 8192,
+      "depth_label": "10^12",
+      "main_fixture_count": 8,
+      "median_of_case_medians_ms": 2.6647654999999997,
+      "min_case_median_ms": 0.144988,
+      "max_case_median_ms": 3.293674,
+      "hash_fixture_count": 3,
+      "hash_median_of_case_medians_ms": 3.095757,
+      "max_verification_ms": 17.423855
+    },
+    {
+      "bits": 8192,
+      "depth_label": "2^b+1",
+      "main_fixture_count": 8,
+      "median_of_case_medians_ms": 704.064662,
+      "min_case_median_ms": 0.091537,
+      "max_case_median_ms": 974.327941,
+      "hash_fixture_count": 3,
+      "hash_median_of_case_medians_ms": 973.712168,
+      "max_verification_ms": 4056.517058
+    }
+  ],
+  "all_source_hashes_match": true,
+  "all_csv_rows_match_json": true,
+  "benchmark_case_count": 75,
+  "distinct_fixture_count": 25,
+  "online_call_count": 225,
+  "large_correctness_checks": 525,
+  "repeat_consistency_checks": 150,
+  "unit_test_receipt": {
+    "author_label": "Dom the Developer",
+    "tests_run": 7,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "all_passed": true,
+    "independent_fraction_grid_checks": 70752,
+    "odd_denominator_gcd_checks": 24960,
+    "elapsed_ns": 509936800,
+    "scope": "Exact tent-fold evaluation; no cryptographic factor recovery."
+  },
+  "scope": "Exact arithmetic fold evaluation only; no unknown factor or sawtooth index recovery."
+}

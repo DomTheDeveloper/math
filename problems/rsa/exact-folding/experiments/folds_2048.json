@@ -1,0 +1,1728 @@
+{
+  "schema_version": 1,
+  "author_label": "Dom the Developer",
+  "claim_scope": "Exact tent-fold evaluation at specified rational inputs; no factor or index recovery.",
+  "module_version": "1.0.0",
+  "runtime": {
+    "implementation": "CPython",
+    "python_version": "3.12.16",
+    "pointer_bits": 64
+  },
+  "clock": {
+    "name": "perf_counter_ns",
+    "monotonic": true,
+    "resolution_seconds": 1e-09
+  },
+  "fixture_seed_prefix": "Dom the Developer | exact-tent-fold | benchmark-v1",
+  "source_sha256": {
+    "exact_tent.py": "6a60af6dc853b4ca4ff9b44dc64a084fceb0497aed4165f81b7812786a12f5a4",
+    "benchmark_folds.py": "1554edfab3a9206d87577fe2e87612572b5e01c9df926fcefd8c66ef89ff59b5",
+    "test_exact_tent.py": "d52825ae41edd4f2d96ed56086eee21eb8270a3f03972e974cb4a7797296bd2b"
+  },
+  "timing_definitions": {
+    "fixture_build_ns": "Construct a denominator once; shared by its three depth cases.",
+    "case_setup_ns": "Construct depth and the case identifier; excludes fixture build.",
+    "online_samples_ns": "Each exact fold call only; no serialization, verification, or input construction.",
+    "verification_ns": "Independent binary modular exponentiation, composition, endpoints, and interior checks.",
+    "first_answer_accounted_ns": "fixture build + case setup + first online call + all verification; excludes repeat timing calls."
+  },
+  "storage": {
+    "answer_index_precomputed": false,
+    "peak_memory_measured": false
+  },
+  "interpretation": [
+    "Measured elapsed times apply to this runtime and these fixtures, not every integer of a given size.",
+    "The algebraic correctness and bit-complexity statements cover all valid integer inputs.",
+    "Depth is represented in binary; 2^b+1 has b+1 bits.",
+    "Deterministic hash fixtures have no asserted primality or cryptographic-key status.",
+    "No unknown factor, private key, or prime-product sawtooth index is recovered."
+  ],
+  "complete": true,
+  "summary": {
+    "benchmark_cases": 27,
+    "online_calls": 81,
+    "large_correctness_checks": 189,
+    "repeat_consistency_checks": 54,
+    "groups": [
+      {
+        "denominator_bits": 2048,
+        "depth_label": "bit_length",
+        "denominator_count": 9,
+        "median_of_case_medians_ns": 2654,
+        "minimum_case_median_ns": 2534,
+        "maximum_case_median_ns": 4106,
+        "all_verification_passed": true
+      },
+      {
+        "denominator_bits": 2048,
+        "depth_label": "10^12",
+        "denominator_count": 9,
+        "median_of_case_medians_ns": 175654,
+        "minimum_case_median_ns": 9604,
+        "maximum_case_median_ns": 275083,
+        "all_verification_passed": true
+      },
+      {
+        "denominator_bits": 2048,
+        "depth_label": "2^b+1",
+        "denominator_count": 9,
+        "median_of_case_medians_ns": 16871166,
+        "minimum_case_median_ns": 18879,
+        "maximum_case_median_ns": 18195284,
+        "all_verification_passed": true
+      }
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "b2048:power_of_two:bit_length",
+      "denominator_bits": 2048,
+      "denominator_label": "power_of_two",
+      "denominator_parity": "even",
+      "input_numerator_hex": "0x1",
+      "denominator_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "depth_label": "bit_length",
+      "depth_hex": "0x800",
+      "depth_bits": 12,
+      "output_numerator_hex": "0x0",
+      "output_denominator_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "output_numerator_bits": 0,
+      "fixture_build_ns": 1652,
+      "case_setup_ns": 741,
+      "online_samples_ns": [
+        8062,
+        4106,
+        2825
+      ],
+      "online_median_ns": 4106,
+      "online_min_ns": 2825,
+      "online_max_ns": 8062,
+      "verification_ns": 29024,
+      "first_answer_accounted_ns": 39479,
+      "verification": {
+        "all_passed": true,
+        "checks": 7,
+        "independent_reference_modulus": "denominator d, not 2d",
+        "independent_reference_exponent": "depth - 1",
+        "independent_reference_power_hex": "0x0",
+        "reference_squarings": 10,
+        "reference_multiplications": 11,
+        "reference_modular_products": 21,
+        "composition_literal_prefix_steps": 17,
+        "representative_inputs": [
+          {
+            "input_numerator_hex": "0x0",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          }
+        ],
+        "operation_count_note": "Counts describe the reference binary algorithm, not CPython pow internals."
+      }
+    },
+    {
+      "case_id": "b2048:power_of_two:10^12",
+      "denominator_bits": 2048,
+      "denominator_label": "power_of_two",
+      "denominator_parity": "even",
+      "input_numerator_hex": "0x1",
+      "denominator_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "depth_label": "10^12",
+      "depth_hex": "0xe8d4a51000",
+      "depth_bits": 40,
+      "output_numerator_hex": "0x0",
+      "output_denominator_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "output_numerator_bits": 0,
+      "fixture_build_ns": 1652,
+      "case_setup_ns": 1112,
+      "online_samples_ns": [
+        12509,
+        9604,
+        8253
+      ],
+      "online_median_ns": 9604,
+      "online_min_ns": 8253,
+      "online_max_ns": 12509,
+      "verification_ns": 48293,
+      "first_answer_accounted_ns": 63566,
+      "verification": {
+        "all_passed": true,
+        "checks": 7,
+        "independent_reference_modulus": "denominator d, not 2d",
+        "independent_reference_exponent": "depth - 1",
+        "independent_reference_power_hex": "0x0",
+        "reference_squarings": 39,
+        "reference_multiplications": 24,
+        "reference_modular_products": 63,
+        "composition_literal_prefix_steps": 17,
+        "representative_inputs": [
+          {
+            "input_numerator_hex": "0x0",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          }
+        ],
+        "operation_count_note": "Counts describe the reference binary algorithm, not CPython pow internals."
+      }
+    },
+    {
+      "case_id": "b2048:power_of_two:2^b+1",
+      "denominator_bits": 2048,
+      "denominator_label": "power_of_two",
+      "denominator_parity": "even",
+      "input_numerator_hex": "0x1",
+      "denominator_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "depth_label": "2^b+1",
+      "depth_hex": "0x100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+      "depth_bits": 2049,
+      "output_numerator_hex": "0x0",
+      "output_denominator_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "output_numerator_bits": 0,
+      "fixture_build_ns": 1652,
+      "case_setup_ns": 1392,
+      "online_samples_ns": [
+        24096,
+        18879,
+        17857
+      ],
+      "online_median_ns": 18879,
+      "online_min_ns": 17857,
+      "online_max_ns": 24096,
+      "verification_ns": 326540,
+      "first_answer_accounted_ns": 353680,
+      "verification": {
+        "all_passed": true,
+        "checks": 7,
+        "independent_reference_modulus": "denominator d, not 2d",
+        "independent_reference_exponent": "depth - 1",
+        "independent_reference_power_hex": "0x0",
+        "reference_squarings": 2048,
+        "reference_multiplications": 1,
+        "reference_modular_products": 2049,
+        "composition_literal_prefix_steps": 17,
+        "representative_inputs": [
+          {
+            "input_numerator_hex": "0x0",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          }
+        ],
+        "operation_count_note": "Counts describe the reference binary algorithm, not CPython pow internals."
+      }
+    },
+    {
+      "case_id": "b2048:lower_endpoint_plus_one:bit_length",
+      "denominator_bits": 2048,
+      "denominator_label": "lower_endpoint_plus_one",
+      "denominator_parity": "odd",
+      "input_numerator_hex": "0x1",
+      "denominator_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+      "depth_label": "bit_length",
+      "depth_hex": "0x800",
+      "depth_bits": 12,
+      "output_numerator_hex": "0x2",
+      "output_denominator_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+      "output_numerator_bits": 2,
+      "fixture_build_ns": 1452,
+      "case_setup_ns": 911,
+      "online_samples_ns": [
+        5318,
+        3185,
+        2584
+      ],
+      "online_median_ns": 3185,
+      "online_min_ns": 2584,
+      "online_max_ns": 5318,
+      "verification_ns": 75423,
+      "first_answer_accounted_ns": 83104,
+      "verification": {
+        "all_passed": true,
+        "checks": 7,
+        "independent_reference_modulus": "denominator d, not 2d",
+        "independent_reference_exponent": "depth - 1",
+        "independent_reference_power_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "reference_squarings": 10,
+        "reference_multiplications": 11,
+        "reference_modular_products": 21,
+        "composition_literal_prefix_steps": 17,
+        "representative_inputs": [
+          {
+            "input_numerator_hex": "0x0",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "output_numerator_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "output_numerator_hex": "0x2",
+            "passed": true
+          }
+        ],
+        "operation_count_note": "Counts describe the reference binary algorithm, not CPython pow internals."
+      }
+    },
+    {
+      "case_id": "b2048:lower_endpoint_plus_one:10^12",
+      "denominator_bits": 2048,
+      "denominator_label": "lower_endpoint_plus_one",
+      "denominator_parity": "odd",
+      "input_numerator_hex": "0x1",
+      "denominator_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+      "depth_label": "10^12",
+      "depth_hex": "0xe8d4a51000",
+      "depth_bits": 40,
+      "output_numerator_hex": "0x200000000000000000000000000",
+      "output_denominator_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+      "output_numerator_bits": 106,
+      "fixture_build_ns": 1452,
+      "case_setup_ns": 1062,
+      "online_samples_ns": [
+        171327,
+        141302,
+        139560
+      ],
+      "online_median_ns": 141302,
+      "online_min_ns": 139560,
+      "online_max_ns": 171327,
+      "verification_ns": 546500,
+      "first_answer_accounted_ns": 720341,
+      "verification": {
+        "all_passed": true,
+        "checks": 7,
+        "independent_reference_modulus": "denominator d, not 2d",
+        "independent_reference_exponent": "depth - 1",
+        "independent_reference_power_hex": "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000000000000001",
+        "reference_squarings": 39,
+        "reference_multiplications": 24,
+        "reference_modular_products": 63,
+        "composition_literal_prefix_steps": 17,
+        "representative_inputs": [
+          {
+            "input_numerator_hex": "0x0",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "output_numerator_hex": "0x100000000000000000000000000",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "output_numerator_hex": "0x200000000000000000000000000",
+            "passed": true
+          }
+        ],
+        "operation_count_note": "Counts describe the reference binary algorithm, not CPython pow internals."
+      }
+    },
+    {
+      "case_id": "b2048:lower_endpoint_plus_one:2^b+1",
+      "denominator_bits": 2048,
+      "denominator_label": "lower_endpoint_plus_one",
+      "denominator_parity": "odd",
+      "input_numerator_hex": "0x1",
+      "denominator_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+      "depth_label": "2^b+1",
+      "depth_hex": "0x100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+      "depth_bits": 2049,
+      "output_numerator_hex": "0x20",
+      "output_denominator_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+      "output_numerator_bits": 6,
+      "fixture_build_ns": 1452,
+      "case_setup_ns": 1312,
+      "online_samples_ns": [
+        1884399,
+        1878029,
+        1699321
+      ],
+      "online_median_ns": 1878029,
+      "online_min_ns": 1699321,
+      "online_max_ns": 1884399,
+      "verification_ns": 9910016,
+      "first_answer_accounted_ns": 11797179,
+      "verification": {
+        "all_passed": true,
+        "checks": 7,
+        "independent_reference_modulus": "denominator d, not 2d",
+        "independent_reference_exponent": "depth - 1",
+        "independent_reference_power_hex": "0x10",
+        "reference_squarings": 2048,
+        "reference_multiplications": 1,
+        "reference_modular_products": 2049,
+        "composition_literal_prefix_steps": 17,
+        "representative_inputs": [
+          {
+            "input_numerator_hex": "0x0",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "output_numerator_hex": "0x10",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "output_numerator_hex": "0x20",
+            "passed": true
+          }
+        ],
+        "operation_count_note": "Counts describe the reference binary algorithm, not CPython pow internals."
+      }
+    },
+    {
+      "case_id": "b2048:upper_endpoint:bit_length",
+      "denominator_bits": 2048,
+      "denominator_label": "upper_endpoint",
+      "denominator_parity": "odd",
+      "input_numerator_hex": "0x1",
+      "denominator_hex": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "depth_label": "bit_length",
+      "depth_hex": "0x800",
+      "depth_bits": 12,
+      "output_numerator_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe",
+      "output_denominator_hex": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "output_numerator_bits": 2048,
+      "fixture_build_ns": 771,
+      "case_setup_ns": 1112,
+      "online_samples_ns": [
+        4697,
+        2564,
+        1923
+      ],
+      "online_median_ns": 2564,
+      "online_min_ns": 1923,
+      "online_max_ns": 4697,
+      "verification_ns": 88874,
+      "first_answer_accounted_ns": 95454,
+      "verification": {
+        "all_passed": true,
+        "checks": 7,
+        "independent_reference_modulus": "denominator d, not 2d",
+        "independent_reference_exponent": "depth - 1",
+        "independent_reference_power_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "reference_squarings": 10,
+        "reference_multiplications": 11,
+        "reference_modular_products": 21,
+        "composition_literal_prefix_steps": 17,
+        "representative_inputs": [
+          {
+            "input_numerator_hex": "0x0",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "output_numerator_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe",
+            "output_numerator_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe",
+            "passed": true
+          }
+        ],
+        "operation_count_note": "Counts describe the reference binary algorithm, not CPython pow internals."
+      }
+    },
+    {
+      "case_id": "b2048:upper_endpoint:10^12",
+      "denominator_bits": 2048,
+      "denominator_label": "upper_endpoint",
+      "denominator_parity": "odd",
+      "input_numerator_hex": "0x1",
+      "denominator_hex": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "depth_label": "10^12",
+      "depth_hex": "0xe8d4a51000",
+      "depth_bits": 40,
+      "output_numerator_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe",
+      "output_denominator_hex": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "output_numerator_bits": 2048,
+      "fixture_build_ns": 771,
+      "case_setup_ns": 982,
+      "online_samples_ns": [
+        54121,
+        59619,
+        64326
+      ],
+      "online_median_ns": 59619,
+      "online_min_ns": 54121,
+      "online_max_ns": 64326,
+      "verification_ns": 321873,
+      "first_answer_accounted_ns": 377747,
+      "verification": {
+        "all_passed": true,
+        "checks": 7,
+        "independent_reference_modulus": "denominator d, not 2d",
+        "independent_reference_exponent": "depth - 1",
+        "independent_reference_power_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "reference_squarings": 39,
+        "reference_multiplications": 24,
+        "reference_modular_products": 63,
+        "composition_literal_prefix_steps": 17,
+        "representative_inputs": [
+          {
+            "input_numerator_hex": "0x0",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "output_numerator_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe",
+            "output_numerator_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe",
+            "passed": true
+          }
+        ],
+        "operation_count_note": "Counts describe the reference binary algorithm, not CPython pow internals."
+      }
+    },
+    {
+      "case_id": "b2048:upper_endpoint:2^b+1",
+      "denominator_bits": 2048,
+      "denominator_label": "upper_endpoint",
+      "denominator_parity": "odd",
+      "input_numerator_hex": "0x1",
+      "denominator_hex": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "depth_label": "2^b+1",
+      "depth_hex": "0x100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+      "depth_bits": 2049,
+      "output_numerator_hex": "0x2",
+      "output_denominator_hex": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "output_numerator_bits": 2,
+      "fixture_build_ns": 771,
+      "case_setup_ns": 1592,
+      "online_samples_ns": [
+        17885539,
+        16105687,
+        20450729
+      ],
+      "online_median_ns": 17885539,
+      "online_min_ns": 16105687,
+      "online_max_ns": 20450729,
+      "verification_ns": 52465077,
+      "first_answer_accounted_ns": 70352979,
+      "verification": {
+        "all_passed": true,
+        "checks": 7,
+        "independent_reference_modulus": "denominator d, not 2d",
+        "independent_reference_exponent": "depth - 1",
+        "independent_reference_power_hex": "0x1",
+        "reference_squarings": 2048,
+        "reference_multiplications": 1,
+        "reference_modular_products": 2049,
+        "composition_literal_prefix_steps": 17,
+        "representative_inputs": [
+          {
+            "input_numerator_hex": "0x0",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "output_numerator_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe",
+            "output_numerator_hex": "0x2",
+            "passed": true
+          }
+        ],
+        "operation_count_note": "Counts describe the reference binary algorithm, not CPython pow internals."
+      }
+    },
+    {
+      "case_id": "b2048:upper_endpoint_minus_one:bit_length",
+      "denominator_bits": 2048,
+      "denominator_label": "upper_endpoint_minus_one",
+      "denominator_parity": "even",
+      "input_numerator_hex": "0x1",
+      "denominator_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe",
+      "depth_label": "bit_length",
+      "depth_hex": "0x800",
+      "depth_bits": 12,
+      "output_numerator_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc",
+      "output_denominator_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe",
+      "output_numerator_bits": 2048,
+      "fixture_build_ns": 711,
+      "case_setup_ns": 1693,
+      "online_samples_ns": [
+        8753,
+        2744,
+        2113
+      ],
+      "online_median_ns": 2744,
+      "online_min_ns": 2113,
+      "online_max_ns": 8753,
+      "verification_ns": 103806,
+      "first_answer_accounted_ns": 114963,
+      "verification": {
+        "all_passed": true,
+        "checks": 7,
+        "independent_reference_modulus": "denominator d, not 2d",
+        "independent_reference_exponent": "depth - 1",
+        "independent_reference_power_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "reference_squarings": 10,
+        "reference_multiplications": 11,
+        "reference_modular_products": 21,
+        "composition_literal_prefix_steps": 17,
+        "representative_inputs": [
+          {
+            "input_numerator_hex": "0x0",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd",
+            "output_numerator_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc",
+            "passed": true
+          }
+        ],
+        "operation_count_note": "Counts describe the reference binary algorithm, not CPython pow internals."
+      }
+    },
+    {
+      "case_id": "b2048:upper_endpoint_minus_one:10^12",
+      "denominator_bits": 2048,
+      "denominator_label": "upper_endpoint_minus_one",
+      "denominator_parity": "even",
+      "input_numerator_hex": "0x1",
+      "denominator_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe",
+      "depth_label": "10^12",
+      "depth_hex": "0xe8d4a51000",
+      "depth_bits": 40,
+      "output_numerator_hex": "0x200000000000000000000000000",
+      "output_denominator_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe",
+      "output_numerator_bits": 106,
+      "fixture_build_ns": 711,
+      "case_setup_ns": 1592,
+      "online_samples_ns": [
+        71046,
+        60310,
+        79069
+      ],
+      "online_median_ns": 71046,
+      "online_min_ns": 60310,
+      "online_max_ns": 79069,
+      "verification_ns": 227912,
+      "first_answer_accounted_ns": 301261,
+      "verification": {
+        "all_passed": true,
+        "checks": 7,
+        "independent_reference_modulus": "denominator d, not 2d",
+        "independent_reference_exponent": "depth - 1",
+        "independent_reference_power_hex": "0x100000000000000000000000000",
+        "reference_squarings": 39,
+        "reference_multiplications": 24,
+        "reference_modular_products": 63,
+        "composition_literal_prefix_steps": 17,
+        "representative_inputs": [
+          {
+            "input_numerator_hex": "0x0",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd",
+            "output_numerator_hex": "0x200000000000000000000000000",
+            "passed": true
+          }
+        ],
+        "operation_count_note": "Counts describe the reference binary algorithm, not CPython pow internals."
+      }
+    },
+    {
+      "case_id": "b2048:upper_endpoint_minus_one:2^b+1",
+      "denominator_bits": 2048,
+      "denominator_label": "upper_endpoint_minus_one",
+      "denominator_parity": "even",
+      "input_numerator_hex": "0x1",
+      "denominator_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe",
+      "depth_label": "2^b+1",
+      "depth_hex": "0x100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+      "depth_bits": 2049,
+      "output_numerator_hex": "0x20",
+      "output_denominator_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe",
+      "output_numerator_bits": 6,
+      "fixture_build_ns": 711,
+      "case_setup_ns": 2043,
+      "online_samples_ns": [
+        1812541,
+        1648815,
+        1771970
+      ],
+      "online_median_ns": 1771970,
+      "online_min_ns": 1648815,
+      "online_max_ns": 1812541,
+      "verification_ns": 9174341,
+      "first_answer_accounted_ns": 10989636,
+      "verification": {
+        "all_passed": true,
+        "checks": 7,
+        "independent_reference_modulus": "denominator d, not 2d",
+        "independent_reference_exponent": "depth - 1",
+        "independent_reference_power_hex": "0x10",
+        "reference_squarings": 2048,
+        "reference_multiplications": 1,
+        "reference_modular_products": 2049,
+        "composition_literal_prefix_steps": 17,
+        "representative_inputs": [
+          {
+            "input_numerator_hex": "0x0",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd",
+            "output_numerator_hex": "0x20",
+            "passed": true
+          }
+        ],
+        "operation_count_note": "Counts describe the reference binary algorithm, not CPython pow internals."
+      }
+    },
+    {
+      "case_id": "b2048:alternating_bits_odd:bit_length",
+      "denominator_bits": 2048,
+      "denominator_label": "alternating_bits_odd",
+      "denominator_parity": "odd",
+      "input_numerator_hex": "0x1",
+      "denominator_hex": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+      "depth_label": "bit_length",
+      "depth_hex": "0x800",
+      "depth_bits": 12,
+      "output_numerator_hex": "0x55555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555556",
+      "output_denominator_hex": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+      "output_numerator_bits": 2047,
+      "fixture_build_ns": 4667,
+      "case_setup_ns": 1563,
+      "online_samples_ns": [
+        5649,
+        2534,
+        1913
+      ],
+      "online_median_ns": 2534,
+      "online_min_ns": 1913,
+      "online_max_ns": 5649,
+      "verification_ns": 89855,
+      "first_answer_accounted_ns": 101734,
+      "verification": {
+        "all_passed": true,
+        "checks": 7,
+        "independent_reference_modulus": "denominator d, not 2d",
+        "independent_reference_exponent": "depth - 1",
+        "independent_reference_power_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "reference_squarings": 10,
+        "reference_multiplications": 11,
+        "reference_modular_products": 21,
+        "composition_literal_prefix_steps": 17,
+        "representative_inputs": [
+          {
+            "input_numerator_hex": "0x0",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x55555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555",
+            "output_numerator_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "output_numerator_hex": "0x55555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555556",
+            "passed": true
+          }
+        ],
+        "operation_count_note": "Counts describe the reference binary algorithm, not CPython pow internals."
+      }
+    },
+    {
+      "case_id": "b2048:alternating_bits_odd:10^12",
+      "denominator_bits": 2048,
+      "denominator_label": "alternating_bits_odd",
+      "denominator_parity": "odd",
+      "input_numerator_hex": "0x1",
+      "denominator_hex": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+      "depth_label": "10^12",
+      "depth_hex": "0xe8d4a51000",
+      "depth_bits": 40,
+      "output_numerator_hex": "0x2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "output_denominator_hex": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+      "output_numerator_bits": 1598,
+      "fixture_build_ns": 4667,
+      "case_setup_ns": 1682,
+      "online_samples_ns": [
+        454141,
+        175654,
+        172900
+      ],
+      "online_median_ns": 175654,
+      "online_min_ns": 172900,
+      "online_max_ns": 454141,
+      "verification_ns": 887563,
+      "first_answer_accounted_ns": 1348053,
+      "verification": {
+        "all_passed": true,
+        "checks": 7,
+        "independent_reference_modulus": "denominator d, not 2d",
+        "independent_reference_exponent": "depth - 1",
+        "independent_reference_power_hex": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa9aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+        "reference_squarings": 39,
+        "reference_multiplications": 24,
+        "reference_modular_products": 63,
+        "composition_literal_prefix_steps": 17,
+        "representative_inputs": [
+          {
+            "input_numerator_hex": "0x0",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x55555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555",
+            "output_numerator_hex": "0x1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "output_numerator_hex": "0x2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "passed": true
+          }
+        ],
+        "operation_count_note": "Counts describe the reference binary algorithm, not CPython pow internals."
+      }
+    },
+    {
+      "case_id": "b2048:alternating_bits_odd:2^b+1",
+      "denominator_bits": 2048,
+      "denominator_label": "alternating_bits_odd",
+      "denominator_parity": "odd",
+      "input_numerator_hex": "0x1",
+      "denominator_hex": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+      "depth_label": "2^b+1",
+      "depth_hex": "0x100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+      "depth_bits": 2049,
+      "output_numerator_hex": "0x20",
+      "output_denominator_hex": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+      "output_numerator_bits": 6,
+      "fixture_build_ns": 4667,
+      "case_setup_ns": 1493,
+      "online_samples_ns": [
+        9695303,
+        10583898,
+        9547091
+      ],
+      "online_median_ns": 9695303,
+      "online_min_ns": 9547091,
+      "online_max_ns": 10583898,
+      "verification_ns": 41772466,
+      "first_answer_accounted_ns": 51473929,
+      "verification": {
+        "all_passed": true,
+        "checks": 7,
+        "independent_reference_modulus": "denominator d, not 2d",
+        "independent_reference_exponent": "depth - 1",
+        "independent_reference_power_hex": "0x10",
+        "reference_squarings": 2048,
+        "reference_multiplications": 1,
+        "reference_modular_products": 2049,
+        "composition_literal_prefix_steps": 17,
+        "representative_inputs": [
+          {
+            "input_numerator_hex": "0x0",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x55555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555",
+            "output_numerator_hex": "0x10",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "output_numerator_hex": "0x20",
+            "passed": true
+          }
+        ],
+        "operation_count_note": "Counts describe the reference binary algorithm, not CPython pow internals."
+      }
+    },
+    {
+      "case_id": "b2048:deterministic_hash_even:bit_length",
+      "denominator_bits": 2048,
+      "denominator_label": "deterministic_hash_even",
+      "denominator_parity": "even",
+      "input_numerator_hex": "0x1",
+      "denominator_hex": "0xf0d97ca949959c173c095a482c9846147e2745c06e50ba5f078848295a8238e546bac9a6fdc0c8b0fd57518d4941b1a9ba3c69f23419114833b3b6bf5f12d379d259d43b79325b420426dfffaf473834456b76adc9ade55872d5392f37c14eca0dd58810ef4e26e9574729c0ad4fe9dca900fea4608420d3ffdc78f0add21310083033e018f9b6e4c04bbe3b7d7ada75e124b6230b72655b035d3181e1ca0bfa9ddc25d2b005b4f542e4c9df615e64d1fdfb204b7eb08afb180fc51d76fd9cca315f31cc0138b6f623fc8bfee01b31190937d1f65de3970c9873a1d5b03a3807010744b509da43e4db8fb2d065d88992921fe9992f50116157b2ad138baec444",
+      "depth_label": "bit_length",
+      "depth_hex": "0x800",
+      "depth_bits": 12,
+      "output_numerator_hex": "0xe1b2f952932b382e7812b49059308c28fc4e8b80dca174be0f109052b50471ca8d75934dfb819161faaea31a928363537478d3e46832229067676d7ebe25a6f3a4b3a876f264b684084dbfff5e8e70688ad6ed5b935bcab0e5aa725e6f829d941bab1021de9c4dd2ae8e53815a9fd3b95201fd48c10841a7ffb8f1e15ba42620106067c031f36dc980977c76faf5b4ebc2496c4616e4cab606ba6303c39417f53bb84ba5600b69ea85c993bec2bcc9a3fbf64096fd6115f6301f8a3aedfb399462be639802716dec47f917fdc0366232126fa3ecbbc72e1930e743ab6074700e020e896a13b487c9b71f65a0cbb11325243fd3325ea022c2af655a27175d8888",
+      "output_denominator_hex": "0xf0d97ca949959c173c095a482c9846147e2745c06e50ba5f078848295a8238e546bac9a6fdc0c8b0fd57518d4941b1a9ba3c69f23419114833b3b6bf5f12d379d259d43b79325b420426dfffaf473834456b76adc9ade55872d5392f37c14eca0dd58810ef4e26e9574729c0ad4fe9dca900fea4608420d3ffdc78f0add21310083033e018f9b6e4c04bbe3b7d7ada75e124b6230b72655b035d3181e1ca0bfa9ddc25d2b005b4f542e4c9df615e64d1fdfb204b7eb08afb180fc51d76fd9cca315f31cc0138b6f623fc8bfee01b31190937d1f65de3970c9873a1d5b03a3807010744b509da43e4db8fb2d065d88992921fe9992f50116157b2ad138baec444",
+      "output_numerator_bits": 2048,
+      "fixture_build_ns": 230657,
+      "case_setup_ns": 1993,
+      "online_samples_ns": [
+        6149,
+        2764,
+        1953
+      ],
+      "online_median_ns": 2764,
+      "online_min_ns": 1953,
+      "online_max_ns": 6149,
+      "verification_ns": 142293,
+      "first_answer_accounted_ns": 381092,
+      "verification": {
+        "all_passed": true,
+        "checks": 7,
+        "independent_reference_modulus": "denominator d, not 2d",
+        "independent_reference_exponent": "depth - 1",
+        "independent_reference_power_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "reference_squarings": 10,
+        "reference_multiplications": 11,
+        "reference_modular_products": 21,
+        "composition_literal_prefix_steps": 17,
+        "representative_inputs": [
+          {
+            "input_numerator_hex": "0x0",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xf0d97ca949959c173c095a482c9846147e2745c06e50ba5f078848295a8238e546bac9a6fdc0c8b0fd57518d4941b1a9ba3c69f23419114833b3b6bf5f12d379d259d43b79325b420426dfffaf473834456b76adc9ade55872d5392f37c14eca0dd58810ef4e26e9574729c0ad4fe9dca900fea4608420d3ffdc78f0add21310083033e018f9b6e4c04bbe3b7d7ada75e124b6230b72655b035d3181e1ca0bfa9ddc25d2b005b4f542e4c9df615e64d1fdfb204b7eb08afb180fc51d76fd9cca315f31cc0138b6f623fc8bfee01b31190937d1f65de3970c9873a1d5b03a3807010744b509da43e4db8fb2d065d88992921fe9992f50116157b2ad138baec444",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x786cbe54a4cace0b9e04ad24164c230a3f13a2e037285d2f83c42414ad411c72a35d64d37ee064587eaba8c6a4a0d8d4dd1e34f91a0c88a419d9db5faf8969bce92cea1dbc992da102136fffd7a39c1a22b5bb56e4d6f2ac396a9c979be0a76506eac40877a71374aba394e056a7f4ee54807f5230421069ffee3c7856e90988041819f00c7cdb726025df1dbebd6d3af0925b1185b932ad81ae98c0f0e505fd4eee12e95802da7aa17264efb0af3268fefd9025bf58457d8c07e28ebb7ece6518af98e6009c5b7b11fe45ff700d988c849be8fb2ef1cb864c39d0ead81d1c038083a25a84ed21f26dc7d96832ec44c9490ff4cc97a808b0abd95689c5d76222",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xf0d97ca949959c173c095a482c9846147e2745c06e50ba5f078848295a8238e546bac9a6fdc0c8b0fd57518d4941b1a9ba3c69f23419114833b3b6bf5f12d379d259d43b79325b420426dfffaf473834456b76adc9ade55872d5392f37c14eca0dd58810ef4e26e9574729c0ad4fe9dca900fea4608420d3ffdc78f0add21310083033e018f9b6e4c04bbe3b7d7ada75e124b6230b72655b035d3181e1ca0bfa9ddc25d2b005b4f542e4c9df615e64d1fdfb204b7eb08afb180fc51d76fd9cca315f31cc0138b6f623fc8bfee01b31190937d1f65de3970c9873a1d5b03a3807010744b509da43e4db8fb2d065d88992921fe9992f50116157b2ad138baec443",
+            "output_numerator_hex": "0xe1b2f952932b382e7812b49059308c28fc4e8b80dca174be0f109052b50471ca8d75934dfb819161faaea31a928363537478d3e46832229067676d7ebe25a6f3a4b3a876f264b684084dbfff5e8e70688ad6ed5b935bcab0e5aa725e6f829d941bab1021de9c4dd2ae8e53815a9fd3b95201fd48c10841a7ffb8f1e15ba42620106067c031f36dc980977c76faf5b4ebc2496c4616e4cab606ba6303c39417f53bb84ba5600b69ea85c993bec2bcc9a3fbf64096fd6115f6301f8a3aedfb399462be639802716dec47f917fdc0366232126fa3ecbbc72e1930e743ab6074700e020e896a13b487c9b71f65a0cbb11325243fd3325ea022c2af655a27175d8888",
+            "passed": true
+          }
+        ],
+        "operation_count_note": "Counts describe the reference binary algorithm, not CPython pow internals."
+      }
+    },
+    {
+      "case_id": "b2048:deterministic_hash_even:10^12",
+      "denominator_bits": 2048,
+      "denominator_label": "deterministic_hash_even",
+      "denominator_parity": "even",
+      "input_numerator_hex": "0x1",
+      "denominator_hex": "0xf0d97ca949959c173c095a482c9846147e2745c06e50ba5f078848295a8238e546bac9a6fdc0c8b0fd57518d4941b1a9ba3c69f23419114833b3b6bf5f12d379d259d43b79325b420426dfffaf473834456b76adc9ade55872d5392f37c14eca0dd58810ef4e26e9574729c0ad4fe9dca900fea4608420d3ffdc78f0add21310083033e018f9b6e4c04bbe3b7d7ada75e124b6230b72655b035d3181e1ca0bfa9ddc25d2b005b4f542e4c9df615e64d1fdfb204b7eb08afb180fc51d76fd9cca315f31cc0138b6f623fc8bfee01b31190937d1f65de3970c9873a1d5b03a3807010744b509da43e4db8fb2d065d88992921fe9992f50116157b2ad138baec444",
+      "depth_label": "10^12",
+      "depth_hex": "0xe8d4a51000",
+      "depth_bits": 40,
+      "output_numerator_hex": "0xcbf4e43cd86f101667532624d7afda2902f3e1c9677cd7837b5c18de533717bce0cc94c7224d1b04ded01b758e0451ecd2baf80c527c1a91bdcc159a1cabd98c6b7a08421ef4f2d50c64881c05980f62fcd829865849b32a824467964b8d6239964d33f623130a0ba7451041332b9e1a90cd16c19e49bb63a343a818dba5fcdb6fee0ffc5276432e6e74952badd73a3909e90f376c219c0a34a7cc1f7f22ded77fd68536d941ea6edde65847c70a5b8565a7a2ba639c5ba363b5caf04350167f8a56fae3fe3bfd151cf87f3a3df90ac46e5f1e7019c35e5992300943002912edc6d479ca8e2741a69ba6628f0f1997bcc533f94e2f76c55c20513ade9dff6a28",
+      "output_denominator_hex": "0xf0d97ca949959c173c095a482c9846147e2745c06e50ba5f078848295a8238e546bac9a6fdc0c8b0fd57518d4941b1a9ba3c69f23419114833b3b6bf5f12d379d259d43b79325b420426dfffaf473834456b76adc9ade55872d5392f37c14eca0dd58810ef4e26e9574729c0ad4fe9dca900fea4608420d3ffdc78f0add21310083033e018f9b6e4c04bbe3b7d7ada75e124b6230b72655b035d3181e1ca0bfa9ddc25d2b005b4f542e4c9df615e64d1fdfb204b7eb08afb180fc51d76fd9cca315f31cc0138b6f623fc8bfee01b31190937d1f65de3970c9873a1d5b03a3807010744b509da43e4db8fb2d065d88992921fe9992f50116157b2ad138baec444",
+      "output_numerator_bits": 2048,
+      "fixture_build_ns": 230657,
+      "case_setup_ns": 4286,
+      "online_samples_ns": [
+        316145,
+        226831,
+        224618
+      ],
+      "online_median_ns": 226831,
+      "online_min_ns": 224618,
+      "online_max_ns": 316145,
+      "verification_ns": 1144228,
+      "first_answer_accounted_ns": 1695316,
+      "verification": {
+        "all_passed": true,
+        "checks": 7,
+        "independent_reference_modulus": "denominator d, not 2d",
+        "independent_reference_exponent": "depth - 1",
+        "independent_reference_power_hex": "0x8adf0a8add5e140c085fc735c0c058fffcad54dbba924e9d49da3bba30e6ad06d6547f436c9a3b2e8def43d2823f88b350deedec0adb03ff54cdabf250bce6b39c9cd01a69b7e1d77df49bf1ac7b3082c6ff61ea9d890bc331b3056411fa9dad42aeee15ddc4a1e383a4a1a013ba1acf609a7343915f43222e3aa4e43fff14a250392be1efbe954d891173a5a68f3d595c302e8755619755e9094b7222389c8eddf0e3374364bfbdd3f19dbb7dd9370f4b274eee4ce25d296634dfa55555918a6c33b45a021ab86b95804c61c11eabb6d20842be5101e7dfcf5b9d343025ae901d9d07cfc2c6a3118dbc8188de4bbdb42f85ecf21794aeb3478a0fa43caf0f30",
+        "reference_squarings": 39,
+        "reference_multiplications": 24,
+        "reference_modular_products": 63,
+        "composition_literal_prefix_steps": 17,
+        "representative_inputs": [
+          {
+            "input_numerator_hex": "0x0",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xf0d97ca949959c173c095a482c9846147e2745c06e50ba5f078848295a8238e546bac9a6fdc0c8b0fd57518d4941b1a9ba3c69f23419114833b3b6bf5f12d379d259d43b79325b420426dfffaf473834456b76adc9ade55872d5392f37c14eca0dd58810ef4e26e9574729c0ad4fe9dca900fea4608420d3ffdc78f0add21310083033e018f9b6e4c04bbe3b7d7ada75e124b6230b72655b035d3181e1ca0bfa9ddc25d2b005b4f542e4c9df615e64d1fdfb204b7eb08afb180fc51d76fd9cca315f31cc0138b6f623fc8bfee01b31190937d1f65de3970c9873a1d5b03a3807010744b509da43e4db8fb2d065d88992921fe9992f50116157b2ad138baec444",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x786cbe54a4cace0b9e04ad24164c230a3f13a2e037285d2f83c42414ad411c72a35d64d37ee064587eaba8c6a4a0d8d4dd1e34f91a0c88a419d9db5faf8969bce92cea1dbc992da102136fffd7a39c1a22b5bb56e4d6f2ac396a9c979be0a76506eac40877a71374aba394e056a7f4ee54807f5230421069ffee3c7856e90988041819f00c7cdb726025df1dbebd6d3af0925b1185b932ad81ae98c0f0e505fd4eee12e95802da7aa17264efb0af3268fefd9025bf58457d8c07e28ebb7ece6518af98e6009c5b7b11fe45ff700d988c849be8fb2ef1cb864c39d0ead81d1c038083a25a84ed21f26dc7d96832ec44c9490ff4cc97a808b0abd95689c5d76222",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xf0d97ca949959c173c095a482c9846147e2745c06e50ba5f078848295a8238e546bac9a6fdc0c8b0fd57518d4941b1a9ba3c69f23419114833b3b6bf5f12d379d259d43b79325b420426dfffaf473834456b76adc9ade55872d5392f37c14eca0dd58810ef4e26e9574729c0ad4fe9dca900fea4608420d3ffdc78f0add21310083033e018f9b6e4c04bbe3b7d7ada75e124b6230b72655b035d3181e1ca0bfa9ddc25d2b005b4f542e4c9df615e64d1fdfb204b7eb08afb180fc51d76fd9cca315f31cc0138b6f623fc8bfee01b31190937d1f65de3970c9873a1d5b03a3807010744b509da43e4db8fb2d065d88992921fe9992f50116157b2ad138baec443",
+            "output_numerator_hex": "0xcbf4e43cd86f101667532624d7afda2902f3e1c9677cd7837b5c18de533717bce0cc94c7224d1b04ded01b758e0451ecd2baf80c527c1a91bdcc159a1cabd98c6b7a08421ef4f2d50c64881c05980f62fcd829865849b32a824467964b8d6239964d33f623130a0ba7451041332b9e1a90cd16c19e49bb63a343a818dba5fcdb6fee0ffc5276432e6e74952badd73a3909e90f376c219c0a34a7cc1f7f22ded77fd68536d941ea6edde65847c70a5b8565a7a2ba639c5ba363b5caf04350167f8a56fae3fe3bfd151cf87f3a3df90ac46e5f1e7019c35e5992300943002912edc6d479ca8e2741a69ba6628f0f1997bcc533f94e2f76c55c20513ade9dff6a28",
+            "passed": true
+          }
+        ],
+        "operation_count_note": "Counts describe the reference binary algorithm, not CPython pow internals."
+      }
+    },
+    {
+      "case_id": "b2048:deterministic_hash_even:2^b+1",
+      "denominator_bits": 2048,
+      "denominator_label": "deterministic_hash_even",
+      "denominator_parity": "even",
+      "input_numerator_hex": "0x1",
+      "denominator_hex": "0xf0d97ca949959c173c095a482c9846147e2745c06e50ba5f078848295a8238e546bac9a6fdc0c8b0fd57518d4941b1a9ba3c69f23419114833b3b6bf5f12d379d259d43b79325b420426dfffaf473834456b76adc9ade55872d5392f37c14eca0dd58810ef4e26e9574729c0ad4fe9dca900fea4608420d3ffdc78f0add21310083033e018f9b6e4c04bbe3b7d7ada75e124b6230b72655b035d3181e1ca0bfa9ddc25d2b005b4f542e4c9df615e64d1fdfb204b7eb08afb180fc51d76fd9cca315f31cc0138b6f623fc8bfee01b31190937d1f65de3970c9873a1d5b03a3807010744b509da43e4db8fb2d065d88992921fe9992f50116157b2ad138baec444",
+      "depth_label": "2^b+1",
+      "depth_hex": "0x100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+      "depth_bits": 2049,
+      "output_numerator_hex": "0x24fd2ccb748d663a69e510c8ae48737e2511f5bb7018fed9f728d3219f13af708efeb58ab919ea77121b120d310799e26719e4a88b5698565b83fad5ab2ccab91729eef1ccb42218d87dac58ff6facb2f64d18cc8a73970cd8fcef371e0cd3afa64c9f6853f960ff4e8975ff14d461614fad6ecb25477463951ab8fe7505a8396f3d525969679b1c0f0db6e6e8be205e1cb257fc5234b8d5e0965efbfe65e7c94a60170926ea5b22232299bc568f0580d964c750eecc71a46742fab345ce7406706fa60694a1fb94f79bafc67778a90220ee54f919e9978824e1b498978cf2895e345ee3763be28a704e88a754b544ab6c101794acc3029cb6bab00117ec6c20",
+      "output_denominator_hex": "0xf0d97ca949959c173c095a482c9846147e2745c06e50ba5f078848295a8238e546bac9a6fdc0c8b0fd57518d4941b1a9ba3c69f23419114833b3b6bf5f12d379d259d43b79325b420426dfffaf473834456b76adc9ade55872d5392f37c14eca0dd58810ef4e26e9574729c0ad4fe9dca900fea4608420d3ffdc78f0add21310083033e018f9b6e4c04bbe3b7d7ada75e124b6230b72655b035d3181e1ca0bfa9ddc25d2b005b4f542e4c9df615e64d1fdfb204b7eb08afb180fc51d76fd9cca315f31cc0138b6f623fc8bfee01b31190937d1f65de3970c9873a1d5b03a3807010744b509da43e4db8fb2d065d88992921fe9992f50116157b2ad138baec444",
+      "output_numerator_bits": 2046,
+      "fixture_build_ns": 230657,
+      "case_setup_ns": 1412,
+      "online_samples_ns": [
+        16871166,
+        17479408,
+        16665899
+      ],
+      "online_median_ns": 16871166,
+      "online_min_ns": 16665899,
+      "online_max_ns": 17479408,
+      "verification_ns": 68451193,
+      "first_answer_accounted_ns": 85554428,
+      "verification": {
+        "all_passed": true,
+        "checks": 7,
+        "independent_reference_modulus": "denominator d, not 2d",
+        "independent_reference_exponent": "depth - 1",
+        "independent_reference_power_hex": "0xde5ae6438f4ee8fa0716d1e3d5740c556b9e4ae2b6443af20bf3de988af8612cff3b6ee1a133d3757449c886b0bde4b886af779dee6dc51d05f1b954897c6e1d46c4dcc292d84a3597e809d32f8f61daca44ea47847419d20656c193a8bae4f23aaf385cc5517669b0026ec122e5b92c012a473ecde066a2354f1c71734f3ef350918ab36445e956b8c4e2c8091bca46d2cb8a24e25808f013120203e2971815f8ac1a4e1c90876431537d013616e2119148bca3074a5228e46e47c3d41662c6f9275ec8b6e7b92ba82eb41ba45edc97f8c0a779d0eecb488602c7896473bec251ed15434ebc529fa3686e7cbb7de73cdc17ddced8ee9012fc555512ffb88e34",
+        "reference_squarings": 2048,
+        "reference_multiplications": 1,
+        "reference_modular_products": 2049,
+        "composition_literal_prefix_steps": 17,
+        "representative_inputs": [
+          {
+            "input_numerator_hex": "0x0",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xf0d97ca949959c173c095a482c9846147e2745c06e50ba5f078848295a8238e546bac9a6fdc0c8b0fd57518d4941b1a9ba3c69f23419114833b3b6bf5f12d379d259d43b79325b420426dfffaf473834456b76adc9ade55872d5392f37c14eca0dd58810ef4e26e9574729c0ad4fe9dca900fea4608420d3ffdc78f0add21310083033e018f9b6e4c04bbe3b7d7ada75e124b6230b72655b035d3181e1ca0bfa9ddc25d2b005b4f542e4c9df615e64d1fdfb204b7eb08afb180fc51d76fd9cca315f31cc0138b6f623fc8bfee01b31190937d1f65de3970c9873a1d5b03a3807010744b509da43e4db8fb2d065d88992921fe9992f50116157b2ad138baec444",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x786cbe54a4cace0b9e04ad24164c230a3f13a2e037285d2f83c42414ad411c72a35d64d37ee064587eaba8c6a4a0d8d4dd1e34f91a0c88a419d9db5faf8969bce92cea1dbc992da102136fffd7a39c1a22b5bb56e4d6f2ac396a9c979be0a76506eac40877a71374aba394e056a7f4ee54807f5230421069ffee3c7856e90988041819f00c7cdb726025df1dbebd6d3af0925b1185b932ad81ae98c0f0e505fd4eee12e95802da7aa17264efb0af3268fefd9025bf58457d8c07e28ebb7ece6518af98e6009c5b7b11fe45ff700d988c849be8fb2ef1cb864c39d0ead81d1c038083a25a84ed21f26dc7d96832ec44c9490ff4cc97a808b0abd95689c5d76222",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xf0d97ca949959c173c095a482c9846147e2745c06e50ba5f078848295a8238e546bac9a6fdc0c8b0fd57518d4941b1a9ba3c69f23419114833b3b6bf5f12d379d259d43b79325b420426dfffaf473834456b76adc9ade55872d5392f37c14eca0dd58810ef4e26e9574729c0ad4fe9dca900fea4608420d3ffdc78f0add21310083033e018f9b6e4c04bbe3b7d7ada75e124b6230b72655b035d3181e1ca0bfa9ddc25d2b005b4f542e4c9df615e64d1fdfb204b7eb08afb180fc51d76fd9cca315f31cc0138b6f623fc8bfee01b31190937d1f65de3970c9873a1d5b03a3807010744b509da43e4db8fb2d065d88992921fe9992f50116157b2ad138baec443",
+            "output_numerator_hex": "0x24fd2ccb748d663a69e510c8ae48737e2511f5bb7018fed9f728d3219f13af708efeb58ab919ea77121b120d310799e26719e4a88b5698565b83fad5ab2ccab91729eef1ccb42218d87dac58ff6facb2f64d18cc8a73970cd8fcef371e0cd3afa64c9f6853f960ff4e8975ff14d461614fad6ecb25477463951ab8fe7505a8396f3d525969679b1c0f0db6e6e8be205e1cb257fc5234b8d5e0965efbfe65e7c94a60170926ea5b22232299bc568f0580d964c750eecc71a46742fab345ce7406706fa60694a1fb94f79bafc67778a90220ee54f919e9978824e1b498978cf2895e345ee3763be28a704e88a754b544ab6c101794acc3029cb6bab00117ec6c20",
+            "passed": true
+          }
+        ],
+        "operation_count_note": "Counts describe the reference binary algorithm, not CPython pow internals."
+      }
+    },
+    {
+      "case_id": "b2048:deterministic_hash_odd_a:bit_length",
+      "denominator_bits": 2048,
+      "denominator_label": "deterministic_hash_odd_a",
+      "denominator_parity": "odd",
+      "input_numerator_hex": "0x1",
+      "denominator_hex": "0xb221368760a130773544cc4426d4e7b350eedf675924cb3cb30d6a8ee4a008be703bd5a4206dd1712029c68495bb94805be332fd7dc4a6075ebaab0473b72758493df53863c5cb4572b05a38ff255c30809de565f9aa472c8f716134156b38a18e265f856cc063d4ce4d8217e8fe9bf1d74780e2ea6f1c94422a1f037c78ec8fc3aad3d85059917d5808c88135a2e6ad8bc0b8fb6217879db187e918333b5758b90c5f1aeb2e1949094663399e855993c0de84028a748eb14454afb9f96f772768b9218e107e865cd10894e151d8cc86048786e10b5c34986135e5d1965b40c5a01ccac178064d1d947b3c65f6d5170ad2b68162c37fc082c6d3de034426a46d",
+      "depth_label": "bit_length",
+      "depth_hex": "0x800",
+      "depth_bits": 12,
+      "output_numerator_hex": "0x64426d0ec14260ee6a8998884da9cf66a1ddbeceb2499679661ad51dc940117ce077ab4840dba2e240538d092b772900b7c665fafb894c0ebd755608e76e4eb0927bea70c78b968ae560b471fe4ab861013bcacbf3548e591ee2c2682ad671431c4cbf0ad980c7a99c9b042fd1fd37e3ae8f01c5d4de392884543e06f8f1d91f8755a7b0a0b322fab01191026b45cd5b178171f6c42f0f3b630fd2306676aeb17218be35d65c3292128cc6733d0ab32781bd080514e91d6288a95f73f2deee4ed172431c20fd0cb9a21129c2a3b1990c090f0dc216b86930c26bcba32cb6818b40399582f00c9a3b28f678cbedaa2e15a56d02c586ff81058da7bc06884d48da",
+      "output_denominator_hex": "0xb221368760a130773544cc4426d4e7b350eedf675924cb3cb30d6a8ee4a008be703bd5a4206dd1712029c68495bb94805be332fd7dc4a6075ebaab0473b72758493df53863c5cb4572b05a38ff255c30809de565f9aa472c8f716134156b38a18e265f856cc063d4ce4d8217e8fe9bf1d74780e2ea6f1c94422a1f037c78ec8fc3aad3d85059917d5808c88135a2e6ad8bc0b8fb6217879db187e918333b5758b90c5f1aeb2e1949094663399e855993c0de84028a748eb14454afb9f96f772768b9218e107e865cd10894e151d8cc86048786e10b5c34986135e5d1965b40c5a01ccac178064d1d947b3c65f6d5170ad2b68162c37fc082c6d3de034426a46d",
+      "output_numerator_bits": 2047,
+      "fixture_build_ns": 6189,
+      "case_setup_ns": 1903,
+      "online_samples_ns": [
+        5248,
+        2583,
+        2053
+      ],
+      "online_median_ns": 2583,
+      "online_min_ns": 2053,
+      "online_max_ns": 5248,
+      "verification_ns": 90666,
+      "first_answer_accounted_ns": 104006,
+      "verification": {
+        "all_passed": true,
+        "checks": 7,
+        "independent_reference_modulus": "denominator d, not 2d",
+        "independent_reference_exponent": "depth - 1",
+        "independent_reference_power_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "reference_squarings": 10,
+        "reference_multiplications": 11,
+        "reference_modular_products": 21,
+        "composition_literal_prefix_steps": 17,
+        "representative_inputs": [
+          {
+            "input_numerator_hex": "0x0",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xb221368760a130773544cc4426d4e7b350eedf675924cb3cb30d6a8ee4a008be703bd5a4206dd1712029c68495bb94805be332fd7dc4a6075ebaab0473b72758493df53863c5cb4572b05a38ff255c30809de565f9aa472c8f716134156b38a18e265f856cc063d4ce4d8217e8fe9bf1d74780e2ea6f1c94422a1f037c78ec8fc3aad3d85059917d5808c88135a2e6ad8bc0b8fb6217879db187e918333b5758b90c5f1aeb2e1949094663399e855993c0de84028a748eb14454afb9f96f772768b9218e107e865cd10894e151d8cc86048786e10b5c34986135e5d1965b40c5a01ccac178064d1d947b3c65f6d5170ad2b68162c37fc082c6d3de034426a46d",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x59109b43b050983b9aa26622136a73d9a8776fb3ac92659e5986b5477250045f381dead21036e8b89014e3424addca402df1997ebee25303af5d558239db93ac249efa9c31e2e5a2b9582d1c7f92ae18404ef2b2fcd5239647b8b09a0ab59c50c7132fc2b66031ea6726c10bf47f4df8eba3c07175378e4a21150f81be3c7647e1d569ec282cc8beac0464409ad17356c5e05c7db10bc3ced8c3f48c199dabac5c862f8d75970ca484a3319ccf42acc9e06f4201453a4758a22a57dcfcb7bb93b45c90c7083f432e68844a70a8ec66430243c37085ae1a4c309af2e8cb2da062d00e6560bc03268eca3d9e32fb6a8b85695b40b161bfe0416369ef01a2135236",
+            "output_numerator_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xb221368760a130773544cc4426d4e7b350eedf675924cb3cb30d6a8ee4a008be703bd5a4206dd1712029c68495bb94805be332fd7dc4a6075ebaab0473b72758493df53863c5cb4572b05a38ff255c30809de565f9aa472c8f716134156b38a18e265f856cc063d4ce4d8217e8fe9bf1d74780e2ea6f1c94422a1f037c78ec8fc3aad3d85059917d5808c88135a2e6ad8bc0b8fb6217879db187e918333b5758b90c5f1aeb2e1949094663399e855993c0de84028a748eb14454afb9f96f772768b9218e107e865cd10894e151d8cc86048786e10b5c34986135e5d1965b40c5a01ccac178064d1d947b3c65f6d5170ad2b68162c37fc082c6d3de034426a46c",
+            "output_numerator_hex": "0x64426d0ec14260ee6a8998884da9cf66a1ddbeceb2499679661ad51dc940117ce077ab4840dba2e240538d092b772900b7c665fafb894c0ebd755608e76e4eb0927bea70c78b968ae560b471fe4ab861013bcacbf3548e591ee2c2682ad671431c4cbf0ad980c7a99c9b042fd1fd37e3ae8f01c5d4de392884543e06f8f1d91f8755a7b0a0b322fab01191026b45cd5b178171f6c42f0f3b630fd2306676aeb17218be35d65c3292128cc6733d0ab32781bd080514e91d6288a95f73f2deee4ed172431c20fd0cb9a21129c2a3b1990c090f0dc216b86930c26bcba32cb6818b40399582f00c9a3b28f678cbedaa2e15a56d02c586ff81058da7bc06884d48da",
+            "passed": true
+          }
+        ],
+        "operation_count_note": "Counts describe the reference binary algorithm, not CPython pow internals."
+      }
+    },
+    {
+      "case_id": "b2048:deterministic_hash_odd_a:10^12",
+      "denominator_bits": 2048,
+      "denominator_label": "deterministic_hash_odd_a",
+      "denominator_parity": "odd",
+      "input_numerator_hex": "0x1",
+      "denominator_hex": "0xb221368760a130773544cc4426d4e7b350eedf675924cb3cb30d6a8ee4a008be703bd5a4206dd1712029c68495bb94805be332fd7dc4a6075ebaab0473b72758493df53863c5cb4572b05a38ff255c30809de565f9aa472c8f716134156b38a18e265f856cc063d4ce4d8217e8fe9bf1d74780e2ea6f1c94422a1f037c78ec8fc3aad3d85059917d5808c88135a2e6ad8bc0b8fb6217879db187e918333b5758b90c5f1aeb2e1949094663399e855993c0de84028a748eb14454afb9f96f772768b9218e107e865cd10894e151d8cc86048786e10b5c34986135e5d1965b40c5a01ccac178064d1d947b3c65f6d5170ad2b68162c37fc082c6d3de034426a46d",
+      "depth_label": "10^12",
+      "depth_hex": "0xe8d4a51000",
+      "depth_bits": 40,
+      "output_numerator_hex": "0x2fba6569e88b06d88689c8375c6d7070bdcdcabfd4230704719c7a4b4ca3969a013987f0c52849440547e0dfe0fdcf518fba818f87af1a8c9c4238278a99ffeed7af39025be35d4218ffc30beee5122b335d0623b7dd2728384241d5f161e910c15ab987247c7b6e6713303bca351add87aab2cb5e1cce83497e535c15879cea8c9b97b550ec9c7f585d89f38b2da80ce39f7953ac4c3155d11fae97906ccd9b767366f112a9bfc46d99eef9d0a6e8004a734edbe05e9f4a9285a5cbf9cd1d911f2127df65d9b2b268fd37308a95b746ac21e7796f13d92a90b0ef10a422d6614f2df4f7409055bd17d577ba5165c7c5e17571c358c886046324264257aa5c3e",
+      "output_denominator_hex": "0xb221368760a130773544cc4426d4e7b350eedf675924cb3cb30d6a8ee4a008be703bd5a4206dd1712029c68495bb94805be332fd7dc4a6075ebaab0473b72758493df53863c5cb4572b05a38ff255c30809de565f9aa472c8f716134156b38a18e265f856cc063d4ce4d8217e8fe9bf1d74780e2ea6f1c94422a1f037c78ec8fc3aad3d85059917d5808c88135a2e6ad8bc0b8fb6217879db187e918333b5758b90c5f1aeb2e1949094663399e855993c0de84028a748eb14454afb9f96f772768b9218e107e865cd10894e151d8cc86048786e10b5c34986135e5d1965b40c5a01ccac178064d1d947b3c65f6d5170ad2b68162c37fc082c6d3de034426a46d",
+      "output_numerator_bits": 2046,
+      "fixture_build_ns": 6189,
+      "case_setup_ns": 1462,
+      "online_samples_ns": [
+        265779,
+        245839,
+        227531
+      ],
+      "online_median_ns": 245839,
+      "online_min_ns": 227531,
+      "online_max_ns": 265779,
+      "verification_ns": 1139240,
+      "first_answer_accounted_ns": 1412670,
+      "verification": {
+        "all_passed": true,
+        "checks": 7,
+        "independent_reference_modulus": "denominator d, not 2d",
+        "independent_reference_exponent": "depth - 1",
+        "independent_reference_power_hex": "0x9a4403d26c5bad0af1ffe828789e2f7af207fa076f1347ba7a3f2d693e4e3d716f9f11abbdd9accf1d85d614a53cacd79405f235b9ed18c110998ef0ae6a2760dd6658b735d41ca4663078b307b2d31ae6ef62541dbbb398735040491cba44192d7902c1da82261d9ac3e9fa03e40e831372277d3b60b5529d6af55571b51e1a7d5d07fda7e3433dabda0387700c12a719f0fc518bf16ef2c8f811cc6b04f08afdd2aba261d93966d2796bbcb631e5939ba4dc949a453f0bfb11dcd3fc88e85ed9288d9e5d91ad039c89f9490c8df0e2ae76932453d2480318dd6e494449d594f885d045d7be223f08908088ce223327e1fbc881171b7d809541cae21851764e",
+        "reference_squarings": 39,
+        "reference_multiplications": 24,
+        "reference_modular_products": 63,
+        "composition_literal_prefix_steps": 17,
+        "representative_inputs": [
+          {
+            "input_numerator_hex": "0x0",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xb221368760a130773544cc4426d4e7b350eedf675924cb3cb30d6a8ee4a008be703bd5a4206dd1712029c68495bb94805be332fd7dc4a6075ebaab0473b72758493df53863c5cb4572b05a38ff255c30809de565f9aa472c8f716134156b38a18e265f856cc063d4ce4d8217e8fe9bf1d74780e2ea6f1c94422a1f037c78ec8fc3aad3d85059917d5808c88135a2e6ad8bc0b8fb6217879db187e918333b5758b90c5f1aeb2e1949094663399e855993c0de84028a748eb14454afb9f96f772768b9218e107e865cd10894e151d8cc86048786e10b5c34986135e5d1965b40c5a01ccac178064d1d947b3c65f6d5170ad2b68162c37fc082c6d3de034426a46d",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x59109b43b050983b9aa26622136a73d9a8776fb3ac92659e5986b5477250045f381dead21036e8b89014e3424addca402df1997ebee25303af5d558239db93ac249efa9c31e2e5a2b9582d1c7f92ae18404ef2b2fcd5239647b8b09a0ab59c50c7132fc2b66031ea6726c10bf47f4df8eba3c07175378e4a21150f81be3c7647e1d569ec282cc8beac0464409ad17356c5e05c7db10bc3ced8c3f48c199dabac5c862f8d75970ca484a3319ccf42acc9e06f4201453a4758a22a57dcfcb7bb93b45c90c7083f432e68844a70a8ec66430243c37085ae1a4c309af2e8cb2da062d00e6560bc03268eca3d9e32fb6a8b85695b40b161bfe0416369ef01a2135236",
+            "output_numerator_hex": "0x9a4403d26c5bad0af1ffe828789e2f7af207fa076f1347ba7a3f2d693e4e3d716f9f11abbdd9accf1d85d614a53cacd79405f235b9ed18c110998ef0ae6a2760dd6658b735d41ca4663078b307b2d31ae6ef62541dbbb398735040491cba44192d7902c1da82261d9ac3e9fa03e40e831372277d3b60b5529d6af55571b51e1a7d5d07fda7e3433dabda0387700c12a719f0fc518bf16ef2c8f811cc6b04f08afdd2aba261d93966d2796bbcb631e5939ba4dc949a453f0bfb11dcd3fc88e85ed9288d9e5d91ad039c89f9490c8df0e2ae76932453d2480318dd6e494449d594f885d045d7be223f08908088ce223327e1fbc881171b7d809541cae21851764e",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xb221368760a130773544cc4426d4e7b350eedf675924cb3cb30d6a8ee4a008be703bd5a4206dd1712029c68495bb94805be332fd7dc4a6075ebaab0473b72758493df53863c5cb4572b05a38ff255c30809de565f9aa472c8f716134156b38a18e265f856cc063d4ce4d8217e8fe9bf1d74780e2ea6f1c94422a1f037c78ec8fc3aad3d85059917d5808c88135a2e6ad8bc0b8fb6217879db187e918333b5758b90c5f1aeb2e1949094663399e855993c0de84028a748eb14454afb9f96f772768b9218e107e865cd10894e151d8cc86048786e10b5c34986135e5d1965b40c5a01ccac178064d1d947b3c65f6d5170ad2b68162c37fc082c6d3de034426a46c",
+            "output_numerator_hex": "0x2fba6569e88b06d88689c8375c6d7070bdcdcabfd4230704719c7a4b4ca3969a013987f0c52849440547e0dfe0fdcf518fba818f87af1a8c9c4238278a99ffeed7af39025be35d4218ffc30beee5122b335d0623b7dd2728384241d5f161e910c15ab987247c7b6e6713303bca351add87aab2cb5e1cce83497e535c15879cea8c9b97b550ec9c7f585d89f38b2da80ce39f7953ac4c3155d11fae97906ccd9b767366f112a9bfc46d99eef9d0a6e8004a734edbe05e9f4a9285a5cbf9cd1d911f2127df65d9b2b268fd37308a95b746ac21e7796f13d92a90b0ef10a422d6614f2df4f7409055bd17d577ba5165c7c5e17571c358c886046324264257aa5c3e",
+            "passed": true
+          }
+        ],
+        "operation_count_note": "Counts describe the reference binary algorithm, not CPython pow internals."
+      }
+    },
+    {
+      "case_id": "b2048:deterministic_hash_odd_a:2^b+1",
+      "denominator_bits": 2048,
+      "denominator_label": "deterministic_hash_odd_a",
+      "denominator_parity": "odd",
+      "input_numerator_hex": "0x1",
+      "denominator_hex": "0xb221368760a130773544cc4426d4e7b350eedf675924cb3cb30d6a8ee4a008be703bd5a4206dd1712029c68495bb94805be332fd7dc4a6075ebaab0473b72758493df53863c5cb4572b05a38ff255c30809de565f9aa472c8f716134156b38a18e265f856cc063d4ce4d8217e8fe9bf1d74780e2ea6f1c94422a1f037c78ec8fc3aad3d85059917d5808c88135a2e6ad8bc0b8fb6217879db187e918333b5758b90c5f1aeb2e1949094663399e855993c0de84028a748eb14454afb9f96f772768b9218e107e865cd10894e151d8cc86048786e10b5c34986135e5d1965b40c5a01ccac178064d1d947b3c65f6d5170ad2b68162c37fc082c6d3de034426a46d",
+      "depth_label": "2^b+1",
+      "depth_hex": "0x100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+      "depth_bits": 2049,
+      "output_numerator_hex": "0x2fc6e266a7d2f3bc2d59e820d804161468c2cdf77304f1034cbb51112ff4732beda6f347cee4921a606d80be46f4617352ac98bc694cada322be9e6798f2acaa94c75dbbec2f9dd2774db0b2997219de7cad66696074b168f38bcd97573664fc66f8343ab3f4516d80b289af9926a3c476c373d00b7899d149427df6d06e1da796e6763693bc4aa30e295424d250d6da73cbf653c1e43547dc34292b513a365249525db05f37f282f90f5733b8e7557d2b4a78ac36c41e75dd94b073cc5dd62bd98262c9f362e8f77e7af45df5772140cae5babbe4e2016892984533c72a97e456bc6261401ccd350d58200a374d661c4f322f416ddf5ea42c23cc0e5c5d9588",
+      "output_denominator_hex": "0xb221368760a130773544cc4426d4e7b350eedf675924cb3cb30d6a8ee4a008be703bd5a4206dd1712029c68495bb94805be332fd7dc4a6075ebaab0473b72758493df53863c5cb4572b05a38ff255c30809de565f9aa472c8f716134156b38a18e265f856cc063d4ce4d8217e8fe9bf1d74780e2ea6f1c94422a1f037c78ec8fc3aad3d85059917d5808c88135a2e6ad8bc0b8fb6217879db187e918333b5758b90c5f1aeb2e1949094663399e855993c0de84028a748eb14454afb9f96f772768b9218e107e865cd10894e151d8cc86048786e10b5c34986135e5d1965b40c5a01ccac178064d1d947b3c65f6d5170ad2b68162c37fc082c6d3de034426a46d",
+      "output_numerator_bits": 2046,
+      "fixture_build_ns": 6189,
+      "case_setup_ns": 2344,
+      "online_samples_ns": [
+        18591418,
+        17450126,
+        17008441
+      ],
+      "online_median_ns": 17450126,
+      "online_min_ns": 17008441,
+      "online_max_ns": 18591418,
+      "verification_ns": 72525461,
+      "first_answer_accounted_ns": 91125412,
+      "verification": {
+        "all_passed": true,
+        "checks": 7,
+        "independent_reference_modulus": "denominator d, not 2d",
+        "independent_reference_exponent": "depth - 1",
+        "independent_reference_power_hex": "0x9a3dc5540cb7b6991e97d833bad2dca91c8d786b9fa252bb0cafc2064ca5cf2879685c0038fb8863eff30625724163c6b28ce69f491e4f35cd5b5bd0a73dd102feda465a6dadfc5c370981dfb26c4f4142473231496fee7815ab7a6869d006235aaa456812c63b1e0df43d401c6b4a0f9be5c6fae4b2cfab9d88e0081441ddbbf83798bd067b6c2bd0f41e6ecc7a7b4051dabdd181256cf9c36dd4828a9e3c2f94633042bb9220078cbeb79fc211aed52b3947ac6f127f76558a578013408c117bf7f02916cd11e111cb1ab2571d3be59f14a98318eb33e417e9c337b2c5f4d374be9990d7f7e6830dcf2c60db2e63fcab1d69c20c901130b0c1f7fc15f7d9a9",
+        "reference_squarings": 2048,
+        "reference_multiplications": 1,
+        "reference_modular_products": 2049,
+        "composition_literal_prefix_steps": 17,
+        "representative_inputs": [
+          {
+            "input_numerator_hex": "0x0",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xb221368760a130773544cc4426d4e7b350eedf675924cb3cb30d6a8ee4a008be703bd5a4206dd1712029c68495bb94805be332fd7dc4a6075ebaab0473b72758493df53863c5cb4572b05a38ff255c30809de565f9aa472c8f716134156b38a18e265f856cc063d4ce4d8217e8fe9bf1d74780e2ea6f1c94422a1f037c78ec8fc3aad3d85059917d5808c88135a2e6ad8bc0b8fb6217879db187e918333b5758b90c5f1aeb2e1949094663399e855993c0de84028a748eb14454afb9f96f772768b9218e107e865cd10894e151d8cc86048786e10b5c34986135e5d1965b40c5a01ccac178064d1d947b3c65f6d5170ad2b68162c37fc082c6d3de034426a46d",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x59109b43b050983b9aa26622136a73d9a8776fb3ac92659e5986b5477250045f381dead21036e8b89014e3424addca402df1997ebee25303af5d558239db93ac249efa9c31e2e5a2b9582d1c7f92ae18404ef2b2fcd5239647b8b09a0ab59c50c7132fc2b66031ea6726c10bf47f4df8eba3c07175378e4a21150f81be3c7647e1d569ec282cc8beac0464409ad17356c5e05c7db10bc3ced8c3f48c199dabac5c862f8d75970ca484a3319ccf42acc9e06f4201453a4758a22a57dcfcb7bb93b45c90c7083f432e68844a70a8ec66430243c37085ae1a4c309af2e8cb2da062d00e6560bc03268eca3d9e32fb6a8b85695b40b161bfe0416369ef01a2135236",
+            "output_numerator_hex": "0x17e3713353e979de16acf4106c020b0a346166fbb9827881a65da88897fa3995f6d379a3e772490d3036c05f237a30b9a9564c5e34a656d1915f4f33cc7956554a63aeddf617cee93ba6d8594cb90cef3e56b334b03a58b479c5e6cbab9b327e337c1a1d59fa28b6c05944d7cc9351e23b61b9e805bc4ce8a4a13efb68370ed3cb733b1b49de25518714aa1269286b6d39e5fb29e0f21aa3ee1a1495a89d1b2924a92ed82f9bf9417c87ab99dc73aabe95a53c561b620f3aeeca5839e62eeb15ecc13164f9b1747bbf3d7a2efabb90a06572dd5df27100b4494c2299e3954bf22b5e3130a00e669a86ac10051ba6b30e279917a0b6efaf521611e6072e2ecac4",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xb221368760a130773544cc4426d4e7b350eedf675924cb3cb30d6a8ee4a008be703bd5a4206dd1712029c68495bb94805be332fd7dc4a6075ebaab0473b72758493df53863c5cb4572b05a38ff255c30809de565f9aa472c8f716134156b38a18e265f856cc063d4ce4d8217e8fe9bf1d74780e2ea6f1c94422a1f037c78ec8fc3aad3d85059917d5808c88135a2e6ad8bc0b8fb6217879db187e918333b5758b90c5f1aeb2e1949094663399e855993c0de84028a748eb14454afb9f96f772768b9218e107e865cd10894e151d8cc86048786e10b5c34986135e5d1965b40c5a01ccac178064d1d947b3c65f6d5170ad2b68162c37fc082c6d3de034426a46c",
+            "output_numerator_hex": "0x2fc6e266a7d2f3bc2d59e820d804161468c2cdf77304f1034cbb51112ff4732beda6f347cee4921a606d80be46f4617352ac98bc694cada322be9e6798f2acaa94c75dbbec2f9dd2774db0b2997219de7cad66696074b168f38bcd97573664fc66f8343ab3f4516d80b289af9926a3c476c373d00b7899d149427df6d06e1da796e6763693bc4aa30e295424d250d6da73cbf653c1e43547dc34292b513a365249525db05f37f282f90f5733b8e7557d2b4a78ac36c41e75dd94b073cc5dd62bd98262c9f362e8f77e7af45df5772140cae5babbe4e2016892984533c72a97e456bc6261401ccd350d58200a374d661c4f322f416ddf5ea42c23cc0e5c5d9588",
+            "passed": true
+          }
+        ],
+        "operation_count_note": "Counts describe the reference binary algorithm, not CPython pow internals."
+      }
+    },
+    {
+      "case_id": "b2048:deterministic_hash_odd_b:bit_length",
+      "denominator_bits": 2048,
+      "denominator_label": "deterministic_hash_odd_b",
+      "denominator_parity": "odd",
+      "input_numerator_hex": "0x1",
+      "denominator_hex": "0xdb2adf5e25fe769c1288a22a3728974b880687a1f5997bda056dc098798807e9450bf5981e7b18431c976318fdfa2c5afc15c4f77ae1b5821c368759b474a64c8b367c2abe54f6ab82558da2c6040adf5e72cbca0534d234fd77e03af9fa19876876b06a4f6cad33914a1639596f8d8c11fa412934892eaeefb2a19adbb8bcc09a08875ec629bdf71aa97903899f6596d1945ccc48a2ab52b6ad99c6f02c1d848bce93d8f981ef3b1ca8cdc7922c331a1d38a79bad8ebf7bf63506fff60cae1deaaa568820bc78b3574a75270f1fe530fa5ed0419cdbc2c9cdc98c179b59e9590747be0497124de15f33274502ccadc1bb58c56c01c96951d7f2019567207dbb",
+      "depth_label": "bit_length",
+      "depth_hex": "0x800",
+      "depth_bits": 12,
+      "output_numerator_hex": "0xb655bebc4bfced38251144546e512e97100d0f43eb32f7b40adb8130f3100fd28a17eb303cf63086392ec631fbf458b5f82b89eef5c36b04386d0eb368e94c99166cf8557ca9ed5704ab1b458c0815bebce597940a69a469faefc075f3f4330ed0ed60d49ed95a6722942c72b2df1b1823f4825269125d5ddf654335b771798134110ebd8c537bee3552f207133ecb2da328b998914556a56d5b338de0583b09179d27b1f303de7639519b8f245866343a714f375b1d7ef7ec6a0dffec195c3bd554ad104178f166ae94ea4e1e3fca61f4bda08339b785939b93182f36b3d2b20e8f7c092e249bc2be664e8a05995b8376b18ad80392d2a3afe4032ace40fb76",
+      "output_denominator_hex": "0xdb2adf5e25fe769c1288a22a3728974b880687a1f5997bda056dc098798807e9450bf5981e7b18431c976318fdfa2c5afc15c4f77ae1b5821c368759b474a64c8b367c2abe54f6ab82558da2c6040adf5e72cbca0534d234fd77e03af9fa19876876b06a4f6cad33914a1639596f8d8c11fa412934892eaeefb2a19adbb8bcc09a08875ec629bdf71aa97903899f6596d1945ccc48a2ab52b6ad99c6f02c1d848bce93d8f981ef3b1ca8cdc7922c331a1d38a79bad8ebf7bf63506fff60cae1deaaa568820bc78b3574a75270f1fe530fa5ed0419cdbc2c9cdc98c179b59e9590747be0497124de15f33274502ccadc1bb58c56c01c96951d7f2019567207dbb",
+      "output_numerator_bits": 2048,
+      "fixture_build_ns": 3035,
+      "case_setup_ns": 1403,
+      "online_samples_ns": [
+        5949,
+        2553,
+        1913
+      ],
+      "online_median_ns": 2553,
+      "online_min_ns": 1913,
+      "online_max_ns": 5949,
+      "verification_ns": 90817,
+      "first_answer_accounted_ns": 101204,
+      "verification": {
+        "all_passed": true,
+        "checks": 7,
+        "independent_reference_modulus": "denominator d, not 2d",
+        "independent_reference_exponent": "depth - 1",
+        "independent_reference_power_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "reference_squarings": 10,
+        "reference_multiplications": 11,
+        "reference_modular_products": 21,
+        "composition_literal_prefix_steps": 17,
+        "representative_inputs": [
+          {
+            "input_numerator_hex": "0x0",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xdb2adf5e25fe769c1288a22a3728974b880687a1f5997bda056dc098798807e9450bf5981e7b18431c976318fdfa2c5afc15c4f77ae1b5821c368759b474a64c8b367c2abe54f6ab82558da2c6040adf5e72cbca0534d234fd77e03af9fa19876876b06a4f6cad33914a1639596f8d8c11fa412934892eaeefb2a19adbb8bcc09a08875ec629bdf71aa97903899f6596d1945ccc48a2ab52b6ad99c6f02c1d848bce93d8f981ef3b1ca8cdc7922c331a1d38a79bad8ebf7bf63506fff60cae1deaaa568820bc78b3574a75270f1fe530fa5ed0419cdbc2c9cdc98c179b59e9590747be0497124de15f33274502ccadc1bb58c56c01c96951d7f2019567207dbb",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x6d956faf12ff3b4e094451151b944ba5c40343d0faccbded02b6e04c3cc403f4a285facc0f3d8c218e4bb18c7efd162d7e0ae27bbd70dac10e1b43acda3a5326459b3e155f2a7b55c12ac6d16302056faf3965e5029a691a7ebbf01d7cfd0cc3b43b583527b65699c8a50b1cacb7c6c608fd20949a44975777d950cd6ddc5e604d0443af6314defb8d54bc81c4cfb2cb68ca2e66245155a95b56cce378160ec245e749ec7cc0f79d8e5466e3c916198d0e9c53cdd6c75fbdfb1a837ffb06570ef5552b44105e3c59aba53a93878ff2987d2f6820ce6de164e6e4c60bcdacf4ac83a3df024b8926f0af9993a2816656e0ddac62b600e4b4a8ebf900cab3903edd",
+            "output_numerator_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xdb2adf5e25fe769c1288a22a3728974b880687a1f5997bda056dc098798807e9450bf5981e7b18431c976318fdfa2c5afc15c4f77ae1b5821c368759b474a64c8b367c2abe54f6ab82558da2c6040adf5e72cbca0534d234fd77e03af9fa19876876b06a4f6cad33914a1639596f8d8c11fa412934892eaeefb2a19adbb8bcc09a08875ec629bdf71aa97903899f6596d1945ccc48a2ab52b6ad99c6f02c1d848bce93d8f981ef3b1ca8cdc7922c331a1d38a79bad8ebf7bf63506fff60cae1deaaa568820bc78b3574a75270f1fe530fa5ed0419cdbc2c9cdc98c179b59e9590747be0497124de15f33274502ccadc1bb58c56c01c96951d7f2019567207dba",
+            "output_numerator_hex": "0xb655bebc4bfced38251144546e512e97100d0f43eb32f7b40adb8130f3100fd28a17eb303cf63086392ec631fbf458b5f82b89eef5c36b04386d0eb368e94c99166cf8557ca9ed5704ab1b458c0815bebce597940a69a469faefc075f3f4330ed0ed60d49ed95a6722942c72b2df1b1823f4825269125d5ddf654335b771798134110ebd8c537bee3552f207133ecb2da328b998914556a56d5b338de0583b09179d27b1f303de7639519b8f245866343a714f375b1d7ef7ec6a0dffec195c3bd554ad104178f166ae94ea4e1e3fca61f4bda08339b785939b93182f36b3d2b20e8f7c092e249bc2be664e8a05995b8376b18ad80392d2a3afe4032ace40fb76",
+            "passed": true
+          }
+        ],
+        "operation_count_note": "Counts describe the reference binary algorithm, not CPython pow internals."
+      }
+    },
+    {
+      "case_id": "b2048:deterministic_hash_odd_b:10^12",
+      "denominator_bits": 2048,
+      "denominator_label": "deterministic_hash_odd_b",
+      "denominator_parity": "odd",
+      "input_numerator_hex": "0x1",
+      "denominator_hex": "0xdb2adf5e25fe769c1288a22a3728974b880687a1f5997bda056dc098798807e9450bf5981e7b18431c976318fdfa2c5afc15c4f77ae1b5821c368759b474a64c8b367c2abe54f6ab82558da2c6040adf5e72cbca0534d234fd77e03af9fa19876876b06a4f6cad33914a1639596f8d8c11fa412934892eaeefb2a19adbb8bcc09a08875ec629bdf71aa97903899f6596d1945ccc48a2ab52b6ad99c6f02c1d848bce93d8f981ef3b1ca8cdc7922c331a1d38a79bad8ebf7bf63506fff60cae1deaaa568820bc78b3574a75270f1fe530fa5ed0419cdbc2c9cdc98c179b59e9590747be0497124de15f33274502ccadc1bb58c56c01c96951d7f2019567207dbb",
+      "depth_label": "10^12",
+      "depth_hex": "0xe8d4a51000",
+      "depth_bits": 40,
+      "output_numerator_hex": "0x7ac4555fbe5cc8a27f374f5afbf880264e74d4abf9e62bbc0317208c2ccc2c8e23993dbc5c71ef9104fcffd4e4ec646eee68ef482d70e2dfe5740e49b4f757b5906376853967ab2ee304c0d4a9b9cfecc3c519c13a6334c7e18aee1117d11a7891f351fc4a176f4d7fa492cc30345af142d32823c68d9fc4a542ac2ac4999492054aa3e73310e193d7fb2bdcc9159a8e4331ed32cf56257e0de6b6fe8f281bd777ea4fa1478c73d36e160ce1364b1c176a96bd3afbbadc2098a154699583579b72b6030efda654154b351acf2be16ab64569e1df4bb2a243737b8769d98bfe7dd7f1d43df5efe09de3f49b752d2cf845565c6ab2809444c3836016ee4b50bbf0",
+      "output_denominator_hex": "0xdb2adf5e25fe769c1288a22a3728974b880687a1f5997bda056dc098798807e9450bf5981e7b18431c976318fdfa2c5afc15c4f77ae1b5821c368759b474a64c8b367c2abe54f6ab82558da2c6040adf5e72cbca0534d234fd77e03af9fa19876876b06a4f6cad33914a1639596f8d8c11fa412934892eaeefb2a19adbb8bcc09a08875ec629bdf71aa97903899f6596d1945ccc48a2ab52b6ad99c6f02c1d848bce93d8f981ef3b1ca8cdc7922c331a1d38a79bad8ebf7bf63506fff60cae1deaaa568820bc78b3574a75270f1fe530fa5ed0419cdbc2c9cdc98c179b59e9590747be0497124de15f33274502ccadc1bb58c56c01c96951d7f2019567207dbb",
+      "output_numerator_bits": 2047,
+      "fixture_build_ns": 3035,
+      "case_setup_ns": 1322,
+      "online_samples_ns": [
+        244827,
+        246440,
+        264196
+      ],
+      "online_median_ns": 246440,
+      "online_min_ns": 244827,
+      "online_max_ns": 264196,
+      "verification_ns": 1420142,
+      "first_answer_accounted_ns": 1669326,
+      "verification": {
+        "all_passed": true,
+        "checks": 7,
+        "independent_reference_modulus": "denominator d, not 2d",
+        "independent_reference_exponent": "depth - 1",
+        "independent_reference_power_hex": "0x3d622aafdf2e64513f9ba7ad7dfc4013273a6a55fcf315de018b90461666164711cc9ede2e38f7c8827e7fea72763237773477a416b8716ff2ba0724da7babdac831bb429cb3d5977182606a54dce7f661e28ce09d319a63f0c577088be88d3c48f9a8fe250bb7a6bfd24966181a2d78a1699411e346cfe252a15615624cca4902a551f3998870c9ebfd95ee648acd472198f69967ab12bf06f35b7f47940debbbf527d0a3c639e9b70b06709b258e0bb54b5e9d7ddd6e104c50aa34cac1abcdb95b01877ed32a0aa59a8d6795f0b55b22b4f0efa5d95121b9bdc3b4ecc5ff3eebf8ea1efaf7f04ef1fa4dba96967c22ab2e3559404a2261c1b00b7725a85df8",
+        "reference_squarings": 39,
+        "reference_multiplications": 24,
+        "reference_modular_products": 63,
+        "composition_literal_prefix_steps": 17,
+        "representative_inputs": [
+          {
+            "input_numerator_hex": "0x0",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xdb2adf5e25fe769c1288a22a3728974b880687a1f5997bda056dc098798807e9450bf5981e7b18431c976318fdfa2c5afc15c4f77ae1b5821c368759b474a64c8b367c2abe54f6ab82558da2c6040adf5e72cbca0534d234fd77e03af9fa19876876b06a4f6cad33914a1639596f8d8c11fa412934892eaeefb2a19adbb8bcc09a08875ec629bdf71aa97903899f6596d1945ccc48a2ab52b6ad99c6f02c1d848bce93d8f981ef3b1ca8cdc7922c331a1d38a79bad8ebf7bf63506fff60cae1deaaa568820bc78b3574a75270f1fe530fa5ed0419cdbc2c9cdc98c179b59e9590747be0497124de15f33274502ccadc1bb58c56c01c96951d7f2019567207dbb",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x6d956faf12ff3b4e094451151b944ba5c40343d0faccbded02b6e04c3cc403f4a285facc0f3d8c218e4bb18c7efd162d7e0ae27bbd70dac10e1b43acda3a5326459b3e155f2a7b55c12ac6d16302056faf3965e5029a691a7ebbf01d7cfd0cc3b43b583527b65699c8a50b1cacb7c6c608fd20949a44975777d950cd6ddc5e604d0443af6314defb8d54bc81c4cfb2cb68ca2e66245155a95b56cce378160ec245e749ec7cc0f79d8e5466e3c916198d0e9c53cdd6c75fbdfb1a837ffb06570ef5552b44105e3c59aba53a93878ff2987d2f6820ce6de164e6e4c60bcdacf4ac83a3df024b8926f0af9993a2816656e0ddac62b600e4b4a8ebf900cab3903edd",
+            "output_numerator_hex": "0x3d622aafdf2e64513f9ba7ad7dfc4013273a6a55fcf315de018b90461666164711cc9ede2e38f7c8827e7fea72763237773477a416b8716ff2ba0724da7babdac831bb429cb3d5977182606a54dce7f661e28ce09d319a63f0c577088be88d3c48f9a8fe250bb7a6bfd24966181a2d78a1699411e346cfe252a15615624cca4902a551f3998870c9ebfd95ee648acd472198f69967ab12bf06f35b7f47940debbbf527d0a3c639e9b70b06709b258e0bb54b5e9d7ddd6e104c50aa34cac1abcdb95b01877ed32a0aa59a8d6795f0b55b22b4f0efa5d95121b9bdc3b4ecc5ff3eebf8ea1efaf7f04ef1fa4dba96967c22ab2e3559404a2261c1b00b7725a85df8",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xdb2adf5e25fe769c1288a22a3728974b880687a1f5997bda056dc098798807e9450bf5981e7b18431c976318fdfa2c5afc15c4f77ae1b5821c368759b474a64c8b367c2abe54f6ab82558da2c6040adf5e72cbca0534d234fd77e03af9fa19876876b06a4f6cad33914a1639596f8d8c11fa412934892eaeefb2a19adbb8bcc09a08875ec629bdf71aa97903899f6596d1945ccc48a2ab52b6ad99c6f02c1d848bce93d8f981ef3b1ca8cdc7922c331a1d38a79bad8ebf7bf63506fff60cae1deaaa568820bc78b3574a75270f1fe530fa5ed0419cdbc2c9cdc98c179b59e9590747be0497124de15f33274502ccadc1bb58c56c01c96951d7f2019567207dba",
+            "output_numerator_hex": "0x7ac4555fbe5cc8a27f374f5afbf880264e74d4abf9e62bbc0317208c2ccc2c8e23993dbc5c71ef9104fcffd4e4ec646eee68ef482d70e2dfe5740e49b4f757b5906376853967ab2ee304c0d4a9b9cfecc3c519c13a6334c7e18aee1117d11a7891f351fc4a176f4d7fa492cc30345af142d32823c68d9fc4a542ac2ac4999492054aa3e73310e193d7fb2bdcc9159a8e4331ed32cf56257e0de6b6fe8f281bd777ea4fa1478c73d36e160ce1364b1c176a96bd3afbbadc2098a154699583579b72b6030efda654154b351acf2be16ab64569e1df4bb2a243737b8769d98bfe7dd7f1d43df5efe09de3f49b752d2cf845565c6ab2809444c3836016ee4b50bbf0",
+            "passed": true
+          }
+        ],
+        "operation_count_note": "Counts describe the reference binary algorithm, not CPython pow internals."
+      }
+    },
+    {
+      "case_id": "b2048:deterministic_hash_odd_b:2^b+1",
+      "denominator_bits": 2048,
+      "denominator_label": "deterministic_hash_odd_b",
+      "denominator_parity": "odd",
+      "input_numerator_hex": "0x1",
+      "denominator_hex": "0xdb2adf5e25fe769c1288a22a3728974b880687a1f5997bda056dc098798807e9450bf5981e7b18431c976318fdfa2c5afc15c4f77ae1b5821c368759b474a64c8b367c2abe54f6ab82558da2c6040adf5e72cbca0534d234fd77e03af9fa19876876b06a4f6cad33914a1639596f8d8c11fa412934892eaeefb2a19adbb8bcc09a08875ec629bdf71aa97903899f6596d1945ccc48a2ab52b6ad99c6f02c1d848bce93d8f981ef3b1ca8cdc7922c331a1d38a79bad8ebf7bf63506fff60cae1deaaa568820bc78b3574a75270f1fe530fa5ed0419cdbc2c9cdc98c179b59e9590747be0497124de15f33274502ccadc1bb58c56c01c96951d7f2019567207dbb",
+      "depth_label": "2^b+1",
+      "depth_hex": "0x100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+      "depth_bits": 2049,
+      "output_numerator_hex": "0x974906b7a705a01464e99a08d81fa38c3f913e0df1bf96f509799cd3368468c27bea3d3e7b4c925e64e35a02c9b4a6630a2e523b04181805302b71e8b644ca9c54c060844a5929460a8ac0e83a59f189a35949d5eccf21669bb1ba1fc00deb29e48faa2b64d42034e19fd6f2602d3bcd361a60c47b48efc0d9091ea47be0573ed230393cd1b00773e5e84add4a94164f0947652775e45eff870aae14825a41b78ba049c2b5048fc79fb484627186bb5b1cbb2e3be69f865a0857f9d1d279c6024575221c6cb83d05700b7d0dbf3c1ebf1b309c8a209925e79c359e9d4913711e8481afd5fed7c96c07256d5b148a7aa3ba42584c2318221e267ed080183102f0",
+      "output_denominator_hex": "0xdb2adf5e25fe769c1288a22a3728974b880687a1f5997bda056dc098798807e9450bf5981e7b18431c976318fdfa2c5afc15c4f77ae1b5821c368759b474a64c8b367c2abe54f6ab82558da2c6040adf5e72cbca0534d234fd77e03af9fa19876876b06a4f6cad33914a1639596f8d8c11fa412934892eaeefb2a19adbb8bcc09a08875ec629bdf71aa97903899f6596d1945ccc48a2ab52b6ad99c6f02c1d848bce93d8f981ef3b1ca8cdc7922c331a1d38a79bad8ebf7bf63506fff60cae1deaaa568820bc78b3574a75270f1fe530fa5ed0419cdbc2c9cdc98c179b59e9590747be0497124de15f33274502ccadc1bb58c56c01c96951d7f2019567207dbb",
+      "output_numerator_bits": 2048,
+      "fixture_build_ns": 3035,
+      "case_setup_ns": 2484,
+      "online_samples_ns": [
+        17734192,
+        20314715,
+        17692659
+      ],
+      "online_median_ns": 17734192,
+      "online_min_ns": 17692659,
+      "online_max_ns": 20314715,
+      "verification_ns": 77419608,
+      "first_answer_accounted_ns": 95159319,
+      "verification": {
+        "all_passed": true,
+        "checks": 7,
+        "independent_reference_modulus": "denominator d, not 2d",
+        "independent_reference_exponent": "depth - 1",
+        "independent_reference_power_hex": "0x4ba4835bd382d00a3274cd046c0fd1c61fc89f06f8dfcb7a84bcce699b4234613df51e9f3da6492f3271ad0164da53318517291d820c0c029815b8f45b22654e2a603042252c94a3054560741d2cf8c4d1aca4eaf66790b34dd8dd0fe006f594f247d515b26a101a70cfeb7930169de69b0d30623da477e06c848f523df02b9f69181c9e68d803b9f2f4256ea54a0b2784a3b293baf22f7fc385570a412d20dbc5d024e15a8247e3cfda423138c35dad8e5d971df34fc32d042bfce8e93ce30122ba910e365c1e82b805be86df9e0f5f8d984e45104c92f3ce1acf4ea489b88f4240d7eaff6be4b60392b6ad8a453d51dd212c26118c110f133f68400c188178",
+        "reference_squarings": 2048,
+        "reference_multiplications": 1,
+        "reference_modular_products": 2049,
+        "composition_literal_prefix_steps": 17,
+        "representative_inputs": [
+          {
+            "input_numerator_hex": "0x0",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xdb2adf5e25fe769c1288a22a3728974b880687a1f5997bda056dc098798807e9450bf5981e7b18431c976318fdfa2c5afc15c4f77ae1b5821c368759b474a64c8b367c2abe54f6ab82558da2c6040adf5e72cbca0534d234fd77e03af9fa19876876b06a4f6cad33914a1639596f8d8c11fa412934892eaeefb2a19adbb8bcc09a08875ec629bdf71aa97903899f6596d1945ccc48a2ab52b6ad99c6f02c1d848bce93d8f981ef3b1ca8cdc7922c331a1d38a79bad8ebf7bf63506fff60cae1deaaa568820bc78b3574a75270f1fe530fa5ed0419cdbc2c9cdc98c179b59e9590747be0497124de15f33274502ccadc1bb58c56c01c96951d7f2019567207dbb",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x6d956faf12ff3b4e094451151b944ba5c40343d0faccbded02b6e04c3cc403f4a285facc0f3d8c218e4bb18c7efd162d7e0ae27bbd70dac10e1b43acda3a5326459b3e155f2a7b55c12ac6d16302056faf3965e5029a691a7ebbf01d7cfd0cc3b43b583527b65699c8a50b1cacb7c6c608fd20949a44975777d950cd6ddc5e604d0443af6314defb8d54bc81c4cfb2cb68ca2e66245155a95b56cce378160ec245e749ec7cc0f79d8e5466e3c916198d0e9c53cdd6c75fbdfb1a837ffb06570ef5552b44105e3c59aba53a93878ff2987d2f6820ce6de164e6e4c60bcdacf4ac83a3df024b8926f0af9993a2816656e0ddac62b600e4b4a8ebf900cab3903edd",
+            "output_numerator_hex": "0x4ba4835bd382d00a3274cd046c0fd1c61fc89f06f8dfcb7a84bcce699b4234613df51e9f3da6492f3271ad0164da53318517291d820c0c029815b8f45b22654e2a603042252c94a3054560741d2cf8c4d1aca4eaf66790b34dd8dd0fe006f594f247d515b26a101a70cfeb7930169de69b0d30623da477e06c848f523df02b9f69181c9e68d803b9f2f4256ea54a0b2784a3b293baf22f7fc385570a412d20dbc5d024e15a8247e3cfda423138c35dad8e5d971df34fc32d042bfce8e93ce30122ba910e365c1e82b805be86df9e0f5f8d984e45104c92f3ce1acf4ea489b88f4240d7eaff6be4b60392b6ad8a453d51dd212c26118c110f133f68400c188178",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xdb2adf5e25fe769c1288a22a3728974b880687a1f5997bda056dc098798807e9450bf5981e7b18431c976318fdfa2c5afc15c4f77ae1b5821c368759b474a64c8b367c2abe54f6ab82558da2c6040adf5e72cbca0534d234fd77e03af9fa19876876b06a4f6cad33914a1639596f8d8c11fa412934892eaeefb2a19adbb8bcc09a08875ec629bdf71aa97903899f6596d1945ccc48a2ab52b6ad99c6f02c1d848bce93d8f981ef3b1ca8cdc7922c331a1d38a79bad8ebf7bf63506fff60cae1deaaa568820bc78b3574a75270f1fe530fa5ed0419cdbc2c9cdc98c179b59e9590747be0497124de15f33274502ccadc1bb58c56c01c96951d7f2019567207dba",
+            "output_numerator_hex": "0x974906b7a705a01464e99a08d81fa38c3f913e0df1bf96f509799cd3368468c27bea3d3e7b4c925e64e35a02c9b4a6630a2e523b04181805302b71e8b644ca9c54c060844a5929460a8ac0e83a59f189a35949d5eccf21669bb1ba1fc00deb29e48faa2b64d42034e19fd6f2602d3bcd361a60c47b48efc0d9091ea47be0573ed230393cd1b00773e5e84add4a94164f0947652775e45eff870aae14825a41b78ba049c2b5048fc79fb484627186bb5b1cbb2e3be69f865a0857f9d1d279c6024575221c6cb83d05700b7d0dbf3c1ebf1b309c8a209925e79c359e9d4913711e8481afd5fed7c96c07256d5b148a7aa3ba42584c2318221e267ed080183102f0",
+            "passed": true
+          }
+        ],
+        "operation_count_note": "Counts describe the reference binary algorithm, not CPython pow internals."
+      }
+    },
+    {
+      "case_id": "b2048:optional_public_known_factor_product:bit_length",
+      "denominator_bits": 2048,
+      "denominator_label": "optional_public_known_factor_product",
+      "denominator_parity": "odd",
+      "input_numerator_hex": "0x1",
+      "denominator_hex": "0xb10b8f96a080e01db8945966b4671ed65b408d8208011a9dfea027392b9107a2233d648f2b2cfa316590ab0ff9d133c496970b3c7171d68ce008df7448dcdc119c7aba346623386041ccfa971d4f5630f5d1e2f30a73e863f56b9e55fe70ac144e316bcb7da8bc73b05ea83393b60ccbbc329698b36c69c8f2536dab4506bd6d5dc20c292e3c519a7072dd222b909a169a54aa1a6fb1dd8efc59ea49024dc289c0496e175e8702b8ecd5785f9c0d31944be5d46cdf472e151981133d6e50c1944784125ad819ac8ffab02a9a9e0786142cc00f04bd71369243e784b5a8039be1f23690e3601d1d34eeaf38919bbb7f0abd43328febcc3b5920e04d43d1b5bc8f",
+      "depth_label": "bit_length",
+      "depth_hex": "0x800",
+      "depth_bits": 12,
+      "output_numerator_hex": "0x62171f2d4101c03b7128b2cd68ce3dacb6811b041002353bfd404e7257220f44467ac91e5659f462cb21561ff3a267892d2e1678e2e3ad19c011bee891b9b82338f57468cc4670c08399f52e3a9eac61eba3c5e614e7d0c7ead73cabfce158289c62d796fb5178e760bd5067276c199778652d3166d8d391e4a6db568a0d7adabb8418525c78a334e0e5ba445721342d34a95434df63bb1df8b3d492049b85138092dc2ebd0e0571d9aaf0bf381a632897cba8d9be8e5c2a3302267adca183288f0824b5b033591ff56055353c0f0c2859801e097ae26d2487cf096b500737c3e46d21c6c03a3a69dd5e71233776fe157a86651fd79876b241c09a87a36b791e",
+      "output_denominator_hex": "0xb10b8f96a080e01db8945966b4671ed65b408d8208011a9dfea027392b9107a2233d648f2b2cfa316590ab0ff9d133c496970b3c7171d68ce008df7448dcdc119c7aba346623386041ccfa971d4f5630f5d1e2f30a73e863f56b9e55fe70ac144e316bcb7da8bc73b05ea83393b60ccbbc329698b36c69c8f2536dab4506bd6d5dc20c292e3c519a7072dd222b909a169a54aa1a6fb1dd8efc59ea49024dc289c0496e175e8702b8ecd5785f9c0d31944be5d46cdf472e151981133d6e50c1944784125ad819ac8ffab02a9a9e0786142cc00f04bd71369243e784b5a8039be1f23690e3601d1d34eeaf38919bbb7f0abd43328febcc3b5920e04d43d1b5bc8f",
+      "output_numerator_bits": 2047,
+      "fixture_build_ns": 78257,
+      "case_setup_ns": 1983,
+      "online_samples_ns": [
+        8042,
+        2654,
+        2213
+      ],
+      "online_median_ns": 2654,
+      "online_min_ns": 2213,
+      "online_max_ns": 8042,
+      "verification_ns": 91617,
+      "first_answer_accounted_ns": 179899,
+      "verification": {
+        "all_passed": true,
+        "checks": 7,
+        "independent_reference_modulus": "denominator d, not 2d",
+        "independent_reference_exponent": "depth - 1",
+        "independent_reference_power_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "reference_squarings": 10,
+        "reference_multiplications": 11,
+        "reference_modular_products": 21,
+        "composition_literal_prefix_steps": 17,
+        "representative_inputs": [
+          {
+            "input_numerator_hex": "0x0",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xb10b8f96a080e01db8945966b4671ed65b408d8208011a9dfea027392b9107a2233d648f2b2cfa316590ab0ff9d133c496970b3c7171d68ce008df7448dcdc119c7aba346623386041ccfa971d4f5630f5d1e2f30a73e863f56b9e55fe70ac144e316bcb7da8bc73b05ea83393b60ccbbc329698b36c69c8f2536dab4506bd6d5dc20c292e3c519a7072dd222b909a169a54aa1a6fb1dd8efc59ea49024dc289c0496e175e8702b8ecd5785f9c0d31944be5d46cdf472e151981133d6e50c1944784125ad819ac8ffab02a9a9e0786142cc00f04bd71369243e784b5a8039be1f23690e3601d1d34eeaf38919bbb7f0abd43328febcc3b5920e04d43d1b5bc8f",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x5885c7cb5040700edc4a2cb35a338f6b2da046c104008d4eff50139c95c883d1119eb24795967d18b2c85587fce899e24b4b859e38b8eb4670046fba246e6e08ce3d5d1a33119c3020e67d4b8ea7ab187ae8f1798539f431fab5cf2aff38560a2718b5e5bed45e39d82f5419c9db0665de194b4c59b634e47929b6d5a2835eb6aee10614971e28cd38396e9115c84d0b4d2a550d37d8eec77e2cf5248126e144e024b70baf43815c766abc2fce0698ca25f2ea366fa3970a8cc0899eb72860ca23c2092d6c0cd647fd58154d4f03c30a166007825eb89b4921f3c25ad401cdf0f91b4871b00e8e9a77579c48cdddbf855ea19947f5e61dac907026a1e8dade47",
+            "output_numerator_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xb10b8f96a080e01db8945966b4671ed65b408d8208011a9dfea027392b9107a2233d648f2b2cfa316590ab0ff9d133c496970b3c7171d68ce008df7448dcdc119c7aba346623386041ccfa971d4f5630f5d1e2f30a73e863f56b9e55fe70ac144e316bcb7da8bc73b05ea83393b60ccbbc329698b36c69c8f2536dab4506bd6d5dc20c292e3c519a7072dd222b909a169a54aa1a6fb1dd8efc59ea49024dc289c0496e175e8702b8ecd5785f9c0d31944be5d46cdf472e151981133d6e50c1944784125ad819ac8ffab02a9a9e0786142cc00f04bd71369243e784b5a8039be1f23690e3601d1d34eeaf38919bbb7f0abd43328febcc3b5920e04d43d1b5bc8e",
+            "output_numerator_hex": "0x62171f2d4101c03b7128b2cd68ce3dacb6811b041002353bfd404e7257220f44467ac91e5659f462cb21561ff3a267892d2e1678e2e3ad19c011bee891b9b82338f57468cc4670c08399f52e3a9eac61eba3c5e614e7d0c7ead73cabfce158289c62d796fb5178e760bd5067276c199778652d3166d8d391e4a6db568a0d7adabb8418525c78a334e0e5ba445721342d34a95434df63bb1df8b3d492049b85138092dc2ebd0e0571d9aaf0bf381a632897cba8d9be8e5c2a3302267adca183288f0824b5b033591ff56055353c0f0c2859801e097ae26d2487cf096b500737c3e46d21c6c03a3a69dd5e71233776fe157a86651fd79876b241c09a87a36b791e",
+            "passed": true
+          }
+        ],
+        "operation_count_note": "Counts describe the reference binary algorithm, not CPython pow internals."
+      },
+      "provenance": {
+        "constructed_from_known_factors": true,
+        "previously_unknown_factors_recovered": false,
+        "source_fixture_sha256": "ece824950f4a76ab1ab4d092d2114856970ed655fb3930cd8c75bcbbd48ccb41",
+        "source_urls": {
+          "larger_prime": "https://www.rfc-editor.org/rfc/rfc2409.html#section-6.2",
+          "smaller_prime": "https://www.rfc-editor.org/rfc/rfc5114.html#section-2.1"
+        },
+        "purpose": "Optional arithmetic test input with factors already disclosed."
+      }
+    },
+    {
+      "case_id": "b2048:optional_public_known_factor_product:10^12",
+      "denominator_bits": 2048,
+      "denominator_label": "optional_public_known_factor_product",
+      "denominator_parity": "odd",
+      "input_numerator_hex": "0x1",
+      "denominator_hex": "0xb10b8f96a080e01db8945966b4671ed65b408d8208011a9dfea027392b9107a2233d648f2b2cfa316590ab0ff9d133c496970b3c7171d68ce008df7448dcdc119c7aba346623386041ccfa971d4f5630f5d1e2f30a73e863f56b9e55fe70ac144e316bcb7da8bc73b05ea83393b60ccbbc329698b36c69c8f2536dab4506bd6d5dc20c292e3c519a7072dd222b909a169a54aa1a6fb1dd8efc59ea49024dc289c0496e175e8702b8ecd5785f9c0d31944be5d46cdf472e151981133d6e50c1944784125ad819ac8ffab02a9a9e0786142cc00f04bd71369243e784b5a8039be1f23690e3601d1d34eeaf38919bbb7f0abd43328febcc3b5920e04d43d1b5bc8f",
+      "depth_label": "10^12",
+      "depth_hex": "0xe8d4a51000",
+      "depth_bits": 40,
+      "output_numerator_hex": "0x20f003369666a9ea90c233a98b4d414e1f11069498290d03c453e119b3adfbb2dfc91f507aeea3784483f07eca42509f558d2686dc4f7de378d55c2988c2637e007e1f4beb432996a343c7039ce4c99a362f3e0440e02a6ec39ee808dca3c4cf743e823125e423338fa3807e90aa35d45cf7ad001a35117fb47c15dfbf8b74b3b47484c92f4d938ac953a17af29ec04e22ff9a299f24d3f953483130c51059a75ab2107a0980d715b28116f03306b2580026e778bf339e8e0799eaf679ab87a252dab36ddde5a74bb26b4cc38ef61886648d407ed4b35d84b12d1ef02fe4367ebe7a1c5ad80b579a814645fc9b43684c80c8dc6d719e661a117d2eb2c58da91c",
+      "output_denominator_hex": "0xb10b8f96a080e01db8945966b4671ed65b408d8208011a9dfea027392b9107a2233d648f2b2cfa316590ab0ff9d133c496970b3c7171d68ce008df7448dcdc119c7aba346623386041ccfa971d4f5630f5d1e2f30a73e863f56b9e55fe70ac144e316bcb7da8bc73b05ea83393b60ccbbc329698b36c69c8f2536dab4506bd6d5dc20c292e3c519a7072dd222b909a169a54aa1a6fb1dd8efc59ea49024dc289c0496e175e8702b8ecd5785f9c0d31944be5d46cdf472e151981133d6e50c1944784125ad819ac8ffab02a9a9e0786142cc00f04bd71369243e784b5a8039be1f23690e3601d1d34eeaf38919bbb7f0abd43328febcc3b5920e04d43d1b5bc8f",
+      "output_numerator_bits": 2046,
+      "fixture_build_ns": 78257,
+      "case_setup_ns": 1202,
+      "online_samples_ns": [
+        337807,
+        275083,
+        227331
+      ],
+      "online_median_ns": 275083,
+      "online_min_ns": 227331,
+      "online_max_ns": 337807,
+      "verification_ns": 1136546,
+      "first_answer_accounted_ns": 1553812,
+      "verification": {
+        "all_passed": true,
+        "checks": 7,
+        "independent_reference_modulus": "denominator d, not 2d",
+        "independent_reference_exponent": "depth - 1",
+        "independent_reference_power_hex": "0x1078019b4b3354f5486119d4c5a6a0a70f88834a4c148681e229f08cd9d6fdd96fe48fa83d7751bc2241f83f6521284faac693436e27bef1bc6aae14c46131bf003f0fa5f5a194cb51a1e381ce7264cd1b179f022070153761cf74046e51e267ba1f411892f21199c7d1c03f48551aea2e7bd6800d1a88bfda3e0aefdfc5ba59da3a426497a6c9c564a9d0bd794f6027117fcd14cf9269fca9a4189862882cd3ad59083d04c06b8ad9408b781983592c001373bc5f99cf4703ccf57b3cd5c3d1296d59b6eef2d3a5d935a661c77b0c433246a03f6a59aec258968f7817f21b3f5f3d0e2d6c05abcd40a322fe4da1b42640646e36b8cf330d08be975962c6d48e",
+        "reference_squarings": 39,
+        "reference_multiplications": 24,
+        "reference_modular_products": 63,
+        "composition_literal_prefix_steps": 17,
+        "representative_inputs": [
+          {
+            "input_numerator_hex": "0x0",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xb10b8f96a080e01db8945966b4671ed65b408d8208011a9dfea027392b9107a2233d648f2b2cfa316590ab0ff9d133c496970b3c7171d68ce008df7448dcdc119c7aba346623386041ccfa971d4f5630f5d1e2f30a73e863f56b9e55fe70ac144e316bcb7da8bc73b05ea83393b60ccbbc329698b36c69c8f2536dab4506bd6d5dc20c292e3c519a7072dd222b909a169a54aa1a6fb1dd8efc59ea49024dc289c0496e175e8702b8ecd5785f9c0d31944be5d46cdf472e151981133d6e50c1944784125ad819ac8ffab02a9a9e0786142cc00f04bd71369243e784b5a8039be1f23690e3601d1d34eeaf38919bbb7f0abd43328febcc3b5920e04d43d1b5bc8f",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x5885c7cb5040700edc4a2cb35a338f6b2da046c104008d4eff50139c95c883d1119eb24795967d18b2c85587fce899e24b4b859e38b8eb4670046fba246e6e08ce3d5d1a33119c3020e67d4b8ea7ab187ae8f1798539f431fab5cf2aff38560a2718b5e5bed45e39d82f5419c9db0665de194b4c59b634e47929b6d5a2835eb6aee10614971e28cd38396e9115c84d0b4d2a550d37d8eec77e2cf5248126e144e024b70baf43815c766abc2fce0698ca25f2ea366fa3970a8cc0899eb72860ca23c2092d6c0cd647fd58154d4f03c30a166007825eb89b4921f3c25ad401cdf0f91b4871b00e8e9a77579c48cdddbf855ea19947f5e61dac907026a1e8dade47",
+            "output_numerator_hex": "0x1078019b4b3354f5486119d4c5a6a0a70f88834a4c148681e229f08cd9d6fdd96fe48fa83d7751bc2241f83f6521284faac693436e27bef1bc6aae14c46131bf003f0fa5f5a194cb51a1e381ce7264cd1b179f022070153761cf74046e51e267ba1f411892f21199c7d1c03f48551aea2e7bd6800d1a88bfda3e0aefdfc5ba59da3a426497a6c9c564a9d0bd794f6027117fcd14cf9269fca9a4189862882cd3ad59083d04c06b8ad9408b781983592c001373bc5f99cf4703ccf57b3cd5c3d1296d59b6eef2d3a5d935a661c77b0c433246a03f6a59aec258968f7817f21b3f5f3d0e2d6c05abcd40a322fe4da1b42640646e36b8cf330d08be975962c6d48e",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xb10b8f96a080e01db8945966b4671ed65b408d8208011a9dfea027392b9107a2233d648f2b2cfa316590ab0ff9d133c496970b3c7171d68ce008df7448dcdc119c7aba346623386041ccfa971d4f5630f5d1e2f30a73e863f56b9e55fe70ac144e316bcb7da8bc73b05ea83393b60ccbbc329698b36c69c8f2536dab4506bd6d5dc20c292e3c519a7072dd222b909a169a54aa1a6fb1dd8efc59ea49024dc289c0496e175e8702b8ecd5785f9c0d31944be5d46cdf472e151981133d6e50c1944784125ad819ac8ffab02a9a9e0786142cc00f04bd71369243e784b5a8039be1f23690e3601d1d34eeaf38919bbb7f0abd43328febcc3b5920e04d43d1b5bc8e",
+            "output_numerator_hex": "0x20f003369666a9ea90c233a98b4d414e1f11069498290d03c453e119b3adfbb2dfc91f507aeea3784483f07eca42509f558d2686dc4f7de378d55c2988c2637e007e1f4beb432996a343c7039ce4c99a362f3e0440e02a6ec39ee808dca3c4cf743e823125e423338fa3807e90aa35d45cf7ad001a35117fb47c15dfbf8b74b3b47484c92f4d938ac953a17af29ec04e22ff9a299f24d3f953483130c51059a75ab2107a0980d715b28116f03306b2580026e778bf339e8e0799eaf679ab87a252dab36ddde5a74bb26b4cc38ef61886648d407ed4b35d84b12d1ef02fe4367ebe7a1c5ad80b579a814645fc9b43684c80c8dc6d719e661a117d2eb2c58da91c",
+            "passed": true
+          }
+        ],
+        "operation_count_note": "Counts describe the reference binary algorithm, not CPython pow internals."
+      },
+      "provenance": {
+        "constructed_from_known_factors": true,
+        "previously_unknown_factors_recovered": false,
+        "source_fixture_sha256": "ece824950f4a76ab1ab4d092d2114856970ed655fb3930cd8c75bcbbd48ccb41",
+        "source_urls": {
+          "larger_prime": "https://www.rfc-editor.org/rfc/rfc2409.html#section-6.2",
+          "smaller_prime": "https://www.rfc-editor.org/rfc/rfc5114.html#section-2.1"
+        },
+        "purpose": "Optional arithmetic test input with factors already disclosed."
+      }
+    },
+    {
+      "case_id": "b2048:optional_public_known_factor_product:2^b+1",
+      "denominator_bits": 2048,
+      "denominator_label": "optional_public_known_factor_product",
+      "denominator_parity": "odd",
+      "input_numerator_hex": "0x1",
+      "denominator_hex": "0xb10b8f96a080e01db8945966b4671ed65b408d8208011a9dfea027392b9107a2233d648f2b2cfa316590ab0ff9d133c496970b3c7171d68ce008df7448dcdc119c7aba346623386041ccfa971d4f5630f5d1e2f30a73e863f56b9e55fe70ac144e316bcb7da8bc73b05ea83393b60ccbbc329698b36c69c8f2536dab4506bd6d5dc20c292e3c519a7072dd222b909a169a54aa1a6fb1dd8efc59ea49024dc289c0496e175e8702b8ecd5785f9c0d31944be5d46cdf472e151981133d6e50c1944784125ad819ac8ffab02a9a9e0786142cc00f04bd71369243e784b5a8039be1f23690e3601d1d34eeaf38919bbb7f0abd43328febcc3b5920e04d43d1b5bc8f",
+      "depth_label": "2^b+1",
+      "depth_hex": "0x100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+      "depth_bits": 2049,
+      "output_numerator_hex": "0x11f39ab1bfcd697ecc0f2baf08588166c09ca4591a0e5a1c12d87b5cac17c0c73cd4c1cfd68ff4bb65cf14cadaed70763367bd095c7b6eee2c2a4ca42841fc849698a2e5718e9ba8bc680178652b8cc9b909e5613ff8edc68d5b73951bd2ddbbf7add3c59994b6e858dbd63d6be19f92c41af6b91f83c3c0538cd2705e09aa72cf40bf282ebd781d080ce84ab7d6a48623f4bae367188155e75137d39bcbd445cf28ae950ee59a7708d4b8a2fdfc1a139f1f2b458720ff1a91ccaeb0d0f3a48dde40244c31738d6267dab400be04ad31cb8f2ffe62f0d4ad5ab94b6c0620bf84db0cc78f90b8e0034a72ebd2aae378934be45bdfec8e454a5d222a62e4c12d56",
+      "output_denominator_hex": "0xb10b8f96a080e01db8945966b4671ed65b408d8208011a9dfea027392b9107a2233d648f2b2cfa316590ab0ff9d133c496970b3c7171d68ce008df7448dcdc119c7aba346623386041ccfa971d4f5630f5d1e2f30a73e863f56b9e55fe70ac144e316bcb7da8bc73b05ea83393b60ccbbc329698b36c69c8f2536dab4506bd6d5dc20c292e3c519a7072dd222b909a169a54aa1a6fb1dd8efc59ea49024dc289c0496e175e8702b8ecd5785f9c0d31944be5d46cdf472e151981133d6e50c1944784125ad819ac8ffab02a9a9e0786142cc00f04bd71369243e784b5a8039be1f23690e3601d1d34eeaf38919bbb7f0abd43328febcc3b5920e04d43d1b5bc8f",
+      "output_numerator_bits": 2045,
+      "fixture_build_ns": 78257,
+      "case_setup_ns": 2043,
+      "online_samples_ns": [
+        18195284,
+        33847269,
+        17332408
+      ],
+      "online_median_ns": 18195284,
+      "online_min_ns": 17332408,
+      "online_max_ns": 33847269,
+      "verification_ns": 72482396,
+      "first_answer_accounted_ns": 90757980,
+      "verification": {
+        "all_passed": true,
+        "checks": 7,
+        "independent_reference_modulus": "denominator d, not 2d",
+        "independent_reference_exponent": "depth - 1",
+        "independent_reference_power_hex": "0x8f9cd58dfe6b4bf660795d7842c40b3604e522c8d072d0e096c3dae560be0639e6a60e7eb47fa5db2e78a656d76b83b19b3de84ae3db777161526521420fe424b4c5172b8c74dd45e3400bc3295c664dc84f2b09ffc76e346adb9ca8de96eddfbd6e9e2ccca5b742c6deb1eb5f0cfc9620d7b5c8fc1e1e029c669382f04d53967a05f94175ebc0e840674255beb524311fa5d71b38c40aaf3a89be9cde5ea22e794574a8772cd3b846a5c517efe0d09cf8f95a2c3907f8d48e657586879d246ef20122618b9c6b133ed5a005f025698e5c797ff31786a56ad5ca5b603105fc26d8663c7c85c7001a53975e95571bc49a5f22deff64722a52e911531726096ab",
+        "reference_squarings": 2048,
+        "reference_multiplications": 1,
+        "reference_modular_products": 2049,
+        "composition_literal_prefix_steps": 17,
+        "representative_inputs": [
+          {
+            "input_numerator_hex": "0x0",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xb10b8f96a080e01db8945966b4671ed65b408d8208011a9dfea027392b9107a2233d648f2b2cfa316590ab0ff9d133c496970b3c7171d68ce008df7448dcdc119c7aba346623386041ccfa971d4f5630f5d1e2f30a73e863f56b9e55fe70ac144e316bcb7da8bc73b05ea83393b60ccbbc329698b36c69c8f2536dab4506bd6d5dc20c292e3c519a7072dd222b909a169a54aa1a6fb1dd8efc59ea49024dc289c0496e175e8702b8ecd5785f9c0d31944be5d46cdf472e151981133d6e50c1944784125ad819ac8ffab02a9a9e0786142cc00f04bd71369243e784b5a8039be1f23690e3601d1d34eeaf38919bbb7f0abd43328febcc3b5920e04d43d1b5bc8f",
+            "output_numerator_hex": "0x0",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0x5885c7cb5040700edc4a2cb35a338f6b2da046c104008d4eff50139c95c883d1119eb24795967d18b2c85587fce899e24b4b859e38b8eb4670046fba246e6e08ce3d5d1a33119c3020e67d4b8ea7ab187ae8f1798539f431fab5cf2aff38560a2718b5e5bed45e39d82f5419c9db0665de194b4c59b634e47929b6d5a2835eb6aee10614971e28cd38396e9115c84d0b4d2a550d37d8eec77e2cf5248126e144e024b70baf43815c766abc2fce0698ca25f2ea366fa3970a8cc0899eb72860ca23c2092d6c0cd647fd58154d4f03c30a166007825eb89b4921f3c25ad401cdf0f91b4871b00e8e9a77579c48cdddbf855ea19947f5e61dac907026a1e8dade47",
+            "output_numerator_hex": "0xa811c23dc09a2b5e528cc38f303ade22faf23b557af9ed8ff533e98ad585273e84d303a73fe4ffd3b2a920aa8c5a7b897ce32cb7c3341f15c9f3b92234bbddcf512e68c1ad5bea8be398f9daeab98fcc194cf0426a777180aebde48b70873d36525a81e8b0de60ff83f0bd14ddc53d025a251b3c23aa87e8c88d04731601e833f621ac9516dd958bec6c68fccfa547d3885a4ca8bc259ce408b14e5f3467d866d8b516ccd714357d686b1c0e1d0f248a7c563eca1bb6ae87d09abbe505d6ef4d58640034bf5fe5dec6c2d09a3f052f7b46f877058bf8cc3b968adeffa4f33c1f84b02d1b97c0ad334975c2a84649c2c11751049ff58518b3f24f38125f5525e4",
+            "passed": true
+          },
+          {
+            "input_numerator_hex": "0xb10b8f96a080e01db8945966b4671ed65b408d8208011a9dfea027392b9107a2233d648f2b2cfa316590ab0ff9d133c496970b3c7171d68ce008df7448dcdc119c7aba346623386041ccfa971d4f5630f5d1e2f30a73e863f56b9e55fe70ac144e316bcb7da8bc73b05ea83393b60ccbbc329698b36c69c8f2536dab4506bd6d5dc20c292e3c519a7072dd222b909a169a54aa1a6fb1dd8efc59ea49024dc289c0496e175e8702b8ecd5785f9c0d31944be5d46cdf472e151981133d6e50c1944784125ad819ac8ffab02a9a9e0786142cc00f04bd71369243e784b5a8039be1f23690e3601d1d34eeaf38919bbb7f0abd43328febcc3b5920e04d43d1b5bc8e",
+            "output_numerator_hex": "0x11f39ab1bfcd697ecc0f2baf08588166c09ca4591a0e5a1c12d87b5cac17c0c73cd4c1cfd68ff4bb65cf14cadaed70763367bd095c7b6eee2c2a4ca42841fc849698a2e5718e9ba8bc680178652b8cc9b909e5613ff8edc68d5b73951bd2ddbbf7add3c59994b6e858dbd63d6be19f92c41af6b91f83c3c0538cd2705e09aa72cf40bf282ebd781d080ce84ab7d6a48623f4bae367188155e75137d39bcbd445cf28ae950ee59a7708d4b8a2fdfc1a139f1f2b458720ff1a91ccaeb0d0f3a48dde40244c31738d6267dab400be04ad31cb8f2ffe62f0d4ad5ab94b6c0620bf84db0cc78f90b8e0034a72ebd2aae378934be45bdfec8e454a5d222a62e4c12d56",
+            "passed": true
+          }
+        ],
+        "operation_count_note": "Counts describe the reference binary algorithm, not CPython pow internals."
+      },
+      "provenance": {
+        "constructed_from_known_factors": true,
+        "previously_unknown_factors_recovered": false,
+        "source_fixture_sha256": "ece824950f4a76ab1ab4d092d2114856970ed655fb3930cd8c75bcbbd48ccb41",
+        "source_urls": {
+          "larger_prime": "https://www.rfc-editor.org/rfc/rfc2409.html#section-6.2",
+          "smaller_prime": "https://www.rfc-editor.org/rfc/rfc5114.html#section-2.1"
+        },
+        "purpose": "Optional arithmetic test input with factors already disclosed."
+      }
+    }
+  ]
+}

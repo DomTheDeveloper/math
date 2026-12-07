@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Dom the Developer">
+<meta name="description" content="Uniform exact evaluation of iterated tent folds, with proofs and measured 2048-, 4096-, and 8192-bit arithmetic. Fast prime-pair inversion remains open.">
+<link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/exact-folding/">
+<title>Exact Folding at Cryptographic Bit Lengths | Dom the Developer</title>
+<style>
+*{box-sizing:border-box}body{max-width:68rem;margin:auto;padding:1.5rem clamp(1rem,4vw,3rem) 3rem;color:#20242b;background:#fff;font:1.08rem/1.6 Georgia,serif}
+a{color:#245a80;text-underline-offset:.18em}h1,h2{line-height:1.15;text-wrap:balance}h1{font-size:clamp(2rem,5vw,3.4rem);margin:.5rem 0}h2{color:#803f4c;margin-top:2rem}
+header{border-bottom:3px double #803f4c;padding-bottom:1.2rem}.byline{font-style:italic}.meta,.links,table,figcaption,footer{font-family:system-ui,sans-serif;font-size:.93rem}
+.links{display:flex;flex-wrap:wrap;gap:.45rem 1rem}.scope{border-left:4px solid #43816e;padding:.1rem 1rem;background:#f4f8f6;margin:1.5rem 0}
+.equation{overflow-x:auto;padding:1rem;background:#f4f6f9;text-align:center;font-size:1.2rem;white-space:nowrap}figure{margin:1.8rem 0}img{width:100%;height:auto}figcaption{color:#505966;margin-top:.5rem}
+.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:.5rem .65rem;border-bottom:1px solid #ccd1d7;text-align:right}th:first-child{text-align:left}thead{background:#f4f6f9}pre{overflow:auto;background:#f4f6f9;padding:1rem;font-size:.88rem}footer{border-top:1px solid #ccd1d7;margin-top:2rem;padding-top:1rem}
+</style></head><body>
+<header><nav class="meta"><a href="../../../">Mathematics work</a> / <a href="../">RSA and factorization</a></nav>
+<h1>Exact Folding at Cryptographic Bit Lengths</h1>
+<p class="byline">by Dom the Developer</p><p class="meta">December 7, 2026 · Mathematical proofs and reproducible arithmetic</p>
+<nav class="links"><a href="paper.pdf">Read the paper</a><a href="paper.tex">LaTeX source</a><a href="source.zip">Complete package</a><a href="code/exact_tent.py">Python evaluator</a><a href="code/README.md">Code guide</a><a href="experiments/summary.json">Measurements</a></nav></header>
+<main>
+<div class="scope"><p><strong>Proved:</strong> exact, polynomial-time evaluation of any finite tent-map iterate on a rational input. <strong>Open:</strong> a fast evaluator that recovers an unknown prime-pair index or factors from the product alone.</p></div>
+<h2>A direct formula for every denominator</h2>
+<p>For every integer N &gt; 0, every 0 ≤ a ≤ N, and every finite integer k ≥ 0, let T(x) = 1 − |2x − 1|. Then</p>
+<div class="equation">T<sup>k</sup>(a/N) = [N − |N − ((2<sup>k</sup>a) mod 2N)|] / N.</div>
+<p>Modular exponentiation evaluates the residue directly. No expanded graph or sequence of k simulated folds is required. The statement includes even and odd denominators, endpoints, primes, and composites.</p>
+<p>If b is the bit length of N and ℓ is the bit length of k, a conservative schoolbook bound is <strong>O(b²(1 + ℓ))</strong> bit operations. At depth k = 2<sup>b</sup> + 1 this becomes <strong>O(b³)</strong>. The bound is uniform in N; wall-clock measurements are separate observations.</p>
+<figure><img src="figures/folding.svg" alt="Triangle-wave iterates with two, four, and sixteen linear pieces."><figcaption>The expanded piece count grows with depth. Direct rational evaluation avoids building these pieces.</figcaption></figure>
+<h2>Measured through 8192 bits</h2>
+<p>Each width uses eight deterministic standard inputs, including powers of two, boundary values, even and odd inputs, and three SHAKE-derived examples. Each call is repeated three times. An additional 2048-bit product made from public known primes is recorded separately.</p>
+<div class="table-wrap"><table><thead><tr><th rowspan="2">Bits</th><th colspan="2">Depth 10¹², ms</th><th colspan="2">Depth 2<sup>b</sup> + 1, ms</th></tr><tr><th>Median</th><th>Largest</th><th>Median</th><th>Largest</th></tr></thead><tbody><tr><th>2048</th><td>0.158478</td><td>0.246440</td><td>13.283234</td><td>17.885539</td></tr>
+<tr><th>4096</th><td>0.532815</td><td>0.935515</td><td>94.609443</td><td>127.185346</td></tr>
+<tr><th>8192</th><td>2.664765</td><td>3.293674</td><td>704.064662</td><td>974.327941</td></tr></tbody></table></div>
+<p class="meta">Median: median of the eight case medians. Largest: largest measured case median. These values exclude fixture construction, verification, and output serialization; those costs are recorded separately. They are not elapsed-time guarantees for every input.</p>
+<figure><img src="experiments/scaling.svg" alt="Measured folding times at 2048, 4096, and 8192 bits, showing even and odd input cases."><figcaption>Every point is one input's median call time. Horizontal bars show the median across the eight standard inputs; the vertical scale is logarithmic.</figcaption></figure>
+<h2>What was verified</h2>
+<p>Seven unit tests passed, including 70,752 comparisons with independently iterated exact rational arithmetic and 24,960 odd-denominator gcd checks. The large benchmark contains 75 cases across 25 denominators, 225 timed calls, 525 independent correctness checks, and 150 repeat-output comparisons. Full inputs and outputs are preserved in hexadecimal.</p>
+<p><a href="experiments/folds_2048.json">2048-bit exact data</a> · <a href="experiments/folds_4096.json">4096-bit exact data</a> · <a href="experiments/folds_8192.json">8192-bit exact data</a> · <a href="verification.md">Verification scope</a></p>
+<h2>The connection to divisibility</h2>
+<p>The fold T({N/d}) vanishes exactly when d divides N. Summing its divisor indicators gives an exact expression for the smaller factor of a distinct-prime semiprime, and prime ranks then give the sawtooth index. The straightforward sum still processes about √N candidate positions. A compact expression alone supplies no fast evaluator for that sum.</p>
+<p>For the exact folded numerator A, gcd(A,N) = gcd(2<sup>k</sup>a,N). Consequently, folding can remove powers of two from a reduced denominator, while preserving its odd part. This identity does not reveal an unknown odd prime factor by cancellation.</p>
+<h2>Reproduce the arithmetic</h2>
+<pre>python code/exact_tent.py --numerator 1 --denominator 35 --depth 1000000000000
+python code/test_exact_tent.py
+python code/benchmark_folds.py --help</pre>
+<p>The evaluator and tests use only the Python standard library. Matplotlib is needed only to rebuild the figures. The paper states the binary input model and separates parsing, online evaluation, verification, and storage costs.</p>
+<h2>References</h2>
+<p><a href="https://proceedings.mlr.press/v49/telgarsky16.pdf">Telgarsky (2016), triangle functions and their iterates</a> · <a href="https://oeis.org/A339116">OEIS A339116, prime-product row ordering</a> · <a href="https://docs.python.org/3/library/functions.html#pow">Python modular exponentiation</a>.</p>
+<h2>Paths forward</h2>
+<p><strong>Proved:</strong> the uniform folding identity and bit-complexity bound. <strong>Measured:</strong> the stated tests and exact large-width arithmetic. <strong>Open:</strong> an inexpensive interval-divisor count or another direct prime-pair inverse, including its prime-rank decoding cost. No unknown RSA factors were recovered by this work.</p>
+</main><footer><a href="https://github.com/DomTheDeveloper/math/tree/main/problems/rsa/exact-folding">Repository project</a> · <a href="https://domthedeveloper.com/">Dom the Developer</a></footer>
+</body></html>

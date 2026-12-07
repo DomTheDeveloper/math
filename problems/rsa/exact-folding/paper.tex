@@ -1,0 +1,584 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exact Folding at Cryptographic Bit Lengths},
+  pdfauthor={Dom the Developer},
+  pdfsubject={Uniform exact tent-map evaluation and the unresolved prime-pair inverse}}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\bits}{bits}
+\DeclareMathOperator{\den}{den}
+\DeclareMathOperator{\popcount}{popcount}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\abs}[1]{\left|#1\right|}
+\setlength{\emergencystretch}{2em}
+\title{Exact Folding at Cryptographic Bit Lengths\\[0.35em]
+\large Uniform forward evaluation and the unresolved prime-pair inverse}
+\author{Dom the Developer}
+\date{December 7, 2026}
+\begin{document}
+\maketitle
+\begin{center}\small
+Code, data, and reading page:\\
+\url{https://domthedeveloper.com/math/problems/rsa/exact-folding/}
+\end{center}
+
+\begin{abstract}
+The iterated tent map has exponentially many linear pieces, yet its value
+at a rational input can be computed without expanding those pieces or
+tracing its iterations. For every integer $N>0$, $0\leq a\leq N$, and
+$k\geq0$, an exact integer formula evaluates $T^{\circ k}(a/N)$ using
+modular exponentiation. With $b=\bits(N)$ and $\ell=\bits(k)$, its
+schoolbook bit cost is $O(b^2(1+\ell))$, with $O(b+\ell)$ storage. The
+result applies uniformly to every denominator of 2048, 4096, or 8192
+bits; for $k=2^b+1$ it gives an $O(b^3)$ bound. This is an application
+of the classical tent-map identity. We also give an exact folded
+divisibility selector and use it to express the index of a product of two
+distinct primes in a prime-pair sawtooth ordering. The inverse expression
+still contains a candidate sum. Denominator and zero-set invariants
+explain what additional fold depth can change. A conditional interval
+counting lemma isolates the missing step needed for an efficient inverse.
+Exact calculations illustrate forward evaluation; they do not establish
+an efficient method for recovering unknown cryptographic factors.
+\end{abstract}
+
+\section{The question and its scope}
+
+A geometric description can become extremely large while retaining a short
+arithmetic evaluator. The number of drawn segments does not by itself
+lower-bound the cost of evaluating a point on the resulting function.
+The tent map is a concrete example: its $k$th iterate has $2^k$ linear
+branches on $[0,1]$, but an exact rational value can be obtained by a
+modular calculation.
+
+The triangle map and an explicit expression for its iterates are classical.
+Telgarsky~\cite[Lemmas 3.10--3.11]{telgarsky} gives the triangle function
+and its repeated form in a study of neural-network depth. We give the
+arithmetic formulation needed here, including endpoint cases and bit
+costs. This note provides explicit accounting and a connection to the
+proposed sawtooth inverse; no novelty claim is made for the underlying
+tent-map identity.
+
+Two computational tasks must be specified separately. The \emph{forward
+fold problem} takes $N,a,k$ and returns $T^{\circ k}(a/N)$. The
+\emph{prime-pair index problem} takes a promised product $N=pq$ of distinct
+primes and returns its index in Section~\ref{sec:sawtooth}'s ordering.
+A fast solution of the first task does not automatically solve the second:
+an additional identity or decoding algorithm is required.
+
+Integers are supplied in binary, with $\bits(0)=0$ and
+$\bits(m)=\floor{\log_2m}+1$ for $m\geq1$. A remainder $u\bmod v$ lies
+in $[0,v)$ for $v>0$. Arithmetic is exact. Decimal approximations are
+never inputs to a divisibility decision. We count bit operations rather
+than treating operations on arbitrarily large integers as constant time.
+
+\section{Exact evaluation without an expanded graph}
+\label{sec:direct}
+
+Define
+\begin{equation}
+ T(x)=1-\abs{2x-1},\qquad 0\leq x\leq1,
+ \label{eq:tent}
+\end{equation}
+and let $T^{\circ0}$ be the identity. The periodic triangle wave is
+\begin{equation}
+ R(u)=1-\abs{1-(u\bmod2)},\qquad u\in\mathbb R,
+ \label{eq:periodic}
+\end{equation}
+where $u\bmod2=u-2\floor{u/2}$ for real $u$.
+
+\begin{lemma}\label{lem:periodic}
+For every real $u$, $T(R(u))=R(2u)$, and $R(x)=x$ on $[0,1]$.
+\end{lemma}
+\begin{proof}
+The wave $R$ is even, has period 2, and takes values in $[0,1]$.
+Its folded value has the form $R(u)=\pm u+2j$ for an integer $j$.
+On $[0,1]$, $T(x)=R(2x)$. Therefore
+\[
+ T(R(u))=R(2R(u))=R(\pm2u+4j)=R(2u).
+\]
+The second assertion follows directly from the definition.
+\end{proof}
+
+\begin{theorem}[Uniform exact folding formula]\label{thm:fold}
+For all integers $N>0$, $0\leq a\leq N$, and $k\geq0$, set
+\begin{equation}
+ r=(2^ka)\bmod(2N),\qquad A=N-\abs{N-r}.
+ \label{eq:integerfold}
+\end{equation}
+Then $0\leq A\leq N$ and
+\begin{equation}
+ \boxed{T^{\circ k}(a/N)=A/N.}
+ \label{eq:closed}
+\end{equation}
+No primality, parity, or factorization assumption on $N$ is needed.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:periodic} and induction give
+$T^{\circ k}(x)=R(2^kx)$ for $x\in[0,1]$, including $k=0$.
+Writing $2^ka=2Nj+r$ and using periodicity gives
+\[
+ R(2^ka/N)=1-\abs{1-r/N}=(N-\abs{N-r})/N.
+\]
+Since $0\leq r<2N$, the numerator lies in $[0,N]$.
+\end{proof}
+
+The integer $2^k$ is never materialized. Compute its residue modulo $2N$,
+multiply by $a$, reduce again, and fold once. For integer inputs:
+\begin{verbatim}
+def fold_pair(a, N, k):
+    if N <= 0 or not 0 <= a <= N or k < 0:
+        raise ValueError("invalid integer fold parameters")
+    r = (pow(2, k, 2*N) * a) % (2*N)
+    return N - abs(N - r), N
+\end{verbatim}
+The pair represents an exact rational number and need not be reduced.
+Python's three-argument \texttt{pow} performs modular
+exponentiation~\cite{pythonpow}. An independent binary repeated-squaring
+implementation can verify its residue.
+
+For example, $T^{\circ10^{12}}(3/10)=4/5$. Evaluating this number
+requires a 40-bit exponent, rather than $10^{12}$ applications of $T$
+or enumeration of $2^{10^{12}}$ linear branches.
+
+\IfFileExists{figures/folding.pdf}{%
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/folding.pdf}
+\caption{Finite tent-map iterates. At depth $k$ there are $2^k$ linear
+pieces, but direct evaluation at a rational input does not construct
+them. The plotted vertices use exact dyadic coordinates.}
+\label{fig:folding}
+\end{figure}}{}
+
+\section{Bit complexity and the meaning of every input}
+\label{sec:complexity}
+
+\begin{theorem}[Uniform bit bound]\label{thm:complexity}
+Let $b=\bits(N)\geq1$ and $\ell=\bits(k)$. The value in
+Theorem~\ref{thm:fold} can be returned as an integer pair in
+\begin{equation}
+ O\bigl(b^2(1+\ell)\bigr)
+ \label{eq:cost}
+\end{equation}
+bit operations using schoolbook arithmetic, with $O(b+\ell)$ bits of
+storage including inputs. The bounds hold for every allowed input.
+\end{theorem}
+\begin{proof}
+Binary repeated squaring computes $2^k\bmod(2N)$ with $O(\ell)$ modular
+products; $k=0$ is immediate. Reduced operands have at most $b+1$ bits.
+Schoolbook multiplication and long division perform each modular product
+in $O(b^2)$ bit operations. Multiplication by $a$ and the final reduction
+cost another $O(b^2)$, and the remaining arithmetic costs $O(b)$.
+A constant number of operands and intermediates of $O(b)$ bits suffice.
+The exponent requires $O(\ell)$ additional storage. Each of the two
+output integers has at most $b$ bits.
+\end{proof}
+
+This is a size-uniform bound for \emph{any} positive denominator having
+2048, 4096, or 8192 bits, including even denominators and arbitrary
+factorizations. It is not a fixed elapsed-time guarantee on every
+machine. The bound also accounts for the supplied depth: a billion-bit
+exponent is a billion-bit input even when the denominator has 2048 bits.
+
+\begin{corollary}\label{cor:cubic}
+If $k=2^b+1$, then $\ell=b+1$. Exact forward folding has schoolbook
+cost $O(b^3)$ and storage $O(b)$. Forming this exponent also needs
+only $O(b)$ bits.
+\end{corollary}
+
+A conventional right-to-left binary algorithm can initialize its accumulator
+to $a$ and compute $2^ka\bmod(2N)$ directly. Omitting the unused final
+square, its product count for $k>0$ is
+$(\ell-1)+\popcount(k)$. At $k=2^b+1$:
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Denominator bits $b$ & Exponent bits $\ell$ & Modular products \\
+\midrule
+2048 & 2049 & 2050 \\
+4096 & 4097 & 4098 \\
+8192 & 8193 & 8194 \\
+\bottomrule
+\end{tabular}
+\end{center}
+These counts describe that algorithm, not Python's internals. The
+displayed \texttt{pow}-then-multiply code also performs a final
+multiplication by $a$. Each modular product grows in cost with $b$.
+
+We record preprocessing using the tuple
+\begin{equation}
+ (T_{\mathrm{build}},T_{\mathrm{setup}},T_{\mathrm{online}},
+ T_{\mathrm{verify}},S_{\mathrm{index}},S_{\mathrm{peak}}).
+ \label{eq:tuple}
+\end{equation}
+For forward folding its components are:
+\begin{center}
+\begin{tabular}{p{0.22\linewidth}p{0.69\linewidth}}
+\toprule
+Component & Accounting \\
+\midrule
+$T_{\mathrm{build}}$ & No input-dependent graph or answer table is built. \\
+$T_{\mathrm{setup}}$ & $O(b+\ell)$ to read binary inputs and form $2N$. \\
+$T_{\mathrm{online}}$ & $O(b^2(1+\ell))$ for the exact fold pair. \\
+$T_{\mathrm{verify}}$ & $O(b^2(1+\ell))$ for independent modular-power verification. \\
+$S_{\mathrm{index}}$ & No precomputed index table; fixed program constants only. \\
+$S_{\mathrm{peak}}$ & $O(b+\ell)$ bits for a suitable implementation, including inputs. \\
+\bottomrule
+\end{tabular}
+\end{center}
+The first answer pays setup and online costs, plus verification if used.
+Repeated queries amortize no hidden geometric construction. Input
+generation, decimal formatting, file output, and optional rational
+reduction are separate from the arithmetic kernel.
+
+\section{From a folded zero to a sawtooth index}
+\label{sec:sawtooth}
+
+Let $P_j$ be the $j$th prime. The $n$th tooth has vertices
+\begin{equation}
+ \bigl(B_n+s,\,P_{n+1}P_s\bigr),\qquad
+ B_n=\frac{n(n-1)}2,\quad 1\leq s\leq n.
+ \label{eq:vertices}
+\end{equation}
+This is the ordering of OEIS A339116, which groups squarefree semiprimes
+by their greater prime factor~\cite{oeis}. We use one-based indexing,
+$I(6)=1$; the OEIS offset is 2. The first rows are
+\[
+6\quad\big|\quad10,15\quad\big|\quad14,21,35
+\quad\big|\quad22,33,55,77.
+\]
+If $\pi(x)$ counts primes at most $x$, then, for distinct primes $p<q$,
+\begin{equation}
+ I(pq)=\binom{\pi(q)-1}{2}+\pi(p),
+ \label{eq:index}
+\end{equation}
+because the tooth is $n=\pi(q)-1$ and its column is $s=\pi(p)$.
+
+For $N>0$ and candidate $d\geq2$, set $r_d=N\bmod d$ and
+\begin{equation}
+ F_N(d)=T(\{N/d\})=\frac{2\min(r_d,d-r_d)}d,
+ \label{eq:divfold}
+\end{equation}
+where $\{x\}=x-\floor{x}$.
+
+\begin{proposition}[Folded divisor selector]\label{prop:selector}
+For positive integers $N$ and $d\geq2$,
+\begin{equation}
+ \delta_d(N):=1-\ceil{F_N(d)}
+ =\floor{N/d}-\floor{(N-1)/d}
+ =\begin{cases}1,&d\mid N,\\0,&d\nmid N.\end{cases}
+ \label{eq:delta}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Equation~\eqref{eq:divfold} lies in $[0,1]$ and is zero exactly when
+$r_d=0$. Its ceiling is zero in that case and one otherwise. Writing
+$N=td+r_d$, the two floors in equation~\eqref{eq:delta} are $t,t-1$
+when $r_d=0$, and $t,t$ when $r_d>0$.
+\end{proof}
+
+\begin{corollary}[Exact inverse expression]\label{cor:inverse}
+For $N=pq$ with distinct primes $p<q$ and $D=\floor{\sqrt N}$,
+\begin{equation}
+ P(N)=\sum_{d=2}^{D}d\,\delta_d(N)=p,
+ \qquad Q(N)=N/P(N)=q.
+ \label{eq:selector-sum}
+\end{equation}
+Substituting these values into equation~\eqref{eq:index} gives $I(N)$.
+\end{corollary}
+\begin{proof}
+The divisors of $N$ are $1,p,q,N$, with $p<\sqrt N<q$. The unique
+nonzero term of equation~\eqref{eq:selector-sum} is therefore $d=p$.
+\end{proof}
+
+For $N=77$, the odd candidates $3,5,7$ give folded values $2/3,4/5,0$.
+Thus $P(77)=7$, $Q(77)=11$, and $I(77)=10$. Additional exact examples:
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$N$ & $p$ & $q$ & Tooth $n$ & Column $s$ & $I(N)$ \\
+\midrule
+6 & 2 & 3 & 1 & 1 & 1 \\
+35 & 5 & 7 & 3 & 3 & 6 \\
+143 & 11 & 13 & 5 & 5 & 15 \\
+221 & 13 & 17 & 6 & 6 & 21 \\
+10403 & 101 & 103 & 26 & 26 & 351 \\
+100160063 & 10007 & 10009 & 1230 & 1230 & 757065 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The identity does not prove a polynomial-time evaluation bound. Its
+literal evaluator has $D-1$ terms and schoolbook cost
+$O(\sqrt N\,b^2)$. Restricting to odd candidates for odd $N$ changes
+a constant factor. Streaming avoids a large stored table while retaining
+the candidate dependence. Computing the prime-pair index adds exact
+prime-counting costs $T_\pi(p)+T_\pi(q)$; these are not assumed free.
+These are costs of this evaluator, not lower bounds for every compressed
+inverse or for integer factorization.
+
+\section{What increased fold depth preserves}
+\label{sec:invariants}
+
+\begin{theorem}[General denominator law]\label{thm:gcd}
+For every allowed $N,a,k$ and the numerator $A$ in
+equation~\eqref{eq:integerfold},
+\begin{equation}
+ \gcd(A,N)=\gcd(2^ka,N).
+ \label{eq:gcdgeneral}
+\end{equation}
+Put $g=\gcd(a,N)$ and write $N/g=2^v u$ with $u$ odd. The reduced
+denominator is
+\begin{equation}
+ \den\bigl(T^{\circ k}(a/N)\bigr)=2^{\max(v-k,0)}u.
+ \label{eq:denlaw}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Since $A$ is either $r$ or $2N-r$, it satisfies
+$A\equiv\pm2^ka\pmod N$, proving equation~\eqref{eq:gcdgeneral}.
+As $\gcd(a/g,N/g)=1$,
+\[
+ \gcd(2^ka,N)=g\gcd(2^k,N/g)=g2^{\min(k,v)}.
+\]
+Dividing $N$ by this gcd gives equation~\eqref{eq:denlaw}. This
+includes $a=0$ and $a=N$, where $N/g=1$.
+\end{proof}
+
+\begin{corollary}[Odd denominators]\label{cor:odd}
+If $N$ is odd, then $\gcd(A,N)=\gcd(a,N)$ at every depth. When
+$\gcd(a,N)=1$, every folded result retains reduced denominator $N$.
+\end{corollary}
+
+Starting at $1/N$ therefore cannot create a nontrivial common divisor
+merely by cancelling the folded numerator against an odd denominator.
+This statement concerns that extraction rule. It does not exclude other
+decoders, transforms, or arithmetic combinations of values.
+
+\begin{proposition}[Depth and divisor zeros]\label{prop:zero}
+For integers $N>0$, $d\geq2$, and $k\geq1$,
+\begin{equation}
+ T^{\circ k}(\{N/d\})=0
+ \quad\Longleftrightarrow\quad d\mid2^{k-1}N.
+ \label{eq:zero}
+\end{equation}
+For odd $d$, this is equivalent to $d\mid N$, independently of $k$.
+\end{proposition}
+\begin{proof}
+Use denominator $d$ and numerator $a=N\bmod d$ in
+Theorem~\ref{thm:fold}. The folded numerator is zero exactly when
+$2d\mid2^ka$, equivalently $d\mid2^{k-1}N$. If $d$ is odd, the
+power of two is invertible modulo $d$.
+\end{proof}
+
+The qualification matters: $4\nmid35$, but
+$T^{\circ3}(\{35/4\})=T^{\circ3}(3/4)=0$. Additional depth can
+remove powers of two from a denominator, while leaving the odd-divisor
+zero set unchanged. These are exact statements about this dyadic family,
+not general limitations on geometric computation.
+
+\section{The missing interval-counting step}
+\label{sec:interval}
+
+For $2\leq L\leq U\leq D=\floor{\sqrt N}$, define
+\begin{equation}
+ C_N(L,U)=\sum_{d=L}^{U}
+ \left(\floor{N/d}-\floor{(N-1)/d}\right).
+ \label{eq:interval}
+\end{equation}
+On the distinct-semiprime domain this count is one if the smaller prime
+is in $[L,U]$, and zero otherwise. It expresses the information needed
+to choose a branch in an interval hierarchy.
+
+\begin{theorem}[Conditional compressed selection]\label{thm:conditional}
+Suppose an exact evaluator for equation~\eqref{eq:interval} costs $T_C(b)$
+for every promised $b$-bit semiprime and every allowed interval, including
+all input preprocessing. Then its smaller factor can be identified using
+at most $\ceil{\log_2(D-1)}$ interval decisions, at total cost
+\begin{equation}
+ O\bigl(bT_C(b)+\operatorname{poly}(b)\bigr).
+ \label{eq:conditionalcost}
+\end{equation}
+Polynomial $T_C$ would therefore give polynomial-time factor selection on
+the promised domain. Computing $I(N)$ further requires exact prime counts.
+\end{theorem}
+\begin{proof}
+The interval $[2,D]$ contains exactly one divisor. Split it at an integer
+midpoint and evaluate the count on one half; the count identifies which
+half contains the divisor. Repeating leaves a singleton after at most
+$\ceil{\log_2(D-1)}$ decisions. Since $D<2^{b/2}$, there are $O(b)$
+decisions. Integer square root, midpoint arithmetic, and final division
+have polynomial bit cost.
+\end{proof}
+
+For 2048, 4096, and 8192-bit inputs the bounds are 1024, 2048, and 4096
+decisions, respectively. These counts assume an efficient interval
+evaluator. The recurrence
+\[
+ C_N(L,U)=C_N(L,M)+C_N(M+1,U)
+\]
+does not supply one: expanding both children to singletons restores the
+candidate sum.
+
+One elementary shortcut can be assessed exactly. For $1\leq d<D$,
+\begin{equation}
+ \frac Nd-\frac N{d+1}=\frac{N}{d(d+1)}>1,
+ \label{eq:floorblocks}
+\end{equation}
+because $d(d+1)\leq D(D-1)<D^2\leq N$. Thus $\floor{N/d}$ strictly
+decreases over the smaller-divisor range; its equal-value blocks there
+are singletons. This excludes compression by that particular grouping
+rule, not another identity for the difference sum.
+
+The unresolved step is a uniformly fast exact evaluator for $C_N(L,U)$,
+or another direct map to the factor or index, without placing the unknown
+answer in its parameters. Such an evaluator is neither supplied nor
+assumed in this note.
+
+\section{Calculations and reproducibility}
+\label{sec:experiments}
+
+The proofs apply to every input in their domains. Finite tests check the
+implementation and measure elapsed time; they cannot replace the
+quantifiers in Theorems~\ref{thm:fold} and~\ref{thm:complexity}.
+
+The initial calculation record checked all 2,016 distinct pairs of the
+first 64 primes. Every factor selector and index agreed with forward
+enumeration. It also checked 234,698 folded divisor indicators and
+53,550 instances of the odd-denominator gcd invariant. These calculations
+used exact integers; small prime ranks came from a disclosed finite sieve.
+
+An initial 2048-bit example was constructed from the two public 1024-bit
+prime moduli in RFC 2409, Section 6.2, and RFC 5114,
+Section 2.1~\cite{rfc2409,rfc5114}. Both factors were known before
+construction. The product has exactly 2048 bits. Their primality was
+taken from those specifications; no fresh primality certificates were
+generated. The fold evaluator received only the product, numerator, and
+depth. No exact prime counts at those 1024-bit prime arguments, and hence
+no exact sawtooth index for the product, were computed.
+
+The current implementation passed seven test groups, including 70,752
+comparisons with literal exact-rational iteration and 24,960
+odd-denominator gcd checks. At each of 2048, 4096, and 8192 bits, the
+benchmark used eight exact-bit denominators: endpoints and their neighbors,
+an alternating-bit pattern, and three reproducible SHAKE-256-derived
+integers with controlled parity. These samples are general arithmetic
+inputs; they are not asserted to be randomly generated RSA moduli.
+The depths were $b$, $10^{12}$, and $2^b+1$, with numerator $a=1$.
+Including the separate public-prime product gave 75 cases and 225 timed
+online calls, with 525 recorded large-input correctness checks and 150
+repeat-consistency checks.
+
+Each case retains its integer inputs, exact rational output, and three raw
+timing samples. The table reports the median of the eight per-case
+medians for each standard size/depth combination. Structured denominators
+can evaluate more quickly, so this aggregate describes the stated sample
+set. Timings measure the arithmetic kernel in the recorded environment.
+Input construction, exponent generation, formatting, and file writing
+are excluded from kernel timings and belong separately in first-answer
+costs. Peak memory was not measured. The storage bound in
+Theorem~\ref{thm:complexity} is analytical.
+
+An independent binary evaluator uses the equivalent expression
+$2\min(s,N-s)/N$, where $s=(2^{k-1}a)\bmod N$ for $k\geq1$.
+This changes both the modulus and the exponent relative to production
+evaluation. Additional checks use endpoint and interior numerators and a
+literal 17-step prefix. The composition identity is
+\[
+ T^{\circ(u+v)}(a/N)=T^{\circ v}\bigl(T^{\circ u}(a/N)\bigr).
+\]
+These checks provide implementation evidence alongside the proof.
+
+\IfFileExists{experiments/benchmark_table.tex}{%
+  \input{experiments/benchmark_table.tex}%
+}{%
+  \begin{quote}\small
+  \textbf{Benchmark table pending.} This source was prepared before the
+  accompanying run was incorporated. No 4096- or 8192-bit timings are
+  asserted in this fallback. The uniform bounds above do not depend on
+  the table.
+  \end{quote}%
+}
+
+\IfFileExists{experiments/scaling.pdf}{%
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{experiments/scaling.pdf}
+\caption{Measured exact forward-fold evaluation in the recorded
+environment. These samples are not worst-case wall-clock guarantees and
+do not measure prime-pair inversion.}
+\label{fig:scaling}
+\end{figure}}{}
+
+For auditability, code and data preserve the case definitions, denominator
+and depth bit lengths, raw times, aggregation rule, and exact verification
+outcomes. The table records its sampled cases, not an enumeration of all
+inputs of each bit length. The universal guarantee comes from the proof.
+
+\section{Paths forward}
+
+\paragraph{Proved.}
+The tent iterate admits exact modular evaluation for every positive
+denominator, with schoolbook cost $O(b^2(1+\ell))$. At depth $2^b+1$
+this is $O(b^3)$, uniformly at 2048, 4096, and 8192 bits. The folded
+selector, its semiprime inverse sum, the general denominator law, and
+odd-divisor zero invariance are exact. Efficient interval counting would
+give efficient factor selection under the promise; exact prime-counting
+costs remain when computing the index.
+
+\paragraph{Measured.}
+The finite calculations check the integer implementation, small sawtooth
+indices, and large-denominator forward-fold values. Data and the included
+table specify the tested cases and timings. Computing on a product whose
+factors were known before construction is not recovery of unknown factors.
+
+\paragraph{Open in this construction.}
+A polynomial-time interval evaluator or another proved fast prime-pair
+index decoder has not been supplied. The next candidate identity must
+establish correctness on every promised input, total bit cost including
+setup and precision, and any factor or prime-rank decoding costs. The
+present results establish neither a break of RSA nor a general factoring
+lower bound. They explain how an enormous expanded fold can be evaluated
+quickly and identify the further arithmetic step that remains unresolved.
+
+\begin{thebibliography}{9}
+\bibitem{telgarsky}
+M. Telgarsky. Benefits of depth in neural networks.
+In \emph{Proceedings of the 29th Conference on Learning Theory},
+Proceedings of Machine Learning Research, 49:1517--1539, 2016.
+Lemmas 3.10--3.11.
+\url{https://proceedings.mlr.press/v49/telgarsky16.html}.
+
+\bibitem{oeis}
+The OEIS Foundation Inc. A339116: Triangle of all squarefree semiprimes
+grouped by greater prime factor, read by rows.
+\emph{The On-Line Encyclopedia of Integer Sequences}.
+\url{https://oeis.org/A339116}. Accessed December 7, 2026.
+
+\bibitem{pythonpow}
+Python Software Foundation. Built-in Functions: \texttt{pow}.
+\emph{Python 3 documentation}.
+\url{https://docs.python.org/3/library/functions.html#pow}.
+Accessed December 7, 2026.
+
+\bibitem{rfc2409}
+D. Harkins and D. Carrel. The Internet Key Exchange (IKE).
+RFC 2409, November 1998, Section 6.2.
+\url{https://www.rfc-editor.org/rfc/rfc2409.html}.
+DOI: \href{https://doi.org/10.17487/RFC2409}{10.17487/RFC2409}.
+
+\bibitem{rfc5114}
+M. Lepinski and S. Kent. Additional Diffie-Hellman Groups for Use with
+IETF Standards. RFC 5114, January 2008, Section 2.1.
+\url{https://www.rfc-editor.org/rfc/rfc5114.html}.
+DOI: \href{https://doi.org/10.17487/RFC5114}{10.17487/RFC5114}.
+\end{thebibliography}
+\end{document}

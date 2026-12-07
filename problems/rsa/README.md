@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## Exact Folding at Cryptographic Bit Lengths
+
+[Reading page](exact-folding/) · [Nine-page paper](exact-folding/paper.pdf) · [LaTeX](exact-folding/paper.tex) · [Python evaluator](exact-folding/code/exact_tent.py) · [Complete package](exact-folding/source.zip) · [Verification](exact-folding/verification.md)
+
+The paper proves exact tent-map evaluation for every positive denominator, with schoolbook cost O(b²(1+ell)); depth 2^b+1 has cost O(b³). Reproducible 2048-, 4096-, and 8192-bit arithmetic, 70,752 recurrence checks, and parity-sensitive denominator invariants accompany the exact divisor/index expression. Efficient unknown prime-pair selection remains open.
+
 ## Locating the Sawtooth: The Polynomial-Time Question
 
 [Reading page](papers/sawtooth-polytime/) · [Eight-page IEEE-style PDF](papers/sawtooth-polytime/paper.pdf) · [LaTeX](papers/sawtooth-polytime/paper.tex) · [Complete proof notes](papers/sawtooth-polytime/research.zip)
