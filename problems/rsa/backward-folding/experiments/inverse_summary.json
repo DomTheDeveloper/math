@@ -1,0 +1,84 @@
+{
+  "author_label": "Dom the Developer",
+  "scope": "Exact inverse tent-fold arithmetic on arbitrary odd denominators. No unknown factor recovery; no RSA target; no primality claim for fixtures.",
+  "created_utc": "2026-12-07T20:17:59.598514+00:00",
+  "runtime": {
+    "implementation": "CPython",
+    "python_version": "3.12.16",
+    "platform_machine": "x86_64",
+    "pointer_bits": 64
+  },
+  "source_sha256": "2cab9810570b72efdd6e5793e980afd9ac8cd670afed2d166d5fb8f98cdada55",
+  "benchmark_clock": "time.perf_counter_ns",
+  "measurement_definition": "Each online call includes validation, computing (N+1)//2, modular exponentiation, multiplication/reduction, and sorting the two preimages. SHAKE fixture setup and forward/gcd verification are timed separately.",
+  "input_target_rule": "A=2, which is coprime to every odd denominator.",
+  "counts": {
+    "denominators": 9,
+    "benchmark_cases": 18,
+    "timed_inverse_calls": 54,
+    "repeated_result_comparisons": 36,
+    "forward_preimage_checks": 36,
+    "gcd_invariance_checks": 36,
+    "sum_checks": 18,
+    "opposite_parity_checks": 18,
+    "range_checks": 36
+  },
+  "summary": [
+    {
+      "bits": 2048,
+      "depth_label": "10^12",
+      "fixture_count": 3,
+      "repetitions_per_case": 3,
+      "median_of_case_medians_ms": 0.434442,
+      "minimum_case_median_ms": 0.428714,
+      "maximum_case_median_ms": 0.522054
+    },
+    {
+      "bits": 2048,
+      "depth_label": "2^b+1",
+      "fixture_count": 3,
+      "repetitions_per_case": 3,
+      "median_of_case_medians_ms": 17.053499,
+      "minimum_case_median_ms": 16.629273,
+      "maximum_case_median_ms": 18.439349
+    },
+    {
+      "bits": 4096,
+      "depth_label": "10^12",
+      "fixture_count": 3,
+      "repetitions_per_case": 3,
+      "median_of_case_medians_ms": 1.566,
+      "minimum_case_median_ms": 1.547352,
+      "maximum_case_median_ms": 1.582335
+    },
+    {
+      "bits": 4096,
+      "depth_label": "2^b+1",
+      "fixture_count": 3,
+      "repetitions_per_case": 3,
+      "median_of_case_medians_ms": 125.064643,
+      "minimum_case_median_ms": 123.977861,
+      "maximum_case_median_ms": 126.167398
+    },
+    {
+      "bits": 8192,
+      "depth_label": "10^12",
+      "fixture_count": 3,
+      "repetitions_per_case": 3,
+      "median_of_case_medians_ms": 5.884823,
+      "minimum_case_median_ms": 5.78896,
+      "maximum_case_median_ms": 5.913036
+    },
+    {
+      "bits": 8192,
+      "depth_label": "2^b+1",
+      "fixture_count": 3,
+      "repetitions_per_case": 3,
+      "median_of_case_medians_ms": 926.868384,
+      "minimum_case_median_ms": 926.604732,
+      "maximum_case_median_ms": 939.53644
+    }
+  ],
+  "total_audit_ns": 16222482248,
+  "all_checks_passed": true
+}

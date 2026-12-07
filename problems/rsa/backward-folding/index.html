@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Dom the Developer"><meta name="description" content="Exact backward folding, first-gap classification, complete cost accounting, and bounded validation."><link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/backward-folding/"><title>Backward Folding and the Cost of Factor Selection | Dom the Developer</title><style>
+*{box-sizing:border-box}body{max-width:68rem;margin:auto;padding:1.5rem clamp(1rem,4vw,3rem) 3rem;color:#20242b;background:#fff;font:1.08rem/1.6 Georgia,serif}
+a{color:#245a80;text-underline-offset:.18em}h1,h2{line-height:1.15;text-wrap:balance}h1{font-size:clamp(2rem,5vw,3.4rem);margin:.5rem 0}h2{color:#803f4c;margin-top:2rem}
+header{border-bottom:3px double #803f4c;padding-bottom:1.2rem}.byline{font-style:italic}.meta,.links,table,figcaption,footer{font-family:system-ui,sans-serif;font-size:.93rem}
+.links{display:flex;flex-wrap:wrap;gap:.45rem 1rem}.scope{border-left:4px solid #43816e;padding:.1rem 1rem;background:#f4f8f6;margin:1.5rem 0}
+.equation{overflow-x:auto;padding:1rem;background:#f4f6f9;text-align:center;font-size:1.2rem;white-space:nowrap}figure{margin:1.8rem 0}img{width:100%;height:auto}figcaption{color:#505966;margin-top:.5rem}
+.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:.5rem .65rem;border-bottom:1px solid #ccd1d7;text-align:right}th:first-child{text-align:left}thead{background:#f4f6f9}pre{overflow:auto;background:#f4f6f9;padding:1rem;font-size:.88rem}footer{border-top:1px solid #ccd1d7;margin-top:2rem;padding-top:1rem}
+</style></head><body>
+<header><nav class="meta"><a href="../../../">Mathematics work</a> / <a href="../">RSA and factorization</a></nav>
+<h1>Backward Folding and the Cost of Factor Selection</h1><p class="byline">by Dom the Developer</p>
+<p class="meta">December 7, 2026 · Exact inverse maps, order tests, and three routes under audit</p>
+<nav class="links"><a href="paper.pdf">Read the paper</a><a href="paper.tex">LaTeX</a><a href="source.zip">Complete package</a><a href="code/README.md">Code guide</a><a href="experiments/depth_comparison_summary.json">Route results</a><a href="verification.md">Verification</a></nav></header>
+<main><div class="scope"><p><strong>Proved:</strong> fast backward folding, gcd preservation, cross-depth reduction, and an exact first-gap theorem. <strong>Measured:</strong> inverse arithmetic through 8192 bits and bounded factor-separation checks on small labeled products. <strong>Open:</strong> a uniformly fast selector that recovers unknown factors from their product alone.</p></div>
+<h2>The exact backward map</h2>
+<p>For T(x) = 1 − |2x − 1|, odd N, and positive depth k, attainable output numerators A are exactly the even integers below N. Put</p>
+<div class="equation">h = (N + 1)/2, &nbsp; u = (h<sup>k</sup>A) mod N.</div>
+<p>The complete inverse is <strong>{u, N − u}</strong>. The two preimages have opposite parity. Their number does not grow with depth. With b = bitlength(N) and ℓ = bitlength(k), the schoolbook cost is O(b²(1 + ℓ)); at k = 2<sup>b</sup> + 1 it is O(b³).</p>
+<figure><img src="figures/inverse-grid.svg" alt="For N = 35 and depth 3, target 2 has exactly the integer-grid preimages 9 and 26."><figcaption>The continuous fold has eight branches, but only 9 and 26 are eligible integer-grid preimages of A = 2.</figcaption></figure>
+<h2>Route 1: selecting a useful target</h2>
+<p>The inverse preserves gcd(A, N). A coprime target produces coprime preimages; a target sharing a proper factor already reveals it before inversion. New arithmetic combinations need a separate analysis.</p>
+<h3>Comparing different depths</h3>
+<p>For a fixed coprime seed, depths j &gt; i, and gap d = j − i, the unordered pair of sum/difference gcds is exactly</p>
+<div class="equation">{gcd(F<sub>j</sub> − F<sub>i</sub>, N), gcd(F<sub>j</sub> + F<sub>i</sub>, N)} = {gcd(2<sup>d</sup> − 1, N), gcd(2<sup>d</sup> + 1, N)}.</div>
+<p>The backward version holds for branches of a fixed coprime target. At N = 35, the folds 2 and 16 are individually coprime, yet gcd(16 − 2, 35) = 7.</p>
+<h3>The first-gap theorem</h3>
+<p>For N = pq with distinct odd primes p, q and a multiplier m coprime to N, let r<sub>p</sub> = ord<sub>p</sub>(m), r<sub>q</sub> = ord<sub>q</sub>(m), and τ(r) = r/gcd(r, 2). The first separating gap is</p>
+<div class="equation">D<sub>m</sub>(N) = min(τ(r<sub>p</sub>), τ(r<sub>q</sub>)) if r<sub>p</sub> ≠ r<sub>q</sub>; &nbsp; D<sub>m</sub>(N) = ∞ otherwise.</div>
+<p>The proof identifies the first exponent where each prime sees +1 or −1. Prime-specific orders characterize success; the formula does not supply a fast way to obtain them from N alone.</p>
+<h3>An obstruction and two extensions</h3>
+<p>For 2047 = 23 × 89, both base-2 orders are 11. No same-seed base-2 pairwise sum/difference test succeeds at any depth.</p>
+<figure><img src="figures/order-obstruction.svg" alt="Signed power tests separate factors of 35, while at 2047 they return only 1 or 2047."><figcaption>The finite chart illustrates an all-depth theorem for the specified base-2 comparison family. The all-depth conclusion comes from the equal-order proof.</figcaption></figure>
+<p>An affine shift escapes this restriction: the backward residue for N = 2047, A = 2, k = 4 is u = 256, and gcd(u − 3, N) = 23. The identity is gcd(u + c, N) = gcd(A + c2<sup>k</sup>, N). A changed multiplier also succeeds on this example: gcd(3<sup>11</sup> − 1, 2047) = 23.</p>
+<p>The paper proves inverse formulas for odd and even integer multipliers. A uniform efficient rule for choosing successful shifts, multipliers, or gaps remains open.</p>
+<h2>Route 2: account for the whole computation</h2>
+<p>At fixed N,k, caching a modular power gives total inverse-list cost O(b²(1 + ℓ + Q)) for Q targets, plus their generation cost. Consecutive inverse depths can use O(b) modular-halving updates. Neither optimization bounds the number of candidates needed.</p>
+<p>For a final inverse-then-gcd test, the inverse can be omitted: gcd(A, N) gives identical outcomes. This does not eliminate computations used internally by a more general target generator.</p>
+<p>The cost ledger includes table construction T<sub>build</sub>, input setup T<sub>setup</sub>, all online candidates T<sub>online</sub>, verification T<sub>verify</sub>, stored advice S<sub>index</sub>, and peak workspace S<sub>peak</sub>. A fold round trip and a proper-divisor check certify different claims.</p>
+<h2>Route 3: validate the actual claim</h2>
+<p>All <strong>276 pairs</strong> of odd primes 3 through 97 are retained; every product is below 10000. The original gap budget 1–32 separates <strong>269</strong>. A separate follow-up through 96 matches the first-gap theorem for all 275 unequal-order pairs. The remaining pair, 2047, has a proof of all-depth failure in this family.</p>
+<div class="table-wrap"><table><thead><tr><th>Original miss</th><th>Known factors</th><th>Exact first gap</th></tr></thead><tbody>
+<tr><td>2047</td><td>23 × 89</td><td>None in this family</td></tr><tr><td>4757</td><td>67 × 71</td><td>33</td></tr><tr><td>5293</td><td>67 × 79</td><td>33</td></tr><tr><td>5561</td><td>67 × 83</td><td>33</td></tr><tr><td>5609</td><td>71 × 79</td><td>35</td></tr><tr><td>5893</td><td>71 × 83</td><td>35</td></tr><tr><td>6557</td><td>79 × 83</td><td>39</td></tr></tbody></table></div>
+<p>Checks cover 1,020,096 forward and 728,640 backward depth pairs, including both signed identities; 42,224 complete-grid inverse/collision cases; 137,224 generalized-multiplier output cases; and 52,800 affine identities. All pass. Known factors are labels for validation and order diagnosis.</p>
+<h3>Large inverse arithmetic is a separate measurement</h3>
+<div class="table-wrap"><table><thead><tr><th>Bits</th><th>Depth 10¹²: median ms</th><th>Depth 2<sup>b</sup> + 1: median ms</th></tr></thead><tbody><tr><th>2048</th><td>0.434442</td><td>17.053499</td></tr>
+<tr><th>4096</th><td>1.566000</td><td>125.064643</td></tr>
+<tr><th>8192</th><td>5.884823</td><td>926.868384</td></tr></tbody></table></div>
+<p class="meta">Three odd denominators per width, three calls per case, median of case medians. Target A = 2. No primality or semiprimality is asserted for these generic fixtures. Timings describe inversion, not unknown-factor recovery.</p>
+<figure><img src="figures/inverse-scaling.svg" alt="Recorded exact inverse timings through 8192 bits."><figcaption>Whiskers show the range of case medians. Setup and verification are recorded separately. The all-input guarantee is the bit-complexity theorem.</figcaption></figure>
+<h2>Reproduce</h2><pre>python code/check_small_inverse.py
+python code/validate_depth_comparisons.py
+python code/check_multiplier_extension.py
+python code/benchmark_inverse_tent.py
+python verify_publication.py</pre>
+<p>Standard-library arithmetic scripts write replay receipts beside their source. Frozen data remains in experiments/. Matplotlib and NumPy rebuild figures; Tectonic or a suitable LaTeX installation rebuilds the paper. <a href="code/README.md">Code guide</a>.</p>
+<h2>References</h2><p><a href="https://proceedings.mlr.press/v49/telgarsky16.html">Telgarsky, triangle functions</a> · <a href="https://cacr.uwaterloo.ca/hac/about/chap3.pdf">Handbook of Applied Cryptography, Chapter 3</a> · <a href="https://cacr.uwaterloo.ca/hac/about/chap14.pdf">Arithmetic algorithms</a> · <a href="../exact-folding/">Earlier exact-folding publication</a>.</p>
+<h2>Paths forward</h2><p><strong>Proved:</strong> inverses, invariants, cross-depth reduction, first-gap classification, and scoped obstruction. <strong>Measured:</strong> bounded checks and large inverse arithmetic. <strong>Open:</strong> an N-only parameter selector with a uniform first-answer cost. No general polynomial factorization bound or improvement over GNFS is established.</p>
+</main><footer><a href="https://github.com/DomTheDeveloper/math/tree/main/problems/rsa/backward-folding">Repository project</a> · <a href="https://domthedeveloper.com/">Dom the Developer</a></footer>
+</body></html>

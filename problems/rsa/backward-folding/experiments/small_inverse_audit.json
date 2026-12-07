@@ -1,0 +1,58 @@
+{
+  "author_label": "Dom the Developer",
+  "scope": "Finite-grid inverse audit; no unknown factor recovery",
+  "reference": "Literal recurrence a <- 2 min(a,N-a)",
+  "odd_denominators": "1..201 inclusive",
+  "depths": "1..20 inclusive",
+  "source_sha256": {
+    "check_small_inverse.py": "a7b0cb00060beb2ea50d2091e78b19d234c8d710250a17704afc289caf2d5e4c",
+    "benchmark_inverse_tent.py": "2cab9810570b72efdd6e5793e980afd9ac8cd670afed2d166d5fb8f98cdada55"
+  },
+  "counts": {
+    "forward_grid_points": 206040,
+    "attainable_output_cases": 103020,
+    "unattainable_output_cases": 103020,
+    "inverse_gcd_checks": 206040,
+    "parity_pair_checks": 103020,
+    "uniform_target_count_checks": 4
+  },
+  "all_passed": true,
+  "probability_examples": [
+    {
+      "N": 35,
+      "p": 5,
+      "q": 7,
+      "nonzero_even_targets": 17,
+      "factor_bearing_targets": 5,
+      "exact_probability_numerator": 10,
+      "exact_probability_denominator": 34
+    },
+    {
+      "N": 77,
+      "p": 7,
+      "q": 11,
+      "nonzero_even_targets": 38,
+      "factor_bearing_targets": 8,
+      "exact_probability_numerator": 16,
+      "exact_probability_denominator": 76
+    },
+    {
+      "N": 143,
+      "p": 11,
+      "q": 13,
+      "nonzero_even_targets": 71,
+      "factor_bearing_targets": 11,
+      "exact_probability_numerator": 22,
+      "exact_probability_denominator": 142
+    },
+    {
+      "N": 221,
+      "p": 13,
+      "q": 17,
+      "nonzero_even_targets": 110,
+      "factor_bearing_targets": 14,
+      "exact_probability_numerator": 28,
+      "exact_probability_denominator": 220
+    }
+  ]
+}

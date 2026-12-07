@@ -1,0 +1,9 @@
+__pycache__/
+*.aux
+*.log
+*.out
+*.toc
+code/*_results.json
+code/*_summary.json
+code/inverse_timings.csv
+code/small_inverse_audit.json
