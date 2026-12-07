@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## The Geometry of Prime Pairs
+
+[Reading page and nine graphics](prime-pair-geometry/) · [PDF](prime-pair-geometry/paper.pdf) · [LaTeX](prime-pair-geometry/paper.tex) · [Source and graphics](prime-pair-geometry/source.zip) · [Verification](prime-pair-geometry/artifacts/verification.json)
+
+Reversible circles, right and equilateral triangles, a normalized parabola, and a 3D product view preserve all four original graphics and add five new figures. The paper proves an N-only radius and circumference, exact coordinate inverses, the rank-one limitation of product-only continuous measurements, and conditional 2048-bit precision bounds. Exact checks cover 2,116 known small prime pairs and 32 known-integer fixtures; the twelve 2048-bit products are not unknown-factor or security tests. The 23 Lean proof sources are explicitly uncompiled. A fast universal N-only prime-point selector remains unresolved.
+
 ## Locating the Sawtooth: The Polynomial-Time Question
 
 [Reading page](papers/sawtooth-polytime/) · [Eight-page IEEE-style PDF](papers/sawtooth-polytime/paper.pdf) · [LaTeX](papers/sawtooth-polytime/paper.tex) · [Complete proof notes](papers/sawtooth-polytime/research.zip)

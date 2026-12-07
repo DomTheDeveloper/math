@@ -1,0 +1,14 @@
+{
+  "purpose": "Exact checks of coordinate identities on known small prime pairs; not an N-only factorizer",
+  "scale_K": 289,
+  "maximum_prime": 199,
+  "prime_count": 46,
+  "ordered_pairs_checked": 2116,
+  "distinct_exact_points": 2116,
+  "distinct_products_and_radii": 1081,
+  "circle_identity_checks_passed": 2116,
+  "exact_circle_round_trips_passed": 2116,
+  "exact_triangle_round_trips_passed": 2116,
+  "general_containment": "X^2+Y^2 = (N/(N+K))^2 < 1 for p,q,K>0",
+  "general_factorization_algorithm_established": false
+}
