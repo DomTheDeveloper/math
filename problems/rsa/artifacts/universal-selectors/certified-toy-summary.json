@@ -1,0 +1,45 @@
+{
+  "fixed_queries": 11,
+  "fixed_correct": 11,
+  "small_inputs": 63,
+  "small_complete": 63,
+  "small_total_seconds": 1.0551902409970353,
+  "growth": [
+    {
+      "N": 91,
+      "bits": 7,
+      "complete": true,
+      "least_factor": 7,
+      "query_count": 6,
+      "callbacks": 11169,
+      "seconds": 0.04116882599919336,
+      "all_radii_below_tolerance": true
+    },
+    {
+      "N": 323,
+      "bits": 9,
+      "complete": true,
+      "least_factor": 17,
+      "query_count": 8,
+      "callbacks": 52086,
+      "seconds": 0.2010524549987167,
+      "all_radii_below_tolerance": true
+    },
+    {
+      "N": 1147,
+      "bits": 11,
+      "complete": true,
+      "least_factor": 31,
+      "query_count": 10,
+      "callbacks": 222601,
+      "seconds": 0.8635213380002824,
+      "all_radii_below_tolerance": true
+    },
+    {
+      "N": 3599,
+      "complete": false,
+      "reason": "Integral enclosure did not separate the threshold",
+      "seconds": 0.19143240599805722
+    }
+  ]
+}

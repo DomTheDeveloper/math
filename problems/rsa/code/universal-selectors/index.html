@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Dom the Developer">
+<meta name="description" content="Programs and reproduction instructions for the fixed small experiments accompanying Universal Selectors from N.">
+<title>Experiment code — Dom the Developer</title>
+<link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/code/universal-selectors/">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#202b35;--muted:#53616e;--blue:#173f72;--wine:#73374b;--rule:#ccd5da}
+html{background:#fff;color:var(--ink)}
+body{max-width:56rem;margin:0 auto;padding:0 clamp(1.1rem,4vw,3rem) 2rem;font:1.075rem/1.58 Georgia,"Times New Roman",serif}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:.17em}a:visited{color:#62456e}a:hover{color:#832b42}a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+h1,h2{font-weight:600;line-height:1.2;text-wrap:balance}h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.03em;margin:.45rem 0 .6rem}h2{font-size:1.5rem;color:var(--wine);margin:1.8rem 0 .5rem}
+p{margin:.55rem 0 .85rem}.eyebrow{font:.82rem/1.5 Arial,sans-serif;text-transform:uppercase;letter-spacing:.07em;color:#195c65;margin:1.5rem 0 .4rem}.byline{font-style:italic;color:var(--muted)}.date{font:.9rem/1.5 Arial,sans-serif;color:var(--muted)}
+.crumb,.links,footer{font:.92rem/1.6 Arial,sans-serif}.crumb,.links{display:flex;flex-wrap:wrap;column-gap:1rem;row-gap:.35rem}.crumb{padding:1.6rem 0 .85rem;border-bottom:1px solid var(--rule)}.links{margin:1.1rem 0 1.3rem}
+.note{background:#f2f7f7;border-left:4px solid #287b85;padding:.7rem 1rem;margin:1.3rem 0}.note p{margin:.25rem 0}
+.files{list-style:none;padding:0;margin:.5rem 0 1.2rem}.files li{padding:.65rem 0;border-bottom:1px solid #dce1e4}.files a{font:.95rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}.files span{display:block;color:var(--muted);font-size:.98rem;margin:.12rem 0}
+footer{border-top:1px solid var(--rule);margin-top:2rem;padding-top:.9rem}@media(max-width:38rem){body{font-size:1.025rem}.note{padding:.65rem .8rem}.files a{font-size:.9rem}}@media print{body{max-width:none;padding:0;font-size:11pt}.crumb,footer{display:none}h1,h2{break-after:avoid}li,.note{break-inside:avoid}a{color:inherit}}
+</style>
+</head>
+<body>
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../../../">Mathematics work</a><a href="../../">RSA and factorization</a><a href="../../papers/universal-selectors/">Universal selectors paper</a></nav>
+<main>
+<header>
+<p class="eyebrow">Locating the Sawtooth · Universal Selectors from N</p>
+<h1>Experiment code</h1>
+<p class="byline">by Dom the Developer</p>
+<p class="date">Manuscript dated <time datetime="2026-12-06">December 6, 2026</time></p>
+</header>
+<p>Programs and reproduction instructions for the fixed small experiments accompanying Universal Selectors from N.</p>
+<nav class="links" aria-label="Related files"><a href="README.md">Reproduction guide</a><a href="../../artifacts/universal-selectors/">Results and audits</a><a href="../../papers/universal-selectors/REPORT.md">Full report</a><a href="../../papers/universal-selectors/research.zip">Self-contained bundle</a></nav>
+<aside class="note"><p>These scripts reproduce bounded numerical examples. They use Arb’s adaptive integration, not the paper’s explicit high-order quadrature construction. Replaying them overwrites the corresponding generated receipts, figures, or report; the README identifies those outputs.</p></aside>
+<section aria-labelledby="start"><h2 id="start">Start here</h2><ul class="files">
+<li><a href="README.md">README.md</a><span>Reproduction commands, output locations, bounded experiment scope, and paper build instructions.</span></li>
+<li><a href="requirements.txt">requirements.txt</a><span>Package versions for the recorded numerical environment.</span></li>
+</ul></section>
+<section aria-labelledby="scripts"><h2 id="scripts">Scripts</h2><ul class="files">
+<li><a href="toy_quadrature_audit.py">toy_quadrature_audit.py</a><span>Ordinary adaptive-quadrature audit, including failures and a separately labeled divisibility-oracle decoder check.</span></li>
+<li><a href="certified_toy_integrals.py">certified_toy_integrals.py</a><span>Fixed Arb interval-integral queries and least-divisor searches, with certified enclosures and bounded resource use.</span></li>
+<li><a href="retry_3599.py">retry_3599.py</a><span>One bounded retry of N = 3599 at the larger per-query budget, preserving the original inconclusive receipt.</span></li>
+<li><a href="make_figures.py">make_figures.py</a><span>The universal divisor map and measured callback-cost figures.</span></li>
+<li><a href="build_report.py">build_report.py</a><span>The research synthesis and proof appendices assembled from the recorded artifacts.</span></li>
+</ul></section>
+</main>
+<footer><a href="https://domthedeveloper.com/">Dom the Developer</a> · <a href="../../papers/universal-selectors/">Paper and figures</a> · <a href="README.md">Directory README</a></footer>
+</body>
+</html>

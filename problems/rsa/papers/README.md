@@ -6,6 +6,7 @@ The [main RSA papers](../main/) now collect seven principal results under `probl
 
 | Paper | Formats | Reproducibility |
 | --- | --- | --- |
+| [Locating the Sawtooth: Universal Selectors from N](universal-selectors/) | [IEEE PDF](universal-selectors/paper.pdf) · [TeX](universal-selectors/paper.tex) · [Full report](universal-selectors/REPORT.md) | [Code](../code/universal-selectors/) · [Proof reviews and raw results](../artifacts/universal-selectors/) · [Complete archive](universal-selectors/research.zip); new analytic proofs are paper-level |
 | [Locating the Sawtooth: Coordinates and Rotations](locating-sawtooth/) | [IEEE PDF](locating-sawtooth/paper.pdf) · [TeX](locating-sawtooth/paper.tex) | [39-theorem Lean companion](../lean/projects/locating-sawtooth/) · [Exact coordinates](../artifacts/locating-sawtooth/exact-data.json) · [Figure code](../code/locating-sawtooth/make_figures.py) |
 | [Ranked interval covers for semiprime factor recovery](ranked-factor-covers/) | [PDF](ranked-factor-covers/paper.pdf) · [TeX](ranked-factor-covers/paper.tex) | [Lean audit](../lean/projects/antiprime-probability/RankedCoverAudit.lean) · [Solver and controls](ranked-factor-covers/README.md) |
 | [Constructive sieves for first-checkpoint factor recovery](constructive-sieves/) | [PDF](constructive-sieves/paper.pdf) · [TeX](constructive-sieves/paper.tex) | [Lean audit](../lean/projects/antiprime-probability/ConstructiveSieveAudit.lean) · [Python solvers and controls](constructive-sieves/README.md) |
@@ -58,5 +59,6 @@ The [RSA collection](../README.md) also indexes the previously published papers 
 
 - [Exact Paired-Floor Cancellation and the Wide-Band Symmetry Theorem](paired-cancellation/) — complete restricted proofs, measured nonlinear floor-sum cancellation and weighted RSA-280 probes.
 - [Spectral Cancellation and the Geometry of Sparse Nonunits](spectral-cancellation/) — shifted quadratic collision count, batched nonunit interval tests, and [The Reciprocity of the Hidden Gap](spectral-cancellation/conic.md). [Successful Lean kernel audit](spectral-cancellation/lean/README.md) of eight core theorems; no GNFS improvement.
+
 
 

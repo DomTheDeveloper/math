@@ -1,0 +1,16 @@
+{
+  "research_date_local": "2026-12-06",
+  "timezone": "America/Los_Angeles",
+  "python": "3.12.16",
+  "python_flint": "0.9.0",
+  "scipy": "1.17.0",
+  "numpy": "2.3.5",
+  "matplotlib": "3.10.8",
+  "scope": "Fixed toy integral experiments; no asymptotic speed claim; new analytic proofs are not Lean formalized.",
+  "N3599_including_original_inconclusive_attempt": {
+    "callback_evaluations": 906848,
+    "measured_seconds": 3.5283963569963817,
+    "successful_retry_callbacks": 856845,
+    "original_inconclusive_callbacks": 50003
+  }
+}
