@@ -1,0 +1,161 @@
+{
+  "title": "Exact bounded checks of triangle measures and reflected shapes",
+  "byline": "Dom the Developer",
+  "manuscript_date": "December 6, 2026",
+  "prime_fixtures": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    13,
+    17,
+    19,
+    23,
+    29,
+    31,
+    37,
+    41,
+    43,
+    47,
+    53,
+    59,
+    61,
+    67,
+    71,
+    73,
+    79,
+    83,
+    89,
+    97
+  ],
+  "next_prime_sentinel": 101,
+  "supplied_odd_target_pairs": 276,
+  "largest_supplied_target": 8633,
+  "evidence_scope": {
+    "exact_arithmetic": "Integers, Fraction, gcd, isqrt, shoelace/trapezoidal areas, and symbolic c0+c1*H coefficients.",
+    "numerical_illustrations": "None in this verifier. Decimal angle and hypotenuse labels belong to illustrative_measures.json.",
+    "general_claims": "Written proofs are separate; finite checks do not prove asymptotic runtime.",
+    "counting_note": "The geometry categories share the same 276 supplied targets. Do not sum them as unique inputs. Each of 23 whole rows is checked once.",
+    "angle_companion": "verify_angles.py and angle_verification.json separately check rational angle reductions; this script includes only the named N51 tangent control.",
+    "limitations": "No arbitrary-N solver, large-input run, angle oracle implementation, or timing benchmark."
+  },
+  "selected_geometry": {
+    "base_height_cases": 276,
+    "gcd_identity_cases": 276,
+    "area_and_reflection_cases": 276,
+    "base_scaling_and_square_cases": 276,
+    "exact_perimeter_relation_cases": 276,
+    "all_checks_passed": true
+  },
+  "whole_tooth": {
+    "distinct_rows_checked": 23,
+    "target_gcd_cases": 276,
+    "actual_ascending_gcd_outcomes": {
+      "p": 247,
+      "N": 29
+    },
+    "endpoint_triangle_doubled_area_gcd_outcomes": {
+      "p": 228,
+      "N": 48
+    },
+    "all_checks_passed": true
+  },
+  "N91_selected_example": {
+    "N": 91,
+    "supplied_p": 13,
+    "supplied_q": 7,
+    "b": 3,
+    "h": 65,
+    "H_squared": 4234,
+    "right_triangle_area": "195/2",
+    "rectangle_super_area": 195,
+    "rectangle_perimeter": 136,
+    "super_base": 6,
+    "square_perimeter": 12,
+    "square_area": 9,
+    "floor_H": 65,
+    "floor_triangle_perimeter": 133,
+    "floor_super_perimeter": 136,
+    "height_from_symbolic_perimeter_difference": 65,
+    "all_checks_passed": true
+  },
+  "N91_whole_tooth_example": {
+    "p": 13,
+    "w": 4,
+    "g": 117,
+    "reset_rise": 8,
+    "samples": [
+      [
+        11,
+        26
+      ],
+      [
+        12,
+        39
+      ],
+      [
+        13,
+        65
+      ],
+      [
+        14,
+        91
+      ],
+      [
+        15,
+        143
+      ]
+    ],
+    "R": [
+      16,
+      34
+    ],
+    "endpoint_right_triangle_area": 234,
+    "rectangle_area": 468,
+    "actual_ascending_area": "351/2",
+    "ascending_coefficient_J": 27,
+    "triangle_LTR_area": "553/2",
+    "actual_closed_polygon_area": 218,
+    "twice_LTR_area": 553,
+    "twice_closed_polygon_area": 436,
+    "endpoint_chord_squared": 13705,
+    "reset_chord_squared": 11882,
+    "closing_chord_squared": 89,
+    "all_checks_passed": true
+  },
+  "N51_false_crossing_control": {
+    "N": 51,
+    "supplied_p": 17,
+    "supplied_q": 3,
+    "candidate_m": 13,
+    "candidate_crossing_x": "162/13",
+    "candidate_base": "19/13",
+    "candidate_height": 25,
+    "candidate_right_triangle_area": "475/26",
+    "candidate_rectangle_super_area": "475/13",
+    "candidate_tangent": "325/19",
+    "candidate_area_numerator_gcd": 1,
+    "candidate_tangent_numerator_gcd": 1,
+    "selected_base": 1,
+    "selected_height": 17,
+    "selected_right_triangle_area": "17/2",
+    "selected_rectangle_super_area": 17,
+    "selected_tangent": 17,
+    "selected_decoder_gcd": 17,
+    "all_checks_passed": true
+  },
+  "N39_whole_tooth_counterexample": {
+    "N": 39,
+    "supplied_p": 13,
+    "supplied_q": 3,
+    "twice_actual_ascending_area": 351,
+    "ascending_area_gcd": 39,
+    "twice_endpoint_right_triangle_area": 468,
+    "endpoint_triangle_area_gcd": 39,
+    "twice_triangle_LTR_area": 553,
+    "triangle_LTR_area_gcd": 1,
+    "all_checks_passed": true
+  },
+  "all_checks_passed": true
+}

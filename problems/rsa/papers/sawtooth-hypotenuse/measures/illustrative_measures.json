@@ -1,0 +1,117 @@
+{
+  "title": "Supplied-fixture triangle and shape measurements",
+  "byline": "Dom the Developer",
+  "scope": "One fixed supplied toy pair; no selector or factorization benchmark.",
+  "supplied": {
+    "N": 91,
+    "p": 13,
+    "q": 7
+  },
+  "notation": {
+    "b": "horizontal selected base pi(q)-1",
+    "h": "selected height N-2p",
+    "H": "selected hypotenuse",
+    "w": "whole-row width pi(p)-2",
+    "g": "whole-row rise p*(previous_prime(p)-2)"
+  },
+  "selected_triangle": {
+    "b": 3,
+    "h": 65,
+    "H_squared": 4234,
+    "H_decimal": "65.06919393998975918157808283989969193494",
+    "area": "195/2",
+    "perimeter_exact": "68+sqrt(4234)"
+  },
+  "rectangle": {
+    "width": 3,
+    "height": 65,
+    "area": 195,
+    "perimeter": 136,
+    "midpoint": [
+      "3/2",
+      "65/2"
+    ],
+    "construction": "Half-turn about the hypotenuse midpoint produces the opposite congruent triangle."
+  },
+  "super_triangle": {
+    "base": 6,
+    "height": 65,
+    "equal_side_squared": 4234,
+    "area": 195,
+    "perimeter_exact": "6+2*sqrt(4234)",
+    "reflection_axis": "The altitude line through the apex and midpoint of the full2b base."
+  },
+  "super_square": {
+    "side": 3,
+    "perimeter": 12,
+    "area": 9
+  },
+  "alternative_square": {
+    "side": 6,
+    "perimeter": 24,
+    "area": 36,
+    "note": "Different convention: side2b rather than sideb."
+  },
+  "angles": {
+    "theta_radians": 1.5246752107803854,
+    "theta_degrees": 87.35745470593528,
+    "phi_degrees": 2.642545294064724,
+    "gamma_degrees": 5.285090588129448,
+    "sin_theta_exact": "65/sqrt(4234)",
+    "cos_theta_exact": "3/sqrt(4234)",
+    "tan_theta_exact": "65/3",
+    "sin_gamma_exact": "195/2117",
+    "cos_gamma_exact": "2108/2117",
+    "tan_gamma_exact": "195/2108",
+    "note": "Exact ratios are symbolic or rational; decimal angles are display approximations."
+  },
+  "whole_tooth": {
+    "samples": [
+      [
+        11,
+        26
+      ],
+      [
+        12,
+        39
+      ],
+      [
+        13,
+        65
+      ],
+      [
+        14,
+        91
+      ],
+      [
+        15,
+        143
+      ]
+    ],
+    "L": [
+      11,
+      26
+    ],
+    "V": [
+      14,
+      91
+    ],
+    "T": [
+      15,
+      143
+    ],
+    "R": [
+      16,
+      34
+    ],
+    "width": 4,
+    "rise": 117,
+    "straight_right_triangle_area": 234,
+    "rectangle_area": 468,
+    "actual_ascending_area_above_left_height": "351/2",
+    "triangle_LTR_area": "553/2",
+    "actual_closed_polygon_area": 218,
+    "gap_for_this_fixture": "117/2"
+  },
+  "display_note": "Shape atlas panels have schematic proportions and independent scales. The unit-circle figure has equal axis scales. Whole-tooth axes have unequal display scales; areas refer to numerical coordinates."
+}

@@ -1,0 +1,204 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.62in,headheight=14pt,headsep=13pt,footskip=22pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,array,tabularx}
+\usepackage{xcolor,fancyhdr,titlesec,caption,microtype}
+\definecolor{navy}{HTML}{19324F}\definecolor{slate}{HTML}{526779}\definecolor{bluecite}{HTML}{2769A2}
+\usepackage[colorlinks=true,linkcolor=navy,urlcolor=bluecite,citecolor=bluecite]{hyperref}
+\hypersetup{pdftitle={Selecting the Sawtooth: Base, Height, and Reflected Shapes},pdfauthor={Dom the Developer},pdfsubject={Selected measurements, reflected shapes, and certified angular precision}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}SELECTING THE SAWTOOTH}\fancyhead[R]{\small\sffamily\color{slate}Base, height, and reflected shapes}
+\fancyfoot[L]{\small\color{slate}Dom the Developer}\fancyfoot[R]{\small\color{slate}\thepage\ / 6}\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3.5pt}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.6em}{}\titlespacing*{\section}{0pt}{7pt}{4pt}
+\titleformat{\subsection}{\normalsize\bfseries\color{navy}}{}{0pt}{}\titlespacing*{\subsection}{0pt}{6pt}{3pt}
+\captionsetup{font=small,labelfont={bf,color=navy},skip=4pt,hypcap=false}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\round}{\operatorname{round}}
+\newcommand{\fig}[4][\linewidth]{\par\noindent\begin{minipage}{\linewidth}\centering\includegraphics[width=#1,trim=#3,clip]{figures/#2.pdf}\captionof{figure}{#4}\end{minipage}\par}
+\fancypagestyle{firstpage}{\fancyhf{}\fancyfoot[L]{\small\color{slate}Dom the Developer}\fancyfoot[R]{\small\color{slate}\thepage\ / 6}\renewcommand{\headrulewidth}{0pt}}
+\begin{document}\thispagestyle{firstpage}
+\begin{center}
+{\small\sffamily\color{slate}SELECTING THE SAWTOOTH\par}\vspace{4pt}
+{\LARGE\bfseries\color{navy}Base, Height, and Reflected Shapes\par}\vspace{6pt}
+{\normalsize Dom the Developer\par}\vspace{3pt}{\small December 6, 2026\par}
+\end{center}\vspace{-4pt}
+\begin{abstract}
+\noindent We classify the base, height, angles, area and perimeter of the selected prime-row triangle, its rectangle, a reflected super triangle, and a super square. Selected height, area and exact trigonometric ratios reveal a factor; doubled bases and square areas preserve the unknown prime rank. A certified complementary-angle estimate permits rational reconstruction with precision linear in input bit length. All formulas apply to 2048-bit semiprimes under the stated promise, but no fast evaluator of the selected measurements from the input alone is established.
+\end{abstract}
+\section{The base is $b$; the height is $h$}
+Let $N=pq$ with distinct odd primes $p>q\ge3$, and let $\pi$ count primes. For the left-cavity triangle\cite{hypotenuse}, use
+\begin{equation}\label{eq:legs}
+ \boxed{b=\pi(q)-1,\qquad h=N-2p=p(q-2),\qquad H=\sqrt{b^2+h^2}.}
+\end{equation}
+The earlier note's $(a,b)$ becomes $(b,h)$ here. The known absolute vertex height is $N$; the triangle's vertical leg is the unknown difference $h=N-2p$. Lengths use $dx^2+dy^2$. The shape schematics below stretch the axes independently; their drawn angles are not measurements.
+\fig{shape_atlas}{0 65 0 82}{The four constructions for supplied factors $91=13\cdot7$: $b=3$, $h=65$, $H^2=4234$. The rectangle uses a midpoint half-turn; the super triangle uses reflection across its altitude. Each panel has its own schematic scale.}
+\newpage
+\section{Lengths, areas, perimeters, and reflection}
+Draw a congruent triangle with vertices $(0,0),(b,0),(0,h)$. A half-turn $(x,y)\mapsto(b-x,h-y)$ about the hypotenuse midpoint completes its rectangle. Line reflection $(x,y)\mapsto(-x,y)$ makes an isosceles super triangle with base $2b$, height $h$, and equal sides $H$. The reflection line passes through the midpoint of the doubled base.
+\begin{center}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{llll}\toprule
+Shape & Defining lengths & Area & Perimeter\\\midrule
+Right triangle & $b,h,H$ & $bh/2$ & $P_\triangle=b+h+H$\\
+Rectangle & $b,h$ & $E=bh$ & $P_{\rm rect}=2(b+h)$\\
+Super triangle & $2b,h,H,H$ & $E=bh$ & $P_{\rm super}=2b+2H$\\
+Super square & side $b$ & $b^2$ & $4b$\\\bottomrule
+\end{tabular}
+\end{center}
+A square whose side is instead $2b$ has perimeter $8b$ and area $4b^2$. These are different definitions; the main super square has perimeter $4b$.
+\begin{theorem}[Selected height and area]\label{thm:area}
+For the selected triangle,
+\begin{equation}\label{eq:area}
+ \boxed{\gcd(N,b)=1,\quad \gcd(N,h)=p,\quad \gcd(N,E)=p,\quad p=(N-h)/2.}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Counting odd candidates gives $1\le b\le(q-1)/2<q<p$, so neither factor of $N$ divides $b$. Also $h=p(q-2)$ and the odd prime $q$ does not divide $q-2$. Thus $\gcd(N,h)=p$, and multiplication by the coprime $b$ gives $\gcd(N,bh)=p$.
+\end{proof}
+An absolute error below $1/2$ in the integer height or rectangle area permits nearest-integer rounding before recovery. An error below $1/4$ in the original triangle area permits rounding twice that estimate to $E$. These are conditional output guarantees, not procedures for obtaining the measurement.
+\subsection{What doubling and squaring preserve}
+Exact $2b$, $4b$, or $b^2$ recovers $b$ by division or an integer square root. The known rank then specifies $q=P_{b+1}$, where $P_j$ is the $j$th prime. That is a mathematical inversion; no polynomial-time nth-prime or exact prime-counting algorithm is assumed. The transformations themselves cost polynomial work on $O(\log N)$-bit integers. They do not evaluate the initial selected base from $N$.
+\subsection{Perimeters can cancel the hidden base}
+The pair of perimeters gives an exact identity:
+\begin{equation}\label{eq:perimeterpair}
+ \boxed{h=P_\triangle-\frac12P_{\rm super}.}
+\end{equation}
+Errors at most $1/4$ in each supplied perimeter give height error at most $3/8<1/2$, hence exact recovery after rounding. Also $H=P_\triangle-P_{\rm rect}/2$.
+
+The original sharp bound\cite{hypotenuse} gives $H=h+\delta$ with $0<\delta\le\sqrt{26}-5<0.1$. Thus $P_\triangle=b+2h+\delta$ and $P_{\rm super}/2=b+h+\delta$. Each has a recoverable integer part. With $S=\round(P_\triangle)$ or $T=\round(P_{\rm super}/2)$ respectively,
+\begin{equation}\label{eq:perimeterroots}
+ b=\frac{\sqrt{4S\delta+5\delta^2}-\delta}{2},\qquad
+ b=\sqrt{2T\delta+2\delta^2}-\delta.
+\end{equation}
+These identities follow by expanding $(h+\delta)^2=h^2+b^2$. The extended geometry proof shows that raw perimeter error at most $1/(32N)$, with root-arithmetic error at most $1/8$, suffices to round $b$ and recover $h$. The fractional correction carries information; discarding it discards this decoder. See the \href{geometry_results.md}{full stability bounds and construction notes}.
+
+The known values $N$, bit length, parity, and bounds such as $N/3\le h<N$ are inexpensive. The selected $h$ or $E$ is not supplied merely by knowing those bounds. A rectangle perimeter by itself gives $b+h$; the identities above do not make its selected value available.
+\newpage
+\section{Sine, cosine, and rational shape coordinates}
+Let $\theta=\arctan(h/b)$ be the base angle and $\phi=\arctan(b/h)$ its complement. The super-triangle apex is $\gamma=2\phi=\pi-2\theta$. Therefore
+\begin{equation}\label{eq:trig}
+ \sin\theta=h/H,\quad \cos\theta=b/H,\quad
+ \tan\theta=h/b,\quad \tan\phi=b/h.
+\end{equation}
+\fig{angle_geometry}{0 35.6 0 65}{An equal-scale unit-circle plot preserves the true angle for the supplied example. At $N=91$, $\theta\approx87.357455^\circ$ and $\phi\approx2.642545^\circ$. Decimal labels are illustrations, not certified measurements from an unknown input.}
+\begin{proposition}[Exact rational angle recovery]\label{prop:ratios}
+For each exact reduced fraction $A/B$ in the table, the indicated gcd is $p$.
+\end{proposition}
+\begin{center}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{llll}\toprule
+Value $A/B$ & Recovery & Value $A/B$ & Recovery\\\midrule
+$\tan\theta$ & $\gcd(N,A)$ & $\tan\phi$ & $\gcd(N,B)$\\
+$\sin^2\theta$ & $\gcd(N,A)$ & $\cos^2\theta$ & $\gcd(N,B-A)$\\
+$\sin\gamma$ & $\gcd(N,A)$ & $\cos\gamma$ & $\gcd(N,B+A)$\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}
+Let $g=\gcd(b,h)$, $u=h/g$, $v=b/g$. Then $\gcd(u,v)=1$, and $g\mid b$ is coprime to $N$, so $\gcd(N,u)=p$, $\gcd(N,v)=1$. The first four entries follow from $\tan\theta=u/v$, $\tan\phi=v/u$, $\sin^2\theta=u^2/(u^2+v^2)$ and $\cos^2\theta=v^2/(u^2+v^2)$.
+
+For the last two, the double-angle identities give
+\begin{equation}\label{eq:apex}
+ \sin\gamma=\frac{2bh}{b^2+h^2},\qquad
+ \cos\gamma=\frac{h^2-b^2}{b^2+h^2}.
+\end{equation}
+The sine numerator retains $p$, while its denominator is $b^2\not\equiv0\pmod p$; neither $q$ nor reduction removes this conclusion. If $D=\gcd(h^2-b^2,h^2+b^2)$, then $D$ is coprime to $N$: any common odd prime divisor would divide both $h$ and $b$. The reduced cosine has $B+A=2h^2/D$, whose gcd with $N$ is $p$.
+\end{proof}
+The angle and area experiments are connected by
+\begin{equation}\label{eq:anglearea}
+ A_\triangle=\frac{H^2}{4}\sin\gamma,\qquad
+ E=\frac{H^2}{2}\sin\gamma.
+\end{equation}
+These exact ratios encode the selected shape. Algebraic rewriting does not supply the unknown ratio $b/h$. Values measured from a stretched plot require scale correction first.
+\newpage
+\section{What a 2048-bit angle measurement would require}
+Write $n=\lfloor\log_2N\rfloor+1$. Since $b\le(q-1)/2\le q-2$, we have $h/b\ge p>\sqrt N$. Hence
+\begin{equation}\label{eq:anglebounds}
+ \boxed{0<\phi,\cos\theta<\frac1{\sqrt N},\qquad
+ 0<1-\sin\theta<\frac1{2N}.}
+\end{equation}
+Indeed, $\phi=\arctan(b/h)<b/h<1/\sqrt N$, $\cos\theta=\sin\phi<\phi$, and $1-\sin\theta=1-\cos\phi\le\phi^2/2$.
+
+For a 2048-bit modulus, $N\ge2^{2047}$, so
+\begin{equation}\label{eq:2048}
+ \boxed{\phi,\cos\theta<2^{-1023.5},\qquad 1-\sin\theta<2^{-2048}.}
+\end{equation}
+Ordinary fixed precision near $90^\circ$ or sine value $1$ cannot resolve these differences. Computing the small complement directly avoids subtraction of nearly equal values. It does not determine the unknown complement from $N$.
+\begin{theorem}[A sufficient complement precision]\label{thm:precision}
+Suppose $|\widehat\phi-\phi|\le1/(16N^2)$ and a rational numerical evaluation $z$ satisfies $|z-\tan\widehat\phi|\le1/(16N^2)$. Then $t=b/h$ is uniquely recoverable as a reduced fraction with denominator below $N$. If its denominator is $c$, then $\gcd(N,c)=p$.
+\end{theorem}
+\begin{proof}
+Here $N\ge15$ and $0<\phi<1/\sqrt N$. The interval from $\phi$ to $\widehat\phi$ is contained in $(-1/2,1/2)$. On it, $\cos x\ge1-x^2/2\ge7/8$, so $\sec^2x\le64/49<2$. The mean value theorem and the evaluation error give
+\begin{equation}\label{eq:precisiongap}
+ |z-t|\le\frac{2}{16N^2}+\frac1{16N^2}
+ =\frac3{16N^2}<\frac1{2N^2}.
+\end{equation}
+Write $t=a/c$ in lowest terms. Since $c=h/\gcd(b,h)<N$, the error is also below $1/(2c^2)$. Legendre's theorem\cite{mathlib,lynn} puts $a/c$ among the continued-fraction convergents of $z$.
+
+Two distinct reduced fractions with positive denominators below $N$ differ by more than $1/N^2$: their cross-product difference is a nonzero integer. The interval of radius $3/(16N^2)$ around $z$ has diameter $3/(8N^2)<1/N^2$, so it contains at most one such fraction. Thus the denominator and error bounds identify $t$ uniquely. Finally the cancellation factor divides $b$, which is coprime to $N$, so $\gcd(N,c)=p$.
+\end{proof}
+Because $N<2^n$, absolute errors at most $2^{-(2n+4)}$ in each supplied approximation suffice. At $n=2048$, this is \textbf{4,100 binary fractional places}, a conservative sufficient precision, not a lower bound. If obtaining $\phi$ by subtraction from $\pi/2$, the error in both terms must fit the first budget.
+\subsection{Arithmetic scaling and measurement scaling are different claims}
+For $O(n)$-bit rational $z$, the Euclidean algorithm and exact interval comparisons perform the reconstruction in polynomial bit cost. Given $b,h$, products, roots, gcds and the small-angle series can also be evaluated at $O(n)$-bit precision in polynomial work. The output size therefore presents no precision impossibility.
+
+The theorem is conditional on obtaining $\widehat\phi$ with the stated guarantee. It supplies no fast $N$-only evaluator of that measurement. A symbolic expression containing $p$, $q$, $\pi(q)$ or the unknown selected tooth does not complete that step. These are proved bit bounds; no 2048-bit runtime benchmark or new Lean formalization is claimed.
+\newpage
+\section{The whole sawtooth is a different geometric object}
+Let $r=\pi(p)$, let $p_-=P_{r-1}$ be the prime before $p$, and put $B_r=(r-1)(r-2)/2$. The ascending row samples are $(B_r+j,pP_j)$ for $1\le j<r$, with its left endpoint $L$ at height $2p$. Its width and rise are
+\begin{equation}\label{eq:whole}
+ w=r-2,\qquad g=p(p_--2).
+\end{equation}
+The straight endpoint triangle has area $wg/2$. Exact integration of the actual piecewise linear row above its left height instead gives
+\begin{equation}\label{eq:ascendingarea}
+ A_{\rm asc}=\frac p2\sum_{j=1}^{r-2}(P_j+P_{j+1}-4).
+\end{equation}
+This is the sum of the unit-width trapezoid areas, since the endpoint rises are $p(P_j-2)$ and $p(P_{j+1}-2)$. The two areas need not agree.
+\fig{whole_tooth}{0 55.5 0 96}{The supplied row $p=13$. Its endpoint triangle and actual rising polyline have different areas; including the reset point produces another triangle/polygon distinction. These illustrated gap signs are specific to the row, not a universal convexity assertion.}
+For this row, the samples are $(11,26),(12,39),(13,65),(14,91),(15,143)$. Thus $w=4$, $g=117$, and
+\[
+ A_{\rm endpoint}=234,\qquad A_{\rm asc}=351/2,\qquad A_{\rm enclosing\ rectangle}=468.
+\]
+The reset point is $R=(16,34)$. The straight triangle $LTR$ has area $553/2$; the polygon following every row sample, then $R$, then closing to $L$, has area $218$. A chosen closing rule is part of an area definition.
+\subsection{Why the selected-triangle decoder does not transfer automatically}
+The selected proof used $b<q$ and $h=p(q-2)$. The whole-row width $w$ need not be below $q$, and $q$ may divide $p_--2$. For $N=21=7\cdot3$, the full row has width $2$, rise $21$, and slope $21/2$: its numerator gcd is $21$, not a nontrivial factor.
+
+Likewise the row $p=13$ above is also the selected row for $N=39=13\cdot3$, but $2A_{\rm asc}=351$ gives $\gcd(39,351)=39$. The selected triangle for that product has $b=1,h=13$, and its rectangle area correctly gives gcd $13$. The two constructions must not be conflated.
+
+All whole-row quantities still refer to the hidden row prime, its predecessor, its rank, or a sum over that row. Naming the full region does not establish a fast procedure for obtaining those values from $N$. The \href{geometry_results.md}{extended geometry note} records the detailed coordinate and area formulas.
+\newpage
+\section{Which variables are quickly available from $N$?}
+Every selected quantity is a mathematical function of the promised input. The question is the cost of evaluating it. A procedure may generate internal candidates and still take only $N$ as its external input; its total work must include finding the correct candidate.
+\begin{center}\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}p{.36\linewidth}X@{}}\toprule
+Quantity or identity & What has been established\\\midrule
+$N$, bit length, parity, $\lfloor\sqrt N\rfloor$ & Directly computable with polynomial bit cost.\\
+$N/3\le h<N$, $b<\sqrt N/2$, angle bounds & Fast bounds; they do not give the selected measurements.\\
+Right angles, area ratios $1:2:2$, square perimeter/side $4$ & Construction identities, independent of selecting a tooth.\\
+$b$, $2b$, $4b$, $b^2$ & Equivalent selected rank information; no fast general evaluator is supplied.\\
+$h$, selected area, suitable perimeter approximations & Factor-revealing when given to the stated precision.\\
+Exact angle ratios or a certified complement estimate & Conditional factor recovery; measurement evaluation remains open.\\
+Whole-tooth width, rise, slope and area & Different quantities; the selected gcd theorem needs new hypotheses.\\\bottomrule
+\end{tabularx}
+\end{center}
+\subsection{Selection and total cost remain the decisive test}
+The preceding middle-tooth study\cite{middle} shows that false interpolated crossings share the near-integer hypotenuse pattern and gives examples with reversed higher/lower classifications. Transforming such a crossing into a triangle still leaves it a candidate. A proposed selector must distinguish the target before its selected measurements can be used.
+
+For any implementation, record first-answer cost as
+\[
+ T_{\rm first}=T_{\rm setup}+T_{\rm build}+T_{\rm online}+T_{\rm verify},
+ \qquad S_{\rm index},\quad S_{\rm peak}.
+\]
+Report amortized query cost separately. Prime counting, prime-rank inversion, coordinate construction and any index construction belong in this accounting. A quick query after a costly table build is a different claim from a quick first answer.
+\subsection{Proof scope and bounded verification}
+The linked \href{geometry_results.md}{geometry proof} and \href{angle_results.md}{angle proof} contain the extended derivations. The \href{angle_verification.json}{angle verification report} checks 1,932 exact rational decoders on 276 supplied distinct odd-prime pairs through 97, including 23 pairs with $q=3$. The \href{geometry_verification.json}{geometry report} uses the same pairs and 23 distinct whole rows. These fixed examples check implementation consistency; the proofs carry the general statements. Figures use supplied factors of 91. No unknown-input solver, large-key experiment, or new machine-checked theorem is claimed. See \href{verification.md}{the consolidated verification record}.
+
+\begingroup\small
+\begin{thebibliography}{4}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{hypotenuse} Dom the Developer. \emph{An Almost-Integer Hypotenuse}. Selecting the Sawtooth, December 6, 2026. \href{../paper.pdf}{Original paper}.
+\bibitem{middle} Dom the Developer. \emph{Triangles and the Middle-Tooth Test}. Selecting the Sawtooth, December 6, 2026. \href{../followup/paper.pdf}{Previous paper}.
+\bibitem{mathlib} Mathlib contributors. \emph{Diophantine Approximation}, Basic module. \href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/DiophantineApproximation/Basic.html}{Existing formal statements of Legendre's theorem}.
+\bibitem{lynn} B. Lynn. \emph{Continued Fractions: Convergence}. \href{https://crypto.stanford.edu/pbc/notes/contfrac/converge.html}{Author's theorem and proof notes}.
+\end{thebibliography}\endgroup
+\subsection{Paths forward}
+The next useful result would be a uniform evaluator of one selected measurement, with an error guarantee and full cost analysis. The identities remain valid at 2048 bits, and the stated reconstruction has polynomial bit cost. A fast $N$-only evaluator of the measurement has not been established by these transformations.
+\end{document}

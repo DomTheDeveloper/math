@@ -119,6 +119,8 @@ by Dom the Developer
 
 ## RSA and integer factorization
 
+- [Base, Height, and Reflected Shapes](problems/rsa/papers/sawtooth-hypotenuse/measures/) · [PDF](problems/rsa/papers/sawtooth-hypotenuse/measures/paper.pdf) · [LaTeX](problems/rsa/papers/sawtooth-hypotenuse/measures/paper.tex) · [Proof and verification scope](problems/rsa/papers/sawtooth-hypotenuse/measures/verification.md) — Classifies selected bases, heights, areas, perimeters, angles, and reflected shapes. Proves an area gcd identity and conditional recovery with explicit precision; symbolic 2048-bit bounds do not supply a fast selected-measurement evaluator.
+
 - [Triangles and the Middle-Tooth Test](problems/rsa/papers/sawtooth-hypotenuse/followup/) · [PDF](problems/rsa/papers/sawtooth-hypotenuse/followup/paper.pdf) · [LaTeX](problems/rsa/papers/sawtooth-hypotenuse/followup/paper.tex) · [Exact checks](problems/rsa/papers/sawtooth-hypotenuse/followup/verification.json) — Extends the sharp hypotenuse bound to every sample chord, derives a signed distance target, and proves why interpolated crossings can give the wrong middle-tooth direction. A fast evaluator of the true target remains unresolved.
 
 - [Selecting the Sawtooth: An Almost-Integer Hypotenuse](problems/rsa/papers/sawtooth-hypotenuse/) · [PDF](problems/rsa/papers/sawtooth-hypotenuse/paper.pdf) · [LaTeX](problems/rsa/papers/sawtooth-hypotenuse/paper.tex) · [Proofs and figure sources](problems/rsa/papers/sawtooth-hypotenuse/README.md) — The selected triangle's hypotenuse lies at most sqrt(26)-5 above N-2p. A quarter-unit approximation recovers the factors; the fast N-only evaluator remains an open requirement.
