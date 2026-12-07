@@ -1,0 +1,153 @@
+{
+  "title": "Selecting the Sawtooth: Base, Height, and Reflected Shapes",
+  "byline": "Dom the Developer",
+  "manuscript_date": "December 6, 2026",
+  "files": [
+    {
+      "path": "FIGURES.md",
+      "bytes": 4871,
+      "sha256": "734233924767835a938cc6689daf527b6b8bea94e92fa36afaaff308f583e26a"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7401,
+      "sha256": "ecda85b7dc9c7e7cd6e9cb294a024c0886188303c0383b8e557d20e8be5fcaba"
+    },
+    {
+      "path": "angle_results.md",
+      "bytes": 14665,
+      "sha256": "3fca8bb5430a5562900907c62dfb6a44093c86a3ba6f89d30e3afd3067471933"
+    },
+    {
+      "path": "angle_verification.json",
+      "bytes": 3311,
+      "sha256": "12a7255360c738c1c9228fe708dcde5efd9c637db771e88e514982e65adfa2bf"
+    },
+    {
+      "path": "figures/angle_geometry.pdf",
+      "bytes": 32633,
+      "sha256": "1c9336e1ffb11e8db69769cb2e59d6f506c3f563f6b6667220a9f4dd5073a19b"
+    },
+    {
+      "path": "figures/angle_geometry.png",
+      "bytes": 205734,
+      "sha256": "3740823e6244f5d16be2cd08efb30c1aa0e99fa99129e3f28b83e9e27855f96c"
+    },
+    {
+      "path": "figures/rectangle.pdf",
+      "bytes": 27694,
+      "sha256": "d1645027c3e89b22b53bd2d26c68075ce19f6167502a2e923e140eeab654ffd7"
+    },
+    {
+      "path": "figures/rectangle.png",
+      "bytes": 102974,
+      "sha256": "dbc8622de14c965a90fe134c77ed5a73e777cb7411ab8ebda5d509ba611837df"
+    },
+    {
+      "path": "figures/right_triangle.pdf",
+      "bytes": 28650,
+      "sha256": "7ab0317dd583e2e0773f92461fc226196b5686cf19fc87c08c496c39e85748ee"
+    },
+    {
+      "path": "figures/right_triangle.png",
+      "bytes": 103601,
+      "sha256": "58863417021fbcbd15f8a96a1699d04ff815f405a987b6bebd37d316e3c008bb"
+    },
+    {
+      "path": "figures/shape_atlas.pdf",
+      "bytes": 37835,
+      "sha256": "a2ce4082433fdfee9acc53259dcede1d847194f950d34a8525cd2df107cc7990"
+    },
+    {
+      "path": "figures/shape_atlas.png",
+      "bytes": 321461,
+      "sha256": "f739be1fd3298a9b587786b942956dd159eebbd4c2bbd1798d008b6f6032fbc7"
+    },
+    {
+      "path": "figures/super_square.pdf",
+      "bytes": 24519,
+      "sha256": "fcf9d139669d891d62ee8b0007ae50d90a1b15c3b83cb217f01baf888a4b2163"
+    },
+    {
+      "path": "figures/super_square.png",
+      "bytes": 76536,
+      "sha256": "c33c006a833f9f0740e13ab172943316e0dc90412c4cc08e894fcc0443415c3b"
+    },
+    {
+      "path": "figures/super_triangle.pdf",
+      "bytes": 29172,
+      "sha256": "654f5b40bd0720598305f1923ae552e91438f3202bd433d54f383e278e0788b1"
+    },
+    {
+      "path": "figures/super_triangle.png",
+      "bytes": 112166,
+      "sha256": "0ea3fbfe189b44605f3a56f17a56cc06e7ebd085c4efe6023ab1048fb351f0cb"
+    },
+    {
+      "path": "figures/whole_tooth.pdf",
+      "bytes": 35008,
+      "sha256": "856e8b2476394bf36c366700731303a79cb7d8631eab9e91c89db9d4ce5e4e9f"
+    },
+    {
+      "path": "figures/whole_tooth.png",
+      "bytes": 306305,
+      "sha256": "523bd011590ae077be5729ab2360ff2b423f95c34181f16833b26a77bbab22d2"
+    },
+    {
+      "path": "geometry_results.md",
+      "bytes": 16273,
+      "sha256": "f3fe4c4d190fed9390f2b79f132d0ba668054cf92c76a2648f6a034b51cdd54a"
+    },
+    {
+      "path": "geometry_verification.json",
+      "bytes": 4110,
+      "sha256": "b7d2e1fce20497427e29e8389812e317995208417af5446eb3ec587123f38b4d"
+    },
+    {
+      "path": "illustrative_measures.json",
+      "bytes": 2744,
+      "sha256": "9477aa711227156fc930a41282de4d6f058c33a777b487ee1a20952ae3d4bbaa"
+    },
+    {
+      "path": "index.html",
+      "bytes": 16053,
+      "sha256": "0b2fefd32ce72b90afd270b78c93d230ede56a2e40dbdcf68f19046a4152ab09"
+    },
+    {
+      "path": "make_measure_figures.py",
+      "bytes": 16796,
+      "sha256": "51e8a954e0c27607f1112c2194c95e292cbc5d62b38baeb3f06698fc8a04b98f"
+    },
+    {
+      "path": "paper.pdf",
+      "bytes": 185227,
+      "sha256": "f2965931a8f8dd4653b96c3a23d92b5c69f50d93aa17c5ffe57a9ad0071152a8"
+    },
+    {
+      "path": "paper.tex",
+      "bytes": 19326,
+      "sha256": "ace5a6546e66a4fb6cf5139887b585b938e77cf1febf3d47d7869d66ca6be45e"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 123,
+      "sha256": "f0914c28f3b2974d3ac596c65235a97ad2ff9a304322b226040b40509e0d6dd6"
+    },
+    {
+      "path": "verification.md",
+      "bytes": 5275,
+      "sha256": "672cd56f639057352b98ad33bf66ebbdd6e274811b36a235f3caa7212c1e6308"
+    },
+    {
+      "path": "verify_angles.py",
+      "bytes": 4426,
+      "sha256": "29dc7d2904a6ae1ca9507e70a06f302d5be0927423d9c596d373e07a5823bbeb"
+    },
+    {
+      "path": "verify_geometry.py",
+      "bytes": 13492,
+      "sha256": "749d5d0ab12a9327f93c9a29f80cc774190b4cb7c6a321d76778359def922a6b"
+    }
+  ],
+  "archive_note": "source.zip contains the listed files and this manifest. The manifest excludes itself, the archive, and temporary build products."
+}

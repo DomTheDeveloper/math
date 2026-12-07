@@ -1,0 +1,3 @@
+# Exact verification uses Python's standard library.
+# Figure generation was checked with this version.
+matplotlib==3.10.8

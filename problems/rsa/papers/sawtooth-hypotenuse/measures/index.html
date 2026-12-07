@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Dom the Developer">
+<meta name="description" content="A six-page Selecting the Sawtooth companion on bases, heights, reflected shapes, exact angle ratios, and conditional precision at 2048 bits.">
+<title>Base, Height, and Reflected Shapes · Selecting the Sawtooth</title>
+<style>
+:root{color-scheme:light;--ink:#19324f;--muted:#526779;--blue:#2769a2;--line:#d6e1e8;--paper:#fff;--wash:#f2f6f9;--accent:#0c746b}
+*{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font:17px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1060px;margin:0 auto;padding:35px 35px 65px;background:var(--paper);min-height:100vh}a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:var(--accent)}
+.series{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:700;color:var(--muted)}h1{font-family:Georgia,serif;font-size:clamp(2.3rem,6vw,3.6rem);line-height:1.12;letter-spacing:-.025em;margin:.3em 0}h2{font-family:Georgia,serif;font-size:1.9rem;line-height:1.2;margin:1.6em 0 .5em}h3{font-size:1.1rem;margin:1.3em 0 .3em}p{margin:.75em 0}.byline{color:var(--muted);margin:1.2em 0}.lead{font-size:1.16rem;max-width:850px}
+nav{display:flex;flex-wrap:wrap;gap:.4em 1.1em;font-size:.9rem;margin:1.2em 0 1.8em}nav a{white-space:nowrap}.downloads{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.downloads a{padding:8px 15px;border:1px solid var(--line);border-radius:5px;text-decoration:none;font-weight:650;background:#f8fbfd}.downloads .primary{color:white;background:var(--ink);border-color:var(--ink)}
+.note{padding:15px 21px;border-left:4px solid var(--accent);background:#eef8f5;margin:22px 0}.note p:first-child{margin-top:0}.note p:last-child{margin-bottom:0}.equation{padding:13px 18px;background:var(--wash);font-family:Georgia,serif;font-size:1.17rem;border:1px solid var(--line);border-radius:5px;overflow-x:auto;margin:16px 0;text-align:center}
+figure{margin:26px 0}figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}figcaption{font-size:.9rem;line-height:1.5;color:var(--muted);padding:9px 2px}.table-wrap{overflow-x:auto;margin:18px 0}table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:10px 12px}th{background:var(--wash);font-weight:700}td:first-child{font-weight:550}code{font-size:.91em;overflow-wrap:anywhere}ul{padding-left:1.3em}li{margin:.4em 0}.sources{font-size:.94rem}footer{margin-top:42px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:.87rem}.small{font-size:.9rem;color:var(--muted)}
+@media(max-width:650px){main{padding:23px 18px 40px}body{font-size:16px}h2{font-size:1.65rem}th,td{padding:9px 8px}.equation{font-size:1.05rem;text-align:left}.downloads a{padding:8px 11px}}
+</style>
+</head>
+<body><main>
+<header>
+<div class="series">Selecting the Sawtooth</div>
+<h1>Base, Height, and<br>Reflected Shapes</h1>
+<p class="byline"><strong>Dom the Developer</strong> · December 6, 2026 · Six-page paper</p>
+<p class="lead">The base, height, angles, area, and perimeter give precise targets for selecting the sawtooth. Several selected measurements reveal a factor when supplied accurately. The remaining question is how to evaluate the selected measurement quickly from <i>N</i> alone.</p>
+<div class="downloads"><a class="primary" href="paper.pdf">Read the paper · PDF</a><a href="source.zip">Complete source</a><a href="paper.tex">LaTeX</a><a href="README.md">Research notes</a></div>
+<nav aria-label="Research series"><a href="../">Original hypotenuse paper</a><a href="../followup/">Middle-Tooth Test</a><a href="../../sawtooth-calculus/">Calculus companion</a><a href="../../../">RSA research</a><a href="../../../../../">Mathematics</a></nav>
+</header>
+<section aria-labelledby="notation"><h2 id="notation">One selected triangle, four constructions</h2>
+<p>Assume <i>N</i> = <i>pq</i> for distinct odd primes <i>p</i> &gt; <i>q</i> ≥ 3, with π counting primes. The earlier legs (<i>a</i>, <i>b</i>) become (<i>b</i>, <i>h</i>): <strong><i>b</i> is the horizontal base and <i>h</i> is the vertical height.</strong></p>
+<div class="equation"><i>b</i> = π(<i>q</i>) − 1, &nbsp; <i>h</i> = <i>N</i> − 2<i>p</i> = <i>p</i>(<i>q</i> − 2), &nbsp; <i>H</i> = √(<i>b</i>² + <i>h</i>²)</div>
+<p>The target's absolute ordinate is the known value <i>N</i>. Its local height above the left endpoint is the selected difference <i>h</i>. These are different quantities.</p>
+<figure><a href="figures/shape_atlas.pdf"><img src="figures/shape_atlas.png" alt="Four diagrams of the supplied N equals 91 triangle, its midpoint-completed rectangle, reflected super triangle, and square of side b."></a><figcaption>Supplied example: 91 = 13 × 7, <i>b</i> = 3, <i>h</i> = 65, <i>H</i>² = 4,234. These are schematics with independent horizontal and vertical scales. Select the image for its vector PDF.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Shape</th><th>Dimensions</th><th>Area</th><th>Perimeter</th></tr></thead><tbody>
+<tr><td>Right triangle</td><td>Legs <i>b</i>, <i>h</i>; hypotenuse <i>H</i></td><td><i>bh</i>/2</td><td><i>b</i> + <i>h</i> + <i>H</i></td></tr>
+<tr><td>Rectangle</td><td><i>b</i> by <i>h</i></td><td><i>bh</i></td><td>2(<i>b</i> + <i>h</i>)</td></tr>
+<tr><td>Super triangle</td><td>Base 2<i>b</i>, height <i>h</i>, sides <i>H</i></td><td><i>bh</i></td><td>2<i>b</i> + 2<i>H</i></td></tr>
+<tr><td>Super square</td><td>Side <i>b</i></td><td><i>b</i>²</td><td>4<i>b</i></td></tr>
+</tbody></table></div>
+<p>A half-turn about the hypotenuse midpoint completes the rectangle. Reflection across the altitude creates the super triangle. Here 4<i>b</i> means the square's perimeter; a square of side 2<i>b</i> instead has area 4<i>b</i>² and perimeter 8<i>b</i>.</p>
+</section>
+<section aria-labelledby="recovery"><h2 id="recovery">Selected area and perimeter become recovery targets</h2>
+<div class="note"><p>Since 0 &lt; <i>b</i> &lt; <i>q</i> &lt; <i>p</i>, the base is coprime to <i>N</i>. The local height retains exactly the factor <i>p</i>. Therefore:</p><div class="equation">gcd(<i>N</i>, <i>h</i>) = gcd(<i>N</i>, <i>bh</i>) = <i>p</i>, &nbsp; <i>p</i> = (<i>N</i> − <i>h</i>)/2</div><p>An error strictly below ½ in the supplied rectangle or super-triangle area permits exact rounding before the gcd. For the original triangle area, error strictly below ¼ suffices after doubling. These are conditional accuracy guarantees.</p></div>
+<p>For the example, the rectangle and super triangle have area 195, and gcd(91, 195) = 13. A rectangle grounded at zero with absolute height <i>N</i> instead has area <i>Nb</i>, whose gcd with <i>N</i> is <i>N</i>.</p>
+<div class="equation"><i>h</i> = <i>P</i><sub>triangle</sub> − ½<i>P</i><sub>super</sub></div>
+<p>Quarter-unit error in each supplied perimeter gives height error at most ⅜, so rounding recovers the integer height. A single selected triangle or super-triangle perimeter also suffices at the conservative accuracy 1/(32<i>N</i>), using its small fractional correction. The <a href="geometry_results.md">geometry proof note</a> gives the identities and perturbation bounds.</p>
+<p>Exact 2<i>b</i>, 4<i>b</i>, and <i>b</i>² recover <i>b</i> by division or an integer square root. The identity <i>q</i> = <i>P</i><sub><i>b</i>+1</sub> then specifies a prime by rank. No polynomial-time prime-rank inversion or exact prime-counting algorithm is assumed.</p>
+</section>
+<section aria-labelledby="angles"><h2 id="angles">Angles preserve the hidden information</h2>
+<div class="equation">θ = arctan(<i>h</i>/<i>b</i>), &nbsp; φ = arctan(<i>b</i>/<i>h</i>), &nbsp; γ = 2φ = π − 2θ</div>
+<figure><a href="figures/angle_geometry.pdf"><img src="figures/angle_geometry.png" alt="An equal-scale unit-circle plot of the base angle theta and its small complement phi, alongside exact sine, cosine, and tangent coordinates for N equals 91." loading="lazy"></a><figcaption>The true angle requires equal axis scales. Here θ ≈ 87.357455° and the super-triangle apex γ ≈ 5.285091°. Decimal labels illustrate the supplied example.</figcaption></figure>
+<p>Let <i>A</i>/<i>B</i> be the exact value in lowest terms. The following identities recover <i>p</i>; the <a href="angle_results.md">angle proof note</a> supplies the cancellation arguments, including the case <i>q</i> = 3.</p>
+<div class="table-wrap"><table><thead><tr><th>Supplied rational value <i>A</i>/<i>B</i></th><th>Recovery</th></tr></thead><tbody>
+<tr><td>tan θ = <i>h</i>/<i>b</i></td><td>gcd(<i>N</i>, <i>A</i>) = <i>p</i></td></tr>
+<tr><td>tan φ = <i>b</i>/<i>h</i></td><td>gcd(<i>N</i>, <i>B</i>) = <i>p</i></td></tr>
+<tr><td>sin² θ</td><td>gcd(<i>N</i>, <i>A</i>) = <i>p</i></td></tr>
+<tr><td>cos² θ</td><td>gcd(<i>N</i>, <i>B</i> − <i>A</i>) = <i>p</i></td></tr>
+<tr><td>sin γ or tan γ</td><td>gcd(<i>N</i>, <i>A</i>) = <i>p</i></td></tr>
+<tr><td>cos γ</td><td>gcd(<i>N</i>, <i>B</i> + <i>A</i>) = <i>p</i></td></tr>
+</tbody></table></div>
+<p>The area and angle experiments are connected: <i>A</i><sub>triangle</sub> = (<i>H</i>²/4) sin γ and <i>bh</i> = (<i>H</i>²/2) sin γ. Rewriting the geometry does not supply the unknown ratio <i>b</i>/<i>h</i>.</p>
+</section>
+<section aria-labelledby="precision"><h2 id="precision">What scales to 2048 bits?</h2>
+<p>The formulas apply to every input under the stated prime-product promise. For a 2048-bit <i>N</i>, the true angle lies extremely close to a right angle:</p>
+<div class="equation">0 &lt; φ, cos θ &lt; 2<sup>−1023.5</sup>, &nbsp; 0 &lt; 1 − sin θ &lt; 2<sup>−2048</sup></div>
+<p>Ordinary precision near 90° or sine value 1 cannot resolve those differences. Computing the small complement directly avoids subtraction of nearly equal values; it does not identify the complement from <i>N</i>.</p>
+<div class="note"><p><strong>Conditional precision theorem.</strong> Suppose a supplied complement estimate has absolute error at most 1/(16<i>N</i>²), and its tangent is evaluated with additional error at most 1/(16<i>N</i>²). The resulting estimate is within 3/(16<i>N</i>²) of <i>b</i>/<i>h</i>. Continued fractions then recover the unique reduced ratio with denominator below <i>N</i>, and the denominator's gcd with <i>N</i> is <i>p</i>.</p><p>At 2048 bits, error at most 2<sup>−4100</sup> in each supplied approximation suffices: <strong>4,100 binary fractional places</strong>. This is a conservative sufficient budget, not an optimal bound or a fast measurement evaluator.</p></div>
+<p>The paper proves the error propagation and uniqueness and uses the existing <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/DiophantineApproximation/Basic.html">Legendre continued-fraction criterion</a>; <a href="https://crypto.stanford.edu/pbc/notes/contfrac/converge.html">Ben Lynn's notes</a> also state and prove that criterion. Given an estimate with a representation linear in the input bit length, reconstruction has polynomial bit cost. These are analytical bounds, not 2048-bit benchmarks or a new Lean formalization.</p>
+</section>
+<section aria-labelledby="whole"><h2 id="whole">The whole sawtooth is piecewise linear</h2>
+<p>The complete rising row has width <i>w</i> = π(<i>p</i>) − 2 and rise <i>g</i> = <i>p</i>(<i>p</i><sub>−</sub> − 2), where <i>p</i><sub>−</sub> is the preceding prime. The straight endpoint triangle, actual rising-polyline area, reset triangle, and closed polygon have different definitions.</p>
+<figure><a href="figures/whole_tooth.pdf"><img src="figures/whole_tooth.png" alt="For the supplied row p equals 13, compare the actual sawtooth polyline with its straight endpoint triangle, then compare the closed polygon with the triangle including the next reset." loading="lazy"></a><figcaption>Row 13: endpoint triangle area 234; rising-polyline area 351/2; reset triangle area 553/2; actual closed polygon area 218. These gap signs describe this supplied example, without a universal convexity claim.</figcaption></figure>
+<p>The selected-area proof does not transfer unchanged. For <i>N</i> = 39 = 13 × 3, twice the actual rising area is 351, but gcd(39, 351) = 39. For <i>N</i> = 21 = 7 × 3, the whole-row slope is 21/2 and its numerator gcd also returns the entire input. The selected triangle still satisfies the proved theorem in both cases.</p>
+</section>
+<section aria-labelledby="classification"><h2 id="classification">Which information comes quickly from <i>N</i>?</h2>
+<div class="table-wrap"><table><thead><tr><th>Quantity</th><th>Status</th></tr></thead><tbody>
+<tr><td><i>N</i>, bit length, parity, integer square root</td><td>Direct polynomial bit computation.</td></tr>
+<tr><td>Bounds on <i>b</i>, <i>h</i>, and the angles</td><td>Direct bounds; the selected values remain unknown.</td></tr>
+<tr><td>Fixed area ratios and right-angle identities</td><td>Immediate from the construction.</td></tr>
+<tr><td><i>b</i>, 2<i>b</i>, 4<i>b</i>, <i>b</i>²</td><td>Reversible descriptions of the selected prime rank.</td></tr>
+<tr><td>Selected height, area, perimeter, or exact angle ratios</td><td>Factor recovery when supplied accurately; no fast general evaluator established.</td></tr>
+<tr><td>Whole-tooth measurements</td><td>Different definitions; their decoder needs separate hypotheses.</td></tr>
+</tbody></table></div>
+<p>A procedure may take only <i>N</i> as external input while generating internal candidates. Its total cost must include selecting the correct candidate, constructing any index, obtaining prime ranks, certifying precision, and verifying the result. First-answer cost and amortized query cost are separate quantities.</p>
+</section>
+<section aria-labelledby="evidence"><h2 id="evidence">Proofs, figures, and verification</h2>
+<p>The fixed verifiers use 276 supplied pairs of distinct odd primes through 97. The angle sweep checks 1,932 exact rational decoders, including 23 inputs with <i>q</i> = 3. The geometry checks also cover 23 distinct whole rows. Both verifiers share their input pairs; their counts are not separate experiments. The written proofs establish the general results.</p>
+<ul class="sources">
+<li><a href="geometry_results.md">Geometry proof note</a> · <a href="angle_results.md">Angle proof note</a></li>
+<li><a href="verification.md">Consolidated verification record</a></li>
+<li><a href="verify_geometry.py">Geometry verifier</a> · <a href="geometry_verification.json">Geometry report</a></li>
+<li><a href="verify_angles.py">Angle verifier</a> · <a href="angle_verification.json">Angle report</a></li>
+<li><a href="make_measure_figures.py">Figure source</a> · <a href="FIGURES.md">Figure documentation</a> · <a href="illustrative_measures.json">Exact illustration data</a></li>
+<li><a href="source.zip">Complete source archive</a> · <a href="publication_manifest.json">Release manifest</a> · <a href="requirements.txt">Figure dependencies</a></li>
+</ul>
+<p class="small">The figures use supplied factors of 91. Decimal labels are illustrative. This release includes no arbitrary-input solver, large-key timing experiment, or new machine-checked proof.</p>
+</section>
+<section aria-labelledby="paths"><h2 id="paths">Paths forward</h2>
+<p>The selected area, paired perimeters, and sufficiently precise complement are concrete targets with explicit recovery guarantees. A general speed result must obtain one selected measurement from <i>N</i>, certify its meaning and error, and account for the complete computation. That evaluator remains unresolved.</p>
+</section>
+<footer>Dom the Developer · Selecting the Sawtooth · December 6, 2026<br><a href="paper.pdf">Six-page paper</a> · <a href="README.md">Research notes</a> · <a href="../">Original installment</a></footer>
+</main></body></html>

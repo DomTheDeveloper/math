@@ -6,6 +6,12 @@
 
 The follow-up proves a smaller sufficient penalty, necessary kernel scales, strict real projection of the natural complex and hypercomplex energy, and an exact quotient-block area evaluator. It separates compressed function evaluation from coefficient extraction, gives a Fourier sum with constant sufficient accuracy, and states the remaining Boolean, certificate, and factor-sum obligations. A uniform polynomial-time classical evaluator remains open. The results have paper-level proofs; the original coordinate Lean artifact remains separate.
 
+## Base, Height, and Reflected Shapes
+
+[Reading page](papers/sawtooth-hypotenuse/measures/) · [Six-page PDF](papers/sawtooth-hypotenuse/measures/paper.pdf) · [LaTeX](papers/sawtooth-hypotenuse/measures/paper.tex) · [Complete source](papers/sawtooth-hypotenuse/measures/source.zip) · [Verification scope](papers/sawtooth-hypotenuse/measures/verification.md)
+
+This Selecting the Sawtooth companion uses horizontal base b and height h to compare the original triangle, its rectangle, a reflected triangle of base 2b, and a square of perimeter 4b. It proves gcd(N,bh)=p, exact perimeter cancellation, rational trigonometric recovery, and sufficient precision bounds. Seven figures and exact checks on 276 supplied prime pairs distinguish selected geometry from whole-tooth areas. The identities and conditional arithmetic extend to 2048 bits; fast evaluation of a selected measurement from N remains unresolved.
+
 ## Triangles and the Middle-Tooth Test
 
 [Reading page](papers/sawtooth-hypotenuse/followup/) · [PDF](papers/sawtooth-hypotenuse/followup/paper.pdf) · [LaTeX](papers/sawtooth-hypotenuse/followup/paper.tex) · [Complete source](papers/sawtooth-hypotenuse/followup/source.zip) · [Exact verification](papers/sawtooth-hypotenuse/followup/verification.json)
