@@ -6,6 +6,12 @@
 
 The follow-up proves a smaller sufficient penalty, necessary kernel scales, strict real projection of the natural complex and hypercomplex energy, and an exact quotient-block area evaluator. It separates compressed function evaluation from coefficient extraction, gives a Fourier sum with constant sufficient accuracy, and states the remaining Boolean, certificate, and factor-sum obligations. A uniform polynomial-time classical evaluator remains open. The results have paper-level proofs; the original coordinate Lean artifact remains separate.
 
+## Sharper Measurements and the Selection Test
+
+[Reading page](papers/sawtooth-hypotenuse/forward/) · [Six-page PDF](papers/sawtooth-hypotenuse/forward/paper.pdf) · [LaTeX](papers/sawtooth-hypotenuse/forward/paper.tex) · [Complete source](papers/sawtooth-hypotenuse/forward/source.zip) · [Verification scope](papers/sawtooth-hypotenuse/forward/verification.md)
+
+A selected-area estimate within sqrt(N)/2 recovers the prime-rank base and places the smaller factor in an interval containing at most n+1 integers, where n is the input bit length. The paper also proves a quarter-accuracy rational-perimeter equivalence, sharper parity bounds, moment identities, and a universal normalized cumulative-area parabola. Candidate-area monotonicity does not provide its missing selected threshold; residue identities, arbitrarily close false crossings, and a fixed finite polynomial-bank theorem delimit specific shortcuts. These are conditional measurement results and written proofs, with exact controls on 276 supplied small prime pairs. A fast N-only selected-measurement evaluator remains unresolved.
+
 ## Base, Height, and Reflected Shapes
 
 [Reading page](papers/sawtooth-hypotenuse/measures/) · [Six-page PDF](papers/sawtooth-hypotenuse/measures/paper.pdf) · [LaTeX](papers/sawtooth-hypotenuse/measures/paper.tex) · [Complete source](papers/sawtooth-hypotenuse/measures/source.zip) · [Verification scope](papers/sawtooth-hypotenuse/measures/verification.md)

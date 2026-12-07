@@ -1,0 +1,264 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.62in,headheight=14pt,headsep=13pt,footskip=22pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,array,tabularx}
+\usepackage{xcolor,fancyhdr,titlesec,caption,microtype}
+\definecolor{navy}{HTML}{19324F}\definecolor{slate}{HTML}{526779}\definecolor{bluecite}{HTML}{2769A2}
+\usepackage[colorlinks=true,linkcolor=navy,urlcolor=bluecite,citecolor=bluecite]{hyperref}
+\hypersetup{pdftitle={Selecting the Sawtooth: Sharper Measurements and the Selection Test},pdfauthor={Dom the Developer},pdfsubject={Selected area accuracy, normalized perimeters, candidate geometry, and scoped obstructions}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}SELECTING THE SAWTOOTH}\fancyhead[R]{\small\sffamily\color{slate}Sharper measurements and selection}
+\fancyfoot[L]{\small\color{slate}Dom the Developer}\fancyfoot[R]{\small\color{slate}\thepage\ / 6}\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3.5pt}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.6em}{}\titlespacing*{\section}{0pt}{7pt}{4pt}
+\titleformat{\subsection}{\normalsize\bfseries\color{navy}}{}{0pt}{}\titlespacing*{\subsection}{0pt}{6pt}{3pt}
+\captionsetup{font=small,labelfont={bf,color=navy},skip=4pt,hypcap=false}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\fig}[4][\linewidth]{\par\noindent\begin{minipage}{\linewidth}\centering\includegraphics[width=#1,trim=#3,clip]{figures/#2.pdf}\captionof{figure}{#4}\end{minipage}\par}
+\fancypagestyle{firstpage}{\fancyhf{}\fancyfoot[L]{\small\color{slate}Dom the Developer}\fancyfoot[R]{\small\color{slate}\thepage\ / 6}\renewcommand{\headrulewidth}{0pt}}
+\begin{document}\thispagestyle{firstpage}
+\begin{center}
+{\small\sffamily\color{slate}SELECTING THE SAWTOOTH\par}\vspace{4pt}
+{\LARGE\bfseries\color{navy}Sharper Measurements and the Selection Test\par}\vspace{6pt}
+{\normalsize Dom the Developer\par}\vspace{3pt}{\small December 7, 2026\par}
+\end{center}\vspace{-4pt}
+\begin{abstract}
+\noindent A selected-area estimate with error at most $\sqrt N/2$ leaves at most $n+1$ factor candidates, where $n$ is the input bit length. Normalized area exposes the smaller factor as an exact denominator, while a rational normalized perimeter gives a two-way constant-accuracy reduction. We sharpen parity-based error budgets, analyze the monotone candidate-area curve, and prove limits of near-integrality tests and fixed polynomial-weight banks. The results improve the measurement specifications; a fast evaluator of a selected measurement from $N$ remains unresolved.
+\end{abstract}
+\section{Normalize the selected area}
+Let $N=pq$ with distinct odd primes $p>q\ge3$. Following the preceding companion\cite{measures}, put
+\begin{equation}\label{eq:setup}
+b=\pi(q)-1,\qquad h=N-2p,\qquad E=bh,\qquad
+n=\lfloor\log_2N\rfloor+1.
+\end{equation}
+Here $b$ is horizontal, $h$ is the local height, and $E$ is the rectangle or super-triangle area. The right triangle has area $E/2$. Counting odd candidates gives $1\le b\le(q-1)/2<q<p$.
+\begin{equation}\label{eq:normalized}
+\boxed{\mu=\frac EN=b-\frac{2b}{q},\qquad b-1<\mu<b,\qquad b=\lceil\mu\rceil.}
+\end{equation}
+The reduced denominator of $\mu$ is exactly $q$: the numerator $b(q-2)$ is coprime to the odd prime $q$. Thus the supplied exact area gives both the rank and the factor without prime-rank inversion. In particular,
+\[
+p=\frac{bN-E}{2b},\qquad q=\frac{2bN}{bN-E}.
+\]
+\fig{area_precision}{0 54 0 60}{Selected-area recovery distinguishes the rank interval from the finer odd-prime lattice. All illustrated targets use supplied small factors; the error guarantees do not evaluate the area from $N$.}
+\newpage
+\section{Coarser area information is sufficient}
+The rank-interval margins are
+\[
+E-(b-1)N=p(q-2b)\ge p,\qquad bN-E=2bp.
+\]
+Both exceed $\sqrt N$ and $2b$. This permits recovery without first rounding the area itself to an integer.
+\begin{theorem}[Area lattice]\label{thm:area-lattice}
+If $|\widehat E-E|<2b$, then $b=\lceil\widehat E/N\rceil$, and the nearest odd integer to $(bN-\widehat E)/(2b)$ is $p$. Certified relative error at most $2/N$ suffices.
+\end{theorem}
+\begin{proof}
+The margins preserve the ceiling, and the resulting estimate of $p$ has error $|\widehat E-E|/(2b)<1$. Odd integers are two units apart. The relative guarantee gives $|\widehat E-E|\le2E/N<2b$.
+\end{proof}
+Equivalently, for the recovered $b$, the area lies on the known lattice
+\[
+E\equiv b(N-2)\pmod{4b}.
+\]
+The next guarantee uses an error budget depending only on $N$.
+\begin{theorem}[A short interval from coarse area]\label{thm:coarse}
+Let $s=\lfloor\sqrt N\rfloor$. Given a rational $M$ with $|M-E|\le\sqrt N/2$, set
+\[
+b=\lceil M/N\rceil,\qquad
+\widetilde p=\frac{bN-M}{2b},\qquad
+\widetilde q=N/\widetilde p.
+\]
+Then $|\widetilde q-q|<n/2$. Hence an explicitly known interval contains $q$ and at most $n+1$ integers.
+\end{theorem}
+\begin{proof}
+The rank margins exceed the error, so $b$ is correct. Writing $e=M-E$ gives
+\[
+|\widetilde p-p|=\frac{|e|}{2b}
+\le\frac{\sqrt N}{4b}<\frac p4,\qquad \widetilde p>\frac{3p}{4}.
+\]
+Consequently
+\[
+|\widetilde q-q|
+=\frac{q|\widetilde p-p|}{\widetilde p}
+<\frac{q\sqrt N}{3bp}<\frac q{3b}.
+\]
+For $q\ge17$, Rosser--Schoenfeld's bound $\pi(q)>q/\log q$\cite[Cor.~1, (3.5)]{rs} gives $b>q/(3\log q)$. The smaller odd primes $3,5,7,11,13$ satisfy this directly. Therefore
+\[
+|\widetilde q-q|<\log q<\tfrac12\log N<n/2.
+\]
+The closed interval $[\widetilde q-n/2,\widetilde q+n/2]$ has length $n$, so it contains at most $n+1$ integers. Intersect with $[3,s]$, in which the promised $q$ is the unique divisor of $N$.
+\end{proof}
+For an $O(n)$-bit encoding of $M$, conditional postprocessing has a conservative schoolbook bound $O(n^3)$. The complete cost is
+\begin{equation}\label{eq:cost}
+\boxed{T_{\rm total}=T_{\rm selected\ area}(N,\sqrt N/2)+O(n^3).}
+\end{equation}
+At 2048 bits, this leaves at most \textbf{2049 integers after the required selected-area estimate is supplied}. It is an analytical guarantee, not a run on an unknown-factor 2048-bit input.
+
+For $\mu=E/N$, error at most $1/(2\sqrt N)$ meets the coarse-area guarantee. Thus \textbf{1025 binary fractional places} suffice at 2048 input bits. Direct Legendre reconstruction\cite{legendre}, using only the denominator bound $q<\sqrt N$, instead has a sufficient $2049$-place budget; the short interval uses the additional semiprime and rank structure. The earlier complement-angle budget was $4100$ places\cite{measures}. These are sufficient precision specifications, not optimality claims or evaluators. The stronger finite budget $|M-E|\le s/2$ is also convenient. See the extended \href{area_structure.md}{area} and \href{invariant_analysis.md}{normalized-area} proofs.
+\newpage
+\section{A rational perimeter and larger error budgets}
+Let $C_N=2\lceil\sqrt N\rceil$. Stretch the rectangle vertically to side lengths $b,C_Nh$ and normalize its half-perimeter:
+\begin{equation}\label{eq:rational-perimeter}
+\boxed{R=h+\frac b{C_N},\qquad 0<R-h<\frac14.}
+\end{equation}
+The scale $C_N$ is computable from $N$ alone.
+\begin{theorem}[A clean constant-accuracy equivalence]\label{thm:perimeter}
+Factoring the promised input and evaluating $R$ to absolute error at most $1/4$ reduce to each other with polynomial bit-cost overhead.
+\end{theorem}
+\begin{proof}
+If $|\widehat R-R|\le1/4$, then $|\widehat R-h|<1/2$; round to $h$ and use $p=(N-h)/2$. Conversely, supplied factors give $h$, which itself approximates $R$ to error below $1/4$. This reverse direction does not compute $\pi(q)$.
+\end{proof}
+The approximation may use a dyadic representation with $O(n)$ total bits. Exact evaluation of $R$ still calls for the rank; the approximation task deliberately allows that bounded term to be omitted. The theorem supplies no $N$-only evaluator for the selected height.
+
+\subsection{Use the known parity lattice}
+Since $p$ is odd, the height satisfies
+\[
+\boxed{h\equiv N-2\pmod4.}
+\]
+Let $\operatorname{round}_{\mathcal L_N}(x)$ round to the nearest integer in that residue class. Any estimate strictly within $2$ of $h$ rounds correctly.
+
+Write $H=\sqrt{b^2+h^2}$, $T=b+h+H$, $U=2b+2H$, and $S=P_{\rm rect}/2=b+h$. With input error bounds $\epsilon_X$, the following sufficient guarantees improve plain integer rounding:
+\begin{center}\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}p{.32\linewidth}p{.31\linewidth}X@{}}\toprule
+Supplied measurements & Error guarantee & Lattice-rounded expression\\\midrule
+Hypotenuse $H$ & $\epsilon_H\le39/20$ & $\widehat H-1/20$\\
+Triangle perimeters $T,U$ & $\epsilon_T+\epsilon_U/2<2$ & $\widehat T-\widehat U/2$\\
+Rectangle half-perimeter $S$ and area $E$ & $\epsilon_S+\epsilon_E/N\le3/2$ & $\widehat S-\widehat E/N-1/2$\\\bottomrule
+\end{tabularx}
+\end{center}
+For the first row, the sharp earlier result gives $0<H-h<1/10$, so subtracting $1/20$ centers the intrinsic excess strictly within $\pm1/20$. Adding error at most $39/20$ keeps the result strictly within $2$ of $h$.
+
+For the second row, the exact identity is $h=T-U/2$. Equal errors strictly below $4/3$ suffice. For the hybrid row,
+\[
+S-E/N=h+\frac{2b}{q},\qquad 0<2b/q<1.
+\]
+Subtracting $1/2$ centers this intrinsic offset strictly within $\pm1/2$. The stated input errors then keep the total strictly below $2$.
+
+For example, $\epsilon_S\le3/4$ and $\epsilon_E\le3N/4$ meet the hybrid guarantee. Coarse area information is useful here because another selected measurement supplies additional information. All arithmetic errors must fit the displayed budgets; the identities do not produce either selected input.
+
+The \href{perimeter_structure.md}{perimeter note} also gives a rank-free factor interval from an exact $S$, and a monotone decoding equation with its prime-counting oracle cost explicitly retained.
+\newpage
+\section{A monotone curve still needs its selected threshold}
+Let $P_j$ be the $j$th prime and let $\rho(t)$ linearly interpolate prime ranks:
+\[
+\rho(t)=j+\frac{t-P_j}{P_{j+1}-P_j}
+\quad(P_j\le t\le P_{j+1}).
+\]
+For $\sqrt N<x<N/2$, define
+\begin{equation}\label{eq:candidate}
+\boxed{C_N(x)=(N-2x)[\rho(N/x)-1].}
+\end{equation}
+At an admissible prime-row crossing, this is the interpolated rectangle area. Admissibility requires $N\le m\,p_-(m)$; elsewhere it is an analytic extension. Both factors are positive and strictly decreasing, so $C_N$ is continuous and strictly decreasing, with $C_N(p)=E$.
+\fig{candidate_curve}{0 54 0 60}{Candidate area is ordered, but comparison with the selected level requires that level. Individual interpolation segments are convex; a downward derivative jump at $N=91,x=13$ prevents global convexity.}
+Within a prime-gap segment of width $\gamma$, differentiation gives
+\[
+C'_N(x)=-2[\rho(N/x)-1]-\frac{N(N-2x)}{\gamma x^2}<0,
+\qquad
+C''_N(x)=\frac{2N^2}{\gamma x^3}>0.
+\]
+The neighboring gaps $2,4$ at $N/x=7$ give a derivative jump of $-35/4$ at $x=13$. Thus a global convexity claim would be false.
+
+\subsection{Membership and near-integrality are different tests}
+For an admissible prime candidate $m$, with $\gamma=P_{j+1}-P_j$ and $K=(j-1)\gamma-P_j$, its area is
+\[
+E_m=\frac{(N+mK)(N-2m)}{m\gamma},
+\qquad
+\boxed{\{\gamma E_m\}=\frac{N^2\bmod m}{m}.}
+\]
+Hence $E_m$ is integral exactly when $m\mid N$ under the crossing promise. This is membership, not a lower/upper direction. At $N=51$, the wrong rows $13<17$ and $19>17$ have areas $475/13$ and $169/19$; both nearest-integer residuals are negative.
+
+There is no uniform positive tolerance that makes near-integrality a correct membership rule. The bounded-prime-gap theorem\cite{maynard} supplies arbitrarily large primes $m<p=m+d$ with bounded even $d$. Put $N=3p$. For large $m$, the wrong crossing lies between $3m$ and $5m$, and
+\begin{equation}\label{eq:false-near-integer}
+E_m=\left(1+\frac{3d}{2m}\right)(m+3d)
+=m+\frac{9d}{2}+\frac{9d^2}{2m}.
+\end{equation}
+The first two terms are integral and the positive final term tends to zero, while $m\nmid N$. Thus false areas approach integers arbitrarily closely. This family has known factor $3$; it is a counterexample to the acceptance rule, not a balanced-RSA hardness statement.
+\newpage
+\section{Integrals, a parabola, and the hidden scale}
+The geometry yields a complete family of integral targets. For the right triangle
+\[
+\mathcal T=\{(x,y):x,y\ge0,\ x/b+y/h\le1\},
+\]
+and nonnegative integers $r,s$, define $M_{r,s}=\iint_{\mathcal T}x^r y^s\,dx\,dy$. Scaling to the unit simplex and integrating by parts gives
+\begin{equation}\label{eq:moments}
+\boxed{M_{r,s}=\frac{r!\,s!}{(r+s+2)!}b^{r+1}h^{s+1}.}
+\end{equation}
+The integer $A_{r,s}=(r+s+2)!/(r!s!)$ clears the denominator, so
+\[
+\gcd(N,A_{r,s}M_{r,s})=\gcd(N,b^{r+1}h^{s+1})=p.
+\]
+Here $\gcd(N,b)=1$ and $\gcd(N,h)=p$. A polynomial sum also needs nonvanishing modulo $q$; useful terms can instead give gcd $N$. The closed formula still requires the selected region.
+
+\subsection{The cumulative-area parabola}
+At height $y\in[0,h]$, the super triangle has width $2b(1-y/h)$. Therefore its accumulated area is
+\begin{equation}\label{eq:parabola}
+\boxed{A(y)=2by-\frac bh y^2,\quad
+A'(y)=2b(1-y/h),\quad A''(y)=-2b/h.}
+\end{equation}
+Its vertex is at $y=h$ and $A(h)=E$. The coefficients contain the selected dimensions.
+\fig{normalized_parabola}{0 54 0 60}{The normalized cumulative-area curve $2u-u^2$ is universal. Its known vertex $u=1$ does not reveal the physical scale $h$.}
+\[
+\boxed{A(uh)/E=2u-u^2.}
+\]
+Its vertex at $u=1$ is known without $N$. The required physical height is the scale used to define $u$.
+
+\subsection{Which information remains after normalization?}
+The vertical centroid $\overline y=h/3$ retains the hidden height. In contrast, dividing each moment by $(bh/2)b^rh^s$ leaves the universal constant $2r!s!/(r+s+2)!$. Reflection also makes every odd horizontal moment of the super triangle zero.
+
+With $\theta$ measured from the horizontal, $\sin\theta=h/H$, and
+\[
+0<H/h-1<\frac1{2N},\quad
+0<1-\sin\theta<\frac1{2N},\quad
+0<\cos^2\theta<\frac1N.
+\]
+At 2048 bits, returning $1$ approximates the selected sine within $2^{-2048}$, but adds no selected measurement. This is a statement about the specified approximation, not a factoring lower bound. Fixed-order moments have polynomial-size outputs; growing orders must include the sizes of powers and factorial coefficients. The \href{invariant_analysis.md}{extended note} proves these statements.
+\newpage
+\section{A precise limit for a fixed bank of perimeter gcds}
+For any integer $\lambda$, the weighted sum $b+\lambda h$ is nonzero modulo $p$, and modulo $q$ it is $b-2\lambda p$. Hence
+\begin{equation}\label{eq:sum-gcd}
+\gcd(N,b+\lambda h)=
+\begin{cases}
+q,&2\lambda p\equiv b\pmod q,\\
+1,&\text{otherwise}.
+\end{cases}
+\end{equation}
+It never gives the larger factor. For any fixed integer polynomial $f$, the single rule $\gcd(N,b+f(N)h)$ fails on at least one of $15,21$: modulo $3$, its two arguments are $1+2f(0)$ and $1+f(0)$, which cannot both vanish.
+\begin{theorem}[Balanced failures for a fixed finite bank]\label{thm:bank}
+Fix integer polynomials $f_1,\ldots,f_K$, independently of $N$. For infinitely many factor bit lengths $\ell$, some distinct odd primes $2^{\ell-1}<q<p<2^\ell$ satisfy
+\[
+\gcd(N,b+f_j(N)h)=1\qquad(1\le j\le K).
+\]
+\end{theorem}
+\begin{proof}
+Infinitely many dyadic intervals contain more than $K+1$ primes. Otherwise their reciprocal-prime contributions would eventually be bounded by $(K+1)/2^k$, contradicting $\sum_p1/p=\infty$. For completeness, that divergence follows because convergence would bound
+\[
+\prod_{p\le X}(1-1/p)^{-1}
+\quad\text{using}\quad-\log(1-1/p)\le2/p,
+\]
+whereas unique factorization makes the product at least the divergent harmonic sum $\sum_{m\le X}1/m$.
+
+Choose the smallest prime $q$ in such an interval. At least $K+1$ larger prime choices $p$ remain in the same interval, all in $(q,2q)$ and with distinct residues modulo $q$. Since $f_j(N)\equiv f_j(0)\pmod q$, equation~\eqref{eq:sum-gcd} allows each polynomial to succeed on at most one such residue. At most $K$ choices are excluded; a remaining choice makes every gcd $1$.
+\end{proof}
+The polynomials and their number are fixed; evaluating them at $N$ is allowed. The theorem does not cover growing or adaptively chosen banks, nonlinear combinations, other measurements, or additional computations. It gives no explicit counterexample at a prescribed bit length such as exactly 2048.
+
+\subsection{What has been proved, and what remains}
+\begin{center}\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}p{.37\linewidth}X@{}}\toprule
+Result & Remaining obligation\\\midrule
+Area error $\sqrt N/2$ leaves at most $n+1$ integers & Obtain the selected-area estimate and bound its total cost.\\
+Normalized rational perimeter has a quarter-accuracy equivalence & Evaluate the selected normalized perimeter from $N$.\\
+Candidate area is strictly monotone & Supply its selected threshold; count rank and neighboring-prime costs.\\
+Integral and normalized-shape identities & Obtain the selected region or restore its unknown scale.\\\bottomrule
+\end{tabularx}
+\end{center}
+The \href{verify_forward.py}{fixed verifier} and \href{verification.json}{report} use supplied small-prime fixtures, including the same 276 odd-prime pairs through $97$. The general proofs are written arguments, with the stated established inputs. There is no new Lean formalization, unknown-input factor solver, or large-key benchmark. See the \href{verification.md}{scope record} and extended \href{area_structure.md}{area}, \href{perimeter_structure.md}{perimeter}, and \href{invariant_analysis.md}{invariant} notes.
+
+\begingroup\small
+\begin{thebibliography}{4}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{measures} Dom the Developer. \emph{Base, Height, and Reflected Shapes}. Selecting the Sawtooth, December 6, 2026. \href{../measures/paper.pdf}{Previous companion}.
+\bibitem{rs} J. B. Rosser and L. Schoenfeld. \emph{Approximate formulas for some functions of prime numbers}. Illinois J. Math. \textbf{6}(1), 64--94 (1962). \href{https://doi.org/10.1215/ijm/1255631807}{DOI: 10.1215/ijm/1255631807}.
+\bibitem{maynard} J. Maynard. \emph{Small gaps between primes}. \href{https://arxiv.org/abs/1311.4600}{arXiv:1311.4600}. Only a finite bound for infinitely many prime gaps is used.
+\bibitem{legendre} Mathlib contributors. \emph{Diophantine Approximation}, Basic module. \href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/DiophantineApproximation/Basic.html}{Existing Legendre theorem statements}.
+\end{thebibliography}\endgroup
+\subsection{Paths forward}
+The sharper target is a selected-area approximation within $\sqrt N/2$, or another proved recovery measurement. A general speed result must evaluate it from $N$ with a uniform error guarantee and account for setup, construction, online work, verification, and space. The present theorems sharpen this obligation and exclude specified shortcuts; they do not yet supply the evaluator.
+\end{document}

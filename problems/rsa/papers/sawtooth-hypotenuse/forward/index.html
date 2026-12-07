@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Dom the Developer">
+<meta name="description" content="Sharper selected-area accuracy, normalized perimeters, candidate geometry, and scoped limits in the Selecting the Sawtooth series.">
+<link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/papers/sawtooth-hypotenuse/forward/">
+<title>Sharper Measurements and the Selection Test · Selecting the Sawtooth</title>
+<style>
+:root{color-scheme:light;--ink:#19324f;--muted:#526779;--blue:#2769a2;--line:#d6e1e8;--paper:#fff;--wash:#f2f6f9;--accent:#0c746b}
+*{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font:17px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1060px;margin:0 auto;padding:35px 35px 65px;background:var(--paper);min-height:100vh}a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:var(--accent)}
+.series{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:700;color:var(--muted)}h1{font-family:Georgia,serif;font-size:clamp(2.3rem,6vw,3.6rem);line-height:1.12;letter-spacing:-.025em;margin:.3em 0}h2{font-family:Georgia,serif;font-size:1.9rem;line-height:1.2;margin:1.6em 0 .5em}h3{font-size:1.1rem;margin:1.3em 0 .3em}p{margin:.75em 0}.byline{color:var(--muted);margin:1.2em 0}.lead{font-size:1.16rem;max-width:850px}
+nav{display:flex;flex-wrap:wrap;gap:.4em 1.1em;font-size:.9rem;margin:1.2em 0 1.8em}nav a{white-space:nowrap}.downloads{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.downloads a{padding:8px 15px;border:1px solid var(--line);border-radius:5px;text-decoration:none;font-weight:650;background:#f8fbfd}.downloads .primary{color:white;background:var(--ink);border-color:var(--ink)}
+.note{padding:15px 21px;border-left:4px solid var(--accent);background:#eef8f5;margin:22px 0}.note p:first-child{margin-top:0}.note p:last-child{margin-bottom:0}.equation{padding:13px 18px;background:var(--wash);font-family:Georgia,serif;font-size:1.17rem;border:1px solid var(--line);border-radius:5px;overflow-x:auto;margin:16px 0;text-align:center}
+figure{margin:26px 0}figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}figcaption{font-size:.9rem;line-height:1.5;color:var(--muted);padding:9px 2px}.table-wrap{overflow-x:auto;margin:18px 0}table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:10px 12px}th{background:var(--wash);font-weight:700}td:first-child{font-weight:550}code{font-size:.91em;overflow-wrap:anywhere}ul{padding-left:1.3em}li{margin:.4em 0}.sources{font-size:.94rem}footer{margin-top:42px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:.87rem}.small{font-size:.9rem;color:var(--muted)}
+@media(max-width:650px){main{padding:23px 18px 40px}body{font-size:16px}h2{font-size:1.65rem}th,td{padding:9px 8px}.equation{font-size:1.05rem;text-align:left}.downloads a{padding:8px 11px}}
+</style></head><body><main>
+<header><div class="series">Selecting the Sawtooth</div>
+<h1>Sharper Measurements<br>and the Selection Test</h1>
+<p class="byline"><strong>Dom the Developer</strong> · December 7, 2026 · Six-page paper</p>
+<p class="lead">A certified selected-area estimate within √<i>N</i>/2 leaves at most <i>n</i> + 1 integer candidates for the smaller factor. The new proofs sharpen the required measurements and identify several geometric shortcuts that fail. A fast evaluator of a selected measurement remains unresolved.</p>
+<div class="downloads"><a class="primary" href="paper.pdf">Read the paper · PDF</a><a href="source.zip">Complete source</a><a href="paper.tex">LaTeX</a><a href="README.md">Research notes</a></div>
+<nav aria-label="Research series"><a href="../measures/">Base and reflected shapes</a><a href="../">Original hypotenuse paper</a><a href="../followup/">Middle-Tooth Test</a><a href="../../sawtooth-calculus/">Calculus companion</a><a href="../../../">RSA research</a><a href="../../../../../">Mathematics</a></nav></header>
+<section aria-labelledby="area"><h2 id="area">The area exposes the base and smaller factor</h2>
+<p>Assume <i>N</i> = <i>pq</i>, with distinct odd primes <i>p</i> &gt; <i>q</i> ≥ 3. Let π count primes and <i>n</i> be the input bit length.</p>
+<div class="equation"><i>b</i> = π(<i>q</i>) − 1, &nbsp; <i>h</i> = <i>N</i> − 2<i>p</i>, &nbsp; <i>E</i> = <i>bh</i>, &nbsp; μ = <i>E</i>/<i>N</i> = <i>b</i> − 2<i>b</i>/<i>q</i></div>
+<p>Here <i>E</i> is the rectangle or super-triangle area, twice the right-triangle area. The normalized area lies strictly between <i>b</i> − 1 and <i>b</i>, so <i>b</i> = ⌈μ⌉. Its reduced denominator is exactly <i>q</i>. The supplied exact area therefore gives both the rank and factors without prime-rank inversion:</p>
+<div class="equation"><i>p</i> = (<i>bN</i> − <i>E</i>)/(2<i>b</i>), &nbsp; <i>q</i> = 2<i>bN</i>/(<i>bN</i> − <i>E</i>)</div>
+<figure><a href="figures/area_precision.pdf"><img src="figures/area_precision.png" alt="Selected-area precision diagram distinguishes the rank interval, odd-prime lattice, and normalized-area sequence."></a><figcaption>The illustrations use supplied small factors. A formula for decoding the selected area does not evaluate that area from an unknown-factor input.</figcaption></figure>
+<p><strong>Sharper tolerance:</strong> absolute area error strictly below 2<i>b</i> preserves the base, and the resulting factor estimate lies within 1 of the odd prime <i>p</i>. Nearest-odd-integer rounding recovers it. Certified relative error at most 2/<i>N</i> suffices.</p>
+</section>
+<section aria-labelledby="coarse"><h2 id="coarse">A known accuracy budget gives a short interval</h2>
+<p>Suppose a supplied rational <i>M</i> satisfies |<i>M</i> − <i>E</i>| ≤ √<i>N</i>/2. Define <i>b</i> = ⌈<i>M</i>/<i>N</i>⌉, <i>p</i><sub>est</sub> = (<i>bN</i> − <i>M</i>)/(2<i>b</i>), and <i>q</i><sub>est</sub> = <i>N</i>/<i>p</i><sub>est</sub>. The proof gives |<i>q</i><sub>est</sub> − <i>q</i>| &lt; <i>n</i>/2.</p>
+<div class="note"><p>At 2048 input bits, at most <strong>2049 integer candidates remain after the required selected-area estimate is supplied</strong>. Conditional schoolbook postprocessing has the conservative bound O(<i>n</i>³).</p><div class="equation"><i>T</i><sub>total</sub> = <i>T</i><sub>selected area</sub>(<i>N</i>, √<i>N</i>/2) + O(<i>n</i>³)</div><p>The selected-area evaluation term remains unresolved. This is an analytical guarantee, not a 2048-bit runtime benchmark.</p></div>
+<div class="table-wrap"><table><thead><tr><th>Supplied quantity</th><th>Sufficient absolute error</th><th>2048-bit budget</th></tr></thead><tbody>
+<tr><td>Normalized area μ, with short-interval recovery</td><td>1/(2√<i>N</i>)</td><td>2<sup>−1025</sup></td></tr>
+<tr><td>Normalized area μ, by direct rational reconstruction</td><td>1/(2<i>N</i>)</td><td>2<sup>−2049</sup></td></tr>
+<tr><td>Earlier complementary-angle route</td><td>1/(16<i>N</i>²), for both approximations</td><td>2<sup>−4100</sup></td></tr>
+</tbody></table></div>
+<p>The short-interval proof uses additional semiprime and rank structure. These are sufficient budgets, not optimality claims. The stronger finite area budget ⌊√<i>N</i>⌋/2 is also convenient. The <a href="area_structure.md">area note</a> uses <a href="https://doi.org/10.1215/ijm/1255631807">Rosser and Schoenfeld's explicit bound</a>; the <a href="invariant_analysis.md">normalized-area note</a> gives the rational-reconstruction argument.</p>
+</section>
+
+<section aria-labelledby="perimeter"><h2 id="perimeter">A rational perimeter and the known height lattice</h2>
+<p>Set <i>C</i><sub><i>N</i></sub> = 2⌈√<i>N</i>⌉. Stretch the rectangle to sides <i>b</i>, <i>C</i><sub><i>N</i></sub><i>h</i> and normalize its half-perimeter:</p>
+<div class="equation"><i>R</i> = <i>h</i> + <i>b</i>/<i>C</i><sub><i>N</i></sub>, &nbsp; 0 &lt; <i>R</i> − <i>h</i> &lt; ¼</div>
+<p>An estimate of <i>R</i> with error at most ¼ rounds to <i>h</i>. Conversely, supplied factors give <i>h</i>, which already approximates <i>R</i> within ¼ without computing π(<i>q</i>). Thus constant-accuracy evaluation of this rational target and promised factoring have polynomial-cost reductions in both directions. The <a href="perimeter_structure.md">proof</a> does not construct an evaluator of the selected target.</p>
+<p>Because <i>h</i> ≡ <i>N</i> − 2 (mod 4), rounding to that residue class succeeds whenever the total height error is strictly below 2. Write <i>H</i> = √(<i>b</i>² + <i>h</i>²), <i>T</i> = <i>b</i> + <i>h</i> + <i>H</i>, <i>U</i> = 2<i>b</i> + 2<i>H</i>, and <i>S</i> = <i>b</i> + <i>h</i>. Centering the intrinsic offsets gives:</p>
+<div class="table-wrap"><table><thead><tr><th>Measurements</th><th>Sufficient error budget</th><th>Expression to round to the height lattice</th></tr></thead><tbody>
+<tr><td>Hypotenuse <i>H</i></td><td>ε<sub><i>H</i></sub> ≤ 39/20</td><td>Estimated <i>H</i> − 1/20</td></tr>
+<tr><td>Triangle perimeters <i>T</i>, <i>U</i></td><td>ε<sub><i>T</i></sub> + ε<sub><i>U</i></sub>/2 &lt; 2</td><td>Estimated <i>T</i> − estimated <i>U</i>/2</td></tr>
+<tr><td>Rectangle half-perimeter <i>S</i> and area <i>E</i></td><td>ε<sub><i>S</i></sub> + ε<sub><i>E</i></sub>/<i>N</i> ≤ 3/2</td><td>Estimated <i>S</i> − estimated <i>E</i>/<i>N</i> − 1/2</td></tr>
+</tbody></table></div>
+<p>The hybrid row permits errors up to 3/4 in <i>S</i> and 3<i>N</i>/4 in <i>E</i>. Another selected measurement supplies the extra information. All arithmetic errors must fit the budget.</p>
+</section>
+
+<section aria-labelledby="candidate"><h2 id="candidate">Monotonicity still needs the selected threshold</h2>
+<p>With ρ the linear interpolation of prime ranks, define</p>
+<div class="equation"><i>C</i><sub><i>N</i></sub>(<i>x</i>) = (<i>N</i> − 2<i>x</i>)[ρ(<i>N</i>/<i>x</i>) − 1], &nbsp; √<i>N</i> &lt; <i>x</i> &lt; <i>N</i>/2</div>
+<p>Both positive factors decrease, so the product strictly decreases. At an admissible prime-row crossing it gives the candidate area; elsewhere it is an analytic extension. Its selected threshold is <i>C</i><sub><i>N</i></sub>(<i>p</i>) = <i>E</i>, which remains unknown.</p>
+<figure><a href="figures/candidate_curve.pdf"><img src="figures/candidate_curve.png" alt="For the supplied N = 91, candidate area decreases; the derivative jumps downward by 35/4 at x = 13." loading="lazy"></a><figcaption>Each smooth segment is convex, but the derivative jump prevents global convexity. The marked selected threshold is supplied in the illustration.</figcaption></figure>
+<p>For an admissible prime candidate <i>m</i> and its relevant prime gap γ, the scaled fractional area is {γ<i>E</i><sub><i>m</i></sub>} = (<i>N</i>² mod <i>m</i>)/<i>m</i>. Integrality is a divisibility membership test. At <i>N</i> = 51, wrong rows 13 and 19 lie on opposite sides of the true row 17, but both have negative nearest-integer area residuals.</p>
+<p><strong>False areas can approach integers arbitrarily closely.</strong> The established <a href="https://arxiv.org/abs/1311.4600">bounded-prime-gap theorem</a> supplies arbitrarily large primes <i>m</i> &lt; <i>p</i> = <i>m</i> + <i>d</i> with bounded even <i>d</i>. For <i>N</i> = 3<i>p</i>, the wrong row has</p>
+<div class="equation"><i>E</i><sub><i>m</i></sub> = <i>m</i> + 9<i>d</i>/2 + 9<i>d</i>²/(2<i>m</i>)</div>
+<p>The last positive term tends to zero while the area remains nonintegral. No fixed positive near-integer acceptance threshold identifies every true crossing. This family has known factor 3; the conclusion concerns this acceptance rule, not balanced-RSA hardness.</p>
+</section>
+
+<section aria-labelledby="integrals"><h2 id="integrals">Integrals and the cumulative-area parabola</h2>
+<p>For nonnegative integers <i>r</i>, <i>s</i>, the monomial moment of the selected right triangle is</p>
+<div class="equation"><i>M</i><sub><i>r</i>,<i>s</i></sub> = [<i>r</i>!<i>s</i>!/(<i>r</i> + <i>s</i> + 2)!] <i>b</i><sup><i>r</i>+1</sup><i>h</i><sup><i>s</i>+1</sup></div>
+<p>Clearing the displayed denominator gives a quantity whose gcd with <i>N</i> is <i>p</i>. The integral still refers to the selected region. Fixed moment orders have polynomial-size outputs; growing orders must include the sizes of powers and factorial coefficients.</p>
+<p>The super triangle has width 2<i>b</i>(1 − <i>y</i>/<i>h</i>) at height <i>y</i>. Its cumulative area therefore has a parabola:</p>
+<div class="equation"><i>A</i>(<i>y</i>) = 2<i>by</i> − (<i>b</i>/<i>h</i>)<i>y</i>², &nbsp; <i>A</i>′(<i>y</i>) = 2<i>b</i>(1 − <i>y</i>/<i>h</i>), &nbsp; <i>A</i>″(<i>y</i>) = −2<i>b</i>/<i>h</i></div>
+<figure><a href="figures/normalized_parabola.pdf"><img src="figures/normalized_parabola.png" alt="Different supplied triangles have the same normalized cumulative-area parabola 2u minus u squared, whose vertex is (1,1); normalized derivatives are also universal." loading="lazy"></a><figcaption>With <i>u</i> = <i>y</i>/<i>h</i>, every normalized curve becomes <i>A</i>(<i>uh</i>)/<i>E</i> = 2<i>u</i> − <i>u</i>². Returning from its known vertex to physical height requires the selected scale <i>h</i>.</figcaption></figure>
+<p>The vertical centroid <i>h</i>/3 retains the unknown height. Dimensionless moments and reflection-induced zero moments can instead be universal constants. Let θ be the angle to the horizontal, so sin θ = <i>h</i>/<i>H</i>. At 2048 bits, the constant 1 already approximates the selected sine within 2<sup>−2048</sup>; that particular approximation adds no selected measurement. The <a href="invariant_analysis.md">invariant note</a> distinguishes these cases.</p>
+</section>
+<section aria-labelledby="bank"><h2 id="bank">A scoped limit for fixed polynomial-weight banks</h2>
+<p>For any integer λ, gcd(<i>N</i>, <i>b</i> + λ<i>h</i>) is <i>q</i> exactly when 2λ<i>p</i> ≡ <i>b</i> (mod <i>q</i>), and otherwise is 1. The larger factor never divides this sum.</p>
+<div class="note"><p><strong>Fixed-bank theorem.</strong> For any fixed finite set of integer polynomials <i>f</i><sub>1</sub>, …, <i>f</i><sub><i>K</i></sub>, there are infinitely many same-factor-bit-length semiprimes for which every gcd(<i>N</i>, <i>b</i> + <i>f</i><sub><i>j</i></sub>(<i>N</i>)<i>h</i>) is 1.</p><p>The elementary proof uses divergence of reciprocal primes: infinitely many dyadic intervals have more than <i>K</i> + 1 primes. Choose the smallest as <i>q</i>; each polynomial can block at most one larger-prime residue, leaving an uncovered choice.</p></div>
+<p>The polynomials and their number are fixed independently of the input; evaluating them at <i>N</i> is allowed. The theorem does not cover growing or adaptively chosen banks, nonlinear combinations, other measurements, or additional computations. It supplies no failure at a prescribed size such as exactly 2048 bits. See <a href="perimeter_structure.md">the full proof and scope</a>.</p>
+</section>
+<section aria-labelledby="evidence"><h2 id="evidence">Proofs, finite checks, and reproducible figures</h2>
+<p>The general claims are written proofs in the <a href="area_structure.md">area</a>, <a href="perimeter_structure.md">perimeter</a>, and <a href="invariant_analysis.md">invariant</a> notes. The <a href="verify_forward.py">fixed verifier</a> and <a href="verification.json">exact report</a> use 276 supplied distinct odd-prime pairs through 97. These finite checks verify consistency at the fixtures; the written arguments establish the general results.</p>
+<p>The <a href="verification.md">verification record</a> states the hypotheses, external theorem dependencies, encoding assumptions, and scope. The coarse-area checks use the stronger rational budget ⌊√<i>N</i>⌋/2 and test the proved enclosure of the supplied smaller factor. No new Lean formalization, arbitrary-input factor solver, or large-key timing result is claimed.</p>
+<p>The <a href="make_forward_figures.py">figure source</a>, <a href="illustration_data.json">exact illustration data</a>, and <a href="FIGURES.md">figure guide</a> reproduce all three graphics. See <a href="requirements.txt">dependencies</a>, the <a href="publication_manifest.json">release manifest</a>, and the <a href="source.zip">complete source archive</a>.</p>
+<h3>Established inputs</h3>
+<ul class="sources">
+<li>J. Barkley Rosser and Lowell Schoenfeld, <a href="https://doi.org/10.1215/ijm/1255631807"><i>Approximate formulas for some functions of prime numbers</i></a>, Illinois Journal of Mathematics 6(1), 64–94 (1962). The area proof uses Corollary 1, equation (3.5).</li>
+<li>James Maynard, <a href="https://arxiv.org/abs/1311.4600"><i>Small gaps between primes</i></a>. Only a finite bound for infinitely many prime gaps is needed.</li>
+<li><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/DiophantineApproximation/Basic.html">Mathlib's existing Legendre theorem statements</a> record the rational-approximation criterion used for direct denominator recovery. They do not formalize this paper.</li>
+</ul></section>
+<section aria-labelledby="forward"><h2 id="forward">Paths forward</h2>
+<p>The sharper area target is a selected estimate within √<i>N</i>/2. The rational perimeter gives a separate target with absolute accuracy ¼ and a complete equivalence. A speed result must evaluate a true selected measurement from <i>N</i> with a uniform error guarantee, then count construction, rank queries, precision, online work, verification, and space.</p>
+<p>These results reduce the precision burden and prove exact failures of specified shortcuts. The selected-measurement evaluator remains the open step.</p>
+</section>
+<footer><p><strong>Dom the Developer</strong> · Selecting the Sawtooth · December 7, 2026</p><p><a href="paper.pdf">Six-page paper</a> · <a href="README.md">Research notes</a> · <a href="../measures/">Previous measurements paper</a></p></footer>
+</main></body></html>
