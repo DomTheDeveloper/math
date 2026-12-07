@@ -1,0 +1,168 @@
+{
+  "title": "Exact Folding at Cryptographic Bit Lengths",
+  "author": "Dom the Developer",
+  "date": "2026-12-07",
+  "claim_scope": "Uniform forward fold evaluation; efficient prime-pair inversion remains open.",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 57,
+      "sha256": "4be24b517edbddd24de055e1cd50dca5643f6ab043419bd5b7b3685ee7e48109"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3803,
+      "sha256": "6abcd79bc684553fa3014e779615f4af1495926ce2b0174dabd5a1633623d9ea"
+    },
+    {
+      "path": "build_publication_assets.py",
+      "bytes": 18993,
+      "sha256": "3364f925a9f1a1bccae2f85b48a8957117f8b0f5ac7c411325258db8807eb1ea"
+    },
+    {
+      "path": "code/README.md",
+      "bytes": 5026,
+      "sha256": "a039570f4eca5567ef61efb23d3f9590bb74ff24bbb3c8f7020c32be8f6da496"
+    },
+    {
+      "path": "code/benchmark_folds.py",
+      "bytes": 15768,
+      "sha256": "1554edfab3a9206d87577fe2e87612572b5e01c9df926fcefd8c66ef89ff59b5"
+    },
+    {
+      "path": "code/exact_tent.py",
+      "bytes": 3946,
+      "sha256": "6a60af6dc853b4ca4ff9b44dc64a084fceb0497aed4165f81b7812786a12f5a4"
+    },
+    {
+      "path": "code/test_exact_tent.py",
+      "bytes": 5775,
+      "sha256": "d52825ae41edd4f2d96ed56086eee21eb8270a3f03972e974cb4a7797296bd2b"
+    },
+    {
+      "path": "experiments/benchmark_table.tex",
+      "bytes": 783,
+      "sha256": "6a4721415ba6cef688df3cada96ceda360ee69220961776a34a475cb4376a2e3"
+    },
+    {
+      "path": "experiments/folds_2048.csv",
+      "bytes": 133444,
+      "sha256": "9a5cb625c6ad95218b610809afa3098ed40b0458310d351ddd66027c221d9be5"
+    },
+    {
+      "path": "experiments/folds_2048.json",
+      "bytes": 163866,
+      "sha256": "ff186d6f9fb4167a351bb08677d187acd1d019626f56b6ced16d55c5d97fe022"
+    },
+    {
+      "path": "experiments/folds_4096.csv",
+      "bytes": 228472,
+      "sha256": "6bfdbac4b0ff4ad98d8f91cd1f9f06e1c4f9b442f1e489508870bf8a63430fd8"
+    },
+    {
+      "path": "experiments/folds_4096.json",
+      "bytes": 240816,
+      "sha256": "0e7d57fba471d807106471ec0eb34862d7567c7e6088683b9e6b5dee60b06949"
+    },
+    {
+      "path": "experiments/folds_8192.csv",
+      "bytes": 437269,
+      "sha256": "001b395d3f304edf3ff78219c3b55281ffc82092e05034128f23b454b13232a9"
+    },
+    {
+      "path": "experiments/folds_8192.json",
+      "bytes": 421873,
+      "sha256": "b9b68ceda0f972cc7d674b4fdfbc36c4990ae4091b97433d99177d41c6e57fbd"
+    },
+    {
+      "path": "experiments/public_known_factor_2048.json",
+      "bytes": 1623,
+      "sha256": "ece824950f4a76ab1ab4d092d2114856970ed655fb3930cd8c75bcbbd48ccb41"
+    },
+    {
+      "path": "experiments/scaling.pdf",
+      "bytes": 21782,
+      "sha256": "284fea57c10b3b9e2fb291920f28c4a14dc68111fdf6913185d466eb4a5d735b"
+    },
+    {
+      "path": "experiments/scaling.png",
+      "bytes": 72967,
+      "sha256": "c7abf30b3ef20e4f3af58632818640f67adaa7a66a300bfa45c9295b7b6e46be"
+    },
+    {
+      "path": "experiments/scaling.svg",
+      "bytes": 43244,
+      "sha256": "92bf764d8955297e0a1cf47fcdb39c17b50f2b6e57296491df6052821a1d6a58"
+    },
+    {
+      "path": "experiments/summary.json",
+      "bytes": 4128,
+      "sha256": "11ddf3ce1a1e5d39f0301f9a112c5e6543c8ba84ca056d197948df6c0817c37f"
+    },
+    {
+      "path": "experiments/test_results.json",
+      "bytes": 315,
+      "sha256": "434c5725c52ecb31707b8144a8ce13239877cc7ebe816a3a064cdf951c140671"
+    },
+    {
+      "path": "figures/folding.pdf",
+      "bytes": 10945,
+      "sha256": "3c5b9b53de65279c16509aabf93241416919801517076e4a3dcabd01117f8ce9"
+    },
+    {
+      "path": "figures/folding.png",
+      "bytes": 104875,
+      "sha256": "c7fc8368ae4179aef50053785ea3c7f5a1ac58b57aad94d77409fcb00aceab42"
+    },
+    {
+      "path": "figures/folding.svg",
+      "bytes": 17518,
+      "sha256": "b38739d04770cb09bfad9492b6a4275bb630f0d6958deacab270cbcf9196cbf6"
+    },
+    {
+      "path": "index.html",
+      "bytes": 7757,
+      "sha256": "9c223167ec41eb0f181fffb84db913e73b49ca6201ad27d50244a5461d738bb1"
+    },
+    {
+      "path": "initial-2048/folding_calculations.py",
+      "bytes": 11114,
+      "sha256": "f725d6f158b65dddad228eb659f25edfee452f017ecd0cc60f6584b569985c60"
+    },
+    {
+      "path": "initial-2048/folding_results.json",
+      "bytes": 14987,
+      "sha256": "e20a98c74d2a83e251efdaa0c3484229052e94e39e46a581042a97bd65467437"
+    },
+    {
+      "path": "initial-2048/toy_sawtooth_results.csv",
+      "bytes": 503,
+      "sha256": "7684388e34df6cdd6c78bf5db38a8b952b0cfdba47eec8ee9342dcad346c0404"
+    },
+    {
+      "path": "package_source.py",
+      "bytes": 2005,
+      "sha256": "080689ae379f60cbfdf98364fcae77869bf515b2fe9320c14bdbe499ad1e5f56"
+    },
+    {
+      "path": "paper.pdf",
+      "bytes": 122010,
+      "sha256": "4bf096397b2392c27ec41d23c19ae965233d2c9dd3c30fc472ed9818a2669290"
+    },
+    {
+      "path": "paper.tex",
+      "bytes": 24145,
+      "sha256": "2b736252f7ad0c480862b193683e9d3aff5fda09e39e8612f6c56499e89b18bd"
+    },
+    {
+      "path": "render_figures.py",
+      "bytes": 1439,
+      "sha256": "a5059b68f149221a463b2c5345693e34b0bf76196444d6959c0cf9cc105bb8c2"
+    },
+    {
+      "path": "verification.md",
+      "bytes": 5997,
+      "sha256": "0a16da04ebe68a959f9eed9ce78ff523939dc90bfae6963b8cf39fc845870bd0"
+    }
+  ]
+}
