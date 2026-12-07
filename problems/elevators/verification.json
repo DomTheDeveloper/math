@@ -3,7 +3,7 @@
   "author": "Dom the Developer",
   "publication_date": "2026-12-06",
   "status": "passed",
-  "base_commit": "1cb332c7155152b8f2cb598849cc09e7ef726569",
+  "base_commit": "ebea1fe3dc4155848a105113c46f1b0766ba8392",
   "pdf": {
     "compiler": "Tectonic 0.17.0",
     "command": "tectonic --keep-logs --outdir <temporary output directory> paper.tex",
@@ -11,7 +11,7 @@
     "page_count": 10,
     "vector_tikz_diagrams": 7,
     "metadata_author": "Dom the Developer",
-    "visual_review": "All ten pages reviewed at initial publication. Revised pages 1, 5, 6, 9 and 10 re-inspected after this build; no layout defects. Page 5 includes a four-panel cabin-and-person storyboard and the counting proof.",
+    "visual_review": "All ten pages reviewed by the paper editor; root re-inspected revised pages 1, 2, 6, 7, 9 and 10 from the final build. No layout defects. Page 5 retains the cabin/person storyboard; page 7 adds timing bars and the floor-count graph.",
     "tex_warnings": 0,
     "overfull_or_underfull_boxes": 0,
     "unresolved_references": 0,
@@ -24,7 +24,7 @@
     "dependencies": [
       "bundled Std"
     ],
-    "theorem_declarations": 58,
+    "theorem_declarations": 78,
     "commands": [
       "lake build",
       "lake env lean Audit.lean"
@@ -40,28 +40,44 @@
     "custom_axioms": 0,
     "unproved_placeholders": 0,
     "native_decision_shortcuts": 0,
-    "axiom_free_numerical_examples": 7,
-    "audit": "lean/verification.txt"
+    "axiom_free_numerical_examples": 10,
+    "audit": "lean/verification.txt",
+    "source_sha256": "4d6ef3975bd31f30e7ec0779c52b2dac173c5ec50953fbb7d4fbba08f50547d6"
   },
   "exact_numerical_checks": {
     "command": "python3 code/verify.py",
     "status": "passed",
     "arithmetic": "Fraction for operational quantities; Decimal for illustrative clock calculations",
     "counts": {
-      "assertions": 2129504,
+      "all_runs_reach_cruise_cases": 112,
+      "arbitrary_finite_hold_witnesses": 7,
+      "assertions": 2247789,
+      "crossing_stop_bottom_cases": 12144,
+      "crossing_stop_budget_cases": 37536,
+      "crossing_stop_full_cases": 13248,
+      "crossing_stop_skip_cases": 12144,
+      "cruise_reaching_flight_cases": 88,
       "directional_schedules": 16800,
       "eligible_schedules": 25600,
       "endpoint_models": 800,
       "equal_spacing_cases": 12,
       "fifo_cases": 4040,
+      "fixed_floor_bottom_optimization_cases": 1056,
+      "flight_budget_cases": 182,
       "infeasible_endpoint_directions": 800,
       "interior_models": 8000,
+      "per_stop_holding_cases": 64,
+      "physical_boundary_aggregation_cases": 192,
       "rational_phase_samples": 280916,
+      "repeated_bounded_hold_witnesses": 28,
       "route_models": 8800,
       "skip_up_bottom_residual_cases": 20800,
       "skip_up_rational_phase_samples": 707794,
       "skip_up_route_models": 8000,
-      "tail_probability_checks": 220000
+      "some_runs_triangular_cases": 80,
+      "tail_probability_checks": 220000,
+      "total_holding_budget_cases": 96,
+      "triangular_flight_cases": 94
     },
     "results": "code/results.json",
     "combined_rational_phase_samples": 988710
@@ -69,16 +85,18 @@
   "web_page": {
     "static_html_parse": "passed",
     "duplicate_ids": 0,
-    "local_links_checked": 23,
+    "local_links_checked": 28,
     "local_link_targets": "passed",
     "fragment_targets": "passed",
     "browser_rendering": "Not run: no browser executable was available in the execution environment.",
-    "responsive_design": "Responsive CSS, scalable inline SVG and a horizontally scrollable precise storyboard; static source inspection only."
+    "responsive_design": "Responsive CSS, scalable inline SVG and horizontally scrollable precise storyboards/infographic; static source inspection only.",
+    "image_targets_checked": 2,
+    "svg_xml_parse": "passed"
   },
   "scope": {
-    "formalized": "Natural-number opening geometry, phase gaps, explicit route costs, residual and door-window arithmetic, minimax placement, FIFO batch arithmetic, unbounded-hold obstruction, and numerical examples. The extension derives skipped-observer stop counts from ordered routes, bounded dwell sums, sharpness and bottom/global comparisons.",
+    "formalized": "Natural-number opening geometry, phase gaps, explicit route costs, residual and door-window arithmetic, minimax placement, FIFO batch arithmetic, unbounded-hold obstruction, and numerical examples. The extension derives skipped-observer stop counts from ordered routes, bounded dwell sums, sharpness and bottom/global comparisons. Passing/stopping cost decomposition and monotonicity, total-floor formulas, fixed-building bottom-start maximum, boundary/holding budgets, arbitrary finite holds, and unbounded counts of bounded activations.",
     "model_assumptions": "A full-sweep service policy, physical correspondence to tick slots, usable capacity, controller fairness and FIFO enforcement as stated in the paper.",
-    "written_derivations": "Continuous suprema and probability distributions, integrals, multi-car phase optimization, physical proper time and the illustrative perception model.",
+    "written_derivations": "Continuous suprema and probability distributions, integrals, multi-car phase optimization, physical proper time and the illustrative perception model. Ideal triangular/trapezoidal motion and physical boundary allocation; component calibration is illustrative, not empirical certification.",
     "finite_checks": "Finite numerical validation is not a substitute for all-input proofs."
   },
   "source_hygiene": {
@@ -86,16 +104,16 @@
     "public_author": "Dom the Developer",
     "files": {
       "README.md": {
-        "bytes": 11335,
-        "sha256": "98aebbe2de5717a4d01a533ddbd0c579922fc316baab86ecbe0b58326a40a5f1"
+        "bytes": 17517,
+        "sha256": "e0d9b1e5bcbf755f295e94f7278dcd5318299a2283e61b559bd58910d69cf80c"
       },
       "code/results.json": {
-        "bytes": 8905,
-        "sha256": "3eb7673de093797c4862637cdfd82c7b1f49a9d6d57d7ede773e9f8981c94260"
+        "bytes": 14480,
+        "sha256": "a08b7f90a3b0d8fe1424610ee4462bef96ea55a0e4c775068885be8e75ab2f92"
       },
       "code/verify.py": {
-        "bytes": 25653,
-        "sha256": "a32a49924eea0b49cab7aef7e566e4cb63f0fe0933651ffc853b9c04925f2c27"
+        "bytes": 42909,
+        "sha256": "43b6cc4f4ba459ebd97045a37a0e217bbfad8082aa70f67140715c3979500fd9"
       },
       "figures/downward-wait.pdf": {
         "bytes": 199805,
@@ -113,25 +131,41 @@
         "bytes": 10092,
         "sha256": "4017f09fb094ac9a971a0acf2f312b4bde7398249a852f02847c4ca40155d00f"
       },
+      "figures/make_pass_stop_hold.py": {
+        "bytes": 9952,
+        "sha256": "8693b6929033e0308bf9b38c385737859008df744372107301895074dfe53a3d"
+      },
+      "figures/pass-stop-hold.pdf": {
+        "bytes": 204266,
+        "sha256": "18d68c03306c8c2eb1d694ab3e250a62a79ec3eb9331e1918756f12f06e1c4bb"
+      },
+      "figures/pass-stop-hold.png": {
+        "bytes": 633094,
+        "sha256": "7c7ef235069dac85c525f6db206292ce7197942152ff175eb5d546b2dbdc9603"
+      },
+      "figures/pass-stop-hold.svg": {
+        "bytes": 12177,
+        "sha256": "9cd2122afe3306c2a9574d5bdab90dc3cc356778014a3b2b324bfe95fa085e0e"
+      },
       "index.html": {
-        "bytes": 24426,
-        "sha256": "7de3ecde152c17deb4774393e38b29eec7bc01c2ce58ab8b202a99d132f5eb7e"
+        "bytes": 34466,
+        "sha256": "39722d266de6d43fdf15feab7bb8825b48d6f9f983a7a385d25b7f3c90470634"
       },
       "lean/.gitignore": {
         "bytes": 23,
         "sha256": "47f2e05258d3593cfc3e6ecc72029f5fe86698aa209bcf8afef9a1236b072dc3"
       },
       "lean/Audit.lean": {
-        "bytes": 2716,
-        "sha256": "2976a96fc93ff3ddd271dab6e8ee5bb4949d95755f3d8732726d72889dd00eb8"
+        "bytes": 3705,
+        "sha256": "ab9351a2668adcbe3063eca9611bc4fa79626920edc7ac4051d1dba8015bbfa0"
       },
       "lean/Elevator.lean": {
-        "bytes": 23068,
-        "sha256": "8179d48821e6bb0672e3f1aab1017f0f9257ef9130ff07ec28a5e07582c35a46"
+        "bytes": 31562,
+        "sha256": "4d6ef3975bd31f30e7ec0779c52b2dac173c5ec50953fbb7d4fbba08f50547d6"
       },
       "lean/README.md": {
-        "bytes": 9309,
-        "sha256": "dd72a724d9f731aa7ad83a6e4ca2e2eeb7d0dacbf038903df911822306a1c4f7"
+        "bytes": 14477,
+        "sha256": "0012a583357fd2ef5b2abb74a5c3e43b9c056cdc09cdafcba3b5fc4b82f98dbb"
       },
       "lean/lake-manifest.json": {
         "bytes": 122,
@@ -146,20 +180,20 @@
         "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
       },
       "lean/verification.txt": {
-        "bytes": 4883,
-        "sha256": "044cc221a3561d57e6a4e6484f7c8ed91d8375c49db5276b9ab3b675d1928609"
+        "bytes": 6408,
+        "sha256": "a5da1bfb999db517e6214df906233074a9e608a2b0ded5f0be79e6a93c8e331a"
       },
       "paper.pdf": {
-        "bytes": 126765,
-        "sha256": "d06813da33f29ab097416f4a34858be7f3067417d880ea4524a20aad8a861703"
+        "bytes": 135163,
+        "sha256": "8621004a7a11a185b54fbbbc9b388f255d4883456f0c931f4525012c52763164"
       },
       "paper.tex": {
-        "bytes": 36259,
-        "sha256": "73b5bfca11b8aac65ad011b3bac35f84e6444aa5a4fd2b7fc4fc0bf1ebf9e3b4"
+        "bytes": 37865,
+        "sha256": "6e3c6a611a9af152de153cafbd84016bce8969dabad329fdd41c7de96fe4f871"
       }
     }
   },
-  "revision": "Downward-call counting proof, conditional and global worst-case storyboards",
+  "revision": "Separate floor-passing, all-in stopping, boundary, and holding budgets; total-floor waiting bounds",
   "downward_call": {
     "observer": "Interior floor: N,M >= 1",
     "policy": "Full sweep with no upward dwell at the observer; usable capacity at the next downward opening.",
@@ -194,5 +228,62 @@
     "vector_pdf_pages": 1,
     "visual_review": "Standalone PNG and compact TikZ rendering inspected; diagrams show cabin boxes, waiting/boarding person, directions, and labeled times.",
     "generator_checks": "Independent route/timeline and stop-count assertions passed."
+  },
+  "timing_model": {
+    "cost_identity": "m*p+k*sigma+b+H = (m-k)*p+k*s+b+H; s=p+sigma, 0<=k<=m",
+    "full_stop_bound": "p+(2*F-3)*s+b+H, F>=2",
+    "interior_skipped_upward_stop_bound": "2*p+(2*F-4)*s+b+H, N,M>=1",
+    "bottom_departure_bound": "2*p+(N+2*M-2)*s+b+H, N,M>=1",
+    "fixed_floor_bottom_maximum": "2*p+(2*F-5)*s+b+H, F>=3, attained at N=1 and M=F-2 in the additive model",
+    "profile_seconds": {
+      "p": 3,
+      "sigma": 10,
+      "s": 13,
+      "b": 7
+    },
+    "full_stop_affine_bound_seconds": "26*F-29+H",
+    "six_floor_no_hold": {
+      "full_stop": 127,
+      "skip_observer_upward": 117,
+      "bottom_N2_M3_common_boundary": 91,
+      "maximum_bottom_interior": 104
+    },
+    "calibration": {
+      "status": "Synthetic illustrative scenario, not measured averages or certified upper limits",
+      "sources": [
+        "WMU Design Guidelines Division 14, 2021, PDF pp. 34-35",
+        "SRVUSD Elevator Maintenance RFB 642, 2014, PDF p. 22"
+      ],
+      "s_components": "6.1+1.5+3+2.1=12.7 seconds",
+      "extra_stop": "12.7-3=9.7 seconds",
+      "boundary": "2.1+(6.1-3)+1.5=6.7 seconds",
+      "limitation": "Compatible nonoverlapping endpoints and a constant-run motion-overhead approximation; common b may overbudget actual bottom departure."
+    },
+    "holding": {
+      "bounded_total": "Add Hmax if total extra holding H<=Hmax",
+      "per_visit": "If only k counted stops can hold and each cumulative extra hold<=eta, add k*eta",
+      "arbitrary_finite": "Every finite proposed bound is defeated by a permitted finite hold; supremum is infinite",
+      "permanent_nonservice": "Actual W=+infinity only on trajectories with no usable boarding time",
+      "activation_limit": "A per-activation bound alone is insufficient with unbounded activation count"
+    }
+  },
+  "timing_infographic": {
+    "files": [
+      "figures/pass-stop-hold.svg",
+      "figures/pass-stop-hold.png",
+      "figures/pass-stop-hold.pdf"
+    ],
+    "generator": "figures/make_pass_stop_hold.py",
+    "svg_size": [
+      1500,
+      1200
+    ],
+    "png_size": [
+      3000,
+      2400
+    ],
+    "vector_pdf_pages": 1,
+    "visual_review": "Root inspected the final infographic; labels, values, source qualification, and holding distinctions are legible.",
+    "generator_checks": "Exact illustrative arithmetic and boundary calibration assertions passed."
   }
 }

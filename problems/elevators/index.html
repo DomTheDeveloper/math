@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Time Series of Elevators: Waiting Bounds, Scheduling, and Time Dilation | Mathematics work</title>
-  <meta name="description" content="A 10-page mathematical account of elevator waiting: sharp sweep bounds, direction and capacity, residual-time series, worked examples, and physical and perceived time. Includes a checked discrete Lean core.">
+  <meta name="description" content="A 10-page mathematical account of elevator waiting: separate passing and stopping times, sharp bounds by floor count, door holding and infinite waits, diagrams, examples, and checked Lean proofs.">
   <meta name="author" content="Dom the Developer">
   <link rel="canonical" href="https://domthedeveloper.com/math/problems/elevators/">
   <style>
@@ -75,7 +75,7 @@
         <a href="verification.json">Verification record</a>
       </nav>
       <nav class="section-nav" aria-label="On this page">
-        <a href="#model">The model</a><a href="#bounds">Waiting bounds</a><a href="#downward-wait">Down-call proof</a><a href="#example">Examples</a><a href="#clocks">Three kinds of time</a><a href="#proofs">Proof scope</a>
+        <a href="#model">The model</a><a href="#bounds">Waiting bounds</a><a href="#downward-wait">Down-call proof</a><a href="#example">Examples</a><a href="#timing-model">Passing, stopping, holding</a><a href="#clocks">Three kinds of time</a><a href="#proofs">Proof scope</a>
       </nav>
     </header>
 
@@ -199,6 +199,56 @@
       <p>The two event gaps are 48 and 32 seconds. A uniformly phased arrival therefore has mean event wait (48<sup>2</sup> + 32<sup>2</sup>)/(2 × 80) = <strong>20.8 seconds</strong> when either direction is accepted. This is a mean, not a worst-case guarantee.</p>
     </section>
 
+    <section id="timing-model">
+      <h2>Different times for passing, stopping, and holding</h2>
+      <p>A moving car can pass a floor much faster than it can brake, open its doors, serve passengers, close its doors, and accelerate again. Let <i>p</i> be the base crossing time, <i>σ</i> the extra loss charged to a stop, and <strong><i>s</i> = <i>p</i> + <i>σ</i></strong> the all-in crossing-plus-stop time. Unlike the earlier open-window duration <i>δ</i>, <i>σ</i> can include motion and door transitions.</p>
+      <p>For <i>m</i> crossings and <i>k</i> counted intermediate stops, use a one-time boundary allowance <i>b</i> for initial unboardable closing/release and remaining start, final braking, and final opening costs. Let <i>H</i> be total <em>extra</em> holding before boarding. With nonoverlapping component budgets,</p>
+      <div class="result"><p class="equation"><i>W</i> ≤ <i>mp</i> + <i>kσ</i> + <i>b</i> + <i>H</i> = (<i>m</i> − <i>k</i>)<i>p</i> + <i>ks</i> + <i>b</i> + <i>H</i>.</p></div>
+      <p>The <i>p</i> inside <i>s</i> already pays for a crossing. Adding <i>mp</i> + <i>ks</i> would count those crossings twice. The <i>m</i> − <i>k</i> terms are crossings without a charged intermediate-stop penalty; they include final arrival, whose remaining costs belong in <i>b</i>.</p>
+      <figure>
+        <div class="storyboard-scroll" tabindex="0" aria-label="Passing and stopping costs, bounds by floor count, and holding cases; scroll horizontally on a narrow screen">
+          <img src="figures/pass-stop-hold.svg" width="1500" height="1200" alt="A three-second passing bar and a thirteen-second floor-plus-stop bar, made of three seconds crossing plus ten seconds stop loss. A seven-second boundary allowance is added once. The full-sweep bound is 26F minus 29 plus total holding H seconds. A graph compares no extra hold with sixty seconds of holding. Bounded holding gives a finite bound; arbitrary finite holds give no uniform finite maximum; permanent nonservice gives an infinite wait.">
+        </div>
+        <figcaption>Illustrative component budgets, not measured average performance or certified limits. <a href="figures/pass-stop-hold.svg">Full-size SVG</a> · <a href="figures/pass-stop-hold.pdf">Vector PDF</a> · <a href="figures/pass-stop-hold.png">PNG</a>.</figcaption>
+      </figure>
+
+      <h3>The worst case for a building with F floors</h3>
+      <p>Count every floor, including yours: <i>F</i> = <i>N</i> + <i>M</i> + 1. Just missing your downward boarding window leaves a complete sweep of <strong>2<i>F</i> − 2 crossings</strong>. There are <strong>2<i>F</i> − 3 intermediate stops</strong>: every arrival except final arrival at your floor can delay you with a complete stop. The final opening ends the wait.</p>
+      <div class="result">
+        <p class="equation"><i>W</i><sub>full</sub>(<i>F</i>) ≤ <i>p</i> + (2<i>F</i> − 3)<i>s</i> + <i>b</i> + <i>H</i>, &nbsp; <i>F</i> ≥ 2.</p>
+        <p class="equation"><i>W</i><sub>skip</sub>(<i>F</i>) ≤ 2<i>p</i> + (2<i>F</i> − 4)<i>s</i> + <i>b</i> + <i>H</i>, &nbsp; <i>N</i>, <i>M</i> ≥ 1.</p>
+      </div>
+      <p><strong>Proof.</strong> Substitute the crossing and stop counts into the route-cost identity. Every later starting phase leaves a suffix of this route with nonnegative costs, so it cannot have a larger remaining route budget. Assigning every permitted component its maximum attains the budget in the additive model. Skipping your floor upward removes one stop penalty and saves <i>σ</i> = <i>s</i> − <i>p</i>. The full-stop expression also applies at an endpoint for its feasible direction; the skipped-stop expression needs an interior floor.</p>
+      <p>For bottom departure with your upward stop skipped, <i>B</i> ≤ 2<i>p</i> + (<i>N</i> + 2<i>M</i> − 2)<i>s</i> + <i>b</i> + <i>H</i>. Among interior positions in a fixed <i>F</i>-floor building, this is largest at <i>N</i> = 1, <i>M</i> = <i>F</i> − 2, giving 2<i>p</i> + (2<i>F</i> − 5)<i>s</i> + <i>b</i> + <i>H</i>. Any residual initial bottom service must also be included. A common <i>b</i> can be conservative after actual bottom departure.</p>
+
+      <h3>A representative timing example</h3>
+      <p>Western Michigan University’s traction-elevator guidelines give a 6.1-second brake-to-brake trip for a 10-foot floor at 200 feet per minute. At that speed the cruise contribution for one floor is 3 seconds. The same document gives 1.5-second opening and 2.1-second closing for a 36-inch center-opening door.<sup><a href="#ref-wmu">[5]</a></sup> A separate school-district maintenance specification lists a 3-second short door-open dwell.<sup><a href="#ref-srvusd">[6]</a></sup></p>
+      <p>Combining these components as an explicit example gives <i>s</i> = 6.1 + 1.5 + 3 + 2.1 = 12.7 seconds and <i>σ</i> = 9.7 seconds. A compatible boundary example is 2.1 + (6.1 − 3) + 1.5 = 6.7 seconds: initial closing, one remaining motion overhead, and final opening. We round to <strong><i>p</i> = 3, <i>σ</i> = 10, <i>s</i> = 13, <i>b</i> = 7 seconds</strong>. These are synthetic scenario inputs informed by specifications from different sources, not a measured average for a particular elevator. Reusing the 3.1-second motion overhead is a constant-run approximation; additional start delays and different measurement endpoints require recalibration.</p>
+      <p class="equation"><i>W</i><sub>full</sub> ≤ 26<i>F</i> − 29 + <i>H</i> seconds.</p>
+      <table>
+        <caption>Illustrative no-extra-hold bounds; space is available at the next eligible opening</caption>
+        <thead><tr><th scope="col">Total floors F</th><th scope="col">Full-stop sweep</th><th scope="col">Skip your upward stop</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">2</th><td>23 s</td><td>No interior floor</td></tr>
+          <tr><th scope="row">3</th><td>49 s</td><td>39 s</td></tr>
+          <tr><th scope="row">6</th><td>127 s (2 min 7 s)</td><td>117 s</td></tr>
+          <tr><th scope="row">10</th><td>231 s (3 min 51 s)</td><td>221 s</td></tr>
+          <tr><th scope="row">20</th><td>491 s (8 min 11 s)</td><td>481 s</td></tr>
+        </tbody>
+      </table>
+      <p>For <i>N</i> = 2, <i>M</i> = 3, bottom departure gives 2 × 3 + 6 × 13 + 7 = <strong>91 seconds</strong> with the common boundary allowance. The largest interior bottom-start budget for six floors is <strong>104 seconds</strong>, at <i>N</i> = 1, <i>M</i> = 4. These values use the new stopping-loss model; the earlier 54/70/75-second illustrations use the separate, simpler pure-dwell inputs.</p>
+
+      <h3>Door holding: finite bounds, unbounded waits, and infinity</h3>
+      <p>If total extra holding satisfies <i>H</i> ≤ <i>H</i><sub>max</sub>, add that budget once. For six floors, a 60-second total allowance changes 127 seconds to <strong>187 seconds</strong>. If holding occurs only at the <i>k</i> counted stops and its <em>cumulative</em> extra duration at each visit is at most <i>η</i>, then <i>H</i> ≤ <i>kη</i>. Nine visits with a 30-second allowance each give 127 + 9 × 30 = <strong>397 seconds</strong>. A limit on each button activation is insufficient if an unbounded number of activations is allowed.</p>
+      <p><strong>Arbitrarily long finite holds mean no finite universal maximum.</strong> Given any proposed bound <i>Q</i>, an allowed hold elsewhere lasting <i>Q</i> + 1 seconds defeats it. Each individual wait can still end, while the supremum over allowed waits is infinite.</p>
+      <p><strong>An actually infinite wait requires a trajectory that never provides usable boarding.</strong> Define <i>W</i> as the first usable boarding time after the call, and set <i>W</i> = +∞ if there is none. An elevator held elsewhere forever is one example if the model permits it. This does not assert that a particular real controller permits indefinite holding. Holding after you can already board does not increase your waiting time. A real finite guarantee needs actual upper timing limits, eventual service, and usable capacity.</p>
+      <details>
+        <summary>A physical interpretation of the stop penalty</summary>
+        <p>For an ideal car starting and ending at rest with acceleration magnitude <i>a</i> and speed cap <i>v</i>, a run of distance <i>x</i> takes 2√(<i>x</i>/<i>a</i>) when <i>x</i> ≤ <i>v</i>²/<i>a</i>, and <i>x</i>/<i>v</i> + <i>v</i>/<i>a</i> otherwise. In either case it is at most <i>x</i>/<i>v</i> + <i>v</i>/<i>a</i>, because (<i>x</i>/<i>v</i> + <i>v</i>/<i>a</i>)² − 4<i>x</i>/<i>a</i> = (<i>x</i>/<i>v</i> − <i>v</i>/<i>a</i>)² ≥ 0.</p>
+        <p>With floor height <i>ℓ</i>, <i>k</i> intermediate stops create <i>k</i> + 1 motion runs. Taking <i>p</i> = <i>ℓ</i>/<i>v</i>, <i>σ</i> = <i>v</i>/<i>a</i> + <i>D</i>, and <i>b</i> = <i>v</i>/<i>a</i> + <i>o</i> + <i>c</i><sub>0</sub> recovers the ledger: <i>D</i> is a full intermediate stationary service cycle, <i>o</i> final opening, and <i>c</i><sub>0</sub> any initial unboardable closing/release. This idealized inequality does not model jerk limits or certify real equipment. It is a written physical derivation and numerical check, not a Lean theorem.</p>
+      </details>
+    </section>
+
     <section id="clocks">
       <h2>Three kinds of time</h2>
       <p><strong>Operational time</strong> is the elapsed time on the floor clock. Travel, doors, dispatching, and queues determine it. The paper’s waiting bounds concern this quantity.</p>
@@ -210,7 +260,7 @@
 
     <section id="proofs">
       <h2>What the formal proof establishes</h2>
-      <p>The Lean development compiles 58 theorems with Lean 4.19.0 and checks the discrete core using natural-number time ticks: the triangular floor sequence, exact observer-event phases, route counts, cycle arithmetic, and the stated bounds within the encoded model. The accompanying verification script checks numerical examples and the publication’s reproducibility record.</p>
+      <p>The Lean development compiles 78 theorems with Lean 4.19.0 and checks the discrete core using natural-number time ticks: triangular floor sequences, exact observer-event phases, route counts, cycle arithmetic, separate pass/stop budgets, fixed-floor-count bounds, and holding obstructions. Ten numerical example declarations are axiom-free. The accompanying checker passes 2,247,789 assertions; finite checks do not replace general proofs.</p>
       <p>The calculus of continuous residual-time averages, physical relativity, and the perceived-time illustration are explained in the paper; they are not claimed as formalized Lean results. Read the <a href="README.md">build and proof guide</a> for the theorem inventory and exact scope.</p>
     </section>
 
@@ -221,6 +271,8 @@
         <li id="ref-traffic">L. Al-Sharif, H. M. Aldahiyat, and L. M. Alkurdi. “The use of Monte Carlo simulation in evaluating the elevator round trip time under up-peak traffic conditions and conventional group control.” <cite>Building Services Engineering Research &amp; Technology</cite> 33(3), 319–338 (2012). <a href="https://doi.org/10.1177/0143624411414837">doi:10.1177/0143624411414837</a>.</li>
         <li id="ref-renewal">R. G. Gallager. <cite>Discrete Stochastic Processes</cite>, MIT 6.262 course notes, Spring 2011, chapter 4, §4.4. <a href="https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/pages/course-notes/">MIT OpenCourseWare</a>.</li>
         <li id="ref-clocks">C. W. Chou, D. B. Hume, T. Rosenband, and D. J. Wineland. “Optical Clocks and Relativity.” <cite>Science</cite> 329(5999), 1630–1633 (2010). <a href="https://doi.org/10.1126/science.1192720">doi:10.1126/science.1192720</a>; <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?lang=en&amp;pub_id=905055">NIST paper</a>.</li>
+        <li id="ref-wmu">Western Michigan University. <cite>Design Guidelines, Division 14: Conveying Equipment</cite>, March 2021, traction elevators, §§3.2–3.4, PDF pp. 34–35. <a href="https://files.wmich.edu/s3fs-public/attachments/u238/2021/WMU%20Guidelines_14%200000_Div%2014%20Comprehensive__2021%2003.pdf">Institutional specification</a>.</li>
+        <li id="ref-srvusd">San Ramon Valley Unified School District. <cite>Elevator Maintenance, RFB 642</cite>, 2014, performance criteria, PDF p. 22. <a href="https://www.srvusd.net/documents/Departments/Business-Services/Purchasing/Prior-Bids-Posting/ELEVATOR-MAINTENANCE-BID-642final.pdf.pdf">Maintenance specification</a>.</li>
       </ol>
     </section>
   </main>

@@ -15,7 +15,7 @@ lake build
 lake env lean Audit.lean
 ```
 
-`lake build` checks all 58 theorems in `Elevator.lean`. The second command
+`lake build` checks all 78 theorems in `Elevator.lean`. The second command
 prints the logical axiom dependencies of every theorem. The observed output,
 compiler version, and source SHA-256 are recorded in `verification.txt`.
 
@@ -153,10 +153,120 @@ New theorem groups are `down_bottom_stop_spec`,
 The terminal cases `N=0` or `M=0` are excluded from this interior route
 model rather than being forced through its formulas.
 
+## Passing time, all-in stop time, and holding
+
+The cost-ledger extension separates these quantities:
+
+| Symbol | Meaning |
+| --- | --- |
+| `p` | Calibrated budget for one floor crossing without an extra stop penalty. |
+| `d` | Nonnegative **extra** stop penalty. |
+| `s = p+d` | All-in budget for a crossing with a stop. |
+| `b` | Allowance for unallocated initial/final boundary costs. |
+| `H` | Total additional holding allowance along the route. |
+
+This `d` is not automatically the usable open-door duration from the earlier
+window model. It may include braking, acceleration, and door-cycle costs.
+Start acceleration and final door opening must either already be allocated
+into calibrated `p` and `s` or be covered by `b`. The proofs verify a
+nonnegative integer cost ledger; they do not calibrate physical equipment.
+The symbol `roundTrip` is reused in the full-stop algebra, without asserting
+that this extra stop penalty is a physical open-door window.
+
+For `m` total crossings and `k <= m` counted stops, the proved identity is
+
+```text
+m*p + k*d = (m-k)*p + k*s, where s=p+d.
+```
+
+`routeCostAllIn m k p s` is the expression on the right. Passing time is
+charged once on a stopped crossing, not once in `m*p` and a second time as
+part of `k*s`. A finite-list theorem derives the bound from individual
+travel costs at most `p` and individual extra-stop costs at most `d`.
+With `s >= p`, increasing the permitted stop count cannot reduce the bound.
+
+The downward-pass route formulas become
+
+```text
+Bottom departure: B = 2*p + (N+2*M-2)*s
+Missed DOWN departure, skip upward pass: G = 2*p + (2*(N+M)-2)*s
+Complete-stop ledger: Gfull = p + (2*L-1)*s, where L=N+M.
+```
+
+Since the total number of floors is `F=L+1`, the certified total-floor
+formulas are
+
+```text
+Skip the observer on the upward pass: 2*p + (2*F-4)*s  (interior, F >= 3)
+Complete-stop model:                 p + (2*F-3)*s    (F >= 2).
+```
+
+The proof retains the interior assumptions `N>0` and `M>0` for the skipped
+upward-pass route. The complete-stop formula includes the two-floor case.
+With `p=2`, `d=8`, `s=10`, six total floors give `Gfull=92`, `G=84`;
+the bottom-departure example `N=2,M=3` gives `B=64`. Two floors give
+`Gfull=p+s=12`. These are kernel-checked integer examples before any
+additional `b` or `H` allowance is added.
+
+If the base ledger is at most `W`, actual boundary overhead is at most
+`b`, and actual extra holding is at most `H`, then the total is at most
+`W+b+H`. For a finite list of holds each at most `h`, its visible total
+budget is `number_of_holds*h`; both the count and the per-hold bound matter.
+
+There is **no finite uniform bound when arbitrary finite holding is
+allowed**: for any proposed bound `B`, the finite hold `B+1` already makes
+`base+(B+1)>B`. `no_uniform_bound_for_holds` proves the corresponding
+quantified impossibility. These natural-number theorems do not represent
+an actually infinite hold or a never-serviced call as a `Nat`. If the
+physical model permits nonservice, its infinite-wait interpretation belongs
+to an extended waiting-time model outside this finite-cost formalization.
+
+Added theorem names are `pass_stop_decomposition`,
+`stop_time_at_least_pass`, `stop_time_extra_exists`,
+`all_in_stop_count_mono`, `pass_stop_budget_bound`, `down_bottom_all_in`,
+`down_global_all_in`, `full_stop_all_in`, `down_global_total_floors`,
+`full_stop_total_floors`, `wait_with_boundary_and_hold_budget`,
+`wait_with_finite_holds`, `arbitrary_finite_hold_exceeds`,
+`no_uniform_bound_for_holds`, `example_pass_and_stop_times`, and
+`example_endpoint_two_floors`.
+
+### Additional profile and holding-count checks
+
+`example_illustrative_boundary_profile` checks the illustrative budgets
+`p=3`, `d=10`, `s=13`, `b=7`: six-floor full-stop total `127`, six-floor
+skipped-upward-pass total `117`, the `N=2,M=3` bottom-departure total `91`,
+and the two-floor full-stop total `23`. The boundary allowance `7` and
+other profile values are **assumed illustrative budgets, not empirically
+established maxima**. This common boundary allowance includes any initial
+unboardable closing/release and unallocated startup, final braking, and
+opening. It can overestimate boundary costs for a car already departed
+from the bottom; additive-model sharpness is not physical sharpness.
+The earlier numerical profiles remain regression checks for the algebra.
+
+`positive_fixed_hold_count_exceeds` proves that a fixed positive maximum
+for an individual hold cannot yield a uniform total bound when the number
+of holds is unbounded: for every proposed integer-tick bound `B`, the
+finite list of `B+1` holds, each of duration `eta > 0`, has total duration
+strictly greater than `B`. This complements the theorem about a single
+arbitrarily long hold; neither statement encodes actual infinity as a
+natural number.
+
+For fixed total floor count `F >= 3`,
+`bottom_start_total_floors_max` and
+`bottom_start_total_floors_max_sharp` also prove
+
+```text
+B <= 2*p + (2*F-5)*s,
+```
+
+with equality for the interior observer one floor above the bottom:
+`N=1`, `M=F-2`. This is an attained maximum; uniqueness is not asserted.
+A common boundary or holding allowance can be added to both sides.
+
 ## Verification status
 
-All 58 theorem declarations compile. No `sorry`, `admit`, `native_decide`,
+All 78 theorem declarations compile. No `sorry`, `admit`, `native_decide`,
 or custom `axiom` declaration is used. The complete axiom audit reports only
 Lean's standard `propext` and `Quot.sound` axioms; some statements, including
-all seven numerical examples, use no axioms at all. This is not a claim that
+all ten numerical examples, use no axioms at all. This is not a claim that
 the whole project is axiom-free.

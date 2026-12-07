@@ -70,15 +70,35 @@ $ lake env lean Audit.lean
 'Elevator.down_skipped_pass_saves_one_dwell' depends on axioms: [propext, Quot.sound]
 'Elevator.example_downward_pass_route' does not depend on any axioms
 'Elevator.example_downward_smallest_interior' does not depend on any axioms
+'Elevator.pass_stop_decomposition' depends on axioms: [propext, Quot.sound]
+'Elevator.stop_time_at_least_pass' depends on axioms: [propext, Quot.sound]
+'Elevator.stop_time_extra_exists' depends on axioms: [propext, Quot.sound]
+'Elevator.all_in_stop_count_mono' depends on axioms: [propext, Quot.sound]
+'Elevator.pass_stop_budget_bound' depends on axioms: [propext, Quot.sound]
+'Elevator.down_bottom_all_in' depends on axioms: [propext, Quot.sound]
+'Elevator.down_global_all_in' depends on axioms: [propext, Quot.sound]
+'Elevator.full_stop_all_in' depends on axioms: [propext, Quot.sound]
+'Elevator.down_global_total_floors' depends on axioms: [propext, Quot.sound]
+'Elevator.full_stop_total_floors' depends on axioms: [propext, Quot.sound]
+'Elevator.wait_with_boundary_and_hold_budget' does not depend on any axioms
+'Elevator.wait_with_finite_holds' depends on axioms: [propext, Quot.sound]
+'Elevator.arbitrary_finite_hold_exceeds' depends on axioms: [propext, Quot.sound]
+'Elevator.no_uniform_bound_for_holds' depends on axioms: [propext, Quot.sound]
+'Elevator.example_pass_and_stop_times' does not depend on any axioms
+'Elevator.example_endpoint_two_floors' does not depend on any axioms
+'Elevator.positive_fixed_hold_count_exceeds' depends on axioms: [propext, Quot.sound]
+'Elevator.bottom_start_total_floors_max' depends on axioms: [propext, Quot.sound]
+'Elevator.bottom_start_total_floors_max_sharp' depends on axioms: [propext, Quot.sound]
+'Elevator.example_illustrative_boundary_profile' does not depend on any axioms
 Exit status: 0
 
-Theorem declarations: 58
+Theorem declarations: 78
 
 Forbidden proof placeholders/custom-axiom declarations: none
 
-SHA-256 Elevator.lean: 8179d48821e6bb0672e3f1aab1017f0f9257ef9130ff07ec28a5e07582c35a46
+SHA-256 Elevator.lean: 4d6ef3975bd31f30e7ec0779c52b2dac173c5ec50953fbb7d4fbba08f50547d6
 
-SHA-256 Audit.lean: 2976a96fc93ff3ddd271dab6e8ee5bb4949d95755f3d8732726d72889dd00eb8
+SHA-256 Audit.lean: ab9351a2668adcbe3063eca9611bc4fa79626920edc7ac4051d1dba8015bbfa0
 
 SHA-256 lean-toolchain: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
 
