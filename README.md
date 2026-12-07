@@ -117,6 +117,8 @@ by Dom the Developer
 
 ## RSA and integer factorization
 
+- [Locating the Sawtooth: Universal Selectors from N](problems/rsa/papers/universal-selectors/) · [IEEE PDF](problems/rsa/papers/universal-selectors/paper.pdf) · [TeX](problems/rsa/papers/universal-selectors/paper.tex) · [Full report and proofs](problems/rsa/papers/universal-selectors/REPORT.md) — Exact all-integer selectors by a smooth global minimum, finite prefix integrals, and triangular area; certified small-input experiments and an explicit exponential evaluation bound. New analytic results are paper-level, with efficient general classical evaluation still open.
+
 - [Locating the Sawtooth: Coordinates and Rotations](problems/rsa/papers/locating-sawtooth/) · [IEEE PDF](problems/rsa/papers/locating-sawtooth/paper.pdf) · [LaTeX](problems/rsa/papers/locating-sawtooth/paper.tex) · [39-theorem Lean companion](problems/rsa/lean/projects/locating-sawtooth/) — Exact feature coordinates at 0° and 90°, conditional recovery from the selected cavity or peak, and complete toy crossing data. The efficient general N-only selector remains open.
 
 - [From Repeated Addition to the Factor Sum](problems/rsa/factor-sum/) · [PDF](problems/rsa/factor-sum/paper.pdf) · [LaTeX](problems/rsa/factor-sum/paper.tex) · [Lean](problems/rsa/factor-sum/lean/) — Repeated-addition identities, the factor sum and gap, and exact non-coprime counting; complete elementary proofs with explicit counting costs.
@@ -217,3 +219,4 @@ by Dom the Developer
 
 
 - [Residue Crossings and the Factor Sum](problems/rsa/papers/residue-crossings/) · [Formal companion](problems/rsa/lean/projects/residue-crossings/) — 60 theorems and 70 audited declarations covering characters, CRT, two-squares criteria, and fixed-residue ambiguity.
+

@@ -1,0 +1,18 @@
+{
+  "title": "Locating the Sawtooth: Universal Selectors from N",
+  "author": "Dom the Developer",
+  "manuscript_date": "2026-12-06",
+  "pdf_pages": 5,
+  "compiler": "Tectonic",
+  "compilation_exit_code": 0,
+  "overfull_boxes": 0,
+  "undefined_references": 0,
+  "visual_review": "All five pages reviewed in a contact sheet; mathematical layout and figure pages inspected at larger scale.",
+  "new_analytic_results_lean_formalized": false,
+  "proof_review_files": [
+    "final-review.md",
+    "cost-final-review.md"
+  ],
+  "tex_sha256": "45e80839fa578073a1b5b07d4500b5d90869db743bafb41e2f249dc057a136ab",
+  "pdf_sha256": "a33dbed9de12ce0bc58d69348e0de46dd707456f4c13316f63cfbeefe226e5dd"
+}

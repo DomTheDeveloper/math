@@ -1,0 +1,239 @@
+{
+  "title": "Locating the Sawtooth: Universal Selectors from N",
+  "author": "Dom the Developer",
+  "manuscript_date": "2026-12-06",
+  "public_url": "https://domthedeveloper.com/math/problems/rsa/papers/universal-selectors/",
+  "path_base": "repository root",
+  "scope": "New analytic results have paper-level proofs; a polynomial-time classical evaluator is not established. The numerical implementation is restricted to small examples.",
+  "manifest_scope": "Publication files only; excludes this manifest and repository catalog files.",
+  "files": [
+    {
+      "path": "problems/rsa/papers/universal-selectors/IEEEtran.cls",
+      "bytes": 281957,
+      "sha256": "da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7",
+      "git_sha": "8d2b1c6478f81e0e2f65cb62debabbf236fb0304"
+    },
+    {
+      "path": "problems/rsa/papers/universal-selectors/README.md",
+      "bytes": 7817,
+      "sha256": "2de9b77768bad81a01cffea85940e5adada2a18710700aa55e5dfd0a567209f0",
+      "git_sha": "5676553c6e6031501fb51caca88d5e32a10b9082"
+    },
+    {
+      "path": "problems/rsa/papers/universal-selectors/REPORT.md",
+      "bytes": 51737,
+      "sha256": "b145df5c9d32f6af79dbb8827196430a1124fb898f1c87b4f6f29bfb33f018dc",
+      "git_sha": "79e28a8ce41dc6925a7872f19390a311b468e691"
+    },
+    {
+      "path": "problems/rsa/papers/universal-selectors/figures/certified-evaluation-cost.pdf",
+      "bytes": 25348,
+      "sha256": "9f7740559c6586eb4853d0f7c65237db88dd603eb189ac985bb61201237affc2",
+      "git_sha": "1bd8a760128e8d9e4e33012180007c14b13cc247"
+    },
+    {
+      "path": "problems/rsa/papers/universal-selectors/figures/certified-evaluation-cost.png",
+      "bytes": 122644,
+      "sha256": "ec820c18c7e1d4dfd4955c3218e8f2bba1d66abef80fd9bbc404c51f993d9521",
+      "git_sha": "3a036ac60b71b228b4e59a501e699d7e99964a07"
+    },
+    {
+      "path": "problems/rsa/papers/universal-selectors/figures/certified-evaluation-cost.svg",
+      "bytes": 70293,
+      "sha256": "a3d2a16f7363a1c08be63a3abadb452740ed74ce214648f9c74455c84edb69f1",
+      "git_sha": "f0092d26a0ba0b6bf005187ef63461c5a6219058"
+    },
+    {
+      "path": "problems/rsa/papers/universal-selectors/figures/universal-divisor-map.pdf",
+      "bytes": 35859,
+      "sha256": "9614085ca03dc5d83d9e85786dea2198b5df4f9ca385fe1b228e4ebb6fed6c37",
+      "git_sha": "3785b4ed331f0b0b75b81b04671a2378d9ebb4a4"
+    },
+    {
+      "path": "problems/rsa/papers/universal-selectors/figures/universal-divisor-map.png",
+      "bytes": 197814,
+      "sha256": "c8f7cb0cc14453ca2b21fffdc66ebe6a4b0ff08f9e50e73a678e4add4ee51326",
+      "git_sha": "1453ed75d4535f9db918b05f63b97108bf9d0ff4"
+    },
+    {
+      "path": "problems/rsa/papers/universal-selectors/figures/universal-divisor-map.svg",
+      "bytes": 113075,
+      "sha256": "fb029f4157e38790ba4efa3d8178dec1fdea74ea568020725d1a7952c287f3d0",
+      "git_sha": "8a9f9d56e4f47f11d37754806f9772a464baceec"
+    },
+    {
+      "path": "problems/rsa/papers/universal-selectors/index.html",
+      "bytes": 16779,
+      "sha256": "e79612923f7ec7ade6ea96521c088aa57f7fc71909f761a900895e778d96f89c",
+      "git_sha": "4db70fe03fb4c80c0eed7e66b9c76fe41f876991"
+    },
+    {
+      "path": "problems/rsa/papers/universal-selectors/paper.pdf",
+      "bytes": 137847,
+      "sha256": "a33dbed9de12ce0bc58d69348e0de46dd707456f4c13316f63cfbeefe226e5dd",
+      "git_sha": "c9a0361d9db05d6253403eda92462281c761c04a"
+    },
+    {
+      "path": "problems/rsa/papers/universal-selectors/paper.tex",
+      "bytes": 26184,
+      "sha256": "45e80839fa578073a1b5b07d4500b5d90869db743bafb41e2f249dc057a136ab",
+      "git_sha": "51efa174f1b416a483401bddd465e0a048472482"
+    },
+    {
+      "path": "problems/rsa/papers/universal-selectors/research.zip",
+      "bytes": 668425,
+      "sha256": "48ebf3e0dfe8dfe55d9bce3f5a2ab091da6f582db2779331453ee3c03e136aae",
+      "git_sha": "90aecc7db4e19f646f2719e1dac460710787da01"
+    },
+    {
+      "path": "problems/rsa/code/universal-selectors/README.md",
+      "bytes": 1917,
+      "sha256": "dbeffb555b6356a2182d83b049b0930ddccad2db5bb395a5d2f0ac5306167d76",
+      "git_sha": "649115b961bedbf42535180cfe607899dabcf4cb"
+    },
+    {
+      "path": "problems/rsa/code/universal-selectors/build_report.py",
+      "bytes": 15865,
+      "sha256": "791085e246f8c019d50dadfc883794c898a1c1e5fefaff0dcbd8316241cd3ee5",
+      "git_sha": "490ead12fb7184d9ad49e54a3f83b116610d5289"
+    },
+    {
+      "path": "problems/rsa/code/universal-selectors/certified_toy_integrals.py",
+      "bytes": 4682,
+      "sha256": "20927a0d6c5c693a37eb0052f65052bd97981f31f19ec94c32a41813e6577946",
+      "git_sha": "fce05817277d3f7d425913bcf72b10e89dbc1e33"
+    },
+    {
+      "path": "problems/rsa/code/universal-selectors/index.html",
+      "bytes": 5152,
+      "sha256": "4118a73a5568493a62e514c1a0515a4c6ed7629d2b0f56817bf220918ef9c85a",
+      "git_sha": "88493207568609402a7d9dad38bb5bade48cc000"
+    },
+    {
+      "path": "problems/rsa/code/universal-selectors/make_figures.py",
+      "bytes": 4407,
+      "sha256": "ddce801197d2bb317ef2b4e4959756f623d4dcd6f05de9d4d3865c0b74962a0e",
+      "git_sha": "61c04b53e74ef568dc0bea014576c91be692a425"
+    },
+    {
+      "path": "problems/rsa/code/universal-selectors/requirements.txt",
+      "bytes": 66,
+      "sha256": "aad5a38edbe8a3406126dd60f8b1447d4981545e4c2f983e16af1aa07ba7f755",
+      "git_sha": "95bc6b908a166f5586fbb77f87f6eaf95cecc3f0"
+    },
+    {
+      "path": "problems/rsa/code/universal-selectors/retry_3599.py",
+      "bytes": 583,
+      "sha256": "b88e5d5d822b5583eaf09ed7d5d4cd342f211e0087cbe98b2f4c05b3c6eeb253",
+      "git_sha": "3906822656d6b5b1907e4d5e642b2aa7cddb2978"
+    },
+    {
+      "path": "problems/rsa/code/universal-selectors/toy_quadrature_audit.py",
+      "bytes": 2606,
+      "sha256": "9959e8488ffb4cba58df32a5a406debd1bbd6fe63bdecce7d8f1f4b7dc925e21",
+      "git_sha": "16a28b3406c1daf9c8e121f68a4d3675ce00610c"
+    },
+    {
+      "path": "problems/rsa/artifacts/universal-selectors/README.md",
+      "bytes": 1474,
+      "sha256": "37859e87472e07ce843ae44dccf70834bc43ee625bd898606d70f09356bdc3a2",
+      "git_sha": "6a7a6c748ddb4155053b48210465fd019820a812"
+    },
+    {
+      "path": "problems/rsa/artifacts/universal-selectors/all-n-selector-audit.md",
+      "bytes": 9925,
+      "sha256": "723ac0e27df17b60c5f5a2d884dc0c083b9dc436d243cdc54bcb0b90e0daf8fb",
+      "git_sha": "53b029d696bd78e0d6945d5de98a7faf823ca4c8"
+    },
+    {
+      "path": "problems/rsa/artifacts/universal-selectors/alternatives-audit.md",
+      "bytes": 20497,
+      "sha256": "44b374e6cdfe796ba296b54b0c116d5ead57d9249d8556c390feaa8a603bb471",
+      "git_sha": "667b6a331162535f466b384047b9a331c329aef3"
+    },
+    {
+      "path": "problems/rsa/artifacts/universal-selectors/certified-toy-results.json",
+      "bytes": 180367,
+      "sha256": "99a038e42b33ce4312c26acd0eec3b1cced648460b40766b92cef343982fe4da",
+      "git_sha": "3ee580b8adc604ac0fc0bb77256e1db15070ffcb"
+    },
+    {
+      "path": "problems/rsa/artifacts/universal-selectors/certified-toy-retry.json",
+      "bytes": 7064,
+      "sha256": "1db0cd1294b181072090ce19f783c518ff90dd2336950c70e885218b484f57a2",
+      "git_sha": "08623e2f41a37ebe1127edc1eb8b152d65fac2f6"
+    },
+    {
+      "path": "problems/rsa/artifacts/universal-selectors/certified-toy-summary.json",
+      "bytes": 991,
+      "sha256": "55d761eb326fbb518a596671c68bcf19210768fca6756032dccdac7e268b5ac9",
+      "git_sha": "8737f047d622aa4689fd946a4e63687b01f1cd87"
+    },
+    {
+      "path": "problems/rsa/artifacts/universal-selectors/complex-geometry-audit.md",
+      "bytes": 4565,
+      "sha256": "f9fc74dd5f124c796668f858ad552797fe048c437c834a4099a938d80cbf458f",
+      "git_sha": "558bd1b77aba51919c75ee1e08cfb94bbbe03b94"
+    },
+    {
+      "path": "problems/rsa/artifacts/universal-selectors/cost-final-review.md",
+      "bytes": 7317,
+      "sha256": "c734a7297bd94a6d95766dc704df6ef45e6355e150dd29294c91259aef456dbf",
+      "git_sha": "47f440f31430da695c6ee5011cb703db5c570b23"
+    },
+    {
+      "path": "problems/rsa/artifacts/universal-selectors/environment-and-cost-receipt.json",
+      "bytes": 539,
+      "sha256": "70d5e9ac590a26fee6660dadb8d06ad2bd2cf48e7351391d796cdff72fff618a",
+      "git_sha": "28296c60237ccc3f80d7b210fde296b5d4ce15f1"
+    },
+    {
+      "path": "problems/rsa/artifacts/universal-selectors/final-review.md",
+      "bytes": 6586,
+      "sha256": "15b778aa68e7db0d03bc4f1e6f638c1703b28d7db97dff62875c8342d0781ac1",
+      "git_sha": "b5fbe3906e68f3e353aa644d6d4f9de5047cdcd9"
+    },
+    {
+      "path": "problems/rsa/artifacts/universal-selectors/global-minimum-audit.md",
+      "bytes": 4734,
+      "sha256": "068e6cb74a74a0f0ea78974cd484af72dbbe6140d31726be9410cc21d3958569",
+      "git_sha": "fa7d9b9c17a8a0f01a0ce06746e9f45183462fbb"
+    },
+    {
+      "path": "problems/rsa/artifacts/universal-selectors/index.html",
+      "bytes": 7057,
+      "sha256": "eda3d9dd84e3f10263c566d69950d22482c2271c30b0dc0895e21a30adf7c4eb",
+      "git_sha": "ae89313ea6478acec2cbeda87e3a755dd21de4fd"
+    },
+    {
+      "path": "problems/rsa/artifacts/universal-selectors/integration-cost-audit.md",
+      "bytes": 17310,
+      "sha256": "61507e76b587af096be299df8f3c27a2c0ba77de9e9c6b9e42bbd7d94aeca24d",
+      "git_sha": "2ca7d681e049fa8a5b3a59eab5f8962f378ebfa6"
+    },
+    {
+      "path": "problems/rsa/artifacts/universal-selectors/paper-build-receipt.json",
+      "bytes": 689,
+      "sha256": "11bb3da09fcccd36916f031efbcf399a8db16fd76b9e0c2e2483c27e8e932f17",
+      "git_sha": "15724f0793595a6861ad92e3d35935e64dec56bc"
+    },
+    {
+      "path": "problems/rsa/artifacts/universal-selectors/paper.log",
+      "bytes": 20302,
+      "sha256": "65698ddea672c73df1f9951b3100ce7b3c9f496198f6d5e9941817544fbf0b1a",
+      "git_sha": "582e8beb50dafa0ad301310a28ab020f85a60916"
+    },
+    {
+      "path": "problems/rsa/artifacts/universal-selectors/publication-audit.md",
+      "bytes": 8452,
+      "sha256": "b06842342a6d2e574a8366735387938f5e7cc5fe295d632f65f45d04ddc63250",
+      "git_sha": "c87eda406a66919fa924974d797ad01aee9c2f2c"
+    },
+    {
+      "path": "problems/rsa/artifacts/universal-selectors/toy-quadrature-results.json",
+      "bytes": 5411,
+      "sha256": "6ba40bf871ee6d8deea505f595177fa2238309048d3e81ff17995e194ad27a96",
+      "git_sha": "8dd829e935f34393bc1a3eced42e15dd0025d251"
+    }
+  ]
+}

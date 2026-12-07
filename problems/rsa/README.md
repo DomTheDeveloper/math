@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## Locating the Sawtooth: universal selectors from N
+
+[Reading page](papers/universal-selectors/) · [IEEE PDF](papers/universal-selectors/paper.pdf) · [LaTeX](papers/universal-selectors/paper.tex) · [Complete report](papers/universal-selectors/REPORT.md) · [Research archive](papers/universal-selectors/research.zip) · [Code](code/universal-selectors/) · [Proof and computation records](artifacts/universal-selectors/)
+
+For every integer N >= 2, a smooth global-minimum value within absolute error 1/4 recovers the least divisor. Finite prefix integrals and a continuous triangular area give monotone existence predicates. The paper proves a sufficient O(N n^(3/2)) quadrature-sample bound, still exponential in bit length, and records certified numerical experiments for N=2,...,64 and four additional toy examples. These analytic proofs are not yet Lean formalized. A fast general classical evaluator remains open.
+
 ## Factor Recovery: modular sequences and exact selectors
 
 [Reading page](papers/factor-recovery/) · [PDF](papers/factor-recovery/paper.pdf) · [LaTeX](papers/factor-recovery/paper.tex) · [Complete source](papers/factor-recovery/source.zip) · [Lean companion](lean/projects/factor-recovery/) · [Original record and replay](artifacts/factor-recovery/) · [Python program](code/factor-recovery/implementation/factor_recovery.py)
@@ -283,3 +289,4 @@ Pages, experiments, analytic proofs, and original Lean console records are docum
 For prime factors at least five, Sawtooth Search V proves gcd(p+q,24) = gcd(N+1,24) and gcd(p−q,24) = gcd(N−1,24), with N = pq. These are local residue observations.
 
 - [Residue Crossings and the Factor Sum](papers/residue-crossings/) · [Formal companion](lean/projects/residue-crossings/) — 60 theorems and 70 audited declarations covering characters, CRT, two-squares criteria, and fixed-residue ambiguity.
+

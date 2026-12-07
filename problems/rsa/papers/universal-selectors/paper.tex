@@ -1,0 +1,593 @@
+% Analytic companion; these results are not part of the existing Lean artifact.
+\RequirePackage[T1]{fontenc}
+\documentclass[journal,10pt]{IEEEtran}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\usepackage{booktabs,array,tabularx,xcolor,xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\ds}{d_*}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\DeclareMathOperator{\dist}{dist}
+\hypersetup{pdftitle={Locating the Sawtooth: Universal Selectors from N},
+pdfauthor={Dom the Developer},
+pdfsubject={Least-divisor specifications, finite integral gaps, and certified toy computations}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\title{Locating the Sawtooth:\\Universal Selectors from $N$}
+\author{Dom the Developer%
+\thanks{Manuscript dated December 6, 2026. This is an IEEE-style research
+preprint, not an IEEE publication or acceptance notice. The analytic
+theorems here have paper proofs and are not yet Lean formalized.
+The original checked Lean coordinate artifact is a separate, unchanged
+deliverable.}}
+\markboth{Locating the Sawtooth --- Research Companion, December 6, 2026}%
+{Dom the Developer: Universal Selectors from $N$}
+\maketitle
+\begin{abstract}
+The prime-row sawtooth represents products of two distinct primes. A
+selector for every integer requires an explicit extension of that domain.
+For every integer $N\ge2$, we specify its least divisor $\ds(N)\ge2$ using
+three functions constructed from $N$ alone. The minimum of
+$t+N^3[\sin^2(\pi t)+\sin^2(\pi N/t)]$ on $[2,N]$ lies between
+$\ds(N)-1/(16N^3)$ and $\ds(N)$; certified additive accuracy $1/4$ therefore
+recovers the exact divisor by rounding. Finite prefix integrals with
+$\beta=4N^2\operatorname{bitlength}(N)$ have a proved decision gap,
+supporting binary search with logarithmically many queries and linearly
+many accuracy bits. A continuous triangular map permits selection
+at constant area accuracy. A balanced coordinate and explicit quadrature
+bound give an $N\,\mathrm{poly}(\log N)$ evaluator, still exponential in
+input length. Separate interval-certified toy computations verify selected
+inputs through $3599$. Negative, imaginary, and rotated coordinates are
+checked, including nonreal cancellation zeros of the holomorphic energy.
+These results separate exact specification, numerical precision, and cost;
+they establish no classical speed breakthrough or novelty claim.
+\end{abstract}
+\begin{IEEEkeywords}
+Integer factorization, least divisor, global optimization, rigorous
+integration, sawtooth geometry, exact recovery.
+\end{IEEEkeywords}
+
+\section{The All-Integer Selection Problem}
+\IEEEPARstart{T}{he} original prime-row drawing in \emph{Locating the
+Sawtooth} concerns $N=pq$ with distinct primes $p>q$. Its rotated selected
+left guide is $u=-2p$, so knowing that guide recovers $p$ immediately.
+Primes, prime squares, and products with more prime factors have no exact
+vertex in that enumeration. An all-integer question needs a new target:
+\begin{equation}
+ \ds(N)=\min\{d\in\Z:2\le d\le N,\ d\mid N\},\qquad N\ge2.
+ \label{eq:least}
+\end{equation}
+This set contains $N$. Its least member is prime, since a composite member
+would have a smaller factor dividing $N$. Thus $\ds(N)=N$ for a prime;
+otherwise it is a proper prime divisor. Repeated extraction gives the
+full factorization in at most $\lfloor\log_2N\rfloor$ removals. The input
+$1$ has the empty factorization, and a negative integer contributes its
+sign and the factors of its absolute value. Zero is outside this finite
+prime-factorization specification.
+
+Write $n=\lfloor\log_2N\rfloor+1$ for binary input length.
+Polynomial cost in the numerical value $N$ can be exponential in $n$.
+A short formula or logarithmically many calls to an unspecified numerical
+operator does not establish a fast algorithm. Our shared energy is
+\begin{equation}
+ E_N(t)=\sin^2(\pi t)+\sin^2(\pi N/t),\qquad t>0.
+ \label{eq:energy}
+\end{equation}
+It is nonnegative and vanishes precisely when both $t$ and $N/t$ are
+integers. The problem is to select a zero with a proved cost.
+
+\subsection{A Mean of Zeros Need Not Be a Divisor}
+Near a divisor $d$,
+\begin{equation}
+ E_N(d+h)=\pi^2(1+N^2/d^4)h^2+O(h^3).
+ \label{eq:local}
+\end{equation}
+Gaussian rescaling gives weights proportional to
+$(1+N^2/d^4)^{-1/2}$, halved at a domain endpoint. For $N=16$, the roots
+$2,4$ of $E_{16}$ on $[2,\sqrt{16}]$ are both endpoints. Consequently
+\begin{equation}
+ \lim_{\beta\to\infty}
+ \frac{\int_2^4t e^{-\beta E_{16}(t)}\,dt}
+      {\int_2^4 e^{-\beta E_{16}(t)}\,dt}
+ =\frac{2\sqrt2+4\sqrt{17}}{\sqrt2+\sqrt{17}}\in(3,7/2).
+ \label{eq:badmean}
+\end{equation}
+The upper inequality is equivalent to $17<18$. Away from the roots,
+compactness makes the contribution exponentially small, justifying the
+local rescaling. All sufficiently large finite $\beta$ therefore round
+this mean to $3$, a nondivisor. A universal construction must select a
+root or a first crossing.
+
+\section{A Global Minimum at Fixed Required Accuracy}
+For every real $u$,
+\begin{equation}
+ \sin^2(\pi u)\ge4\dist(u,\Z)^2.
+ \label{eq:sinebound}
+\end{equation}
+Reduce to distance $r\in[0,1/2]$ and use concavity:
+$\sin(\pi r)\ge2r$.
+
+\begin{theorem}[Least divisor from a global minimum]
+For integer $N\ge2$, define
+\begin{equation}
+ F_N(t)=t+N^3E_N(t),\qquad M_N=\min_{2\le t\le N}F_N(t).
+ \label{eq:objective}
+\end{equation}
+Then
+\begin{equation}
+ \ds(N)-\frac1{16N^3}\le M_N\le\ds(N),
+ \label{eq:minimum}
+\end{equation}
+and every global minimizer satisfies
+\begin{equation}
+ \ds(N)-\frac1{4N^3}\le t_*\le\ds(N).
+ \label{eq:location}
+\end{equation}
+\label{thm:minimum}
+\end{theorem}
+\begin{proof}
+Continuity on a compact interval gives a minimizer. Since
+$F_N(\ds)=\ds\le N$,
+\begin{equation}
+ E_N(t_*)\le(N-t_*)/N^3<1/N^2.
+ \label{eq:smallenergy}
+\end{equation}
+Let $a,b$ be nearest integers to $t_*,N/t_*$ and put
+$r=|t_*-a|$, $s=|N/t_*-b|$. Then $r,s\le1/2$ and $2\le a\le N$.
+If $ab\ne N$, integrality gives
+\begin{equation}
+ 1\le|N-ab|\le (N/t_*)r+a s\le N(r+s).
+ \label{eq:roundproduct}
+\end{equation}
+Hence $r^2+s^2\ge1/(2N^2)$ and \eqref{eq:sinebound} implies
+$E_N(t_*)\ge2/N^2$, a contradiction. Thus $a\mid N$ and $a\ge\ds$.
+Set $\delta=t_*-a$. The first energy summand gives
+\begin{align}
+ M_N&\ge a+\delta+4N^3\delta^2 \nonumber\\
+ &=a-\frac1{16N^3}
+ +4N^3\left(\delta+\frac1{8N^3}\right)^2
+ \ge\ds-\frac1{16N^3}.
+ \label{eq:complete-square}
+\end{align}
+If $a>\ds$, its integer separation of at least $1$ would make the bound
+exceed $\ds$, contradicting $M_N\le\ds$. Thus $a=\ds$ and
+$\delta+4N^3\delta^2\le0$, proving \eqref{eq:location}.
+For $N=2$ the singleton domain gives $M_2=2$ directly.
+\end{proof}
+
+\begin{corollary}[Fixed-accuracy decoding]
+If $|\widehat M_N-M_N|\le1/4$, the nearest integer to $\widehat M_N$ is
+$\ds(N)$.
+\label{cor:decode}
+\end{corollary}
+\begin{proof}
+Its distance to the target is at most
+$1/4+1/(16N^3)\le33/128<1/2$.
+\end{proof}
+Conversely, $\ds(N)$ itself approximates $M_N$ within $1/(16N^3)<1/4$.
+Thus least-divisor computation and this fixed-accuracy global-minimum
+value task are polynomial-time equivalent. Repeated extraction gives the
+Turing reduction for full factorization. The theorem does not supply a
+fast global optimizer.
+
+\subsection{A Local Certificate Is Insufficient}
+Differentiation gives
+\begin{equation}
+ F_N'(t)=1+\pi N^3\left[
+ \sin(2\pi t)-\frac N{t^2}\sin(2\pi N/t)\right].
+\end{equation}
+Every divisor $d$ has $F_N'(d)=1$; an interior divisor is not stationary.
+For odd $N\ge3$, $F_N(2)=N^3+2$ and $F_N'(2)=1$. Hence $2$ is a strict
+constrained local minimum, although $F_N(N)=N$ is smaller. This defeats
+substituting local minimization for the theorem's global hypothesis,
+without implying a lower bound for other global methods.
+
+\section{Finite Prefix Integrals with a Decision Gap}
+For integers $1\le k\le N$, let
+\begin{equation}
+ \beta=4N^2n,\qquad
+ J_N(k)=\int_{3/2}^{\,k+1/2}e^{-\beta E_N(t)}\,dt.
+ \label{eq:prefix}
+\end{equation}
+The padding includes neighborhoods of both boundary candidates $2,N$,
+and $J_N(1)=0$.
+\begin{theorem}[Uniform finite prefix gap]
+For $N\ge2$, the absence of a divisor in $\{2,\ldots,k\}$ implies
+$J_N(k)\le N^{-7}$; the presence of any such divisor implies
+$J_N(k)\ge2N^{-7}$.
+\label{thm:prefix}
+\end{theorem}
+\begin{proof}
+The empty case $k=1$ is immediate. Otherwise choose, for every
+$t\in[3/2,k+1/2]$, a nearest integer $a\in\{2,\ldots,k\}$, taking inward
+endpoint ties. Let $b$ be nearest to $N/t$ and let $r,s$ be the rounding
+errors. Without a divisor, $ab\ne N$. Since $a\le N$ and $N/t\le2N/3$,
+\eqref{eq:roundproduct} applies, giving $E_N(t)\ge2/N^2$.
+The interval has length at most $N$, and $n\ge\ln N$, so
+\[
+ J_N(k)\le N e^{-2\beta/N^2}=N e^{-8n}\le N^{-7}.
+\]
+For the other implication, choose a divisor $d\in[2,k]$ and set
+$\eta=N^{-4}\le1/16$. The full interval $[d-\eta,d+\eta]$ is inside the
+integration domain. With $m=N/d\in\Z$, one has
+$|t-d|\le\eta$ and $|N/t-m|\le N\eta/3$, because $td\ge3$.
+Consequently
+\[
+ E_N(t)\le\pi^2(1+N^2/9)\eta^2\le4N^2\eta^2.
+\]
+Here $\pi^2<10$ and $N^{-2}\le1/4$ give
+$\pi^2(N^{-2}+1/9)<65/18<4$. Since $n\le N$,
+$\beta E_N(t)\le16n/N^4\le2<3\ln N$, using $\ln2>2/3$.
+The integrand is at least $N^{-3}$ on a width $2N^{-4}$ interval.
+\end{proof}
+
+\subsection{Certified Bisection and Precision}
+If
+\begin{equation}
+ |\widehat J_N(k)-J_N(k)|\le\epsilon_N:=1/(4N^7),
+ \label{eq:accuracy}
+\end{equation}
+compare with the exact rational threshold $\theta_N=3/(2N^7)$.
+The two cases are at most $5/(4N^7)$ and at least $7/(4N^7)$.
+The decision is false at $1$, true at $N$, and first true at $\ds(N)$.
+Integer bisection returns $\ds(N)$ in $O(n)$ queries.
+The integer $\beta$ has $O(n)$ bits; error $2^{-(7n+2)}$ suffices,
+requiring $O(n)$ fractional bits. Full factorization uses $O(n^2)$
+queries through repeated extraction. These bounds do not cost a query.
+
+\section{A Costed Integral Evaluation Scheme}
+A simple terminating baseline uses
+$|(\exp(-\beta E_N))'|\le16N^3n$. Composite midpoint quadrature with
+$32N^{12}n$ panels, function-value error $1/(8N^8)$, and budgeted summation achieves
+\eqref{eq:accuracy}. The following construction improves that bound.
+\subsection{Balancing the Two Phases}
+Use the increasing substitution
+\begin{equation}
+ \begin{aligned}
+ z&=t-\frac Nt,\qquad t(z)=\frac{z+\sqrt{z^2+4N}}2,\\
+ H(z)&=\frac{dt}{dz}=\frac{t(z)^2}{t(z)^2+N}.
+ \end{aligned}
+\end{equation}
+Its transformed energy is exactly
+\begin{equation}
+ \widetilde E_N(z)=1-\cos(\pi z)\cos(\pi\sqrt{z^2+4N}).
+ \label{eq:balanced-energy}
+\end{equation}
+At $z_d=d-N/d$ for a divisor $d$, put $j=d^2/(d^2+N)$. Then
+\begin{equation}
+ \widetilde E_N''(z_d)
+ =2\pi^2[j^2+(1-j)^2]\in[\pi^2,2\pi^2].
+\end{equation}
+Thus peak curvature is uniformly bounded; the Jacobian changes mass.
+Let $G(z)=H(z)e^{-\beta\widetilde E_N(z)}$ and take the square root
+positive on the real axis. For $z=x+iy$, $|y|\le1$, one has
+$|z/\sqrt{z^2+4N}|\le1$, so $|H|,|H-1|\le1$.
+Vertical integration bounds both $|\Im t(z)|$ and $|\Im(t(z)-z)|$
+by $|y|$. Using $\Re\sin^2(a+ib)\ge-\sinh^2b$ gives
+\begin{equation}
+ |\Im z|\le\rho:=\frac1{8\pi N\sqrt n}
+ \quad\Longrightarrow\quad |G(z)|\le e^{1/2}<2.
+ \label{eq:strip}
+\end{equation}
+This strip avoids the branch points $\pm2i\sqrt N$.
+
+\subsection{Discarded Tails and a Finite Sample Bound}
+Retain $[a-1/N,a+1/N]$ for integers $2\le a\le k$. Outside their union,
+$E_N(t)\ge4/N^2$, so the omitted nonnegative integral is at most
+$N e^{-16n}<1/(16N^7)$. The transformed length of each interval is
+\[
+ \ell_a=2/N+2/(a^2-N^{-2}).
+\]
+The telescoping identity
+$\sum_{a=2}^{\infty}(a^2-1/4)^{-1}=2/3$ implies
+$\sum_{a=2}^k\ell_a<10/3$. These intervals require no factor information.
+
+Set $s=\lceil\sqrt n\rceil$ and use rational panel width at most
+$h_0=1/(32Ns)<\rho$. Fewer than $108Ns$ panels cover the retained
+intervals. Cauchy's coefficient estimate and \eqref{eq:strip} bound the
+Taylor remainder after degree $2q-1$ by $4\,4^{-q}$ on each panel.
+A positive $q$-node Gauss--Legendre rule is exact to that degree, with
+weights summing to the panel length~\cite{dlmf}. Total quadrature error
+is therefore less than $32\,4^{-q}$. Choosing $q=4n+4$ makes it at most
+$1/(16N^7)$. Allocate another $1/(8N^7)$ to certified nodes, weights,
+function values, and summation. Including the tail, the error is below
+\eqref{eq:accuracy}, with sufficient sample count
+\begin{equation}
+ 108N\lceil\sqrt n\rceil(4n+4)=O(Nn^{3/2}).
+ \label{eq:cost}
+\end{equation}
+A positive Clenshaw--Curtis rule with $2q$ nodes and degree $2q-1$
+gives the same argument up to a constant; its finite cosine formulas
+make coefficient generation explicit~\cite{dlmf}. Only $O(n)$ working
+bits, including suitable guard bits, are required; elementary functions
+can be certified at polynomial bit cost per sample~\cite{brent}.
+For negative real $z$, use $t(z)=2N/(\sqrt{z^2+4N}-z)$ to avoid cancellation.
+
+The construction has an $N\,\mathrm{poly}(n)$ bit-operation upper bound,
+still exponential in input length and worse than elementary trial
+division's $O(\sqrt N)$ candidate tests. A cumulative prefix table has
+the same sample order and $O(Nn)$ stored bits. Its later cheap lookups
+must be charged this input-specific construction first.
+This exact quadrature scheme has not been implemented in the experiments
+below. Its upper bound is not a lower bound on all integrators.
+The accompanying \code{integration-cost-audit.md} gives detailed numerical
+error allocations.
+
+\section{A Literal Triangular Map and Its Area}
+For integer $k\ge2$, define
+\begin{align}
+ \delta_N(k)&=\lfloor N/k\rfloor-\lfloor(N-1)/k\rfloor=[k\mid N],\\
+ \rho_0(s)&=\max(1-|2s-1|,0).
+\end{align}
+On $2\le x<N+1$, set
+\begin{equation}
+ W_N(x)=\delta_N(\lfloor x\rfloor)\rho_0(x-\lfloor x\rfloor),
+ \label{eq:triangles}
+\end{equation}
+and set $W_N(N+1)=0$. A divisor $k$ gives a unit triangle on $[k,k+1]$
+with peak $(k+1/2,1)$; other intervals are zero. Joins are continuous
+because the triangles vanish at endpoints. Including $[N,N+1]$ is
+necessary for prime inputs.
+\begin{proposition}[Constant-accuracy area selector]
+For integer $1\le B\le N$,
+\begin{equation}
+ \begin{aligned}
+ A_N(B)&:=\int_2^{B+1}W_N(x)\,dx\\
+ &=\tfrac12\#\{d\in\Z:2\le d\le B,\ d\mid N\}.
+ \end{aligned}
+ \label{eq:area}
+\end{equation}
+Absolute error at most $1/8$, compared with $1/4$, decides whether
+$[2,B]$ contains a divisor.
+\end{proposition}
+\begin{proof}
+Each nonzero triangle has area $1/2$. The integral is zero without a
+divisor and at least $1/2$ otherwise; the error leaves a strict gap.
+\end{proof}
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{figures/universal-divisor-map.pdf}
+ \caption{The new universal divisor map for $N=45$ has a tooth for each
+ divisor $k\ge2$, including $N$. Peaks are $(k+1/2,1)$ in the original
+ view and $(-1,k+1/2)$ under $(u,v)=(-y,x)$. The prefix area first exceeds
+ $1/4$ at $B=3=\ds(45)$. This all-integer map is distinct from the original
+ prime-row enumeration. Axes are rescaled for legibility.}
+ \label{fig:map}
+\end{figure*}
+
+Bisection returns $\ds(N)$, including for primes and prime powers.
+The selected peak is $(\ds+1/2,1)$ at $0^\circ$ and
+$(-1,\ds+1/2)$ after a $90^\circ$ counterclockwise rotation. The vertical
+guide $u=-1$ is shared by all rotated peaks; selection is carried by the
+other coordinate.
+
+Point evaluation at rationals uses polynomial-time integer division and
+rational arithmetic in the specified input bit lengths. The map is also
+$2$-Lipschitz. Efficient point evaluation does not automatically give
+efficient global area evaluation. For $B\ge2$, rescaling $[2,B+1]$ to $[0,1]$ changes
+the fixed tolerance to $1/[8(B-1)]$, still requiring only $O(n)$ bits.
+
+The predicate $A_N(B)>1/4$ is equivalent to divisor existence and,
+through bisection and repeated extraction, polynomial-time Turing
+equivalent to full factorization. Full area evaluation returns a prefix
+divisor count. We prove that sufficiently accurate area evaluation
+implies factorization, without asserting a reverse polynomial-time
+reduction from that counting task.
+
+\section{Interval-Certified Toy Computations}
+The program \code{certified_toy_integrals.py} implements
+\eqref{eq:prefix}, using \code{python-flint} 0.9.0 and complex Arb
+enclosures through \code{acb.integral}. The interface requires correct
+enclosures and reporting of nonholomorphic regions~\cite{pyflint}.
+The callback
+\begin{equation}
+ z\longmapsto
+ \exp\{-\beta[\sin^2(\pi z)+\sin^2(\pi N/z)]\}
+ \label{eq:callback}
+\end{equation}
+is holomorphic off $0$ and rejects every input ball containing $0$.
+It has no root or logarithm branches.
+
+Constants and endpoints use integer or rational Arb values.
+Working precision is $\max(160,12n+64)$ bits, absolute error goal
+$2^{-7n-4}$, relative tolerance zero, maximum depth $120$, and degree
+limit $100$. A decision is accepted only when a finite returned enclosure,
+whose imaginary part contains zero, lies strictly to one side of
+$\theta_N$. An overlapping enclosure produces an incomplete outcome.
+The returned enclosure supplies the certificate, rather than the
+requested tolerance alone~\cite{flint}.
+
+\begin{table}[t]
+ \centering
+ \caption{Bounded Certified Prefix-Integral Searches}
+ \label{tab:experiments}
+ \setlength{\tabcolsep}{4pt}
+ \begin{tabular}{rrrrrr}
+ \toprule
+ $N$ & $n$ & $\ds(N)$ & Queries & Callbacks & Seconds\\
+ \midrule
+ 91   & 7  & 7  & 6  & 11\,169  & 0.041\\
+ 323  & 9  & 17 & 8  & 52\,086  & 0.201\\
+ 1147 & 11 & 31 & 10 & 222\,601 & 0.864\\
+ 3599 & 12 & 59 & 12 & 856\,845 & 3.337\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+All eleven fixed prefix queries matched subsequently checked truth values.
+All $63$ searches for integers $2$ through $64$ completed, taking about
+$1.055$ seconds in this run. Table~\ref{tab:experiments} gives four
+additional completed searches. The initial $N=3599$ attempt did not
+separate the threshold with a per-query evaluation limit of $50\,000$.
+One bounded retry raised that limit to $250\,000$ and completed twelve
+queries. Both receipts are retained. Every accepted enclosure in the
+completed searches also had radius below \eqref{eq:accuracy}.
+Including the original inconclusive attempt, the $3599$ example used
+$906\,848$ callbacks and about $3.53$ seconds in total.
+
+The integrator received no divisor locations and used none to place nodes.
+Trial divisibility was used after a completed search for validation.
+Measurements are in \code{certified-toy-results.json}, with the retry
+in \code{certified-toy-retry.json}. Callback counts are implementation
+measurements, not bit operations; timings are observations on one host.
+They certify these toy answers while showing that logarithmically many
+queries can contain substantial evaluation work.
+
+\section{Negative, Imaginary, and Rotated Coordinates}
+\subsection{Reflection and the Imaginary Axis}
+The identity $E_N(-t)=E_N(t)$ duplicates the real divisor zeros with
+opposite signs. Extending $F_N$ to $[-N,-2]$ gives the trivial minimum
+$-N$, since $F_N(t)\ge t\ge-N$ and $F_N(-N)=-N$.
+Replacing the linear term by $|t|$ restores symmetric selection.
+For real $y\ne0$,
+\begin{equation}
+ E_N(iy)=-\sinh^2(\pi y)-\sinh^2(\pi N/y)<0.
+\end{equation}
+The imaginary axis has no divisor zeros; the nonnegative-energy proof
+does not extend unchanged to it.
+
+\subsection{Actual Nonreal Cancellation Zeros}
+The holomorphic energy has nonfactor zeros for every $N\ge2$.
+Take $z=x+i\sqrt{N-x^2}$ with $0\le x\le1/4$. Then $N/z=\overline z$ and
+\begin{equation}
+ E_N(z)=1-\cos(2\pi x)\cosh(2\pi\sqrt{N-x^2}).
+\end{equation}
+This real expression is negative at $x=0$ and equals $1$ at $x=1/4$.
+Continuity supplies a zero with positive imaginary part and neither
+sine term zero: their squares cancel. An unrestricted complex zero
+finder therefore needs another certificate to identify factor witnesses.
+
+By contrast,
+\begin{equation}
+ G_N(z)=|\sin(\pi z)|^2+|\sin(\pi N/z)|^2
+\end{equation}
+has precisely the real nonzero integer divisors as zeros.
+The identity $|\sin(\pi(x+iy))|^2=\sin^2(\pi x)+\sinh^2(\pi y)$ first
+forces $y=0$ and $x\in\Z$, and then $N/x\in\Z$.
+This real-valued, nonholomorphic function of two real coordinates keeps
+the desired zero set but supplies no fast global selector. It also
+does not satisfy the analytic callback contract used above.
+
+\subsection{The Hyperbola and Its Integer Restriction}
+Logarithms turn positive $xy=N$ into $u+v=\ln N$. Admissible points
+still require $e^u,e^v\in\Z_{\ge2}$, now a nonuniform logarithmic grid.
+A clockwise $45^\circ$ rotation gives
+\[
+ u=(x+y)/\sqrt2,\quad v=(y-x)/\sqrt2,\quad u^2-v^2=2N.
+\]
+Scaled sum and difference coordinates $S=x+y$, $D=x-y$ obey
+\begin{equation}
+ S^2-D^2=4N,\qquad x=(S+D)/2,\quad y=(S-D)/2.
+\end{equation}
+For an ordered nontrivial factor pair, $S,D$ must be integers of the
+same parity, with $D\ge0$ and $S-D\ge4$. The original distinct-prime
+map additionally requires $D>0$ and both factors prime. Transforming
+the continuous curve preserves a discrete selection requirement.
+
+\subsection{The Factor-Root Parabola}
+For a semiprime $N=pq$, write $S=p+q$ and $g=p-q\ge0$.
+The parabola with the desired roots is
+\begin{equation}
+ Q_S(t)=t^2-St+N=(t-p)(t-q).
+\end{equation}
+Its vertex is $(S/2,N-S^2/4)$, its derivative at zero is $-S$, and
+the area bounded by its roots and the axis is
+\begin{equation}
+ -\int_q^p Q_S(t)\,dt=g^3/6.
+\end{equation}
+These are sufficient measurements, but $N$ alone supplies only the
+constant coefficient directly. An approximation to $S$ with certified
+error below $1/2$ recovers the integer sum by rounding. More generally,
+an interval containing $S$ with polynomial width in $n$ permits testing
+all integer sums for a square discriminant $S^2-4N$ and matching parity
+in polynomial time. Producing that interval from $N$ is an additional
+task. The immediately available parabola $t^2-N$ instead has roots
+$\pm\sqrt N$.
+
+\section{Cost Separation and Paths Forward}
+The remaining task is a uniform evaluator with time polynomial in $n$,
+including search or subdivision, function evaluation, precision, and
+verification. Analyticity alone is not such a bound: uniform numerical
+complexity depends on representation and quantitative
+parameters~\cite{numerics}. An established deterministic comparison
+point is the Harvey--Hittmeir bound
+$O(N^{1/5}\log^{16/5}N/(\log\log N)^{3/5})$ bit operations~\cite{harvey},
+which remains exponential in $n$. This is not a claim about the latest
+possible bound. Shor's polynomial-time quantum factorization theorem
+uses a different model~\cite{shor}; a classical formula with imaginary
+coordinates does not implement it.
+The December 2026 Harvey--Hittmeir large-order theorem removes an earlier
+restriction on its order parameter~\cite{order2026}. It supplies a factor
+or a suitable large-order element, not a factor in every case; it does
+not provide the missing factor-sum interval or a polynomial-time
+classical factorization result.
+
+Three research tasks follow. First, a certified global optimizer must
+exclude smaller values throughout $[2,N]$; the false endpoint minimum
+is a useful test. Second, an improved integrator must bound total
+certified work, not only requested accuracy. The balanced coordinate
+and support pruning provide implementable baselines, but their current
+bound is exponential. Third, special-family claims must state their
+promises, such as small least factors or close odd factors, and retain
+unresolved cases in comparisons.
+
+The formalization task is to mechanize the compact-minimum argument,
+prefix gap, real-analysis bounds, and rounding decoders. These analytic
+results have paper proofs here and are not yet Lean formalized.
+The original Lean artifact checks prime-row coordinates and arithmetic;
+its existing theorem count does not cover this companion.
+For every $N\ge2$, the present constructions specify the least divisor
+using $N$ alone and finite certified accuracy. A uniformly fast classical
+evaluator for these measurements has not been established, and no
+impossibility result is inferred.
+
+\begin{thebibliography}{9}
+\bibitem{dlmf}
+NIST, \emph{Numerical quadrature, Digital Library of Mathematical
+Functions}, Sec.~3.5(iv)--(v).
+[Online]. Available: \url{https://dlmf.nist.gov/3.5}.
+\bibitem{brent}
+R. P. Brent, \emph{Fast multiple-precision evaluation of elementary
+functions}, Journal of the ACM, vol.~23, pp.~242--251, 1976.
+[Online]. Available: \url{https://maths-people.anu.edu.au/~brent/pub/pub034.html}.
+\bibitem{pyflint}
+The python-flint developers, \emph{\code{acb}: Complex numbers,
+\code{acb.integral}, python-flint 0.9.0 documentation}.
+[Online]. Available:
+\url{https://python-flint.readthedocs.io/en/latest/acb.html#flint.acb.integral}.
+Accessed: Dec.~6, 2026.
+\bibitem{flint}
+The FLINT developers, \emph{Rigorous numerical integration, FLINT
+documentation}. [Online]. Available:
+\url{https://flintlib.org/doc/acb_calc/integrate.html}.
+Accessed: Dec.~6, 2026.
+\bibitem{numerics}
+A. Kawamura, N. Th. M\"uller, C. R\"osnick, and M. Ziegler,
+\emph{Parameterized uniform complexity in numerics: From smooth to
+analytic, from NP-hard to polytime}, arXiv:1211.4974, 2012.
+[Online]. Available: \url{https://arxiv.org/abs/1211.4974}.
+\bibitem{harvey}
+D. Harvey and M. Hittmeir, \emph{A log-log speedup for exponent one-fifth
+deterministic integer factorisation}, Mathematics of Computation,
+2022, doi: 10.1090/mcom/3708.
+[Online]. Available: \url{https://arxiv.org/abs/2105.11105}.
+\bibitem{shor}
+P. W. Shor, \emph{Polynomial-time algorithms for prime factorization and
+discrete logarithms on a quantum computer}, SIAM Journal on Computing,
+vol.~26, no.~5, pp.~1484--1509, 1997,
+doi: 10.1137/S0097539795293172.
+[Online]. Available: \url{https://arxiv.org/abs/quant-ph/9508027}.
+\bibitem{order2026}
+D. Harvey and M. Hittmeir, \emph{Deterministic methods for finding
+elements of large multiplicative order}, Research in Number Theory,
+Dec.~1, 2026, doi: 10.1007/s40993-026-00824-0.
+[Online]. Available:
+\url{https://link.springer.com/article/10.1007/s40993-026-00824-0}.
+\end{thebibliography}
+\end{document}

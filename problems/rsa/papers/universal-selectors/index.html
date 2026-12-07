@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Dom the Developer">
+<meta name="description" content="Three N-only selectors for every integer N at least two: a global minimum, certified prefix integrals, and a triangular divisor map. Analytic proofs, bounded experiments, and explicit evaluation costs.">
+<title>Locating the Sawtooth: Universal Selectors from N — Dom the Developer</title>
+<link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/papers/universal-selectors/">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#202b35;--muted:#53616e;--blue:#173f72;--wine:#73374b;--teal:#195c65;--rule:#ccd5da}
+html{background:#fff;color:var(--ink);scroll-behavior:smooth}
+body{max-width:64rem;margin:0 auto;padding:0 clamp(1.1rem,4vw,3rem) 2rem;font:1.075rem/1.58 Georgia,"Times New Roman",serif}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:.17em}a:visited{color:#62456e}
+a:hover{color:#832b42}a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+h1,h2,h3{font-weight:600;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(2.15rem,5.1vw,3.35rem);letter-spacing:-.03em;margin:.4rem 0 .55rem}
+h2{font-size:clamp(1.45rem,3vw,1.8rem);color:var(--wine);margin:2.1rem 0 .65rem}
+h3{font-size:1.15rem;margin:1.35rem 0 .5rem}
+p{margin:.55rem 0 .85rem}.eyebrow{font:.82rem/1.5 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:1.5rem 0 .4rem}
+.subtitle{font-size:1.25rem;max-width:46rem;margin:.7rem 0}.byline{font-style:italic;color:var(--muted)}
+.date{font:.9rem/1.5 Arial,sans-serif;color:var(--muted)}.crumb,.files,.contents,footer{font:.92rem/1.6 Arial,sans-serif}
+.crumb,.files,.contents{display:flex;flex-wrap:wrap;column-gap:1rem;row-gap:.4rem}
+.crumb{padding:1.6rem 0 .85rem;border-bottom:1px solid var(--rule)}.files{margin:1.25rem 0 1rem;align-items:center}
+.files a{border:1px solid #c9d4dc;border-radius:.3rem;padding:.35rem .65rem;text-decoration:none}
+.files a.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.files a:hover{border-color:var(--wine)}
+.contents{padding:.6rem 0;border-bottom:1px solid var(--rule);margin-bottom:1.4rem}
+.status{border-left:4px solid #287b85;background:#f2f7f7;padding:.8rem 1rem;margin:1.3rem 0}
+.status p{margin:.35rem 0}.status strong{color:var(--teal)}
+.equation{padding:.75rem 1rem;background:#f8f8f5;border:1px solid #e0e4e2;overflow-x:auto;text-align:center;font-size:1.17rem;line-height:1.8;margin:1rem 0}
+.equation p{margin:.15rem 0}.equation small{display:block;font-size:.88rem;color:var(--muted);line-height:1.5}
+.nowrap{white-space:nowrap}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.97rem;margin:1rem 0}
+caption{text-align:left;font-size:.92rem;color:var(--muted);padding-bottom:.4rem}
+th,td{text-align:left;padding:.5rem .55rem;border-bottom:1px solid #dce1e4;vertical-align:top}th{border-bottom:1px solid #8c9ca5}
+.measurements th,.measurements td{text-align:right;white-space:nowrap}.measurements th:first-child,.measurements td:first-child{text-align:left}
+figure{margin:1.4rem 0}figure img{display:block;width:100%;height:auto;border:1px solid #e1e7e9;background:#fff}
+figcaption{font-size:.95rem;color:var(--muted);line-height:1.45;margin-top:.65rem}
+code{font:.9em/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.small{font-size:.94rem;color:var(--muted)}li{margin:.4rem 0}footer{border-top:1px solid var(--rule);margin-top:2rem;padding-top:.9rem}
+@media(max-width:38rem){body{font-size:1.025rem}.files{column-gap:.45rem}.files a{padding:.3rem .5rem}th,td{padding:.4rem .35rem}.equation{font-size:1.05rem;padding:.6rem .65rem}.status{padding:.7rem .8rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{max-width:none;padding:0;font-size:11pt}.crumb,.files,.contents,footer{display:none}h1,h2,h3{break-after:avoid}figure,tr,.status{break-inside:avoid}a{color:inherit}.table-wrap,.equation{overflow:visible}}
+</style>
+</head>
+<body>
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../../../">Mathematics work</a><a href="../../">RSA and factorization</a><a href="../locating-sawtooth/">Original sawtooth paper</a></nav>
+<main>
+<header>
+<p class="eyebrow">Locating the Sawtooth · Research companion</p>
+<h1>Universal Selectors from N</h1>
+<p class="subtitle">Exact divisor selection, finite integral gaps, and the cost of evaluating them</p>
+<p class="byline">by Dom the Developer</p>
+<p class="date">Manuscript dated <time datetime="2026-12-06">December 6, 2026</time></p>
+</header>
+<p>Three explicit constructions select the least divisor of every integer N ≥ 2 using N alone: a smooth global minimum, a finite prefix integral, and a triangular divisor map. Their recovery rules have analytic proofs. The strongest completed evaluation bound here is N times a polynomial in the input bit length, so a general polynomial-time classical evaluator remains open.</p>
+<nav class="files" aria-label="Paper and reproducibility files">
+<a class="primary" href="paper.pdf">Read the PDF</a><a href="paper.tex">LaTeX source</a><a href="REPORT.md">Full research report</a><a href="research.zip">Research bundle</a><a href="../../code/universal-selectors/">Code and receipts</a>
+</nav>
+<nav class="contents" aria-label="On this page"><a href="#selectors">Three selectors</a><a href="#map">The divisor map</a><a href="#cost">Evaluation bound</a><a href="#measurements">Certified experiments</a><a href="#next">The remaining problem</a></nav>
+<aside class="status" aria-label="Claim status">
+<p><strong>Paper-level proofs:</strong> all-input recovery, fixed-accuracy decoding, a finite integral decision gap, and an explicit sufficient quadrature bound.</p>
+<p><strong>Measured:</strong> 11 certified prefix queries, complete integral searches for N = 2,…,64, and four additional small searches through N = 3599. The initial inconclusive 3599 run is retained alongside its successful retry.</p>
+<p><strong>Scope:</strong> the new analytic theorems have not been formalized in Lean. The original paper’s separate 39-theorem Lean artifact is unchanged. These results establish no polynomial-time classical factorization algorithm.</p>
+</aside>
+
+<section aria-labelledby="target">
+<h2 id="target">A target defined for every positive input</h2>
+<p>The original prime-row sawtooth represents products of two distinct primes. This companion extends the selection question to every integer N ≥ 2 by defining its least divisor:</p>
+<div class="equation"><span class="nowrap">d<sub>*</sub>(N) = min{d ∈ ℤ : 2 ≤ d ≤ N, d ∣ N}.</span></div>
+<p>This value is always prime. For prime N it equals N; for composite N it is a proper divisor. Repeated extraction gives the full prime factorization. The input 1 has the empty factorization, negative inputs contribute a sign, and zero is outside this finite factorization specification.</p>
+<p>For an original-map input N = pq with distinct primes p &gt; q, the bridge back to its selected rotated left guide is exact:</p>
+<div class="equation"><span class="nowrap">q = d<sub>*</sub>(N),</span>&emsp;<span class="nowrap">p = N/d<sub>*</sub>(N),</span>&emsp;<span class="nowrap">u<sub>L</sub> = −2N/d<sub>*</sub>(N).</span></div>
+<p>Coordinates involving prime ranks or neighboring primes require those additional computations. The new divisor map below gives every N ≥ 2 its own well-defined first tooth.</p>
+</section>
+
+<section aria-labelledby="selectors">
+<h2 id="selectors">Three selectors, with explicit recovery guarantees</h2>
+<p>Write n = ⌊log<sub>2</sub>N⌋ + 1 for the input bit length. The shared real energy vanishes precisely at positive integer divisors:</p>
+<div class="equation"><span class="nowrap">E<sub>N</sub>(t) = sin²(πt) + sin²(πN/t),&emsp;t &gt; 0.</span></div>
+<h3>1. A global minimum at fixed output accuracy</h3>
+<div class="equation">
+<p><span class="nowrap">M<sub>N</sub> = min<sub>2 ≤ t ≤ N</sub> [t + N³E<sub>N</sub>(t)]</span></p>
+<p><strong><span class="nowrap">d<sub>*</sub>(N) − 1/(16N³) ≤ M<sub>N</sub> ≤ d<sub>*</sub>(N).</span></strong></p>
+</div>
+<p>A certified approximation to M<sub>N</sub> with absolute error at most 1/4 rounds to the exact least divisor. This is a global statement: for every odd N ≥ 3, t = 2 is already a strict constrained local minimum with value N³ + 2, despite the smaller value N at t = N.</p>
+<h3>2. A finite prefix integral with a decision gap</h3>
+<div class="equation">
+<p><span class="nowrap">J<sub>N</sub>(B) = ∫<sub>3/2</sub><sup>B+1/2</sup> exp[−4N²n E<sub>N</sub>(t)] dt</span></p>
+<small>B is an integer, 1 ≤ B ≤ N.</small>
+</div>
+<p>If [2,B] contains no divisor, J<sub>N</sub>(B) ≤ N<sup>−7</sup>. If it contains one, J<sub>N</sub>(B) ≥ 2N<sup>−7</sup>. Absolute error at most 1/(4N⁷), compared with threshold 3/(2N⁷), decides which case holds. Binary search finds d<sub>*</sub> in O(n) integral queries, with O(n) accuracy bits. Evaluation work must still be counted inside each query.</p>
+<h3>3. A triangular map with constant area accuracy</h3>
+<p>The integer-division identity δ<sub>N</sub>(k) = ⌊N/k⌋ − ⌊(N−1)/k⌋ equals 1 exactly when k divides N. For 2 ≤ x &lt; N + 1, set</p>
+<div class="equation"><span class="nowrap">W<sub>N</sub>(x) = δ<sub>N</sub>(⌊x⌋) [1 − |2(x − ⌊x⌋) − 1|],</span><small>with W<sub>N</sub>(N + 1) = 0.</small></div>
+<p>A unit triangle occupies [k,k+1] exactly when k divides N. Each has area 1/2, so</p>
+<div class="equation"><span class="nowrap">A<sub>N</sub>(B) = ∫<sub>2</sub><sup>B+1</sup> W<sub>N</sub>(x) dx</span><br><span class="nowrap">= ½ · #{d : 2 ≤ d ≤ B, d ∣ N}.</span></div>
+<p>Absolute area error at most 1/8 and threshold 1/4 suffice for the same binary search. Efficient full area evaluation would imply factorization. The reverse reduction for the full prefix divisor count is not established here; the Boolean threshold has the immediate factorization equivalence.</p>
+</section>
+
+<section aria-labelledby="map">
+<h2 id="map">The first tooth at 0° and 90°</h2>
+<figure>
+<a href="figures/universal-divisor-map.png"><img src="figures/universal-divisor-map.png" alt="For N = 45, divisor teeth occur at 3, 5, 9, 15, and 45. The first peak is at (3.5, 1); its counterclockwise rotation is at (−1, 3.5). The prefix area first passes one quarter at B = 3." width="2383" height="1463" loading="lazy" decoding="async"></a>
+<figcaption>The universal divisor map for N = 45, its prefix area, and its 90° counterclockwise rotation. The final cell [N,N+1] is included, so prime inputs also have a tooth. The drawing enumerates this small example; its construction is not a fast selection algorithm. Axes are rescaled for legibility.</figcaption>
+</figure>
+<p>The selected peak is (d<sub>*</sub> + 1/2, 1) at 0° and (−1, d<sub>*</sub> + 1/2) after rotation. All rotated peaks share the guide u = −1; the informative selected coordinate is their vertical position. This enumeration is distinct from the original prime-row map.</p>
+</section>
+
+<section aria-labelledby="cost">
+<h2 id="cost">The strongest completed evaluation bound</h2>
+<p>The substitution z = t − N/t balances the energy’s local curvature at every divisor. Retaining small intervals around candidate integers, bounding the omitted tails, and applying a certified high-order quadrature rule gives the sufficient sample bound</p>
+<div class="equation"><strong><span class="nowrap">108N⌈√n⌉(4n + 4) = O(Nn<sup>3/2</sup>).</span></strong><small>Elementary-function samples; polynomial bit cost per sample.</small></div>
+<p>The resulting bit-operation upper bound is <strong>N · poly(n)</strong>. It remains exponential in input length and is worse than elementary trial division. It is a proved sufficient construction, without a lower-bound claim about other possible integrators.</p>
+<p>This particular high-order scheme has not been implemented in the experiments below. An input-specific prefix table can share its sample order across all endpoints, with O(Nn) stored bits, but that construction cost belongs in the first-answer runtime. The <a href="REPORT.md">full report</a> gives the strip bound and error allocation; independent mathematical review notes are included in the <a href="research.zip">research bundle</a>.</p>
+</section>
+
+<section aria-labelledby="measurements">
+<h2 id="measurements">Certified experiments and their measured scope</h2>
+<p>A separate implementation uses python-flint 0.9.0 and Arb’s adaptive interval integrator. It accepts a decision only when a finite returned enclosure lies entirely on one side of the exact threshold. The integrator receives N and the prefix endpoint, without divisor locations; small-input answers are checked afterward.</p>
+<p>All 11 fixed prefix queries were certified correctly. Integral binary search completed for all 63 integers from 2 through 64, taking approximately 1.06 seconds in the recorded environment. Four additional completed searches are shown below.</p>
+<div class="table-wrap">
+<table class="measurements">
+<caption>Observed successful searches; times describe one host, and callback counts are not bit-operation counts.</caption>
+<thead><tr><th scope="col">N</th><th scope="col">Bits</th><th scope="col">d<sub>*</sub></th><th scope="col">Queries</th><th scope="col">Callbacks</th><th scope="col">Seconds</th></tr></thead>
+<tbody>
+<tr><th scope="row">91</th><td>7</td><td>7</td><td>6</td><td>11,169</td><td>0.041</td></tr>
+<tr><th scope="row">323</th><td>9</td><td>17</td><td>8</td><td>52,086</td><td>0.201</td></tr>
+<tr><th scope="row">1147</th><td>11</td><td>31</td><td>10</td><td>222,601</td><td>0.864</td></tr>
+<tr><th scope="row">3599</th><td>12</td><td>59</td><td>12</td><td>856,845</td><td>3.337</td></tr>
+</tbody>
+</table>
+</div>
+<p>The first 3599 attempt was inconclusive with a 50,000-callback budget per query. A single retry at 250,000 per query succeeded. Both receipts are preserved; together those attempts used 906,848 callbacks and about 3.53 seconds. Four observations do not establish a scaling law.</p>
+<figure>
+<a href="figures/certified-evaluation-cost.png"><img src="figures/certified-evaluation-cost.png" alt="Callback counts on a logarithmic axis for four completed searches: 11,169 for 91; 52,086 for 323; 222,601 for 1147; and 856,845 for the successful 3599 retry." width="1903" height="963" loading="lazy" decoding="async"></a>
+<figcaption>Logarithmically many queries can still contain substantial evaluation work. The final bar covers the successful retry only. Raw enclosures, budgets, timings, failures, source code, and reproducibility instructions are included in the <a href="research.zip">research bundle</a>.</figcaption>
+</figure>
+<p class="small">The numerical helpers cap inputs at 4096, and the recorded runs cover only the stated examples. A separate 511-case decoder check used an explicit divisibility oracle; it is not counted as an integral experiment.</p>
+</section>
+
+<section aria-labelledby="next">
+<h2 id="next">The remaining problem is a fast certified evaluator</h2>
+<p>The report also examines factor-root parabolas, derivatives, negative and complex coordinates, other geometries, arithmetic predicates, graphs, and spectra. For example, t² − St + N has the desired factor roots when S is the correct factor sum; obtaining a certified sufficiently narrow interval for S remains the needed input. The holomorphic energy also has nonreal cancellation zeros, so an arbitrary complex zero is not a factor certificate.</p>
+<p>The concrete research targets are a polynomial-time certified global minimum within 1/4, a direct fast decision of the integral’s prefix threshold, or a compressed candidate search with a proved total bit-cost bound. The selector formulas and their recovery guarantees are available for every N ≥ 2. A uniform polynomial-time classical method for evaluating one of these sufficient targets remains unproved.</p>
+<p><a href="paper.pdf">Read the companion paper</a> · <a href="../locating-sawtooth/">Return to the original coordinates and Lean proofs</a></p>
+</section>
+<p class="small">IEEE-style research preprint. The new analytic results have paper-level proofs and independent mathematical review; this record does not claim IEEE acceptance, a new Lean verification, or novelty over all prior literature.</p>
+</main>
+<footer><a href="https://domthedeveloper.com/">Dom the Developer</a> · <a href="../../">RSA collection</a> · <a href="https://github.com/DomTheDeveloper/math/tree/main/problems/rsa/papers/universal-selectors">Source repository</a></footer>
+</body>
+</html>
