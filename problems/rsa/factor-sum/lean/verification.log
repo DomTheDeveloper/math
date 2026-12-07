@@ -1,0 +1,5 @@
+'FactorSum.mixed_sum_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorSum.totient_sum_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorSum.factor_sum_from_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorSum.decoding_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorSum.count_gcd_predicate' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -22,6 +22,12 @@ The guide distinguishes the incomplete character sum needed for a structured qua
 
 The [separate external proof and rate audits](lean/projects/generalized-sieve/SOURCES.md#completed-explicit-rate-audit) now contain 29 theorems and 42 public declarations: 20 rate-audit theorems and nine sufficient-cutoff growth theorems. The growth lower bound concerns one particular sufficient binary-input-length cutoff; it is neither a necessary threshold nor a lower bound on actual running time. These inventories remain separate from both packages. [Growth replay](lean/projects/generalized-sieve/receipts/external-growth-verification.json)
 
+## From Repeated Addition to the Factor Sum
+
+[Reading page](factor-sum/) · [PDF](factor-sum/paper.pdf) · [LaTeX](factor-sum/paper.tex) · [Original text](factor-sum/paper.md) · [Lean proofs](factor-sum/lean/) · [Exact checks](factor-sum/verification.json)
+
+Repeated addition connects the factor sum and gap to Euler's totient and the count of non-coprime integers. The requested explanation is preserved as written, with complete elementary proofs, the 77 example, and an explicit distinction between an exact N-only formula and efficient evaluation.
+
 ## Main papers
 
 [The seven-paper collection](main/) brings together binary restoration, prime-product hulls, power-sum fibers, small-width reversible circuits, full-period barriers, geometric aggregation, and known-product reversible dynamics. Each has a PDF, editable LaTeX, and an explicit account of its proof and evidence scope. [Download all seven](main/rsa-main-papers.zip) · [Reading page](https://domthedeveloper.com/math/problems/rsa/main/)

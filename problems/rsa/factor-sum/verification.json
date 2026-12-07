@@ -1,0 +1,47 @@
+{
+  "author": "Dom the Developer",
+  "scope": "All distinct-prime pairs with both primes below 100",
+  "status": "passed",
+  "pair_count": 300,
+  "maximum_N": 8633,
+  "maximum_product_bits": 14,
+  "count_gcd_tests": 528902,
+  "mixed_sum_equivalence_checks": 554642,
+  "count_inputs": [
+    "N"
+  ],
+  "factors_used_only_for_control_generation_and_verification": true,
+  "example_77": {
+    "noncoprime_integers": [
+      7,
+      11,
+      14,
+      21,
+      22,
+      28,
+      33,
+      35,
+      42,
+      44,
+      49,
+      55,
+      56,
+      63,
+      66,
+      70,
+      77
+    ],
+    "count": 17,
+    "totient": 60,
+    "derived_factor_sum": 18,
+    "decoded_pair": [
+      11,
+      7
+    ]
+  },
+  "square_case_49": {
+    "count": 7,
+    "distinct_prime_identity_applicable": false
+  },
+  "performance_claim": "No cryptographic-scale or asymptotic improvement claimed"
+}

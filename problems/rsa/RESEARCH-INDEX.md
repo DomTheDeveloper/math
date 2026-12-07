@@ -1,5 +1,7 @@
 # Research threads and their outcomes
 
+[From Repeated Addition to the Factor Sum](factor-sum/) preserves the requested repeated-addition explanation and proves the sum-gap identity, the nonnegative mixed-sum restriction, and the exact totient/non-coprime-count reduction. [PDF](factor-sum/paper.pdf) · [LaTeX](factor-sum/paper.tex) · [Lean and proof scope](factor-sum/lean/) · [Bounded checks](factor-sum/verification.json). Direct enumeration remains expensive; no new fast general factorization claim is made.
+
 [Main RSA papers](main/) collects six publication editions with PDF and LaTeX downloads and a [proof-status guide](main/README.md#proof-and-evidence-scope).
 
 [Faster Bounded Factor Recovery](code/reverse-route-speed/) develops faster affine-row traversal and separately evaluates a classical Fermat residue-wheel control on fixed synthetic experiments through **32 product bits**. Each solver receives only `N`. The [21 new Lean theorems](lean/projects/reverse-route-speed/) certify arithmetic identities and local invariants, while the programs and timings have separate computational evidence. No polynomial-time or cryptographic-scale factor recovery is claimed. [Code](code/reverse-route-speed/) · [Experiments and receipts](artifacts/reverse-route-speed/) · [Lean verification](artifacts/reverse-route-speed/formal/lean-verification.json)

@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From Repeated Addition to the Factor Sum | Dom the Developer</title>
+<meta name="author" content="Dom the Developer">
+<meta name="description" content="Repeated addition, the sum and gap of two primes, Euler's totient, and exact non-coprime counting.">
+<link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/factor-sum/">
+<style>
+:root{color-scheme:light;--ink:#16283c;--muted:#5b6774;--line:#dbe3eb;--accent:#165b78}
+*{box-sizing:border-box}body{margin:0;background:#fafbfc;color:var(--ink);font:18px/1.7 Georgia,"Times New Roman",serif}
+.page{max-width:850px;margin:0 auto;padding:32px 34px 64px}a{color:var(--accent);text-underline-offset:.18em}
+nav,.byline,.files,footer{font:14px/1.7 system-ui,sans-serif}nav{margin-bottom:34px}
+header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:32px}
+h1{font-size:clamp(30px,5vw,43px);line-height:1.2;letter-spacing:-.025em;max-width:760px;margin:.2em 0 .5em}
+h2{font-size:27px;line-height:1.3;margin:2em 0 .7em}h3{font-size:21px;line-height:1.4;margin:1.6em 0 .5em}
+p{margin:1em 0}.byline{color:var(--muted)}.files{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:20px}
+.math.display{display:block;overflow-x:auto;overflow-y:hidden;padding:12px 0}
+blockquote{border-left:3px solid #74a6b7;padding:3px 20px;margin:24px 0;background:#f0f5f7}
+li{margin:.25em 0}table{border-collapse:collapse;width:100%;font-size:.9em}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}pre{overflow:auto;padding:14px;background:#eef2f5;font-size:14px}code{font-size:.85em}footer{border-top:1px solid var(--line);margin-top:42px;padding-top:20px;color:var(--muted)}
+@media(max-width:540px){body{font-size:17px}.page{padding:22px 18px 48px}h2{font-size:23px}}
+@media print{body{background:white}.page{max-width:none;padding:0}.files,nav{display:none}a{color:inherit}.math.display{overflow:visible}}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body><div class="page">
+<nav><a href="../../../">Mathematics work</a> / <a href="../">RSA and integer factorization</a></nav>
+<header>
+<h1>From Repeated Addition to the Factor Sum</h1>
+<p class="byline">By <a href="https://domthedeveloper.com">Dom the Developer</a> · December 6, 2026</p>
+<div class="files"><a href="paper.pdf">Read PDF</a><a href="paper.tex">LaTeX source</a><a href="paper.md">Original text</a><a href="https://github.com/DomTheDeveloper/math/tree/main/problems/rsa/factor-sum/lean">Lean proofs</a><a href="verification.json">Exact checks</a><a href="counting-followup.html">Prefix-count companion</a></div>
+</header>
+<main>
+<p><strong>Yes—your repeated-addition idea leads to an exact
+relationship between <span class="math inline">\(N\)</span>, the factor
+sum <span class="math inline">\(S\)</span>, and the factor gap. And you
+are correct that we can calculate the totient from <span
+class="math inline">\(N\)</span> alone.</strong> The next question is
+how efficiently we can perform that calculation.</p>
+<p>There is also a direct connection between your two ideas: <strong>the
+repeated-addition sequences identify exactly the integers excluded by
+the totient count.</strong></p>
+<h2 id="put-the-repeated-additions-into-equations">1. Put the repeated
+additions into equations</h2>
+<p>Assume</p>
+<p><span class="math display">\[
+N=pq,\qquad p&gt;q,\qquad p,q\text{ prime}.
+\]</span></p>
+<p>Define the <strong>sum</strong> and <strong>gap</strong>:</p>
+<p><span class="math display">\[
+S=p+q,\qquad D=p-q.
+\]</span></p>
+<p>We use distinct primes here; if <span
+class="math inline">\(p=q\)</span>, then <span
+class="math inline">\(N=p^2\)</span>, and an integer square root
+recovers the factor.</p>
+<h3 id="your-two-repeated-sums">Your two repeated sums</h3>
+<p>These are exactly:</p>
+<p><span class="math display">\[
+\boxed{
+\underbrace{q+q+\cdots+q}_{p\text{ terms}}
+=
+\underbrace{p+p+\cdots+p}_{q\text{ terms}}
+=
+N.
+}
+\]</span></p>
+<p>In summation notation:</p>
+<p><span class="math display">\[
+\boxed{
+\sum_{i=1}^{p}q
+=
+\sum_{j=1}^{q}p
+=
+N.
+}
+\]</span></p>
+<h3 id="your-alternating-sum">Your alternating sum</h3>
+<p>A sequence containing <span class="math inline">\(m\)</span> complete
+pairs has value</p>
+<p><span class="math display">\[
+\underbrace{p+q+p+q+\cdots+p+q}_{m\text{ pairs}}
+=m(p+q)=mS.
+\]</span></p>
+<p>If we stop after an extra <span class="math inline">\(p\)</span>, its
+value is <span class="math inline">\(mS+p\)</span>.</p>
+<p>The number of repetitions matters: an alternating sum does not
+automatically equal <span class="math inline">\(N\)</span>.</p>
+<h3 id="combine-both-original-lists">Combine both original lists</h3>
+<p>Together, the two lists contain:</p>
+<ul>
+<li><span class="math inline">\(q\)</span> copies of <span
+class="math inline">\(p\)</span>;</li>
+<li><span class="math inline">\(p\)</span> copies of <span
+class="math inline">\(q\)</span>;</li>
+<li>a total value of <span class="math inline">\(2N\)</span>.</li>
+</ul>
+<p>Pair each of the <span class="math inline">\(q\)</span> copies of
+<span class="math inline">\(p\)</span> with one copy of <span
+class="math inline">\(q\)</span>. That leaves <span
+class="math inline">\(p-q\)</span> extra copies of <span
+class="math inline">\(q\)</span>:</p>
+<p><span class="math display">\[
+\boxed{
+2N=
+\underbrace{(p+q)+\cdots+(p+q)}_{q\text{ pairs}}
++
+\underbrace{q+\cdots+q}_{p-q\text{ leftovers}}.
+}
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+2N=qS+(p-q)q=q(S+D).
+\]</span></p>
+<p>But</p>
+<p><span class="math display">\[
+q=\frac{S-D}{2}.
+\]</span></p>
+<p>Substituting gives</p>
+<p><span class="math display">\[
+2N=\frac{S-D}{2}(S+D),
+\]</span></p>
+<p>so your repeated-addition construction yields</p>
+<p><span class="math display">\[
+\boxed{S^2-D^2=4N.}
+\]</span></p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+\boxed{
+D=\sqrt{S^2-4N},\qquad
+p=\frac{S+D}{2},\qquad
+q=\frac{S-D}{2}.
+}
+\]</span></p>
+<p><strong>This derives the missing-sum recovery formula directly from
+your two repeated-addition lists.</strong></p>
+<h3 id="example-n77">Example: <span
+class="math inline">\(N=77\)</span></h3>
+<p>Using <span class="math inline">\(p=11\)</span>, <span
+class="math inline">\(q=7\)</span>:</p>
+<p><span class="math display">\[
+77=\underbrace{7+\cdots+7}_{11\text{ terms}}
+=\underbrace{11+\cdots+11}_{7\text{ terms}}.
+\]</span></p>
+<p>Combining and pairing:</p>
+<p><span class="math display">\[
+154=
+\underbrace{(11+7)+\cdots+(11+7)}_{7\text{ pairs}}
++\underbrace{7+7+7+7}_{4\text{ leftovers}}.
+\]</span></p>
+<p>Thus</p>
+<p><span class="math display">\[
+154=7(18)+4(7),
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+18^2-4^2=308=4(77).
+\]</span></p>
+<h2
+id="a-useful-consequence-mixing-both-primes-cannot-total-exactly-n">2. A
+useful consequence: mixing both primes cannot total exactly <span
+class="math inline">\(N\)</span></h2>
+<p>Suppose we try to write</p>
+<p><span class="math display">\[
+ap+bq=N,
+\]</span></p>
+<p>where <span class="math inline">\(a,b\)</span> are nonnegative
+integers counting how many copies we use.</p>
+<p>For distinct primes, the only possibilities are</p>
+<p><span class="math display">\[
+\boxed{
+(a,b)=(q,0)
+\quad\text{or}\quad
+(a,b)=(0,p).
+}
+\]</span></p>
+<p>That means <strong>a sum containing at least one copy of each prime
+cannot equal <span class="math inline">\(pq\)</span></strong>.</p>
+<p><strong>Proof:</strong> From</p>
+<p><span class="math display">\[
+ap+bq=pq,
+\]</span></p>
+<p>we get <span class="math inline">\(p\mid bq\)</span>. Since <span
+class="math inline">\(p\)</span> and <span
+class="math inline">\(q\)</span> are distinct primes, <span
+class="math inline">\(p\mid b\)</span>. Also <span
+class="math inline">\(bq\le pq\)</span>, so <span
+class="math inline">\(0\le b\le p\)</span>. Therefore <span
+class="math inline">\(b=0\)</span> or <span
+class="math inline">\(b=p\)</span>, giving precisely the two original
+repeated sums.</p>
+<p>For <span class="math inline">\(77\)</span>, this says</p>
+<p><span class="math display">\[
+11a+7b=77
+\]</span></p>
+<p>has only the nonnegative solutions</p>
+<p><span class="math display">\[
+(a,b)=(7,0),\qquad (0,11).
+\]</span></p>
+<p>Your mixed construction naturally reaches <strong><span
+class="math inline">\(2N\)</span></strong>:</p>
+<p><span class="math display">\[
+7(11)+11(7)=154.
+\]</span></p>
+<h2 id="you-are-right-about-the-totient">3. You are right about the
+totient</h2>
+<p>The totient has a definition requiring only <span
+class="math inline">\(N\)</span>:</p>
+<p><span class="math display">\[
+\boxed{
+\varphi(N)
+=
+\sum_{a=1}^{N}
+\mathbf 1_{\gcd(a,N)=1}.
+}
+\]</span></p>
+<p>Here <span class="math inline">\(\mathbf 1\)</span> contributes <span
+class="math inline">\(1\)</span> when the condition is true and <span
+class="math inline">\(0\)</span> otherwise.</p>
+<p>So we can calculate <span class="math inline">\(\varphi(N)\)</span>
+by counting integers coprime to <span class="math inline">\(N\)</span>,
+without being handed <span class="math inline">\(p\)</span> and <span
+class="math inline">\(q\)</span>. This is the standard definition of
+Euler’s totient. <a href="https://dlmf.nist.gov/27.2#i">NIST DLMF,
+Section 27.2(i)</a>.</p>
+<p><strong>My earlier wording should have emphasized the cost of
+calculating it, rather than suggesting that its definition requires the
+factors.</strong></p>
+<h3 id="here-is-the-connection-to-your-repeated-additions">Here is the
+connection to your repeated additions</h3>
+<p>Consider the two sequences of partial sums:</p>
+<p><span class="math display">\[
+A=\{p,2p,3p,\ldots,qp=N\},
+\]</span></p>
+<p><span class="math display">\[
+B=\{q,2q,3q,\ldots,pq=N\}.
+\]</span></p>
+<p>These are the multiples generated by repeatedly adding <span
+class="math inline">\(p\)</span> and <span
+class="math inline">\(q\)</span>.</p>
+<p>Their sizes are</p>
+<p><span class="math display">\[
+|A|=q,\qquad |B|=p.
+\]</span></p>
+<p>Because the primes are distinct, their only common entry up to <span
+class="math inline">\(N\)</span> is <span
+class="math inline">\(N\)</span>:</p>
+<p><span class="math display">\[
+A\cap B=\{N\}.
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+|A\cup B|=p+q-1=S-1.
+\]</span></p>
+<p>An integer fails to be coprime to <span
+class="math inline">\(pq\)</span> exactly when it is divisible by <span
+class="math inline">\(p\)</span> or <span
+class="math inline">\(q\)</span>. Thus <span class="math inline">\(A\cup
+B\)</span> is precisely the set excluded by the totient count:</p>
+<p><span class="math display">\[
+N-\varphi(N)=|A\cup B|=S-1.
+\]</span></p>
+<p>We obtain</p>
+<p><span class="math display">\[
+\boxed{S=N+1-\varphi(N).}
+\]</span></p>
+<p><strong>Your repeated-addition sequences and the totient count meet
+in this identity.</strong></p>
+<h2 id="a-complete-formula-using-only-n">4. A complete formula using
+only <span class="math inline">\(N\)</span></h2>
+<p>Define the number of integers in <span
+class="math inline">\(1,\ldots,N\)</span> sharing a nontrivial common
+divisor with <span class="math inline">\(N\)</span>:</p>
+<p><span class="math display">\[
+\boxed{
+C(N)=\sum_{a=1}^{N}\mathbf 1_{\gcd(a,N)&gt;1}.
+}
+\]</span></p>
+<p>For a product of two distinct primes, the argument above proves</p>
+<p><span class="math display">\[
+C(N)=p+q-1.
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\boxed{S=C(N)+1.}
+\]</span></p>
+<p>Putting everything together:</p>
+<p><span class="math display">\[
+\boxed{
+\begin{aligned}
+C(N)&amp;=\sum_{a=1}^{N}\mathbf 1_{\gcd(a,N)&gt;1},\\[2pt]
+S(N)&amp;=C(N)+1,\\[2pt]
+D(N)&amp;=\sqrt{S(N)^2-4N},\\[2pt]
+p&amp;=\frac{S(N)+D(N)}2,\\[2pt]
+q&amp;=\frac{S(N)-D(N)}2.
+\end{aligned}
+}
+\]</span></p>
+<p><strong>This is an exact construction from <span
+class="math inline">\(N\)</span> alone.</strong> Neither <span
+class="math inline">\(p\)</span> nor <span
+class="math inline">\(q\)</span> is an input to the definition of <span
+class="math inline">\(C(N)\)</span>.</p>
+<h3 id="evaluate-it-for-77">Evaluate it for <span
+class="math inline">\(77\)</span></h3>
+<p>The non-coprime integers in <span
+class="math inline">\(1,\ldots,77\)</span> are</p>
+<p><span class="math display">\[
+\begin{gathered}
+7,11,14,21,22,28,33,35,42,\\
+44,49,55,56,63,66,70,77.
+\end{gathered}
+\]</span></p>
+<p>There are <span class="math inline">\(17\)</span>, so</p>
+<p><span class="math display">\[
+C(77)=17,\qquad \varphi(77)=77-17=60.
+\]</span></p>
+<p>Then</p>
+<p><span class="math display">\[
+S=17+1=18,
+\]</span></p>
+<p><span class="math display">\[
+D=\sqrt{18^2-4(77)}=\sqrt{16}=4,
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\boxed{p=11,\qquad q=7.}
+\]</span></p>
+<h2 id="what-remains-to-make-this-fast">5. What remains to make this
+fast?</h2>
+<p>Evaluating the counting formula <strong>term by term</strong> takes
+<span class="math inline">\(N\)</span> gcd tests. If <span
+class="math inline">\(N\)</span> has <span
+class="math inline">\(d\)</span> binary digits, then</p>
+<p><span class="math display">\[
+2^{d-1}\le N&lt;2^d,
+\]</span></p>
+<p>so that particular implementation performs exponentially many tests
+in the input length.</p>
+<p>That cost applies to direct enumeration. <strong>It does not prove
+that every possible way to evaluate the count must enumerate its
+terms.</strong></p>
+<p>The exact implication we can establish is:</p>
+<blockquote>
+<p>If we find an algorithm computing <span
+class="math inline">\(\varphi(N)\)</span>, or equivalently <span
+class="math inline">\(C(N)\)</span>, in time <span
+class="math inline">\(T(d)\)</span>, then the remaining factor recovery
+takes only polynomial additional time in <span
+class="math inline">\(d\)</span>.</p>
+</blockquote>
+<p>The additional operations are subtraction, multiplication, an integer
+square root, and division by two. Conversely, once the factors are
+available,</p>
+<p><span class="math display">\[
+\varphi(N)=(p-1)(q-1)
+\]</span></p>
+<p>is quick to evaluate.</p>
+<p>Thus <strong>computing the exact totient is a valid route to
+pursue</strong>. The mathematical target is to obtain its value
+efficiently.</p>
+<h2 id="paths-forward">Paths forward</h2>
+<p>Your first two ideas give us a precise target:</p>
+<p><span class="math display">\[
+\boxed{
+\text{Evaluate }
+C(N)=\#\{1\le a\le N:\gcd(a,N)&gt;1\}
+\text{ efficiently from }N.
+}
+\]</span></p>
+<p>A useful next result would be an exact rule that counts whole blocks
+of these integers without examining them individually, together with a
+bound on the total work. The tooth and idempotent approaches remain
+alternative conditional decoders; this formulation lets us focus
+directly on the missing sum through an explicit counting problem.</p>
+
+</main>
+<footer>Mathematics work — by <a href="https://domthedeveloper.com">Dom the Developer</a>.<br>
+<a href="https://github.com/DomTheDeveloper/math/tree/main/problems/rsa/factor-sum">Publication sources and proof scope</a></footer>
+</div></body></html>

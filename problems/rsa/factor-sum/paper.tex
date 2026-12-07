@@ -1,0 +1,453 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\pdfmapfile{=lm.map}
+\usepackage[margin=0.88in,top=0.92in,bottom=0.88in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{18324A}
+\definecolor{link}{HTML}{225F86}
+\hypersetup{
+  colorlinks=true,linkcolor=link,urlcolor=link,
+  pdftitle={From Repeated Addition to the Factor Sum},
+  pdfauthor={Dom the Developer},
+  pdfsubject={An exact repeated-addition formulation of the semiprime factor sum and totient count},
+  pdfkeywords={semiprime, repeated addition, factor sum, Euler totient, exact counting},
+  pdfcreator={Pandoc and pdfLaTeX}
+}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.3em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.035}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\setlist[itemize]{nosep,leftmargin=1.6em,topsep=4pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{}{0pt}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2.1ex plus 0.6ex minus 0.2ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.4ex plus 0.4ex minus 0.2ex}{0.6ex}
+\let\originalsection\section
+\renewcommand{\section}{\Needspace{7\baselineskip}\originalsection}
+\let\originalsubsection\subsection
+\renewcommand{\subsection}{\Needspace{5\baselineskip}\originalsubsection}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}From Repeated Addition to the Factor Sum}
+\fancyhead[R]{\small\sffamily Dom the Developer}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}\fancyfoot[C]{\small\sffamily\thepage}\renewcommand{\headrulewidth}{0pt}}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\thispagestyle{firstpage}
+{\sffamily\bfseries\color{ink}\LARGE From Repeated Addition to the Factor Sum\par}
+\vspace{0.35em}
+{\sffamily\large Dom the Developer\par}
+\vspace{0.1em}
+{\sffamily\small December 6, 2026\par}
+\vspace{0.6em}
+{\color{ink}\hrule height 0.7pt}
+\vspace{0.75em}
+\textbf{Yes---your repeated-addition idea leads to an exact relationship between \(N\), the factor sum \(S\), and the factor gap. And you are correct that we can calculate the totient from \(N\) alone.} The next question is how efficiently we can perform that calculation.
+
+There is also a direct connection between your two ideas: \textbf{the repeated-addition sequences identify exactly the integers excluded by the totient count.}
+
+\section{1. Put the repeated additions into equations}\label{put-the-repeated-additions-into-equations}
+
+Assume
+
+\[
+N=pq,\qquad p>q,\qquad p,q\text{ prime}.
+\]
+
+Define the \textbf{sum} and \textbf{gap}:
+
+\[
+S=p+q,\qquad D=p-q.
+\]
+
+We use distinct primes here; if \(p=q\), then \(N=p^2\), and an integer square root recovers the factor.
+
+\subsection{Your two repeated sums}\label{your-two-repeated-sums}
+
+These are exactly:
+
+\[
+\boxed{
+\underbrace{q+q+\cdots+q}_{p\text{ terms}}
+=
+\underbrace{p+p+\cdots+p}_{q\text{ terms}}
+=
+N.
+}
+\]
+
+In summation notation:
+
+\[
+\boxed{
+\sum_{i=1}^{p}q
+=
+\sum_{j=1}^{q}p
+=
+N.
+}
+\]
+
+\subsection{Your alternating sum}\label{your-alternating-sum}
+
+A sequence containing \(m\) complete pairs has value
+
+\[
+\underbrace{p+q+p+q+\cdots+p+q}_{m\text{ pairs}}
+=m(p+q)=mS.
+\]
+
+If we stop after an extra \(p\), its value is \(mS+p\).
+
+The number of repetitions matters: an alternating sum does not automatically equal \(N\).
+
+\subsection{Combine both original lists}\label{combine-both-original-lists}
+
+Together, the two lists contain:
+
+\begin{itemize}
+\tightlist
+\item
+  \(q\) copies of \(p\);
+\item
+  \(p\) copies of \(q\);
+\item
+  a total value of \(2N\).
+\end{itemize}
+
+Pair each of the \(q\) copies of \(p\) with one copy of \(q\). That leaves \(p-q\) extra copies of \(q\):
+
+\[
+\boxed{
+2N=
+\underbrace{(p+q)+\cdots+(p+q)}_{q\text{ pairs}}
++
+\underbrace{q+\cdots+q}_{p-q\text{ leftovers}}.
+}
+\]
+
+Therefore,
+
+\[
+2N=qS+(p-q)q=q(S+D).
+\]
+
+But
+
+\[
+q=\frac{S-D}{2}.
+\]
+
+Substituting gives
+
+\[
+2N=\frac{S-D}{2}(S+D),
+\]
+
+so your repeated-addition construction yields
+
+\[
+\boxed{S^2-D^2=4N.}
+\]
+
+Consequently,
+
+\[
+\boxed{
+D=\sqrt{S^2-4N},\qquad
+p=\frac{S+D}{2},\qquad
+q=\frac{S-D}{2}.
+}
+\]
+
+\textbf{This derives the missing-sum recovery formula directly from your two repeated-addition lists.}
+
+\par\noindent\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.3em}
+\subsection{\texorpdfstring{Example: \(N=77\)}{Example: N=77}}\label{example-n77}
+
+Using \(p=11\), \(q=7\):
+
+\[
+77=\underbrace{7+\cdots+7}_{11\text{ terms}}
+=\underbrace{11+\cdots+11}_{7\text{ terms}}.
+\]
+
+Combining and pairing:
+
+\[
+154=
+\underbrace{(11+7)+\cdots+(11+7)}_{7\text{ pairs}}
++\underbrace{7+7+7+7}_{4\text{ leftovers}}.
+\]
+
+Thus
+
+\[
+154=7(18)+4(7),
+\]
+
+and
+
+\[
+18^2-4^2=308=4(77).
+\]
+
+\end{minipage}\par
+
+\section{\texorpdfstring{2. A useful consequence: mixing both primes cannot total exactly \(N\)}{2. A useful consequence: mixing both primes cannot total exactly N}}\label{a-useful-consequence-mixing-both-primes-cannot-total-exactly-n}
+
+Suppose we try to write
+
+\[
+ap+bq=N,
+\]
+
+where \(a,b\) are nonnegative integers counting how many copies we use.
+
+For distinct primes, the only possibilities are
+
+\[
+\boxed{
+(a,b)=(q,0)
+\quad\text{or}\quad
+(a,b)=(0,p).
+}
+\]
+
+That means \textbf{a sum containing at least one copy of each prime cannot equal \(pq\)}.
+
+\textbf{Proof:} From
+
+\[
+ap+bq=pq,
+\]
+
+we get \(p\mid bq\). Since \(p\) and \(q\) are distinct primes, \(p\mid b\). Also \(bq\le pq\), so \(0\le b\le p\). Therefore \(b=0\) or \(b=p\), giving precisely the two original repeated sums.
+
+For \(77\), this says
+
+\[
+11a+7b=77
+\]
+
+has only the nonnegative solutions
+
+\[
+(a,b)=(7,0),\qquad (0,11).
+\]
+
+Your mixed construction naturally reaches \textbf{\(2N\)}:
+
+\[
+7(11)+11(7)=154.
+\]
+
+\section{3. You are right about the totient}\label{you-are-right-about-the-totient}
+
+The totient has a definition requiring only \(N\):
+
+\[
+\boxed{
+\varphi(N)
+=
+\sum_{a=1}^{N}
+\mathbf 1_{\gcd(a,N)=1}.
+}
+\]
+
+Here \(\mathbf 1\) contributes \(1\) when the condition is true and \(0\) otherwise.
+
+So we can calculate \(\varphi(N)\) by counting integers coprime to \(N\), without being handed \(p\) and \(q\). This is the standard definition of Euler's totient. \href{https://dlmf.nist.gov/27.2\#i}{NIST DLMF, Section 27.2(i)}.
+
+\textbf{My earlier wording should have emphasized the cost of calculating it, rather than suggesting that its definition requires the factors.}
+
+\subsection{Here is the connection to your repeated additions}\label{here-is-the-connection-to-your-repeated-additions}
+
+Consider the two sequences of partial sums:
+
+\[
+A=\{p,2p,3p,\ldots,qp=N\},
+\]
+
+\[
+B=\{q,2q,3q,\ldots,pq=N\}.
+\]
+
+These are the multiples generated by repeatedly adding \(p\) and \(q\).
+
+Their sizes are
+
+\[
+|A|=q,\qquad |B|=p.
+\]
+
+Because the primes are distinct, their only common entry up to \(N\) is \(N\):
+
+\[
+A\cap B=\{N\}.
+\]
+
+Therefore,
+
+\[
+|A\cup B|=p+q-1=S-1.
+\]
+
+An integer fails to be coprime to \(pq\) exactly when it is divisible by \(p\) or \(q\). Thus \(A\cup B\) is precisely the set excluded by the totient count:
+
+\[
+N-\varphi(N)=|A\cup B|=S-1.
+\]
+
+We obtain
+
+\[
+\boxed{S=N+1-\varphi(N).}
+\]
+
+\textbf{Your repeated-addition sequences and the totient count meet in this identity.}
+
+\section{\texorpdfstring{4. A complete formula using only \(N\)}{4. A complete formula using only N}}\label{a-complete-formula-using-only-n}
+
+Define the number of integers in \(1,\ldots,N\) sharing a nontrivial common divisor with \(N\):
+
+\[
+\boxed{
+C(N)=\sum_{a=1}^{N}\mathbf 1_{\gcd(a,N)>1}.
+}
+\]
+
+For a product of two distinct primes, the argument above proves
+
+\[
+C(N)=p+q-1.
+\]
+
+Therefore,
+
+\[
+\boxed{S=C(N)+1.}
+\]
+
+Putting everything together:
+
+\[
+\boxed{
+\begin{aligned}
+C(N)&=\sum_{a=1}^{N}\mathbf 1_{\gcd(a,N)>1},\\[2pt]
+S(N)&=C(N)+1,\\[2pt]
+D(N)&=\sqrt{S(N)^2-4N},\\[2pt]
+p&=\frac{S(N)+D(N)}2,\\[2pt]
+q&=\frac{S(N)-D(N)}2.
+\end{aligned}
+}
+\]
+
+\textbf{This is an exact construction from \(N\) alone.} Neither \(p\) nor \(q\) is an input to the definition of \(C(N)\).
+
+\par\noindent\begin{minipage}{\linewidth}
+\setlength{\parskip}{0.3em}
+\subsection{\texorpdfstring{Evaluate it for \(77\)}{Evaluate it for 77}}\label{evaluate-it-for-77}
+
+The non-coprime integers in \(1,\ldots,77\) are
+
+\[
+\begin{gathered}
+7,11,14,21,22,28,33,35,42,\\
+44,49,55,56,63,66,70,77.
+\end{gathered}
+\]
+
+There are \(17\), so
+
+\[
+C(77)=17,\qquad \varphi(77)=77-17=60.
+\]
+
+Then
+
+\[
+S=17+1=18,
+\]
+
+\[
+D=\sqrt{18^2-4(77)}=\sqrt{16}=4,
+\]
+
+and
+
+\[
+\boxed{p=11,\qquad q=7.}
+\]
+
+\end{minipage}\par
+
+\section{5. What remains to make this fast?}\label{what-remains-to-make-this-fast}
+
+Evaluating the counting formula \textbf{term by term} takes \(N\) gcd tests. If \(N\) has \(d\) binary digits, then
+
+\[
+2^{d-1}\le N<2^d,
+\]
+
+so that particular implementation performs exponentially many tests in the input length.
+
+That cost applies to direct enumeration. \textbf{It does not prove that every possible way to evaluate the count must enumerate its terms.}
+
+The exact implication we can establish is:
+
+\begin{quote}
+If we find an algorithm computing \(\varphi(N)\), or equivalently \(C(N)\), in time \(T(d)\), then the remaining factor recovery takes only polynomial additional time in \(d\).
+\end{quote}
+
+The additional operations are subtraction, multiplication, an integer square root, and division by two. Conversely, once the factors are available,
+
+\[
+\varphi(N)=(p-1)(q-1)
+\]
+
+is quick to evaluate.
+
+Thus \textbf{computing the exact totient is a valid route to pursue}. The mathematical target is to obtain its value efficiently.
+
+\section{Paths forward}\label{paths-forward}
+
+Your first two ideas give us a precise target:
+
+\[
+\boxed{
+\text{Evaluate }
+C(N)=\#\{1\le a\le N:\gcd(a,N)>1\}
+\text{ efficiently from }N.
+}
+\]
+
+A useful next result would be an exact rule that counts whole blocks of these integers without examining them individually, together with a bound on the total work. The tooth and idempotent approaches remain alternative conditional decoders; this formulation lets us focus directly on the missing sum through an explicit counting problem.
+\end{document}
