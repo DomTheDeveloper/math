@@ -115,6 +115,8 @@ by Dom the Developer
 
 ## RSA and integer factorization
 
+- [Locating the Sawtooth: Coordinates and Rotations](problems/rsa/papers/locating-sawtooth/) · [IEEE PDF](problems/rsa/papers/locating-sawtooth/paper.pdf) · [LaTeX](problems/rsa/papers/locating-sawtooth/paper.tex) · [39-theorem Lean companion](problems/rsa/lean/projects/locating-sawtooth/) — Exact feature coordinates at 0° and 90°, conditional recovery from the selected cavity or peak, and complete toy crossing data. The efficient general N-only selector remains open.
+
 - [From Repeated Addition to the Factor Sum](problems/rsa/factor-sum/) · [PDF](problems/rsa/factor-sum/paper.pdf) · [LaTeX](problems/rsa/factor-sum/paper.tex) · [Lean](problems/rsa/factor-sum/lean/) — Repeated-addition identities, the factor sum and gap, and exact non-coprime counting; complete elementary proofs with explicit counting costs.
 
 - [Prime-Pair Function Map](problems/rsa/papers/pq-function-map/) · [Lean](problems/rsa/lean/RSA/FunctionMap.lean) — Fixed-polynomial classification and rounded-norm recovery when N and an additional observation are supplied; no fast N-only evaluator is claimed.

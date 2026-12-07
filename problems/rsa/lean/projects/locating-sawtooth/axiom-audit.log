@@ -1,0 +1,39 @@
+'LocatingSawtooth.row_product_identity' depends on axioms: [propext]
+'LocatingSawtooth.tip_eq_base_add' depends on axioms: [propext, Quot.sound]
+'LocatingSawtooth.next_base_eq_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocatingSawtooth.right_is_next_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocatingSawtooth.right_eq_tip_add_one' does not depend on any axioms
+'LocatingSawtooth.right_sub_left' depends on axioms: [propext, Quot.sound]
+'LocatingSawtooth.tip_sub_left' depends on axioms: [propext, Quot.sound]
+'LocatingSawtooth.vertex_sub_left' depends on axioms: [propext, Quot.sound]
+'LocatingSawtooth.recover_row_rank' depends on axioms: [propext, Quot.sound]
+'LocatingSawtooth.recover_column_rank' depends on axioms: [propext, Quot.sound]
+'LocatingSawtooth.vertex_in_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocatingSawtooth.turnBack_turn90' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocatingSawtooth.turn90_turnBack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocatingSawtooth.turn90_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocatingSawtooth.vertical_rotates_to_horizontal' does not depend on any axioms
+'LocatingSawtooth.horizontal_rotates_to_vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocatingSawtooth.fresh_vertical_coordinate' does not depend on any axioms
+'LocatingSawtooth.rotated_vertex' does not depend on any axioms
+'LocatingSawtooth.rotated_peak' does not depend on any axioms
+'LocatingSawtooth.rotated_left' does not depend on any axioms
+'LocatingSawtooth.rotated_right' does not depend on any axioms
+'LocatingSawtooth.vertex_guide_known' depends on axioms: [propext]
+'LocatingSawtooth.vertex_left_coincidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocatingSawtooth.vertex_peak_coincidence' depends on axioms: [propext, Quot.sound]
+'LocatingSawtooth.recover_left_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocatingSawtooth.recover_from_left_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocatingSawtooth.recover_pair_from_selected_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocatingSawtooth.conditional_selector_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocatingSawtooth.peak_gcd_coprime' depends on axioms: [propext]
+'LocatingSawtooth.peak_gcd_distinct_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocatingSawtooth.peak_gcd_below_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocatingSawtooth.peak_equal_input' depends on axioms: [propext]
+'LocatingSawtooth.product_height_below_peak' does not depend on any axioms
+'LocatingSawtooth.ordered_prime_products_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocatingSawtooth.example_offsets' depends on axioms: [propext]
+'LocatingSawtooth.example_features' depends on axioms: [propext]
+'LocatingSawtooth.example_rotated_features' depends on axioms: [propext]
+'LocatingSawtooth.example_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocatingSawtooth.example_prime_values' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,25 @@
+{
+  "title": "Locating the Sawtooth",
+  "byline": "Dom the Developer",
+  "manuscript_date": "2026-12-06",
+  "document_class": "IEEEtran 1.8b, journal, 10pt",
+  "compiler": "Tectonic 0.17.0",
+  "command": "tectonic paper.tex --keep-logs --keep-intermediates",
+  "exit_code": 0,
+  "pages": 7,
+  "pdf_bytes": 168336,
+  "unresolved_references": 0,
+  "overfull_boxes": 0,
+  "font_substitution_warnings": 0,
+  "font_encoding": "T1 preloaded before IEEEtran class chooses its Times family",
+  "remaining_diagnostics": "Four underfull hbox/vbox spacing notices only; no font substitutions, missing references, or errors.",
+  "lean_elapsed_seconds_scope": "6.715093 seconds covers compilation and axiom audit together",
+  "theorem_inventory_count": 39,
+  "theorem_inventory_matches_lean_receipt": true,
+  "paper_tex_sha256": "46dbfaa0cf47430c9032a59b1f9a6c01c04be13c53d1663b168186672ff3d0b3",
+  "paper_pdf_sha256": "0a5750c0226fda612ea76dcf0da91482ac28adb2bbce4952e4e36b283ed276a4",
+  "notes": [
+    "Tested build uses Tectonic; system pdflatex lacks its format file.",
+    "Existing figures, IEEEtran class, and Lean sources were not modified."
+  ]
+}

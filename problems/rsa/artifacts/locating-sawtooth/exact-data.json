@@ -1,0 +1,98 @@
+{
+  "N": 91,
+  "p": 13,
+  "q": 7,
+  "r": 6,
+  "s": 4,
+  "features": {
+    "V": [
+      14,
+      91
+    ],
+    "T": [
+      15,
+      143
+    ],
+    "L": [
+      11,
+      26
+    ],
+    "R": [
+      16,
+      34
+    ]
+  },
+  "crossings": [
+    {
+      "row": 6,
+      "prime": 13,
+      "crossing": "14",
+      "integer": true
+    },
+    {
+      "row": 7,
+      "prime": 17,
+      "crossing": "309/17",
+      "integer": false
+    },
+    {
+      "row": 8,
+      "prime": 19,
+      "crossing": "454/19",
+      "integer": false
+    },
+    {
+      "row": 9,
+      "prime": 23,
+      "crossing": "701/23",
+      "integer": false
+    },
+    {
+      "row": 10,
+      "prime": 29,
+      "crossing": "1104/29",
+      "integer": false
+    },
+    {
+      "row": 11,
+      "prime": 31,
+      "crossing": "1455/31",
+      "integer": false
+    },
+    {
+      "row": 12,
+      "prime": 37,
+      "crossing": "2089/37",
+      "integer": false
+    },
+    {
+      "row": 13,
+      "prime": 41,
+      "crossing": "2756/41",
+      "integer": false
+    },
+    {
+      "row": 14,
+      "prime": 43,
+      "crossing": "3402/43",
+      "integer": false
+    }
+  ],
+  "rotation": {
+    "u": "-y",
+    "v": "x"
+  },
+  "source": "https://oeis.org/A339116",
+  "counterexample": {
+    "N": 115,
+    "first_eligible_row_prime": 13,
+    "first_crossing": "188/13",
+    "correct_row_prime": 23,
+    "correct_address": 31
+  },
+  "verification": {
+    "gcd_peak": 13,
+    "all_eligible_rows": 9,
+    "exact_vertices": 1
+  }
+}

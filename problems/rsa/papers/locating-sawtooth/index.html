@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Dom the Developer">
+<meta name="description" content="Exact coordinates of a prime-product sawtooth at zero and ninety degrees, four feature lines, Lean proofs, and the remaining N-only selection problem.">
+<title>Locating the Sawtooth — Dom the Developer</title>
+<link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/papers/locating-sawtooth/">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#202b35;--muted:#53616e;--blue:#173f72;--wine:#73374b;--rule:#ccd5da}
+html{background:#fff;color:var(--ink)}
+body{max-width:64rem;margin:0 auto;padding:0 clamp(1.1rem,4vw,3rem) 2rem;font:1.075rem/1.58 Georgia,"Times New Roman",serif}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:.17em}a:visited{color:#62456e}
+a:hover{color:#832b42}a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+h1,h2,h3{font-weight:600;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(2.2rem,5.1vw,3.4rem);letter-spacing:-.03em;margin:1.4rem 0 .25rem}
+h2{font-size:clamp(1.45rem,3vw,1.8rem);color:var(--wine);margin:2rem 0 .65rem}
+p{margin:.55rem 0 .85rem}.subtitle{font-size:1.25rem;max-width:45rem;margin:.55rem 0}
+.byline{font-style:italic;color:var(--muted)}.date{font: .9rem/1.5 Arial,sans-serif;color:var(--muted)}
+.crumb,.files,footer{font:.92rem/1.6 Arial,sans-serif}.crumb,.files{display:flex;flex-wrap:wrap;column-gap:1rem;row-gap:.25rem}
+.crumb{padding:1.6rem 0 .85rem;border-bottom:1px solid var(--rule)}.files{margin:1.1rem 0 1.5rem}
+.status{border-left:4px solid #287b85;background:#f2f7f7;padding:.8rem 1rem;margin:1.3rem 0}
+.status p{margin:.25rem 0}.status strong{color:#19545c}
+.equation{padding:.7rem 1rem;background:#f8f8f5;border:1px solid #e0e4e2;overflow:auto;text-align:center;font-size:1.2rem}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.99rem;margin:1rem 0}
+th,td{text-align:left;padding:.48rem .58rem;border-bottom:1px solid #dce1e4;vertical-align:top}
+th{border-bottom:1px solid #8c9ca5}td.math{white-space:nowrap}
+figure{margin:1.4rem 0}figure img{display:block;width:100%;height:auto;border:1px solid #e1e7e9}
+figcaption{font-size:.96rem;color:var(--muted);line-height:1.45;margin-top:.6rem}
+code{font:.9em/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.small{font-size:.94rem;color:var(--muted)}li{margin:.4rem 0}footer{border-top:1px solid var(--rule);margin-top:2rem;padding-top:.9rem}
+@media(max-width:38rem){body{font-size:1.025rem}th,td{padding:.4rem .3rem}.equation{font-size:1.05rem}.status{padding:.7rem .8rem}}
+@media print{body{max-width:none;padding:0;font-size:11pt}.crumb,.files,footer{display:none}h1,h2,h3{break-after:avoid}figure,tr,.status{break-inside:avoid}a{color:inherit}}
+</style>
+</head>
+<body>
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../../../">Mathematics work</a><a href="../../">RSA and factorization</a><a href="https://domthedeveloper.com/">Dom the Developer</a></nav>
+<main>
+<header>
+<h1>Locating the Sawtooth</h1>
+<p class="subtitle">Coordinates, rotations, and the remaining selection problem</p>
+<p class="byline">by Dom the Developer</p>
+<p class="date"><time datetime="2026-12-06">December 6, 2026</time></p>
+</header>
+<p>The prime-product map assigns each ordered pair of distinct primes one exact address. A horizontal product line can cross several drawn teeth, while only one crossing is the discrete prime-product sample. This paper locates four features of that sample, follows them through a 90° rotation, and states exactly which selected coordinate would recover a factor.</p>
+<nav class="files" aria-label="Paper and reproducibility files">
+<a href="paper.pdf">IEEE-style PDF</a>
+<a href="paper.tex">LaTeX source</a>
+<a href="../../lean/projects/locating-sawtooth/LocatingSawtooth.lean">Lean proofs</a>
+<a href="../../lean/projects/locating-sawtooth/README.md">Proof scope and build</a>
+<a href="../../code/locating-sawtooth/make_figures.py">Figure code</a>
+<a href="../../artifacts/locating-sawtooth/exact-data.json">Exact coordinates</a>
+</nav>
+<aside class="status" aria-label="Claim status">
+<p><strong>Proved:</strong> coordinate identities, rotation and guide relations, and conditional factor recovery from the selected cavity or peak.</p>
+<p><strong>Verified examples:</strong> the four features of 91 = 13 × 7 and the first-eligible-row counterexample 115 = 23 × 5.</p>
+<p><strong>Open:</strong> an efficient general procedure that selects the appropriate coordinate from N alone. The 39-theorem Lean companion states its formal scope separately from the paper's analytic and complexity arguments.</p>
+</aside>
+<section aria-labelledby="two-views">
+<h2 id="two-views">One map, two orientations</h2>
+<p>Let P<sub>k</sub> be the k-th prime. Row r contains P<sub>r</sub>P<sub>1</sub>, …, P<sub>r</sub>P<sub>r−1</sub>, using the prime-row order of <a href="https://oeis.org/A339116">OEIS A339116</a>. The project's first address is I(6) = 1.</p>
+<p class="equation">B<sub>r</sub> = (r − 1)(r − 2)/2,&emsp;(x, y) = (B<sub>r</sub> + j, P<sub>r</sub>P<sub>j</sub>)</p>
+<figure>
+<a href="figures/map.svg"><img src="figures/map.svg" alt="Prime-product sawtooth at zero and ninety degrees. The level 91 crosses several drawn teeth but only one exact product vertex." width="1716" height="908"></a>
+<figcaption>The same finite window at 0° and 90°. Under (u, v) = (−y, x), the target y = N becomes u = −N. Hollow crossings lie between exact samples; dotted resets are drawing guides. <a href="figures/map.pdf">Vector PDF</a>.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="features">
+<h2 id="features">Four features and their vertical projections</h2>
+<p>For N = pq with primes p &gt; q, put r = π(p), s = π(q), B = (r − 1)(r − 2)/2, and C = r(r − 1)/2. Write p<sub>−</sub> and p<sub>+</sub> for the preceding and following primes. “Cavity” names the row-start feature; the first few row starts need not be strict local minima.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Feature</th><th>Point at 0°</th><th>Vertical at 0°</th><th>Fresh vertical at 90°</th></tr></thead>
+<tbody>
+<tr><td>V: exact product vertex</td><td class="math">(B + s, pq)</td><td class="math">x = B + s</td><td class="math">u = −N</td></tr>
+<tr><td>T: tooth peak</td><td class="math">(C, pp<sub>−</sub>)</td><td class="math">x = C</td><td class="math">u = −pp<sub>−</sub></td></tr>
+<tr><td>L: selected row start</td><td class="math">(B + 1, 2p)</td><td class="math">x = B + 1</td><td class="math">u = −2p</td></tr>
+<tr><td>R: next row start</td><td class="math">(C + 1, 2p<sub>+</sub>)</td><td class="math">x = C + 1</td><td class="math">u = −2p<sub>+</sub></td></tr>
+</tbody>
+</table>
+</div>
+<figure>
+<a href="figures/four-lines.svg"><img src="figures/four-lines.svg" alt="Four color-coded feature lines for 91 in both orientations. Their addresses are 14, 15, 11, and 16; after rotation the vertical projections are minus 91, minus 143, minus 26, and minus 34." width="1716" height="936"></a>
+<figcaption>For 91 = 13 × 7, V = (14, 91), T = (15, 143), L = (11, 26), and R = (16, 34). Each panel draws fresh vertical guides. Rotating an existing guide x = c instead makes it horizontal, v = c. <a href="figures/four-lines.pdf">Vector PDF</a>.</figcaption>
+</figure>
+<p>The boundary guides satisfy x<sub>R</sub> = x<sub>T</sub> + 1 and x<sub>R</sub> − x<sub>L</sub> = r − 1. They encode the same row rank. The product guide adds the column through x<sub>V</sub> − x<sub>L</sub> = s − 1.</p>
+</section>
+<section aria-labelledby="recovery">
+<h2 id="recovery">Which selected coordinate would recover a factor?</h2>
+<p>The rotated product guide u = −N is already known, but it does not give the true vertex's address along that line. The selected left-cavity coordinate has a stronger consequence:</p>
+<p class="equation">u<sub>L</sub> = −2p&emsp;⇒&emsp;p = −u<sub>L</sub>/2,&emsp;q = N/p.</p>
+<p>This is an exact recovery implication with elementary arithmetic overhead. Its unresolved input is the coordinate of the <em>correct</em> row start. Every prime row supplies a candidate row start.</p>
+<p>The correct peak height H = pp<sub>−</sub> also yields gcd(N, H) = p when q &lt; p<sub>−</sub>. For the displayed example, gcd(91, 143) = 13. If q = p<sub>−</sub>, then H = N, and the peak measurement repeats the input.</p>
+</section>
+<section aria-labelledby="selection">
+<h2 id="selection">The candidate set and the missing selector</h2>
+<p>An ascending row reaches the product level precisely when 2P<sub>r</sub> ≤ N ≤ P<sub>r</sub>P<sub>r−1</sub>. For N = 91, the complete eligible list has nine larger primes: 13, 17, 19, 23, 29, 31, 37, 41, and 43. The overview figure displays the first four eligible rows.</p>
+<p>The first eligible row can be wrong. For 115 = 23 × 5, the row for 13 already reaches height 143, but its crossing address is 14 + 6/13. The exact product sample belongs to row 23 at address 31.</p>
+<p>All selected coordinates are well-defined functions of N under the distinct-semiprime promise. A short definition does not establish a fast evaluator. The paper keeps graph construction, exact prime values, row selection, rank decoding, and verification costs explicit.</p>
+</section>
+<section aria-labelledby="paths-forward">
+<h2 id="paths-forward">Paths forward</h2>
+<ol>
+<li>Construct the selected coordinate u<sub>L</sub> = −2p directly from N, with a proof of correctness and a total cost bound in the input bit length.</li>
+<li>Investigate exact selected-peak evaluation, including the coincident case H = N.</li>
+<li>Test proposed selectors against every eligible row in bounded examples, charging graph or index construction and prime-value decoding as well as query time.</li>
+</ol>
+</section>
+<p class="small">This coordinates-and-rotations note is distinct from the earlier <a href="../candidate-location/">Locating the Sawtooth</a> paper on partial-stationarity lifts and candidate budgets. Both records are preserved.</p>
+</main>
+<footer><a href="https://domthedeveloper.com/">Dom the Developer</a> · <a href="../../">RSA collection</a> · <a href="https://github.com/DomTheDeveloper/math/tree/main/problems/rsa/papers/locating-sawtooth">Source repository</a></footer>
+</body>
+</html>
