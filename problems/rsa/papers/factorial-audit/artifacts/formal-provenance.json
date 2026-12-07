@@ -1,0 +1,647 @@
+{
+  "title": "Factorial Audit: existing Lean formalization provenance",
+  "author": "Dom the Developer",
+  "publication_date": "2026-12-06",
+  "generated_at_utc": "2026-12-07T06:25:32.230908+00:00",
+  "record_type": "existing_record_integrity_audit",
+  "status": "PASS",
+  "status_meaning": "Current source and evidence integrity checks passed. This status is not a fresh Lean compilation or kernel-audit result.",
+  "repository": "DomTheDeveloper/math",
+  "immutable_base_commit": "b6e1f64756aa619b3d1feb4ab8b1872c17afee24",
+  "original_project": "problems/rsa/lean/projects/factor-recovery",
+  "latest_recorded_receipt": "problems/rsa/artifacts/factor-recovery/implementation/lean/verification.json",
+  "fresh_lean_compile_performed": false,
+  "fresh_lean_kernel_audit_performed": false,
+  "fresh_dependency_build_performed": false,
+  "github_actions_dispatched": false,
+  "lean_sources_copied": false,
+  "checks_performed": {
+    "all_current_source_hashes_match_latest_receipt": true,
+    "all_audited_files_match_immutable_base_commit": true,
+    "declaration_inventory_matches_latest_receipt": true,
+    "declaration_axiom_sets_match_latest_receipt": true,
+    "observed_axioms_equal_recorded_allowed_set": true,
+    "no_forbidden_tokens_in_four_lean_files": true,
+    "source_declaration_counts_match_latest_receipt": true
+  },
+  "recorded_upstream_verification": {
+    "toolchain": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+    "mathlib": "v4.19.0",
+    "status": "PASS",
+    "warnings_as_errors": true,
+    "compiler_exit_codes": {
+      "FactorRecovery": 0,
+      "Implementation": 0
+    },
+    "audit_exit_codes": {
+      "Audit": 0,
+      "ImplementationAudit": 0
+    },
+    "cache_reused": true,
+    "fresh_lake_dependency_build": false,
+    "theorems": 54,
+    "definitions": 4,
+    "audited_public_declarations": 58,
+    "observed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "scope": "Arithmetic identities and implementation contracts; not a formal operational-semantics or complexity proof of Python and not a general efficient factorization theorem."
+  },
+  "observed_source_module_counts": {
+    "FactorRecovery": {
+      "theorems": 36,
+      "definitions": 3
+    },
+    "Implementation": {
+      "theorems": 18,
+      "definitions": 1
+    }
+  },
+  "source_files": [
+    {
+      "path": "problems/rsa/lean/projects/factor-recovery/FactorRecovery.lean",
+      "url": "https://github.com/DomTheDeveloper/math/blob/b6e1f64756aa619b3d1feb4ab8b1872c17afee24/problems/rsa/lean/projects/factor-recovery/FactorRecovery.lean",
+      "sha256": "9b16615a74572baaf8656c417a0c1c9f96132b467b6f2250467384e04e4905d6",
+      "base_commit_sha256": "9b16615a74572baaf8656c417a0c1c9f96132b467b6f2250467384e04e4905d6",
+      "matches_base_commit": true,
+      "recorded_sha256": "9b16615a74572baaf8656c417a0c1c9f96132b467b6f2250467384e04e4905d6",
+      "matches_latest_recorded_hash": true
+    },
+    {
+      "path": "problems/rsa/lean/projects/factor-recovery/Implementation.lean",
+      "url": "https://github.com/DomTheDeveloper/math/blob/b6e1f64756aa619b3d1feb4ab8b1872c17afee24/problems/rsa/lean/projects/factor-recovery/Implementation.lean",
+      "sha256": "0d14fe7c44fb9d6364935c8c27b7b22fc4d3952b21bfa762bcd28bf474ff10b8",
+      "base_commit_sha256": "0d14fe7c44fb9d6364935c8c27b7b22fc4d3952b21bfa762bcd28bf474ff10b8",
+      "matches_base_commit": true,
+      "recorded_sha256": "0d14fe7c44fb9d6364935c8c27b7b22fc4d3952b21bfa762bcd28bf474ff10b8",
+      "matches_latest_recorded_hash": true
+    },
+    {
+      "path": "problems/rsa/lean/projects/factor-recovery/Audit.lean",
+      "url": "https://github.com/DomTheDeveloper/math/blob/b6e1f64756aa619b3d1feb4ab8b1872c17afee24/problems/rsa/lean/projects/factor-recovery/Audit.lean",
+      "sha256": "421e8ecca094a2704c999382a5607b2b9a76f580b71600252a6ae4de8638d429",
+      "base_commit_sha256": "421e8ecca094a2704c999382a5607b2b9a76f580b71600252a6ae4de8638d429",
+      "matches_base_commit": true,
+      "recorded_sha256": "421e8ecca094a2704c999382a5607b2b9a76f580b71600252a6ae4de8638d429",
+      "matches_latest_recorded_hash": true
+    },
+    {
+      "path": "problems/rsa/lean/projects/factor-recovery/ImplementationAudit.lean",
+      "url": "https://github.com/DomTheDeveloper/math/blob/b6e1f64756aa619b3d1feb4ab8b1872c17afee24/problems/rsa/lean/projects/factor-recovery/ImplementationAudit.lean",
+      "sha256": "6bc4013c13bb05826cf16ca21f1d4c3a592f338f273ddff3f3a98021d250d652",
+      "base_commit_sha256": "6bc4013c13bb05826cf16ca21f1d4c3a592f338f273ddff3f3a98021d250d652",
+      "matches_base_commit": true,
+      "recorded_sha256": "6bc4013c13bb05826cf16ca21f1d4c3a592f338f273ddff3f3a98021d250d652",
+      "matches_latest_recorded_hash": true
+    },
+    {
+      "path": "problems/rsa/lean/projects/factor-recovery/lakefile.toml",
+      "url": "https://github.com/DomTheDeveloper/math/blob/b6e1f64756aa619b3d1feb4ab8b1872c17afee24/problems/rsa/lean/projects/factor-recovery/lakefile.toml",
+      "sha256": "61d13453c0492beff449c5c783b549407328b3d525768038520fe65a50a92016",
+      "base_commit_sha256": "61d13453c0492beff449c5c783b549407328b3d525768038520fe65a50a92016",
+      "matches_base_commit": true,
+      "recorded_sha256": "61d13453c0492beff449c5c783b549407328b3d525768038520fe65a50a92016",
+      "matches_latest_recorded_hash": true
+    },
+    {
+      "path": "problems/rsa/lean/projects/factor-recovery/lean-toolchain",
+      "url": "https://github.com/DomTheDeveloper/math/blob/b6e1f64756aa619b3d1feb4ab8b1872c17afee24/problems/rsa/lean/projects/factor-recovery/lean-toolchain",
+      "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+      "base_commit_sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+      "matches_base_commit": true,
+      "recorded_sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+      "matches_latest_recorded_hash": true
+    },
+    {
+      "path": "problems/rsa/lean/projects/factor-recovery/check.sh",
+      "url": "https://github.com/DomTheDeveloper/math/blob/b6e1f64756aa619b3d1feb4ab8b1872c17afee24/problems/rsa/lean/projects/factor-recovery/check.sh",
+      "sha256": "689e8553f046fa712f3ca109664ccc18f66f88d3023f819e0f33d1769fd02352",
+      "base_commit_sha256": "689e8553f046fa712f3ca109664ccc18f66f88d3023f819e0f33d1769fd02352",
+      "matches_base_commit": true,
+      "recorded_sha256": "689e8553f046fa712f3ca109664ccc18f66f88d3023f819e0f33d1769fd02352",
+      "matches_latest_recorded_hash": true
+    },
+    {
+      "path": "problems/rsa/lean/projects/factor-recovery/README.md",
+      "url": "https://github.com/DomTheDeveloper/math/blob/b6e1f64756aa619b3d1feb4ab8b1872c17afee24/problems/rsa/lean/projects/factor-recovery/README.md",
+      "sha256": "711d511875209eb3dfbd179338c03facbe1fd1a28a6a71f38906e34f63b322ff",
+      "base_commit_sha256": "711d511875209eb3dfbd179338c03facbe1fd1a28a6a71f38906e34f63b322ff",
+      "matches_base_commit": true,
+      "recorded_sha256": "711d511875209eb3dfbd179338c03facbe1fd1a28a6a71f38906e34f63b322ff",
+      "matches_latest_recorded_hash": true
+    }
+  ],
+  "evidence_files": [
+    {
+      "path": "problems/rsa/artifacts/factor-recovery/implementation/lean/verification.json",
+      "url": "https://github.com/DomTheDeveloper/math/blob/b6e1f64756aa619b3d1feb4ab8b1872c17afee24/problems/rsa/artifacts/factor-recovery/implementation/lean/verification.json",
+      "sha256": "cbca5e29e135a1909d99dd768762567bb2070b5dfeb539112010915a55fe71ae",
+      "base_commit_sha256": "cbca5e29e135a1909d99dd768762567bb2070b5dfeb539112010915a55fe71ae",
+      "matches_base_commit": true
+    },
+    {
+      "path": "problems/rsa/artifacts/factor-recovery/implementation/lean/build.log",
+      "url": "https://github.com/DomTheDeveloper/math/blob/b6e1f64756aa619b3d1feb4ab8b1872c17afee24/problems/rsa/artifacts/factor-recovery/implementation/lean/build.log",
+      "sha256": "d7433934ae70ca4c5535fa846c788a41151f858fc9c37709a85b36767d6eefa9",
+      "base_commit_sha256": "d7433934ae70ca4c5535fa846c788a41151f858fc9c37709a85b36767d6eefa9",
+      "matches_base_commit": true
+    },
+    {
+      "path": "problems/rsa/artifacts/factor-recovery/implementation/lean/axioms.log",
+      "url": "https://github.com/DomTheDeveloper/math/blob/b6e1f64756aa619b3d1feb4ab8b1872c17afee24/problems/rsa/artifacts/factor-recovery/implementation/lean/axioms.log",
+      "sha256": "5cfa26216bcf2caa2b3ba9f79615377fc049ee8d370eed2abcd619a3459a7857",
+      "base_commit_sha256": "5cfa26216bcf2caa2b3ba9f79615377fc049ee8d370eed2abcd619a3459a7857",
+      "matches_base_commit": true
+    }
+  ],
+  "declaration_inventory": [
+    "FactorRecovery.mod_one_zero",
+    "FactorRecovery.prime_dvd_factorial_iff",
+    "FactorRecovery.support_gcd",
+    "FactorRecovery.smaller_le_sqrt",
+    "FactorRecovery.sqrt_lt_larger",
+    "FactorRecovery.factorial_selector_distinct",
+    "FactorRecovery.factorial_selector_square",
+    "FactorRecovery.factorial_selector",
+    "FactorRecovery.factorial_selector_mod",
+    "FactorRecovery.recover_other_factor",
+    "FactorRecovery.lift_product_expansion",
+    "FactorRecovery.lift_mod_reduction",
+    "FactorRecovery.binary_even_digit_cases",
+    "FactorRecovery.binary_odd_digit_cases",
+    "FactorRecovery.intervalProduct",
+    "FactorRecovery.terminalProduct",
+    "FactorRecovery.terminal_multiple_iff",
+    "FactorRecovery.intervalProduct_dvd_factorial",
+    "FactorRecovery.prime_dvd_intervalProduct_iff",
+    "FactorRecovery.terminal_selector_iff",
+    "FactorRecovery.terminal_selector_values",
+    "FactorRecovery.selector_from_factorial_support",
+    "FactorRecovery.correction",
+    "FactorRecovery.correction_denominator_dvd",
+    "FactorRecovery.correction_times_denominator",
+    "FactorRecovery.correction_dvd_factorial",
+    "FactorRecovery.balanced_half_lt",
+    "FactorRecovery.balanced_correction_selector",
+    "FactorRecovery.terminal_small_factor",
+    "FactorRecovery.close_gap_window_bound",
+    "FactorRecovery.terminal_close_gap",
+    "FactorRecovery.upper_half_selector",
+    "FactorRecovery.nonmonotone_witness",
+    "FactorRecovery.odd_correction_witness",
+    "FactorRecovery.higher_prime_power_witness",
+    "FactorRecovery.crt_witness",
+    "FactorRecovery.filter_intersection_witness",
+    "FactorRecovery.terminal_failure_witness",
+    "FactorRecovery.terminal_success_witness",
+    "FactorRecovery.Implementation.streamProduct",
+    "FactorRecovery.Implementation.foldl_mod_product",
+    "FactorRecovery.Implementation.streamProduct_eq",
+    "FactorRecovery.Implementation.streamProduct_gcd",
+    "FactorRecovery.Implementation.streamProduct_reverse",
+    "FactorRecovery.Implementation.prefix_product_contract",
+    "FactorRecovery.Implementation.prefix_length_contract",
+    "FactorRecovery.Implementation.completed_prefix_contract",
+    "FactorRecovery.Implementation.proper_divisor_split",
+    "FactorRecovery.Implementation.proper_gcd_split",
+    "FactorRecovery.Implementation.prime_dvd_list_product",
+    "FactorRecovery.Implementation.saturated_batch_has_proper_probe",
+    "FactorRecovery.Implementation.near_square_sqrt",
+    "FactorRecovery.Implementation.near_square_width_zero",
+    "FactorRecovery.Implementation.balanced_remainder",
+    "FactorRecovery.Implementation.balanced_window_gap_iff",
+    "FactorRecovery.Implementation.balanced_2048_gap_iff",
+    "FactorRecovery.Implementation.quadratic_2048_count",
+    "FactorRecovery.Implementation.saturated_composite_witness"
+  ],
+  "observed_declaration_axioms": {
+    "FactorRecovery.mod_one_zero": [
+      "propext"
+    ],
+    "FactorRecovery.prime_dvd_factorial_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.support_gcd": [
+      "propext"
+    ],
+    "FactorRecovery.smaller_le_sqrt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.sqrt_lt_larger": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.factorial_selector_distinct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.factorial_selector_square": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.factorial_selector": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.factorial_selector_mod": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.recover_other_factor": [
+      "propext"
+    ],
+    "FactorRecovery.lift_product_expansion": [
+      "propext"
+    ],
+    "FactorRecovery.lift_mod_reduction": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.binary_even_digit_cases": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.binary_odd_digit_cases": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.intervalProduct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.terminalProduct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.terminal_multiple_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.intervalProduct_dvd_factorial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.prime_dvd_intervalProduct_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.terminal_selector_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.terminal_selector_values": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.selector_from_factorial_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.correction": [
+      "propext"
+    ],
+    "FactorRecovery.correction_denominator_dvd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.correction_times_denominator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.correction_dvd_factorial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.balanced_half_lt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.balanced_correction_selector": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.terminal_small_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.close_gap_window_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.terminal_close_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.upper_half_selector": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.nonmonotone_witness": [
+      "propext"
+    ],
+    "FactorRecovery.odd_correction_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.higher_prime_power_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.crt_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.filter_intersection_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.terminal_failure_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.terminal_success_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.Implementation.foldl_mod_product": [
+      "propext"
+    ],
+    "FactorRecovery.Implementation.streamProduct_eq": [
+      "propext"
+    ],
+    "FactorRecovery.Implementation.streamProduct_gcd": [
+      "propext"
+    ],
+    "FactorRecovery.Implementation.streamProduct_reverse": [
+      "propext"
+    ],
+    "FactorRecovery.Implementation.prefix_product_contract": [
+      "propext"
+    ],
+    "FactorRecovery.Implementation.prefix_length_contract": [
+      "propext"
+    ],
+    "FactorRecovery.Implementation.completed_prefix_contract": [
+      "propext"
+    ],
+    "FactorRecovery.Implementation.proper_divisor_split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.Implementation.proper_gcd_split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.Implementation.prime_dvd_list_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.Implementation.saturated_batch_has_proper_probe": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.Implementation.near_square_sqrt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.Implementation.near_square_width_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.Implementation.balanced_remainder": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.Implementation.balanced_window_gap_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.Implementation.balanced_2048_gap_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FactorRecovery.Implementation.quadratic_2048_count": [
+      "propext"
+    ],
+    "FactorRecovery.Implementation.saturated_composite_witness": [
+      "propext"
+    ],
+    "FactorRecovery.Implementation.streamProduct": []
+  },
+  "source_token_scan": {
+    "files": [
+      "FactorRecovery.lean",
+      "Implementation.lean",
+      "Audit.lean",
+      "ImplementationAudit.lean"
+    ],
+    "forbidden_patterns": [
+      "sorry",
+      "admit",
+      "native_decide",
+      "unsafe",
+      "axiom",
+      "Lean.trustCompiler",
+      "Lean.ofReduce",
+      "Lean.ofReduceBool"
+    ],
+    "matches": {
+      "FactorRecovery.lean": [],
+      "Implementation.lean": [],
+      "Audit.lean": [],
+      "ImplementationAudit.lean": []
+    },
+    "scope": "Lexical scan of the four companion Lean source/audit files. The recorded transitive dependency information comes from the existing axiom log."
+  },
+  "formalized_scope": [
+    {
+      "claim": "Exact factorial-gcd recovery, including prime squares and reduction modulo N",
+      "declarations": [
+        "FactorRecovery.factorial_selector",
+        "FactorRecovery.factorial_selector_mod",
+        "FactorRecovery.recover_other_factor"
+      ],
+      "conditions": "p and q are natural primes, q <= p; other-factor division requires q > 0.",
+      "limitation": "No efficient evaluation of the factorial is supplied."
+    },
+    {
+      "claim": "Prime-support transfer to a divisor of the factorial",
+      "declarations": [
+        "FactorRecovery.selector_from_factorial_support"
+      ],
+      "conditions": "R divides floor(sqrt(p*q))! and q divides R, with ordered prime factors.",
+      "limitation": "These are hypotheses, not a fast N-only construction of R."
+    },
+    {
+      "claim": "Exact terminal-window success criterion and possible gcd values",
+      "declarations": [
+        "FactorRecovery.terminal_selector_iff",
+        "FactorRecovery.terminal_selector_values"
+      ],
+      "conditions": "Ordered prime factors; product over [max(2,B-w),B], B=floor(sqrt(p*q)).",
+      "limitation": "Success is equivalent to B mod q <= w; it is not guaranteed for every short window."
+    },
+    {
+      "claim": "Small-factor and close-factor sufficient promises",
+      "declarations": [
+        "FactorRecovery.terminal_small_factor",
+        "FactorRecovery.terminal_close_gap"
+      ],
+      "conditions": "Respectively q <= w+1 or p-q <= 2w, in addition to ordered prime factors.",
+      "limitation": "Arithmetic coverage on the stated families, not a universal short-window algorithm."
+    },
+    {
+      "claim": "Exact correction quotient and balanced single-selector identity",
+      "declarations": [
+        "FactorRecovery.correction_times_denominator",
+        "FactorRecovery.balanced_correction_selector"
+      ],
+      "conditions": "A(n)=n!/(floor(n/2)!)^2; the selector theorem additionally requires ordered prime factors and p < 4q.",
+      "limitation": "No polynomial-time evaluator of A(B) or its gcd is formalized."
+    },
+    {
+      "claim": "The entire upper half retains the smaller factor",
+      "declarations": [
+        "FactorRecovery.upper_half_selector"
+      ],
+      "conditions": "Ordered prime factors; interval [floor(B/2)+1,B].",
+      "limitation": "No asymptotic saving in the N exponent is claimed by this theorem."
+    },
+    {
+      "claim": "Local lift algebra, modular cross-term reduction, and binary digit cases",
+      "declarations": [
+        "FactorRecovery.lift_product_expansion",
+        "FactorRecovery.lift_mod_reduction",
+        "FactorRecovery.binary_even_digit_cases",
+        "FactorRecovery.binary_odd_digit_cases"
+      ],
+      "conditions": "The modular cross-term theorem requires the base to divide the old modulus.",
+      "limitation": "The general candidate cardinality and efficient global extraction are not formalized."
+    },
+    {
+      "claim": "Streamed modular-product and gcd identities, reversal, and prefix budgets",
+      "declarations": [
+        "FactorRecovery.Implementation.streamProduct_eq",
+        "FactorRecovery.Implementation.streamProduct_gcd",
+        "FactorRecovery.Implementation.streamProduct_reverse",
+        "FactorRecovery.Implementation.prefix_length_contract",
+        "FactorRecovery.Implementation.completed_prefix_contract"
+      ],
+      "conditions": "Natural-number list folds with the stated budget or coverage hypotheses.",
+      "limitation": "Arithmetic contracts, not a verification of Python execution or bit complexity."
+    },
+    {
+      "claim": "Proper-divisor extraction and existence of a proper probe in a saturated batch",
+      "declarations": [
+        "FactorRecovery.Implementation.proper_divisor_split",
+        "FactorRecovery.Implementation.proper_gcd_split",
+        "FactorRecovery.Implementation.saturated_batch_has_proper_probe"
+      ],
+      "conditions": "Proper divisor/gcd for extraction; positive terms below N and saturated product gcd for the batch theorem.",
+      "limitation": "No new general factor-finding procedure or complexity theorem follows."
+    },
+    {
+      "claim": "Exact balanced-window gap cutoff, including the width 2048^2 specialization",
+      "declarations": [
+        "FactorRecovery.Implementation.balanced_window_gap_iff",
+        "FactorRecovery.Implementation.balanced_2048_gap_iff",
+        "FactorRecovery.Implementation.quadratic_2048_count"
+      ],
+      "conditions": "Ordered prime factors, p < 4q, and (w+1)^2 < q.",
+      "limitation": "Success iff p-q <= 2w+2. The numerical specialization uses width 2048^2; it does not itself prove a bitlength predicate or all-RSA success."
+    },
+    {
+      "claim": "Named finite counterexamples and arithmetic controls",
+      "declarations": [
+        "FactorRecovery.nonmonotone_witness",
+        "FactorRecovery.odd_correction_witness",
+        "FactorRecovery.higher_prime_power_witness",
+        "FactorRecovery.crt_witness",
+        "FactorRecovery.filter_intersection_witness",
+        "FactorRecovery.terminal_failure_witness",
+        "FactorRecovery.terminal_success_witness",
+        "FactorRecovery.Implementation.near_square_width_zero"
+      ],
+      "conditions": "The exact finite inputs or near-square integer family displayed in each declaration.",
+      "limitation": "Finite witnesses and designed controls do not establish general efficiency or hardness."
+    }
+  ],
+  "not_formalized_by_existing_companion": [
+    "The complete general local-residue candidate cardinality and lift-count theorems.",
+    "The full weighted and unweighted dyadic telescoping products.",
+    "The prime-power valuation formula and its binary-digit interpretation.",
+    "The polynomial-time reductions between binomial-gcd evaluation and semiprime factoring.",
+    "The infinite terminal-window counterfamily using Bertrand’s theorem.",
+    "Total bit-operation bounds, memory and preprocessing complexity, Pollard–Strassen complexity, or GNFS complexity.",
+    "Operational semantics, parser/library correctness, or complete execution traces of the Python implementation.",
+    "A general efficient factor selector, RSA-2048 factorization, cryptographic hardness theorem, or global optimality claim."
+  ],
+  "historical_receipt_note": {
+    "older_receipt": "problems/rsa/artifacts/factor-recovery/lean/verification.json",
+    "older_receipt_url": "https://github.com/DomTheDeveloper/math/blob/b6e1f64756aa619b3d1feb4ab8b1872c17afee24/problems/rsa/artifacts/factor-recovery/lean/verification.json",
+    "unchanged_matching_files": [
+      "FactorRecovery.lean",
+      "Audit.lean",
+      "lean-toolchain"
+    ],
+    "old_hash_differences": [
+      {
+        "file": "lakefile.toml",
+        "old_recorded_sha256": "f6b90c941fbfd398ab525758d3eb5b38be166759008e8c6033d669489dda17c8",
+        "current_sha256": "61d13453c0492beff449c5c783b549407328b3d525768038520fe65a50a92016"
+      },
+      {
+        "file": "check.sh",
+        "old_recorded_sha256": "023236f76b8d9a0d390789fca95ed6fc09640e05ae7c371bbdd99e27bf8a1927",
+        "current_sha256": "689e8553f046fa712f3ca109664ccc18f66f88d3023f819e0f33d1769fd02352"
+      }
+    ],
+    "explanation": "The older receipt describes the original project before the implementation extension. Its lakefile.toml and check.sh differ from the current project. The latest implementation receipt matches all eight current source/configuration files."
+  },
+  "new_complexity_audit_scope": "The new paper cites these existing arithmetic proofs. Its asymptotic analysis, literature comparison, and independently checked finite examples are separate forms of evidence and must not be described as newly Lean-verified."
+}

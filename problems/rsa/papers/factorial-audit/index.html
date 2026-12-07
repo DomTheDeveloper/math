@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Exact Recovery, Explicit Costs | Mathematics work</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="code/site.css" />
+</head>
+<body>
+<nav><a href="../../">RSA and integer factorization</a> · <a href="https://domthedeveloper.com/">Dom the Developer</a></nav>
+<h1 id="exact-recovery-explicit-costs">Exact Recovery, Explicit
+Costs</h1>
+<h2 id="a-complexity-audit-of-factorial-and-binomial-selectors">A
+Complexity Audit of Factorial and Binomial Selectors</h2>
+<p>By <strong>Dom the Developer</strong> · December 6, 2026</p>
+<p><a href="index.html">Read online</a> · <a href="paper.pdf">PDF</a> ·
+<a href="paper.tex">LaTeX</a> · <a href="paper.md">Markdown</a></p>
+<p>This companion to <a href="../factor-recovery/">Factor Recovery</a>
+identifies the final supported general evaluation bound as
+soft-O(N^(1/4)), with leading growth 2^(b/4) in the input bit length. It
+separates exact reconstruction, unresolved binomial-gcd evaluation, and
+polynomial-time routines whose success is restricted to specified
+families.</p>
+<p>The audit compares the construction with established deterministic
+exponent-one-fifth algorithms and the heuristic GNFS benchmark. It does
+not establish a new general factoring speedup or an RSA-2048
+factorization.</p>
+<figure>
+<img src="figures/complexity-scales.png"
+alt="Analytical leading complexity scales, with polynomial factors and the GNFS lower-order exponent omitted. These curves are not measured times, calibrated operation counts, or security-strength estimates." />
+<figcaption aria-hidden="true">Analytical leading complexity scales,
+with polynomial factors and the GNFS lower-order exponent omitted. These
+curves are not measured times, calibrated operation counts, or
+security-strength estimates.</figcaption>
+</figure>
+<h2 id="evidence">Evidence</h2>
+<ul>
+<li><a href="artifacts/verification.json">Fresh bounded
+verification</a>: 157,411 exact checks, zero failures, over 1,081
+unordered prime pairs at most 199 and fixed counterexamples.</li>
+<li><a href="code/verify.py">Verifier</a>: no arbitrary-target
+interface; exact small fixtures only.</li>
+<li><a href="artifacts/complexity-scales.csv">Analytical scales</a>:
+theoretical leading expressions, not benchmarks.</li>
+<li><a href="lean/README.md">Existing Lean scope and immutable source
+links</a>.</li>
+<li><a href="artifacts/formal-provenance.json">Formal evidence
+provenance</a>: source/receipt correspondence, not a fresh Lean
+compilation.</li>
+<li><a href="artifacts/publication-build.json">Publication build</a> and
+<a href="code/make_figures.py">figure source</a>.</li>
+</ul>
+<p>The 80-bit timing and memory figures in the source thread remain
+historical reports; this audit checks their supplied arithmetic
+only.</p>
+<h2 id="why-the-distinction-matters">Why the distinction matters</h2>
+<figure>
+<img src="figures/block-balance.png"
+alt="The dense block architecture balances polynomial size against block count. The minimum is specific to that explicit representation." />
+<figcaption aria-hidden="true">The dense block architecture balances
+polynomial size against block count. The minimum is specific to that
+explicit representation.</figcaption>
+</figure>
+<figure>
+<img src="figures/selector-windows.png"
+alt="A guaranteed upper-half interval and a short terminal interval have different coverage guarantees. The latter misses all multiples of the smaller factor in the second example." />
+<figcaption aria-hidden="true">A guaranteed upper-half interval and a
+short terminal interval have different coverage guarantees. The latter
+misses all multiples of the smaller factor in the second
+example.</figcaption>
+</figure>
+<h2 id="reproduction">Reproduction</h2>
+<p>From the repository root, run the fixed verifier and publication
+builder:</p>
+<pre><code>python3 problems/rsa/papers/factorial-audit/code/verify.py
+python3 problems/rsa/papers/factorial-audit/code/build.py</code></pre>
+<p>The verifier needs only Python’s standard library. Building requires
+NumPy, Matplotlib, Pandoc, and either Tectonic or latexmk with a working
+LaTeX installation. The PDF and Markdown share the same LaTeX
+source.</p>
+<h2 id="paths-forward">Paths forward</h2>
+<p>Construct a direct evaluator for the balanced binomial gcd or another
+certified short selector, and prove its full cost, including
+construction, setup, evaluation, verification, and storage. Changing a
+symbolic expression or omitting the cost of producing its operands does
+not establish an improvement.</p>
+</body>
+</html>
