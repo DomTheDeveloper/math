@@ -119,6 +119,8 @@ by Dom the Developer
 
 ## RSA and integer factorization
 
+- [Reversible Shapes and the Cost of Arithmetic Selection](problems/rsa/reversible-shapes/) · [PDF](problems/rsa/reversible-shapes/paper.pdf) · [LaTeX](problems/rsa/reversible-shapes/paper.tex) · [Verification scope](problems/rsa/reversible-shapes/verification.md) — Exact geometric representations in 3D, 4D and 5D, with 2,772 fixed-input assertions, count-approximation limits, false minima and complete audit costs. Efficient general arithmetic selection remains unresolved.
+
 - [Certified Recovery and the GNFS Comparison](problems/rsa/papers/sawtooth-hypotenuse/certified/) · [PDF](problems/rsa/papers/sawtooth-hypotenuse/certified/paper.pdf) · [LaTeX](problems/rsa/papers/sawtooth-hypotenuse/certified/paper.tex) · [Proof and verification scope](problems/rsa/papers/sawtooth-hypotenuse/certified/verification.md) — Doubles the selected-area error allowance, proves exact perimeter endpoints, and gives a conditional 2048-bit interval with at most 355 odd candidates. Complete bit complexity retains the unresolved evaluator; no GNFS improvement or security break is claimed.
 
 - [Sharper Measurements and the Selection Test](problems/rsa/papers/sawtooth-hypotenuse/forward/) · [PDF](problems/rsa/papers/sawtooth-hypotenuse/forward/paper.pdf) · [LaTeX](problems/rsa/papers/sawtooth-hypotenuse/forward/paper.tex) · [Proof and verification scope](problems/rsa/papers/sawtooth-hypotenuse/forward/verification.md) — A coarse selected-area estimate localizes the smaller factor to at most n+1 integers. A rational perimeter gives a constant-accuracy equivalent target; candidate curves, normalized parabolas, and limited obstruction theorems identify the unresolved selection cost.

@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "title": "Reversible Shapes publication validation",
+  "author": "Dom the Developer",
+  "date": "2026-12-07",
+  "scope": "Written mathematical proofs and fixed small-input audits; no general factoring speedup or RSA-2048 recovery established.",
+  "checks": {
+    "independent_mathematical_review": "No blocking errors; four scope and precision clarifications incorporated.",
+    "fixed_audit": {
+      "cases": 396,
+      "N_max": 2000,
+      "exact_assertions_passed": 2772,
+      "exact_assertions_total": 2772,
+      "baseline_threshold_cases": 36
+    },
+    "data_consistency": "Independent read-only audit passed; exact check counts, numerical caveats, timings and byte definitions agree.",
+    "pdf": {
+      "engine": "Tectonic",
+      "pages": 11,
+      "author": "Dom the Developer",
+      "render_dpi": 144,
+      "all_pages_visually_reviewed": true,
+      "overfull_boxes": 0,
+      "undefined_references": 0,
+      "warning": "inputenc ignored by the Unicode TeX engine; output inspected."
+    },
+    "html": {
+      "local_link_occurrences_checked": 28,
+      "image_assets": 4,
+      "all_images_have_alt_text": true,
+      "browser_rendering": "Not completed: Playwright browser binary absent; the system Chromium launcher points to a missing executable. Static links and assets checked."
+    },
+    "formal_verification": "No Lean or kernel audit run; written-proof and finite-check scope is explicit."
+  },
+  "original_assets_preserved_sha256": {
+    "figures/hyperbola-and-circle.png": "04b86fe02ffcf4faa11ac2d2d77beea0df80021c732e9ee65f74cf5d8d091041",
+    "figures/four-dimensional-sphere.png": "95d836cfd60608b5668897f7fcec14e5c2837fa1e6efac1825bac4217cfd89cf",
+    "figures/torus-and-integer-crossing.png": "080cc52b165cc4f40ccc339597ec38db85a60401b637ca6b279c3f1ba9998a12",
+    "artifacts/geometric-checks.json": "01c30b65d9e88c481b349181c3358ba6c047016c56c19d553f86800cfe762ac9"
+  },
+  "artifact_sha256": {
+    "README.md": "40cca7dd7f3b5c777cb270caeb105dd113bc7bf15619129dd7421d2d31f1ffb1",
+    "artifacts/experiment-summary.tex": "c604a3b65d0d5a489fc6cbae9a7a5502ef055f8f29103576ce34401682be67f7",
+    "artifacts/followup/findings.md": "1b410b00b734e80bb900fde7f51738bb07ccecb41baac46a04d14045b717043b",
+    "artifacts/followup/results.json": "a69ff32ce29000d362147d04a0ac9763c26940366e87d81c47e249cb60387ae4",
+    "artifacts/geometric-checks.json": "01c30b65d9e88c481b349181c3358ba6c047016c56c19d553f86800cfe762ac9",
+    "artifacts/torus-audit.md": "631f9f5a9ce3b3b80a6eb1a10614c594e5e785c7d802a74700c2e104a2b4735b",
+    "code/bounded_checks.py": "d728e4ba43d47d0ae6abe2fd04102d5d71f0584ebdd41dc8760c2e33e6cb45a4",
+    "code/draw_figures.py": "ca09db2a4230fcab92d83bbca852cc57d03f55be0779573db904f241bcbc9795",
+    "code/make_summary.py": "7f852cb6922031ccc8212d9001f3aa8bd573b3beadcd4640afb8d90befa0e704",
+    "figures/baseline-error.png": "d368e68dfe6c5293fcf9a52b843c84ed7a80f5b87187f5fe0527b7b5b4ee72f9",
+    "figures/four-dimensional-sphere.png": "95d836cfd60608b5668897f7fcec14e5c2837fa1e6efac1825bac4217cfd89cf",
+    "figures/hyperbola-and-circle.png": "04b86fe02ffcf4faa11ac2d2d77beea0df80021c732e9ee65f74cf5d8d091041",
+    "figures/torus-and-integer-crossing.png": "080cc52b165cc4f40ccc339597ec38db85a60401b637ca6b279c3f1ba9998a12",
+    "index.html": "26e015a452b3422f4983f5e4bfaf763a668dbd9e93a7753248ee6f1f8ffade22",
+    "lean/README.md": "4f85bba7d6db2027e4f40fba79d03365a19b9db622a1cf966a477c6c130b8e3d",
+    "paper.pdf": "5a2127a2bf36a0921ff42ad5d09f21c75674da0783dac395b0abe0fe9557df35",
+    "paper.tex": "ed24d4b8eb4cbb3b37adcec1d364f6aecac6ab28e7d6df5673107633bb9a7e57",
+    "verification.md": "4be0e41b27067e36d18c49eae1cd90502a3ffbdfb507d762744b9138afd8d875"
+  },
+  "hash_scope": "All project files except this receipt and source.zip. The archive contains this receipt and every other listed project file.",
+  "limitations": [
+    "Finite grid minima are not certified continuous stationary-point counts.",
+    "Timing is a single traced CPython run, with the exclusions recorded in results.json.",
+    "Index payload and peak traced allocations have different scopes; neither is process RSS.",
+    "No large-input scaling experiment or cryptographic target recovery was performed."
+  ]
+}
