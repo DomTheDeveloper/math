@@ -1,0 +1,98 @@
+{
+  "title": "Selecting the Sawtooth: Certified Recovery and the GNFS Comparison",
+  "byline": "Dom the Developer",
+  "manuscript_date": "December 7, 2026",
+  "files": [
+    {
+      "path": "FIGURES.md",
+      "bytes": 3151,
+      "sha256": "b24f03524332d84f6372caad332cdb8017b906f2128d7e66ee5e7d589ab763fd"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8902,
+      "sha256": "d03281d7ccea691eb83a92f716b93768db4948514c6c6bf070aaead142d78019"
+    },
+    {
+      "path": "area_audit.md",
+      "bytes": 13738,
+      "sha256": "a2bc42808fcb5205a674f8c8a152b81f03e8eb00d31ed0c669819e03a43821c9"
+    },
+    {
+      "path": "figures/area_certificate.pdf",
+      "bytes": 39615,
+      "sha256": "47bde39f8bd4fccde248bbd2e0cf3e1392291ef4fca9aa2530dc45b4953f3a2b"
+    },
+    {
+      "path": "figures/area_certificate.png",
+      "bytes": 304565,
+      "sha256": "18ebdf1073f65dade4a63af77f29d5576e3e1871fdcd56ea9822a5506515d4dd"
+    },
+    {
+      "path": "figures/perimeter_lattice.pdf",
+      "bytes": 45739,
+      "sha256": "28f170d11226e3cc72939f5cc0084bc3ed202be9a0efa588ded8d80426955705"
+    },
+    {
+      "path": "figures/perimeter_lattice.png",
+      "bytes": 264377,
+      "sha256": "c8e9d307c1ab6c3aa86cc853b18553d82a65b6f1819b78dca7b7a5590e2a4e84"
+    },
+    {
+      "path": "gnfs_audit.md",
+      "bytes": 15647,
+      "sha256": "d69b01ca973743591b22e2eb0296a84fb35ffa086caadee79acff9929944b7b4"
+    },
+    {
+      "path": "illustration_data.json",
+      "bytes": 1665,
+      "sha256": "237d241efbee8327e81599bde3f0576d31bb68fec811a0ff17825c85c09584fd"
+    },
+    {
+      "path": "index.html",
+      "bytes": 30106,
+      "sha256": "231399bd792e3a21eb414b579547661542fbcc214d6ee134df9d6dec6672a8e3"
+    },
+    {
+      "path": "make_certified_figures.py",
+      "bytes": 11514,
+      "sha256": "e643721435a8f2854eb34c3ebf66b86e4e111d9b808336b63a877107bfb7be51"
+    },
+    {
+      "path": "paper.pdf",
+      "bytes": 189916,
+      "sha256": "4a2e99990940b040bab286687bd8bd983444b95b2b5501aaf9844662119d71c1"
+    },
+    {
+      "path": "paper.tex",
+      "bytes": 26322,
+      "sha256": "d33ce8f43cd8f207a2891e9d77ae28c1ac2aed703854d9491be277f707e4a9da"
+    },
+    {
+      "path": "reduction_audit.md",
+      "bytes": 15895,
+      "sha256": "d68e76d3f46a18394e9e4875d7d72b93fa162b7fd5991948737abf5b30e41e91"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 104,
+      "sha256": "8c4580b4a32515f4d8fbc63478d7ae66b1b87b0394f5fa3b6bc78c7d162a9b09"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 29819,
+      "sha256": "1c7ea745af1d7bd8bb3f1ca886f13697006daf3dfbd27c65f3a58bb692712325"
+    },
+    {
+      "path": "verification.md",
+      "bytes": 6438,
+      "sha256": "13f33a16d09b9f3796edeb47c819d426cdbc6684f344fec85889d114414a73c2"
+    },
+    {
+      "path": "verify_certified.py",
+      "bytes": 16617,
+      "sha256": "3f9663f407a066be1ffc92959443e1bde024e5ca42ed7fb7501262ad3a611ce3"
+    }
+  ],
+  "archive_note": "source.zip contains the listed files and this manifest. The manifest excludes itself, the archive, and temporary build products."
+}
