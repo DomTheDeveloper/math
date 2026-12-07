@@ -1,5 +1,15 @@
 # RSA, factorization and cryptography
 
+## Selecting the Sawtooth: hypotenuse and calculus companions
+
+[An Almost-Integer Hypotenuse](papers/sawtooth-hypotenuse/) · [PDF](papers/sawtooth-hypotenuse/paper.pdf) · [LaTeX](papers/sawtooth-hypotenuse/paper.tex) · [Proof and figure sources](papers/sawtooth-hypotenuse/README.md)
+
+For distinct odd primes p > q, the selected left-cavity triangle has H = N-2p+delta with 0 < delta <= sqrt(26)-5. The maximum occurs at N=15, and a certified quarter-unit approximation to H recovers the factors. The paper proves the sharp bound and the equivalence between constant-accuracy hypotenuse evaluation and factoring this promised family. The illustrations use supplied small prime pairs; a fast general N-only evaluator is not supplied.
+
+[Curves, Calculus, and the Missing Coordinate](papers/sawtooth-calculus/) · [Five-page PDF](papers/sawtooth-calculus/paper.pdf) · [LaTeX](papers/sawtooth-calculus/paper.tex) · [Complete source](papers/sawtooth-calculus/source.zip)
+
+The visual companion retains the four original geometric plots and adds six panels on derivatives, energy, weighted integrals, and sampling cost. It includes complete paper-level recovery and threshold proofs and separates exact selectors from their evaluation costs. Both companions retain the sole public byline Dom the Developer and the December 6, 2026 manuscript date.
+
 ## Exact Recovery, Explicit Costs
 
 [Complexity audit](papers/factorial-audit/) · [PDF](papers/factorial-audit/paper.pdf) · [LaTeX](papers/factorial-audit/paper.tex) · [Fresh verification](papers/factorial-audit/artifacts/verification.json) · [Existing formal scope](papers/factorial-audit/lean/README.md)

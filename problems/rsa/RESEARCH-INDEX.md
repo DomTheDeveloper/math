@@ -1,5 +1,7 @@
 # Research threads and their outcomes
 
+[Selecting the Sawtooth: An Almost-Integer Hypotenuse](papers/sawtooth-hypotenuse/) proves that the selected left-cavity hypotenuse has integer part N-2p, with sharp excess at most sqrt(26)-5. Its quarter-unit approximation problem is equivalent to factoring the distinct-prime semiprime family, while a fast N-only evaluator remains unresolved. [PDF](papers/sawtooth-hypotenuse/paper.pdf) · [LaTeX](papers/sawtooth-hypotenuse/paper.tex). The accompanying [Curves, Calculus, and the Missing Coordinate](papers/sawtooth-calculus/) preserves the five-page visual treatment of coordinates, derivatives, areas, global minima, finite integral thresholds, and prescribed sampling costs. These new companions contain paper-level proofs and supplied-factor illustrations, not a new Lean or large-input factoring claim.
+
 [From Repeated Addition to the Factor Sum](factor-sum/) preserves the requested repeated-addition explanation and proves the sum-gap identity, the nonnegative mixed-sum restriction, and the exact totient/non-coprime-count reduction. [PDF](factor-sum/paper.pdf) · [LaTeX](factor-sum/paper.tex) · [Lean and proof scope](factor-sum/lean/) · [Bounded checks](factor-sum/verification.json). Direct enumeration remains expensive; no new fast general factorization claim is made.
 
 [Main RSA papers](main/) collects six publication editions with PDF and LaTeX downloads and a [proof-status guide](main/README.md#proof-and-evidence-scope).
