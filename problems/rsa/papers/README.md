@@ -6,6 +6,7 @@ The [main RSA papers](../main/) now collect seven principal results under `probl
 
 | Paper | Formats | Reproducibility |
 | --- | --- | --- |
+| [Locating the Sawtooth: Coordinates and Rotations](locating-sawtooth/) | [IEEE PDF](locating-sawtooth/paper.pdf) · [TeX](locating-sawtooth/paper.tex) | [39-theorem Lean companion](../lean/projects/locating-sawtooth/) · [Exact coordinates](../artifacts/locating-sawtooth/exact-data.json) · [Figure code](../code/locating-sawtooth/make_figures.py) |
 | [Ranked interval covers for semiprime factor recovery](ranked-factor-covers/) | [PDF](ranked-factor-covers/paper.pdf) · [TeX](ranked-factor-covers/paper.tex) | [Lean audit](../lean/projects/antiprime-probability/RankedCoverAudit.lean) · [Solver and controls](ranked-factor-covers/README.md) |
 | [Constructive sieves for first-checkpoint factor recovery](constructive-sieves/) | [PDF](constructive-sieves/paper.pdf) · [TeX](constructive-sieves/paper.tex) | [Lean audit](../lean/projects/antiprime-probability/ConstructiveSieveAudit.lean) · [Python solvers and controls](constructive-sieves/README.md) |
 | [Selecting a multiplier from a semiprime](weight-selection/) | [PDF](weight-selection/paper.pdf) · [TeX](weight-selection/paper.tex) | [Lean audit](../lean/projects/antiprime-probability/WeightSelectionAudit.lean) · [Python selectors and controls](weight-selection/README.md) |

@@ -2,6 +2,14 @@
 
 **[Verified 120-bit N-only recovery benchmark](experiments/n-only-120-bit-recovery/)** — complete fixed-seed six-case experiment using a conventional single-polynomial quadratic sieve. One exact 120-bit semiprime was factored from N alone in 4.713 s; five other exact-width holdouts exhausted the same bounded search. [Paper source](experiments/n-only-120-bit-recovery/paper.tex) · [Replay and independent audit](experiments/n-only-120-bit-recovery/) · [Raw results](experiments/n-only-120-bit-recovery/results.json). A reproducible benchmark, not a new factoring algorithm or RSA-280 solution.
 
+## Locating the Sawtooth: coordinates and rotations
+
+[Reading page](papers/locating-sawtooth/) · [IEEE-style PDF](papers/locating-sawtooth/paper.pdf) · [LaTeX](papers/locating-sawtooth/paper.tex) · [39-theorem Lean companion](lean/projects/locating-sawtooth/) · [Figure code](code/locating-sawtooth/make_figures.py) · [Exact coordinates](artifacts/locating-sawtooth/exact-data.json)
+
+The same prime-product map at 0° and 90°, with four feature lines and exact conditional factor-recovery formulas. The paper distinguishes the known product line from the selected row-start coordinate, includes all nine eligible rows for 91, and shows why the first eligible row can be wrong for 115. The Lean core checks coordinate algebra, ordered prime-product injectivity, rotation, and conditional recovery; prime enumeration and efficiency arguments have separate scope. An efficient general N-only selector is not established.
+
+This is a distinct coordinates-and-rotations note; the earlier [Locating the Sawtooth](papers/candidate-location/) paper on candidate-budget windows is retained.
+
 ## Master proofs and efficiency questions
 
 The root [master Lean project](../../lean/) consolidates the active proof graph and preserves source provenance. [Master.lean](../../lean/Master.lean) imports the checked results; [better.lean](../../lean/better.lean) states open questions about faster algorithms, literal L[1/3], polynomial time and linear time. The [result map](../../lean/RESULTS.md) records proved statements, cost models and remaining obligations.

@@ -1,0 +1,890 @@
+% Load T1 before IEEEtran chooses its Times family, including under Tectonic.
+\RequirePackage[T1]{fontenc}
+\documentclass[journal,10pt]{IEEEtran}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs,array,tabularx}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\prevprime}{prevprime}
+\hypersetup{pdftitle={Locating the Sawtooth},
+pdfauthor={Dom the Developer},
+pdfsubject={Exact prime-product coordinates, rotations, and conditional factor recovery},
+pdfkeywords={semiprime, sawtooth, A339116, Lean, factor recovery}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\title{Locating the Sawtooth}
+\author{Dom the Developer%
+\thanks{Manuscript dated December 6, 2026. This is an IEEE-style preprint,
+not an IEEE publication or acceptance notice. Companion artifacts include
+the figures, exact example data, and a checked Lean formalization.}}
+\markboth{Locating the Sawtooth --- Preprint, December 6, 2026}%
+{Dom the Developer: Locating the Sawtooth}
+\maketitle
+\begin{abstract}
+Enumerating products of two distinct primes by their larger factor produces a
+discrete map whose connected drawing has rising teeth separated by resets.
+A horizontal line at a known semiprime can cross many drawn teeth even though
+exactly one discrete sample represents its factorization. This paper identifies
+four features of the correct tooth: the product vertex, the peak, and the
+starts of the selected and following rows. We derive their exact coordinates
+before and after a $90^\circ$ rotation, distinguish rotating a guide from
+drawing a new vertical projection, and prove the algebraic redundancy of the
+three row-boundary addresses. The eligible rows form a consecutive block,
+with an exact counting formula. Nonvertex crossings have a certified
+distance greater than $4/N^2$ from an integer address, separating numerical
+precision from the cost of selecting a row. In the rotated view, the product
+vertex's vertical guide is already known as $u=-N$, whereas the selected left
+row-start guide is $u=-2p$ and directly recovers the larger factor. The selected
+peak height also gives a factor by a gcd, except when the vertex is the peak.
+A Lean 4 companion checks 39 declarations covering the integer-coordinate
+and arithmetic core. These results specify an exact selection target; they
+do not construct an efficient general selector from $N$ alone.
+\end{abstract}
+\begin{IEEEkeywords}
+Integer factorization, semiprimes, prime enumeration, sawtooth geometry,
+exact arithmetic, Lean, formal verification.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{A}{ product} $N=pq$ of two distinct primes determines one ordered
+pair $p>q$. A picture of all such products can nevertheless appear
+one-to-many: after line segments are drawn between samples, a horizontal
+level may meet several rising teeth. The distinction between an exact
+sample and an interpolated crossing is central to using this picture
+correctly.
+
+We study the row order of OEIS A339116, which groups squarefree semiprimes by
+their greater prime factor~\cite{oeis}. We retain the project's one-based
+address convention $I(6)=1$; the OEIS entry offset is 2, so an OEIS entry
+number is one greater than the address used here. This is a reindexing of
+an existing enumeration, not a new sequence or a new factorization result.
+
+The organizing question is concrete. Suppose the drawing shows the exact
+product vertex, the peak of its tooth, the valley at that tooth's beginning,
+and the valley at the next tooth's beginning. What are the four vertical
+guide equations in terms of $p,q$? After a $90^\circ$ rotation, which
+coordinates are already determined by the input, and which would reveal
+the factors if they could be evaluated efficiently?
+
+The answer is especially transparent in the rotated view. The product
+vertex lies on $u=-N$, a line available immediately. The selected left
+row start lies on $u=-2p$. Consequently, an algorithm returning that
+\emph{selected} coordinate would return the larger factor after a division
+by two. The geometry identifies the required measurement exactly, but
+does not supply a method for selecting it among all rows.
+
+This paper makes three kinds of statements, with separate scopes.
+First, exact identities describe the samples, four features, rotations,
+and factor-recovery implications. Second, elementary arguments describe
+all eligible rising rows and the precision needed to distinguish their
+integer and fractional crossings. Third, a companion Lean development
+checks the integer-coordinate and arithmetic core under explicit
+hypotheses. The analytic enumeration and runtime discussion remain
+paper proofs rather than Lean complexity theorems.
+
+No claim of novelty is made for triangular indexing, prime-product
+enumeration, planar rotation, or the gcd identities used below. The
+contribution of this presentation is a precise formulation of the
+location problem, an explicit separation of known and selected
+coordinates, and a verifiable record of what that formulation proves.
+
+\section{The Exact Prime-Product Map}
+\subsection{Rows, Samples, and Drawing Guides}
+Let $P_k$ denote the $k$th prime, beginning with $P_1=2$. For $r\ge2$, define
+\begin{equation}
+ B_r=\frac{(r-1)(r-2)}2,\qquad
+ C_r=\frac{r(r-1)}2.
+ \label{eq:offsets}
+\end{equation}
+Row $r$ contains $r-1$ samples, namely
+\begin{equation}
+ (x,y)=\bigl(B_r+j,\ P_rP_j\bigr),
+ \qquad 1\le j<r.
+ \label{eq:samples}
+\end{equation}
+The row begins at address $B_r+1$ and ends at $C_r$. Its product heights
+increase strictly. The first rows are
+\begin{equation}
+ 6\ \big|\ 10,15\ \big|\ 14,21,35\
+ \big|\ 22,33,55,77\ \big|\ \cdots .
+ \label{eq:rows}
+\end{equation}
+
+Let $f$ denote the discrete map from a positive integer address to its
+sample height. To draw a rising tooth, interpolate consecutive samples:
+for $1\le j\le r-2$ and $0\le t\le1$,
+\begin{equation}
+\begin{aligned}
+ x&=B_r+j+t,\\
+ \widetilde f_r(x)&=
+ P_r\bigl((1-t)P_j+tP_{j+1}\bigr).
+\end{aligned}
+\label{eq:interpolation}
+\end{equation}
+The domain of this row curve is $[B_r+1,C_r]$. When $r=2$, the domain is
+the singleton $\{1\}$, so the row is the single point $(1,6)$ rather than
+an ascending segment. A dotted reset can be drawn between the last
+sample of a row and the first sample of the next. Reset segments and
+interior interpolation points are drawing guides; they do not enlarge
+the discrete enumeration.
+
+\begin{theorem}[Exact address and ordered-product uniqueness]
+\label{thm:address}
+Every positive integer address belongs to exactly one row. Its row and
+column satisfy
+\begin{equation}
+ r=\left\lceil\frac{1+\sqrt{8i+1}}2\right\rceil,
+ \qquad s=i-B_r,\qquad 1\le s<r.
+ \label{eq:decoder}
+\end{equation}
+Furthermore, the discrete map \eqref{eq:samples} is a bijection onto the
+products of two distinct primes.
+\end{theorem}
+\begin{proof}
+Since $B_r=C_{r-1}$, the integer row intervals are
+$(C_{r-1},C_r]$. They are consecutive, disjoint, and cover all positive
+integers. Solving $i\le r(r-1)/2$ for the least eligible integer $r$
+gives \eqref{eq:decoder}, and the row inequalities give the column
+bounds. Every ordered pair of distinct primes appears by its two
+ranks. If $P_rP_s=P_aP_b$ with $r>s$ and $a>b$, unique prime
+factorization identifies the same unordered pair, and the order fixes
+$r=a$, $s=b$. Hence the sample is unique.
+\end{proof}
+
+The decoder can be implemented using integer square roots or the exact
+triangular inequalities $C_{r-1}<i\le C_r$, avoiding floating-point
+rounding at row boundaries. It returns ranks. Producing the corresponding
+prime values $P_r,P_s$ remains a separate computation unless an exact
+prime table is already supplied.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/map.pdf}
+\caption{The same finite prime-product map at $0^\circ$ and $90^\circ$.
+The target $N=91$ is horizontal in the original coordinates and vertical
+after $(u,v)=(-y,x)$. The filled vertex is the exact sample for
+$91=13\cdot7$; hollow intersections lie inside rising interpolation
+segments. The window shows four eligible rows, while the complete
+eligible set contains nine. Dotted resets are drawing guides.}
+\label{fig:map}
+\end{figure*}
+
+\section{Four Features in Two Orientations}
+\subsection{Feature Definitions}
+Throughout the remaining sections, assume
+\begin{equation}
+ N=pq,\qquad p>q,\qquad p,q\text{ prime}.
+ \label{eq:promise}
+\end{equation}
+Write $r=\pi(p)$ and $s=\pi(q)$, where $\pi$ is the exact prime-counting
+function. Let
+\begin{equation}
+ p_-=P_{r-1},\qquad p_+=P_{r+1}.
+\end{equation}
+The four selected features are the product vertex $V$, the peak $T$,
+the selected row's first sample $L$, and the next row's first sample $R$:
+\begin{equation}
+\begin{aligned}
+ V&=(B_r+s,\ pq),&
+ T&=(C_r,\ pp_-),\\
+ L&=(B_r+1,\ 2p),&
+ R&=(C_r+1,\ 2p_+).
+\end{aligned}
+\label{eq:features}
+\end{equation}
+We call $L$ and $R$ the left and right \emph{cavities} in the visual
+discussion. Their formal definition is a row start, not an independently
+defined enclosure in factor coordinates. In particular, the start of
+row 3 is not a local minimum: the preceding height is 6 and its own
+height is 10. Row 2 is a singleton. The definition \eqref{eq:features}
+remains valid in these cases.
+
+The whole selected rising tooth occupies $B_r+1\le x\le C_r$; a
+single vertical line cannot represent that whole interval. The
+\emph{tooth line} below is therefore defined to pass through its peak.
+The names left and right remain attached to these original features
+after rotation and need not describe their new screen ordering.
+
+\subsection{Rotation Versus a Fresh Projection}
+Define
+\begin{equation}
+ {\cal R}(x,y)=(-y,x),\qquad
+ {\cal R}^{-1}(u,v)=(v,-u).
+ \label{eq:rotation}
+\end{equation}
+This invertible coordinate rotation preserves every sample and every
+intersection when the graph and target are transformed together.
+The horizontal target $y=N$ becomes $u=-N$.
+
+A vertical guide $x=c$ itself rotates to the \emph{horizontal} guide
+$v=c$. By contrast, drawing a new vertical guide through the rotated
+point $(u,v)$ uses its first coordinate, namely $u=-y$. Table~\ref{tab:guides}
+uses these fresh vertical projections, as do the annotated panels of
+Fig.~\ref{fig:features}.
+
+\begin{table}[!t]
+\caption{Four Fresh Vertical Guides}
+\label{tab:guides}
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Feature & At $0^\circ$ & At $90^\circ$\\
+\midrule
+Product vertex $V$ & $x=B_r+s$ & $u=-pq=-N$\\
+Peak $T$ & $x=C_r$ & $u=-pp_-$\\
+Left row start $L$ & $x=B_r+1$ & $u=-2p$\\
+Right row start $R$ & $x=C_r+1$ & $u=-2p_+$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These are equations in the factors: substituting $r=\pi(p)$ and
+$s=\pi(q)$ into \eqref{eq:offsets} gives, for example,
+\begin{equation}
+ x_V=\frac{(\pi(p)-1)(\pi(p)-2)}2+\pi(q).
+\end{equation}
+The appearances of $\pi$, $p_-$, and $p_+$ do not declare their
+computational costs to be constant.
+
+\begin{proposition}[Boundary redundancy and coincidences]
+\label{prop:redundancy}
+The original guide coordinates satisfy
+\begin{equation}
+\begin{aligned}
+ x_R&=x_T+1,& x_R-x_L&=r-1,\\
+ x_T-x_L&=r-2,& x_V-x_L&=s-1.
+\end{aligned}
+\label{eq:redundancy}
+\end{equation}
+Consequently, $r=x_R-x_L+1$ and $s=x_V-x_L+1$. If $q=2$, then
+$V=L$; if $q=p_-$, then $V=T$.
+\end{proposition}
+\begin{proof}
+Equation \eqref{eq:offsets} gives $C_r-B_r=r-1$.
+Subtraction in \eqref{eq:features} proves all identities.
+The first column is $s=1$, and the last is $s=r-1$, which proves
+the two coincidences.
+\end{proof}
+
+Thus the three boundary guides are three encodings of one row rank,
+not three independent measurements of hidden factors. In row 2 the
+vertex, left row start, and peak all coincide. The example $91$
+used in the figures avoids both principal coincidences.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/four-lines.pdf}
+\caption{Four selected features for $N=91=13\cdot7$. In the original
+view, their addresses are $11,14,15,16$. After rotation, fresh vertical
+guides through the same features have coordinates $-26,-91,-143,-34$.
+The rotated product-vertex guide coincides with the known target
+$u=-91$. Rotating the original vertical guides instead would produce
+horizontal lines at the original addresses.}
+\label{fig:features}
+\end{figure*}
+
+\section{The Complete Set of Eligible Teeth}
+\subsection{An Exact Consecutive Block}
+A row can cross the known product level without containing an exact
+sample at that level. Its eligibility can nevertheless be characterized
+without choosing a factor.
+
+\begin{theorem}[Eligible-row interval]
+\label{thm:eligible}
+Define
+\begin{equation}
+\begin{aligned}
+ \rho(N)&=\min\{r\ge2:P_rP_{r-1}\ge N\},\\
+ U(N)&=\pi(\lfloor N/2\rfloor).
+\end{aligned}
+\label{eq:bounds}
+\end{equation}
+For $N$ satisfying \eqref{eq:promise}, the rising rows meeting $y=N$
+are exactly
+\begin{equation}
+ E_N=\{\rho(N),\rho(N)+1,\ldots,U(N)\},
+ \label{eq:block}
+\end{equation}
+and their number is
+\begin{equation}
+ |E_N|=\pi(\lfloor N/2\rfloor)-\rho(N)+1.
+ \label{eq:count}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The first and last heights of row $r$ are $2P_r$ and
+$P_rP_{r-1}$. Its interpolation is continuous and strictly increasing
+except for the singleton row. It meets the target exactly when
+\begin{equation}
+ 2P_r\le N\le P_rP_{r-1}.
+ \label{eq:eligibility}
+\end{equation}
+Both endpoint-height sequences increase strictly with $r$.
+The upper-height condition is equivalent to $r\ge\rho(N)$, and the
+lower-height condition is equivalent to $r\le U(N)$. The actual
+factor row is eligible, so this interval is nonempty under the promise.
+Counting its integers gives \eqref{eq:count}.
+\end{proof}
+
+\begin{proposition}[The first eligible row from neighboring primes]
+\label{prop:first}
+Let $k=\pi(\sqrt N)$ and put $A=P_k$, $B=P_{k+1}$, $C=P_{k+2}$.
+Then
+\begin{equation}
+ \rho(N)=
+ \begin{cases}
+ k+1,&AB\ge N,\\
+ k+2,&AB<N.
+ \end{cases}
+ \label{eq:first}
+\end{equation}
+\end{proposition}
+\begin{proof}
+A product of distinct primes is not a square, so
+$A<\sqrt N<B<C$. Every peak in a row at most $k$ is below $N$.
+The next peak is $AB$, and the following one is $BC>N$.
+These are the only two possibilities for the first eligible row.
+\end{proof}
+
+Equation \eqref{eq:first} identifies the first eligible row, not the
+true factor row. Its exact evaluation also requires the indicated
+prime counts and neighboring prime values. There is no assumption
+that these operations are free or that the first eligible row is
+usually correct.
+
+\subsection{Crossing Addresses and Integrality}
+\begin{theorem}[Unique discrete crossing]
+\label{thm:crossing}
+For an eligible row whose crossing lies below its peak, choose $j$
+with
+\begin{equation}
+ P_j\le N/P_r<P_{j+1}.
+\end{equation}
+Then
+\begin{equation}
+ x_r(N)=B_r+j+
+ \frac{N-P_rP_j}{P_r(P_{j+1}-P_j)}.
+ \label{eq:crossing}
+\end{equation}
+This address is an integer if and only if the crossing is an exact
+sample. If the crossing is the peak, its address is $C_r$.
+Exactly one eligible row has an integer crossing under
+\eqref{eq:promise}.
+\end{theorem}
+\begin{proof}
+Solving \eqref{eq:interpolation} for $t$ gives \eqref{eq:crossing}.
+The fraction belongs to $[0,1)$, so the address is integral precisely
+when its numerator is zero. That equality is $N=P_rP_j$, an exact
+sample. The excluded upper endpoint is the peak case. Finally,
+Theorem~\ref{thm:address} gives exactly one ordered prime-product sample
+with height $N$.
+\end{proof}
+
+An integer test is therefore a valid verification of a supplied
+crossing. It is not a proof that all crossings can be generated,
+examined, or searched in polynomial time. The problem is to obtain
+the correct row without paying an excessive enumeration cost.
+
+\subsection{Precision Required for a Supplied Row}
+The exact crossing formula yields a useful separation bound. It
+prevents numerical uncertainty from being confused with the number
+of candidate rows.
+
+\begin{theorem}[Distance from nonvertex crossings to the address lattice]
+\label{thm:precision}
+For any nonvertex rising crossing at integer height $N$ in an
+eligible row,
+\begin{equation}
+ \dist(x_r(N),\Z)>\frac4{N^2}.
+ \label{eq:separation}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Write the fractional part in \eqref{eq:crossing} as $K/D$, where
+\[
+ K=N-P_rP_j,\qquad D=P_r(P_{j+1}-P_j).
+\]
+For a nonvertex crossing, $K,D$ are positive integers and $0<K<D$.
+Therefore
+\[
+ \dist(x_r(N),\Z)=\frac{\min(K,D-K)}{D}\ge\frac1D.
+\]
+Because $j+1\le r-1$, one has $P_{j+1}<P_r$, and hence
+$D<P_r^2$. Eligibility gives $P_r\le N/2$, so
+$D<N^2/4$. Taking reciprocals proves \eqref{eq:separation}.
+\end{proof}
+
+\begin{corollary}[A certified finite-precision test]
+\label{cor:precision}
+Suppose a supplied candidate crossing is evaluated with absolute
+address error at most $1/N^2$. A threshold of $2/N^2$ on distance
+to the nearest integer separates exact sample crossings from
+nonvertex rising crossings.
+\end{corollary}
+\begin{proof}
+Distance to $\Z$ is a 1-Lipschitz function. At an exact crossing,
+the approximate distance is at most $1/N^2$. At a nonvertex
+crossing, Theorem~\ref{thm:precision} makes it greater than
+$3/N^2$.
+\end{proof}
+
+Only $O(\log N)$ fractional bits are needed for this absolute
+precision. Exact rational evaluation is also available from
+\eqref{eq:crossing}. Both observations assume that the candidate
+row and its prime data have been obtained. Neither reduces the
+cardinality \eqref{eq:count} nor proves an efficient method for
+finding the integer crossing.
+
+\section{What a Selected Coordinate Would Recover}
+\subsection{The Known Vertex Guide}
+The rotated product vertex is
+\begin{equation}
+ V'=(-N,\ B_r+s).
+ \label{eq:vertexrot}
+\end{equation}
+Its first coordinate is already known from the input. Its second
+coordinate is the unknown exact address $I(N)$. Every interpolated
+intersection with the target also has first coordinate $-N$.
+Recovering the vertical line alone therefore does not choose a
+sample along that line.
+
+\subsection{The Selected Left-Cavity Coordinate}
+\begin{theorem}[Selected-coordinate recovery]
+\label{thm:left}
+Let $\lambda(N)$ be the first coordinate of the rotated left row
+start belonging to the factor row. Then
+\begin{equation}
+ \lambda(N)=-2p,\qquad
+ p=-\frac{\lambda(N)}2,\qquad q=\frac Np.
+ \label{eq:leftdecode}
+\end{equation}
+Conversely, the ordered factor pair determines $\lambda(N)$ by
+one multiplication.
+\end{theorem}
+\begin{proof}
+Rotate $L=(B_r+1,2p)$ using \eqref{eq:rotation}. Its first coordinate
+is $-2p$, and the remaining identities follow from $N=pq$ and $p>0$.
+\end{proof}
+
+\begin{corollary}[Polynomial-overhead equivalence]
+\label{cor:complexity}
+On the promise class \eqref{eq:promise}, exact computation of
+$\lambda(N)$ and ordered factor recovery reduce to each other
+with polynomial overhead in the bit length of $N$.
+\end{corollary}
+\begin{proof}
+Put $n=\lceil\log_2(N+1)\rceil$. Since $q\ge2$, one has
+$2p\le N$, so the selected coordinate has $O(n)$ bits.
+The forward reduction multiplies $p$ by $-2$; the reverse
+reduction divides by two and performs one exact integer division
+of $N$ by $p$. Standard elementary integer arithmetic performs
+these operations in a polynomial number of bit operations.
+\end{proof}
+
+The statement is conditional on obtaining the selected coordinate.
+It neither assumes nor constructs a polynomial-time function
+$N\mapsto\lambda(N)$. This distinction is retained in the Lean
+theorem \code{conditional_selector_recovery}: a selector satisfying
+the appropriate specification is an explicit hypothesis.
+
+\subsection{Peak Height and Its Equality Case}
+\begin{theorem}[Selected peak extraction]
+\label{thm:peak}
+Let $H_T=pp_-$ be the peak height of the factor row. If $q<p_-$, then
+\begin{equation}
+ H_T>N,\qquad \gcd(N,H_T)=p.
+ \label{eq:peak}
+\end{equation}
+If $q=p_-$, then $H_T=N$ and the gcd is $N$.
+\end{theorem}
+\begin{proof}
+Since $q<p$ is prime, $q\le p_-$. In the strict case the primes
+$q,p_-$ are distinct, and
+\[
+ \gcd(pq,pp_-)=p\,\gcd(q,p_-)=p.
+\]
+Multiplication by $p>0$ also gives $N<H_T$. In the equality
+case the two products are identical.
+\end{proof}
+
+Thus a selected peak evaluator would yield a proper factor whenever
+the product vertex lies below the peak. A general peak-based
+proposal must handle the coincident case separately. Identifying
+that case does not, by itself, establish an efficient procedure for
+it. More generally, the gcd proof requires only
+$\gcd(q,p_-)=1$; that algebraic version is also checked in Lean.
+
+\subsection{Right Row Start and Implicit Definitions}
+The right row start gives $u_R=-2p_+$, so
+\begin{equation}
+ p_+=-u_R/2,\qquad p=\prevprime(p_+).
+\end{equation}
+This determines the answer mathematically, but the predecessor
+operation or the construction of a lookup table must be charged
+in a computational analysis.
+
+All four selected coordinates are well-defined functions of $N$.
+For example, under \eqref{eq:promise},
+\begin{equation}
+\begin{aligned}
+ q_*(N)&=\min\{d\in\Z:2\le d\le\lfloor\sqrt N\rfloor,\ d\mid N\},\\
+ p_*(N)&=N/q_*(N),\qquad \lambda(N)=-2p_*(N).
+\end{aligned}
+\label{eq:implicit}
+\end{equation}
+Substitution in Table~\ref{tab:guides} produces $N$-only definitions
+of every guide. The minimum in \eqref{eq:implicit} still performs
+the selection task. A short definition of an answer does not
+establish a fast evaluator for it.
+
+\section{Exact Examples and Failure of the First-Row Rule}
+\subsection{All Eligible Rows for 91}
+For $N=91=13\cdot7$, one has $r=6$, $s=4$, $B_r=10$,
+$C_r=15$, $p_-=11$, and $p_+=17$. The feature points are
+\begin{equation}
+\begin{aligned}
+ V&=(14,91),& T&=(15,143),\\
+ L&=(11,26),& R&=(16,34).
+\end{aligned}
+\end{equation}
+Their rotations are
+\begin{equation}
+\begin{aligned}
+ V'&=(-91,14),& T'&=(-143,15),\\
+ L'&=(-26,11),& R'&=(-34,16).
+\end{aligned}
+\end{equation}
+The left-coordinate decoder gives $p=13$, $q=7$, and peak
+extraction gives $\gcd(91,143)=13$.
+
+Here $\rho(91)=6$ and $U(91)=\pi(45)=14$, so there are nine
+eligible rows. Table~\ref{tab:91} lists the complete set, rather
+than only the four rows visible in Fig.~\ref{fig:map}.
+
+\begin{table}[!t]
+\caption{All Rising Crossings at Height $N=91$}
+\label{tab:91}
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rrcl@{}}
+\toprule
+Row $r$ & $P_r$ & Exact crossing address & Sample?\\
+\midrule
+6 & 13 & $14$ & Yes: $13\cdot7$\\
+7 & 17 & $18+3/17$ & No\\
+8 & 19 & $23+17/19$ & No\\
+9 & 23 & $30+11/23$ & No\\
+10 & 29 & $38+2/29$ & No\\
+11 & 31 & $46+29/31$ & No\\
+12 & 37 & $56+17/37$ & No\\
+13 & 41 & $67+9/41$ & No\\
+14 & 43 & $79+5/43$ & No\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The First Eligible Tooth Can Be Wrong}
+The first eligible row happens to be the correct one for 91.
+For $115=23\cdot5$, however, the row with prime 13 already has
+peak $143$ and crosses the target at
+\[
+ 14+\frac{115-91}{143-91}=14+\frac6{13}.
+\]
+The correct address is instead $I(115)=31$, in row 9 with
+prime 23. Its selected peak is $23\cdot19=437$. Accordingly,
+\begin{equation}
+ \gcd(115,143)=1,\qquad \gcd(115,437)=23.
+\end{equation}
+The distinction between a first eligible peak and a selected peak
+is indispensable: only the latter is covered by
+Theorem~\ref{thm:peak}.
+
+For the separate case $77=11\cdot7$, the product vertex is the
+peak. The height measurement is $H_T=77$, and the gcd is the
+input itself. Together, 91, 115, and 77 demonstrate a successful
+selected-peak extraction, a wrong first-row choice, and the
+coincident-peak exception.
+
+\section{Computational Accounting and the Open Step}
+\subsection{An Explicit Map Is Not a Constant-Cost Object}
+Through row $r$, the map contains exactly
+\begin{equation}
+ 1+2+\cdots+(r-1)=C_r=\frac{r(r-1)}2
+\end{equation}
+samples. Writing \eqref{eq:samples} is compact; materializing all
+those samples requires their output and the prime values used
+to form them. A local drawing around supplied ranks is inexpensive
+for the small examples here. That observation does not supply a
+global complexity bound for a factor-recovery algorithm.
+
+The existing project inverse implementation illustrates the distinction:
+its ordinary inverse calls the factor search before computing the
+prime ranks, while its reusable index depends on a prebuilt prime
+table and product tree~\cite{inverse}. Neither route establishes the
+missing fast general selector. This source is cited at a fixed commit
+so its behavior is a reproducible statement rather than a claim
+about an indefinitely changing branch.
+
+\subsection{A Cost Record for Any Proposed Selector}
+A future construction should report
+\begin{equation}
+ (T_{\rm build},T_{\rm setup},T_{\rm online},T_{\rm verify},
+   S_{\rm index},S_{\rm peak}).
+ \label{eq:costs}
+\end{equation}
+$T_{\rm build}$ is reusable preprocessing, including prime tables
+or stored graph data. $T_{\rm setup}$ is input-specific preparation.
+$T_{\rm online}$ covers the actual selected-coordinate query.
+$T_{\rm verify}$ covers checking the returned factors or certificate.
+$S_{\rm index}$ is persistent storage, and $S_{\rm peak}$ is maximum
+working memory during the full construction.
+
+For one input with no pre-existing index, the first-answer cost is
+\begin{equation}
+ T_{\rm first}=T_{\rm build}+T_{\rm setup}
+                +T_{\rm online}+T_{\rm verify}.
+\end{equation}
+If the same preprocessing legitimately serves $m$ inputs, the
+per-input amortized cost is
+\begin{equation}
+ \overline T_m=\frac{T_{\rm build}}m+
+ \frac1m\sum_{a=1}^{m}
+ (T_{{\rm setup},a}+T_{{\rm online},a}+T_{{\rm verify},a}).
+\end{equation}
+Input-specific work cannot be relabeled as a universally reusable
+index. Storage and build costs must remain visible even when a
+lookup is fast.
+
+The present work reports exact toy examples and proof compilation,
+not a general solver benchmark. Its measured Lean build duration
+is a verification-environment observation, not a factor-recovery
+runtime. No asymptotic comparison with general number field
+sieving follows from these coordinate identities.
+
+\subsection{What Would Complete the Construction}
+The missing object is a proved efficient evaluator of one of the
+selected quantities, such as $\lambda(N)$, rather than a definition
+that names it. A rank-only method also needs a costed exact
+prime-value decoder. A peak-only method needs a treatment of
+$H_T=N$. A method that tests all rows must account for the
+eligible-row count and the cost of supplying their primes.
+
+These observations do not prove that efficient selection is
+impossible. They specify the proof obligation and prevent the
+known input coordinate, an interpolated crossing, or uncharged
+precomputation from being mistaken for its solution.
+
+\section{Lean Verification and Reproducibility}
+\subsection{Checked Environment and Axiom Audit}
+The companion \code{LocatingSawtooth.lean} was compiled with Lean
+4.19.0, release commit \code{6caaee842e94}, and mathlib release
+\code{v4.19.0}~\cite{mathlib}. The recorded compiler exit code is
+zero, with no warnings or errors. The source contains 39 theorem
+declarations. It has no \code{sorry}, \code{admit}, custom axiom
+declarations, or native-decision proofs.
+
+The supplied axiom audit prints the dependencies of every theorem.
+Only the standard foundational axioms \code{propext},
+\code{Classical.choice}, and \code{Quot.sound} appear, with several
+theorems requiring none of them. This is a compiler-and-axiom audit,
+not a claim that an independent external checker was run. The
+distinction follows the proof-validation guidance in the official
+Lean reference~\cite{leanvalidation}.
+
+The build receipt records 6.715093 seconds for compilation and the
+axiom audit in the supplied environment. This number characterizes that run
+only; it is neither a portable performance claim nor a measurement
+of the open selection problem. The receipt also records the exact
+source SHA-256, theorem inventory, compiler result, and audit result.
+
+\subsection{Coverage and Its Boundaries}
+Table~\ref{tab:lean} names all checked declarations in the
+\code{LocatingSawtooth} namespace. The geometric core uses integer
+coordinate pairs. Primality is mathlib's actual \code{Nat.Prime}
+predicate, and gcd is the standard natural-number gcd. Ordered
+prime-product injectivity is proved with both order hypotheses.
+
+The source takes ranks and prime values as parameters. It does
+not implement $\pi$, the $k$th-prime function, or a certificate that
+a supplied predecessor or successor is immediately adjacent.
+The paper's full enumeration, address square-root decoder,
+continuous interpolation, candidate block, first-eligible formula,
+and finite-precision results are proved above but are not claimed
+as checked Lean theorems in this companion. The polynomial-overhead
+statement is likewise a paper-level bit-complexity argument.
+
+In particular, the conditional selector theorem assumes a function
+whose output equals $-2p$ for every promised ordered prime pair.
+It then proves that the arithmetic decoder returns that pair.
+It introduces neither an axiom asserting such a selector exists
+nor a bound on the selector's running time.
+
+\begin{table*}[!t]
+\caption{Complete Inventory of the 39 Checked Lean Theorems}
+\label{tab:lean}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.02}
+\begin{tabularx}{\textwidth}{@{}p{.14\textwidth}p{.49\textwidth}X@{}}
+\toprule
+Group & Exact declaration names (namespace omitted) & Checked scope\\
+\midrule
+Rows and ranks &
+\code{row_product_identity}, \code{tip_eq_base_add}\newline
+\code{next_base_eq_tip}, \code{right_is_next_left}\newline
+\code{right_eq_tip_add_one}, \code{right_sub_left}\newline
+\code{tip_sub_left}, \code{vertex_sub_left}\newline
+\code{recover_row_rank}, \code{recover_column_rank}\newline
+\code{vertex_in_row}
+&
+Natural-number triangular-offset algebra, row starts, address
+differences, rank recovery from boundary differences, and membership
+of a supplied column in its supplied row. Required lower bounds
+are explicit hypotheses.\\
+\midrule
+Rotation and guides &
+\code{turnBack_turn90}, \code{turn90_turnBack}\newline
+\code{turn90_injective}, \code{fresh_vertical_coordinate}\newline
+\code{vertical_rotates_to_horizontal}\newline
+\code{horizontal_rotates_to_vertical}
+&
+Integer-coordinate rotation, inverse and injectivity, rotated
+vertical/horizontal guide predicates, and fresh vertical projection.\\
+\midrule
+Four features &
+\code{rotated_vertex}, \code{rotated_peak}\newline
+\code{rotated_left}, \code{rotated_right}\newline
+\code{vertex_guide_known}, \code{vertex_left_coincidence}\newline
+\code{vertex_peak_coincidence}
+&
+Rotated feature coordinates for supplied ranks and values,
+the known guide under $N=pq$, and the first/last-column coincidences.\\
+\midrule
+Selected-left recovery &
+\code{recover_left_coordinate}, \code{recover_from_left_point}\newline
+\code{recover_pair_from_selected_left}\newline
+\code{conditional_selector_recovery}
+&
+Exact integer arithmetic recovering $p$ and $q$ from $-2p$.
+The final theorem is conditional on a selector specification;
+it does not construct or time a selector.\\
+\midrule
+Peak extraction &
+\code{peak_gcd_coprime}, \code{peak_gcd_distinct_primes}\newline
+\code{peak_gcd_below_peak}, \code{peak_equal_input}\newline
+\code{product_height_below_peak}
+&
+Gcd extraction under coprimality or distinct primality,
+the equal-factor-value exception, and the strict height inequality.
+Immediate prime adjacency is not assumed as a custom axiom.\\
+\midrule
+Ordered uniqueness &
+\code{ordered_prime_products_injective}
+&
+Equality of ordered products of two primes implies equality of
+their ordered prime pairs.\\
+\midrule
+Concrete examples &
+\code{example_offsets}, \code{example_features}\newline
+\code{example_rotated_features}, \code{example_recovery}\newline
+\code{example_prime_values}
+&
+The supplied ranks and all coordinates for $91=13\cdot7$,
+the decoded pair, $\gcd(91,143)=13$, and primality of
+7, 11, 13, and 17.\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Rebuilding the Artifacts}
+The paper is compiled from this TeX source and the two vector
+figure PDFs using the unmodified \code{IEEEtran} class, version
+1.8b~\cite{ieeetran}. The figures are explanatory renderings of
+exact small-integer data and do not certify an unseen large-input
+computation.
+
+The Lean directory contains a toolchain pin, a mathlib release
+dependency, the source, an axiom-audit module, and build receipts.
+With a normal compatible Lean installation, the rebuild sequence is
+\begin{quote}
+\small\ttfamily
+lake update\\
+lake exe cache get\\
+lake build\\
+lake env lean AxiomAudit.lean
+\end{quote}
+The accompanying direct-compiler script can instead use a supplied
+compatible mathlib cache and records the actual command and results.
+No network fetch or dependency availability is assumed by the
+mathematical theorems.
+
+\section{Paths Forward}
+The next step is to turn a selected quantity into a costed
+$N$-only computation. Three proof obligations follow.
+
+\subsection{An Exact Selected-Left Evaluator}
+The clearest target is a procedure $A$ satisfying
+$A(pq)=-2p$ for every ordered pair of distinct primes $p>q$.
+Prove how it selects the correct row and bound all work in
+$n=\lceil\log_2(N+1)\rceil$. A polynomial total bound would give
+polynomial-time factor recovery by Corollary~\ref{cor:complexity}.
+The coordinate identity is proved; the evaluator and its bound
+remain open.
+
+\subsection{A Selected-Peak Method With a Complete Exception Analysis}
+A second target is an evaluator of $H_T=pp_-$. The strict case
+$H_T>N$ has an exact gcd decoder. A complete proposal must resolve
+$H_T=N$ and prove that its height belongs to the factor row,
+rather than merely the first eligible row. The examples 91, 115,
+and 77 check these distinct obligations.
+
+\subsection{Certified Selection With Full Cost Disclosure}
+Any geometric, analytic, or indexed selector should retain the
+true sample, reject fractional crossings for a proved reason,
+and specify its numerical precision. Theorem~\ref{thm:precision}
+provides one precision certificate for supplied rows, while
+Theorem~\ref{thm:eligible} exposes the full candidate population.
+Experiments should report both first-answer and amortized costs
+using \eqref{eq:costs}, including prime generation, exact ranking
+or unranking, preprocessing, and storage. Extending the Lean
+development to the enumeration and interpolation theorems would
+increase formal coverage; it would not, on its own, solve the
+algorithmic selection problem.
+
+\begin{thebibliography}{9}
+\bibitem{oeis}
+G.~Wiseman, \emph{A339116: Triangle of all squarefree semiprimes grouped by
+greater prime factor, read by rows}, The On-Line Encyclopedia
+of Integer Sequences, Dec.~2020; offset correction by A.~Howroyd,
+Jan.~2023. [Online]. Available: \url{https://oeis.org/A339116}
+\bibitem{inverse}
+Dom the Developer, \emph{sawtooth\_inverse.py}, math repository,
+pinned commit, accessed Dec.~6, 2026. [Online]. Available:
+\url{https://github.com/DomTheDeveloper/math/blob/8b61ea7c9c68d457bd1ed194d06710ab7d6962e8/problems/rsa/sawtooth-search/code/sawtooth_inverse.py}
+\bibitem{mathlib}
+The mathlib Community, \emph{mathlib4}, release \code{v4.19.0},
+Lean mathematical library. [Online]. Available:
+\url{https://github.com/leanprover-community/mathlib4/tree/v4.19.0}
+\bibitem{leanvalidation}
+Lean Language Reference, \emph{Validating a Lean Proof}, accessed
+Dec.~6, 2026. [Online]. Available:
+\url{https://lean-lang.org/doc/reference/latest/ValidatingProofs/}
+\bibitem{ieeetran}
+M.~Shell, \emph{IEEEtran: Document Class for IEEE Transactions Journals
+and Conferences}, version 1.8b, CTAN, 2015. [Online]. Available:
+\url{https://ctan.org/pkg/ieeetran}
+\end{thebibliography}
+\end{document}
