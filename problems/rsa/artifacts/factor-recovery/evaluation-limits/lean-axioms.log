@@ -1,0 +1,87 @@
+MODULE Audit
+'FactorRecovery.mod_one_zero' depends on axioms: [propext]
+'FactorRecovery.prime_dvd_factorial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.support_gcd' depends on axioms: [propext]
+'FactorRecovery.smaller_le_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.sqrt_lt_larger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.factorial_selector_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.factorial_selector_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.factorial_selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.factorial_selector_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.recover_other_factor' depends on axioms: [propext]
+'FactorRecovery.lift_product_expansion' depends on axioms: [propext]
+'FactorRecovery.lift_mod_reduction' depends on axioms: [propext, Quot.sound]
+'FactorRecovery.binary_even_digit_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.binary_odd_digit_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.intervalProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.terminalProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.terminal_multiple_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.intervalProduct_dvd_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.prime_dvd_intervalProduct_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.terminal_selector_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.terminal_selector_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.selector_from_factorial_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.correction' depends on axioms: [propext]
+'FactorRecovery.correction_denominator_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.correction_times_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.correction_dvd_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.balanced_half_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.balanced_correction_selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.terminal_small_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.close_gap_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.terminal_close_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.upper_half_selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.nonmonotone_witness' depends on axioms: [propext]
+'FactorRecovery.odd_correction_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.higher_prime_power_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.crt_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.filter_intersection_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.terminal_failure_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.terminal_success_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MODULE ImplementationAudit
+'FactorRecovery.Implementation.streamProduct' does not depend on any axioms
+'FactorRecovery.Implementation.foldl_mod_product' depends on axioms: [propext]
+'FactorRecovery.Implementation.streamProduct_eq' depends on axioms: [propext]
+'FactorRecovery.Implementation.streamProduct_gcd' depends on axioms: [propext]
+'FactorRecovery.Implementation.streamProduct_reverse' depends on axioms: [propext]
+'FactorRecovery.Implementation.prefix_product_contract' depends on axioms: [propext]
+'FactorRecovery.Implementation.prefix_length_contract' depends on axioms: [propext]
+'FactorRecovery.Implementation.completed_prefix_contract' depends on axioms: [propext]
+'FactorRecovery.Implementation.proper_divisor_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.Implementation.proper_gcd_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.Implementation.prime_dvd_list_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.Implementation.saturated_batch_has_proper_probe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FactorRecovery.Implementation.near_square_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.Implementation.near_square_width_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.Implementation.balanced_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.Implementation.balanced_window_gap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.Implementation.balanced_2048_gap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.Implementation.quadratic_2048_count' depends on axioms: [propext]
+'FactorRecovery.Implementation.saturated_composite_witness' depends on axioms: [propext]
+
+MODULE EvaluationLimitsAudit
+'FactorRecovery.EvaluationLimits.small_factorial_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.EvaluationLimits.small_correction_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.EvaluationLimits.balanced_tail_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.EvaluationLimits.small_correction_product_coprime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FactorRecovery.EvaluationLimits.balanced_denominator_coprime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FactorRecovery.EvaluationLimits.balanced_quotient_gcd_eq_factorial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FactorRecovery.EvaluationLimits.balanced_gap_terminal_gcd_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FactorRecovery.EvaluationLimits.separated_integer_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.EvaluationLimits.coprime_stream_of_terms' depends on axioms: [propext]
+'FactorRecovery.EvaluationLimits.bounded_evidence_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.EvaluationLimits.rsa2048_parameter_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorRecovery.EvaluationLimits.rsa2048_default_evidence_coprime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

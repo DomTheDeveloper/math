@@ -1,0 +1,15 @@
+import EvaluationLimits
+
+-- Public-declaration axiom audit. Author: Dom the Developer.
+#print axioms FactorRecovery.EvaluationLimits.small_factorial_coprime
+#print axioms FactorRecovery.EvaluationLimits.small_correction_coprime
+#print axioms FactorRecovery.EvaluationLimits.balanced_tail_coprime
+#print axioms FactorRecovery.EvaluationLimits.small_correction_product_coprime
+#print axioms FactorRecovery.EvaluationLimits.balanced_denominator_coprime
+#print axioms FactorRecovery.EvaluationLimits.balanced_quotient_gcd_eq_factorial
+#print axioms FactorRecovery.EvaluationLimits.balanced_gap_terminal_gcd_one
+#print axioms FactorRecovery.EvaluationLimits.separated_integer_coprime
+#print axioms FactorRecovery.EvaluationLimits.coprime_stream_of_terms
+#print axioms FactorRecovery.EvaluationLimits.bounded_evidence_coprime
+#print axioms FactorRecovery.EvaluationLimits.rsa2048_parameter_bounds
+#print axioms FactorRecovery.EvaluationLimits.rsa2048_default_evidence_coprime

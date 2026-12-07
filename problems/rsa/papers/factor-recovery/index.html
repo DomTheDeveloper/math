@@ -68,10 +68,14 @@ upper-half proof, explicit treatment of the RSA-2048 and optimality
 requests, exact figures, a fresh numerical replay, and a separately
 scoped Lean companion. The implementation extension adds an executable
 bounded solver, its exact 2048-bit window boundary, certified synthetic
-controls, and separately preserved timing and regression records. These
-additions do not establish a general polynomial-time factorization
+controls, and separately preserved timing and regression records.
+Section 13 supplies checked limitations of the bounded probes and
+distinguishes a valid modular quotient from an efficient evaluator.
+These additions do not establish a general polynomial-time factorization
 algorithm. Classical valuation and carry results are attributed to their
-sources [1, 2]; no historical-priority claim is made.</p>
+sources [1, 2], and the factorial-gcd selector is explicitly attributed
+to the Pollard-Strassen literature [10]; no historical-priority claim is
+made.</p>
 <p><strong>Abstract.</strong> A product determines its prime factors,
 but an exact expression for those factors need not be inexpensive to
 evaluate. We develop the proposed modular-sequence construction from its
@@ -1783,22 +1787,408 @@ are serialized as decimal strings; the Python API retains integers.</p>
 <p>The <a href="../../lean/projects/factor-recovery/README.md">formal
 scope</a> distinguishes the existing selector theorems from the
 implementation arithmetic contracts and points to their compiler
-receipts. The new implementation module adds <strong>18 theorems and one
-definition</strong> to the original 36 theorems and three definitions:
-<strong>54 theorems and four definitions</strong> in total. It proves
-streamed modular-product and gcd identities, reversal invariance,
-prefix-budget and completion bounds, proper-divisor extraction,
-existence of a proper probe in a saturated batch, the near-square
-width-zero result, and the generic and 2048-bit gap cutoffs. Both
-modules compile under Lean 4.19.0 with warnings treated as errors; the
-declaration inventory identifies the separate axiom audits.</p>
+receipts. The implementation module adds <strong>18 theorems and one
+definition</strong> to the original 36 theorems and three definitions,
+giving <strong>54 theorems and four definitions</strong> at the
+implementation release. It proves streamed modular-product and gcd
+identities, reversal invariance, prefix-budget and completion bounds,
+proper-divisor extraction, existence of a proper probe in a saturated
+batch, the near-square width-zero result, and the generic and 2048-bit
+gap cutoffs. Both modules compile under Lean 4.19.0 with warnings
+treated as errors; the declaration inventory identifies the separate
+axiom audits. Section 13 adds twelve evaluator-limitation theorems,
+bringing the current companion to 66 theorems and four definitions.</p>
 <p>These are arithmetic contracts. They do not verify Python’s
 interpreter, parser, library implementation, or complete execution
 trace, and no bit-time bound is claimed to have been formalized. The
 paper, exact regression tests, and Lean declarations make complementary
 claims; none supplies the unresolved efficient evaluator of the large
 binomial gcd.</p>
-<h1 id="paths-forward">13. Paths forward</h1>
+<h1
+id="the-missing-evaluator-exact-localization-and-restricted-barriers">13.
+The missing evaluator: exact localization and restricted barriers</h1>
+<p>The requirement of a practical answer for every normally generated
+RSA-2048 modulus is stronger than the bounded implementation contract.
+This section identifies exactly which arithmetic operation remains
+unavailable, formalizes the failure of the published bounded stages
+under explicit size and separation hypotheses, and distinguishes
+restrictions on particular evaluation strategies from a lower bound for
+general factorization. The implementation and original measurements are
+unchanged.</p>
+<h2 id="the-useful-factor-is-confined-to-the-first-selector">13.1 The
+useful factor is confined to the first selector</h2>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mi>p</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">N=pq</annotation></semantics></math>,
+with primes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>≤</mo><mi>p</mi><mo>&lt;</mo><mn>4</mn><mi>q</mi></mrow><annotation encoding="application/x-tex">q\le p&lt;4q</annotation></semantics></math>,
+and set
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><msqrt><mi>N</mi></msqrt><mo stretchy="false" form="postfix">⌋</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>m</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mi>B</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>n</mi><mi>!</mi></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">⌊</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo><mi>!</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+B=\lfloor\sqrt N\rfloor,\qquad m=\lfloor B/2\rfloor,
+\qquad A(n)=\frac{n!}{(\lfloor n/2\rfloor!)^2}.
+</annotation></semantics></math> Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>≤</mo><mi>B</mi><mo>&lt;</mo><mn>2</mn><mi>q</mi></mrow><annotation encoding="application/x-tex">q\le B&lt;2q</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>&lt;</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">m&lt;q</annotation></semantics></math>.
+For distinct factors, also
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>&lt;</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">B&lt;p</annotation></semantics></math>.
+The numerator
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>!</mi></mrow><annotation encoding="application/x-tex">B!</annotation></semantics></math>
+contains exactly one copy of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>;
+its denominator contains none. For odd primes,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>&lt;</mo><mn>2</mn><mi>q</mi><mo>&lt;</mo><msup><mi>q</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">B&lt;2q&lt;q^2</annotation></semantics></math>.
+Thus
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>q</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>v</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>&gt;</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+v_q(A(B))=1,\qquad v_p(A(B))=0\quad(p&gt;q).
+</annotation></semantics></math> For a prime square,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">B=q</annotation></semantics></math>
+and the first equality still holds. This proves the exact support needed
+for the first-selector gcd, including its multiplicity at a square.</p>
+<p>Every later dyadic index
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>j</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mi>B</mi><mi>/</mi><msup><mn>2</mn><mi>j</mi></msup><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">n_j=\lfloor B/2^j\rfloor</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">j\ge1</annotation></semantics></math>,
+satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>j</mi></msub><mo>≤</mo><mi>m</mi><mo>&lt;</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">n_j\le m&lt;q</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>n</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>∣</mo><msub><mi>n</mi><mi>j</mi></msub><mi>!</mi></mrow><annotation encoding="application/x-tex">A(n_j)\mid n_j!</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>gcd</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>,</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>n</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo>≥</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\gcd(N,A(n_j))=1\qquad(j\ge1).
+</annotation></semantics></math> The same holds for the product of any
+finite collection of these later terms, with arbitrary nonnegative
+multiplicities. Increasing the number of evaluated tail terms therefore
+cannot recover a balanced factor while the first term remains
+unevaluated. The Lean declarations <code>balanced_tail_coprime</code>
+and <code>small_correction_product_coprime</code> formalize the relevant
+coprimality statements.</p>
+<p>An exact small example makes the cap issue visible. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>11413</mn><mo>=</mo><mn>101</mn><mo>⋅</mo><mn>113</mn></mrow><annotation encoding="application/x-tex">N=11413=101\cdot113</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>106</mn></mrow><annotation encoding="application/x-tex">B=106</annotation></semantics></math>,
+a width-four window contains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>102</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>106</mn></mrow><annotation encoding="application/x-tex">102,\ldots,106</annotation></semantics></math>
+and has gcd one. With selector cap 20 the following values are
+obtained:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Dyadic index</th>
+<th style="text-align: right;">Gcd of the full selector with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math></th>
+<th style="text-align: left;">Evaluated under cap 20?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">106</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+</tbody>
+</table>
+<p>The factors in this example are supplied to the arithmetic audit; the
+table is an explanatory example, not a cryptographic benchmark.</p>
+<h2 id="modular-division-is-valid-on-this-domain">13.2 Modular division
+is valid on this domain</h2>
+<p>Because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>&lt;</mo><mi>q</mi><mo>≤</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">m&lt;q\le p</annotation></semantics></math>,
+the factorial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>!</mi></mrow><annotation encoding="application/x-tex">m!</annotation></semantics></math>
+is coprime to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>.
+Consequently its residue is a unit, and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≡</mo><mi>B</mi><mi>!</mi><mspace width="0.167em"></mspace><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mi>!</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>2</mn></mrow></msup><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mi>N</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A(B)\equiv B!\,(m!)^{-2}\pmod N.
+</annotation></semantics></math> There is no need to know the factors to
+invert a residue already known to be a unit. The unresolved work lies in
+obtaining the required factorial residues cheaply. The theorem
+<code>balanced_denominator_coprime</code> verifies the unit condition,
+and <code>balanced_quotient_gcd_eq_factorial</code> verifies
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>gcd</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>,</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>gcd</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>,</mo><mi>B</mi><mi>!</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\gcd(N,A(B))=\gcd(N,B!).
+</annotation></semantics></math> Writing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∏</mo><mrow><mi>j</mi><mo>=</mo><mi>m</mi><mo>+</mo><mn>1</mn></mrow><mi>B</mi></msubsup><mi>j</mi></mrow><annotation encoding="application/x-tex">U(B)=\prod_{j=m+1}^{B}j</annotation></semantics></math>,
+the integer identity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>m</mi><mi>!</mi><mo>=</mo><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A(B)m!=U(B)</annotation></semantics></math>
+likewise gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>gcd</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>,</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>gcd</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>,</mo><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\gcd(N,A(B))=\gcd(N,U(B)).
+</annotation></semantics></math> The upper-half expression removes an
+invertible factor while retaining
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Theta(B)</annotation></semantics></math>
+explicit multipliers. These equalities establish equivalent gcd outputs;
+they do not establish an efficient evaluator for the residues.</p>
+<p>The balance hypothesis is material. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>39</mn></mrow><annotation encoding="application/x-tex">N=39</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">B=6</annotation></semantics></math>,
+the denominator
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>!</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><annotation encoding="application/x-tex">(3!)^2</annotation></semantics></math>
+is not a unit modulo 39. Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>gcd</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>39</mn><mo>,</mo><mn>6</mn><mi>!</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\gcd(39,6!)=3</annotation></semantics></math>
+but
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>gcd</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>39</mn><mo>,</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>gcd</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>39</mn><mo>,</mo><mn>20</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\gcd(39,A(6))=\gcd(39,20)=1</annotation></semantics></math>.
+Unit cancellation cannot be used without its hypothesis.</p>
+<h2 id="a-theorem-covering-every-bounded-probe">13.3 A theorem covering
+every bounded probe</h2>
+<p>Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>&lt;</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">q&lt;p</annotation></semantics></math>
+are primes, the first index is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>,
+the window width is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>,
+and the selector cap is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>.
+Assume
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>+</mo><mi>w</mi><mo>&lt;</mo><mi>B</mi><mo>&lt;</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>q</mi><mo>,</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>L</mi><mo>&lt;</mo><mi>q</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+q+w&lt;B&lt;\min(2q,p),\qquad L&lt;q.
+</annotation></semantics></math> Then every number in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mi>B</mi><mo>−</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>B</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[\max(2,B-w),B]</annotation></semantics></math>
+is coprime to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>.
+Every prefix, subset, batch, or repeated list of those numbers therefore
+has product gcd one, before or after modular reduction. Every selector
+with index at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+is also coprime to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>.
+Finally, all positive odd-correction probes at the first index
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+or at indices at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">B/2</annotation></semantics></math>
+are coprime. Positivity is necessary: zero would have gcd
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>.</p>
+<p>This proves a statement about all expressions the bounded stages can
+examine, independently of batching order. It includes the early gcd
+checkpoints and the inexpensive odd corrections; neither branch evades
+the restriction. The declaration <code>bounded_evidence_coprime</code>
+formalizes these three probe families using arbitrary finite lists.</p>
+<p>For the published numerical parameters, assume
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>1023</mn></msup><mo>≤</mo><mi>q</mi><mo>≤</mo><mi>p</mi><mo>&lt;</mo><msup><mn>2</mn><mn>1024</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>p</mi><mo>−</mo><mi>q</mi><mo>&gt;</mo><msup><mn>2</mn><mn>924</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>w</mi><mo>=</mo><msup><mn>2048</mn><mn>2</mn></msup><mo>,</mo><mspace width="1.0em"></mspace><mi>L</mi><mo>=</mo><mn>20000</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+2^{1023}\le q\le p&lt;2^{1024},\qquad p-q&gt;2^{924},
+\qquad w=2048^2,\quad L=20000.
+</annotation></semantics></math> The earlier exact gap cutoff yields
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>−</mo><mi>q</mi><mo>&gt;</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">B-q&gt;w</annotation></semantics></math>.
+The size bounds give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>&lt;</mo><mn>2</mn><mi>q</mi></mrow><annotation encoding="application/x-tex">B&lt;2q</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>&lt;</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">B&lt;p</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>&lt;</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">L&lt;q</annotation></semantics></math>.
+Thus all hypotheses of the bounded-evidence theorem follow.
+<code>rsa2048_default_evidence_coprime</code> is the checked
+specialization. Its size interval allows two 1024-bit primes even when
+their product has 2047 bits; it proves the displayed fixed-width
+statement on that broader domain. For the 2048-bit inputs considered
+here, this width is exactly the implementation default.</p>
+<p>FIPS 186-5, Appendix A.1.1 [9], requires both primes to be at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>2</mn></msqrt><mspace width="0.167em"></mspace><msup><mn>2</mn><mn>1023</mn></msup></mrow><annotation encoding="application/x-tex">\sqrt2\,2^{1023}</annotation></semantics></math>
+and less than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>1024</mn></msup><annotation encoding="application/x-tex">2^{1024}</annotation></semantics></math>
+at modulus length 2048, together with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>p</mi><mo>−</mo><mi>q</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>&gt;</mo><msup><mn>2</mn><mn>924</mn></msup></mrow><annotation encoding="application/x-tex">|p-q|&gt;2^{924}</annotation></semantics></math>.
+These conditions imply our theorem’s assumptions and a 2048-bit product.
+Comparing the actual branches with the arithmetic theorem therefore
+shows that the current default solver returns <code>UNRESOLVED</code> on
+every such prime pair upon normal completion. This conclusion concerns
+this implementation; the conditions do not certify the security of an
+individual key. A complete Python operational-semantics formalization is
+not claimed.</p>
+<h2 id="expansion-size-modular-size-and-expression-depth">13.4 Expansion
+size, modular size, and expression depth</h2>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2</mn><mi>h</mi><mo>+</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">n=2h+\varepsilon</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\varepsilon\in\{0,1\}</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>h</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>ε</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A(n)=\binom n h(h+1)^\varepsilon.
+</annotation></semantics></math> The middle binomial coefficient is
+maximal in its row and the row sums to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>n</mi></msup><annotation encoding="application/x-tex">2^n</annotation></semantics></math>.
+Therefore
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup><mo>≤</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><msup><mn>2</mn><mi>n</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">
+2^n\le(n+1)A(n),\qquad A(n)\le(n+1)2^n,
+</annotation></semantics></math> so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>bitlength</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>n</mi><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{bitlength}(A(n))=n+O(\log(n+1))</annotation></semantics></math>.
+Explicitly materializing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A(B)</annotation></semantics></math>
+for a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>-bit
+input consequently requires
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mn>2</mn><mrow><mi>b</mi><mi>/</mi><mn>2</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Theta(2^{b/2})</annotation></semantics></math>
+bits. This is an output-size lower bound for expansion. It does not
+apply to the residue
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mi>N</mi></mrow></mrow><annotation encoding="application/x-tex">A(B)\bmod N</annotation></semantics></math>,
+which has at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+bits, or to the selected factor.</p>
+<p>Likewise, a balanced multiplication tree on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+explicit leaves has logarithmic depth and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">K-1</annotation></semantics></math>
+multiplication nodes. The logarithmic number of dyadic indices does not
+make their evaluation polynomial-work: its first expanded term already
+has exponential size in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>.
+Modular reduction limits operand size but does not alone reduce the
+number of multiplication nodes. A more effective compressed computation
+is not ruled out by either argument.</p>
+<h2 id="exact-carries-and-the-scope-of-multiplicative-barriers">13.5
+Exact carries and the scope of multiplicative barriers</h2>
+<p>For a prime
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>ℓ</mo><annotation encoding="application/x-tex">\ell</annotation></semantics></math>,
+the valuation formula from Section 4 can be written with the odd
+correction explicit:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mo>ℓ</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow></munder><msub><mn>𝟏</mn><mrow><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><msup><mo>ℓ</mo><mi>k</mi></msup></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>ε</mi><mo>≥</mo><msup><mo>ℓ</mo><mi>k</mi></msup><mo stretchy="false" form="postfix">}</mo></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>n</mi><mo>=</mo><mn>2</mn><mi>h</mi><mo>+</mo><mi>ε</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+v_\ell(A(n))=
+\sum_{k\ge1}\mathbf1_{\{2(h\bmod\ell^k)+\varepsilon\ge\ell^k\}},
+\qquad n=2h+\varepsilon.
+</annotation></semantics></math> This follows by substituting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mi>a</mi><msup><mo>ℓ</mo><mi>k</mi></msup><mo>+</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">h=a\ell^k+r</annotation></semantics></math>
+into each difference of factorial valuations. Every summand is zero or
+one, and all terms with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mo>ℓ</mo><mi>k</mi></msup><mo>&gt;</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">\ell^k&gt;n</annotation></semantics></math>
+vanish. The formula concerns carries in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>+</mo><mi>h</mi><mo>+</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">h+h+\varepsilon</annotation></semantics></math>.
+At the odd boundary
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">B=q</annotation></semantics></math>,
+doubling
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(q-1)/2</annotation></semantics></math>
+alone makes no
+base-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+carry; the final
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math>
+supplies it. Using the unknown factor as the carry base explains the
+identity but does not select that base from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>.</p>
+<p>Products, integer powers, and inverses of the tail units remain units
+modulo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>.
+Hence transformations using only these operations cannot create a
+nontrivial gcd from the tail. This restriction stops at addition. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>77</mn></mrow><annotation encoding="application/x-tex">N=77</annotation></semantics></math>,
+the tail values
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">A(4)=6</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">A(2)=2</annotation></semantics></math>
+are units, yet
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>gcd</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mn>77</mn><mo>,</mo><mn>2</mn><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>=</mo><mo>gcd</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>77</mn><mo>,</mo><mn>14</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>7</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\gcd\bigl(77,2A(4)+A(2)\bigr)=\gcd(77,14)=7.
+</annotation></semantics></math> The example identifies the boundary of
+the multiplicative argument. It supplies no general inexpensive rule for
+choosing successful additive combinations. A claim excluding all
+algebraic methods would exceed what has been proved.</p>
+<h2 id="prior-algorithms-and-the-remaining-obligation">13.6 Prior
+algorithms and the remaining obligation</h2>
+<p>The basic factorial-gcd selector is classical. Costa and Harvey [10]
+explicitly state it while reviewing the Pollard-Strassen approach. Their
+fast polynomial batching retains an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>N</mi><mrow><mn>1</mn><mi>/</mi><mn>4</mn><mo>+</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><annotation encoding="application/x-tex">N^{1/4+o(1)}</annotation></semantics></math>
+scale. Harvey and Hittmeir [11] prove a different deterministic bound of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>N</mi><mrow><mn>1</mn><mi>/</mi><mn>5</mn><mo>+</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><annotation encoding="application/x-tex">N^{1/5+o(1)}</annotation></semantics></math>.
+These historical upper bounds show that recovering an
+exponent-one-quarter evaluator would not establish a new general
+factoring record. They are not lower bounds or wall-clock
+predictions.</p>
+<p>With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mo>bitlength</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">b=\operatorname{bitlength}(N)</annotation></semantics></math>,
+the corresponding leading growth terms are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>b</mi><mi>/</mi><mn>4</mn></mrow></msup><annotation encoding="application/x-tex">2^{b/4}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>b</mi><mi>/</mi><mn>5</mn></mrow></msup><annotation encoding="application/x-tex">2^{b/5}</annotation></semantics></math>;
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>2048</mn></mrow><annotation encoding="application/x-tex">b=2048</annotation></semantics></math>,
+these are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>512</mn></msup><annotation encoding="application/x-tex">2^{512}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>409.6</mn></msup><annotation encoding="application/x-tex">2^{409.6}</annotation></semantics></math>.
+Neither is polynomial in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>.
+The small
+width-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>b</mi><mn>2</mn></msup><annotation encoding="application/x-tex">b^2</annotation></semantics></math>
+window has polynomial evaluation cost because it performs only
+polynomially many operations, but it lacks general coverage.</p>
+<p>A related conditional development by Umans and Wang [12] makes
+coverage, efficient interval products, and efficient factorization of
+the covering integers separate hypotheses. Their exponent-one-sixth
+integer-factorization consequence depends on the Strong Prefactored
+Divisor Conjecture. It does not supply the missing evaluator here. This
+comparison reinforces the need to account for construction, evaluation,
+and extraction separately; it is not a claim about the absolute best
+bound as of publication.</p>
+<p>On the balanced-semiprime promise, the function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>gcd</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>,</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G(N)=\gcd(N,A(B))</annotation></semantics></math>
+equals the smaller factor, so an efficient evaluator of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+would itself solve the promised factoring problem. This does not
+establish that computing the entire residue
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mi>N</mi></mrow></mrow><annotation encoding="application/x-tex">A(B)\bmod N</annotation></semantics></math>
+is polynomial-time equivalent in both directions. A practical solution
+must provide a uniform algorithm and a resource analysis for the
+selected output, without treating a compressed gcd or factorial as a
+free operation.</p>
+<h2 id="verification-record-and-scope">13.7 Verification record and
+scope</h2>
+<p>The new Lean module contains <strong>12 theorems</strong>, bringing
+the companion to <strong>66 theorems, four definitions, and 70 audited
+public declarations</strong>. It covers small-factorial and tail
+coprimality, the invertible denominator and gcd cancellation, generic
+window failure, all three bounded probe families, and the explicit
+2048-bit specialization. It does not formalize the valuation count,
+expansion-size analysis, full Python semantics, or a general factoring
+complexity bound.</p>
+<p>The independent finite audit examines every ordered odd prime pair
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>≤</mo><mi>p</mi><mo>&lt;</mo><mn>4</mn><mi>q</mi></mrow><annotation encoding="application/x-tex">q\le p&lt;4q</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>q</mi><mo>≤</mo><mn>65535</mn></mrow><annotation encoding="application/x-tex">pq\le65535</annotation></semantics></math>:
+<strong>1,660 pairs</strong>, including 53 squares. It checks
+<strong>13,645</strong> small-width cutoff cases and observes the
+predicted unresolved behavior in all <strong>12,622</strong> cases
+satisfying the failure hypotheses. These toy runs use widths zero
+through eight, selector cap
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>20</mn><mo>,</mo><mi>q</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\min(20,q-1)</annotation></semantics></math>,
+and a term budget of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">w+1</annotation></semantics></math>;
+they are not failures under the default cap of 20,000, which would
+evaluate the first selector on these small inputs. In total,
+<strong>135,665 assertions</strong> pass. These finite checks support
+the implementation correspondence; they do not replace the general Lean
+proofs. The <a
+href="../../code/factor-recovery/verify_evaluation_limits.py">audit
+script</a>, <a
+href="../../artifacts/factor-recovery/evaluation-limits/toy-verification.json">exact
+record</a>, and <a
+href="../../artifacts/factor-recovery/evaluation-limits/lean-verification.json">formal
+receipt</a> accompany this section.</p>
+<p>The contribution of this extension is a checked analysis of the
+current evaluator and a precise research obligation. General practical
+RSA-2048 recovery remains unestablished.</p>
+<h1 id="paths-forward">14. Paths forward</h1>
 <p>The general target is still an explicit factor-independent algorithm
 with a polynomial total bit-cost proof. The framework narrows useful
 next proposals to concrete obligations:</p>
@@ -1878,6 +2268,28 @@ href="https://docs.python.org/3.10/library/functions.html#pow"
 class="uri">https://docs.python.org/3.10/library/functions.html#pow</a>.
 Modular exponentiation and inverses under the stated coprimality
 condition.</li>
+<li>National Institute of Standards and Technology, <em>Digital
+Signature Standard (DSS)</em>, FIPS 186-5, 2023, Appendix A.1.1. <a
+href="https://doi.org/10.6028/NIST.FIPS.186-5"
+class="uri">https://doi.org/10.6028/NIST.FIPS.186-5</a>.</li>
+<li>E. Costa and D. Harvey, “Faster deterministic integer
+factorization,” <em>Mathematics of Computation</em>, 83, 339-345, 2014.
+<a href="https://arxiv.org/abs/1201.2116"
+class="uri">https://arxiv.org/abs/1201.2116</a>. DOI: <a
+href="https://doi.org/10.1090/S0025-5718-2013-02707-X"
+class="uri">https://doi.org/10.1090/S0025-5718-2013-02707-X</a>.</li>
+<li>D. Harvey and M. Hittmeir, “A log-log speedup for exponent one-fifth
+deterministic integer factorisation,” preprint arXiv:2105.11105, 2021;
+published in <em>Mathematics of Computation</em>, 2022. <a
+href="https://arxiv.org/abs/2105.11105"
+class="uri">https://arxiv.org/abs/2105.11105</a>. DOI: <a
+href="https://doi.org/10.1090/mcom/3708"
+class="uri">https://doi.org/10.1090/mcom/3708</a>.</li>
+<li>C. Umans and S. Wang, “A Number-Theoretic Conjecture Implying Faster
+Algorithms for Polynomial Factorization and Integer Factorization,”
+<em>ISAAC 2026</em>, LIPIcs 399, 59:1-59:17, 2026. <a
+href="https://doi.org/10.4230/LIPIcs.ISAAC.2026.59"
+class="uri">https://doi.org/10.4230/LIPIcs.ISAAC.2026.59</a>.</li>
 </ol>
 <p>The application proofs, restrictions, and experiments are supplied in
 this edition and its preserved record. References support the stated

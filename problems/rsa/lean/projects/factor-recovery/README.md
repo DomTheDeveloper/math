@@ -4,9 +4,10 @@
 **Paper date: December 6, 2026**
 **Toolchain: Lean 4.19.0 / Mathlib v4.19.0**
 
-This standalone companion contains **54 proved theorems and 4 definitions**:
+This standalone companion contains **66 proved theorems and 4 definitions**:
 the original 36 theorems and 3 definitions, plus 18 implementation-contract
-theorems and one streaming-product definition. The
+theorems and one streaming-product definition, plus 12 evaluator-limitation
+theorems. The
 [paper](../../../papers/factor-recovery/) gives the broader modular-sequence
 framework. These formal results certify arithmetic correctness; they do not
 supply a fast evaluator of the displayed factorial or binomial expressions.
@@ -56,6 +57,27 @@ Both modules and both complete declaration audits passed Lean 4.19.0 with
 warnings treated as errors. The union of observed axioms is limited to
 `propext`, `Classical.choice`, and `Quot.sound`.
 
+## Evaluation limits
+
+`EvaluationLimits.lean` adds twelve theorems, all listed in
+`EvaluationLimitsAudit.lean`. The [current receipt](../../../artifacts/factor-recovery/evaluation-limits/lean-verification.json)
+records all three modules and all 70 declarations.
+
+| Contract | Formal scope |
+| --- | --- |
+| Small factorials and selectors | Every factorial and correction below the smaller prime is coprime to the semiprime. |
+| Balanced dyadic tail | Every later index, and every finite product of its corrections, has gcd one. |
+| Valid modular denominator | The first balanced correction's denominator is a unit; removing it preserves the factorial gcd. |
+| Beyond the gap cutoff | The completed window has gcd one under the exact width and gap assumptions. |
+| All bounded probes | Arbitrary window prefixes/batches, products of capped corrections, and the relevant positive odd-index probes all have gcd one under the stated interval and cap hypotheses. |
+| Numerical specialization | For ordered primes in `[2^1023,2^1024)` with gap greater than `2^924`, the fixed width `2048^2` and cap `20000` satisfy the bounded-evidence theorem. |
+
+The last size interval permits 2047- or 2048-bit products. FIPS 186-5 imposes
+a stronger lower bound on both primes, which ensures a 2048-bit product and
+is covered by the theorem. These are explicit arithmetic hypotheses; they
+do not certify a key's security. The relationship to the Python return status
+is a source-level argument, not a formalization of the Python interpreter.
+
 ## What remains a paper proof
 
 The following are **not formalized by this companion**:
@@ -81,8 +103,8 @@ lake exe cache get
 ./check.sh
 ```
 
-`check.sh` builds both modules, checks the sources with warnings treated as errors,
-and audits all 58 public declarations. The recorded validation compiled the
+`check.sh` builds all three modules, checks the sources with warnings treated as errors,
+and audits all 70 public declarations. The recorded validation compiled the
 sources and audits against an existing Mathlib v4.19.0 cache. A fresh Lake
 dependency build was not performed for this receipt.
 
@@ -90,6 +112,8 @@ dependency build was not performed for this receipt.
 
 The original [build log](../../../artifacts/factor-recovery/lean/build.log) and
 [axiom audit](../../../artifacts/factor-recovery/lean/axioms.log) record the first module's successful
-Lean checks. The combined implementation receipt linked above covers the updated project and both modules. The sources have no `sorry`, `admit`, custom axiom declarations, or
+Lean checks. The implementation receipt records the earlier two-module edition;
+the current evaluation-limits receipt records the three-module project and its
+current source hashes. The sources have no `sorry`, `admit`, custom axiom declarations, or
 `native_decide`. The dependency audit reports only the standard Lean foundations
 `propext`, `Classical.choice`, and `Quot.sound`.

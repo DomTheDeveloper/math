@@ -93,6 +93,13 @@ There are 1,023 nontrivial dyadic indices for a 2048-bit input, but the first bi
 
 The exact factor-containing identity is established. An efficient evaluator for its large binomial gcd is the unresolved step. A short expression does not make its evaluation cheap.
 
+The [evaluation-limits proofs](../../../lean/projects/factor-recovery/EvaluationLimits.lean)
+show that every later balanced dyadic selector is coprime to the input. They
+also cover all bounded window batches and odd corrections under explicit size
+and separation conditions. The default program therefore returns unresolved
+on every 2048-bit prime pair satisfying the stated NIST conditions; increasing
+tail coverage alone cannot supply the missing first-selector evaluation.
+
 ### Modular residue relations
 
 `residue_pair(N, u, k, base)` computes

@@ -25,7 +25,7 @@ by Dom the Developer
 
 ## Number theory
 
-- [Factor Recovery: Modular Sequences, Exact Selectors, and the Cost of Evaluation](problems/rsa/papers/factor-recovery/) · [PDF](problems/rsa/papers/factor-recovery/paper.pdf) · [LaTeX](problems/rsa/papers/factor-recovery/paper.tex) · [Lean](problems/rsa/lean/projects/factor-recovery/) — Exact factorial and binomial selectors, promised-family guarantees, 54 Lean theorems, and a bounded Python implementation with reproducible 2048-bit controls. The 1,501,715-check identity audit is preserved; the general efficient evaluator remains open.
+- [Factor Recovery: Modular Sequences, Exact Selectors, and the Cost of Evaluation](problems/rsa/papers/factor-recovery/) · [PDF](problems/rsa/papers/factor-recovery/paper.pdf) · [LaTeX](problems/rsa/papers/factor-recovery/paper.tex) · [Lean](problems/rsa/lean/projects/factor-recovery/) — Exact factorial and binomial selectors, promised-family guarantees, 66 Lean theorems, and a bounded Python implementation with reproducible 2048-bit controls. The 1,501,715-check identity audit is preserved; twelve additional Lean theorems certify the limits of the bounded probes, and the general efficient evaluator remains open.
 
 - [Collective evaluation: exact checks and RSA applicability](problems/rsa/experiments/collective-evaluation/) · [Preserved research record](problems/rsa/artifacts/research-record/) — 215,595 exact small-ring output comparisons; a 2,048-point geometric grid passes the supplied-factor structural check on all five generated 1,024-bit products. Evaluation-point count and RSA bit length are recorded separately; no factor recovery is claimed.
 

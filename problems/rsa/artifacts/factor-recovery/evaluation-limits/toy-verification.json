@@ -1,0 +1,87 @@
+{
+  "title": "Finite audit of factor-selector evaluation limitations",
+  "author": "Dom the Developer",
+  "created_utc": "2026-12-07T07:42:13.774476+00:00",
+  "status": "PASS",
+  "maximum_input": 65535,
+  "maximum_input_bits": 16,
+  "known_prime_pairs_used_for_audit": true,
+  "counts": {
+    "balanced_odd_prime_pairs": 1660,
+    "square_pairs": 53,
+    "tail_indices": 9132,
+    "window_cutoff_cases": 13645,
+    "predicted_window_misses": 12622,
+    "bounded_solver_failures_predicted_and_observed": 12622,
+    "explicit_output_bound_cases": 257,
+    "assertions": 135665
+  },
+  "toy_solver_settings": {
+    "widths": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "selector_cap": "min(20, q - 1)",
+    "max_terms": "width + 1",
+    "batch_size": 2
+  },
+  "toy_example": {
+    "N": 11413,
+    "q": 101,
+    "p": 113,
+    "B": 106,
+    "width": 4,
+    "cap": 20,
+    "window_gcd": 1,
+    "dyadic_rows": [
+      {
+        "j": 0,
+        "index": 106,
+        "selector_gcd": 101,
+        "evaluated_at_cap_20": false
+      },
+      {
+        "j": 1,
+        "index": 53,
+        "selector_gcd": 1,
+        "evaluated_at_cap_20": false
+      },
+      {
+        "j": 2,
+        "index": 26,
+        "selector_gcd": 1,
+        "evaluated_at_cap_20": false
+      },
+      {
+        "j": 3,
+        "index": 13,
+        "selector_gcd": 1,
+        "evaluated_at_cap_20": true
+      },
+      {
+        "j": 4,
+        "index": 6,
+        "selector_gcd": 1,
+        "evaluated_at_cap_20": true
+      },
+      {
+        "j": 5,
+        "index": 3,
+        "selector_gcd": 1,
+        "evaluated_at_cap_20": true
+      }
+    ]
+  },
+  "source_sha256": {
+    "verify_evaluation_limits.py": "86e0e123948728a274bf9d8fd6a89a9acadc83ccdd641b65e8474daa0ce75390",
+    "implementation/factor_recovery.py": "178ba81da48db83c4c93b8caf7f8c2f9fba73c4ca2c61baee23f112095e6741c"
+  },
+  "scope": "Finite arithmetic and bounded-code consistency checks; not a universal proof, security certification, or cryptographic-size factorization. The coprimality, cancellation, and gap contracts are proved in EvaluationLimits.lean; valuation and output-size statements have paper arguments and these finite checks. Predicted solver failures use the custom toy settings, not the default cap."
+}

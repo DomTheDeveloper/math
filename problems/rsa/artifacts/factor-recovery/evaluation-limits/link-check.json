@@ -1,0 +1,366 @@
+{
+  "status": "PASS",
+  "checked_local_html_links": 71,
+  "missing": [],
+  "excluded_source_templates": [
+    "problems/rsa/code/factor-recovery/web-template.html"
+  ],
+  "template_scope": "Template-relative links are checked in their rendered paper/index.html destination.",
+  "links": [
+    {
+      "source": "problems/rsa/papers/factor-recovery/index.html",
+      "link": "../../",
+      "target": "problems/rsa"
+    },
+    {
+      "source": "problems/rsa/papers/factor-recovery/index.html",
+      "link": "../../../../",
+      "target": "."
+    },
+    {
+      "source": "problems/rsa/papers/factor-recovery/index.html",
+      "link": "paper.pdf",
+      "target": "problems/rsa/papers/factor-recovery/paper.pdf"
+    },
+    {
+      "source": "problems/rsa/papers/factor-recovery/index.html",
+      "link": "paper.tex",
+      "target": "problems/rsa/papers/factor-recovery/paper.tex"
+    },
+    {
+      "source": "problems/rsa/papers/factor-recovery/index.html",
+      "link": "paper.md",
+      "target": "problems/rsa/papers/factor-recovery/paper.md"
+    },
+    {
+      "source": "problems/rsa/papers/factor-recovery/index.html",
+      "link": "../../code/factor-recovery/implementation/factor_recovery.py",
+      "target": "problems/rsa/code/factor-recovery/implementation/factor_recovery.py"
+    },
+    {
+      "source": "problems/rsa/papers/factor-recovery/index.html",
+      "link": "../../artifacts/factor-recovery/",
+      "target": "problems/rsa/artifacts/factor-recovery"
+    },
+    {
+      "source": "problems/rsa/papers/factor-recovery/index.html",
+      "link": "source.zip",
+      "target": "problems/rsa/papers/factor-recovery/source.zip"
+    },
+    {
+      "source": "problems/rsa/papers/factor-recovery/index.html",
+      "link": "figures/residue-counts.svg",
+      "target": "problems/rsa/papers/factor-recovery/figures/residue-counts.svg"
+    },
+    {
+      "source": "problems/rsa/papers/factor-recovery/index.html",
+      "link": "figures/base-five-lifts.svg",
+      "target": "problems/rsa/papers/factor-recovery/figures/base-five-lifts.svg"
+    },
+    {
+      "source": "problems/rsa/papers/factor-recovery/index.html",
+      "link": "figures/terminal-windows.svg",
+      "target": "problems/rsa/papers/factor-recovery/figures/terminal-windows.svg"
+    },
+    {
+      "source": "problems/rsa/papers/factor-recovery/index.html",
+      "link": "../../code/factor-recovery/implementation/",
+      "target": "problems/rsa/code/factor-recovery/implementation"
+    },
+    {
+      "source": "problems/rsa/papers/factor-recovery/index.html",
+      "link": "figures/2048-selector-budget.svg",
+      "target": "problems/rsa/papers/factor-recovery/figures/2048-selector-budget.svg"
+    },
+    {
+      "source": "problems/rsa/papers/factor-recovery/index.html",
+      "link": "../../artifacts/factor-recovery/implementation/recorded-run.json",
+      "target": "problems/rsa/artifacts/factor-recovery/implementation/recorded-run.json"
+    },
+    {
+      "source": "problems/rsa/papers/factor-recovery/index.html",
+      "link": "../../artifacts/factor-recovery/implementation/replay.json",
+      "target": "problems/rsa/artifacts/factor-recovery/implementation/replay.json"
+    },
+    {
+      "source": "problems/rsa/papers/factor-recovery/index.html",
+      "link": "../../code/factor-recovery/implementation/README.md",
+      "target": "problems/rsa/code/factor-recovery/implementation/README.md"
+    },
+    {
+      "source": "problems/rsa/papers/factor-recovery/index.html",
+      "link": "../../lean/projects/factor-recovery/README.md",
+      "target": "problems/rsa/lean/projects/factor-recovery/README.md"
+    },
+    {
+      "source": "problems/rsa/papers/factor-recovery/index.html",
+      "link": "../../code/factor-recovery/verify_evaluation_limits.py",
+      "target": "problems/rsa/code/factor-recovery/verify_evaluation_limits.py"
+    },
+    {
+      "source": "problems/rsa/papers/factor-recovery/index.html",
+      "link": "../../artifacts/factor-recovery/evaluation-limits/toy-verification.json",
+      "target": "problems/rsa/artifacts/factor-recovery/evaluation-limits/toy-verification.json"
+    },
+    {
+      "source": "problems/rsa/papers/factor-recovery/index.html",
+      "link": "../../artifacts/factor-recovery/evaluation-limits/lean-verification.json",
+      "target": "problems/rsa/artifacts/factor-recovery/evaluation-limits/lean-verification.json"
+    },
+    {
+      "source": "problems/rsa/papers/factor-recovery/index.html",
+      "link": "SOURCES.md",
+      "target": "problems/rsa/papers/factor-recovery/SOURCES.md"
+    },
+    {
+      "source": "problems/rsa/code/factor-recovery/implementation/index.html",
+      "link": "../../../papers/factor-recovery/",
+      "target": "problems/rsa/papers/factor-recovery"
+    },
+    {
+      "source": "problems/rsa/code/factor-recovery/implementation/index.html",
+      "link": "../../../artifacts/factor-recovery/implementation/",
+      "target": "problems/rsa/artifacts/factor-recovery/implementation"
+    },
+    {
+      "source": "problems/rsa/code/factor-recovery/implementation/index.html",
+      "link": "factor_recovery.py",
+      "target": "problems/rsa/code/factor-recovery/implementation/factor_recovery.py"
+    },
+    {
+      "source": "problems/rsa/code/factor-recovery/implementation/index.html",
+      "link": "README.md",
+      "target": "problems/rsa/code/factor-recovery/implementation/README.md"
+    },
+    {
+      "source": "problems/rsa/code/factor-recovery/implementation/index.html",
+      "link": "../../../papers/factor-recovery/source.zip",
+      "target": "problems/rsa/papers/factor-recovery/source.zip"
+    },
+    {
+      "source": "problems/rsa/code/factor-recovery/implementation/index.html",
+      "link": "example_2048.txt",
+      "target": "problems/rsa/code/factor-recovery/implementation/example_2048.txt"
+    },
+    {
+      "source": "problems/rsa/code/factor-recovery/implementation/index.html",
+      "link": "example_close_2048.txt",
+      "target": "problems/rsa/code/factor-recovery/implementation/example_close_2048.txt"
+    },
+    {
+      "source": "problems/rsa/code/factor-recovery/implementation/index.html",
+      "link": "run_examples.py",
+      "target": "problems/rsa/code/factor-recovery/implementation/run_examples.py"
+    },
+    {
+      "source": "problems/rsa/code/factor-recovery/implementation/index.html",
+      "link": "test_factor_recovery.py",
+      "target": "problems/rsa/code/factor-recovery/implementation/test_factor_recovery.py"
+    },
+    {
+      "source": "problems/rsa/code/factor-recovery/implementation/index.html",
+      "link": "verify_publication.py",
+      "target": "problems/rsa/code/factor-recovery/implementation/verify_publication.py"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/evaluation-limits/index.html",
+      "link": "../../../papers/factor-recovery/",
+      "target": "problems/rsa/papers/factor-recovery"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/evaluation-limits/index.html",
+      "link": "../",
+      "target": "problems/rsa/artifacts/factor-recovery"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/evaluation-limits/index.html",
+      "link": "lean-verification.json",
+      "target": "problems/rsa/artifacts/factor-recovery/evaluation-limits/lean-verification.json"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/evaluation-limits/index.html",
+      "link": "lean-build.log",
+      "target": "problems/rsa/artifacts/factor-recovery/evaluation-limits/lean-build.log"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/evaluation-limits/index.html",
+      "link": "lean-axioms.log",
+      "target": "problems/rsa/artifacts/factor-recovery/evaluation-limits/lean-axioms.log"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/evaluation-limits/index.html",
+      "link": "../../../lean/projects/factor-recovery/EvaluationLimits.lean",
+      "target": "problems/rsa/lean/projects/factor-recovery/EvaluationLimits.lean"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/evaluation-limits/index.html",
+      "link": "../../../lean/projects/factor-recovery/README.md",
+      "target": "problems/rsa/lean/projects/factor-recovery/README.md"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/evaluation-limits/index.html",
+      "link": "toy-verification.json",
+      "target": "problems/rsa/artifacts/factor-recovery/evaluation-limits/toy-verification.json"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/evaluation-limits/index.html",
+      "link": "../../../code/factor-recovery/verify_evaluation_limits.py",
+      "target": "problems/rsa/code/factor-recovery/verify_evaluation_limits.py"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/implementation/index.html",
+      "link": "../../../papers/factor-recovery/",
+      "target": "problems/rsa/papers/factor-recovery"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/implementation/index.html",
+      "link": "../../../code/factor-recovery/implementation/",
+      "target": "problems/rsa/code/factor-recovery/implementation"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/implementation/index.html",
+      "link": "../",
+      "target": "problems/rsa/artifacts/factor-recovery"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/implementation/index.html",
+      "link": "recorded-run.json",
+      "target": "problems/rsa/artifacts/factor-recovery/implementation/recorded-run.json"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/implementation/index.html",
+      "link": "recorded-tests.log",
+      "target": "problems/rsa/artifacts/factor-recovery/implementation/recorded-tests.log"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/implementation/index.html",
+      "link": "original-bundle.zip",
+      "target": "problems/rsa/artifacts/factor-recovery/implementation/original-bundle.zip"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/implementation/index.html",
+      "link": "replay.json",
+      "target": "problems/rsa/artifacts/factor-recovery/implementation/replay.json"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/implementation/index.html",
+      "link": "tests.log",
+      "target": "problems/rsa/artifacts/factor-recovery/implementation/tests.log"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/implementation/index.html",
+      "link": "lean/verification.json",
+      "target": "problems/rsa/artifacts/factor-recovery/implementation/lean/verification.json"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/implementation/index.html",
+      "link": "lean/build.log",
+      "target": "problems/rsa/artifacts/factor-recovery/implementation/lean/build.log"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/implementation/index.html",
+      "link": "lean/axioms.log",
+      "target": "problems/rsa/artifacts/factor-recovery/implementation/lean/axioms.log"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/implementation/index.html",
+      "link": "figure-data.json",
+      "target": "problems/rsa/artifacts/factor-recovery/implementation/figure-data.json"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/index.html",
+      "link": "../../papers/factor-recovery/",
+      "target": "problems/rsa/papers/factor-recovery"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/index.html",
+      "link": "../../",
+      "target": "problems/rsa"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/index.html",
+      "link": "evaluation-limits/",
+      "target": "problems/rsa/artifacts/factor-recovery/evaluation-limits"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/index.html",
+      "link": "implementation/",
+      "target": "problems/rsa/artifacts/factor-recovery/implementation"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/index.html",
+      "link": "replay-summary.json",
+      "target": "problems/rsa/artifacts/factor-recovery/replay-summary.json"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/index.html",
+      "link": "verification-results.json",
+      "target": "problems/rsa/artifacts/factor-recovery/verification-results.json"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/index.html",
+      "link": "promised-family-results.json",
+      "target": "problems/rsa/artifacts/factor-recovery/promised-family-results.json"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/index.html",
+      "link": "figure-data.json",
+      "target": "problems/rsa/artifacts/factor-recovery/figure-data.json"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/index.html",
+      "link": "lean/verification.json",
+      "target": "problems/rsa/artifacts/factor-recovery/lean/verification.json"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/index.html",
+      "link": "lean/build.log",
+      "target": "problems/rsa/artifacts/factor-recovery/lean/build.log"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/index.html",
+      "link": "lean/axioms.log",
+      "target": "problems/rsa/artifacts/factor-recovery/lean/axioms.log"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/index.html",
+      "link": "publication-build.json",
+      "target": "problems/rsa/artifacts/factor-recovery/publication-build.json"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/index.html",
+      "link": "original/factorization-framework.md",
+      "target": "problems/rsa/artifacts/factor-recovery/original/factorization-framework.md"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/index.html",
+      "link": "original/README.md",
+      "target": "problems/rsa/artifacts/factor-recovery/original/README.md"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/index.html",
+      "link": "original/verify_framework.py",
+      "target": "problems/rsa/artifacts/factor-recovery/original/verify_framework.py"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/index.html",
+      "link": "original/verification-results.json",
+      "target": "problems/rsa/artifacts/factor-recovery/original/verification-results.json"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/index.html",
+      "link": "original/promised_family_examples.py",
+      "target": "problems/rsa/artifacts/factor-recovery/original/promised_family_examples.py"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/index.html",
+      "link": "original/promised-family-results.json",
+      "target": "problems/rsa/artifacts/factor-recovery/original/promised-family-results.json"
+    },
+    {
+      "source": "problems/rsa/artifacts/factor-recovery/index.html",
+      "link": "original/manifest.json",
+      "target": "problems/rsa/artifacts/factor-recovery/original/manifest.json"
+    }
+  ]
+}

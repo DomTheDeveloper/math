@@ -1,0 +1,14 @@
+MODULE FactorRecovery
+lean -DwarningAsError=true -o FactorRecovery.olean FactorRecovery.lean
+exit_code: 0
+compiler_output: (empty)
+
+MODULE Implementation
+lean -DwarningAsError=true -o Implementation.olean Implementation.lean
+exit_code: 0
+compiler_output: (empty)
+
+MODULE EvaluationLimits
+lean -DwarningAsError=true -o EvaluationLimits.olean EvaluationLimits.lean
+exit_code: 0
+compiler_output: (empty)

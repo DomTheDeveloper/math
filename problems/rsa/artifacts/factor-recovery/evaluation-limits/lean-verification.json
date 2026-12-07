@@ -1,0 +1,131 @@
+{
+  "author": "Dom the Developer",
+  "created_utc": "2026-12-07T07:43:08.956606+00:00",
+  "toolchain": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib": "v4.19.0",
+  "status": "PASS",
+  "warnings_as_errors": true,
+  "compiler_exit_codes": {
+    "FactorRecovery": 0,
+    "Implementation": 0,
+    "EvaluationLimits": 0
+  },
+  "audit_exit_codes": {
+    "Audit": 0,
+    "ImplementationAudit": 0,
+    "EvaluationLimitsAudit": 0
+  },
+  "modules": {
+    "FactorRecovery": {
+      "theorems": 36,
+      "definitions": 3,
+      "declarations": [
+        "FactorRecovery.mod_one_zero",
+        "FactorRecovery.prime_dvd_factorial_iff",
+        "FactorRecovery.support_gcd",
+        "FactorRecovery.smaller_le_sqrt",
+        "FactorRecovery.sqrt_lt_larger",
+        "FactorRecovery.factorial_selector_distinct",
+        "FactorRecovery.factorial_selector_square",
+        "FactorRecovery.factorial_selector",
+        "FactorRecovery.factorial_selector_mod",
+        "FactorRecovery.recover_other_factor",
+        "FactorRecovery.lift_product_expansion",
+        "FactorRecovery.lift_mod_reduction",
+        "FactorRecovery.binary_even_digit_cases",
+        "FactorRecovery.binary_odd_digit_cases",
+        "FactorRecovery.intervalProduct",
+        "FactorRecovery.terminalProduct",
+        "FactorRecovery.terminal_multiple_iff",
+        "FactorRecovery.intervalProduct_dvd_factorial",
+        "FactorRecovery.prime_dvd_intervalProduct_iff",
+        "FactorRecovery.terminal_selector_iff",
+        "FactorRecovery.terminal_selector_values",
+        "FactorRecovery.selector_from_factorial_support",
+        "FactorRecovery.correction",
+        "FactorRecovery.correction_denominator_dvd",
+        "FactorRecovery.correction_times_denominator",
+        "FactorRecovery.correction_dvd_factorial",
+        "FactorRecovery.balanced_half_lt",
+        "FactorRecovery.balanced_correction_selector",
+        "FactorRecovery.terminal_small_factor",
+        "FactorRecovery.close_gap_window_bound",
+        "FactorRecovery.terminal_close_gap",
+        "FactorRecovery.upper_half_selector",
+        "FactorRecovery.nonmonotone_witness",
+        "FactorRecovery.odd_correction_witness",
+        "FactorRecovery.higher_prime_power_witness",
+        "FactorRecovery.crt_witness",
+        "FactorRecovery.filter_intersection_witness",
+        "FactorRecovery.terminal_failure_witness",
+        "FactorRecovery.terminal_success_witness"
+      ]
+    },
+    "Implementation": {
+      "theorems": 18,
+      "definitions": 1,
+      "declarations": [
+        "FactorRecovery.Implementation.streamProduct",
+        "FactorRecovery.Implementation.foldl_mod_product",
+        "FactorRecovery.Implementation.streamProduct_eq",
+        "FactorRecovery.Implementation.streamProduct_gcd",
+        "FactorRecovery.Implementation.streamProduct_reverse",
+        "FactorRecovery.Implementation.prefix_product_contract",
+        "FactorRecovery.Implementation.prefix_length_contract",
+        "FactorRecovery.Implementation.completed_prefix_contract",
+        "FactorRecovery.Implementation.proper_divisor_split",
+        "FactorRecovery.Implementation.proper_gcd_split",
+        "FactorRecovery.Implementation.prime_dvd_list_product",
+        "FactorRecovery.Implementation.saturated_batch_has_proper_probe",
+        "FactorRecovery.Implementation.near_square_sqrt",
+        "FactorRecovery.Implementation.near_square_width_zero",
+        "FactorRecovery.Implementation.balanced_remainder",
+        "FactorRecovery.Implementation.balanced_window_gap_iff",
+        "FactorRecovery.Implementation.balanced_2048_gap_iff",
+        "FactorRecovery.Implementation.quadratic_2048_count",
+        "FactorRecovery.Implementation.saturated_composite_witness"
+      ]
+    },
+    "EvaluationLimits": {
+      "theorems": 12,
+      "definitions": 0,
+      "declarations": [
+        "FactorRecovery.EvaluationLimits.small_factorial_coprime",
+        "FactorRecovery.EvaluationLimits.small_correction_coprime",
+        "FactorRecovery.EvaluationLimits.balanced_tail_coprime",
+        "FactorRecovery.EvaluationLimits.small_correction_product_coprime",
+        "FactorRecovery.EvaluationLimits.balanced_denominator_coprime",
+        "FactorRecovery.EvaluationLimits.balanced_quotient_gcd_eq_factorial",
+        "FactorRecovery.EvaluationLimits.balanced_gap_terminal_gcd_one",
+        "FactorRecovery.EvaluationLimits.separated_integer_coprime",
+        "FactorRecovery.EvaluationLimits.coprime_stream_of_terms",
+        "FactorRecovery.EvaluationLimits.bounded_evidence_coprime",
+        "FactorRecovery.EvaluationLimits.rsa2048_parameter_bounds",
+        "FactorRecovery.EvaluationLimits.rsa2048_default_evidence_coprime"
+      ]
+    }
+  },
+  "theorems": 66,
+  "definitions": 4,
+  "audited_public_declarations": 70,
+  "observed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "source_sha256": {
+    "FactorRecovery.lean": "9b16615a74572baaf8656c417a0c1c9f96132b467b6f2250467384e04e4905d6",
+    "Implementation.lean": "0d14fe7c44fb9d6364935c8c27b7b22fc4d3952b21bfa762bcd28bf474ff10b8",
+    "EvaluationLimits.lean": "d2d014e270af0ce2335b19db37741d3ecf93a787841bb08ad6c7741e28f3c572",
+    "Audit.lean": "421e8ecca094a2704c999382a5607b2b9a76f580b71600252a6ae4de8638d429",
+    "ImplementationAudit.lean": "6bc4013c13bb05826cf16ca21f1d4c3a592f338f273ddff3f3a98021d250d652",
+    "EvaluationLimitsAudit.lean": "55af0fdb5061601ce67d4658a0635890ecc4f5f2b9369dff48b483d1555a4af1",
+    "lakefile.toml": "c2b98fd33cd4e9aae738f70ba796133a3c16db76d4dbd0175b8349d9c60fdf13",
+    "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "check.sh": "929a7143b525b6a78e435b51d89fd5d712ac9df3a2bace6e7b2c9e8d4664e0c9",
+    "README.md": "aa4f9f23ba1ce5e0a02afc54cdf36e2d98ec253b051804a949169deaded79a70"
+  },
+  "cache_reused": true,
+  "fresh_lake_dependency_build": false,
+  "scope": "Arithmetic identities, bounded implementation contracts, and limitations of all bounded probe families. No full Python operational verification, general complexity lower bound, or security certification."
+}

@@ -15,10 +15,11 @@ The selector theorem does not establish inexpensive evaluation. No general class
 - [Complete preserved original record](../../artifacts/factor-recovery/original/README.md).
 - [Fresh replay](../../artifacts/factor-recovery/replay-summary.json): 1,501,715 assertions, zero failures, all 15,658 semiprimes below 65,536.
 - [Five generated close-factor examples](../../artifacts/factor-recovery/promised-family-results.json), from 16 through 256 bits.
-- [Lean companion](../../lean/projects/factor-recovery/README.md): 54 theorems and 4 definitions; all 58 declarations audited, including the new implementation contracts.
+- [Lean companion](../../lean/projects/factor-recovery/README.md): 66 theorems and 4 definitions; all 70 declarations audited, including the implementation contracts and evaluator limitations.
 - [Bounded Python program](../../code/factor-recovery/implementation/README.md): accepts arbitrary 2048-bit integers, verifies every returned split, and reports unresolved cases explicitly.
 - [Independent implementation replay](../../artifacts/factor-recovery/implementation/replay.json): 20 tests, 335 exact fields across six cases, certified synthetic controls, and a completed 4,194,305-term negative run.
 - [Exact figure data](../../artifacts/factor-recovery/figure-data.json).
+- [Evaluation limits](../../artifacts/factor-recovery/evaluation-limits/): twelve new Lean theorems and 135,665 toy assertions. The bounded probes provably have gcd one under the stated RSA prime-size and separation conditions. General efficient evaluation remains open.
 - [Sources and editorial record](SOURCES.md).
 
 ## Reproduction
@@ -30,6 +31,7 @@ python3 problems/rsa/code/factor-recovery/replay.py --families
 python3 problems/rsa/code/factor-recovery/make_figures.py
 python3 problems/rsa/code/factor-recovery/implementation/verify_publication.py
 python3 problems/rsa/code/factor-recovery/implementation/make_figure.py
+python3 problems/rsa/code/factor-recovery/verify_evaluation_limits.py
 python3 problems/rsa/code/factor-recovery/build_publication.py
 tectonic -X compile problems/rsa/papers/factor-recovery/paper.tex --keep-logs
 ~~~
