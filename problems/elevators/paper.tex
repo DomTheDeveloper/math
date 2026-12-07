@@ -51,7 +51,8 @@ and $M$ above? Floor counts alone impose no finite time bound. A specified
 up-and-down sweep produces two return gaps, which determine sharp worst-case
 waits, exact uniform-phase averages, and a sawtooth waiting-time series.
 We derive the effects of direction, open doors, finite queues, unequal stop
-costs, and multiple cars. We also distinguish operational time, relativistic
+costs, and multiple cars. A down-call storyboard separates a bottom-start
+bound from the global worst phase. We also distinguish operational time, relativistic
 clock time, and an illustrative perceived-time clock.
 The Lean companion checks a discrete mathematical core;
 continuous analysis and physics are presented as written derivations.
@@ -304,80 +305,142 @@ lower excursion precedes it. Equal visit counts need not give equal
 probabilities when sampling time.
 
 \newpage
-\section{Basic examples: count the journey before the seconds}
-These examples use instantaneous events. Here $h$ is the complete
-dwell-plus-travel slot, and a worst value denotes a supremum.
-For a boarding window, subtract its width from the worst value.
+\section{A down call: count the route and every possible stop}
+You wait at floor $0$ and want to go \textbf{down}; assume $N,M\geq1$.
+The car is at the bottom and committed to a full upward sweep before
+returning. In this variant it \emph{passes your floor upward without
+stopping}. Every other visited floor may impose a stop of at most $\delta$;
+each floor crossing takes at most $\tau$. Space is available at your
+first downward opening. Top and bottom turns are included in stop budgets.
+
+% Four-panel conditional journey, 17 cm x 4.5 cm before scaling.
+% Requires: graphicx, xcolor, tikz; TikZ library arrows.meta.
+% Byline for the containing paper: Dom the Developer.
+% Timing: N=2, M=3, tau=3 s, delta=5 s; the upward stop at 0 is skipped.
+\begingroup
+\definecolor{ElInk}{HTML}{20242B}
+\definecolor{ElBlue}{HTML}{173F72}
+\definecolor{ElTeal}{HTML}{20736B}
+\definecolor{ElWine}{HTML}{73374B}
+\definecolor{ElRule}{HTML}{C8CBD0}
+\newcommand{\ElPerson}[3]{%
+  \begin{scope}[shift={(#1,{#2})},scale=#3]
+    \fill[ElWine] (0,.35) circle (.065);
+    \draw[ElWine,line width=.8pt,line cap=round]
+      (0,.26)--(0,.12) (0,.23)--(-.13,.16) (0,.23)--(.13,.16)
+      (0,.12)--(-.10,0) (0,.12)--(.10,0);
+  \end{scope}}
+% x, step, heading, seconds, cabin floor, arrow mode (1 up / 2 down / 3 turn), note, boarded
+\newcommand{\ElScene}[8]{%
+  \begin{scope}[shift={(#1,0)}]
+    \draw[ElRule,fill=black!1,rounded corners=2pt] (0,.08) rectangle (3.8,4.4);
+    \node[anchor=west,text=ElBlue,font=\sffamily\small\bfseries] at (.12,4.12) {#2};
+    \node[text=ElInk,font=\sffamily\small\bfseries] at (2.0,4.12) {#3};
+    \node[text=ElInk,font=\sffamily\scriptsize] at (1.9,3.78) {#7};
+    \fill[ElWine!8] (.48,1.45) rectangle (3.4,1.80);
+    \draw[ElRule,fill=black!3] (1.16,.65) rectangle (1.94,3.35);
+    \foreach \fl/\lab in {-2/-2,-1/-1,0/0,1/+1,2/+2,3/+3}{%
+      \pgfmathsetmacro{\fy}{1.6+.44*\fl}
+      \draw[ElRule,thin] (.66,\fy)--(3.20,\fy);
+      \node[anchor=east,text=ElInk,font=\sffamily\scriptsize] at (.56,\fy) {$\lab$};
+      \ifnum\fl=0
+        \draw[ElWine,line width=.7pt] (.66,\fy)--(3.20,\fy);
+        \draw[ElWine,fill=white] (2.02,\fy) circle (.045);
+      \else
+        \fill[black!45] (2.02,\fy) circle (.04);
+      \fi
+    }
+    \pgfmathsetmacro{\cy}{1.6+.44*(#5)}
+    \ifnum#6=2\def\ElCarColor{ElTeal}\else\def\ElCarColor{ElBlue}\fi
+    \draw[\ElCarColor,fill=ElTeal!8,line width=1pt,rounded corners=1pt]
+      (1.22,\cy) rectangle (1.88,{\cy+.38});
+    \draw[\ElCarColor!40,thin] (1.55,{\cy+.02})--(1.55,{\cy+.36});
+    \ifnum#8=1
+      \ElPerson{1.55}{\cy+.025}{.78}
+      \node[text=ElTeal,font=\sffamily\scriptsize\bfseries] at (2.70,1.83) {board};
+      \draw[-{Latex[length=1.7mm]},ElTeal,line width=.8pt] (2.80,1.65)--(2.10,1.65);
+    \else
+      \ElPerson{2.74}{1.6}{1}
+      \node[text=ElWine,font=\sffamily\scriptsize] at (2.74,1.29) {wait $\downarrow$};
+    \fi
+    \ifnum#6=1
+      \draw[-{Latex[length=2mm]},ElBlue,line width=1pt] (.95,{\cy+.02})--(.95,{\cy+.58});
+    \else\ifnum#6=2
+      \draw[-{Latex[length=2mm]},ElTeal,line width=1pt] (.95,{\cy+.58})--(.95,{\cy+.02});
+    \else
+      \draw[-{Latex[length=2mm]},ElBlue,line width=1pt,rounded corners=3pt]
+        (.95,{\cy+.18})--(.95,{\cy+.59})--(2.15,{\cy+.59})--(2.15,{\cy+.18});
+    \fi\fi
+    \node[text=\ElCarColor,font=\sffamily\small\bfseries] at (1.9,.32) {$t=#4\,\mathrm{s}$};
+  \end{scope}}
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+  \path[use as bounding box] (0,0) rectangle (17,4.5);
+  \ElScene{0}{1}{Bottom departure}{0}{-2}{1}{Doors have just closed}{0}
+  \ElScene{4.4}{2}{Passes you upward}{11}{0}{1}{No stop for your down call}{0}
+  \ElScene{8.8}{3}{Top: turn around}{30}{3}{3}{Dwell 5 s, then descend}{0}
+  \ElScene{13.2}{4}{Returns downward}{54}{0}{2}{Doors open; you board}{1}
+  \foreach \xx in {3.93,8.33,12.73}{%
+    \draw[-{Latex[length=2mm]},ElInk,line width=.8pt] (\xx,2.15)--({\xx+.33},2.15);
+  }
+\end{tikzpicture}}
+\end{center}
+\endgroup
+\captiontext{Figure 4. Four moments of the same trip: the cabin is a box and you
+remain at floor $0$ until boarding. For $N=2$, $M=3$, $\tau=3$ s and
+$\delta=5$ s, eight floor crossings and six intervening stops give $54$ s.}
+
+\begin{theorem}[Sharp down-call bounds]
+Starting immediately after the bottom doors close, the sharp bound is
+\[
+ B=(N+2M)\tau+(N+2M-2)\delta.
+\]
+If $r\leq\delta$ seconds of the bottom stop remain, add $r$.
+Across all starting phases, the sharp bound is
+\[
+ G=2(N+M)\tau+\bigl(2(N+M)-2\bigr)\delta
+   =B+N(\tau+\delta).
+\]
+\end{theorem}
+\begin{proof}
+From bottom to top requires $N+M$ floor crossings; top to you requires
+$M$ more. The possible stops before boarding split into three groups:
+\[
+ \underbrace{N-1}_{\text{below you, upward}}
+ +\underbrace{M}_{\text{above you, including top}}
+ +\underbrace{M-1}_{\text{above you, downward}}=N+2M-2.
+\]
+Your upward pass adds no dwell; your final downward opening ends the wait,
+so its dwell is not added. Summing the individual upper bounds proves $B$;
+using every allowed stop for $\delta$ and every crossing for $\tau$ attains it.
+
+For the global worst case, arrive just as a downward car's doors close at
+your floor. Before the pictured trip it must travel $N$ crossings to the
+bottom and make $N$ stops, including that bottom turn. This adds
+$N(\tau+\delta)$ and gives $G$. Any other phase outside your downward
+boarding window leaves a suffix of this route, hence no larger wait.
+All maximal stops attain $G$ at closure when $\delta>0$; with instantaneous
+service, $G$ is a supremum.
+\end{proof}
 
 \begin{center}
 \small
-\begin{tabular}{@{}rrr rrrr@{}}
+\begin{tabular}{@{}lrrr@{}}
 \toprule
-$N$&$M$&$h$ (s)&Worst any&Worst direction&Mean any&Mean direction\\
+$N=2,\ M=3,\ \tau=3$ s, $\delta=5$ s & Crossings & Stops & Wait\\
 \midrule
-1&1&4&8&16&4&8\\
-2&3&8&48&80&20.8&40\\
-1&9&6&108&120&49.2&60\\
-5&5&6&60&120&30&60\\
-0&10&6&120&120&60&60\\
+Bottom has just departed upward & 8 & 6 & 54 s\\
+Bottom stop has all 5 s remaining & 8 & 7 & 59 s\\
+Just missed downward departure at your floor & 10 & 8 & 70 s\\
+Same case, but also stop at your floor upward & 10 & 9 & 75 s\\
 \bottomrule
 \end{tabular}
-\captiontext{Table 1. All waiting times are seconds; means assume uniform
-phase. The endpoint in the last row has one feasible departure direction.}
 \end{center}
-
-\subsection*{Example 1: one floor below, one above}
-Let $\tau=4$ s and $\delta=0$. A car just leaving your floor can travel
-$0\uparrow1\downarrow0$ in $8$ s. If you missed an upward car and insist on
-going up, its next upward event follows
-$0\uparrow1\downarrow0\downarrow(-1)\uparrow0$, taking $16$ s.
-Direction doubles the bound without adding any floors.
-
-\subsection*{Example 2: two below, three above, with open doors}
-Let $\tau=3$ s and $\delta=5$ s, so $h=8$ s and $C=80$ s. Place an upward
-opening at floor zero at time $0$. Then
-\[
-\begin{array}{c|rrrrrrrrrrr}
- t\text{ (s)}&0&8&16&24&32&40&48&56&64&72&80\\
- \hline
- \text{floor}&0&1&2&3&2&1&0&-1&-2&-1&0
-\end{array}
-\]
-The next downward opening is at $48$ s and the next upward opening at
-$80$ s. The initial doors close at $5$ s. An arrival at closure therefore
-waits $43$ s for either direction, or $75$ s for the next upward car.
-An arrival just after closure waits arbitrarily close to those values.
-
-\begin{center}
-\begin{tikzpicture}[>=Latex,font=\small,x=0.09cm,y=1cm]
- \draw[->] (0,0)--(85,0) node[right]{seconds};
- \draw[teal,line width=5pt] (0,0)--(5,0);
- \draw[teal,line width=5pt] (48,0)--(53,0);
- \draw[teal,line width=5pt] (80,0)--(84,0);
- \foreach \x/\lab in {0/0,5/5,48/48,80/80}
-  \node[below] at (\x,-0.09){$\lab$};
- \draw[blue,->,thick] (5,0.5)--(48,0.5)
-  node[midway,above]{43 s: either direction};
- \draw[wine,->,thick] (5,1.13)--(80,1.13)
-  node[midway,above]{75 s: upward only};
- \node[teal,below] at (27,-0.6){thick segments: doors open at your floor};
-\end{tikzpicture}
-\captiontext{Figure 4. Starting at closure removes the initial five seconds
-from the event bound. The rightmost window continues beyond the drawing.}
-\end{center}
-
-The corresponding window means are
-\[
- \E W_{\rm any}=\frac{43^2+27^2}{160}=16.1125\text{ s},\qquad
- \E W_{\rm dir}=\frac{75^2}{160}=35.15625\text{ s}.
-\]
-
-\subsection*{Example 3: location matters in the same building}
-The $N=1,M=9$ and $N=M=5$ rows both have eleven floors and a $120$ s
-cycle. Moving the observer toward the middle changes the longest
-any-direction event wait from $108$ s to $60$ s.
-The directional bound remains $120$ s: one complete directional return
-is still needed.
+The last row recovers the earlier stop-at-every-floor model. An upward
+stop for other passengers costs another $\delta$, even though it does not
+serve your down call. Thus the bottom-start picture is a \emph{conditional}
+worst case; missing the down car is the global worst phase.
 
 \newpage
 \section{Queues: when a return is not enough}
@@ -421,7 +484,7 @@ is bounded by $C_{\max}$, so their sum is at most $(q+1)C_{\max}$.
 The guarantee concerns the waiting queue, not the number of empty floors.}
 \end{center}
 
-For the running $80$-second cycle, this example gives a $240$-second
+In the stop-at-every-floor model, $C_{\max}=80$ s gives a $240$-second
 supremal bound. Another checked case, $A=10$ and $c=4$, has the same three-visit
 bound. Arriving just after a service event and receiving exactly $c$ places
 per visit approaches $rC_{\max}$. New passengers joining behind the tagged
@@ -599,9 +662,7 @@ Then
  P(W)=W+\frac{\kappa W^2}{2}.
 \]
 For $\kappa=0.02\ \mathrm{s}^{-1}$, a $40$-second wait maps to $56$
-subjective seconds, while an $80$-second wait maps to $144$. These values
-\emph{define a toy model}; they are not a psychological law, measured
-perception data, or a relativistic prediction. Since $P$ is increasing,
+subjective seconds, while an $80$-second wait maps to $144$. These values define an illustrative model, not a fitted psychological law. Since $P$ is increasing,
 a deterministic bound $W\le B$ implies $P(W)\le P(B)$ within this model.
 
 Random arrival phase adds a useful distinction:
@@ -610,13 +671,12 @@ Random arrival phase adds a useful distinction:
  \E[P(W)]-P(\E[W])=\frac{\kappa}{2}\operatorname{Var}(W)\ge0.
 \]
 Thus substituting the mean wait into a nonlinear perception rule generally
-underestimates the mean transformed wait. The second moment on page~4
-supplies the needed correction. This is a consequence of the chosen
-quadratic rule, not evidence about human behavior.
+underestimates the mean transformed wait. The second moment on page~4 supplies the exact correction within this
+quadratic model.
 
 \subsection*{What Lean checks}
 The accompanying standalone project uses Lean~4.19.0 and its bundled
-\texttt{Std} library. All \textbf{41 theorem declarations} compile.
+\texttt{Std} library. All \textbf{58 theorem declarations} compile.
 The model uses natural-number ticks; rational timing data can be expressed
 in a common tick unit. Its triangular opening states and explicit route
 lists make the connection between floor geometry and elapsed time visible.
@@ -630,13 +690,15 @@ Opening-state geometry & \texttt{height\_level\_iff},
  \texttt{observer\_opening\_phases}, \texttt{observer\_phase\_gaps}\\[4pt]
 Route and cycle costs & \texttt{bounded\_route\_sum},
  \texttt{bounded\_cycle}, \texttt{cycle\_formula}\\[4pt]
+Skipped up-pass routes & \texttt{down\_bottom\_counts},
+ \texttt{down\_global\_wait\_bound}\\[4pt]
 Residual waiting bounds & \texttt{longest\_gap},
  \texttt{any\_direction\_wait\_bound}, discrete sharpness\\[4pt]
 Door-window arithmetic & \texttt{door\_window\_correction},
  \texttt{after\_door\_window\_bound}\\[4pt]
 Placement and queue batches & \texttt{optimal\_split},
  \texttt{batches\_cover\_caller}, \texttt{queue\_elapsed\_bound}\\[4pt]
-Limits and examples & Unbounded initial holds; five kernel-checked
+Limits and examples & Unbounded initial holds; seven kernel-checked
  numerical examples\\\hline
 \end{tabular}
 \end{center}
@@ -665,15 +727,15 @@ cd lean
 lake build
 lake env lean Audit.lean
 \end{verbatim}
-The Python script uses only the standard library. It generates actual
-integer-floor walks before extracting events, and integrates their
-piecewise waiting functions with exact rational arithmetic. The recorded
-run checks \textbf{8,800 route models}, \textbf{25,600 eligible schedules},
-\textbf{280,916 rational phase samples}, \textbf{220,000 tail probabilities},
-\textbf{4,040 FIFO cases}, and \textbf{12 fleet-spacing cases}:
-\textbf{1,290,509 assertions pass}. Endpoint floors are included. Finite
-exhaustion reproduces examples and detects implementation errors; the
-general guarantees come from the proofs and their stated assumptions.
+The Python checker constructs integer-floor routes and uses exact rational
+arithmetic for operational waits. The recorded run checks \textbf{8,800
+full-stop routes} and \textbf{8,000 skipped-pass routes}, \textbf{988,710
+rational phase samples}, \textbf{220,000 tail probabilities}, \textbf{4,040
+FIFO cases}, \textbf{20,800 remaining-bottom-dwell cases}, and \textbf{12
+fleet-spacing cases}: \textbf{2,129,504 assertions pass}. Endpoint floors
+are included in the full-stop model; the skipped-pass model requires an
+interior observer. Finite checks reproduce examples and detect implementation
+errors; general guarantees come from the proofs and their assumptions.
 
 \subsection*{Contribution and limits}
 This work offers a compact synthesis of sweep geometry, residual waiting,

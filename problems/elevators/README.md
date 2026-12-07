@@ -50,7 +50,56 @@ The mean is the sum of squared gaps divided by twice the period under uniform
 arrival phase. The title and organization are an educational synthesis;
 no novelty claim is made for SCAN, residual-life theory, or relativity.
 
-## A basic example
+
+## A down call: the diagram and sharp counting proof
+
+![Successive elevator cabins and the same person waiting at floor zero](figures/downward-wait.png)
+
+[Full-size SVG](figures/downward-wait.svg) · [Vector PDF](figures/downward-wait.pdf)
+
+Assume N,M ≥ 1 and that the elevator skips your floor on its upward pass.
+Every other visited floor may stop for up to δ seconds; every floor crossing
+takes up to τ. Space is available at your first downward opening.
+
+Starting just after departure from the bottom, the car crosses N+M intervals
+to reach the top, then M to reach you: **N+2M travel intervals**. Its stops
+are N−1 below you on the ascent, M above you including the top, and M−1
+above you on descent: **N+2M−2 stops**. The final opening ends your wait.
+
+The sharp bottom-departure bound is therefore
+
+**B = (N+2M)τ + (N+2M−2)δ.**
+
+If r ≤ δ seconds of the bottom stop remain, add r; the largest bottom-start
+wait is B+δ. Taking every allowed stop and crossing at its maximum proves
+sharpness.
+
+The global worst phase starts when you just miss the downward departure
+at your own floor. Prepend N crossings and N stops down to and including
+the bottom turn:
+
+**G = B + N(τ+δ) = 2(N+M)τ + [2(N+M)−2]δ.**
+
+Every other phase outside your downward boarding window leaves a suffix
+of this cycle. Consequently it has no larger route budget. For positive
+door windows the maximum is attained at closure; for instantaneous events
+the corresponding continuous-time value is a supremum.
+
+For N=2, M=3, τ=3 s, δ=5 s:
+
+| Starting condition | Crossings | Stops before boarding | Sharp wait |
+| --- | ---: | ---: | ---: |
+| Bottom just departed upward | 8 | 6 | 54 s |
+| Full bottom stop still remaining | 8 | 7 | 59 s |
+| Just missed downward departure at your floor | 10 | 8 | 70 s |
+| Same missed departure, with an additional upward stop at your floor | 10 | 9 | 75 s |
+
+The 70-second variant deliberately removes one upward dwell at your floor.
+An upward stop for passengers already inside the car restores the earlier
+75-second full-stop bound. Endpoint floors require their own service
+convention; these new counting formulas assume an interior floor.
+
+## A basic example: the full-stop baseline
 
 Take **two floors below**, **three above**, **3-second travel**, and
 **5-second open stops**. Then h=8, C=80, and the two gaps are 48 and 32.
@@ -96,16 +145,20 @@ From this directory:
     lake build
     lake env lean Audit.lean
 
+To regenerate the standalone storyboard from the problem directory, run
+python3 figures/make_downward_wait.py. SVG generation uses the standard library;
+PDF and PNG export require Inkscape.
+
 The checker independently constructs floor walks and their direction-specific
 events, then evaluates piecewise waits using exact rational arithmetic.
 It checks **8,800 route models**, including **800 endpoint cases**,
 **25,600 eligible schedules**, **280,916 rational arrival-phase samples**,
 **220,000 tail-probability comparisons**, and **4,040 FIFO cases**.
-The recorded run passes **1,290,509 assertions**. Decimal calculations for the
+The recorded run passes **2,129,504 assertions**. Decimal calculations for the
 clock examples are separately identified as approximate physical models.
-Finite checks do not replace all-input proofs.
+The extension also checks 8,000 skipped-observer route models, 707,794 additional rational phases, and 20,800 remaining-bottom-dwell cases. Finite checks do not replace all-input proofs.
 
-## What the 41 Lean theorems cover
+## What the 58 Lean theorems cover
 
 | Area | Selected declarations |
 | --- | --- |
@@ -116,10 +169,10 @@ Finite checks do not replace all-input proofs.
 | Door-window cancellation in natural-number ticks | door_window_correction, after_door_window_bound, round_trip_after_door_bound |
 | Middle-floor minimax arithmetic, including odd spans | placement_lower_bound, optimal_split, split_is_minimax |
 | FIFO batch and elapsed-time arithmetic | batches_cover_caller, previous_batches_insufficient, queue_elapsed_bound |
-| Arbitrary-hold obstruction and numerical examples | no_uniform_bound_with_unbounded_hold, the five example declarations |
+| Arbitrary-hold obstruction and numerical examples | no_uniform_bound_with_unbounded_hold, the seven example declarations |
 
-All 41 compile. The audit reports only Lean's standard propext and
-Quot.sound among theorem axiom dependencies; the five numerical examples are
+All 58 compile. The audit reports only Lean's standard propext and
+Quot.sound among theorem axiom dependencies; the seven numerical examples are
 axiom-free. There are no unproved placeholders, native-decision shortcuts,
 or custom axiom declarations.
 
@@ -140,7 +193,9 @@ convention starts immediately after processing a service event.
 | File | Purpose |
 | --- | --- |
 | paper.tex, paper.pdf | Complete ten-page paper, including vector arrow diagrams and references |
-| index.html | Responsive publication page |
+| index.html | Responsive publication page and down-call proof |
+| figures/downward-wait.svg, .png, .pdf | Left-to-right cabin-and-person storyboards |
+| figures/make_downward_wait.py | Reproducible diagram generator with route assertions |
 | lean/Elevator.lean | Discrete mathematical development |
 | lean/Audit.lean, lean/verification.txt | Complete theorem axiom audit and actual build record |
 | lean/lean-toolchain, lean/lakefile.toml | Pinned standalone build configuration |

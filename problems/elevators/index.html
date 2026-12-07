@@ -35,6 +35,8 @@
     .small { font-size: .95rem; color: var(--muted); }
     figure { margin: 1.3rem 0; }
     figure svg { display: block; width: 100%; max-width: 39rem; height: auto; margin: auto; }
+    .storyboard-scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: .3rem; }
+    .storyboard-scroll img { display: block; width: 100%; min-width: 960px; height: auto; }
     figcaption { font-size: .95rem; line-height: 1.45; color: var(--muted); margin-top: .5rem; }
     table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 1rem; font-variant-numeric: tabular-nums; }
     caption { text-align: left; margin-bottom: .5rem; color: var(--muted); font-size: .95rem; }
@@ -73,7 +75,7 @@
         <a href="verification.json">Verification record</a>
       </nav>
       <nav class="section-nav" aria-label="On this page">
-        <a href="#model">The model</a><a href="#bounds">Waiting bounds</a><a href="#example">Example</a><a href="#clocks">Three kinds of time</a><a href="#proofs">Proof scope</a>
+        <a href="#model">The model</a><a href="#bounds">Waiting bounds</a><a href="#downward-wait">Down-call proof</a><a href="#example">Examples</a><a href="#clocks">Three kinds of time</a><a href="#proofs">Proof scope</a>
       </nav>
     </header>
 
@@ -138,8 +140,53 @@
       <p>Multiple cars help through their actual service times. If <i>K</i> eligible opportunities are evenly spaced over a common cycle, the largest event gap is <i>C</i>/<i>K</i>. Merely adding cars does not ensure this spacing. More detailed traffic models account for the stops, travel profiles, and passenger patterns that affect a round trip.<sup><a href="#ref-traffic">[2]</a></sup></p>
     </section>
 
+
+    <section id="downward-wait">
+      <h2>You want to go down: follow the elevator from left to right</h2>
+      <p>You remain at floor 0. The car starts at the lowest floor, −<i>N</i>, travels upward past you, reaches the highest floor, <i>M</i>, and returns downward. Assume <i>N</i>, <i>M</i> ≥ 1. In this variant the upward pass at your floor has <strong>no stop</strong>; every other visit can impose a stop of at most <i>δ</i>, and each floor crossing takes at most <i>τ</i>. The first downward opening has room for you.</p>
+      <figure>
+        <div class="storyboard-scroll" tabindex="0" aria-label="Elevator stages, arranged left to right; scroll horizontally on a narrow screen">
+          <img src="figures/downward-wait.svg" width="1500" height="1120" alt="Two sequences of elevator cabins and a waiting person at floor zero. Upper row: bottom departure, upward pass without stopping for the person, top reversal, and downward boarding. Lower row: the longer global worst case starts with a missed downward departure, then visits the bottom, passes the person upward, turns at the top, and returns downward.">
+        </div>
+        <figcaption>Same person, same waiting floor, successive times from left to right. For two floors below and three above, three-second travel and five-second stops give 54 seconds from bottom departure, or 70 seconds after just missing the downward car. <a href="figures/downward-wait.svg">Open the full-size graphic</a> · <a href="figures/downward-wait.pdf">Vector PDF</a> · <a href="figures/downward-wait.png">PNG</a>.</figcaption>
+      </figure>
+
+      <h3>Proof for the bottom-start scenario</h3>
+      <p>Start the clock immediately after the bottom doors close. From the bottom to the top the car crosses <i>N</i> + <i>M</i> floor intervals. From the top back to you it crosses <i>M</i> more. Thus there are <strong><i>N</i> + 2<i>M</i> travel intervals</strong>.</p>
+      <table>
+        <caption>Every possible stop before you can board</caption>
+        <thead><tr><th scope="col">Part of the route</th><th scope="col">Stops counted</th><th scope="col">Reason</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Below you, ascending</th><td><i>N</i> − 1</td><td>The initial bottom stop has already finished.</td></tr>
+          <tr><th scope="row">At your floor, ascending</th><td>0</td><td>The car passes your down call without stopping.</td></tr>
+          <tr><th scope="row">Above you, ascending through the top</th><td><i>M</i></td><td>Include the stop and reversal at the highest floor.</td></tr>
+          <tr><th scope="row">Above you, descending</th><td><i>M</i> − 1</td><td>Those interior floors can stop the car a second time.</td></tr>
+          <tr><th scope="row">At your floor, descending</th><td>0 added</td><td>Your wait ends when the doors open; the later dwell is not waiting.</td></tr>
+        </tbody>
+      </table>
+      <p>The total is (<i>N</i> − 1) + <i>M</i> + (<i>M</i> − 1) = <i>N</i> + 2<i>M</i> − 2 stops. Summing the travel and stop budgets gives</p>
+      <div class="result"><p class="equation"><i>B</i> = (<i>N</i> + 2<i>M</i>)<i>τ</i> + (<i>N</i> + 2<i>M</i> − 2)<i>δ</i>.</p></div>
+      <p>This bound is sharp: take every permitted stop for its full <i>δ</i> and every travel interval for its full <i>τ</i>. If the elevator is still stopped at the bottom with <i>r</i> ≤ <i>δ</i> seconds remaining, add <i>r</i>. Knowing only that it is at the bottom therefore gives the bound <i>B</i> + <i>δ</i>.</p>
+
+      <h3>The longest wait across all starting positions</h3>
+      <p>The global worst phase is just after the downward doors close at your floor. The car must first descend to the bottom, then perform the entire journey above. That extra descent contributes <i>N</i> travel intervals and <i>N</i> stops, including the bottom turn. Therefore</p>
+      <div class="result"><p class="equation"><i>G</i> = <i>B</i> + <i>N</i>(<i>τ</i> + <i>δ</i>) = 2(<i>N</i> + <i>M</i>)<i>τ</i> + [2(<i>N</i> + <i>M</i>) − 2]<i>δ</i>.</p></div>
+      <p>Any other phase outside the downward boarding window leaves a suffix of this same cycle, so its remaining wait cannot exceed this full route budget. Taking all permitted stops at their maxima attains the bound at closure for a positive boarding window. For instantaneous service, it is a supremum approached just after the event.</p>
+      <table>
+        <caption>Example: <i>N</i> = 2, <i>M</i> = 3, <i>τ</i> = 3 s, <i>δ</i> = 5 s</caption>
+        <thead><tr><th scope="col">Starting condition and service policy</th><th scope="col">Maximum wait</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Bottom has just departed; skip your upward stop</th><td>8 × 3 + 6 × 5 = <strong>54 s</strong></td></tr>
+          <tr><th scope="row">Bottom has its full stop remaining; skip your upward stop</th><td>54 + 5 = <strong>59 s</strong></td></tr>
+          <tr><th scope="row">Just missed the down car; skip your upward stop</th><td>10 × 3 + 8 × 5 = <strong>70 s</strong></td></tr>
+          <tr><th scope="row">Just missed the down car; also stop at your floor upward</th><td>10 × 3 + 9 × 5 = <strong>75 s</strong></td></tr>
+        </tbody>
+      </table>
+      <p>A down call alone does not require an upward stop at your floor, but passengers already inside the car might. Adding that stop restores the earlier stop-at-every-floor bound, <i>G</i> + <i>δ</i> = 2(<i>N</i> + <i>M</i>)(<i>τ</i> + <i>δ</i>) − <i>δ</i>. All bounds require the specified sweep, bounded stops, and usable boarding capacity.</p>
+    </section>
+
     <section id="example">
-      <h2>Six floors, one concrete example</h2>
+      <h2>Six floors: the stop-at-every-floor baseline</h2>
       <p>Take <i>N</i> = 2, <i>M</i> = 3, <i>τ</i> = 3 seconds, and <i>δ</i> = 5 seconds. Then <i>h</i> = 8 seconds and <i>C</i> = 80 seconds. These are illustrative inputs, not measured elevator specifications.</p>
       <table>
         <caption>Waiting at floor 0 with space available</caption>
@@ -163,7 +210,7 @@
 
     <section id="proofs">
       <h2>What the formal proof establishes</h2>
-      <p>The Lean development compiles 41 theorems with Lean 4.19.0 and checks the discrete core using natural-number time ticks: the triangular floor sequence, exact observer-event phases, route counts, cycle arithmetic, and the stated bounds within the encoded model. The accompanying verification script checks numerical examples and the publication’s reproducibility record.</p>
+      <p>The Lean development compiles 58 theorems with Lean 4.19.0 and checks the discrete core using natural-number time ticks: the triangular floor sequence, exact observer-event phases, route counts, cycle arithmetic, and the stated bounds within the encoded model. The accompanying verification script checks numerical examples and the publication’s reproducibility record.</p>
       <p>The calculus of continuous residual-time averages, physical relativity, and the perceived-time illustration are explained in the paper; they are not claimed as formalized Lean results. Read the <a href="README.md">build and proof guide</a> for the theorem inventory and exact scope.</p>
     </section>
 

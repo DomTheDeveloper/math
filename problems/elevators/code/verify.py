@@ -311,6 +311,118 @@ def multiple_car_checks() -> dict[str, object]:
     }
 
 
+def timed_route(n: int, m: int, travel: Q, dwell: Q, skip_up: bool):
+    """Visit actual floors, optionally skipping the upward observer stop.
+
+    Each tuple is (floor, outgoing direction, arrival, departure, stops).
+    A skipped visit has no boarding event even when dwell is zero.
+    """
+    route = directed_route(n, m)
+    elapsed = Q(0)
+    states = []
+    for index, floor in enumerate(route):
+        outgoing = route[(index + 1) % len(route)] - floor
+        stops = not (skip_up and floor == 0 and outgoing == 1)
+        departure = elapsed + (dwell if stops else Q(0))
+        states.append((floor, outgoing, elapsed, departure, stops))
+        elapsed = departure + travel
+    return states, elapsed
+
+
+def skip_upward_observer_checks() -> dict[str, object]:
+    """Independently check the interior-floor DOWN-call scenario."""
+    epsilon = Q(1, 1000)
+    for n in range(1, 21):
+        for m in range(1, 21):
+            for travel_value in range(1, 5):
+                for dwell_value in range(5):
+                    COUNTS["skip_up_route_models"] += 1
+                    travel, dwell = Q(travel_value), Q(dwell_value)
+                    states, cycle = timed_route(n, m, travel, dwell, True)
+                    targets = [(i, s) for i, s in enumerate(states) if s[0] == 0 and s[1] == -1]
+                    equal(len(targets), 1, "skip-up one eligible DOWN event")
+                    target_index, target = targets[0]
+                    target_time = target[2]
+                    bottom_departure = states[0][3]
+                    # Exclude both the departed bottom and target's future dwell.
+                    edge_count = len(states[:target_index])
+                    stop_count = sum(s[4] for s in states[1:target_index])
+                    equal(edge_count, n + 2 * m, "bottom-to-DOWN edge count")
+                    equal(stop_count, n + 2 * m - 2, "bottom-to-DOWN stop count")
+                    bottom_wait = target_time - bottom_departure
+                    equal(bottom_wait, edge_count * travel + stop_count * dwell, "bottom route costs")
+                    equal(bottom_wait, (n + 2 * m) * travel + (n + 2 * m - 2) * dwell, "bottom-departed formula")
+
+                    # Remove the already-completed DOWN dwell and skipped UP stop.
+                    global_stop_count = sum(s[4] for i, s in enumerate(states) if i != target_index)
+                    equal(len(states), 2 * (n + m), "global skip-up edge count")
+                    equal(global_stop_count, 2 * (n + m) - 2, "global skip-up stop count")
+                    global_wait = target_time + cycle - target[3]
+                    equal(global_wait, 2 * (n + m) * travel + (2 * (n + m) - 2) * dwell, "global skip-up formula")
+                    equal(cycle, global_wait + dwell, "DOWN opening-to-opening cycle")
+                    require(bottom_wait + dwell <= global_wait, "bottom-open wait fits global bound")
+                    for residual in {Q(0), dwell / 2, dwell}:
+                        COUNTS["skip_up_bottom_residual_cases"] += 1
+                        phase = bottom_departure - residual
+                        equal(wait_at([target_time], cycle, phase, dwell), bottom_wait + residual, "remaining bottom dwell")
+
+                    phases = {Q(0), cycle / 3, cycle / 2, target_time,
+                              target[3], target[3] + epsilon, target_time - epsilon}
+                    for state in states:
+                        phases.add(state[2])
+                        phases.add(state[3] + travel / 2)
+                    for phase in phases:
+                        COUNTS["skip_up_rational_phase_samples"] += 1
+                        actual_wait = wait_at([target_time], cycle, phase, dwell)
+                        require(Q(0) <= actual_wait <= global_wait, "sampled global skip-up bound")
+                    equal(wait_at([target_time], cycle, target[3] + epsilon, dwell), global_wait - epsilon, "global skip-up sharp witness")
+                    if dwell > 0:
+                        equal(wait_at([target_time], cycle, target[3], dwell), global_wait, "global skip-up maximum at closure")
+                    full_states, full_cycle = timed_route(n, m, travel, dwell, False)
+                    full_target = next(s for s in full_states if s[0] == 0 and s[1] == -1)
+                    full_global = full_target[2] + full_cycle - full_target[3]
+                    equal(full_global, 2 * (n + m) * (travel + dwell) - dwell, "prior full-stop formula")
+                    equal(full_global - global_wait, dwell, "skip removes one observer dwell")
+
+    n, m, travel, dwell = 2, 3, Q(3), Q(5)
+    states, cycle = timed_route(n, m, travel, dwell, True)
+    target_index = next(i for i, s in enumerate(states) if s[0] == 0 and s[1] == -1)
+    target = states[target_index]
+    bottom_departure = states[0][3]
+    bottom_wait = target[2] - bottom_departure
+    global_wait = target[2] + cycle - target[3]
+    equal((bottom_wait, bottom_wait + dwell, global_wait, global_wait + dwell),
+          (Q(54), Q(59), Q(70), Q(75)), "new requested DOWN-call example")
+    timeline = [{"floor": -n, "event": "bottom_departure", "time_seconds": "0", "outgoing_direction": "up"}]
+    for floor, outgoing, arrival, departure, stops in states[1:target_index + 1]:
+        timeline.append({
+            "floor": floor,
+            "event": "doors_open" if stops else "pass_without_stopping",
+            "time_seconds": str(arrival - bottom_departure),
+            "outgoing_direction": "up" if outgoing == 1 else "down",
+            "dwell_before_next_move_seconds": str(dwell if stops else Q(0)),
+        })
+    return {
+        "assumptions": "N,M>=1; full sweeps; fixed or bounded adjacent-floor travel and dwell; skip floor 0 only on the upward pass; available capacity for the tagged DOWN caller.",
+        "ranges": {"N": [1, 20], "M": [1, 20], "travel_seconds": [1, 4], "dwell_seconds": [0, 4]},
+        "bottom_departed_formula": "(N+2*M)*tau+(N+2*M-2)*delta",
+        "bottom_remaining_dwell_formula": "bottom_departed_wait+r, where 0<=r<=delta",
+        "global_skip_up_formula": "2*(N+M)*tau+(2*(N+M)-2)*delta",
+        "global_full_stop_formula": "2*(N+M)*(tau+delta)-delta",
+        "endpoint_exclusions": "N=0 has no lower destination. M=0 merges upward arrival with the downward turning service, so this observer visit cannot be independently skipped.",
+        "worked_example": {
+            "N": n, "M": m, "travel_seconds": int(travel), "dwell_seconds": int(dwell),
+            "bottom_just_departed_wait_seconds": int(bottom_wait),
+            "bottom_just_opened_wait_seconds": int(bottom_wait + dwell),
+            "global_skip_up_maximum_seconds": int(global_wait),
+            "global_full_stop_maximum_seconds": int(global_wait + dwell),
+            "skip_up_cycle_seconds": int(cycle),
+            "route_from_bottom_departure": timeline,
+            "target_boarding_note": "The target's dwell begins after boarding becomes possible and is not included in waiting time.",
+        },
+    }
+
+
 def clock_examples() -> dict[str, object]:
     with localcontext() as context:
         context.prec = 60
@@ -381,6 +493,7 @@ def main() -> None:
     example = worked_example()
     queue = queue_checks()
     multiple_cars = multiple_car_checks()
+    skip_upward_observer = skip_upward_observer_checks()
     clocks = clock_examples()
     result = {
         "title": "Time Series of Elevators: independent exact verification",
@@ -394,6 +507,7 @@ def main() -> None:
         "worked_example": example,
         "fifo": queue,
         "multiple_cars": multiple_cars,
+        "skip_upward_observer": skip_upward_observer,
         **clocks,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)

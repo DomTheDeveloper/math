@@ -2,7 +2,7 @@
   "boarding_boundary_convention": "Doors open on [event,event+dwell); an instantaneous event is immediately serviceable at its exact time.",
   "byline": "Dom the Developer",
   "counts": {
-    "assertions": 1290509,
+    "assertions": 2129504,
     "directional_schedules": 16800,
     "eligible_schedules": 25600,
     "endpoint_models": 800,
@@ -12,6 +12,9 @@
     "interior_models": 8000,
     "rational_phase_samples": 280916,
     "route_models": 8800,
+    "skip_up_bottom_residual_cases": 20800,
+    "skip_up_rational_phase_samples": 707794,
+    "skip_up_route_models": 8000,
     "tail_probability_checks": 220000
   },
   "fifo": {
@@ -140,6 +143,108 @@
     "special_relativistic_moving_clock_minus_reference_seconds": "-1.335180067264E-15"
   },
   "scope": "Finite reproducibility checks. General guarantees require the stated mathematical assumptions and proofs.",
+  "skip_upward_observer": {
+    "assumptions": "N,M>=1; full sweeps; fixed or bounded adjacent-floor travel and dwell; skip floor 0 only on the upward pass; available capacity for the tagged DOWN caller.",
+    "bottom_departed_formula": "(N+2*M)*tau+(N+2*M-2)*delta",
+    "bottom_remaining_dwell_formula": "bottom_departed_wait+r, where 0<=r<=delta",
+    "endpoint_exclusions": "N=0 has no lower destination. M=0 merges upward arrival with the downward turning service, so this observer visit cannot be independently skipped.",
+    "global_full_stop_formula": "2*(N+M)*(tau+delta)-delta",
+    "global_skip_up_formula": "2*(N+M)*tau+(2*(N+M)-2)*delta",
+    "ranges": {
+      "M": [
+        1,
+        20
+      ],
+      "N": [
+        1,
+        20
+      ],
+      "dwell_seconds": [
+        0,
+        4
+      ],
+      "travel_seconds": [
+        1,
+        4
+      ]
+    },
+    "worked_example": {
+      "M": 3,
+      "N": 2,
+      "bottom_just_departed_wait_seconds": 54,
+      "bottom_just_opened_wait_seconds": 59,
+      "dwell_seconds": 5,
+      "global_full_stop_maximum_seconds": 75,
+      "global_skip_up_maximum_seconds": 70,
+      "route_from_bottom_departure": [
+        {
+          "event": "bottom_departure",
+          "floor": -2,
+          "outgoing_direction": "up",
+          "time_seconds": "0"
+        },
+        {
+          "dwell_before_next_move_seconds": "5",
+          "event": "doors_open",
+          "floor": -1,
+          "outgoing_direction": "up",
+          "time_seconds": "3"
+        },
+        {
+          "dwell_before_next_move_seconds": "0",
+          "event": "pass_without_stopping",
+          "floor": 0,
+          "outgoing_direction": "up",
+          "time_seconds": "11"
+        },
+        {
+          "dwell_before_next_move_seconds": "5",
+          "event": "doors_open",
+          "floor": 1,
+          "outgoing_direction": "up",
+          "time_seconds": "14"
+        },
+        {
+          "dwell_before_next_move_seconds": "5",
+          "event": "doors_open",
+          "floor": 2,
+          "outgoing_direction": "up",
+          "time_seconds": "22"
+        },
+        {
+          "dwell_before_next_move_seconds": "5",
+          "event": "doors_open",
+          "floor": 3,
+          "outgoing_direction": "down",
+          "time_seconds": "30"
+        },
+        {
+          "dwell_before_next_move_seconds": "5",
+          "event": "doors_open",
+          "floor": 2,
+          "outgoing_direction": "down",
+          "time_seconds": "38"
+        },
+        {
+          "dwell_before_next_move_seconds": "5",
+          "event": "doors_open",
+          "floor": 1,
+          "outgoing_direction": "down",
+          "time_seconds": "46"
+        },
+        {
+          "dwell_before_next_move_seconds": "5",
+          "event": "doors_open",
+          "floor": 0,
+          "outgoing_direction": "down",
+          "time_seconds": "54"
+        }
+      ],
+      "skip_up_cycle_seconds": 75,
+      "target_boarding_note": "The target's dwell begins after boarding becomes possible and is not included in waiting time.",
+      "travel_seconds": 3
+    }
+  },
   "status": "passed",
   "title": "Time Series of Elevators: independent exact verification",
   "worked_example": {

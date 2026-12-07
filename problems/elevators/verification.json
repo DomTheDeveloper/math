@@ -3,7 +3,7 @@
   "author": "Dom the Developer",
   "publication_date": "2026-12-06",
   "status": "passed",
-  "base_commit": "d103e028189cea65a4b2587039c6519686cf57e6",
+  "base_commit": "1cb332c7155152b8f2cb598849cc09e7ef726569",
   "pdf": {
     "compiler": "Tectonic 0.17.0",
     "command": "tectonic --keep-logs --outdir <temporary output directory> paper.tex",
@@ -11,7 +11,7 @@
     "page_count": 10,
     "vector_tikz_diagrams": 7,
     "metadata_author": "Dom the Developer",
-    "visual_review": "All ten pages inspected as rendered images; page 8 re-inspected after increasing axis contrast.",
+    "visual_review": "All ten pages reviewed at initial publication. Revised pages 1, 5, 6, 9 and 10 re-inspected after this build; no layout defects. Page 5 includes a four-panel cabin-and-person storyboard and the counting proof.",
     "tex_warnings": 0,
     "overfull_or_underfull_boxes": 0,
     "unresolved_references": 0,
@@ -24,7 +24,7 @@
     "dependencies": [
       "bundled Std"
     ],
-    "theorem_declarations": 41,
+    "theorem_declarations": 58,
     "commands": [
       "lake build",
       "lake env lean Audit.lean"
@@ -40,7 +40,7 @@
     "custom_axioms": 0,
     "unproved_placeholders": 0,
     "native_decision_shortcuts": 0,
-    "axiom_free_numerical_examples": 5,
+    "axiom_free_numerical_examples": 7,
     "audit": "lean/verification.txt"
   },
   "exact_numerical_checks": {
@@ -48,7 +48,7 @@
     "status": "passed",
     "arithmetic": "Fraction for operational quantities; Decimal for illustrative clock calculations",
     "counts": {
-      "assertions": 1290509,
+      "assertions": 2129504,
       "directional_schedules": 16800,
       "eligible_schedules": 25600,
       "endpoint_models": 800,
@@ -58,21 +58,25 @@
       "interior_models": 8000,
       "rational_phase_samples": 280916,
       "route_models": 8800,
+      "skip_up_bottom_residual_cases": 20800,
+      "skip_up_rational_phase_samples": 707794,
+      "skip_up_route_models": 8000,
       "tail_probability_checks": 220000
     },
-    "results": "code/results.json"
+    "results": "code/results.json",
+    "combined_rational_phase_samples": 988710
   },
   "web_page": {
     "static_html_parse": "passed",
     "duplicate_ids": 0,
-    "local_links_checked": 18,
+    "local_links_checked": 23,
     "local_link_targets": "passed",
     "fragment_targets": "passed",
     "browser_rendering": "Not run: no browser executable was available in the execution environment.",
-    "responsive_design": "Responsive CSS and scalable inline SVG; static source inspection only."
+    "responsive_design": "Responsive CSS, scalable inline SVG and a horizontally scrollable precise storyboard; static source inspection only."
   },
   "scope": {
-    "formalized": "Natural-number opening geometry, phase gaps, explicit route costs, residual and door-window arithmetic, minimax placement, FIFO batch arithmetic, unbounded-hold obstruction, and numerical examples.",
+    "formalized": "Natural-number opening geometry, phase gaps, explicit route costs, residual and door-window arithmetic, minimax placement, FIFO batch arithmetic, unbounded-hold obstruction, and numerical examples. The extension derives skipped-observer stop counts from ordered routes, bounded dwell sums, sharpness and bottom/global comparisons.",
     "model_assumptions": "A full-sweep service policy, physical correspondence to tick slots, usable capacity, controller fairness and FIFO enforcement as stated in the paper.",
     "written_derivations": "Continuous suprema and probability distributions, integrals, multi-car phase optimization, physical proper time and the illustrative perception model.",
     "finite_checks": "Finite numerical validation is not a substitute for all-input proofs."
@@ -82,36 +86,52 @@
     "public_author": "Dom the Developer",
     "files": {
       "README.md": {
-        "bytes": 8607,
-        "sha256": "1b33e448f2461d473fe8264bb1ab250d2320faf47a022ac15ee062e883140a54"
+        "bytes": 11335,
+        "sha256": "98aebbe2de5717a4d01a533ddbd0c579922fc316baab86ecbe0b58326a40a5f1"
       },
       "code/results.json": {
-        "bytes": 5679,
-        "sha256": "dc703ab07d09161f7a0b3522fb78c1a2e3efd0b01eed4f74ac95369dbcb7c894"
+        "bytes": 8905,
+        "sha256": "3eb7673de093797c4862637cdfd82c7b1f49a9d6d57d7ede773e9f8981c94260"
       },
       "code/verify.py": {
-        "bytes": 18495,
-        "sha256": "8a06cb16d7ee64e70bea7e3f76cb0b6782126122e0f5c4d395cd5f766383f59c"
+        "bytes": 25653,
+        "sha256": "a32a49924eea0b49cab7aef7e566e4cb63f0fe0933651ffc853b9c04925f2c27"
+      },
+      "figures/downward-wait.pdf": {
+        "bytes": 199805,
+        "sha256": "84b541db7f45a1b2952e64cab31124ca0de56819732c6274c6bc7227460f39a8"
+      },
+      "figures/downward-wait.png": {
+        "bytes": 542261,
+        "sha256": "22ab4b3b97e6d2d2cd5d562dd875d93b96e15c582ecf3f681ecda58e2ec0bfe4"
+      },
+      "figures/downward-wait.svg": {
+        "bytes": 32079,
+        "sha256": "2af700fe05b287d0f1a79528ebaae396374d6470901a09134a97aeb3e3f03e50"
+      },
+      "figures/make_downward_wait.py": {
+        "bytes": 10092,
+        "sha256": "4017f09fb094ac9a971a0acf2f312b4bde7398249a852f02847c4ca40155d00f"
       },
       "index.html": {
-        "bytes": 18551,
-        "sha256": "3d7760ab667089eff64634c68598c7d1357e25067090ca1fdb4d9626059ce554"
+        "bytes": 24426,
+        "sha256": "7de3ecde152c17deb4774393e38b29eec7bc01c2ce58ab8b202a99d132f5eb7e"
       },
       "lean/.gitignore": {
         "bytes": 23,
         "sha256": "47f2e05258d3593cfc3e6ecc72029f5fe86698aa209bcf8afef9a1236b072dc3"
       },
       "lean/Audit.lean": {
-        "bytes": 1877,
-        "sha256": "4204779d30d33ce4fbbafb5f23765f81ae932d9414138b26d6b10e4ef787d36d"
+        "bytes": 2716,
+        "sha256": "2976a96fc93ff3ddd271dab6e8ee5bb4949d95755f3d8732726d72889dd00eb8"
       },
       "lean/Elevator.lean": {
-        "bytes": 12793,
-        "sha256": "2d08b9457eb44db2969f1cf2e8474de27046966c4a413cb22a1dcc88261b54da"
+        "bytes": 23068,
+        "sha256": "8179d48821e6bb0672e3f1aab1017f0f9257ef9130ff07ec28a5e07582c35a46"
       },
       "lean/README.md": {
-        "bytes": 6451,
-        "sha256": "b5f4dc5887d5234198919407eaa78c86cd219adfc8502ffde45def6e4a03fbf7"
+        "bytes": 9309,
+        "sha256": "dd72a724d9f731aa7ad83a6e4ca2e2eeb7d0dacbf038903df911822306a1c4f7"
       },
       "lean/lake-manifest.json": {
         "bytes": 122,
@@ -126,17 +146,53 @@
         "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
       },
       "lean/verification.txt": {
-        "bytes": 3548,
-        "sha256": "e6aa6e92881015b39726282ac9252d41a70a7f2ff704f28edcf567f1248f0de9"
+        "bytes": 4883,
+        "sha256": "044cc221a3561d57e6a4e6484f7c8ed91d8375c49db5276b9ab3b675d1928609"
       },
       "paper.pdf": {
-        "bytes": 113484,
-        "sha256": "becd36c82737e4a8b310f05bfc267f9e19fd143b4b53e249f37751857d7ee36e"
+        "bytes": 126765,
+        "sha256": "d06813da33f29ab097416f4a34858be7f3067417d880ea4524a20aad8a861703"
       },
       "paper.tex": {
-        "bytes": 32804,
-        "sha256": "9d7ec5c1577c6fecd9aaf7be003bb45e189e5b8a085b805abcfe927855de6bf7"
+        "bytes": 36259,
+        "sha256": "73b5bfca11b8aac65ad011b3bac35f84e6444aa5a4fd2b7fc4fc0bf1ebf9e3b4"
       }
     }
+  },
+  "revision": "Downward-call counting proof, conditional and global worst-case storyboards",
+  "downward_call": {
+    "observer": "Interior floor: N,M >= 1",
+    "policy": "Full sweep with no upward dwell at the observer; usable capacity at the next downward opening.",
+    "bottom_departure_bound": "(N+2M)*tau + (N+2M-2)*delta",
+    "remaining_bottom_dwell": "Add r, 0 <= r <= delta",
+    "global_bound": "2*(N+M)*tau + (2*(N+M)-2)*delta",
+    "global_worst_phase": "Downward boarding-window closure at the observer",
+    "example_seconds": {
+      "bottom_departed": 54,
+      "bottom_opened": 59,
+      "global_skipped_pass": 70,
+      "global_full_stop": 75
+    },
+    "formal_route_proof": "Explicit ordered crossing lists; theorems identify the stop lists as observer-filtered crossing lists and derive their lengths."
+  },
+  "storyboard": {
+    "files": [
+      "figures/downward-wait.svg",
+      "figures/downward-wait.png",
+      "figures/downward-wait.pdf"
+    ],
+    "generator": "figures/make_downward_wait.py",
+    "panels": 9,
+    "svg_size": [
+      1500,
+      1120
+    ],
+    "png_size": [
+      3000,
+      2240
+    ],
+    "vector_pdf_pages": 1,
+    "visual_review": "Standalone PNG and compact TikZ rendering inspected; diagrams show cabin boxes, waiting/boarding person, directions, and labeled times.",
+    "generator_checks": "Independent route/timeline and stop-count assertions passed."
   }
 }

@@ -330,4 +330,243 @@ theorem example_door_windows :
     worstAny 2 3 (3 + 5) - 5 = 43 ∧
       cycle 2 3 (3 + 5) - 5 = 75 := by decide
 
+/-!
+## Waiting to go down while the car passes upward
+
+The following separate model assumes an interior observer (`N > 0`,
+`M > 0`). The car starts just after departing the bottom, travels upward,
+passes the observer without stopping, turns at the top, and returns down.
+Each edge takes `t` ticks; every eligible intermediate stop costs at most
+`d` ticks. Waiting ends at the downward arrival, before any final dwell.
+The lists below contain floor numbers measured above the bottom.
+-/
+
+/-- Upward crossings below the observer: `1, ..., N-1`. -/
+def downAscentBelow (N : Nat) : List Nat :=
+  (List.range (N - 1)).map (fun i => i + 1)
+
+/-- Upward stops above the observer, including the top: `N+1, ..., N+M`. -/
+def downAscentAbove (N M : Nat) : List Nat :=
+  (List.range M).map (fun i => N + 1 + i)
+
+/-- Downward stops before arrival: `N+M-1, ..., N+1`. -/
+def downDescentAbove (N M : Nat) : List Nat :=
+  (List.range (M - 1)).reverse.map (fun i => N + 1 + i)
+
+/-- Ordered floor crossings from bottom departure to downward arrival.
+    The two `[N]` entries are the upward pass and the final service arrival. -/
+def downBottomCrossings (N M : Nat) : List Nat :=
+  downAscentBelow N ++ [N] ++ downAscentAbove N M ++
+    downDescentAbove N M ++ [N]
+
+/-- Ordered stops contributing dwell before final boarding. -/
+def downBottomStops (N M : Nat) : List Nat :=
+  downAscentBelow N ++ downAscentAbove N M ++ downDescentAbove N M
+
+/-- After just missing a downward departure, first descend through
+    `N-1, ..., 0`, then follow the bottom-start route. -/
+def downGlobalCrossings (N M : Nat) : List Nat :=
+  (List.range N).reverse ++ downBottomCrossings N M
+
+def downGlobalStops (N M : Nat) : List Nat :=
+  (List.range N).reverse ++ downBottomStops N M
+
+def bottomDownBound (N M t d : Nat) : Nat :=
+  (N + 2 * M) * t + (N + 2 * M - 2) * d
+
+def globalDownBound (N M t d : Nat) : Nat :=
+  2 * (N + M) * t + (2 * (N + M) - 2) * d
+
+/-- Every listed dwell stop is inside the building and skips the observer. -/
+theorem down_bottom_stop_spec (N M floor : Nat)
+    (mem : floor ∈ downBottomStops N M) : floor ≠ N ∧ floor ≤ N + M := by
+  simp only [downBottomStops, downAscentBelow, downAscentAbove,
+    downDescentAbove, List.mem_append, List.mem_map, List.mem_reverse,
+    List.mem_range] at mem
+  rcases mem with (h | h) | h <;>
+    rcases h with ⟨i, hi, heq⟩ <;>
+    constructor <;> omega
+
+/-- The stop list is exactly the crossing list with the two observer
+    entries filtered out, preserving order and all other multiplicities. -/
+theorem down_bottom_stops_filter (N M : Nat) :
+    (downBottomCrossings N M).filter (fun floor => floor != N) =
+      downBottomStops N M := by
+  have keepBelow : (downAscentBelow N).filter (fun floor => floor != N) =
+      downAscentBelow N := by
+    apply List.filter_eq_self.mpr
+    intro floor hf
+    have hne := (down_bottom_stop_spec N M floor
+      (by simp [downBottomStops, hf])).1
+    simpa using hne
+  have keepAbove : (downAscentAbove N M).filter (fun floor => floor != N) =
+      downAscentAbove N M := by
+    apply List.filter_eq_self.mpr
+    intro floor hf
+    have hne := (down_bottom_stop_spec N M floor
+      (by simp [downBottomStops, hf])).1
+    simpa using hne
+  have keepDescent : (downDescentAbove N M).filter (fun floor => floor != N) =
+      downDescentAbove N M := by
+    apply List.filter_eq_self.mpr
+    intro floor hf
+    have hne := (down_bottom_stop_spec N M floor
+      (by simp [downBottomStops, hf])).1
+    simpa using hne
+  simp only [downBottomCrossings, List.filter_append]
+  simp [keepBelow, keepAbove, keepDescent, downBottomStops]
+
+theorem down_global_stops_filter (N M : Nat) :
+    (downGlobalCrossings N M).filter (fun floor => floor != N) =
+      downGlobalStops N M := by
+  have keep : ((List.range N).reverse).filter (fun floor => floor != N) =
+      (List.range N).reverse := by
+    apply List.filter_eq_self.mpr
+    intro floor hf
+    have hlt : floor < N := by simpa using hf
+    have hne : floor ≠ N := by omega
+    simpa using hne
+  simp [downGlobalCrossings, downGlobalStops, List.filter_append, keep,
+    down_bottom_stops_filter]
+
+/-- Explicit list lengths certify the required edge and stop counts. -/
+theorem down_bottom_counts (N M : Nat) (hN : 0 < N) (hM : 0 < M) :
+    (downBottomCrossings N M).length = N + 2 * M ∧
+      (downBottomStops N M).length = N + 2 * M - 2 := by
+  simp only [downBottomCrossings, downBottomStops, downAscentBelow,
+    downAscentAbove, downDescentAbove, List.length_append, List.length_map,
+    List.length_range, List.length_reverse, List.length_cons, List.length_nil]
+  constructor <;> omega
+
+theorem down_global_counts (N M : Nat) (hN : 0 < N) (hM : 0 < M) :
+    (downGlobalCrossings N M).length = 2 * (N + M) ∧
+      (downGlobalStops N M).length = 2 * (N + M) - 2 := by
+  have hc := down_bottom_counts N M hN hM
+  simp only [downGlobalCrossings, downGlobalStops, List.length_append,
+    List.length_reverse, List.length_range]
+  constructor <;> omega
+
+/-- Any admissible dwell list is bounded by the counted worst-case total. -/
+theorem down_bottom_wait_bound (N M t d : Nat) (dwells : List Nat)
+    (hN : 0 < N) (hM : 0 < M)
+    (count : dwells.length = (downBottomStops N M).length)
+    (bounded : ∀ x ∈ dwells, x ≤ d) :
+    (downBottomCrossings N M).length * t + dwells.sum ≤
+      bottomDownBound N M t d := by
+  have hc := down_bottom_counts N M hN hM
+  have hd := bounded_route_sum dwells d bounded
+  rw [count, hc.2] at hd
+  rw [hc.1]
+  exact Nat.add_le_add_left hd _
+
+theorem down_global_wait_bound (N M t d : Nat) (dwells : List Nat)
+    (hN : 0 < N) (hM : 0 < M)
+    (count : dwells.length = (downGlobalStops N M).length)
+    (bounded : ∀ x ∈ dwells, x ≤ d) :
+    (downGlobalCrossings N M).length * t + dwells.sum ≤
+      globalDownBound N M t d := by
+  have hc := down_global_counts N M hN hM
+  have hd := bounded_route_sum dwells d bounded
+  rw [count, hc.2] at hd
+  rw [hc.1]
+  exact Nat.add_le_add_left hd _
+
+/-- A call arriving after some elapsed part of the no-boarding interval
+    has no greater residual than the complete missed-departure route. -/
+theorem down_global_phase_wait_bound (N M t d age : Nat) (dwells : List Nat)
+    (hN : 0 < N) (hM : 0 < M)
+    (count : dwells.length = (downGlobalStops N M).length)
+    (bounded : ∀ x ∈ dwells, x ≤ d) :
+    residual ((downGlobalCrossings N M).length * t + dwells.sum) age ≤
+      globalDownBound N M t d := by
+  exact Nat.le_trans (residual_le_duration _ _)
+    (down_global_wait_bound N M t d dwells hN hM count bounded)
+
+/-- Taking every counted dwell at its maximum attains the bottom bound. -/
+theorem down_bottom_wait_sharp (N M t d : Nat) (hN : 0 < N) (hM : 0 < M) :
+    (downBottomCrossings N M).length * t +
+      (List.replicate (downBottomStops N M).length d).sum =
+        bottomDownBound N M t d := by
+  have hc := down_bottom_counts N M hN hM
+  simp only [List.sum_replicate_nat, hc.1, hc.2, bottomDownBound]
+
+theorem down_global_wait_sharp (N M t d : Nat) (hN : 0 < N) (hM : 0 < M) :
+    (downGlobalCrossings N M).length * t +
+      (List.replicate (downGlobalStops N M).length d).sum =
+        globalDownBound N M t d := by
+  have hc := down_global_counts N M hN hM
+  simp only [List.sum_replicate_nat, hc.1, hc.2, globalDownBound]
+
+/-- An initial remaining bottom dwell adds its actual duration `r`. -/
+theorem down_bottom_remaining_dwell (N M t d r : Nat) (dwells : List Nat)
+    (hN : 0 < N) (hM : 0 < M)
+    (count : dwells.length = (downBottomStops N M).length)
+    (bounded : ∀ x ∈ dwells, x ≤ d) (hr : r ≤ d) :
+    r + ((downBottomCrossings N M).length * t + dwells.sum) ≤
+      bottomDownBound N M t d + r ∧
+    r + ((downBottomCrossings N M).length * t + dwells.sum) ≤
+      bottomDownBound N M t d + d := by
+  have hw := down_bottom_wait_bound N M t d dwells hN hM count bounded
+  constructor <;> omega
+
+/-- The missed-downward-departure route prepends exactly `N` travel and
+    `N` dwell terms to the bottom-departure route. -/
+theorem down_global_eq_bottom_plus (N M t d : Nat) (hN : 0 < N) (hM : 0 < M) :
+    globalDownBound N M t d = bottomDownBound N M t d + N * (t + d) := by
+  have he : 2 * (N + M) = (N + 2 * M) + N := by omega
+  have hs : 2 * (N + M) - 2 = (N + 2 * M - 2) + N := by omega
+  have het : 2 * (N + M) * t = (N + 2 * M) * t + N * t := by
+    rw [he, Nat.add_mul]
+  have hsd : (2 * (N + M) - 2) * d = (N + 2 * M - 2) * d + N * d := by
+    rw [hs, Nat.add_mul]
+  unfold globalDownBound bottomDownBound
+  rw [het, hsd, Nat.mul_add]
+  omega
+
+theorem down_global_minus_bottom_departure (N M t d : Nat)
+    (hN : 0 < N) (hM : 0 < M) :
+    globalDownBound N M t d - bottomDownBound N M t d = N * (t + d) := by
+  rw [down_global_eq_bottom_plus N M t d hN hM]
+  omega
+
+theorem down_global_minus_bottom_open (N M t d : Nat)
+    (hN : 0 < N) (hM : 0 < M) :
+    globalDownBound N M t d - (bottomDownBound N M t d + d) =
+      N * t + (N - 1) * d := by
+  have hn : N - 1 + 1 = N := by omega
+  have hnd : (N - 1) * d + d = N * d := by
+    calc
+      (N - 1) * d + d = (N - 1 + 1) * d := by simp [Nat.add_mul]
+      _ = N * d := by rw [hn]
+  rw [down_global_eq_bottom_plus N M t d hN hM, Nat.mul_add]
+  omega
+
+/-- Relative to the stop-every-floor door-window bound, skipping the
+    observer on the upward pass saves exactly one additional dwell. -/
+theorem down_skipped_pass_saves_one_dwell (N M t d : Nat)
+    (hN : 0 < N) (hM : 0 < M) :
+    globalDownBound N M t d + d = cycle N M (t + d) - d := by
+  have hl : 2 * (N + M) - 2 + 2 = 2 * (N + M) := by omega
+  have hd : (2 * (N + M) - 2) * d + 2 * d = 2 * (N + M) * d := by
+    calc
+      (2 * (N + M) - 2) * d + 2 * d =
+          (2 * (N + M) - 2 + 2) * d := by rw [Nat.add_mul]
+      _ = 2 * (N + M) * d := by rw [hl]
+  rw [cycle_formula]
+  unfold globalDownBound
+  rw [Nat.mul_add (2 * (N + M)) t d]
+  omega
+
+theorem example_downward_pass_route :
+    downBottomCrossings 2 3 = [1, 2, 3, 4, 5, 4, 3, 2] ∧
+      downBottomStops 2 3 = [1, 3, 4, 5, 4, 3] ∧
+      bottomDownBound 2 3 3 5 = 54 ∧ globalDownBound 2 3 3 5 = 70 := by
+  decide
+
+theorem example_downward_smallest_interior :
+    downBottomCrossings 1 1 = [1, 2, 1] ∧
+      downBottomStops 1 1 = [2] ∧
+      bottomDownBound 1 1 3 5 = 14 ∧ globalDownBound 1 1 3 5 = 22 := by
+  decide
+
 end Elevator

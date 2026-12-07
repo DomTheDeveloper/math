@@ -7,6 +7,7 @@ Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
 Exit status: 0
 
 $ lake build
+✔ [2/3] Built Elevator
 Build completed successfully.
 Exit status: 0
 
@@ -52,15 +53,32 @@ $ lake env lean Audit.lean
 'Elevator.example_center' does not depend on any axioms
 'Elevator.example_queue' does not depend on any axioms
 'Elevator.example_door_windows' does not depend on any axioms
+'Elevator.down_bottom_stop_spec' depends on axioms: [propext, Quot.sound]
+'Elevator.down_bottom_stops_filter' depends on axioms: [propext, Quot.sound]
+'Elevator.down_global_stops_filter' depends on axioms: [propext, Quot.sound]
+'Elevator.down_bottom_counts' depends on axioms: [propext, Quot.sound]
+'Elevator.down_global_counts' depends on axioms: [propext, Quot.sound]
+'Elevator.down_bottom_wait_bound' depends on axioms: [propext, Quot.sound]
+'Elevator.down_global_wait_bound' depends on axioms: [propext, Quot.sound]
+'Elevator.down_global_phase_wait_bound' depends on axioms: [propext, Quot.sound]
+'Elevator.down_bottom_wait_sharp' depends on axioms: [propext, Quot.sound]
+'Elevator.down_global_wait_sharp' depends on axioms: [propext, Quot.sound]
+'Elevator.down_bottom_remaining_dwell' depends on axioms: [propext, Quot.sound]
+'Elevator.down_global_eq_bottom_plus' depends on axioms: [propext, Quot.sound]
+'Elevator.down_global_minus_bottom_departure' depends on axioms: [propext, Quot.sound]
+'Elevator.down_global_minus_bottom_open' depends on axioms: [propext, Quot.sound]
+'Elevator.down_skipped_pass_saves_one_dwell' depends on axioms: [propext, Quot.sound]
+'Elevator.example_downward_pass_route' does not depend on any axioms
+'Elevator.example_downward_smallest_interior' does not depend on any axioms
 Exit status: 0
 
-Theorem declarations: 41
+Theorem declarations: 58
 
 Forbidden proof placeholders/custom-axiom declarations: none
 
-SHA-256 Elevator.lean: 2d08b9457eb44db2969f1cf2e8474de27046966c4a413cb22a1dcc88261b54da
+SHA-256 Elevator.lean: 8179d48821e6bb0672e3f1aab1017f0f9257ef9130ff07ec28a5e07582c35a46
 
-SHA-256 Audit.lean: 4204779d30d33ce4fbbafb5f23765f81ae932d9414138b26d6b10e4ef787d36d
+SHA-256 Audit.lean: 2976a96fc93ff3ddd271dab6e8ee5bb4949d95755f3d8732726d72889dd00eb8
 
 SHA-256 lean-toolchain: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
 
