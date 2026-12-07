@@ -1,0 +1,203 @@
+{
+  "boarding_boundary_convention": "Doors open on [event,event+dwell); an instantaneous event is immediately serviceable at its exact time.",
+  "byline": "Dom the Developer",
+  "counts": {
+    "assertions": 1290509,
+    "directional_schedules": 16800,
+    "eligible_schedules": 25600,
+    "endpoint_models": 800,
+    "equal_spacing_cases": 12,
+    "fifo_cases": 4040,
+    "infeasible_endpoint_directions": 800,
+    "interior_models": 8000,
+    "rational_phase_samples": 280916,
+    "route_models": 8800,
+    "tail_probability_checks": 220000
+  },
+  "fifo": {
+    "A_range": [
+      0,
+      100
+    ],
+    "assumptions": "FIFO; at least c members of this floor's queue board at each eligible event; no overtaking.",
+    "c_range": [
+      1,
+      10
+    ],
+    "cycle_seconds": 80,
+    "example": {
+      "minimum_queue_service_per_visit": 4,
+      "passengers_ahead": 10,
+      "sharp_supremal_wait_seconds": 240,
+      "visits_required": 3
+    }
+  },
+  "method": "Integer-floor route enumeration; Fraction-based event, window, distribution and FIFO checks; Decimal clock illustrations.",
+  "multiple_cars": {
+    "M": 2,
+    "N": 2,
+    "any_direction_event_supremum_seconds": "32",
+    "conclusion": "A half-cycle shift halves directional waiting but does not improve any-direction waiting at the middle floor.",
+    "cycle_seconds": 64,
+    "directional_event_supremum_seconds": "32",
+    "second_car_phase_shift_seconds": "32",
+    "single_car_any_opening_phases_seconds": [
+      "16",
+      "48"
+    ],
+    "step_seconds": 8,
+    "two_car_any_opening_phases_seconds": [
+      "16",
+      "48"
+    ]
+  },
+  "perceived_time": {
+    "examples": [
+      {
+        "clock_seconds": 30,
+        "perceived_seconds": {
+          "decimal": 39.0,
+          "exact": "39"
+        }
+      },
+      {
+        "clock_seconds": 43,
+        "perceived_seconds": {
+          "decimal": 61.49,
+          "exact": "6149/100"
+        }
+      },
+      {
+        "clock_seconds": 60,
+        "perceived_seconds": {
+          "decimal": 96.0,
+          "exact": "96"
+        }
+      },
+      {
+        "clock_seconds": 75,
+        "perceived_seconds": {
+          "decimal": 131.25,
+          "exact": "525/4"
+        }
+      },
+      {
+        "clock_seconds": 80,
+        "perceived_seconds": {
+          "decimal": 144.0,
+          "exact": "144"
+        }
+      }
+    ],
+    "kappa_per_second": "1/50",
+    "model": "alpha(t)=1+kappa*t; perceived_duration(W)=W+kappa*W^2/2",
+    "scope": "A stipulated perception model, not a measured psychological law or a relativistic effect."
+  },
+  "ranges": {
+    "M": [
+      0,
+      20
+    ],
+    "N": [
+      0,
+      20
+    ],
+    "dwell_seconds": [
+      0,
+      4
+    ],
+    "excluded": "N=M=0",
+    "travel_seconds": [
+      1,
+      4
+    ]
+  },
+  "relativity": {
+    "assumed_g_m_per_s_squared": "9.80665",
+    "c_m_per_s": "299792458",
+    "closed_triangular_path": {
+      "assumptions": "Ideal constant-speed up/down path with instantaneous reversal, no dwells, weak uniform gravity and first-order clock correction relative to a stationary clock at z=0.",
+      "average_height_m": "15",
+      "duration_seconds": "30",
+      "gravity_femtoseconds_first_order": "49.10116352489",
+      "gravity_seconds_first_order": "4.910116352489E-14",
+      "maximum_height_m": "30",
+      "motion_femtoseconds_first_order": "-0.66759003363",
+      "motion_seconds_first_order": "-6.675900336322E-16",
+      "net_femtoseconds_first_order": "48.43357349126",
+      "net_seconds_first_order": "4.843357349126E-14",
+      "speed_m_per_s": "2"
+    },
+    "combined_constant_height_speed_seconds_first_order": "1.950694740323E-13",
+    "duration_seconds": "60",
+    "gravitational_stationary_difference_picoseconds_first_order": "0.196404654100",
+    "gravitational_stationary_high_clock_minus_low_seconds_first_order": "1.964046540996E-13",
+    "illustrative_height_difference_m": "30",
+    "illustrative_speed_m_per_s": "2",
+    "scope": "Illustrative clock comparisons, not empirical elevator measurements. The gravitational and combined expressions use a weak-field first-order model; a real trajectory requires time integration.",
+    "special_relativistic_difference_femtoseconds": "-1.335180067264",
+    "special_relativistic_first_order_seconds": "-1.335180067264E-15",
+    "special_relativistic_moving_clock_minus_reference_seconds": "-1.335180067264E-15"
+  },
+  "scope": "Finite reproducibility checks. General guarantees require the stated mathematical assumptions and proofs.",
+  "status": "passed",
+  "title": "Time Series of Elevators: independent exact verification",
+  "worked_example": {
+    "M": 3,
+    "N": 2,
+    "cyclic_gaps_seconds": [
+      "48",
+      "32"
+    ],
+    "dwell_seconds": 5,
+    "event_any_mean_seconds": {
+      "decimal": 20.8,
+      "exact": "104/5"
+    },
+    "event_any_supremum_seconds": {
+      "decimal": 48.0,
+      "exact": "48"
+    },
+    "event_directional_mean_seconds": {
+      "decimal": 40.0,
+      "exact": "40"
+    },
+    "event_directional_supremum_seconds": {
+      "decimal": 80.0,
+      "exact": "80"
+    },
+    "opening_phases_seconds": [
+      "16",
+      "64"
+    ],
+    "route_floors": [
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      2,
+      1,
+      0,
+      -1
+    ],
+    "travel_seconds": 3,
+    "window_any_maximum_seconds": {
+      "decimal": 43.0,
+      "exact": "43"
+    },
+    "window_any_mean_seconds": {
+      "decimal": 16.1125,
+      "exact": "1289/80"
+    },
+    "window_directional_maximum_seconds": {
+      "decimal": 75.0,
+      "exact": "75"
+    },
+    "window_directional_mean_seconds": {
+      "decimal": 35.15625,
+      "exact": "1125/32"
+    }
+  }
+}

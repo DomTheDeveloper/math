@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Time Series of Elevators: Waiting Bounds, Scheduling, and Time Dilation | Mathematics work</title>
+  <meta name="description" content="A 10-page mathematical account of elevator waiting: sharp sweep bounds, direction and capacity, residual-time series, worked examples, and physical and perceived time. Includes a checked discrete Lean core.">
+  <meta name="author" content="Dom the Developer">
+  <link rel="canonical" href="https://domthedeveloper.com/math/problems/elevators/">
+  <style>
+    * { box-sizing: border-box; }
+    :root { color-scheme: light; --ink: #20242b; --muted: #505966; --blue: #173f72; --wine: #73374b; --rule: #c8cbd0; --teal: #20736b; }
+    html { background: #fff; color: var(--ink); scroll-padding-top: 1rem; }
+    body { max-width: 55rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3.25rem) 2.25rem; font: 1.075rem/1.56 "STIX Two Text", Georgia, "Times New Roman", serif; }
+    a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: .17em; }
+    a:visited { color: #62456e; }
+    a:hover { color: #832b42; }
+    a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+    h1, h2, h3 { font-weight: 600; text-wrap: balance; line-height: 1.18; }
+    h1 { margin: 1.35rem 0 .65rem; font-size: clamp(2rem, 4.6vw, 3.1rem); letter-spacing: -.035em; }
+    h2 { color: var(--wine); font-size: clamp(1.45rem, 2.5vw, 1.8rem); margin: 1.85rem 0 .65rem; }
+    h3 { font-size: 1.18rem; margin: 1.2rem 0 .4rem; }
+    p { margin: .55rem 0 .85rem; }
+    .byline { font-size: 1.15rem; font-style: italic; color: #3d424c; }
+    .kind, .crumb, .files, footer, .section-nav { font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif; font-size: .9rem; }
+    .kind { color: var(--muted); }
+    .crumb, .files, .footlinks, .section-nav { display: flex; flex-wrap: wrap; gap: .45rem 1.2rem; }
+    .crumb { border-bottom: 1px solid var(--rule); padding: 1.7rem 0 .85rem; }
+    .files { margin: 1.1rem 0; padding: .85rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .section-nav { margin-top: 1rem; }
+    .abstract { font-size: 1.16rem; }
+    .result { background: #f5f7fa; border-left: 3px solid var(--blue); padding: .6rem 1.1rem; margin: 1.1rem 0; }
+    .equation { font-size: 1.14rem; line-height: 1.75; margin: .55rem 0; overflow-x: auto; padding-bottom: .2rem; }
+    .equation sub { font-size: .7em; }
+    .small { font-size: .95rem; color: var(--muted); }
+    figure { margin: 1.3rem 0; }
+    figure svg { display: block; width: 100%; max-width: 39rem; height: auto; margin: auto; }
+    figcaption { font-size: .95rem; line-height: 1.45; color: var(--muted); margin-top: .5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 1rem; font-variant-numeric: tabular-nums; }
+    caption { text-align: left; margin-bottom: .5rem; color: var(--muted); font-size: .95rem; }
+    th, td { border-bottom: 1px solid #dce0e3; padding: .5rem .55rem; text-align: left; vertical-align: top; }
+    thead th { border-bottom: 1px solid #8b9199; }
+    tbody th { font-weight: 400; }
+    ul, ol { padding-left: 1.35rem; }
+    li { margin: .45rem 0; }
+    .references li { margin-bottom: .9rem; font-size: .96rem; }
+    code { font-size: .88em; overflow-wrap: anywhere; }
+    footer { border-top: 1px solid var(--rule); margin-top: 2rem; padding-top: .85rem; }
+    .skip { position: absolute; top: -10rem; }
+    .skip:focus { top: .5rem; left: .5rem; background: white; padding: .4rem; z-index: 1; }
+    @media (max-width: 35rem) { th, td { padding: .4rem .2rem; } .result { padding: .45rem .7rem; } .equation { font-size: 1.04rem; } }
+    @media print { body { max-width: none; padding: 0; color: #111; font-size: 11pt; } .crumb, .section-nav, .skip, footer { display: none; } h1, h2, h3 { break-after: avoid; } figure, tr, .result { break-inside: avoid; } a, a:visited { color: inherit; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="../../">Mathematics work</a><span aria-hidden="true">/</span><span>Elevators</span>
+  </nav>
+  <main id="main">
+    <header>
+      <h1>Time Series of Elevators: Waiting Bounds, Scheduling, and Time Dilation</h1>
+      <p class="byline">by <a href="https://domthedeveloper.com/">Dom the Developer</a></p>
+      <p class="kind">10-page mathematical paper · December 6, 2026 · Discrete Lean proofs</p>
+      <p class="abstract">You are standing on a floor with <i>N</i> floors below and <i>M</i> above. How long can the elevator keep you waiting? The answer depends on what counts as service: seeing the car, catching it in your direction, or finding room to board.</p>
+      <p>This educational paper develops a precise model, proves its waiting bounds, and explains the resulting time series with arrow diagrams and basic examples. It connects elementary scheduling to residual waiting, then separates physical clock effects from an illustrative model of perceived time.</p>
+      <nav class="files" aria-label="Publication files">
+        <a href="paper.pdf">Read the PDF</a>
+        <a href="paper.tex">LaTeX source</a>
+        <a href="https://github.com/DomTheDeveloper/math/tree/main/problems/elevators/lean">Lean proofs</a>
+        <a href="README.md">Build and proof guide</a>
+        <a href="code/verify.py">Verification script</a>
+        <a href="verification.json">Verification record</a>
+      </nav>
+      <nav class="section-nav" aria-label="On this page">
+        <a href="#model">The model</a><a href="#bounds">Waiting bounds</a><a href="#example">Example</a><a href="#clocks">Three kinds of time</a><a href="#proofs">Proof scope</a>
+      </nav>
+    </header>
+
+    <section id="model">
+      <h2>A sweep through the building</h2>
+      <p>Number the floors −<i>N</i>, …, 0, …, <i>M</i>, with the observer on floor 0. There are <i>L</i> = <i>N</i> + <i>M</i> floor intervals and <i>L</i> + 1 floors; assume <i>L</i> ≥ 1. A single car repeatedly travels from the bottom to the top and back, stopping at every visited floor. The car reverses only at the endpoints.</p>
+      <p>Let <i>τ</i> &gt; 0 be the travel time between adjacent floors and <i>δ</i> ≥ 0 the dwell time at each visited floor. A service event marks the opening of a stop. Consecutive events are separated by <i>h</i> = <i>τ</i> + <i>δ</i>, and a full cycle takes <i>C</i> = 2<i>Lh</i>. Each endpoint has one stop per cycle; each interior floor has two, one in each departure direction.</p>
+      <figure>
+        <svg viewBox="0 0 600 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="lift-title lift-description">
+          <title id="lift-title">An elevator sweeps between floors minus two and plus three</title>
+          <desc id="lift-description">Six floors appear horizontally. A blue upward arrow and a teal downward arrow show the two passes of one car, not two different cars. Floor zero is highlighted in wine, with three floors above and two below.</desc>
+          <defs>
+            <marker id="up-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#173f72"/></marker>
+            <marker id="down-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#20736b"/></marker>
+          </defs>
+          <rect x="112" y="163" width="414" height="34" rx="3" fill="#f4eaf0"/>
+          <g stroke="#c8cbd0" stroke-width="1.2">
+            <path d="M 120 45 H 415 M 120 90 H 415 M 120 135 H 415 M 120 225 H 415 M 120 270 H 415"/>
+          </g>
+          <path d="M 120 180 H 415" stroke="#73374b" stroke-width="2"/>
+          <g fill="#20242b" font-family="Georgia, serif" font-size="19" text-anchor="end">
+            <text x="100" y="51">+3</text><text x="100" y="96">+2</text><text x="100" y="141">+1</text><text x="100" y="186" fill="#73374b" font-weight="bold">0</text><text x="100" y="231">−1</text><text x="100" y="276">−2</text>
+          </g>
+          <path d="M 215 268 V 48" fill="none" stroke="#173f72" stroke-width="4" marker-end="url(#up-arrow)"/>
+          <path d="M 315 47 V 267" fill="none" stroke="#20736b" stroke-width="4" marker-end="url(#down-arrow)"/>
+          <path d="M 221 35 Q 265 9 309 35" fill="none" stroke="#7c8590" stroke-width="1.5"/>
+          <path d="M 309 282 Q 265 307 221 282" fill="none" stroke="#7c8590" stroke-width="1.5"/>
+          <g font-family="Arial, sans-serif" font-size="16">
+            <text x="195" y="158" fill="#173f72" text-anchor="end">up</text>
+            <text x="335" y="210" fill="#20736b">down</text>
+            <text x="432" y="186" fill="#73374b" font-weight="bold">you</text>
+            <text x="432" y="94" fill="#505966">M = 3</text>
+            <text x="432" y="249" fill="#505966">N = 2</text>
+            <text x="300" y="335" fill="#505966" text-anchor="middle">One car · two passes · one repeating cycle</text>
+          </g>
+        </svg>
+        <figcaption>At floor 0, consecutive service gaps alternate between the upper excursion, lasting 2<i>Mh</i>, and the lower excursion, lasting 2<i>Nh</i>. A particular departure direction returns once per full cycle.</figcaption>
+      </figure>
+      <p><strong>Floors alone do not impose a finite waiting limit.</strong> A controller may postpone a call, a stop may be held indefinitely, or every arriving car may be full. The finite results below require the stated sweep, bounded timing, and a usable service opportunity. SCAN has a long history in scheduling; this paper gives an elementary elevator interpretation rather than claiming a new scheduling field.<sup><a href="#ref-scan">[1]</a></sup></p>
+    </section>
+
+    <section id="bounds">
+      <h2>Sharp bounds, with the service rule stated</h2>
+      <p>First idealize boarding as available only at the instantaneous service event. An arrival immediately after a missed event can wait arbitrarily close to the following gap. Thus the continuous-time worst case is a <em>supremum</em>; its attainment depends on the convention at the exact event time.</p>
+      <div class="result">
+        <p class="equation"><i>W</i><sub>event, any</sub><sup>sup</sup> = 2 max(<i>N</i>, <i>M</i>) <i>h</i></p>
+        <p class="equation"><i>W</i><sub>event, direction</sub><sup>sup</sup> = 2(<i>N</i> + <i>M</i>) <i>h</i> = <i>C</i></p>
+        <p>“Any” accepts the next stop in either direction. “Direction” requires one specified feasible departure direction. Space must be available when the passenger is eligible.</p>
+      </div>
+      <p>For an arrival uniformly distributed over the cycle, the mean event wait in either direction is</p>
+      <p class="equation">E[<i>W</i><sub>event, any</sub>] = <i>h</i> (<i>N</i><sup>2</sup> + <i>M</i><sup>2</sup>) / (<i>N</i> + <i>M</i>).</p>
+      <p>This follows by adding the triangular areas under the residual-wait graph and dividing by the cycle length. For a specified direction, the mean is <i>C</i>/2. The corresponding general formula for periodic gaps <i>g</i><sub>1</sub>, …, <i>g</i><sub>r</sub> is Σ<i>g</i><sub>i</sub><sup>2</sup> / (2Σ<i>g</i><sub>i</sub>), consistent with the residual-life viewpoint in renewal theory.<sup><a href="#ref-renewal">[3]</a></sup></p>
+
+      <h3>Doors remain open: a boarding window</h3>
+      <p>In the physical window variant, doors remain available for the whole dwell interval of length <i>δ</i>, with immediate boarding and enough space. A passenger arriving during that window waits zero. At an interior floor (<i>N</i>, <i>M</i> &gt; 0), the largest waits become</p>
+      <p class="equation"><i>W</i><sub>window, any</sub><sup>sup</sup> = max(2<i>Nh</i> − <i>δ</i>, 2<i>Mh</i> − <i>δ</i>),</p>
+      <p class="equation"><i>W</i><sub>window, direction</sub><sup>sup</sup> = <i>C</i> − <i>δ</i>.</p>
+      <p>At either endpoint there is one boarding window per cycle and only one feasible departure direction, so both quantities equal <i>C</i> − <i>δ</i>. The subtraction is essential: missing the start of a stop is different from missing its closing doors. We take boarding windows as [opening, closing), so a positive-duration window attains its maximum wait exactly at closure; zero-duration stops remain instantaneous service events.</p>
+
+      <h3>Queues and multiple cars</h3>
+      <p>If <i>A</i> passengers are ahead, boarding follows queue order, and at least <i>c</i> &gt; 0 passengers from this queue board at every eligible visit, at most ⌊<i>A</i>/<i>c</i>⌋ + 1 eligible visits are needed. A cycle upper bound then gives a waiting upper bound of (⌊<i>A</i>/<i>c</i>⌋ + 1)<i>C</i>. Nominal car capacity alone does not guarantee those available places.</p>
+      <p>Multiple cars help through their actual service times. If <i>K</i> eligible opportunities are evenly spaced over a common cycle, the largest event gap is <i>C</i>/<i>K</i>. Merely adding cars does not ensure this spacing. More detailed traffic models account for the stops, travel profiles, and passenger patterns that affect a round trip.<sup><a href="#ref-traffic">[2]</a></sup></p>
+    </section>
+
+    <section id="example">
+      <h2>Six floors, one concrete example</h2>
+      <p>Take <i>N</i> = 2, <i>M</i> = 3, <i>τ</i> = 3 seconds, and <i>δ</i> = 5 seconds. Then <i>h</i> = 8 seconds and <i>C</i> = 80 seconds. These are illustrative inputs, not measured elevator specifications.</p>
+      <table>
+        <caption>Waiting at floor 0 with space available</caption>
+        <thead><tr><th scope="col">Service condition</th><th scope="col">Event model</th><th scope="col">Open-door window</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Next usable stop, either direction</th><td>48 s supremum</td><td>43 s maximum</td></tr>
+          <tr><th scope="row">Next stop in a fixed direction</th><td>80 s supremum</td><td>75 s maximum</td></tr>
+        </tbody>
+      </table>
+      <p>The two event gaps are 48 and 32 seconds. A uniformly phased arrival therefore has mean event wait (48<sup>2</sup> + 32<sup>2</sup>)/(2 × 80) = <strong>20.8 seconds</strong> when either direction is accepted. This is a mean, not a worst-case guarantee.</p>
+    </section>
+
+    <section id="clocks">
+      <h2>Three kinds of time</h2>
+      <p><strong>Operational time</strong> is the elapsed time on the floor clock. Travel, doors, dispatching, and queues determine it. The paper’s waiting bounds concern this quantity.</p>
+      <p><strong>Physical proper time</strong> compares the car’s onboard clock with the stationary floor clock. For a local weak gravitational field and speeds small compared with the speed of light, the leading model is</p>
+      <p class="equation">d<i>τ</i><sub>car</sub>/d<i>t</i> ≈ 1 + <i>gz</i>(<i>t</i>)/<i>c</i><sup>2</sup> − <i>v</i>(<i>t</i>)<sup>2</sup>/(2<i>c</i><sup>2</sup>).</p>
+      <p>Here <i>z</i> is height relative to the waiting floor and <i>c</i> denotes the speed of light, unrelated to the queue capacity used above. Height and motion contribute with opposite signs. Chou and colleagues measured both effects with optical clocks.<sup><a href="#ref-clocks">[4]</a></sup> A stationary clock 30 metres higher gains about 0.196 picoseconds over 60 seconds in this approximation; motion at 2 metres per second contributes about −1.34 femtoseconds over 60 seconds. These computed clock effects do not explain a long operational wait.</p>
+      <p><strong>Perceived time</strong> can be explored with a deliberately illustrative model such as <i>P</i>(<i>T</i>) = <i>T</i> + <i>κT</i><sup>2</sup>/2, with <i>κ</i> ≥ 0 measured in inverse seconds. It expresses a possible increasing weight on time spent waiting. It is a toy definition, not an established psychological law or a fitted result.</p>
+    </section>
+
+    <section id="proofs">
+      <h2>What the formal proof establishes</h2>
+      <p>The Lean development compiles 41 theorems with Lean 4.19.0 and checks the discrete core using natural-number time ticks: the triangular floor sequence, exact observer-event phases, route counts, cycle arithmetic, and the stated bounds within the encoded model. The accompanying verification script checks numerical examples and the publication’s reproducibility record.</p>
+      <p>The calculus of continuous residual-time averages, physical relativity, and the perceived-time illustration are explained in the paper; they are not claimed as formalized Lean results. Read the <a href="README.md">build and proof guide</a> for the theorem inventory and exact scope.</p>
+    </section>
+
+    <section aria-labelledby="references-heading">
+      <h2 id="references-heading">References</h2>
+      <ol class="references">
+        <li id="ref-scan">E. G. Coffman, Jr., and M. Hofri. “On the Expected Performance of Scanning Disks.” <cite>SIAM Journal on Computing</cite> 11(1), 60–70 (1982). <a href="https://doi.org/10.1137/0211005">doi:10.1137/0211005</a>.</li>
+        <li id="ref-traffic">L. Al-Sharif, H. M. Aldahiyat, and L. M. Alkurdi. “The use of Monte Carlo simulation in evaluating the elevator round trip time under up-peak traffic conditions and conventional group control.” <cite>Building Services Engineering Research &amp; Technology</cite> 33(3), 319–338 (2012). <a href="https://doi.org/10.1177/0143624411414837">doi:10.1177/0143624411414837</a>.</li>
+        <li id="ref-renewal">R. G. Gallager. <cite>Discrete Stochastic Processes</cite>, MIT 6.262 course notes, Spring 2011, chapter 4, §4.4. <a href="https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/pages/course-notes/">MIT OpenCourseWare</a>.</li>
+        <li id="ref-clocks">C. W. Chou, D. B. Hume, T. Rosenband, and D. J. Wineland. “Optical Clocks and Relativity.” <cite>Science</cite> 329(5999), 1630–1633 (2010). <a href="https://doi.org/10.1126/science.1192720">doi:10.1126/science.1192720</a>; <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?lang=en&amp;pub_id=905055">NIST paper</a>.</li>
+      </ol>
+    </section>
+  </main>
+  <footer><div class="footlinks"><a href="../../">Mathematics work</a><a href="https://github.com/DomTheDeveloper/math/tree/main/problems/elevators">GitHub source</a><a href="https://domthedeveloper.com/">Dom the Developer</a></div></footer>
+</body>
+</html>

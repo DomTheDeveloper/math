@@ -1,0 +1,67 @@
+Elevator proof verification
+Author: Dom the Developer
+Compiler pin: leanprover/lean4:v4.19.0
+
+$ lean --version
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Exit status: 0
+
+$ lake build
+Build completed successfully.
+Exit status: 0
+
+$ lake env lean Audit.lean
+'Elevator.height_le_span' depends on axioms: [propext, Quot.sound]
+'Elevator.height_level_iff' depends on axioms: [propext, Quot.sound]
+'Elevator.observer_opening_phases' depends on axioms: [propext, Quot.sound]
+'Elevator.observer_opening_heights' depends on axioms: [propext, Quot.sound]
+'Elevator.adjacent_height' depends on axioms: [propext, Quot.sound]
+'Elevator.endpoint_phase_coincidences' depends on axioms: [propext, Quot.sound]
+'Elevator.observer_phase_gaps' depends on axioms: [propext, Quot.sound]
+'Elevator.sum_append_nat' depends on axioms: [propext]
+'Elevator.bounded_route_sum' depends on axioms: [propext, Quot.sound]
+'Elevator.outAndBack_length' depends on axioms: [propext, Quot.sound]
+'Elevator.outAndBack_cost' depends on axioms: [propext, Quot.sound]
+'Elevator.bounded_round_trip' depends on axioms: [propext, Quot.sound]
+'Elevator.cycle_formula' depends on axioms: [propext, Quot.sound]
+'Elevator.roundTrip_mono' does not depend on any axioms
+'Elevator.longest_gap' depends on axioms: [propext, Quot.sound]
+'Elevator.lower_gap_le_worst' depends on axioms: [propext]
+'Elevator.upper_gap_le_worst' depends on axioms: [propext]
+'Elevator.residual_le_duration' does not depend on any axioms
+'Elevator.residual_plus_age' depends on axioms: [propext]
+'Elevator.door_window_correction' depends on axioms: [propext, Quot.sound]
+'Elevator.after_door_window_bound' depends on axioms: [propext, Quot.sound]
+'Elevator.after_door_window_sharp' does not depend on any axioms
+'Elevator.round_trip_after_door_bound' depends on axioms: [propext, Quot.sound]
+'Elevator.any_direction_wait_bound' depends on axioms: [propext]
+'Elevator.directional_wait_bound' depends on axioms: [propext, Quot.sound]
+'Elevator.any_direction_bound_sharp' depends on axioms: [propext, Quot.sound]
+'Elevator.directional_bound_sharp' depends on axioms: [propext, Quot.sound]
+'Elevator.bounded_cycle' depends on axioms: [propext, Quot.sound]
+'Elevator.placement_lower_bound' depends on axioms: [propext, Quot.sound]
+'Elevator.balanced_placement' depends on axioms: [propext]
+'Elevator.optimal_split' depends on axioms: [propext, Quot.sound]
+'Elevator.split_is_minimax' depends on axioms: [propext, Quot.sound]
+'Elevator.batches_cover_caller' depends on axioms: [propext, Quot.sound]
+'Elevator.previous_batches_insufficient' depends on axioms: [propext]
+'Elevator.queue_elapsed_bound' depends on axioms: [propext, Quot.sound]
+'Elevator.no_uniform_bound_with_unbounded_hold' depends on axioms: [propext, Quot.sound]
+'Elevator.example_two_below_three_above' does not depend on any axioms
+'Elevator.example_near_bottom' does not depend on any axioms
+'Elevator.example_center' does not depend on any axioms
+'Elevator.example_queue' does not depend on any axioms
+'Elevator.example_door_windows' does not depend on any axioms
+Exit status: 0
+
+Theorem declarations: 41
+
+Forbidden proof placeholders/custom-axiom declarations: none
+
+SHA-256 Elevator.lean: 2d08b9457eb44db2969f1cf2e8474de27046966c4a413cb22a1dcc88261b54da
+
+SHA-256 Audit.lean: 4204779d30d33ce4fbbafb5f23765f81ae932d9414138b26d6b10e4ef787d36d
+
+SHA-256 lean-toolchain: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+
+SHA-256 lakefile.toml: cb7543f338a0eb6e575d6fb488c6b517f3c1a742199a56f32ce276315d512a79

@@ -96,6 +96,8 @@ by Dom the Developer
 
 ## Computation and mathematical models
 
+- [Time Series of Elevators: Waiting Bounds, Scheduling, and Time Dilation](https://domthedeveloper.com/math/problems/elevators/) · [PDF](problems/elevators/paper.pdf) · [LaTeX](problems/elevators/paper.tex) · [Lean](problems/elevators/lean/) — Ten pages on sharp sweep bounds, queues, time series and clocks, with a checked discrete proof core.
+
 - [What Fixed Residues Can Prove About the Beaver Olympiad](https://domthedeveloper.com/math/problems/beaver-residues/) · [PDF](problems/beaver-residues/paper.pdf)
 - [How Far Away Can the First Jam Be?](https://domthedeveloper.com/math/problems/beaver-jam/) · [PDF](problems/beaver-jam/paper.pdf)
 - [P versus BQP in 2026](https://domthedeveloper.com/math/problems/p-versus-bqp/) · [PDF](problems/p-versus-bqp/paper.pdf)
