@@ -25,6 +25,8 @@ by Dom the Developer
 
 ## Number theory
 
+- [Locating the Sawtooth: The Polynomial-Time Question](problems/rsa/papers/sawtooth-polytime/) · [IEEE-style PDF](problems/rsa/papers/sawtooth-polytime/paper.pdf) · [LaTeX](problems/rsa/papers/sawtooth-polytime/paper.tex) · [Complete proofs](problems/rsa/papers/sawtooth-polytime/research.zip) — Smaller sufficient penalties, complex projection, exact quotient-block area evaluation, spectral compression, and explicit remaining polynomial-time obligations.
+
 - [Factor Recovery: Modular Sequences, Exact Selectors, and the Cost of Evaluation](problems/rsa/papers/factor-recovery/) · [PDF](problems/rsa/papers/factor-recovery/paper.pdf) · [LaTeX](problems/rsa/papers/factor-recovery/paper.tex) · [Lean](problems/rsa/lean/projects/factor-recovery/) — Exact factorial and binomial selectors, promised-family guarantees, 66 Lean theorems, and a bounded Python implementation with reproducible 2048-bit controls. The 1,501,715-check identity audit is preserved; twelve additional Lean theorems certify the limits of the bounded probes, and the general efficient evaluator remains open.
 
 - [Collective evaluation: exact checks and RSA applicability](problems/rsa/experiments/collective-evaluation/) · [Preserved research record](problems/rsa/artifacts/research-record/) — 215,595 exact small-ring output comparisons; a 2,048-point geometric grid passes the supplied-factor structural check on all five generated 1,024-bit products. Evaluation-point count and RSA bit length are recorded separately; no factor recovery is claimed.
