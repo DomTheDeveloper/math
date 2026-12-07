@@ -26,6 +26,10 @@ Exact geometric representations of `N=pq`: a rational ellipse, a cone slice, a s
 | Structural validation | 2,772 exact assertions and four numerical landscapes | A universal proof for any proposed method |
 | Complete costs | Build/setup/query/verification and index/peak allocation record | A complete large-input complexity theorem |
 
+## Certified small shapes across size
+
+The [follow-up scaling study](experiments/scale-patterns/) constructs and checks 1,442 distinct supplied prime-pair points spanning 4–21 bits. All 8,652 certificate assertions and 32 ratio-deviation identities pass. Three additional figures show exact vertical rescaling, the effect of a capped prime sample, ratio-controlled families, and the corresponding three-dimensional cone. The [report](experiments/scale-patterns/report.md), [proof notes](experiments/scale-patterns/proof-notes.md), and [complete records](experiments/scale-patterns/results.json) distinguish these results from unknown-point discovery.
+
 ## Reproduce
 
 Requires Python 3 with NumPy and Matplotlib, plus Tectonic or a working TeX Live installation with the packages declared in the manuscript. From this directory:

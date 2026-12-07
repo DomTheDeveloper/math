@@ -1,0 +1,166 @@
+{
+  "author": "Dom the Developer",
+  "date": "2026-12-07",
+  "scope": "Supplied small prime pairs; exact geometric certificates and descriptive scaling. No unknown-factor selector or cryptographic target.",
+  "bank_prime_count": 54,
+  "bank_prime_min": 3,
+  "bank_prime_max": 257,
+  "bank_pairs": 1431,
+  "control_observations": 32,
+  "bank_control_overlap": 21,
+  "unique_pairs": 1442,
+  "bits_min": 4,
+  "bits_max": 21,
+  "N_min": 15,
+  "N_max": 2083337,
+  "certificates_passed": 1442,
+  "exact_certificate_assertions_passed": 8652,
+  "ratio_deviation_assertions_passed": 32,
+  "bank_log2N_u_correlation": -0.6169988779031818,
+  "bank_bit_bins": [
+    {
+      "bits": 4,
+      "cases": 1,
+      "median_u": 0.25
+    },
+    {
+      "bits": 5,
+      "cases": 1,
+      "median_u": 0.4
+    },
+    {
+      "bits": 6,
+      "cases": 6,
+      "median_u": 0.5982142857142857
+    },
+    {
+      "bits": 7,
+      "cases": 12,
+      "median_u": 0.6130952380952381
+    },
+    {
+      "bits": 8,
+      "cases": 26,
+      "median_u": 0.7722567287784678
+    },
+    {
+      "bits": 9,
+      "cases": 50,
+      "median_u": 0.8461174242424243
+    },
+    {
+      "bits": 10,
+      "cases": 88,
+      "median_u": 0.8715488215488215
+    },
+    {
+      "bits": 11,
+      "cases": 121,
+      "median_u": 0.7636363636363637
+    },
+    {
+      "bits": 12,
+      "cases": 165,
+      "median_u": 0.6617647058823529
+    },
+    {
+      "bits": 13,
+      "cases": 222,
+      "median_u": 0.5418851435705367
+    },
+    {
+      "bits": 14,
+      "cases": 281,
+      "median_u": 0.41911764705882354
+    },
+    {
+      "bits": 15,
+      "cases": 287,
+      "median_u": 0.26277372262773724
+    },
+    {
+      "bits": 16,
+      "cases": 171,
+      "median_u": 0.10945273631840796
+    }
+  ],
+  "ratio_control_families": [
+    {
+      "target_ratio": "3/2",
+      "target_u_exact": [
+        1,
+        5
+      ],
+      "cases": 8,
+      "N_min": 15,
+      "N_max": 387349,
+      "max_abs_u_deviation": 0.05,
+      "last_three_max_abs_u_deviation": 0.0031746031746031746
+    },
+    {
+      "target_ratio": "2",
+      "target_u_exact": [
+        1,
+        3
+      ],
+      "cases": 8,
+      "N_min": 21,
+      "N_max": 518671,
+      "max_abs_u_deviation": 0.06666666666666667,
+      "last_three_max_abs_u_deviation": 0.005291005291005291
+    },
+    {
+      "target_ratio": "4",
+      "target_u_exact": [
+        3,
+        5
+      ],
+      "cases": 8,
+      "N_min": 39,
+      "N_max": 1037851,
+      "max_abs_u_deviation": 0.025,
+      "last_three_max_abs_u_deviation": 0.0015873015873015873
+    },
+    {
+      "target_ratio": "8",
+      "target_u_exact": [
+        7,
+        9
+      ],
+      "cases": 8,
+      "N_min": 69,
+      "N_max": 2083337,
+      "max_abs_u_deviation": 0.011111111111111112,
+      "last_three_max_abs_u_deviation": 0.0010140518615094887
+    }
+  ],
+  "outline_scale_law": "w_N(u)=sqrt(1-u^2)/sqrt(N); sqrt(N)*w_N(u)=sqrt(1-u^2)",
+  "point_ratio_law": "u=(r-1)/(r+1), v^2=4r/(r+1)^2, r=p/q",
+  "cost_record": {
+    "meaning": "Known-pair certificate preparation; not factor-recovery times.",
+    "T_setup_seconds": 0.002468525002768729,
+    "T_build_seconds": 0.020478250040468993,
+    "T_online_seconds": null,
+    "T_online_scope": "Not applicable: no N-only selector or query algorithm was implemented.",
+    "T_verify_seconds": 0.11315727004330256,
+    "certificate_pipeline_wall_seconds": 0.14006346500173095,
+    "first_certificate_seconds": 0.0026264020016242284,
+    "amortized_accounted_certificate_seconds": 9.438560685613057e-05,
+    "amortized_wall_seconds_per_certificate": 9.713139043115877e-05,
+    "S_index_payload_bytes": 424839,
+    "S_index_scope": "Compact JSON certificate rows; no factor-search index.",
+    "S_peak_traced_python_bytes": 1870270,
+    "timing_scope": "One traced CPython run; excludes imports, summary statistics, control-deviation checks, serialization and plotting.",
+    "peak_scope": "Setup, construction and six certificate checks; Python allocations, not process RSS."
+  },
+  "environment": {
+    "python": "3.12.16"
+  },
+  "limitations": [
+    "The capped prime bank is not all semiprimes below its largest product.",
+    "The control families deliberately approximate four chosen factor ratios.",
+    "Continuous outline rescaling need not preserve integer or prime points.",
+    "Plots use floating point; certificate equalities use exact Fraction arithmetic.",
+    "No universal N-only selector, RSA-size extrapolation or factoring speedup is established."
+  ]
+}

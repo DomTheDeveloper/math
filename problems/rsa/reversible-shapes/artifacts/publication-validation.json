@@ -25,12 +25,27 @@
       "warning": "inputenc ignored by the Unicode TeX engine; output inspected."
     },
     "html": {
-      "local_link_occurrences_checked": 28,
-      "image_assets": 4,
+      "local_link_occurrences_checked": 56,
+      "image_assets": 7,
       "all_images_have_alt_text": true,
       "browser_rendering": "Not completed: Playwright browser binary absent; the system Chromium launcher points to a missing executable. Static links and assets checked."
     },
-    "formal_verification": "No Lean or kernel audit run; written-proof and finite-check scope is explicit."
+    "formal_verification": "No Lean or kernel audit run; written-proof and finite-check scope is explicit.",
+    "scaling_followup": {
+      "distinct_supplied_pairs": 1442,
+      "bank_pairs": 1431,
+      "ratio_controls": 32,
+      "overlap": 21,
+      "bits_min": 4,
+      "bits_max": 21,
+      "N_max": 2083337,
+      "exact_certificate_assertions_passed": 8652,
+      "exact_ratio_deviation_assertions_passed": 32,
+      "scientific_figures_rendered_and_visually_reviewed": 3,
+      "scope": "Written geometric identities and exact certificates of supplied small points; no unknown-point selector or factoring benchmark.",
+      "cost_record": "experiments/scale-patterns/summary.json",
+      "browser_rendering": "Unavailable; static reading-page links and images checked."
+    }
   },
   "original_assets_preserved_sha256": {
     "figures/hyperbola-and-circle.png": "04b86fe02ffcf4faa11ac2d2d77beea0df80021c732e9ee65f74cf5d8d091041",
@@ -39,7 +54,7 @@
     "artifacts/geometric-checks.json": "01c30b65d9e88c481b349181c3358ba6c047016c56c19d553f86800cfe762ac9"
   },
   "artifact_sha256": {
-    "README.md": "40cca7dd7f3b5c777cb270caeb105dd113bc7bf15619129dd7421d2d31f1ffb1",
+    "README.md": "a1bcf2ca1021bccd2a1491767bc7f0502704c45cabe2f22bd61afa1d8c780e96",
     "artifacts/experiment-summary.tex": "c604a3b65d0d5a489fc6cbae9a7a5502ef055f8f29103576ce34401682be67f7",
     "artifacts/followup/findings.md": "1b410b00b734e80bb900fde7f51738bb07ccecb41baac46a04d14045b717043b",
     "artifacts/followup/results.json": "a69ff32ce29000d362147d04a0ac9763c26940366e87d81c47e249cb60387ae4",
@@ -48,15 +63,25 @@
     "code/bounded_checks.py": "d728e4ba43d47d0ae6abe2fd04102d5d71f0584ebdd41dc8760c2e33e6cb45a4",
     "code/draw_figures.py": "ca09db2a4230fcab92d83bbca852cc57d03f55be0779573db904f241bcbc9795",
     "code/make_summary.py": "7f852cb6922031ccc8212d9001f3aa8bd573b3beadcd4640afb8d90befa0e704",
+    "experiments/scale-patterns/audit.py": "c23e9695883dcdcced44f2925ba1600c1c51f00f4724646dc43a4a8c9eab79ce",
+    "experiments/scale-patterns/figures/certified-shapes.png": "5fdb010a89fad81e55ca404241298b8f5d9a76bc9942266974a4f3e93ed0b4e3",
+    "experiments/scale-patterns/figures/cone-scaling.png": "b180df680289a7077f177fc0579eb550ef8d5b1569d98a673d1b6e335443689f",
+    "experiments/scale-patterns/figures/ratio-controls.png": "b587860923435465b8dbee56c8cf3fb4ee50ec6f237ea82f9c30dcbd5c7b3442",
+    "experiments/scale-patterns/index.html": "21e22d6a53a4341f9cb2c21b2cd4aa9733b2e230594d050fa91db8c36b3fbdbb",
+    "experiments/scale-patterns/make_figures.py": "d05c8a9fabca321c2f8bf8cdf2de2b79a2e3377eb6b5ca2acd6357da09572ed8",
+    "experiments/scale-patterns/proof-notes.md": "d6313690927bfe3893b2a0ca809d498e20dbd7d7a29ec6e0dc2e18b8dab047e7",
+    "experiments/scale-patterns/report.md": "05b688b6ae2a4b42d661b88d934698016a4ad105e0f499e0ad747dd0f95ec1a1",
+    "experiments/scale-patterns/results.json": "466874476762dd0136ae08c2fa726aee2acc0f9460b084712f64ca7a00f450ba",
+    "experiments/scale-patterns/summary.json": "c690f95e6b67138e71ca9cf7c5eb497084f5919204fed20b21a6496f5ef7b9e8",
     "figures/baseline-error.png": "d368e68dfe6c5293fcf9a52b843c84ed7a80f5b87187f5fe0527b7b5b4ee72f9",
     "figures/four-dimensional-sphere.png": "95d836cfd60608b5668897f7fcec14e5c2837fa1e6efac1825bac4217cfd89cf",
     "figures/hyperbola-and-circle.png": "04b86fe02ffcf4faa11ac2d2d77beea0df80021c732e9ee65f74cf5d8d091041",
     "figures/torus-and-integer-crossing.png": "080cc52b165cc4f40ccc339597ec38db85a60401b637ca6b279c3f1ba9998a12",
-    "index.html": "26e015a452b3422f4983f5e4bfaf763a668dbd9e93a7753248ee6f1f8ffade22",
+    "index.html": "095eea2931d8e1a1a02c01f7ff05a620174f3428c4e0a8bf8ca9003da22682ab",
     "lean/README.md": "4f85bba7d6db2027e4f40fba79d03365a19b9db622a1cf966a477c6c130b8e3d",
     "paper.pdf": "5a2127a2bf36a0921ff42ad5d09f21c75674da0783dac395b0abe0fe9557df35",
     "paper.tex": "ed24d4b8eb4cbb3b37adcec1d364f6aecac6ab28e7d6df5673107633bb9a7e57",
-    "verification.md": "4be0e41b27067e36d18c49eae1cd90502a3ffbdfb507d762744b9138afd8d875"
+    "verification.md": "45c2290bd256ea890aa18fe001bf70c4575cb9aedd956192863f0e3d64acc319"
   },
   "hash_scope": "All project files except this receipt and source.zip. The archive contains this receipt and every other listed project file.",
   "limitations": [

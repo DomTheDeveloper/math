@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Dom the Developer">
+<meta name="description" content="A fixed study of 1,442 supplied small prime pairs, exact geometric certificates, scale invariance, and factor-ratio controls.">
+<link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/reversible-shapes/experiments/scale-patterns/">
+<title>Certified Small Shapes Across Size | Dom the Developer</title>
+<style>
+*{box-sizing:border-box}body{max-width:72rem;margin:auto;padding:1.5rem clamp(1rem,4vw,3rem) 3rem;color:#202b38;background:#fff;font:1.08rem/1.65 Georgia,serif}h1,h2{line-height:1.2;font-weight:600}h1{font-size:clamp(2rem,5vw,3.5rem);margin:.8rem 0}h2{color:#7c354d;margin:2rem 0 .7rem}a{color:#16456c;text-underline-offset:.16em}a:focus-visible{outline:2px solid #16456c;outline-offset:4px}.byline,figcaption{color:#526071}nav,.files{font:.95rem/1.6 system-ui,sans-serif}.files{display:flex;gap:.7rem 1.3rem;flex-wrap:wrap}figure{margin:1.5rem 0 2rem}img{display:block;width:100%;height:auto}figcaption{font:.93rem/1.6 system-ui,sans-serif;margin-top:.6rem}.equation{font-size:1.2rem;padding:.5rem 0;overflow-wrap:anywhere}header{border-bottom:3px double #7c354d;padding-bottom:1rem}footer{border-top:1px solid #ced6df;margin-top:2rem;padding-top:1rem}code{font-size:.9em}li{margin:.4rem 0}
+</style>
+</head>
+<body>
+<nav aria-label="Breadcrumb"><a href="../../">Reversible Shapes</a> / Small-shape scaling</nav>
+<main>
+<header>
+<h1>Certified Small Shapes Across Size</h1>
+<p class="byline">By Dom the Developer · December 7, 2026</p>
+<p>A fixed study of 1,442 supplied prime pairs, spanning 4–21 bits. Every geometric point certificate passed. The scale law and the source of an apparent size trend are explicit.</p>
+<div class="files"><a href="report.md">Full report</a><a href="proof-notes.md">Exact proofs</a><a href="results.json">Complete records</a><a href="summary.json">Summary and costs</a><a href="../../source.zip">Complete source archive</a></div>
+</header>
+<section>
+<h2>Build the small shapes, then remove their scale</h2>
+<p>For each supplied pair, N=pq, S=p+q and D=p−q. The point u=D/S, w=2/S satisfies an exact ellipse equation. The outline itself is defined using N alone; the selected marker in this experiment uses the supplied factors.</p>
+<p class="equation">u² + Nw² = 1 &nbsp; · &nbsp; v=√N w &nbsp; · &nbsp; u² + v² = 1</p>
+<figure><img src="figures/certified-shapes.png" width="2484" height="1368" alt="Five supplied small products on their ellipses, shown with a logarithmic vertical display, and the corresponding normalized circle."><figcaption>The vertical semiaxis is N<sup>−1/2</sup>. Normalization removes that scale exactly. The logarithmic display on the left is labeled explicitly.</figcaption></figure>
+</section>
+<section>
+<h2>Control for the factor ratio</h2>
+<p>The first collection contains all 1,431 distinct pairs from 54 odd primes between 3 and 257. The second contains 32 examples with ratios near 1.5, 2, 4 and 8. Twenty-one examples occur in both collections, leaving 1,442 distinct pairs.</p>
+<p>With r=p/q, the normalized horizontal coordinate is u=(r−1)/(r+1). The four target-ratio positions are exactly 1/5, 1/3, 3/5 and 7/9. The control families approximate these ratios by design.</p>
+<figure><img src="figures/ratio-controls.png" width="2484" height="1350" alt="Normalized position versus product size for the capped prime bank and four approximate ratio-control families."><figcaption>The cap p≤257 forces large products in this sample toward balanced factors. Its exact upper boundary is u≤(257²−N)/(257²+N). This is a sampling effect, not an unrestricted large-number prediction.</figcaption></figure>
+<p>The curved bands are also explicit: holding a supplied larger prime p fixed gives u(N)=(p²−N)/(p²+N). This explains the visible family of curves; it does not identify the appropriate curve label p from N.</p>
+</section>
+<section>
+<h2>The same law in three dimensions</h2>
+<p>Writing Z=2√N gives S²=D²+Z². A fixed ratio determines a ray on this cone; approximately fixed ratios give nearby rays.</p>
+<figure><img src="figures/cone-scaling.png" width="2484" height="1548" alt="The 32 supplied ratio-control points on a quarter-cone, with a second view magnifying the 24 points whose sums are at most 700."><figcaption>The rendering uses floating point. Exact certificates check S²−D²=4N using integers. Continuous scaling need not preserve integer or prime factor points.</figcaption></figure>
+</section>
+<section>
+<h2>What was certified</h2>
+<p>All 1,442 supplied points passed six exact checks: product and domain, ellipse membership, cone membership, circle normalization, inversion of the supplied point, and the factor-ratio coordinate law. All 32 additional ratio-deviation identities passed.</p>
+<p>The largest example is 2,083,337=4,093×509. This is a declared small-example collection, not all semiprimes through 21 bits. Timings describe certificate construction and checking from known pairs. No N-only point selector, cryptographic-size recovery, factoring speedup, or new Lean kernel verification is claimed.</p>
+<p>Reproduce with <code>python audit.py</code>, followed by <code>python make_figures.py</code>. The latter requires NumPy and Matplotlib. All input lists are fixed.</p>
+</section>
+<section>
+<h2>Paths forward</h2>
+<p>Use the proved scale law and sampling controls to assess further small-example patterns. Keep outline construction, supplied-point certification, and discovery of an unknown arithmetic point as separate claims, each with its own evidence and costs.</p>
+</section>
+</main>
+<footer>Dom the Developer · <a href="../../">Main paper and original figures</a> · <a href="report.md">Experimental report</a></footer>
+</body>
+</html>
