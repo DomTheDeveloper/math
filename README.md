@@ -117,6 +117,8 @@ by Dom the Developer
 
 ## RSA and integer factorization
 
+- [Triangles and the Middle-Tooth Test](problems/rsa/papers/sawtooth-hypotenuse/followup/) · [PDF](problems/rsa/papers/sawtooth-hypotenuse/followup/paper.pdf) · [LaTeX](problems/rsa/papers/sawtooth-hypotenuse/followup/paper.tex) · [Exact checks](problems/rsa/papers/sawtooth-hypotenuse/followup/verification.json) — Extends the sharp hypotenuse bound to every sample chord, derives a signed distance target, and proves why interpolated crossings can give the wrong middle-tooth direction. A fast evaluator of the true target remains unresolved.
+
 - [Selecting the Sawtooth: An Almost-Integer Hypotenuse](problems/rsa/papers/sawtooth-hypotenuse/) · [PDF](problems/rsa/papers/sawtooth-hypotenuse/paper.pdf) · [LaTeX](problems/rsa/papers/sawtooth-hypotenuse/paper.tex) · [Proofs and figure sources](problems/rsa/papers/sawtooth-hypotenuse/README.md) — The selected triangle's hypotenuse lies at most sqrt(26)-5 above N-2p. A quarter-unit approximation recovers the factors; the fast N-only evaluator remains an open requirement.
 
 - [Curves, Calculus, and the Missing Coordinate](problems/rsa/papers/sawtooth-calculus/) · [PDF](problems/rsa/papers/sawtooth-calculus/paper.pdf) · [LaTeX](problems/rsa/papers/sawtooth-calculus/paper.tex) · [Source](problems/rsa/papers/sawtooth-calculus/source.zip) — A five-page Selecting the Sawtooth companion with ten graphic panels, exact coordinate and area formulas, global-minimum and integral-threshold proofs, and explicit sampling-cost limits.

@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## Triangles and the Middle-Tooth Test
+
+[Reading page](papers/sawtooth-hypotenuse/followup/) · [PDF](papers/sawtooth-hypotenuse/followup/paper.pdf) · [LaTeX](papers/sawtooth-hypotenuse/followup/paper.tex) · [Complete source](papers/sawtooth-hypotenuse/followup/source.zip) · [Exact verification](papers/sawtooth-hypotenuse/followup/verification.json)
+
+The Selecting the Sawtooth follow-up proves the sharp sqrt(26)-5 excess bound for every nonzero same-row sample chord and extends it to arbitrary sample anchors at interpolated crossings. It derives an odd-integer higher/lower distance target, supplies exact middle-tooth counterexamples at 51 and 143, and records 4,600 same-row chord checks and 54,266 crossing-anchor checks. These are written proofs and fixed supplied-factor controls; the fast N-only evaluator remains unresolved.
+
 ## Selecting the Sawtooth: hypotenuse and calculus companions
 
 [An Almost-Integer Hypotenuse](papers/sawtooth-hypotenuse/) · [PDF](papers/sawtooth-hypotenuse/paper.pdf) · [LaTeX](papers/sawtooth-hypotenuse/paper.tex) · [Proof and figure sources](papers/sawtooth-hypotenuse/README.md)

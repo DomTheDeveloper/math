@@ -1,0 +1,188 @@
+{
+  "author": "Dom the Developer",
+  "scope": "Supplied toy factors; no N-only selector is implemented.",
+  "examples": [
+    {
+      "N": 91,
+      "p": 13,
+      "q": 7,
+      "coordinates": {
+        "L": [
+          11,
+          26
+        ],
+        "V": [
+          14,
+          91
+        ],
+        "T": [
+          15,
+          143
+        ],
+        "R": [
+          16,
+          34
+        ]
+      },
+      "triangles": {
+        "L": {
+          "horizontal_leg": 3,
+          "vertical_leg": 65,
+          "squared_length": 4234,
+          "length_decimal": "65.06919393998975918157808283989969193494"
+        },
+        "T": {
+          "horizontal_leg": 1,
+          "vertical_leg": 52,
+          "squared_length": 2705,
+          "length_decimal": "52.00961449578337337976442855527722419429"
+        },
+        "R": {
+          "horizontal_leg": 2,
+          "vertical_leg": 57,
+          "squared_length": 3253,
+          "length_decimal": "57.03507692639679433221917203185643285842"
+        }
+      }
+    },
+    {
+      "N": 21,
+      "p": 7,
+      "q": 3,
+      "coordinates": {
+        "L": [
+          4,
+          14
+        ],
+        "V": [
+          5,
+          21
+        ],
+        "T": [
+          6,
+          35
+        ],
+        "R": [
+          7,
+          22
+        ]
+      },
+      "triangles": {
+        "L": {
+          "horizontal_leg": 1,
+          "vertical_leg": 7,
+          "squared_length": 50,
+          "length_decimal": "7.071067811865475244008443621048490392848"
+        },
+        "T": {
+          "horizontal_leg": 1,
+          "vertical_leg": 14,
+          "squared_length": 197,
+          "length_decimal": "14.03566884761819963051946138640704570856"
+        },
+        "R": {
+          "horizontal_leg": 2,
+          "vertical_leg": 1,
+          "squared_length": 5,
+          "length_decimal": "2.236067977499789696409173668731276235441"
+        }
+      }
+    }
+  ],
+  "false_crossing": {
+    "N": 115,
+    "supplied_factors": [
+      23,
+      5
+    ],
+    "candidate_prime": 13,
+    "candidate_row": [
+      [
+        11,
+        26
+      ],
+      [
+        12,
+        39
+      ],
+      [
+        13,
+        65
+      ],
+      [
+        14,
+        91
+      ],
+      [
+        15,
+        143
+      ]
+    ],
+    "true_row": [
+      [
+        29,
+        46
+      ],
+      [
+        30,
+        69
+      ],
+      [
+        31,
+        115
+      ],
+      [
+        32,
+        161
+      ],
+      [
+        33,
+        253
+      ],
+      [
+        34,
+        299
+      ],
+      [
+        35,
+        391
+      ],
+      [
+        36,
+        437
+      ]
+    ],
+    "T_m": [
+      15,
+      143
+    ],
+    "R_m": [
+      16,
+      34
+    ],
+    "boundary_x": "31/2",
+    "distance_records": [
+      {
+        "point": "true_vertex",
+        "x": "31",
+        "y": 115,
+        "D_T_squared": "1040",
+        "D_R_squared": "6786",
+        "K": "31"
+      },
+      {
+        "point": "interpolated_substitute",
+        "x": "188/13",
+        "y": 115,
+        "D_T_squared": "132545/169",
+        "D_R_squared": "1109209/169",
+        "K": "-27/13"
+      }
+    ],
+    "wrong_left_hypotenuse_squared": "1340674/169",
+    "wrong_left_hypotenuse_decimal": "89.06729056461024996037750375483597678900",
+    "rounded_wrong_hypotenuse": 89,
+    "decoder_output": 13,
+    "decoder_output_divides_N": false
+  }
+}

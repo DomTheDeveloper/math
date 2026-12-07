@@ -1,0 +1,258 @@
+{
+  "title": "Exact toy verification of sawtooth triangle results",
+  "byline": "Dom the Developer",
+  "purpose": "Finite proof-transcription checks and exact counterexamples; no benchmark claims.",
+  "arithmetic": "Standard-library integers, Fraction, isqrt and gcd; no floating-point calculations.",
+  "prime_fixtures": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    13,
+    17,
+    19,
+    23,
+    29,
+    31,
+    37,
+    41,
+    43,
+    47,
+    53,
+    59,
+    61,
+    67,
+    71,
+    73,
+    79,
+    83,
+    89,
+    97
+  ],
+  "next_prime_sentinel": 101,
+  "largest_supplied_target": 8633,
+  "same_row_chords": {
+    "target_pairs": 300,
+    "nonzero_chords_checked": 4600,
+    "chords_with_q_equal_to_2": 276,
+    "adjacent_chords_checked": 552,
+    "gap_check": "64*a^2 < 16*b+1",
+    "sharp_gap_check": "(a^2+10*b-51)^2 <= 104*(b-5)^2, integer a>=1,b>=5",
+    "sharp_equality_cases": [
+      {
+        "p": 5,
+        "q": 2,
+        "anchor_prime": 3
+      },
+      {
+        "p": 5,
+        "q": 3,
+        "anchor_prime": 2
+      }
+    ],
+    "gcd_check": "gcd(N,isqrt(a^2+b^2)) == supplied p",
+    "all_checks_passed": true
+  },
+  "interpolated_candidate_rows": {
+    "odd_target_pairs": 276,
+    "candidate_rule": "fixed m<=97 with 2*m<=N<=m*previous_prime(m)",
+    "correct_rows_checked": 276,
+    "false_rows_checked": 2910,
+    "total_crossings_checked": 3186,
+    "integrality_membership_checks": 3186,
+    "integrality_check": "H_L(W)^2 integral iff W.x integral iff m divides N",
+    "first_false_left_row": {
+      "N": 15,
+      "supplied_p": 5,
+      "supplied_q": 3,
+      "candidate_m": 7,
+      "crossing_x": "29/7",
+      "horizontal_leg": "1/7",
+      "vertical_leg": 1,
+      "hypotenuse_squared": "50/49",
+      "gcd": 1
+    },
+    "all_sample_anchor_diagonals_checked": 54266,
+    "anchor_gcd_results": {
+      "1": 45050,
+      "p": 6030,
+      "q": 2910,
+      "N": 276
+    },
+    "nontrivial_gcds_on_wrong_rows": 4616,
+    "all_checks_passed": true
+  },
+  "right_cavity_counterexample": {
+    "N": 21,
+    "supplied_p": 7,
+    "supplied_q": 3,
+    "V": [
+      5,
+      21
+    ],
+    "R": [
+      7,
+      22
+    ],
+    "horizontal_leg": 2,
+    "vertical_leg": 1,
+    "hypotenuse_squared": 5,
+    "rounded_hypotenuse": 2,
+    "vertical_leg_gcd": 1,
+    "violates_same_row_gap": true,
+    "all_checks_passed": true
+  },
+  "three_anchor_invariant": {
+    "target_pairs": 300,
+    "candidate_anchor_rows": [
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43,
+      47,
+      53,
+      59,
+      61,
+      67,
+      71,
+      73,
+      79,
+      83,
+      89,
+      97
+    ],
+    "selected_anchor_rows_checked": 294,
+    "wrong_anchor_rows_checked": 6006,
+    "total_combinations_checked": 6300,
+    "identity": "K3-2*K5+K7 == 2+8*m^2, including wrong candidate rows",
+    "examples": [
+      {
+        "N": 91,
+        "true_x": 14,
+        "candidate_m": 13,
+        "candidate_is_selected": true,
+        "K3": 2708,
+        "K5": 677,
+        "K7": 0,
+        "combination": 1354,
+        "decoded_candidate_m": 13
+      },
+      {
+        "N": 91,
+        "true_x": 14,
+        "candidate_m": 17,
+        "candidate_is_selected": false,
+        "K3": 1609,
+        "K5": 52,
+        "K7": 809,
+        "combination": 2314,
+        "decoded_candidate_m": 17
+      }
+    ],
+    "all_checks_passed": true
+  },
+  "literal_middle_N51": {
+    "N": 51,
+    "supplied_p": 17,
+    "supplied_q": 3,
+    "domain": [
+      11,
+      13,
+      17
+    ],
+    "middle_candidate": 13,
+    "interpolated_x": "162/13",
+    "true_x": 17,
+    "left_hypotenuse_squared": "105986/169",
+    "floor_left_hypotenuse": 25,
+    "K_TR_true": 3,
+    "K_TR_at_interpolated_crossing": "-79/13",
+    "correct_direction": "later",
+    "substituted_direction": "earlier",
+    "wrongly_retained_domain": [
+      11
+    ],
+    "supplied_row_discarded": true,
+    "all_checks_passed": true
+  },
+  "balanced_trace_N143": {
+    "N": 143,
+    "supplied_p": 13,
+    "supplied_q": 11,
+    "initial_domain": [
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43,
+      47
+    ],
+    "median_rule": "lower median",
+    "trace": [
+      {
+        "step": 1,
+        "domain": [
+          13,
+          17,
+          19,
+          23,
+          29,
+          31,
+          37,
+          41,
+          43,
+          47
+        ],
+        "lower_median": 29,
+        "interpolated_x": "1130/29",
+        "true_x": 15,
+        "K_LT_true": -416,
+        "K_LT_at_interpolated_crossing": "-944/29",
+        "correct_direction": "earlier",
+        "substituted_direction": "earlier",
+        "retained_domain": [
+          13,
+          17,
+          19,
+          23
+        ],
+        "supplied_row_retained": true
+      },
+      {
+        "step": 2,
+        "domain": [
+          13,
+          17,
+          19,
+          23
+        ],
+        "lower_median": 17,
+        "interpolated_x": "329/17",
+        "true_x": 15,
+        "K_LT_true": -35,
+        "K_LT_at_interpolated_crossing": "145/17",
+        "correct_direction": "earlier",
+        "substituted_direction": "later",
+        "retained_domain": [
+          19,
+          23
+        ],
+        "supplied_row_retained": false
+      }
+    ],
+    "supplied_row_discarded_at_step": 2,
+    "all_checks_passed": true
+  },
+  "all_checks_passed": true
+}

@@ -1,0 +1,143 @@
+{
+  "title": "Selecting the Sawtooth: Triangles and the Middle-Tooth Test",
+  "byline": "Dom the Developer",
+  "manuscript_date": "December 6, 2026",
+  "files": [
+    {
+      "path": "FIGURES.md",
+      "bytes": 4210,
+      "sha256": "dc8adaf730940109b2c6ac24dd3ba90b8b6390a8c04ae1ff25b2982a30a268fd"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9780,
+      "sha256": "91e0cb94c0daffb0e31d08eb8abb323d5f015a8e778f841d1bfe5ceb1320c876"
+    },
+    {
+      "path": "actual_middle.json",
+      "bytes": 1950,
+      "sha256": "ccb94faed781b35b92521b0d0c7ac8a2c8d6b771c00f787f5ef6cbff8e533a78"
+    },
+    {
+      "path": "exact_examples.json",
+      "bytes": 3364,
+      "sha256": "0753278ba5c7b40d34bbaeb353d71fa6a2fe91df8b50a461d229a6463cfec6dd"
+    },
+    {
+      "path": "figures/actual_middle.pdf",
+      "bytes": 38414,
+      "sha256": "93041d42e86d3d582746953599d1167a35d65645fb8035e0f011bb015dfb0dcf"
+    },
+    {
+      "path": "figures/actual_middle.png",
+      "bytes": 211364,
+      "sha256": "6ece8e053bc3e69bf48986731ae91e07a8222ba2686b5540aaac40e4c17d7db1"
+    },
+    {
+      "path": "figures/anchor_identity.pdf",
+      "bytes": 26670,
+      "sha256": "757ab304aa22cca7f45ef2c62b43fd97c466009c45e387ae6bf6758a6f70b443"
+    },
+    {
+      "path": "figures/anchor_identity.png",
+      "bytes": 96056,
+      "sha256": "3a696f743808cdd145111f34066c9461aec1be30f74b6c37e4ead927697be0a8"
+    },
+    {
+      "path": "figures/false_crossing.pdf",
+      "bytes": 30634,
+      "sha256": "1c6294669176b9c1ad836c327172679a496fb08f72465c779577cab765d638b6"
+    },
+    {
+      "path": "figures/false_crossing.png",
+      "bytes": 135430,
+      "sha256": "e7766e576155902b503ef757f8bfc25c8eb13f2546e866237c9591cb3911a114"
+    },
+    {
+      "path": "figures/guide_triangles.pdf",
+      "bytes": 29251,
+      "sha256": "2fa775daf2fad955f52f94606781b3be8bfab2eea4f82ff930452b022206059f"
+    },
+    {
+      "path": "figures/guide_triangles.png",
+      "bytes": 120273,
+      "sha256": "572495b350486e72d011a5ffd132bfee21b6570665db9b6eeb417283e2d77a44"
+    },
+    {
+      "path": "figures/right_counterexample.pdf",
+      "bytes": 28607,
+      "sha256": "03de9a175e1f92870bad04a25e05efb52a9fa5887426bd8fe4d2990d9121f9a2"
+    },
+    {
+      "path": "figures/right_counterexample.png",
+      "bytes": 80410,
+      "sha256": "2e7ce848124a06123e6b176f655612769daf7e6d449e8e87a7a4c6edcbcc7821"
+    },
+    {
+      "path": "figures/triangle_targets.pdf",
+      "bytes": 47163,
+      "sha256": "ebbec7ab0886ce54be98e75deaf3ee7cfb73aae37efaf231a9d5e6cf99eeb012"
+    },
+    {
+      "path": "figures/triangle_targets.png",
+      "bytes": 409521,
+      "sha256": "81acf604dcc1bea6c00a75d5395c8dcede8b22d194e0f54383adbe4ffea6631e"
+    },
+    {
+      "path": "geometry_results.md",
+      "bytes": 13342,
+      "sha256": "036e12faf3e5ad6eb41e5c686dba12851d2c6c63fb7aa86ad1d9eec866cf4a2d"
+    },
+    {
+      "path": "index.html",
+      "bytes": 9068,
+      "sha256": "65555fef977b195130f873869b202cd1c23bf8a41fb3ab30156962af9aa45623"
+    },
+    {
+      "path": "make_actual_middle.py",
+      "bytes": 6511,
+      "sha256": "40b960e8e5b4678c7340d14eee9fdc4f8a48cf8f7e4733e4da04cc2f54667b8e"
+    },
+    {
+      "path": "make_triangle_targets.py",
+      "bytes": 11025,
+      "sha256": "9a74a44da60f8e8f978bb2bde0c2df66cc16ba4e76720e4008c47852fd6b69dc"
+    },
+    {
+      "path": "midpoint_results.md",
+      "bytes": 22187,
+      "sha256": "03388d7fac647061ea4900b9259852dfc9baa72ac27dcacbe75e78678825ecae"
+    },
+    {
+      "path": "paper.pdf",
+      "bytes": 192167,
+      "sha256": "c03844881fe86233b5c64cd06fd79d9f2b118120e9447876cb51ece74194f5f5"
+    },
+    {
+      "path": "paper.tex",
+      "bytes": 20412,
+      "sha256": "96d80e070fd3371f0ef6c924d79d7afdee6ffecc805750687d2589ceec513d0a"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 141,
+      "sha256": "eb10db53c8335d97927d802af2d7f71d62b9b1dc2274463541e32fea2d1b80c9"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 5374,
+      "sha256": "9df2653337497b949b3994bded3c7263e62746527d55c586502a9fb4f1137734"
+    },
+    {
+      "path": "verification.md",
+      "bytes": 3933,
+      "sha256": "cb47089188e4a6f42999e27f40ce421e047bc60eabb3f3bde8b1dbdaf9bfe2c0"
+    },
+    {
+      "path": "verify_triangles.py",
+      "bytes": 16083,
+      "sha256": "86f6be32c8f10b16a14ff88b3c56ad9c7ca034ab81ef450e92bc016f4d43bc33"
+    }
+  ],
+  "archive_note": "source.zip contains these files and this manifest; it excludes itself and temporary build products."
+}

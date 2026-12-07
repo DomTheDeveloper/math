@@ -1,0 +1,135 @@
+{
+  "author": "Dom the Developer",
+  "scope": "Fixed supplied toy factorization; no N-only selector implemented.",
+  "N": 51,
+  "supplied_factors": [
+    17,
+    3
+  ],
+  "domain": "sqrt(N)<m<=N/3 for odd distinct-prime semiprimes",
+  "eligible_primes": [
+    11,
+    13,
+    17
+  ],
+  "crossing_candidate_primes": [
+    11,
+    13,
+    17
+  ],
+  "middle_candidate": 13,
+  "rows": {
+    "11": [
+      [
+        7,
+        22
+      ],
+      [
+        8,
+        33
+      ],
+      [
+        9,
+        55
+      ],
+      [
+        10,
+        77
+      ]
+    ],
+    "13": [
+      [
+        11,
+        26
+      ],
+      [
+        12,
+        39
+      ],
+      [
+        13,
+        65
+      ],
+      [
+        14,
+        91
+      ],
+      [
+        15,
+        143
+      ]
+    ],
+    "17": [
+      [
+        16,
+        34
+      ],
+      [
+        17,
+        51
+      ],
+      [
+        18,
+        85
+      ],
+      [
+        19,
+        119
+      ],
+      [
+        20,
+        187
+      ],
+      [
+        21,
+        221
+      ]
+    ]
+  },
+  "L_m": [
+    11,
+    26
+  ],
+  "T_m": [
+    15,
+    143
+  ],
+  "R_m": [
+    16,
+    34
+  ],
+  "V": [
+    17,
+    51
+  ],
+  "candidate_crossing_x": "162/13",
+  "candidate_hypotenuse_squared": "105986/169",
+  "candidate_hypotenuse_decimal": "25.04268545253396367503650666553287538195",
+  "rounded_candidate_hypotenuse": 25,
+  "decoded_candidate": 13,
+  "decoded_candidate_divides_N": false,
+  "tooth_center_x": 13,
+  "row_boundary_x": "31/2",
+  "distance_records": [
+    {
+      "point": "true_vertex",
+      "x": "17",
+      "y": 51,
+      "D_L_squared": "661",
+      "D_T_squared": "8468",
+      "D_R_squared": "290",
+      "K_TR": "3",
+      "K_LT": "32"
+    },
+    {
+      "point": "candidate_crossing",
+      "x": "162/13",
+      "y": 51,
+      "D_L_squared": "105986/169",
+      "D_T_squared": "1431505/169",
+      "D_R_squared": "50957/169",
+      "K_TR": "-79/13",
+      "K_LT": "-56/13"
+    }
+  ]
+}
