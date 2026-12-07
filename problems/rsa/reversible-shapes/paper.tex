@@ -1,0 +1,340 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,tabularx,array}
+\usepackage{xcolor,hyperref,fancyhdr}
+\definecolor{blue}{HTML}{2468D7}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,
+ pdftitle={Reversible Shapes and the Cost of Arithmetic Selection},
+ pdfauthor={Dom the Developer},pdfsubject={Exact geometric representations and bounded mathematical audits}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Reversible Shapes}\fancyhead[R]{\small Dom the Developer}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parskip}{0.35em}\setlength{\parindent}{0pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\title{\textbf{Reversible Shapes and the Cost\\ of Arithmetic Selection}\\[0.45em]
+\large Circles, cones, four-dimensional sphere counts, and a compact torus curve}
+\author{Dom the Developer\\\small\href{https://domthedeveloper.com}{domthedeveloper.com}}
+\date{December 7, 2026}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.8}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study geometric representations of a positive product $N=pq$, separating exact reversibility of a supplied point from efficient selection of that point using $N$ alone. A rational ellipse and a cone encode the factor sum and difference. A compact curve in five-dimensional space has an explicit inverse, and its intersections with a fixed line are exactly the divisor pairs. Jacobi's classical four-square formula supplies another representation: the integer-point count on a sphere in $\R^4$ determines the sum of two distinct odd prime factors. We prove the elementary coordinate and selection identities, identify the classical input, and audit smooth approximations and local-minimization shortcuts. Exact small-input calculations verify the relevant identities on 396 distinct odd semiprimes at most 2,000. The balanced smooth count estimate meets its sufficient error threshold in only 36 cases. Exact interior false minima and an arc-length bound explain limitations of the displayed torus representation. These are representation theorems and bounded audits; no general fast selector, cryptographic-key recovery implementation, or improved general factoring complexity is established.
+\end{abstract}
+
+\section{Scope and the distinction to be proved}
+The product $N$ determines its prime factors uniquely, up to exchange. The question is the cost of computing them. A geometric description can be exact and succinct even when selecting a relevant point remains difficult.
+
+Let $N>1$ be an integer and $k=\lfloor\log_2N\rfloor+1$ its bit length. Real-coordinate statements use positive real pairs. Semiprime statements specify the prime and distinctness assumptions. We write
+\begin{equation}\label{eq:sumgap}
+S=p+q,\qquad D=p-q,\qquad N=pq,\qquad p\ge q.
+\end{equation}
+Three separate claims are relevant: a shape has a short description from $N$; a selected admissible point or measurement determines the factors; and an algorithm obtains that point or measurement with a proved cost in $k$. This note establishes the first two for several representations. The third remains open here. A drawing, a unique minimum, or a counting symbol is not a cost bound for selection.
+
+\section{The product hyperbola, a rational ellipse, and a cone}
+With the original coordinates $x=p,y=q$, the product locus is the hyperbola $xy=N$. A compact circular representation changes those coordinates.
+
+\begin{proposition}[Rational ellipse and inverse]\label{prop:ellipse}
+For positive $p,q$ with product $N$, set
+\[
+u=\frac{p-q}{p+q},\qquad w=\frac2{p+q}.
+\]
+Then $u^2+Nw^2=1$, $|u|<1$, and $w>0$. Conversely, every point on this ellipse with $|u|<1,w>0$ gives a positive pair of product $N$ by
+\begin{equation}\label{eq:ellipseinverse}
+p=\frac{1+u}{w},\qquad q=\frac{1-u}{w}.
+\end{equation}
+These maps are inverse.
+\end{proposition}
+\begin{proof}
+The forward identity is $u^2+Nw^2=((p-q)^2+4pq)/(p+q)^2=1$. The product of the inverse coordinates is $(1-u^2)/w^2=N$. Substitution gives both inverse identities; positivity follows from the stated inequalities.
+\end{proof}
+At an integer pair the ellipse coordinates are rational, with $O(k)$-bit numerator and denominator descriptions. Exact decoding requires no infinite-precision oracle. Obtaining an appropriate point from $N$ is the missing operation.
+
+Setting $v=\sqrt Nw$ gives the unit semicircle and inverse
+\begin{equation}\label{eq:circle}
+u^2+v^2=1,\qquad
+p=\sqrt N\frac{1+u}{v},\qquad q=\sqrt N\frac{1-u}{v}.
+\end{equation}
+For ordered pairs, the relevant arc is in the first quadrant. Its radius is known; that radius does not select the arithmetic point.
+
+\begin{proposition}[Cone slice]
+The point $(S,D,Z)=(p+q,p-q,2\sqrt N)$ lies on $S^2=D^2+Z^2$. In the slice $Z=2\sqrt N$, nontrivial ordered integer pairs correspond precisely to
+\[
+S,D\in\Z,\quad D\ge0,\quad S\equiv D\pmod2,\quad S-D\ge4.
+\]
+The inverse is $p=(S+D)/2$, $q=(S-D)/2$.
+\end{proposition}
+\begin{proof}
+Use $(p+q)^2-(p-q)^2=4pq$. The converse conditions give ordered integers at least two, with product $(S^2-D^2)/4=N$.
+\end{proof}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/hyperbola-and-circle.png}
+\caption{The illustrative product $77=11\cdot7$ in original and normalized coordinates. The gray cross is the balanced real point; the hollow point represents $(77,1)$. The circular axes are transformed coordinates, not the original factors.}
+\end{figure}
+
+\section{A sphere in four-dimensional space}
+Define
+\begin{equation}
+\mathcal S_N=\{x\in\R^4:x_1^2+x_2^2+x_3^2+x_4^2=N\},
+\qquad R_4(N)=\#(\mathcal S_N\cap\Z^4).
+\end{equation}
+This is a 3-sphere in four-dimensional space, of radius $\sqrt N$. The count includes ordered quadruples, signs, and zero coordinates.
+
+\begin{theorem}[Jacobi's classical four-square formula]\label{thm:jacobi}
+For every positive integer $N$,
+\begin{equation}\label{eq:jacobi}
+R_4(N)=8\sum_{\substack{d\mid N\\4\nmid d}}d.
+\end{equation}
+\end{theorem}
+We use this classical theorem, with the convention and proof given by Hirschhorn~\cite{hirschhorn}. Its analytic proof is not rederived or claimed as a new result here.
+
+\begin{corollary}[Count and factor sum]\label{cor:countsum}
+For distinct odd primes $N=pq$,
+\begin{equation}\label{eq:countsum}
+R_4(N)=8(N+1+p+q),\qquad S=R_4(N)/8-N-1.
+\end{equation}
+Given the exact count, the roots of $z^2-Sz+N$ are $p,q$.
+\end{corollary}
+\begin{proof}
+The divisors are $1,p,q,N$, none divisible by four. Apply \eqref{eq:jacobi}, then use $S^2-4N=(p-q)^2$.
+\end{proof}
+Distinctness matters: for $N=p^2$ the divisor sum is $1+p+p^2$, so the displayed sum formula does not apply. The square case can be recognized separately. On the promised distinct odd domain, exact count evaluation and factor recovery are polynomially equivalent through the displayed arithmetic identities. This equivalence provides no count evaluator.
+
+\begin{proposition}[Finite accuracy threshold]\label{prop:rounding}
+On this domain, $R_4(N)$ is divisible by $32$. An estimate $\widehat R$ satisfying $|\widehat R-R_4(N)|<16$ determines the count by unique nearest-multiple-of-$32$ rounding.
+\end{proposition}
+\begin{proof}
+The count equals $8(p+1)(q+1)$, and both parenthesized integers are even. Distinct multiples of $32$ have disjoint open radius-$16$ neighborhoods.
+\end{proof}
+This is conditional on a certified estimate. Since $8N<R_4(N)\le16N$, relative error strictly less than $1/N$ suffices. It corresponds to $O(k)$ precision bits. The difficulty of obtaining those bits is separate from their number.
+
+\subsection{Audit of a balanced smooth estimate}
+Replacing the unknown sum by the arithmetic-geometric-mean bound gives
+\begin{equation}
+B(N)=8(N+1+2\sqrt N).
+\end{equation}
+\begin{proposition}[Exact discrepancy]\label{prop:bias}
+For distinct odd primes,
+\begin{equation}\label{eq:bias}
+R_4(N)-B(N)=8(\sqrt p-\sqrt q)^2
+=\frac{8D^2}{S+2\sqrt N}.
+\end{equation}
+The strict discrepancy threshold $R_4(N)-B(N)<16$ is equivalent to $D^2<4S-4$.
+\end{proposition}
+\begin{proof}
+Subtract $B(N)$ from \eqref{eq:countsum}. The difference is $8(S-2\sqrt N)$. Rationalization gives \eqref{eq:bias}. Since $S\ge8$, the threshold is equivalent successively to $S-2<2\sqrt N$, $(S-2)^2<4N$, and $D^2<4S-4$.
+\end{proof}
+The criterion uses supplied factor witnesses to audit the estimate; it does not give an $N$-only estimate of its own error. The fixed experiment below finds that this smooth baseline misses the threshold on most of the small test collection.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.94\linewidth]{figures/four-dimensional-sphere.png}
+\caption{Three-dimensional slices of $\mathcal S_{77}$ and exact counts over integer fourth coordinates. The total is $768$. Empty slices are not a general factor rule: $3^2+3^2+2^2+11^2=143$ gives a populated slice at the factor $11$ for another example.}
+\end{figure}
+
+\section{A compact reversible curve in five dimensions}
+For $1\le t\le N$ set
+\begin{equation}
+h_N(t)=\frac{t-\sqrt N}{t+\sqrt N}
+\end{equation}
+and
+\begin{equation}\label{eq:psi}
+\Psi_N(t)=\bigl(\cos(2\pi t),\sin(2\pi t),
+\cos(2\pi N/t),\sin(2\pi N/t),h_N(t)\bigr).
+\end{equation}
+The first four coordinates lie on a product of two unit circles in $\R^4$. The complete curve lies in $[-1,1]^5$.
+
+\begin{proposition}[Compactness, inverse, and symmetry]\label{prop:torus}
+The curve is compact and its parametrization is injective. From its fifth coordinate,
+\begin{equation}\label{eq:heightinverse}
+t=\sqrt N\frac{1+h}{1-h}.
+\end{equation}
+The exchange $t\mapsto N/t$ swaps the circular coordinate pairs and negates the height.
+\end{proposition}
+\begin{proof}
+The curve is continuous on a compact interval. Its height has derivative
+$h_N'(t)=2\sqrt N/(t+\sqrt N)^2>0$, making it injective. Rearrangement gives the inverse, and
+$h_N(N/t)=(\sqrt N-t)/(\sqrt N+t)=-h_N(t)$.
+\end{proof}
+
+\begin{theorem}[Exact line intersections]
+For the line $L=\{(1,0,1,0,h):h\in\R\}$,
+\[
+\Psi_N(t)\in L\quad\Longleftrightarrow\quad t\in\Z\ \text{and}\ N/t\in\Z.
+\]
+For two distinct prime factors, the intersection parameters are $1,q,p,N$.
+\end{theorem}
+\begin{proof}
+The circular pair $(\cos(2\pi x),\sin(2\pi x))$ equals $(1,0)$ exactly when $x$ is an integer. Apply this to $t$ and $N/t$, then use the divisor list.
+\end{proof}
+This characterizes the intersections without supplying a fast routine that locates a nontrivial one.
+
+\subsection{Unique zero and exact false minima}
+Consider the previously associated objective
+\begin{equation}\label{eq:energy}
+E_N(t)=\sin^2(\pi t)+\sin^2(\pi N/t),\qquad 2\le t\le\sqrt N.
+\end{equation}
+\begin{theorem}[Unique zero]
+Let $N=pq$ for primes $p\ge q\ge2$. The unique zero of \eqref{eq:energy} is $t=q$.
+\end{theorem}
+\begin{proof}
+The nonnegative summands both vanish exactly when $t,N/t$ are integers. The only divisor of a semiprime in this interval is $q$, including the even and prime-square endpoint cases.
+\end{proof}
+Differentiation gives
+\begin{align}
+E_N'(t)&=\pi\sin(2\pi t)-\frac{\pi N}{t^2}\sin(2\pi N/t),\label{eq:derivative}\\
+E_N''(t)&=2\pi^2\cos(2\pi t)+\frac{2\pi N}{t^3}\sin(2\pi N/t)
++\frac{2\pi^2N^2}{t^4}\cos(2\pi N/t).\label{eq:second}
+\end{align}
+At an integer divisor $d$, $E_N''(d)=2\pi^2(1+N^2/d^4)>0$. Nevertheless, the objective has false local minima.
+
+\begin{proposition}[Exact interior counterexamples at $N=77$]\label{prop:falsemin}
+Both $t=7/2$ and $t=11/2$ are strict interior local minima of $E_{77}$ on $[2,\sqrt{77}]$, each with value $1$.
+\end{proposition}
+\begin{proof}
+At these two points, the pair $(t,77/t)$ is $(7/2,22)$ or $(11/2,14)$. The first squared sine equals one and the second zero. The derivative vanishes, while \eqref{eq:second} gives
+\[
+E_{77}''(7/2)=\frac{3774\pi^2}{49}>0,\qquad
+E_{77}''(11/2)=\frac{1326\pi^2}{121}>0.
+\]
+The second derivative test proves the claim. The zero at $7$ has smaller value.
+\end{proof}
+
+\begin{proposition}[Derivative sign fails as an ordering rule]
+The sign of $E_{77}'(t)$ alone does not determine which side of the zero $7$ contains $t$.
+\end{proposition}
+\begin{proof}
+Exact evaluations give
+\[
+E_{77}'(3)=\frac{77\pi\sqrt3}{18}>0,\quad
+E_{77}'(4)=-\frac{77\pi}{16}<0,\quad
+E_{77}'(8)=\frac{77\pi\sqrt2}{128}>0.
+\]
+The points $3,8$ have the same derivative sign and lie on opposite sides of $7$.
+\end{proof}
+These refute local-minimum and derivative-sign shortcuts for the displayed objective. They make no claim against every possible geometric observable.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.88\linewidth]{figures/torus-and-integer-crossing.png}
+\caption{A three-dimensional depiction of the two circular phases for $N=77$; the fifth coordinate is omitted and color records $t$. The lower panel shows the unique zero alongside positive local minima.}
+\end{figure}
+
+\subsection{Compactness does not imply a short curve}
+\begin{proposition}[Arc-length audit]\label{prop:length}
+For $N\ge4$, the Euclidean length $L_N$ of \eqref{eq:psi} on $[2,\sqrt N]$ satisfies
+\begin{equation}\label{eq:length}
+\pi N-2\pi\sqrt N\ \le L_N\ \le
+\pi N-4\pi+\frac{\sqrt N-2}{\sqrt N+2}.
+\end{equation}
+In particular $L_N=\Theta(N)$ as $N$ increases.
+\end{proposition}
+\begin{proof}
+The circular coordinate-pair derivative norms are $2\pi$ and $2\pi N/t^2$, and their coordinates are orthogonal to the height coordinate. Hence
+\[
+\frac{2\pi N}{t^2}\le\|\Psi_N'(t)\|
+=\sqrt{(2\pi)^2+(2\pi N/t^2)^2+(h_N'(t))^2}
+\le2\pi+\frac{2\pi N}{t^2}+h_N'(t).
+\]
+Integrating gives \eqref{eq:length}. For $N\ge16$, the lower bound is at least $\pi N/2$, and the upper bound is less than $\pi N$.
+\end{proof}
+The curve remains inside a fixed box while its length grows linearly in the numerical value of $N$. This limits the inference that compactness makes explicit tracing short. It is not a lower bound against algorithms that inspect the formula without tracing the curve.
+
+The height derivative on $2\le t\le\sqrt N$ obeys
+\[
+\frac1{2\sqrt N}\le h_N'(t)\le\frac{2\sqrt N}{(\sqrt N+2)^2}.
+\]
+Its inverse derivative is at most $2\sqrt N$ on the corresponding height interval. The mean value theorem bounds error amplification, but provides no desired height. Precision on a scale $N^{-c}$ takes $O(k)$ bits for fixed $c$; precision size alone proves no complexity barrier.
+
+\section{Smooth symmetry and polynomial lifts}
+Write $p=\sqrt N e^\tau$, $q=\sqrt N e^{-\tau}$. Then
+$S=2\sqrt N\cosh\tau$, $D=2\sqrt N\sinh\tau$, and the circle coordinates are $(\tanh\tau,\operatorname{sech}\tau)$.
+
+\begin{lemma}[Exchange symmetry]
+If differentiable $F$ satisfies $F(t)=F(N/t)$, then $F'(\sqrt N)=0$. If $G(\tau)=F(\sqrt N e^\tau)$ is strictly convex, its unique minimum is at zero.
+\end{lemma}
+\begin{proof}
+Differentiate to get $F'(t)=-(N/t^2)F'(N/t)$ and substitute $\sqrt N$. The function $G$ is even; strict convexity gives $G(0)<(G(\tau)+G(-\tau))/2=G(\tau)$ for nonzero $\tau$.
+\end{proof}
+For the energy, $E_N'(\sqrt N)=0$ but $E_N(\sqrt N)=2\sin^2(\pi\sqrt N)$ is positive for nonsquares. For $77$ it is approximately $0.8437865446$.
+
+\begin{center}\begin{tabularx}{\linewidth}{@{}lXl@{}}\toprule
+Quantity & Formula & Extremum\\\midrule
+Rectangle perimeter & $4\sqrt N\cosh\tau$ & Minimum at $0$\\
+Circumradius squared & $(N/2)\cosh(2\tau)$ & Minimum at $0$\\
+Hyperbola curvature & $(2N)^{-1/2}(\cosh2\tau)^{-3/2}$ & Maximum at $0$\\\bottomrule
+\end{tabularx}\end{center}
+The curvature follows from $y=N/x$ and equals $2N/(x^2+y^2)^{3/2}$. These particular extrema select the balanced real pair, rather than a nonsquare integer pair.
+
+\begin{proposition}[Power-sum coordinates]
+For $M_j=p^j+q^j$,
+\[
+M_0=2,\quad M_1=S,\quad M_j=SM_{j-1}-NM_{j-2}\quad(j\ge2).
+\]
+Thus $M_2=S^2-2N$, $M_3=S^3-3NS$, and $M_4=S^4-4NS^2+2N^2$.
+\end{proposition}
+\begin{proof}
+Both factors satisfy $z^2-Sz+N=0$. Multiply by $z^{j-2}$ and add.
+\end{proof}
+Such lifts add functions of the same unknown sum. A representation can reveal a useful algorithm, but its extra coordinates do not by themselves establish one.
+
+\section{Bounded experiments and costs}
+The original data cover all 396 products of distinct odd primes with $N\le2,000$, from 4 to 11 bits. Four copies of $1+2z+2z^4+2z^9+\cdots$ were convolved with exact integers through degree 2,000. The coefficient at $z^N$ independently counts the signed ordered quadruples. Supplied prime pairs were used afterward to check the identity. All 396 counts matched.
+
+The follow-up audit preserves this domain and the four fixed landscape inputs $77,143,221,437$. It accepts no external target or input-limit argument. Seven exact checks per pair cover the original count, the count identity, the sum, the cone, the rational ellipse, supplied-point decoding, and divisibility by $32$.
+\input{artifacts/experiment-summary.tex}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.90\linewidth]{figures/baseline-error.png}
+\caption{The smooth approximation's discrepancy on the fixed 396-case collection, grouped visually by the supplied factor gap. Only 36 cases meet the strict sufficient threshold. This percentage is not a probability estimate for larger inputs.}
+\end{figure}
+
+The cost record concerns count-and-sum queries from a prepared finite index, not discovery of unknown factors. First-answer accounting includes preparation. For $m$ uses, amortized accounting can charge $T_{\rm build}/m$ per use only while disclosing the table's full range and size. The recorded times include allocation tracing and interpreter overhead; imports, plotting, landscape sampling, and serialization lie outside the timed index audit. Peak traced allocations are not process resident memory.
+
+For a variable cutoff $B$, the four-pass dense construction with arbitrary-precision coefficient storage uses $O(B\sqrt B)$ coefficient updates and $O(B)$ integer slots. Fixed-dimensional coefficient counts have $O(\log B)$ bits, giving a conservative $O(B^{3/2}\log B)$ bit-operation bound for the straightforward arithmetic. The supplied executable fixes $B=2,000$ and stores its final table in unsigned 64-bit slots; that storage choice cannot be extrapolated unchanged to arbitrary $B$. The asymptotic bound describes the arbitrary-precision construction, not an optimal count algorithm. A cutoff proportional to a binary input's numerical value makes these costs exponential in its bit length.
+
+\section{Selection complexity and related work}
+With polynomial-cost encoding and decoding, an efficient selector for the relevant point would yield an efficient factor procedure by composition. Conversely, supplied factors construct the point. This is an equivalence of representations, not a universal lower bound.
+\[
+T_{\rm total}=T_{\rm description}+T_{\rm selection/counting}
++T_{\rm decoding}+T_{\rm verification}.
+\]
+A global-minimum operator or exact counting symbol cannot be assigned unit cost without an explicit model. All preparation, representations, precision, and memory costs must be included.
+
+Alc\'antara, Blanco, Criado, and Santos~\cite{alcantara} study the integer convex hull above $xy=N$, obtaining logarithmic arithmetic work per next vertex and an $O(N^{1/3}\log^2N)$ enumeration bound. Balog and B\'ar\'any~\cite{balog} prove that the number of vertices is $\Theta(N^{1/3}\log N)$. This output size limits complete enumeration of that hull; it does not settle other geometric approaches.
+
+No general factoring improvement, secure RSA-2048 factor recovery, or cryptographic record is established here. The identities do not depend on input size, while efficient evaluation remains unproved. No cryptographic key or external challenge number was used in these experiments.
+
+\section{Proof status and paths forward}
+\begin{center}\begin{tabularx}{\linewidth}{@{}p{0.22\linewidth}X@{}}\toprule
+Status & Scope\\\midrule
+Proved here & Coordinate inverses; cone conditions; torus injectivity and intersections; unique energy zero; exact false minima; derivative-sign counterexample; arc-length bounds; symmetry; baseline discrepancy; conditional rounding.\\
+Classical input & Jacobi's four-square theorem, explicitly cited.\\
+Verified finitely & Exact counts and rational identities on 396 supplied small prime pairs.\\
+Measured & Fixed-grid minima, numerical illustrations, elapsed times, and traced allocations.\\
+Open & A fast general selector or sphere-count evaluator and an improved general factoring bound.\\
+Formal scope & No new Lean kernel audit is claimed. Paper proofs and computation have separate scope.\\\bottomrule
+\end{tabularx}\end{center}
+\begin{samepage}
+The four directions have explicit obligations:
+\begin{enumerate}
+\item \textbf{Count accuracy:} provide a certified count error; the balanced estimate's exact discrepancy is now explicit.
+\item \textbf{Global selection:} handle the proved positive local minima and the failure of the displayed derivative-sign rule.
+\item \textbf{Structural validation:} preserve finite scopes and distinguish numerical observations from universal guarantees.
+\item \textbf{Complete costs:} charge construction, preprocessing, selection, precision, storage, decoding, and verification.
+\end{enumerate}
+Exact reversible representations are established. The efficient arithmetic selection theorem required by the proposed fast inverse remains unproved.
+\end{samepage}
+
+\begin{thebibliography}{9}
+\bibitem{hirschhorn} M. D. Hirschhorn, ``A simple proof of Jacobi's four-square theorem,'' \emph{Journal of the Australian Mathematical Society (Series A)}, 32(1), 61--67, 1982. \href{https://doi.org/10.1017/S144678870002440X}{doi:10.1017/S144678870002440X}.
+\bibitem{alcantara} D. Alc\'antara, M. Blanco, F. Criado, and F. Santos, ``On the convex hull of integer points above the hyperbola,'' arXiv:2501.19193, 2025. \url{https://arxiv.org/abs/2501.19193}.
+\bibitem{balog} A. Balog and I. B\'ar\'any, ``The integer hull of the set $\{(x,y)\in\mathbb R^2:xy\ge N\}$,'' \emph{Acta Scientiarum Mathematicarum}, published November 28, 2026. \href{https://doi.org/10.1007/s44146-026-00287-w}{doi:10.1007/s44146-026-00287-w}.
+\end{thebibliography}
+\end{document}

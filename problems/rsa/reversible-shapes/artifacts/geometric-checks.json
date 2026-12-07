@@ -1,0 +1,3577 @@
+{
+  "title": "Bounded four-square geometry checks",
+  "author": "Dom the Developer",
+  "scope": "All products of two distinct odd primes with N <= 2000. No large-input scaling claim.",
+  "method": "Exact integer convolution of four copies of 1 + 2 z + 2 z^4 + 2 z^9 + ... truncated at exponent 2000; coefficients computed without using factor values. Known prime pairs used only to check the identity.",
+  "count_convention": "Ordered signed quadruples, including zero coordinates.",
+  "N_limit": 2000,
+  "tested": 396,
+  "passed": 396,
+  "source_theorem": "Jacobi four-square theorem; M. D. Hirschhorn, A simple proof of Jacobi\u2019s four-square theorem, J. Austral. Math. Soc. 32 (1982), 61-67. https://doi.org/10.1017/S144678870002440X",
+  "rows": [
+    {
+      "N": 15,
+      "p": 5,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 192,
+      "sum_from_count": 8,
+      "expected_sum": 8,
+      "matches": true
+    },
+    {
+      "N": 21,
+      "p": 7,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 256,
+      "sum_from_count": 10,
+      "expected_sum": 10,
+      "matches": true
+    },
+    {
+      "N": 33,
+      "p": 11,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 384,
+      "sum_from_count": 14,
+      "expected_sum": 14,
+      "matches": true
+    },
+    {
+      "N": 35,
+      "p": 7,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 384,
+      "sum_from_count": 12,
+      "expected_sum": 12,
+      "matches": true
+    },
+    {
+      "N": 39,
+      "p": 13,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 448,
+      "sum_from_count": 16,
+      "expected_sum": 16,
+      "matches": true
+    },
+    {
+      "N": 51,
+      "p": 17,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 576,
+      "sum_from_count": 20,
+      "expected_sum": 20,
+      "matches": true
+    },
+    {
+      "N": 55,
+      "p": 11,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 576,
+      "sum_from_count": 16,
+      "expected_sum": 16,
+      "matches": true
+    },
+    {
+      "N": 57,
+      "p": 19,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 640,
+      "sum_from_count": 22,
+      "expected_sum": 22,
+      "matches": true
+    },
+    {
+      "N": 65,
+      "p": 13,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 672,
+      "sum_from_count": 18,
+      "expected_sum": 18,
+      "matches": true
+    },
+    {
+      "N": 69,
+      "p": 23,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 768,
+      "sum_from_count": 26,
+      "expected_sum": 26,
+      "matches": true
+    },
+    {
+      "N": 77,
+      "p": 11,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 768,
+      "sum_from_count": 18,
+      "expected_sum": 18,
+      "matches": true
+    },
+    {
+      "N": 85,
+      "p": 17,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 864,
+      "sum_from_count": 22,
+      "expected_sum": 22,
+      "matches": true
+    },
+    {
+      "N": 87,
+      "p": 29,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 960,
+      "sum_from_count": 32,
+      "expected_sum": 32,
+      "matches": true
+    },
+    {
+      "N": 91,
+      "p": 13,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 896,
+      "sum_from_count": 20,
+      "expected_sum": 20,
+      "matches": true
+    },
+    {
+      "N": 93,
+      "p": 31,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 1024,
+      "sum_from_count": 34,
+      "expected_sum": 34,
+      "matches": true
+    },
+    {
+      "N": 95,
+      "p": 19,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 960,
+      "sum_from_count": 24,
+      "expected_sum": 24,
+      "matches": true
+    },
+    {
+      "N": 111,
+      "p": 37,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 1216,
+      "sum_from_count": 40,
+      "expected_sum": 40,
+      "matches": true
+    },
+    {
+      "N": 115,
+      "p": 23,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 1152,
+      "sum_from_count": 28,
+      "expected_sum": 28,
+      "matches": true
+    },
+    {
+      "N": 119,
+      "p": 17,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 1152,
+      "sum_from_count": 24,
+      "expected_sum": 24,
+      "matches": true
+    },
+    {
+      "N": 123,
+      "p": 41,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 1344,
+      "sum_from_count": 44,
+      "expected_sum": 44,
+      "matches": true
+    },
+    {
+      "N": 129,
+      "p": 43,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 1408,
+      "sum_from_count": 46,
+      "expected_sum": 46,
+      "matches": true
+    },
+    {
+      "N": 133,
+      "p": 19,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 1280,
+      "sum_from_count": 26,
+      "expected_sum": 26,
+      "matches": true
+    },
+    {
+      "N": 141,
+      "p": 47,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 1536,
+      "sum_from_count": 50,
+      "expected_sum": 50,
+      "matches": true
+    },
+    {
+      "N": 143,
+      "p": 13,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 1344,
+      "sum_from_count": 24,
+      "expected_sum": 24,
+      "matches": true
+    },
+    {
+      "N": 145,
+      "p": 29,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 1440,
+      "sum_from_count": 34,
+      "expected_sum": 34,
+      "matches": true
+    },
+    {
+      "N": 155,
+      "p": 31,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 1536,
+      "sum_from_count": 36,
+      "expected_sum": 36,
+      "matches": true
+    },
+    {
+      "N": 159,
+      "p": 53,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 1728,
+      "sum_from_count": 56,
+      "expected_sum": 56,
+      "matches": true
+    },
+    {
+      "N": 161,
+      "p": 23,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 1536,
+      "sum_from_count": 30,
+      "expected_sum": 30,
+      "matches": true
+    },
+    {
+      "N": 177,
+      "p": 59,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 1920,
+      "sum_from_count": 62,
+      "expected_sum": 62,
+      "matches": true
+    },
+    {
+      "N": 183,
+      "p": 61,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 1984,
+      "sum_from_count": 64,
+      "expected_sum": 64,
+      "matches": true
+    },
+    {
+      "N": 185,
+      "p": 37,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 1824,
+      "sum_from_count": 42,
+      "expected_sum": 42,
+      "matches": true
+    },
+    {
+      "N": 187,
+      "p": 17,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 1728,
+      "sum_from_count": 28,
+      "expected_sum": 28,
+      "matches": true
+    },
+    {
+      "N": 201,
+      "p": 67,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 2176,
+      "sum_from_count": 70,
+      "expected_sum": 70,
+      "matches": true
+    },
+    {
+      "N": 203,
+      "p": 29,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 1920,
+      "sum_from_count": 36,
+      "expected_sum": 36,
+      "matches": true
+    },
+    {
+      "N": 205,
+      "p": 41,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 2016,
+      "sum_from_count": 46,
+      "expected_sum": 46,
+      "matches": true
+    },
+    {
+      "N": 209,
+      "p": 19,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 1920,
+      "sum_from_count": 30,
+      "expected_sum": 30,
+      "matches": true
+    },
+    {
+      "N": 213,
+      "p": 71,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 2304,
+      "sum_from_count": 74,
+      "expected_sum": 74,
+      "matches": true
+    },
+    {
+      "N": 215,
+      "p": 43,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 2112,
+      "sum_from_count": 48,
+      "expected_sum": 48,
+      "matches": true
+    },
+    {
+      "N": 217,
+      "p": 31,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 2048,
+      "sum_from_count": 38,
+      "expected_sum": 38,
+      "matches": true
+    },
+    {
+      "N": 219,
+      "p": 73,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 2368,
+      "sum_from_count": 76,
+      "expected_sum": 76,
+      "matches": true
+    },
+    {
+      "N": 221,
+      "p": 17,
+      "q": 13,
+      "r4_by_independent_coefficient_count": 2016,
+      "sum_from_count": 30,
+      "expected_sum": 30,
+      "matches": true
+    },
+    {
+      "N": 235,
+      "p": 47,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 2304,
+      "sum_from_count": 52,
+      "expected_sum": 52,
+      "matches": true
+    },
+    {
+      "N": 237,
+      "p": 79,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 2560,
+      "sum_from_count": 82,
+      "expected_sum": 82,
+      "matches": true
+    },
+    {
+      "N": 247,
+      "p": 19,
+      "q": 13,
+      "r4_by_independent_coefficient_count": 2240,
+      "sum_from_count": 32,
+      "expected_sum": 32,
+      "matches": true
+    },
+    {
+      "N": 249,
+      "p": 83,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 2688,
+      "sum_from_count": 86,
+      "expected_sum": 86,
+      "matches": true
+    },
+    {
+      "N": 253,
+      "p": 23,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 2304,
+      "sum_from_count": 34,
+      "expected_sum": 34,
+      "matches": true
+    },
+    {
+      "N": 259,
+      "p": 37,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 2432,
+      "sum_from_count": 44,
+      "expected_sum": 44,
+      "matches": true
+    },
+    {
+      "N": 265,
+      "p": 53,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 2592,
+      "sum_from_count": 58,
+      "expected_sum": 58,
+      "matches": true
+    },
+    {
+      "N": 267,
+      "p": 89,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 2880,
+      "sum_from_count": 92,
+      "expected_sum": 92,
+      "matches": true
+    },
+    {
+      "N": 287,
+      "p": 41,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 2688,
+      "sum_from_count": 48,
+      "expected_sum": 48,
+      "matches": true
+    },
+    {
+      "N": 291,
+      "p": 97,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 3136,
+      "sum_from_count": 100,
+      "expected_sum": 100,
+      "matches": true
+    },
+    {
+      "N": 295,
+      "p": 59,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 2880,
+      "sum_from_count": 64,
+      "expected_sum": 64,
+      "matches": true
+    },
+    {
+      "N": 299,
+      "p": 23,
+      "q": 13,
+      "r4_by_independent_coefficient_count": 2688,
+      "sum_from_count": 36,
+      "expected_sum": 36,
+      "matches": true
+    },
+    {
+      "N": 301,
+      "p": 43,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 2816,
+      "sum_from_count": 50,
+      "expected_sum": 50,
+      "matches": true
+    },
+    {
+      "N": 303,
+      "p": 101,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 3264,
+      "sum_from_count": 104,
+      "expected_sum": 104,
+      "matches": true
+    },
+    {
+      "N": 305,
+      "p": 61,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 2976,
+      "sum_from_count": 66,
+      "expected_sum": 66,
+      "matches": true
+    },
+    {
+      "N": 309,
+      "p": 103,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 3328,
+      "sum_from_count": 106,
+      "expected_sum": 106,
+      "matches": true
+    },
+    {
+      "N": 319,
+      "p": 29,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 2880,
+      "sum_from_count": 40,
+      "expected_sum": 40,
+      "matches": true
+    },
+    {
+      "N": 321,
+      "p": 107,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 3456,
+      "sum_from_count": 110,
+      "expected_sum": 110,
+      "matches": true
+    },
+    {
+      "N": 323,
+      "p": 19,
+      "q": 17,
+      "r4_by_independent_coefficient_count": 2880,
+      "sum_from_count": 36,
+      "expected_sum": 36,
+      "matches": true
+    },
+    {
+      "N": 327,
+      "p": 109,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 3520,
+      "sum_from_count": 112,
+      "expected_sum": 112,
+      "matches": true
+    },
+    {
+      "N": 329,
+      "p": 47,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 3072,
+      "sum_from_count": 54,
+      "expected_sum": 54,
+      "matches": true
+    },
+    {
+      "N": 335,
+      "p": 67,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 3264,
+      "sum_from_count": 72,
+      "expected_sum": 72,
+      "matches": true
+    },
+    {
+      "N": 339,
+      "p": 113,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 3648,
+      "sum_from_count": 116,
+      "expected_sum": 116,
+      "matches": true
+    },
+    {
+      "N": 341,
+      "p": 31,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 3072,
+      "sum_from_count": 42,
+      "expected_sum": 42,
+      "matches": true
+    },
+    {
+      "N": 355,
+      "p": 71,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 3456,
+      "sum_from_count": 76,
+      "expected_sum": 76,
+      "matches": true
+    },
+    {
+      "N": 365,
+      "p": 73,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 3552,
+      "sum_from_count": 78,
+      "expected_sum": 78,
+      "matches": true
+    },
+    {
+      "N": 371,
+      "p": 53,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 3456,
+      "sum_from_count": 60,
+      "expected_sum": 60,
+      "matches": true
+    },
+    {
+      "N": 377,
+      "p": 29,
+      "q": 13,
+      "r4_by_independent_coefficient_count": 3360,
+      "sum_from_count": 42,
+      "expected_sum": 42,
+      "matches": true
+    },
+    {
+      "N": 381,
+      "p": 127,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 4096,
+      "sum_from_count": 130,
+      "expected_sum": 130,
+      "matches": true
+    },
+    {
+      "N": 391,
+      "p": 23,
+      "q": 17,
+      "r4_by_independent_coefficient_count": 3456,
+      "sum_from_count": 40,
+      "expected_sum": 40,
+      "matches": true
+    },
+    {
+      "N": 393,
+      "p": 131,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 4224,
+      "sum_from_count": 134,
+      "expected_sum": 134,
+      "matches": true
+    },
+    {
+      "N": 395,
+      "p": 79,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 3840,
+      "sum_from_count": 84,
+      "expected_sum": 84,
+      "matches": true
+    },
+    {
+      "N": 403,
+      "p": 31,
+      "q": 13,
+      "r4_by_independent_coefficient_count": 3584,
+      "sum_from_count": 44,
+      "expected_sum": 44,
+      "matches": true
+    },
+    {
+      "N": 407,
+      "p": 37,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 3648,
+      "sum_from_count": 48,
+      "expected_sum": 48,
+      "matches": true
+    },
+    {
+      "N": 411,
+      "p": 137,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 4416,
+      "sum_from_count": 140,
+      "expected_sum": 140,
+      "matches": true
+    },
+    {
+      "N": 413,
+      "p": 59,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 3840,
+      "sum_from_count": 66,
+      "expected_sum": 66,
+      "matches": true
+    },
+    {
+      "N": 415,
+      "p": 83,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 4032,
+      "sum_from_count": 88,
+      "expected_sum": 88,
+      "matches": true
+    },
+    {
+      "N": 417,
+      "p": 139,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 4480,
+      "sum_from_count": 142,
+      "expected_sum": 142,
+      "matches": true
+    },
+    {
+      "N": 427,
+      "p": 61,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 3968,
+      "sum_from_count": 68,
+      "expected_sum": 68,
+      "matches": true
+    },
+    {
+      "N": 437,
+      "p": 23,
+      "q": 19,
+      "r4_by_independent_coefficient_count": 3840,
+      "sum_from_count": 42,
+      "expected_sum": 42,
+      "matches": true
+    },
+    {
+      "N": 445,
+      "p": 89,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 4320,
+      "sum_from_count": 94,
+      "expected_sum": 94,
+      "matches": true
+    },
+    {
+      "N": 447,
+      "p": 149,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 4800,
+      "sum_from_count": 152,
+      "expected_sum": 152,
+      "matches": true
+    },
+    {
+      "N": 451,
+      "p": 41,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 4032,
+      "sum_from_count": 52,
+      "expected_sum": 52,
+      "matches": true
+    },
+    {
+      "N": 453,
+      "p": 151,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 4864,
+      "sum_from_count": 154,
+      "expected_sum": 154,
+      "matches": true
+    },
+    {
+      "N": 469,
+      "p": 67,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 4352,
+      "sum_from_count": 74,
+      "expected_sum": 74,
+      "matches": true
+    },
+    {
+      "N": 471,
+      "p": 157,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 5056,
+      "sum_from_count": 160,
+      "expected_sum": 160,
+      "matches": true
+    },
+    {
+      "N": 473,
+      "p": 43,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 4224,
+      "sum_from_count": 54,
+      "expected_sum": 54,
+      "matches": true
+    },
+    {
+      "N": 481,
+      "p": 37,
+      "q": 13,
+      "r4_by_independent_coefficient_count": 4256,
+      "sum_from_count": 50,
+      "expected_sum": 50,
+      "matches": true
+    },
+    {
+      "N": 485,
+      "p": 97,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 4704,
+      "sum_from_count": 102,
+      "expected_sum": 102,
+      "matches": true
+    },
+    {
+      "N": 489,
+      "p": 163,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 5248,
+      "sum_from_count": 166,
+      "expected_sum": 166,
+      "matches": true
+    },
+    {
+      "N": 493,
+      "p": 29,
+      "q": 17,
+      "r4_by_independent_coefficient_count": 4320,
+      "sum_from_count": 46,
+      "expected_sum": 46,
+      "matches": true
+    },
+    {
+      "N": 497,
+      "p": 71,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 4608,
+      "sum_from_count": 78,
+      "expected_sum": 78,
+      "matches": true
+    },
+    {
+      "N": 501,
+      "p": 167,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 5376,
+      "sum_from_count": 170,
+      "expected_sum": 170,
+      "matches": true
+    },
+    {
+      "N": 505,
+      "p": 101,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 4896,
+      "sum_from_count": 106,
+      "expected_sum": 106,
+      "matches": true
+    },
+    {
+      "N": 511,
+      "p": 73,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 4736,
+      "sum_from_count": 80,
+      "expected_sum": 80,
+      "matches": true
+    },
+    {
+      "N": 515,
+      "p": 103,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 4992,
+      "sum_from_count": 108,
+      "expected_sum": 108,
+      "matches": true
+    },
+    {
+      "N": 517,
+      "p": 47,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 4608,
+      "sum_from_count": 58,
+      "expected_sum": 58,
+      "matches": true
+    },
+    {
+      "N": 519,
+      "p": 173,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 5568,
+      "sum_from_count": 176,
+      "expected_sum": 176,
+      "matches": true
+    },
+    {
+      "N": 527,
+      "p": 31,
+      "q": 17,
+      "r4_by_independent_coefficient_count": 4608,
+      "sum_from_count": 48,
+      "expected_sum": 48,
+      "matches": true
+    },
+    {
+      "N": 533,
+      "p": 41,
+      "q": 13,
+      "r4_by_independent_coefficient_count": 4704,
+      "sum_from_count": 54,
+      "expected_sum": 54,
+      "matches": true
+    },
+    {
+      "N": 535,
+      "p": 107,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 5184,
+      "sum_from_count": 112,
+      "expected_sum": 112,
+      "matches": true
+    },
+    {
+      "N": 537,
+      "p": 179,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 5760,
+      "sum_from_count": 182,
+      "expected_sum": 182,
+      "matches": true
+    },
+    {
+      "N": 543,
+      "p": 181,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 5824,
+      "sum_from_count": 184,
+      "expected_sum": 184,
+      "matches": true
+    },
+    {
+      "N": 545,
+      "p": 109,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 5280,
+      "sum_from_count": 114,
+      "expected_sum": 114,
+      "matches": true
+    },
+    {
+      "N": 551,
+      "p": 29,
+      "q": 19,
+      "r4_by_independent_coefficient_count": 4800,
+      "sum_from_count": 48,
+      "expected_sum": 48,
+      "matches": true
+    },
+    {
+      "N": 553,
+      "p": 79,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 5120,
+      "sum_from_count": 86,
+      "expected_sum": 86,
+      "matches": true
+    },
+    {
+      "N": 559,
+      "p": 43,
+      "q": 13,
+      "r4_by_independent_coefficient_count": 4928,
+      "sum_from_count": 56,
+      "expected_sum": 56,
+      "matches": true
+    },
+    {
+      "N": 565,
+      "p": 113,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 5472,
+      "sum_from_count": 118,
+      "expected_sum": 118,
+      "matches": true
+    },
+    {
+      "N": 573,
+      "p": 191,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 6144,
+      "sum_from_count": 194,
+      "expected_sum": 194,
+      "matches": true
+    },
+    {
+      "N": 579,
+      "p": 193,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 6208,
+      "sum_from_count": 196,
+      "expected_sum": 196,
+      "matches": true
+    },
+    {
+      "N": 581,
+      "p": 83,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 5376,
+      "sum_from_count": 90,
+      "expected_sum": 90,
+      "matches": true
+    },
+    {
+      "N": 583,
+      "p": 53,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 5184,
+      "sum_from_count": 64,
+      "expected_sum": 64,
+      "matches": true
+    },
+    {
+      "N": 589,
+      "p": 31,
+      "q": 19,
+      "r4_by_independent_coefficient_count": 5120,
+      "sum_from_count": 50,
+      "expected_sum": 50,
+      "matches": true
+    },
+    {
+      "N": 591,
+      "p": 197,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 6336,
+      "sum_from_count": 200,
+      "expected_sum": 200,
+      "matches": true
+    },
+    {
+      "N": 597,
+      "p": 199,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 6400,
+      "sum_from_count": 202,
+      "expected_sum": 202,
+      "matches": true
+    },
+    {
+      "N": 611,
+      "p": 47,
+      "q": 13,
+      "r4_by_independent_coefficient_count": 5376,
+      "sum_from_count": 60,
+      "expected_sum": 60,
+      "matches": true
+    },
+    {
+      "N": 623,
+      "p": 89,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 5760,
+      "sum_from_count": 96,
+      "expected_sum": 96,
+      "matches": true
+    },
+    {
+      "N": 629,
+      "p": 37,
+      "q": 17,
+      "r4_by_independent_coefficient_count": 5472,
+      "sum_from_count": 54,
+      "expected_sum": 54,
+      "matches": true
+    },
+    {
+      "N": 633,
+      "p": 211,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 6784,
+      "sum_from_count": 214,
+      "expected_sum": 214,
+      "matches": true
+    },
+    {
+      "N": 635,
+      "p": 127,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 6144,
+      "sum_from_count": 132,
+      "expected_sum": 132,
+      "matches": true
+    },
+    {
+      "N": 649,
+      "p": 59,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 5760,
+      "sum_from_count": 70,
+      "expected_sum": 70,
+      "matches": true
+    },
+    {
+      "N": 655,
+      "p": 131,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 6336,
+      "sum_from_count": 136,
+      "expected_sum": 136,
+      "matches": true
+    },
+    {
+      "N": 667,
+      "p": 29,
+      "q": 23,
+      "r4_by_independent_coefficient_count": 5760,
+      "sum_from_count": 52,
+      "expected_sum": 52,
+      "matches": true
+    },
+    {
+      "N": 669,
+      "p": 223,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 7168,
+      "sum_from_count": 226,
+      "expected_sum": 226,
+      "matches": true
+    },
+    {
+      "N": 671,
+      "p": 61,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 5952,
+      "sum_from_count": 72,
+      "expected_sum": 72,
+      "matches": true
+    },
+    {
+      "N": 679,
+      "p": 97,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 6272,
+      "sum_from_count": 104,
+      "expected_sum": 104,
+      "matches": true
+    },
+    {
+      "N": 681,
+      "p": 227,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 7296,
+      "sum_from_count": 230,
+      "expected_sum": 230,
+      "matches": true
+    },
+    {
+      "N": 685,
+      "p": 137,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 6624,
+      "sum_from_count": 142,
+      "expected_sum": 142,
+      "matches": true
+    },
+    {
+      "N": 687,
+      "p": 229,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 7360,
+      "sum_from_count": 232,
+      "expected_sum": 232,
+      "matches": true
+    },
+    {
+      "N": 689,
+      "p": 53,
+      "q": 13,
+      "r4_by_independent_coefficient_count": 6048,
+      "sum_from_count": 66,
+      "expected_sum": 66,
+      "matches": true
+    },
+    {
+      "N": 695,
+      "p": 139,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 6720,
+      "sum_from_count": 144,
+      "expected_sum": 144,
+      "matches": true
+    },
+    {
+      "N": 697,
+      "p": 41,
+      "q": 17,
+      "r4_by_independent_coefficient_count": 6048,
+      "sum_from_count": 58,
+      "expected_sum": 58,
+      "matches": true
+    },
+    {
+      "N": 699,
+      "p": 233,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 7488,
+      "sum_from_count": 236,
+      "expected_sum": 236,
+      "matches": true
+    },
+    {
+      "N": 703,
+      "p": 37,
+      "q": 19,
+      "r4_by_independent_coefficient_count": 6080,
+      "sum_from_count": 56,
+      "expected_sum": 56,
+      "matches": true
+    },
+    {
+      "N": 707,
+      "p": 101,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 6528,
+      "sum_from_count": 108,
+      "expected_sum": 108,
+      "matches": true
+    },
+    {
+      "N": 713,
+      "p": 31,
+      "q": 23,
+      "r4_by_independent_coefficient_count": 6144,
+      "sum_from_count": 54,
+      "expected_sum": 54,
+      "matches": true
+    },
+    {
+      "N": 717,
+      "p": 239,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 7680,
+      "sum_from_count": 242,
+      "expected_sum": 242,
+      "matches": true
+    },
+    {
+      "N": 721,
+      "p": 103,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 6656,
+      "sum_from_count": 110,
+      "expected_sum": 110,
+      "matches": true
+    },
+    {
+      "N": 723,
+      "p": 241,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 7744,
+      "sum_from_count": 244,
+      "expected_sum": 244,
+      "matches": true
+    },
+    {
+      "N": 731,
+      "p": 43,
+      "q": 17,
+      "r4_by_independent_coefficient_count": 6336,
+      "sum_from_count": 60,
+      "expected_sum": 60,
+      "matches": true
+    },
+    {
+      "N": 737,
+      "p": 67,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 6528,
+      "sum_from_count": 78,
+      "expected_sum": 78,
+      "matches": true
+    },
+    {
+      "N": 745,
+      "p": 149,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 7200,
+      "sum_from_count": 154,
+      "expected_sum": 154,
+      "matches": true
+    },
+    {
+      "N": 749,
+      "p": 107,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 6912,
+      "sum_from_count": 114,
+      "expected_sum": 114,
+      "matches": true
+    },
+    {
+      "N": 753,
+      "p": 251,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 8064,
+      "sum_from_count": 254,
+      "expected_sum": 254,
+      "matches": true
+    },
+    {
+      "N": 755,
+      "p": 151,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 7296,
+      "sum_from_count": 156,
+      "expected_sum": 156,
+      "matches": true
+    },
+    {
+      "N": 763,
+      "p": 109,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 7040,
+      "sum_from_count": 116,
+      "expected_sum": 116,
+      "matches": true
+    },
+    {
+      "N": 767,
+      "p": 59,
+      "q": 13,
+      "r4_by_independent_coefficient_count": 6720,
+      "sum_from_count": 72,
+      "expected_sum": 72,
+      "matches": true
+    },
+    {
+      "N": 771,
+      "p": 257,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 8256,
+      "sum_from_count": 260,
+      "expected_sum": 260,
+      "matches": true
+    },
+    {
+      "N": 779,
+      "p": 41,
+      "q": 19,
+      "r4_by_independent_coefficient_count": 6720,
+      "sum_from_count": 60,
+      "expected_sum": 60,
+      "matches": true
+    },
+    {
+      "N": 781,
+      "p": 71,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 6912,
+      "sum_from_count": 82,
+      "expected_sum": 82,
+      "matches": true
+    },
+    {
+      "N": 785,
+      "p": 157,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 7584,
+      "sum_from_count": 162,
+      "expected_sum": 162,
+      "matches": true
+    },
+    {
+      "N": 789,
+      "p": 263,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 8448,
+      "sum_from_count": 266,
+      "expected_sum": 266,
+      "matches": true
+    },
+    {
+      "N": 791,
+      "p": 113,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 7296,
+      "sum_from_count": 120,
+      "expected_sum": 120,
+      "matches": true
+    },
+    {
+      "N": 793,
+      "p": 61,
+      "q": 13,
+      "r4_by_independent_coefficient_count": 6944,
+      "sum_from_count": 74,
+      "expected_sum": 74,
+      "matches": true
+    },
+    {
+      "N": 799,
+      "p": 47,
+      "q": 17,
+      "r4_by_independent_coefficient_count": 6912,
+      "sum_from_count": 64,
+      "expected_sum": 64,
+      "matches": true
+    },
+    {
+      "N": 803,
+      "p": 73,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 7104,
+      "sum_from_count": 84,
+      "expected_sum": 84,
+      "matches": true
+    },
+    {
+      "N": 807,
+      "p": 269,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 8640,
+      "sum_from_count": 272,
+      "expected_sum": 272,
+      "matches": true
+    },
+    {
+      "N": 813,
+      "p": 271,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 8704,
+      "sum_from_count": 274,
+      "expected_sum": 274,
+      "matches": true
+    },
+    {
+      "N": 815,
+      "p": 163,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 7872,
+      "sum_from_count": 168,
+      "expected_sum": 168,
+      "matches": true
+    },
+    {
+      "N": 817,
+      "p": 43,
+      "q": 19,
+      "r4_by_independent_coefficient_count": 7040,
+      "sum_from_count": 62,
+      "expected_sum": 62,
+      "matches": true
+    },
+    {
+      "N": 831,
+      "p": 277,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 8896,
+      "sum_from_count": 280,
+      "expected_sum": 280,
+      "matches": true
+    },
+    {
+      "N": 835,
+      "p": 167,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 8064,
+      "sum_from_count": 172,
+      "expected_sum": 172,
+      "matches": true
+    },
+    {
+      "N": 843,
+      "p": 281,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 9024,
+      "sum_from_count": 284,
+      "expected_sum": 284,
+      "matches": true
+    },
+    {
+      "N": 849,
+      "p": 283,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 9088,
+      "sum_from_count": 286,
+      "expected_sum": 286,
+      "matches": true
+    },
+    {
+      "N": 851,
+      "p": 37,
+      "q": 23,
+      "r4_by_independent_coefficient_count": 7296,
+      "sum_from_count": 60,
+      "expected_sum": 60,
+      "matches": true
+    },
+    {
+      "N": 865,
+      "p": 173,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 8352,
+      "sum_from_count": 178,
+      "expected_sum": 178,
+      "matches": true
+    },
+    {
+      "N": 869,
+      "p": 79,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 7680,
+      "sum_from_count": 90,
+      "expected_sum": 90,
+      "matches": true
+    },
+    {
+      "N": 871,
+      "p": 67,
+      "q": 13,
+      "r4_by_independent_coefficient_count": 7616,
+      "sum_from_count": 80,
+      "expected_sum": 80,
+      "matches": true
+    },
+    {
+      "N": 879,
+      "p": 293,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 9408,
+      "sum_from_count": 296,
+      "expected_sum": 296,
+      "matches": true
+    },
+    {
+      "N": 889,
+      "p": 127,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 8192,
+      "sum_from_count": 134,
+      "expected_sum": 134,
+      "matches": true
+    },
+    {
+      "N": 893,
+      "p": 47,
+      "q": 19,
+      "r4_by_independent_coefficient_count": 7680,
+      "sum_from_count": 66,
+      "expected_sum": 66,
+      "matches": true
+    },
+    {
+      "N": 895,
+      "p": 179,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 8640,
+      "sum_from_count": 184,
+      "expected_sum": 184,
+      "matches": true
+    },
+    {
+      "N": 899,
+      "p": 31,
+      "q": 29,
+      "r4_by_independent_coefficient_count": 7680,
+      "sum_from_count": 60,
+      "expected_sum": 60,
+      "matches": true
+    },
+    {
+      "N": 901,
+      "p": 53,
+      "q": 17,
+      "r4_by_independent_coefficient_count": 7776,
+      "sum_from_count": 70,
+      "expected_sum": 70,
+      "matches": true
+    },
+    {
+      "N": 905,
+      "p": 181,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 8736,
+      "sum_from_count": 186,
+      "expected_sum": 186,
+      "matches": true
+    },
+    {
+      "N": 913,
+      "p": 83,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 8064,
+      "sum_from_count": 94,
+      "expected_sum": 94,
+      "matches": true
+    },
+    {
+      "N": 917,
+      "p": 131,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 8448,
+      "sum_from_count": 138,
+      "expected_sum": 138,
+      "matches": true
+    },
+    {
+      "N": 921,
+      "p": 307,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 9856,
+      "sum_from_count": 310,
+      "expected_sum": 310,
+      "matches": true
+    },
+    {
+      "N": 923,
+      "p": 71,
+      "q": 13,
+      "r4_by_independent_coefficient_count": 8064,
+      "sum_from_count": 84,
+      "expected_sum": 84,
+      "matches": true
+    },
+    {
+      "N": 933,
+      "p": 311,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 9984,
+      "sum_from_count": 314,
+      "expected_sum": 314,
+      "matches": true
+    },
+    {
+      "N": 939,
+      "p": 313,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 10048,
+      "sum_from_count": 316,
+      "expected_sum": 316,
+      "matches": true
+    },
+    {
+      "N": 943,
+      "p": 41,
+      "q": 23,
+      "r4_by_independent_coefficient_count": 8064,
+      "sum_from_count": 64,
+      "expected_sum": 64,
+      "matches": true
+    },
+    {
+      "N": 949,
+      "p": 73,
+      "q": 13,
+      "r4_by_independent_coefficient_count": 8288,
+      "sum_from_count": 86,
+      "expected_sum": 86,
+      "matches": true
+    },
+    {
+      "N": 951,
+      "p": 317,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 10176,
+      "sum_from_count": 320,
+      "expected_sum": 320,
+      "matches": true
+    },
+    {
+      "N": 955,
+      "p": 191,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 9216,
+      "sum_from_count": 196,
+      "expected_sum": 196,
+      "matches": true
+    },
+    {
+      "N": 959,
+      "p": 137,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 8832,
+      "sum_from_count": 144,
+      "expected_sum": 144,
+      "matches": true
+    },
+    {
+      "N": 965,
+      "p": 193,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 9312,
+      "sum_from_count": 198,
+      "expected_sum": 198,
+      "matches": true
+    },
+    {
+      "N": 973,
+      "p": 139,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 8960,
+      "sum_from_count": 146,
+      "expected_sum": 146,
+      "matches": true
+    },
+    {
+      "N": 979,
+      "p": 89,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 8640,
+      "sum_from_count": 100,
+      "expected_sum": 100,
+      "matches": true
+    },
+    {
+      "N": 985,
+      "p": 197,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 9504,
+      "sum_from_count": 202,
+      "expected_sum": 202,
+      "matches": true
+    },
+    {
+      "N": 989,
+      "p": 43,
+      "q": 23,
+      "r4_by_independent_coefficient_count": 8448,
+      "sum_from_count": 66,
+      "expected_sum": 66,
+      "matches": true
+    },
+    {
+      "N": 993,
+      "p": 331,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 10624,
+      "sum_from_count": 334,
+      "expected_sum": 334,
+      "matches": true
+    },
+    {
+      "N": 995,
+      "p": 199,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 9600,
+      "sum_from_count": 204,
+      "expected_sum": 204,
+      "matches": true
+    },
+    {
+      "N": 1003,
+      "p": 59,
+      "q": 17,
+      "r4_by_independent_coefficient_count": 8640,
+      "sum_from_count": 76,
+      "expected_sum": 76,
+      "matches": true
+    },
+    {
+      "N": 1007,
+      "p": 53,
+      "q": 19,
+      "r4_by_independent_coefficient_count": 8640,
+      "sum_from_count": 72,
+      "expected_sum": 72,
+      "matches": true
+    },
+    {
+      "N": 1011,
+      "p": 337,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 10816,
+      "sum_from_count": 340,
+      "expected_sum": 340,
+      "matches": true
+    },
+    {
+      "N": 1027,
+      "p": 79,
+      "q": 13,
+      "r4_by_independent_coefficient_count": 8960,
+      "sum_from_count": 92,
+      "expected_sum": 92,
+      "matches": true
+    },
+    {
+      "N": 1037,
+      "p": 61,
+      "q": 17,
+      "r4_by_independent_coefficient_count": 8928,
+      "sum_from_count": 78,
+      "expected_sum": 78,
+      "matches": true
+    },
+    {
+      "N": 1041,
+      "p": 347,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 11136,
+      "sum_from_count": 350,
+      "expected_sum": 350,
+      "matches": true
+    },
+    {
+      "N": 1043,
+      "p": 149,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 9600,
+      "sum_from_count": 156,
+      "expected_sum": 156,
+      "matches": true
+    },
+    {
+      "N": 1047,
+      "p": 349,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 11200,
+      "sum_from_count": 352,
+      "expected_sum": 352,
+      "matches": true
+    },
+    {
+      "N": 1055,
+      "p": 211,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 10176,
+      "sum_from_count": 216,
+      "expected_sum": 216,
+      "matches": true
+    },
+    {
+      "N": 1057,
+      "p": 151,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 9728,
+      "sum_from_count": 158,
+      "expected_sum": 158,
+      "matches": true
+    },
+    {
+      "N": 1059,
+      "p": 353,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 11328,
+      "sum_from_count": 356,
+      "expected_sum": 356,
+      "matches": true
+    },
+    {
+      "N": 1067,
+      "p": 97,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 9408,
+      "sum_from_count": 108,
+      "expected_sum": 108,
+      "matches": true
+    },
+    {
+      "N": 1073,
+      "p": 37,
+      "q": 29,
+      "r4_by_independent_coefficient_count": 9120,
+      "sum_from_count": 66,
+      "expected_sum": 66,
+      "matches": true
+    },
+    {
+      "N": 1077,
+      "p": 359,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 11520,
+      "sum_from_count": 362,
+      "expected_sum": 362,
+      "matches": true
+    },
+    {
+      "N": 1079,
+      "p": 83,
+      "q": 13,
+      "r4_by_independent_coefficient_count": 9408,
+      "sum_from_count": 96,
+      "expected_sum": 96,
+      "matches": true
+    },
+    {
+      "N": 1081,
+      "p": 47,
+      "q": 23,
+      "r4_by_independent_coefficient_count": 9216,
+      "sum_from_count": 70,
+      "expected_sum": 70,
+      "matches": true
+    },
+    {
+      "N": 1099,
+      "p": 157,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 10112,
+      "sum_from_count": 164,
+      "expected_sum": 164,
+      "matches": true
+    },
+    {
+      "N": 1101,
+      "p": 367,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 11776,
+      "sum_from_count": 370,
+      "expected_sum": 370,
+      "matches": true
+    },
+    {
+      "N": 1111,
+      "p": 101,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 9792,
+      "sum_from_count": 112,
+      "expected_sum": 112,
+      "matches": true
+    },
+    {
+      "N": 1115,
+      "p": 223,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 10752,
+      "sum_from_count": 228,
+      "expected_sum": 228,
+      "matches": true
+    },
+    {
+      "N": 1119,
+      "p": 373,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 11968,
+      "sum_from_count": 376,
+      "expected_sum": 376,
+      "matches": true
+    },
+    {
+      "N": 1121,
+      "p": 59,
+      "q": 19,
+      "r4_by_independent_coefficient_count": 9600,
+      "sum_from_count": 78,
+      "expected_sum": 78,
+      "matches": true
+    },
+    {
+      "N": 1133,
+      "p": 103,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 9984,
+      "sum_from_count": 114,
+      "expected_sum": 114,
+      "matches": true
+    },
+    {
+      "N": 1135,
+      "p": 227,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 10944,
+      "sum_from_count": 232,
+      "expected_sum": 232,
+      "matches": true
+    },
+    {
+      "N": 1137,
+      "p": 379,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 12160,
+      "sum_from_count": 382,
+      "expected_sum": 382,
+      "matches": true
+    },
+    {
+      "N": 1139,
+      "p": 67,
+      "q": 17,
+      "r4_by_independent_coefficient_count": 9792,
+      "sum_from_count": 84,
+      "expected_sum": 84,
+      "matches": true
+    },
+    {
+      "N": 1141,
+      "p": 163,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 10496,
+      "sum_from_count": 170,
+      "expected_sum": 170,
+      "matches": true
+    },
+    {
+      "N": 1145,
+      "p": 229,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 11040,
+      "sum_from_count": 234,
+      "expected_sum": 234,
+      "matches": true
+    },
+    {
+      "N": 1147,
+      "p": 37,
+      "q": 31,
+      "r4_by_independent_coefficient_count": 9728,
+      "sum_from_count": 68,
+      "expected_sum": 68,
+      "matches": true
+    },
+    {
+      "N": 1149,
+      "p": 383,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 12288,
+      "sum_from_count": 386,
+      "expected_sum": 386,
+      "matches": true
+    },
+    {
+      "N": 1157,
+      "p": 89,
+      "q": 13,
+      "r4_by_independent_coefficient_count": 10080,
+      "sum_from_count": 102,
+      "expected_sum": 102,
+      "matches": true
+    },
+    {
+      "N": 1159,
+      "p": 61,
+      "q": 19,
+      "r4_by_independent_coefficient_count": 9920,
+      "sum_from_count": 80,
+      "expected_sum": 80,
+      "matches": true
+    },
+    {
+      "N": 1165,
+      "p": 233,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 11232,
+      "sum_from_count": 238,
+      "expected_sum": 238,
+      "matches": true
+    },
+    {
+      "N": 1167,
+      "p": 389,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 12480,
+      "sum_from_count": 392,
+      "expected_sum": 392,
+      "matches": true
+    },
+    {
+      "N": 1169,
+      "p": 167,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 10752,
+      "sum_from_count": 174,
+      "expected_sum": 174,
+      "matches": true
+    },
+    {
+      "N": 1177,
+      "p": 107,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 10368,
+      "sum_from_count": 118,
+      "expected_sum": 118,
+      "matches": true
+    },
+    {
+      "N": 1189,
+      "p": 41,
+      "q": 29,
+      "r4_by_independent_coefficient_count": 10080,
+      "sum_from_count": 70,
+      "expected_sum": 70,
+      "matches": true
+    },
+    {
+      "N": 1191,
+      "p": 397,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 12736,
+      "sum_from_count": 400,
+      "expected_sum": 400,
+      "matches": true
+    },
+    {
+      "N": 1195,
+      "p": 239,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 11520,
+      "sum_from_count": 244,
+      "expected_sum": 244,
+      "matches": true
+    },
+    {
+      "N": 1199,
+      "p": 109,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 10560,
+      "sum_from_count": 120,
+      "expected_sum": 120,
+      "matches": true
+    },
+    {
+      "N": 1203,
+      "p": 401,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 12864,
+      "sum_from_count": 404,
+      "expected_sum": 404,
+      "matches": true
+    },
+    {
+      "N": 1205,
+      "p": 241,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 11616,
+      "sum_from_count": 246,
+      "expected_sum": 246,
+      "matches": true
+    },
+    {
+      "N": 1207,
+      "p": 71,
+      "q": 17,
+      "r4_by_independent_coefficient_count": 10368,
+      "sum_from_count": 88,
+      "expected_sum": 88,
+      "matches": true
+    },
+    {
+      "N": 1211,
+      "p": 173,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 11136,
+      "sum_from_count": 180,
+      "expected_sum": 180,
+      "matches": true
+    },
+    {
+      "N": 1219,
+      "p": 53,
+      "q": 23,
+      "r4_by_independent_coefficient_count": 10368,
+      "sum_from_count": 76,
+      "expected_sum": 76,
+      "matches": true
+    },
+    {
+      "N": 1227,
+      "p": 409,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 13120,
+      "sum_from_count": 412,
+      "expected_sum": 412,
+      "matches": true
+    },
+    {
+      "N": 1241,
+      "p": 73,
+      "q": 17,
+      "r4_by_independent_coefficient_count": 10656,
+      "sum_from_count": 90,
+      "expected_sum": 90,
+      "matches": true
+    },
+    {
+      "N": 1243,
+      "p": 113,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 10944,
+      "sum_from_count": 124,
+      "expected_sum": 124,
+      "matches": true
+    },
+    {
+      "N": 1247,
+      "p": 43,
+      "q": 29,
+      "r4_by_independent_coefficient_count": 10560,
+      "sum_from_count": 72,
+      "expected_sum": 72,
+      "matches": true
+    },
+    {
+      "N": 1253,
+      "p": 179,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 11520,
+      "sum_from_count": 186,
+      "expected_sum": 186,
+      "matches": true
+    },
+    {
+      "N": 1255,
+      "p": 251,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 12096,
+      "sum_from_count": 256,
+      "expected_sum": 256,
+      "matches": true
+    },
+    {
+      "N": 1257,
+      "p": 419,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 13440,
+      "sum_from_count": 422,
+      "expected_sum": 422,
+      "matches": true
+    },
+    {
+      "N": 1261,
+      "p": 97,
+      "q": 13,
+      "r4_by_independent_coefficient_count": 10976,
+      "sum_from_count": 110,
+      "expected_sum": 110,
+      "matches": true
+    },
+    {
+      "N": 1263,
+      "p": 421,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 13504,
+      "sum_from_count": 424,
+      "expected_sum": 424,
+      "matches": true
+    },
+    {
+      "N": 1267,
+      "p": 181,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 11648,
+      "sum_from_count": 188,
+      "expected_sum": 188,
+      "matches": true
+    },
+    {
+      "N": 1271,
+      "p": 41,
+      "q": 31,
+      "r4_by_independent_coefficient_count": 10752,
+      "sum_from_count": 72,
+      "expected_sum": 72,
+      "matches": true
+    },
+    {
+      "N": 1273,
+      "p": 67,
+      "q": 19,
+      "r4_by_independent_coefficient_count": 10880,
+      "sum_from_count": 86,
+      "expected_sum": 86,
+      "matches": true
+    },
+    {
+      "N": 1285,
+      "p": 257,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 12384,
+      "sum_from_count": 262,
+      "expected_sum": 262,
+      "matches": true
+    },
+    {
+      "N": 1293,
+      "p": 431,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 13824,
+      "sum_from_count": 434,
+      "expected_sum": 434,
+      "matches": true
+    },
+    {
+      "N": 1299,
+      "p": 433,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 13888,
+      "sum_from_count": 436,
+      "expected_sum": 436,
+      "matches": true
+    },
+    {
+      "N": 1313,
+      "p": 101,
+      "q": 13,
+      "r4_by_independent_coefficient_count": 11424,
+      "sum_from_count": 114,
+      "expected_sum": 114,
+      "matches": true
+    },
+    {
+      "N": 1315,
+      "p": 263,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 12672,
+      "sum_from_count": 268,
+      "expected_sum": 268,
+      "matches": true
+    },
+    {
+      "N": 1317,
+      "p": 439,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 14080,
+      "sum_from_count": 442,
+      "expected_sum": 442,
+      "matches": true
+    },
+    {
+      "N": 1329,
+      "p": 443,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 14208,
+      "sum_from_count": 446,
+      "expected_sum": 446,
+      "matches": true
+    },
+    {
+      "N": 1333,
+      "p": 43,
+      "q": 31,
+      "r4_by_independent_coefficient_count": 11264,
+      "sum_from_count": 74,
+      "expected_sum": 74,
+      "matches": true
+    },
+    {
+      "N": 1337,
+      "p": 191,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 12288,
+      "sum_from_count": 198,
+      "expected_sum": 198,
+      "matches": true
+    },
+    {
+      "N": 1339,
+      "p": 103,
+      "q": 13,
+      "r4_by_independent_coefficient_count": 11648,
+      "sum_from_count": 116,
+      "expected_sum": 116,
+      "matches": true
+    },
+    {
+      "N": 1343,
+      "p": 79,
+      "q": 17,
+      "r4_by_independent_coefficient_count": 11520,
+      "sum_from_count": 96,
+      "expected_sum": 96,
+      "matches": true
+    },
+    {
+      "N": 1345,
+      "p": 269,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 12960,
+      "sum_from_count": 274,
+      "expected_sum": 274,
+      "matches": true
+    },
+    {
+      "N": 1347,
+      "p": 449,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 14400,
+      "sum_from_count": 452,
+      "expected_sum": 452,
+      "matches": true
+    },
+    {
+      "N": 1349,
+      "p": 71,
+      "q": 19,
+      "r4_by_independent_coefficient_count": 11520,
+      "sum_from_count": 90,
+      "expected_sum": 90,
+      "matches": true
+    },
+    {
+      "N": 1351,
+      "p": 193,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 12416,
+      "sum_from_count": 200,
+      "expected_sum": 200,
+      "matches": true
+    },
+    {
+      "N": 1355,
+      "p": 271,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 13056,
+      "sum_from_count": 276,
+      "expected_sum": 276,
+      "matches": true
+    },
+    {
+      "N": 1357,
+      "p": 59,
+      "q": 23,
+      "r4_by_independent_coefficient_count": 11520,
+      "sum_from_count": 82,
+      "expected_sum": 82,
+      "matches": true
+    },
+    {
+      "N": 1363,
+      "p": 47,
+      "q": 29,
+      "r4_by_independent_coefficient_count": 11520,
+      "sum_from_count": 76,
+      "expected_sum": 76,
+      "matches": true
+    },
+    {
+      "N": 1371,
+      "p": 457,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 14656,
+      "sum_from_count": 460,
+      "expected_sum": 460,
+      "matches": true
+    },
+    {
+      "N": 1379,
+      "p": 197,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 12672,
+      "sum_from_count": 204,
+      "expected_sum": 204,
+      "matches": true
+    },
+    {
+      "N": 1383,
+      "p": 461,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 14784,
+      "sum_from_count": 464,
+      "expected_sum": 464,
+      "matches": true
+    },
+    {
+      "N": 1385,
+      "p": 277,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 13344,
+      "sum_from_count": 282,
+      "expected_sum": 282,
+      "matches": true
+    },
+    {
+      "N": 1387,
+      "p": 73,
+      "q": 19,
+      "r4_by_independent_coefficient_count": 11840,
+      "sum_from_count": 92,
+      "expected_sum": 92,
+      "matches": true
+    },
+    {
+      "N": 1389,
+      "p": 463,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 14848,
+      "sum_from_count": 466,
+      "expected_sum": 466,
+      "matches": true
+    },
+    {
+      "N": 1391,
+      "p": 107,
+      "q": 13,
+      "r4_by_independent_coefficient_count": 12096,
+      "sum_from_count": 120,
+      "expected_sum": 120,
+      "matches": true
+    },
+    {
+      "N": 1393,
+      "p": 199,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 12800,
+      "sum_from_count": 206,
+      "expected_sum": 206,
+      "matches": true
+    },
+    {
+      "N": 1397,
+      "p": 127,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 12288,
+      "sum_from_count": 138,
+      "expected_sum": 138,
+      "matches": true
+    },
+    {
+      "N": 1401,
+      "p": 467,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 14976,
+      "sum_from_count": 470,
+      "expected_sum": 470,
+      "matches": true
+    },
+    {
+      "N": 1403,
+      "p": 61,
+      "q": 23,
+      "r4_by_independent_coefficient_count": 11904,
+      "sum_from_count": 84,
+      "expected_sum": 84,
+      "matches": true
+    },
+    {
+      "N": 1405,
+      "p": 281,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 13536,
+      "sum_from_count": 286,
+      "expected_sum": 286,
+      "matches": true
+    },
+    {
+      "N": 1411,
+      "p": 83,
+      "q": 17,
+      "r4_by_independent_coefficient_count": 12096,
+      "sum_from_count": 100,
+      "expected_sum": 100,
+      "matches": true
+    },
+    {
+      "N": 1415,
+      "p": 283,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 13632,
+      "sum_from_count": 288,
+      "expected_sum": 288,
+      "matches": true
+    },
+    {
+      "N": 1417,
+      "p": 109,
+      "q": 13,
+      "r4_by_independent_coefficient_count": 12320,
+      "sum_from_count": 122,
+      "expected_sum": 122,
+      "matches": true
+    },
+    {
+      "N": 1437,
+      "p": 479,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 15360,
+      "sum_from_count": 482,
+      "expected_sum": 482,
+      "matches": true
+    },
+    {
+      "N": 1441,
+      "p": 131,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 12672,
+      "sum_from_count": 142,
+      "expected_sum": 142,
+      "matches": true
+    },
+    {
+      "N": 1457,
+      "p": 47,
+      "q": 31,
+      "r4_by_independent_coefficient_count": 12288,
+      "sum_from_count": 78,
+      "expected_sum": 78,
+      "matches": true
+    },
+    {
+      "N": 1461,
+      "p": 487,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 15616,
+      "sum_from_count": 490,
+      "expected_sum": 490,
+      "matches": true
+    },
+    {
+      "N": 1465,
+      "p": 293,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 14112,
+      "sum_from_count": 298,
+      "expected_sum": 298,
+      "matches": true
+    },
+    {
+      "N": 1469,
+      "p": 113,
+      "q": 13,
+      "r4_by_independent_coefficient_count": 12768,
+      "sum_from_count": 126,
+      "expected_sum": 126,
+      "matches": true
+    },
+    {
+      "N": 1473,
+      "p": 491,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 15744,
+      "sum_from_count": 494,
+      "expected_sum": 494,
+      "matches": true
+    },
+    {
+      "N": 1477,
+      "p": 211,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 13568,
+      "sum_from_count": 218,
+      "expected_sum": 218,
+      "matches": true
+    },
+    {
+      "N": 1497,
+      "p": 499,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 16000,
+      "sum_from_count": 502,
+      "expected_sum": 502,
+      "matches": true
+    },
+    {
+      "N": 1501,
+      "p": 79,
+      "q": 19,
+      "r4_by_independent_coefficient_count": 12800,
+      "sum_from_count": 98,
+      "expected_sum": 98,
+      "matches": true
+    },
+    {
+      "N": 1507,
+      "p": 137,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 13248,
+      "sum_from_count": 148,
+      "expected_sum": 148,
+      "matches": true
+    },
+    {
+      "N": 1509,
+      "p": 503,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 16128,
+      "sum_from_count": 506,
+      "expected_sum": 506,
+      "matches": true
+    },
+    {
+      "N": 1513,
+      "p": 89,
+      "q": 17,
+      "r4_by_independent_coefficient_count": 12960,
+      "sum_from_count": 106,
+      "expected_sum": 106,
+      "matches": true
+    },
+    {
+      "N": 1517,
+      "p": 41,
+      "q": 37,
+      "r4_by_independent_coefficient_count": 12768,
+      "sum_from_count": 78,
+      "expected_sum": 78,
+      "matches": true
+    },
+    {
+      "N": 1527,
+      "p": 509,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 16320,
+      "sum_from_count": 512,
+      "expected_sum": 512,
+      "matches": true
+    },
+    {
+      "N": 1529,
+      "p": 139,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 13440,
+      "sum_from_count": 150,
+      "expected_sum": 150,
+      "matches": true
+    },
+    {
+      "N": 1535,
+      "p": 307,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 14784,
+      "sum_from_count": 312,
+      "expected_sum": 312,
+      "matches": true
+    },
+    {
+      "N": 1537,
+      "p": 53,
+      "q": 29,
+      "r4_by_independent_coefficient_count": 12960,
+      "sum_from_count": 82,
+      "expected_sum": 82,
+      "matches": true
+    },
+    {
+      "N": 1541,
+      "p": 67,
+      "q": 23,
+      "r4_by_independent_coefficient_count": 13056,
+      "sum_from_count": 90,
+      "expected_sum": 90,
+      "matches": true
+    },
+    {
+      "N": 1555,
+      "p": 311,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 14976,
+      "sum_from_count": 316,
+      "expected_sum": 316,
+      "matches": true
+    },
+    {
+      "N": 1561,
+      "p": 223,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 14336,
+      "sum_from_count": 230,
+      "expected_sum": 230,
+      "matches": true
+    },
+    {
+      "N": 1563,
+      "p": 521,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 16704,
+      "sum_from_count": 524,
+      "expected_sum": 524,
+      "matches": true
+    },
+    {
+      "N": 1565,
+      "p": 313,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 15072,
+      "sum_from_count": 318,
+      "expected_sum": 318,
+      "matches": true
+    },
+    {
+      "N": 1569,
+      "p": 523,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 16768,
+      "sum_from_count": 526,
+      "expected_sum": 526,
+      "matches": true
+    },
+    {
+      "N": 1577,
+      "p": 83,
+      "q": 19,
+      "r4_by_independent_coefficient_count": 13440,
+      "sum_from_count": 102,
+      "expected_sum": 102,
+      "matches": true
+    },
+    {
+      "N": 1585,
+      "p": 317,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 15264,
+      "sum_from_count": 322,
+      "expected_sum": 322,
+      "matches": true
+    },
+    {
+      "N": 1589,
+      "p": 227,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 14592,
+      "sum_from_count": 234,
+      "expected_sum": 234,
+      "matches": true
+    },
+    {
+      "N": 1591,
+      "p": 43,
+      "q": 37,
+      "r4_by_independent_coefficient_count": 13376,
+      "sum_from_count": 80,
+      "expected_sum": 80,
+      "matches": true
+    },
+    {
+      "N": 1603,
+      "p": 229,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 14720,
+      "sum_from_count": 236,
+      "expected_sum": 236,
+      "matches": true
+    },
+    {
+      "N": 1623,
+      "p": 541,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 17344,
+      "sum_from_count": 544,
+      "expected_sum": 544,
+      "matches": true
+    },
+    {
+      "N": 1631,
+      "p": 233,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 14976,
+      "sum_from_count": 240,
+      "expected_sum": 240,
+      "matches": true
+    },
+    {
+      "N": 1633,
+      "p": 71,
+      "q": 23,
+      "r4_by_independent_coefficient_count": 13824,
+      "sum_from_count": 94,
+      "expected_sum": 94,
+      "matches": true
+    },
+    {
+      "N": 1639,
+      "p": 149,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 14400,
+      "sum_from_count": 160,
+      "expected_sum": 160,
+      "matches": true
+    },
+    {
+      "N": 1641,
+      "p": 547,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 17536,
+      "sum_from_count": 550,
+      "expected_sum": 550,
+      "matches": true
+    },
+    {
+      "N": 1643,
+      "p": 53,
+      "q": 31,
+      "r4_by_independent_coefficient_count": 13824,
+      "sum_from_count": 84,
+      "expected_sum": 84,
+      "matches": true
+    },
+    {
+      "N": 1649,
+      "p": 97,
+      "q": 17,
+      "r4_by_independent_coefficient_count": 14112,
+      "sum_from_count": 114,
+      "expected_sum": 114,
+      "matches": true
+    },
+    {
+      "N": 1651,
+      "p": 127,
+      "q": 13,
+      "r4_by_independent_coefficient_count": 14336,
+      "sum_from_count": 140,
+      "expected_sum": 140,
+      "matches": true
+    },
+    {
+      "N": 1655,
+      "p": 331,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 15936,
+      "sum_from_count": 336,
+      "expected_sum": 336,
+      "matches": true
+    },
+    {
+      "N": 1661,
+      "p": 151,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 14592,
+      "sum_from_count": 162,
+      "expected_sum": 162,
+      "matches": true
+    },
+    {
+      "N": 1671,
+      "p": 557,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 17856,
+      "sum_from_count": 560,
+      "expected_sum": 560,
+      "matches": true
+    },
+    {
+      "N": 1673,
+      "p": 239,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 15360,
+      "sum_from_count": 246,
+      "expected_sum": 246,
+      "matches": true
+    },
+    {
+      "N": 1679,
+      "p": 73,
+      "q": 23,
+      "r4_by_independent_coefficient_count": 14208,
+      "sum_from_count": 96,
+      "expected_sum": 96,
+      "matches": true
+    },
+    {
+      "N": 1685,
+      "p": 337,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 16224,
+      "sum_from_count": 342,
+      "expected_sum": 342,
+      "matches": true
+    },
+    {
+      "N": 1687,
+      "p": 241,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 15488,
+      "sum_from_count": 248,
+      "expected_sum": 248,
+      "matches": true
+    },
+    {
+      "N": 1689,
+      "p": 563,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 18048,
+      "sum_from_count": 566,
+      "expected_sum": 566,
+      "matches": true
+    },
+    {
+      "N": 1691,
+      "p": 89,
+      "q": 19,
+      "r4_by_independent_coefficient_count": 14400,
+      "sum_from_count": 108,
+      "expected_sum": 108,
+      "matches": true
+    },
+    {
+      "N": 1703,
+      "p": 131,
+      "q": 13,
+      "r4_by_independent_coefficient_count": 14784,
+      "sum_from_count": 144,
+      "expected_sum": 144,
+      "matches": true
+    },
+    {
+      "N": 1707,
+      "p": 569,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 18240,
+      "sum_from_count": 572,
+      "expected_sum": 572,
+      "matches": true
+    },
+    {
+      "N": 1711,
+      "p": 59,
+      "q": 29,
+      "r4_by_independent_coefficient_count": 14400,
+      "sum_from_count": 88,
+      "expected_sum": 88,
+      "matches": true
+    },
+    {
+      "N": 1713,
+      "p": 571,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 18304,
+      "sum_from_count": 574,
+      "expected_sum": 574,
+      "matches": true
+    },
+    {
+      "N": 1717,
+      "p": 101,
+      "q": 17,
+      "r4_by_independent_coefficient_count": 14688,
+      "sum_from_count": 118,
+      "expected_sum": 118,
+      "matches": true
+    },
+    {
+      "N": 1727,
+      "p": 157,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 15168,
+      "sum_from_count": 168,
+      "expected_sum": 168,
+      "matches": true
+    },
+    {
+      "N": 1731,
+      "p": 577,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 18496,
+      "sum_from_count": 580,
+      "expected_sum": 580,
+      "matches": true
+    },
+    {
+      "N": 1735,
+      "p": 347,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 16704,
+      "sum_from_count": 352,
+      "expected_sum": 352,
+      "matches": true
+    },
+    {
+      "N": 1739,
+      "p": 47,
+      "q": 37,
+      "r4_by_independent_coefficient_count": 14592,
+      "sum_from_count": 84,
+      "expected_sum": 84,
+      "matches": true
+    },
+    {
+      "N": 1745,
+      "p": 349,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 16800,
+      "sum_from_count": 354,
+      "expected_sum": 354,
+      "matches": true
+    },
+    {
+      "N": 1751,
+      "p": 103,
+      "q": 17,
+      "r4_by_independent_coefficient_count": 14976,
+      "sum_from_count": 120,
+      "expected_sum": 120,
+      "matches": true
+    },
+    {
+      "N": 1757,
+      "p": 251,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 16128,
+      "sum_from_count": 258,
+      "expected_sum": 258,
+      "matches": true
+    },
+    {
+      "N": 1761,
+      "p": 587,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 18816,
+      "sum_from_count": 590,
+      "expected_sum": 590,
+      "matches": true
+    },
+    {
+      "N": 1763,
+      "p": 43,
+      "q": 41,
+      "r4_by_independent_coefficient_count": 14784,
+      "sum_from_count": 84,
+      "expected_sum": 84,
+      "matches": true
+    },
+    {
+      "N": 1765,
+      "p": 353,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 16992,
+      "sum_from_count": 358,
+      "expected_sum": 358,
+      "matches": true
+    },
+    {
+      "N": 1769,
+      "p": 61,
+      "q": 29,
+      "r4_by_independent_coefficient_count": 14880,
+      "sum_from_count": 90,
+      "expected_sum": 90,
+      "matches": true
+    },
+    {
+      "N": 1779,
+      "p": 593,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 19008,
+      "sum_from_count": 596,
+      "expected_sum": 596,
+      "matches": true
+    },
+    {
+      "N": 1781,
+      "p": 137,
+      "q": 13,
+      "r4_by_independent_coefficient_count": 15456,
+      "sum_from_count": 150,
+      "expected_sum": 150,
+      "matches": true
+    },
+    {
+      "N": 1793,
+      "p": 163,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 15744,
+      "sum_from_count": 174,
+      "expected_sum": 174,
+      "matches": true
+    },
+    {
+      "N": 1795,
+      "p": 359,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 17280,
+      "sum_from_count": 364,
+      "expected_sum": 364,
+      "matches": true
+    },
+    {
+      "N": 1797,
+      "p": 599,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 19200,
+      "sum_from_count": 602,
+      "expected_sum": 602,
+      "matches": true
+    },
+    {
+      "N": 1799,
+      "p": 257,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 16512,
+      "sum_from_count": 264,
+      "expected_sum": 264,
+      "matches": true
+    },
+    {
+      "N": 1803,
+      "p": 601,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 19264,
+      "sum_from_count": 604,
+      "expected_sum": 604,
+      "matches": true
+    },
+    {
+      "N": 1807,
+      "p": 139,
+      "q": 13,
+      "r4_by_independent_coefficient_count": 15680,
+      "sum_from_count": 152,
+      "expected_sum": 152,
+      "matches": true
+    },
+    {
+      "N": 1817,
+      "p": 79,
+      "q": 23,
+      "r4_by_independent_coefficient_count": 15360,
+      "sum_from_count": 102,
+      "expected_sum": 102,
+      "matches": true
+    },
+    {
+      "N": 1819,
+      "p": 107,
+      "q": 17,
+      "r4_by_independent_coefficient_count": 15552,
+      "sum_from_count": 124,
+      "expected_sum": 124,
+      "matches": true
+    },
+    {
+      "N": 1821,
+      "p": 607,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 19456,
+      "sum_from_count": 610,
+      "expected_sum": 610,
+      "matches": true
+    },
+    {
+      "N": 1829,
+      "p": 59,
+      "q": 31,
+      "r4_by_independent_coefficient_count": 15360,
+      "sum_from_count": 90,
+      "expected_sum": 90,
+      "matches": true
+    },
+    {
+      "N": 1835,
+      "p": 367,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 17664,
+      "sum_from_count": 372,
+      "expected_sum": 372,
+      "matches": true
+    },
+    {
+      "N": 1837,
+      "p": 167,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 16128,
+      "sum_from_count": 178,
+      "expected_sum": 178,
+      "matches": true
+    },
+    {
+      "N": 1839,
+      "p": 613,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 19648,
+      "sum_from_count": 616,
+      "expected_sum": 616,
+      "matches": true
+    },
+    {
+      "N": 1841,
+      "p": 263,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 16896,
+      "sum_from_count": 270,
+      "expected_sum": 270,
+      "matches": true
+    },
+    {
+      "N": 1843,
+      "p": 97,
+      "q": 19,
+      "r4_by_independent_coefficient_count": 15680,
+      "sum_from_count": 116,
+      "expected_sum": 116,
+      "matches": true
+    },
+    {
+      "N": 1851,
+      "p": 617,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 19776,
+      "sum_from_count": 620,
+      "expected_sum": 620,
+      "matches": true
+    },
+    {
+      "N": 1853,
+      "p": 109,
+      "q": 17,
+      "r4_by_independent_coefficient_count": 15840,
+      "sum_from_count": 126,
+      "expected_sum": 126,
+      "matches": true
+    },
+    {
+      "N": 1857,
+      "p": 619,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 19840,
+      "sum_from_count": 622,
+      "expected_sum": 622,
+      "matches": true
+    },
+    {
+      "N": 1865,
+      "p": 373,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 17952,
+      "sum_from_count": 378,
+      "expected_sum": 378,
+      "matches": true
+    },
+    {
+      "N": 1883,
+      "p": 269,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 17280,
+      "sum_from_count": 276,
+      "expected_sum": 276,
+      "matches": true
+    },
+    {
+      "N": 1891,
+      "p": 61,
+      "q": 31,
+      "r4_by_independent_coefficient_count": 15872,
+      "sum_from_count": 92,
+      "expected_sum": 92,
+      "matches": true
+    },
+    {
+      "N": 1893,
+      "p": 631,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 20224,
+      "sum_from_count": 634,
+      "expected_sum": 634,
+      "matches": true
+    },
+    {
+      "N": 1895,
+      "p": 379,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 18240,
+      "sum_from_count": 384,
+      "expected_sum": 384,
+      "matches": true
+    },
+    {
+      "N": 1897,
+      "p": 271,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 17408,
+      "sum_from_count": 278,
+      "expected_sum": 278,
+      "matches": true
+    },
+    {
+      "N": 1903,
+      "p": 173,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 16704,
+      "sum_from_count": 184,
+      "expected_sum": 184,
+      "matches": true
+    },
+    {
+      "N": 1909,
+      "p": 83,
+      "q": 23,
+      "r4_by_independent_coefficient_count": 16128,
+      "sum_from_count": 106,
+      "expected_sum": 106,
+      "matches": true
+    },
+    {
+      "N": 1915,
+      "p": 383,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 18432,
+      "sum_from_count": 388,
+      "expected_sum": 388,
+      "matches": true
+    },
+    {
+      "N": 1919,
+      "p": 101,
+      "q": 19,
+      "r4_by_independent_coefficient_count": 16320,
+      "sum_from_count": 120,
+      "expected_sum": 120,
+      "matches": true
+    },
+    {
+      "N": 1921,
+      "p": 113,
+      "q": 17,
+      "r4_by_independent_coefficient_count": 16416,
+      "sum_from_count": 130,
+      "expected_sum": 130,
+      "matches": true
+    },
+    {
+      "N": 1923,
+      "p": 641,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 20544,
+      "sum_from_count": 644,
+      "expected_sum": 644,
+      "matches": true
+    },
+    {
+      "N": 1927,
+      "p": 47,
+      "q": 41,
+      "r4_by_independent_coefficient_count": 16128,
+      "sum_from_count": 88,
+      "expected_sum": 88,
+      "matches": true
+    },
+    {
+      "N": 1929,
+      "p": 643,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 20608,
+      "sum_from_count": 646,
+      "expected_sum": 646,
+      "matches": true
+    },
+    {
+      "N": 1937,
+      "p": 149,
+      "q": 13,
+      "r4_by_independent_coefficient_count": 16800,
+      "sum_from_count": 162,
+      "expected_sum": 162,
+      "matches": true
+    },
+    {
+      "N": 1939,
+      "p": 277,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 17792,
+      "sum_from_count": 284,
+      "expected_sum": 284,
+      "matches": true
+    },
+    {
+      "N": 1941,
+      "p": 647,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 20736,
+      "sum_from_count": 650,
+      "expected_sum": 650,
+      "matches": true
+    },
+    {
+      "N": 1943,
+      "p": 67,
+      "q": 29,
+      "r4_by_independent_coefficient_count": 16320,
+      "sum_from_count": 96,
+      "expected_sum": 96,
+      "matches": true
+    },
+    {
+      "N": 1945,
+      "p": 389,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 18720,
+      "sum_from_count": 394,
+      "expected_sum": 394,
+      "matches": true
+    },
+    {
+      "N": 1957,
+      "p": 103,
+      "q": 19,
+      "r4_by_independent_coefficient_count": 16640,
+      "sum_from_count": 122,
+      "expected_sum": 122,
+      "matches": true
+    },
+    {
+      "N": 1959,
+      "p": 653,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 20928,
+      "sum_from_count": 656,
+      "expected_sum": 656,
+      "matches": true
+    },
+    {
+      "N": 1961,
+      "p": 53,
+      "q": 37,
+      "r4_by_independent_coefficient_count": 16416,
+      "sum_from_count": 90,
+      "expected_sum": 90,
+      "matches": true
+    },
+    {
+      "N": 1963,
+      "p": 151,
+      "q": 13,
+      "r4_by_independent_coefficient_count": 17024,
+      "sum_from_count": 164,
+      "expected_sum": 164,
+      "matches": true
+    },
+    {
+      "N": 1967,
+      "p": 281,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 18048,
+      "sum_from_count": 288,
+      "expected_sum": 288,
+      "matches": true
+    },
+    {
+      "N": 1969,
+      "p": 179,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 17280,
+      "sum_from_count": 190,
+      "expected_sum": 190,
+      "matches": true
+    },
+    {
+      "N": 1977,
+      "p": 659,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 21120,
+      "sum_from_count": 662,
+      "expected_sum": 662,
+      "matches": true
+    },
+    {
+      "N": 1981,
+      "p": 283,
+      "q": 7,
+      "r4_by_independent_coefficient_count": 18176,
+      "sum_from_count": 290,
+      "expected_sum": 290,
+      "matches": true
+    },
+    {
+      "N": 1983,
+      "p": 661,
+      "q": 3,
+      "r4_by_independent_coefficient_count": 21184,
+      "sum_from_count": 664,
+      "expected_sum": 664,
+      "matches": true
+    },
+    {
+      "N": 1985,
+      "p": 397,
+      "q": 5,
+      "r4_by_independent_coefficient_count": 19104,
+      "sum_from_count": 402,
+      "expected_sum": 402,
+      "matches": true
+    },
+    {
+      "N": 1991,
+      "p": 181,
+      "q": 11,
+      "r4_by_independent_coefficient_count": 17472,
+      "sum_from_count": 192,
+      "expected_sum": 192,
+      "matches": true
+    }
+  ]
+}

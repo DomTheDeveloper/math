@@ -1,0 +1,29 @@
+All seven exact checks passed for each of the 396 pairs (2,772 successful assertions).
+The smooth count estimate met the strict error threshold on 36 of 396 cases, or approximately 9.09\%. This is a finite-collection result.
+\begin{center}\begin{tabular}{lrr}\toprule
+Supplied factor ratio & Cases & Error below $16$\\\midrule
+$1\le p/q<2$ & 42 & 33 \\
+$2\le p/q<4$ & 50 & 3 \\
+$4\le p/q<16$ & 108 & 0 \\
+$p/q\ge16$ & 196 & 0 \\
+\bottomrule\end{tabular}\end{center}
+At grid sizes 4,097, 16,385, and 65,537, the following strict interior grid-minimum counts agreed. They are numerical sampled counts, not certified counts of every continuous stationary point.
+\begin{center}\begin{tabular}{rrrr}\toprule
+$N$ & First grid & Second grid & Third grid\\\midrule
+77 & 29 & 29 & 29\\
+143 & 59 & 59 & 59\\
+221 & 95 & 95 & 95\\
+437 & 197 & 197 & 197\\
+\bottomrule\end{tabular}\end{center}
+\begin{center}\begin{tabular}{lr}\toprule
+Finite-index audit quantity & Recorded value\\\midrule
+$T_{\rm setup}$ & 0.004783 s \\
+$T_{\rm build}$ & 0.256345 s \\
+Total $T_{\rm online}$, 396 queries & 0.001529 s \\
+Total $T_{\rm verify}$ & 0.013625 s \\
+Accounted first answer & 0.261260 s \\
+Accounted amortized query & 0.000698 s \\
+Index payload & 16,008 bytes \\
+Peak traced Python allocation & 490,209 bytes \\
+Coefficient-addition updates & 71,618 \\
+\bottomrule\end{tabular}\end{center}

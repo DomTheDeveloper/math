@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reversible Shapes and the Cost of Arithmetic Selection | Dom the Developer</title>
+<meta name="author" content="Dom the Developer">
+<meta name="description" content="Exact circles, cones, four-dimensional sphere counts and a compact five-dimensional curve for N=pq, with proofs, bounded checks and explicit selection limits.">
+<link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/reversible-shapes/">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#202b38;--muted:#526071;--blue:#16456c;--wine:#7c354d;--rule:#ced6df;--wash:#f1f5f8}
+html{background:#fff;color:var(--ink);scroll-padding-top:1rem}
+body{max-width:68rem;margin:auto;padding:0 clamp(1rem,4vw,3rem) 3rem;font:1.08rem/1.65 Georgia,"Times New Roman",serif}
+a{color:var(--blue);text-underline-offset:.18em}a:hover{color:var(--wine)}a:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.skip{position:absolute;top:-10rem}.skip:focus{top:1rem;background:white;padding:.5rem;z-index:10}
+nav{padding:1.2rem 0;border-bottom:1px solid var(--rule);font:.91rem/1.5 system-ui,sans-serif}
+header{padding:2.7rem 0 1.7rem;border-bottom:3px double var(--wine)}
+.eyebrow{font:.78rem/1.4 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.13em;color:var(--wine)}
+h1,h2,h3{line-height:1.17;font-weight:600;text-wrap:balance}
+h1{font-size:clamp(2.35rem,5.8vw,4rem);letter-spacing:-.035em;margin:.6rem 0 1rem}
+h2{color:var(--wine);font-size:clamp(1.5rem,3vw,2rem);margin:2.6rem 0 .8rem}h3{font-size:1.2rem;margin:1.5rem 0 .6rem}
+p{margin:.7rem 0 1rem}.byline{font-style:italic;color:var(--muted)}.lead{font-size:1.2rem;max-width:55rem}
+.files{display:flex;flex-wrap:wrap;gap:.65rem 1.4rem;font:.94rem/1.5 system-ui,sans-serif;margin:1.25rem 0}
+.status{background:var(--wash);border-left:4px solid var(--blue);padding:.8rem 1.1rem;margin:1.4rem 0}.status p{margin:.3rem 0}
+figure{margin:1.6rem 0 2.1rem}figure img{width:100%;height:auto;display:block;border:1px solid var(--rule)}
+figcaption{font:.91rem/1.6 system-ui,sans-serif;color:var(--muted);margin:.65rem .1rem 0}
+.math,.table-scroll{overflow-x:auto}.math{padding:.2rem 0}
+table{border-collapse:collapse;width:100%;font:.93rem/1.55 system-ui,sans-serif;margin:1rem 0}
+th,td{padding:.8rem .75rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}th{background:var(--wash)}
+.small{font-size:.94rem;color:var(--muted)}li{margin:.5rem 0}footer{border-top:1px solid var(--rule);margin-top:2.7rem;padding-top:1rem}
+@media(max-width:520px){header{padding-top:1.7rem}body{font-size:1.02rem}th,td{min-width:10rem}h1{font-size:2.45rem}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Breadcrumb"><a href="../../../">Mathematics work</a> / <a href="../">RSA and integer factorization</a></nav>
+<main id="main">
+<header>
+<p class="eyebrow">Geometry · Arithmetic · Proof and experiment</p>
+<h1>Reversible Shapes</h1>
+<p class="lead">And the cost of arithmetic selection: circles, cones, a sphere in four-dimensional space, and a compact curve in five dimensions.</p>
+<p class="byline">By Dom the Developer · December 7, 2026</p>
+<div class="files"><a href="paper.pdf">Read the paper</a><a href="paper.tex">LaTeX source</a><a href="source.zip">Complete source archive</a><a href="verification.md">Verification scope</a></div>
+</header>
+<section aria-labelledby="finding">
+<h2 id="finding">Exact geometry, with an unresolved arithmetic selection step</h2>
+<p>For \(N=pq\), a geometric representation can encode the factors and decode a supplied point. The paper proves several such representations and tests what their smooth features reveal. A valid inverse formula alone does not locate the required point from \(N\).</p>
+<div class="status"><p><strong>Established:</strong> explicit coordinate inverses, exact intersection and count identities, and counterexamples to particular shortcuts.</p><p><strong>Unresolved:</strong> an efficient general selection rule. This work establishes no general factoring speedup or RSA-2048 recovery.</p></div>
+</section>
+<section aria-labelledby="circle">
+<h2 id="circle">The circle and the cone</h2>
+<p>Normalize the sum and difference to turn the product relation into a circle. With \(u=(p-q)/(p+q)\) and \(v=2\sqrt N/(p+q)\),</p>
+<div class="math">\[u^2+v^2=1,\qquad p=\sqrt N\,\frac{1+u}{v},\qquad q=\sqrt N\,\frac{1-u}{v}.\]</div>
+<p>The rational form uses \(w=2/(p+q)\), giving \(u^2+Nw^2=1\). The related cone satisfies \(S^2=D^2+4N\), where \(S=p+q\) and \(D=p-q\). Integer and parity conditions distinguish factor points from the continuous curve.</p>
+<figure><img src="figures/hyperbola-and-circle.png" width="2448" height="1224" alt="The product hyperbola for N=77 beside its normalized circle, with the supplied integer factor points marked."><figcaption>The same known product in two coordinate systems. Decoding a marked point is exact; choosing that point remains an arithmetic task.</figcaption></figure>
+</section>
+<section aria-labelledby="sphere">
+<h2 id="sphere">Four dimensions: the count contains the sum</h2>
+<p>Let \(R_4(N)\) count all signed, ordered integer quadruples on \(x_1^2+x_2^2+x_3^2+x_4^2=N\), including zeros. Jacobi's classical four-square theorem gives, for distinct odd primes,</p>
+<div class="math">\[R_4(N)=8(N+1+p+q).\]</div>
+<p>The exact count determines the sum \(p+q\). A certified estimate with absolute error strictly below \(16\) also suffices, because the count is a multiple of \(32\). This conditional identity supplies no efficient count evaluator.</p>
+<figure><img src="figures/four-dimensional-sphere.png" width="2448" height="1710" alt="Three-dimensional slices of the sphere for N=77, with exact counts at each integer fourth coordinate."><figcaption>The sphere is intrinsically three-dimensional and embedded in four-dimensional space. For this fixed example, the total signed, ordered count is 768.</figcaption></figure>
+<h3>What the smooth estimate misses</h3>
+<p>The balanced estimate \(B(N)=8(N+1+2\sqrt N)\) has exact deficit</p>
+<div class="math">\[R_4(N)-B(N)=8(\sqrt p-\sqrt q)^2.\]</div>
+<p>Among all 396 products of distinct odd primes at most 2,000, it meets the strict error threshold in <strong>36 cases</strong>. Success depends on the factor gap. This finite frequency makes no prediction about cryptographic inputs.</p>
+<figure><img src="figures/baseline-error.png" width="1710" height="1170" alt="Errors of the balanced count estimate across 396 supplied small semiprimes, with the strict 16-unit threshold marked."><figcaption>The additional audit figure records the actual errors on known small pairs. Full values and exact threshold checks appear in the <a href="artifacts/followup/results.json">experiment record</a>.</figcaption></figure>
+</section>
+<section aria-labelledby="torus">
+<h2 id="torus">Five dimensions: a compact, injective curve</h2>
+<p>A product of two circles records \(t\) and \(N/t\) modulo one. A fifth, monotone coordinate preserves the full parameter:</p>
+<div class="math">\[\Psi_N(t)=\left(\cos 2\pi t,\sin 2\pi t,\cos\frac{2\pi N}{t},\sin\frac{2\pi N}{t},\frac{t-\sqrt N}{t+\sqrt N}\right),\quad 1\le t\le N.\]</div>
+<p>The curve lies in \([-1,1]^5\). Its last coordinate \(h\) gives the inverse \(t=\sqrt N(1+h)/(1-h)\). Intersections with the line \((1,0,1,0,h)\) occur exactly when \(t\) and \(N/t\) are integers. Exchanging the factors swaps the circle pairs and reverses the height.</p>
+<figure><img src="figures/torus-and-integer-crossing.png" width="2250" height="1908" alt="Views of the compact torus construction and height coordinate, with integer crossings for the fixed product N=77."><figcaption>These are views of the exact construction, not a complete visualization of five independent spatial coordinates. The extra height coordinate makes the parametrization injective.</figcaption></figure>
+<h3>A unique zero does not make local descent reliable</h3>
+<p>For a semiprime, \(E_N(t)=\sin^2(\pi t)+\sin^2(\pi N/t)\) has a unique zero on \([2,\sqrt N]\), at the smaller prime. Yet at \(N=77\), \(t=7/2\) and \(t=11/2\) are strict interior local minima with value \(1\). Exact derivative signs also fail as a universal higher/lower indicator.</p>
+<p>The compact curve's length on this interval is \(\Theta(N)\). Compactness therefore does not make complete tracing short. This length statement concerns the displayed curve; it does not exclude every possible way to inspect its formula.</p>
+</section>
+<section aria-labelledby="directions">
+<h2 id="directions">Four directions, with explicit status</h2>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Direction</th><th scope="col">Completed</th><th scope="col">Still required</th></tr></thead>
+<tbody>
+<tr><td>Count approximation</td><td>Exact discrepancy, strict rounding threshold, and a 396-case audit.</td><td>An efficient count estimate with a proved error certificate.</td></tr>
+<tr><td>Global selection</td><td>Exact false minima, derivative-sign counterexamples, and arc-length bounds.</td><td>A globally valid selection principle with a complete cost bound.</td></tr>
+<tr><td>Structural validation</td><td>2,772 exact assertions and four numerical landscapes.</td><td>A universal proof for any proposed general method.</td></tr>
+<tr><td>Complete costs</td><td>Separate setup, build, query, verification, index storage, and peak-allocation records.</td><td>A justified large-input complexity theorem.</td></tr>
+</tbody></table></div>
+<p>The dense audit fixes its cutoff at 2,000 and uses supplied factor witnesses. Its measurements describe a finite count table, not unknown-factor discovery. Sample minima counts are observations on floating-point grids, not certified counts of all continuous stationary points.</p>
+<p>The manuscript contains written proofs and cites Jacobi's theorem as a classical input. <strong>No new Lean kernel verification is claimed.</strong> See the <a href="lean/README.md">formalization scope</a> and <a href="artifacts/publication-validation.json">publication receipt</a>.</p>
+</section>
+<section aria-labelledby="scale-study">
+<h2 id="scale-study">Follow-up: certified small shapes across size</h2>
+<p>A <a href="experiments/scale-patterns/">new fixed scaling study</a> checks 1,442 supplied prime-pair points spanning 4–21 bits. Three additional figures compare the raw ellipses, normalized circle, ratio-controlled examples, and three-dimensional cone. The exact scale law and a sampling-induced trend are proved; unknown-point selection remains separate.</p>
+<p><a href="experiments/scale-patterns/report.md">Experimental report</a> · <a href="experiments/scale-patterns/proof-notes.md">Proof notes</a> · <a href="experiments/scale-patterns/results.json">Full records</a></p>
+</section>
+<section aria-labelledby="references">
+<h2 id="references">Primary references</h2>
+<ul>
+<li>M. D. Hirschhorn, <a href="https://doi.org/10.1017/S144678870002440X">A simple proof of Jacobi's four-square theorem</a> (1982).</li>
+<li>D. Alcántara, M. Blanco, F. Criado and F. Santos, <a href="https://arxiv.org/abs/2501.19193">research on integer hulls above the hyperbola</a> (2025).</li>
+<li>A. Balog and I. Bárány, <a href="https://doi.org/10.1007/s44146-026-00287-w">research on the integer hull of a hyperbola</a> (2026).</li>
+</ul>
+<p class="small">The paper distinguishes cited results from its elementary proofs and fixed-input computations. A change of coordinates alone establishes no complexity improvement.</p>
+</section>
+<section aria-labelledby="next"><h2 id="next">Paths forward</h2><p>Any improvement must certify its approximation or selection rule, state its input domain, and account for preprocessing, precision, representation size, storage, and verification. The exact geometry is established. Efficient arithmetic selection remains unresolved.</p></section>
+</main>
+<footer><p>Dom the Developer · <a href="README.md">Reproduction instructions</a> · <a href="artifacts/torus-audit.md">Additional written proofs</a> · <a href="paper.pdf">Paper</a></p></footer>
+</body>
+</html>

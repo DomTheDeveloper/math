@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## Reversible Shapes and the Cost of Arithmetic Selection
+
+[Reading page](reversible-shapes/) · [PDF](reversible-shapes/paper.pdf) · [LaTeX](reversible-shapes/paper.tex) · [Complete source](reversible-shapes/source.zip) · [Verification scope](reversible-shapes/verification.md)
+
+Circles, cones, four-dimensional sphere counts and a compact five-dimensional curve give exact representations of N=pq. Written proofs and a fixed 396-input audit separate invertible coordinates from efficient arithmetic selection. The follow-up proves the smooth count deficit, exact false minima and arc-length bounds, and records all audit costs. No general factoring improvement or RSA-2048 recovery is established.
+
 ## Locating the Sawtooth: The Polynomial-Time Question
 
 [Reading page](papers/sawtooth-polytime/) · [Eight-page IEEE-style PDF](papers/sawtooth-polytime/paper.pdf) · [LaTeX](papers/sawtooth-polytime/paper.tex) · [Complete proof notes](papers/sawtooth-polytime/research.zip)
