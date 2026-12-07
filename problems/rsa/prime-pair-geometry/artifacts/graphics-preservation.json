@@ -1,0 +1,37 @@
+{
+  "author": "Dom the Developer",
+  "date": "2026-12-07",
+  "scope": "Four original PNG graphics and their original circle SVG are preserved byte-for-byte. New plots are additional files.",
+  "files": [
+    {
+      "file": "figures/prime_pair_circle.png",
+      "sha256": "1f4c54046c967cdb656880b58c8ec4ff6f66bcef139bf7004e863d26f9e8a5aa",
+      "bytes": 623058,
+      "identical_to_original": true
+    },
+    {
+      "file": "figures/prime_pair_comparison.png",
+      "sha256": "482d54909206184a3692474f6fd3f35d8f7479b167ed97deff033bb8e8b265ca",
+      "bytes": 650331,
+      "identical_to_original": true
+    },
+    {
+      "file": "figures/prime_pair_product_rings.png",
+      "sha256": "6cceab47b40df5c796db878d916631307eed07d91de93c0fdf259d3fa0c78baa",
+      "bytes": 489955,
+      "identical_to_original": true
+    },
+    {
+      "file": "figures/prime_pair_shape_comparison.png",
+      "sha256": "17e4253955dc5277ec2f57b89ec405b4b4ecbdb634e1bfcc42be61fa5bd938e9",
+      "bytes": 206346,
+      "identical_to_original": true
+    },
+    {
+      "file": "figures/prime_pair_circle.svg",
+      "sha256": "d121369a34822a3515df45f16932dd69e2678ddf4e0683a72abb8dae45678ae7",
+      "bytes": 416236,
+      "identical_to_original": true
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "author": "Dom the Developer",
+  "date": "2026-12-07",
+  "purpose": "Exact verification of identities and known-input coordinate inversion",
+  "status": {
+    "coordinate_identities": "checked on listed examples; general proofs supplied in paper",
+    "unknown_factor_recovery": "not performed",
+    "general_N_only_selector": "not established",
+    "secure_RSA_2048_factoring_claim": false
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "scales": {
+    "circle_K": 289,
+    "original_circle_s": 17,
+    "triangle_c": 17
+  },
+  "small_prime_pairs": {
+    "maximum_prime": 199,
+    "prime_count": 46,
+    "ordered_pairs": 2116,
+    "passed": 2116,
+    "distinct_exact_circle_points": 2116,
+    "distinct_product_radii": 1081,
+    "arithmetic_seconds": 0.07360977299867955
+  },
+  "large_known_integer_fixtures": {
+    "fixture_count": 32,
+    "fixture_file_sha256": "3d8b9c76b0c07db897db24bdf1d4f5ad2d58c5e5111546388ff494930a0dc202",
+    "input_construction_seconds": 0.0005611719989246922,
+    "primality_status": "Large factors are positive integers; primality is not asserted or required",
+    "security_status": "Not keys; no cryptographic security claim",
+    "by_product_size": [
+      {
+        "product_bits": 128,
+        "factor_bits": 64,
+        "count": 4,
+        "passed": 4,
+        "total_arithmetic_seconds": 0.00026016999981948175,
+        "median_arithmetic_seconds": 5.533799958357122e-05,
+        "maximum_arithmetic_seconds": 9.843800035014283e-05
+      },
+      {
+        "product_bits": 256,
+        "factor_bits": 128,
+        "count": 4,
+        "passed": 4,
+        "total_arithmetic_seconds": 0.0002914379983849358,
+        "median_arithmetic_seconds": 7.197299964900594e-05,
+        "maximum_arithmetic_seconds": 7.623499914188869e-05
+      },
+      {
+        "product_bits": 512,
+        "factor_bits": 256,
+        "count": 4,
+        "passed": 4,
+        "total_arithmetic_seconds": 0.0005625150006380863,
+        "median_arithmetic_seconds": 0.00013280450002639554,
+        "maximum_arithmetic_seconds": 0.00017424200086679775
+      },
+      {
+        "product_bits": 1024,
+        "factor_bits": 512,
+        "count": 4,
+        "passed": 4,
+        "total_arithmetic_seconds": 0.0010840869981620926,
+        "median_arithmetic_seconds": 0.00026940899897454074,
+        "maximum_arithmetic_seconds": 0.00028275499971641693
+      },
+      {
+        "product_bits": 2048,
+        "factor_bits": 1024,
+        "count": 12,
+        "passed": 12,
+        "total_arithmetic_seconds": 0.008586759999161586,
+        "median_arithmetic_seconds": 0.0007041669996397104,
+        "maximum_arithmetic_seconds": 0.0007977570003276924
+      },
+      {
+        "product_bits": 4096,
+        "factor_bits": 2048,
+        "count": 4,
+        "passed": 4,
+        "total_arithmetic_seconds": 0.008640211000965792,
+        "median_arithmetic_seconds": 0.0021615249997921637,
+        "maximum_arithmetic_seconds": 0.0021651710012520198
+      }
+    ],
+    "individual_results": [
+      {
+        "id": "known-128-bit-product-00",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 9.843800035014283e-05
+      },
+      {
+        "id": "known-128-bit-product-01",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 5.682499977410771e-05
+      },
+      {
+        "id": "known-128-bit-product-02",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 5.3850999393034726e-05
+      },
+      {
+        "id": "known-128-bit-product-03",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 5.105600030219648e-05
+      },
+      {
+        "id": "known-256-bit-product-00",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 7.623499914188869e-05
+      },
+      {
+        "id": "known-256-bit-product-01",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 7.26489997759927e-05
+      },
+      {
+        "id": "known-256-bit-product-02",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 7.129699952201918e-05
+      },
+      {
+        "id": "known-256-bit-product-03",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 7.12569999450352e-05
+      },
+      {
+        "id": "known-512-bit-product-00",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 0.00014137200014374685
+      },
+      {
+        "id": "known-512-bit-product-01",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 0.00012423699990904424
+      },
+      {
+        "id": "known-512-bit-product-02",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 0.0001226639997184975
+      },
+      {
+        "id": "known-512-bit-product-03",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 0.00017424200086679775
+      },
+      {
+        "id": "known-1024-bit-product-00",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 0.00028275499971641693
+      },
+      {
+        "id": "known-1024-bit-product-01",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 0.0002641359988047043
+      },
+      {
+        "id": "known-1024-bit-product-02",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 0.00026251400049659424
+      },
+      {
+        "id": "known-1024-bit-product-03",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 0.0002746819991443772
+      },
+      {
+        "id": "known-2048-bit-product-00",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 0.0006890139993629418
+      },
+      {
+        "id": "known-2048-bit-product-01",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 0.0007903460009401897
+      },
+      {
+        "id": "known-2048-bit-product-02",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 0.0007033660003799014
+      },
+      {
+        "id": "known-2048-bit-product-03",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 0.0007171170000219718
+      },
+      {
+        "id": "known-2048-bit-product-04",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 0.0006856990003143437
+      },
+      {
+        "id": "known-2048-bit-product-05",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 0.0007106569992174627
+      },
+      {
+        "id": "known-2048-bit-product-06",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 0.0007049679988995194
+      },
+      {
+        "id": "known-2048-bit-product-07",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 0.0006827750003139954
+      },
+      {
+        "id": "known-2048-bit-product-08",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 0.0006989699995756382
+      },
+      {
+        "id": "known-2048-bit-product-09",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 0.0007161949997680495
+      },
+      {
+        "id": "known-2048-bit-product-10",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 0.0007977570003276924
+      },
+      {
+        "id": "known-2048-bit-product-11",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 0.0006898960000398802
+      },
+      {
+        "id": "known-4096-bit-product-00",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 0.002160182999432436
+      },
+      {
+        "id": "known-4096-bit-product-01",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 0.0021651710012520198
+      },
+      {
+        "id": "known-4096-bit-product-02",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 0.0021519900001294445
+      },
+      {
+        "id": "known-4096-bit-product-03",
+        "passed": true,
+        "encode_and_identity_and_inverse_seconds": 0.0021628670001518913
+      }
+    ],
+    "timing_interpretation": "Single-run wall times for encoding, exact identities and inverse checks on supplied factors; not timings for factoring N"
+  },
+  "selector_audit": {
+    "continuous_balance_selector": {
+      "N": 221,
+      "selected_factors": "sqrt(221), sqrt(221)",
+      "integer_pair": false,
+      "interpretation": "The top of the new circle decodes to the balanced real pair; valid for prime squares under a semiprime promise, not for nonsquares"
+    },
+    "nearest_prime_to_sqrt_counterexample": {
+      "N": 589,
+      "known_prime_pair": [
+        19,
+        31
+      ],
+      "nearest_prime": 23,
+      "remainder": 14,
+      "exact_location_of_root": "24 < sqrt(589) < 25; neighboring primes are 23 and 29"
+    },
+    "divisibility_is_not_monotone": {
+      "N": 221,
+      "observations": [
+        {
+          "d": 12,
+          "remainder": 5,
+          "divides": false
+        },
+        {
+          "d": 13,
+          "remainder": 0,
+          "divides": true
+        },
+        {
+          "d": 14,
+          "remainder": 11,
+          "divides": false
+        }
+      ]
+    },
+    "precision_examples": [
+      {
+        "p": 17,
+        "q": 13,
+        "N": 221,
+        "known_ratio": "13/17",
+        "tested_absolute_perturbation": "1/352",
+        "both_signed_perturbations_in_correct_rounding_cells": true
+      },
+      {
+        "p": 31,
+        "q": 19,
+        "N": 589,
+        "known_ratio": "19/31",
+        "tested_absolute_perturbation": "1/560",
+        "both_signed_perturbations_in_correct_rounding_cells": true
+      },
+      {
+        "p": 43,
+        "q": 41,
+        "N": 1763,
+        "known_ratio": "41/43",
+        "tested_absolute_perturbation": "1/960",
+        "both_signed_perturbations_in_correct_rounding_cells": true
+      },
+      {
+        "p": 199,
+        "q": 197,
+        "N": 39203,
+        "known_ratio": "197/199",
+        "tested_absolute_perturbation": "1/4496",
+        "both_signed_perturbations_in_correct_rounding_cells": true
+      }
+    ],
+    "scope": "These reject the named proposed rules only; they do not rule out every possible N-only selector"
+  },
+  "cost_record": {
+    "T_build": "0 for the algebraic map; finite verification fixture construction reported separately",
+    "T_setup": "O(n) to represent radius as the unreduced rational pair (N,N+K), K fixed",
+    "T_online": "N-only prime-point selection remains unresolved",
+    "T_verify": "Polynomial for supplied-coordinate algebra and multiplication checks",
+    "S_index": "0 for the algebraic map; no factor lookup index is constructed",
+    "S_peak": "O(n)-bit radius representation; total verifier storage includes the stated finite fixtures",
+    "first_answer_and_amortization": "No first-answer factoring or amortized factorization timing is reported"
+  }
+}

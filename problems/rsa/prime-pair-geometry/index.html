@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Dom the Developer">
+  <meta name="description" content="An illustrated study of reversible prime-pair circles, triangles, parabolas and higher-dimensional views, with explicit proofs and an honest account of the unresolved factor-selection problem.">
+  <title>The Geometry of Prime Pairs | Mathematics work</title>
+  <link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/prime-pair-geometry/">
+  <style>
+    :root{--ink:#162b49;--muted:#52657b;--blue:#2568b1;--teal:#008478;--line:#d5dfeb;--paper:#f3f7fb;--warm:#a84633}
+    *{box-sizing:border-box}html{background:#fff;color:var(--ink);scroll-behavior:smooth}body{max-width:74rem;margin:auto;padding:0 clamp(1rem,4vw,3rem) 2.5rem;font:1.08rem/1.6 Georgia,"Times New Roman",serif}
+    a{color:var(--blue);text-underline-offset:.18em}a:focus-visible{outline:2px solid var(--blue);outline-offset:4px}nav,.eyebrow,.downloads,.status,figcaption,footer,th{font-family:Arial,sans-serif}
+    nav{display:flex;flex-wrap:wrap;gap:.45rem 1.2rem;padding:1.4rem 0;border-bottom:1px solid var(--line);font-size:.9rem}
+    header{padding:2.7rem 0 1.8rem;border-bottom:3px double var(--line)}.eyebrow{color:var(--teal);font-size:.82rem;font-weight:bold;letter-spacing:.12em;text-transform:uppercase}
+    h1{font-size:clamp(2.5rem,6vw,4.3rem);line-height:1.08;letter-spacing:-.035em;margin:.55rem 0 .8rem}h2{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.2;margin:2.4rem 0 .8rem}h3{font-size:1.18rem;margin:1.3rem 0 .35rem}
+    .subtitle{font-size:clamp(1.2rem,2.6vw,1.55rem);margin:.2rem 0;color:var(--muted)}.byline{font-style:italic;margin:.8rem 0}.downloads{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;margin:1.1rem 0;font-size:.95rem}
+    .lead{font-size:1.19rem;max-width:57rem}.status{border-left:4px solid var(--teal);background:var(--paper);padding:1rem 1.15rem;margin:1.6rem 0;font-size:.96rem}.status p{margin:.25rem 0}
+    .formula{overflow-x:auto;background:var(--paper);padding:1rem 1.2rem;margin:1.2rem 0;text-align:center;font-size:1.35rem}.formula math{white-space:nowrap}
+    .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.65rem 1.4rem}.gallery figure{margin:0;border:1px solid var(--line);border-radius:.3rem;overflow:hidden;background:#fff}.gallery .wide{grid-column:1/-1}.gallery img{display:block;width:100%;height:auto}.gallery figcaption{padding:.85rem 1rem 1rem;font-size:.9rem;line-height:1.5;color:var(--muted)}figcaption strong{color:var(--ink)}
+    .table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:1rem 0}th,td{text-align:left;vertical-align:top;padding:.7rem .8rem;border-bottom:1px solid var(--line)}th{font-size:.9rem;background:var(--paper)}td{font-size:1rem}
+    code{font-size:.9em;background:var(--paper);padding:.1em .25em;border-radius:.15em}li{margin:.45rem 0}footer{font-size:.9rem;border-top:1px solid var(--line);padding-top:1rem;margin-top:2.7rem;color:var(--muted)}
+    @media(max-width:44rem){.gallery{grid-template-columns:1fr}.gallery .wide{grid-column:auto}header{padding-top:1.9rem}th,td{padding:.55rem .35rem}.formula{font-size:1.1rem}}
+    @media print{nav,.downloads{display:none}body{font-size:10pt;max-width:none}.gallery{display:block}.gallery figure{break-inside:avoid;margin:1rem 0}.gallery img{max-height:6in;object-fit:contain}a{color:inherit}}
+  </style>
+</head>
+<body>
+<nav aria-label="Breadcrumb"><a href="../../../">Mathematics work</a><a href="../">RSA research</a><a href="https://domthedeveloper.com/">Dom the Developer</a></nav>
+<header>
+  <div class="eyebrow">Illustrated mathematical study</div>
+  <h1>The Geometry of Prime Pairs</h1>
+  <p class="subtitle">Reversible circles, triangles, and the selection problem</p>
+  <p class="byline">By Dom the Developer · December 7, 2026</p>
+  <div class="downloads"><a href="paper.pdf">Read the paper</a><a href="paper.tex">LaTeX</a><a href="source.zip">Source and graphics</a><a href="artifacts/verification.json">Exact checks</a><a href="lean/README.md">Lean source status</a></div>
+</header>
+<main>
+<p class="lead">Every finite prime pair can be placed inside a bounded shape and recovered exactly from its geometric location. This study develops explicit circular and triangular maps, then identifies the additional computation needed to locate that point from the product alone.</p>
+<div class="status"><p><strong>Proved:</strong> containment, product-dependent radii and circumferences, exact coordinate inverses, triangle and parabola identities, and conditional precision bounds.</p><p><strong>Still unresolved:</strong> a uniformly fast method that selects the prime point from <i>N</i> alone. The paper does not establish a general RSA-2048 factorization algorithm.</p></div>
+
+<h2>A radius determined by the product</h2>
+<p>For any fixed positive <i>K</i>, assign <i>N = pq</i> the radius below. A Pythagorean parameterization places each ordered pair on that product circle. The figures use <i>K = 289</i>.</p>
+<div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>r</mi><mo>(</mo><mi>N</mi><mo>)</mo><mo>=</mo><mfrac><mi>N</mi><mrow><mi>N</mi><mo>+</mo><mi>K</mi></mrow></mfrac><mo>,</mo><mspace width="1em"/><mi>C</mi><mo>(</mo><mi>N</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>N</mi></mrow><mrow><mi>N</mi><mo>+</mo><mi>K</mi></mrow></mfrac></mrow></math></div>
+<p>The product identifies a circle. The factor ratio identifies an angle on it. The old compactified grid and this redesigned circle use different radii and different inverse formulas.</p>
+
+<h2 id="graphics">The complete visual atlas</h2>
+<p>All four original graphics are retained below, followed by five additional views. Select a figure to open its full-resolution image.</p>
+<div class="gallery">
+  <figure><a href="figures/prime_pair_circle.png"><img src="figures/prime_pair_circle.png" alt="Prime pairs contained in a circle with curved prime-labelled coordinates" loading="lazy"></a><figcaption><strong>1. The original prime circle.</strong> All 2,116 ordered prime pairs through 199 are shown in the reversible compactification.</figcaption></figure>
+  <figure><a href="figures/prime_pair_comparison.png"><img src="figures/prime_pair_comparison.png" alt="The same prime grid before and after circular compression" loading="lazy"></a><figcaption><strong>2. Straight grid to curved grid.</strong> The coordinate transformation changes spacing while retaining the ordered pair.</figcaption></figure>
+  <figure class="wide"><a href="figures/prime_pair_product_rings.png"><img src="figures/prime_pair_product_rings.png" alt="Product-radius circles with radius available from N alone" loading="lazy"></a><figcaption><strong>3. Product rings.</strong> The redesigned radius is a direct function of N. Marked factors are supplied examples; selecting their angle remains the arithmetic task.</figcaption></figure>
+  <figure class="wide"><a href="figures/prime_pair_shape_comparison.png"><img src="figures/prime_pair_shape_comparison.png" alt="A known product represented on a semicircle and a curve inside a triangle" loading="lazy"></a><figcaption><strong>4. One product in two shapes.</strong> Both continuous curves are known from N. Integrality and primality select the desired pair.</figcaption></figure>
+  <figure><a href="figures/equilateral_prime_grid.png"><img src="figures/equilateral_prime_grid.png" alt="Prime pair grid inside an equilateral triangle" loading="lazy"></a><figcaption><strong>5. The equilateral triangle.</strong> Barycentric coordinates place 625 known pairs inside the triangle. Its affine relationship to the right triangle preserves the selection problem.</figcaption></figure>
+  <figure><a href="figures/normalized_product_parabola.png"><img src="figures/normalized_product_parabola.png" alt="A product-dependent normalization maps each product curve to a fixed parabola" loading="lazy"></a><figcaption><strong>6. The normalized parabola.</strong> Choosing c = 2√N gives T = (1 + D²)/2. N must be retained for decoding the selected D.</figcaption></figure>
+  <figure class="wide"><a href="figures/product_rings_3d.png"><img src="figures/product_rings_3d.png" alt="Prime pair product circles lifted into a three-dimensional surface" loading="lazy"></a><figcaption><strong>7. A third dimension.</strong> Height is log₂(N + 1), determined by the radius. The lift adds a useful view without an independent angular constraint.</figcaption></figure>
+  <figure class="wide"><a href="figures/radius_sensitivity_precision.png"><img src="figures/radius_sensitivity_precision.png" alt="Original radius sensitivity and a conditional precision budget by input bit length" loading="lazy"></a><figcaption><strong>8. Sensitivity and precision.</strong> The plotted bound concerns accuracy of a supplied correct squared radius under the stated interval condition. It is not a timing curve.</figcaption></figure>
+  <figure class="wide"><a href="figures/radius_angle_coordinates.png"><img src="figures/radius_angle_coordinates.png" alt="Unwrapped angle and radius coordinates showing the remaining angular selection" loading="lazy"></a><figcaption><strong>9. Unwrapping the circle.</strong> N fixes a horizontal radial level. Its prime-producing angular coordinate remains to be computed.</figcaption></figure>
+</div>
+
+<h2>Proofs, checks, and their scope</h2>
+<div class="table-wrap"><table><thead><tr><th>Evidence</th><th>Result</th><th>Interpretation</th></tr></thead><tbody>
+<tr><td>Small known prime pairs</td><td>2,116 / 2,116 exact checks passed</td><td>Coordinate identities and inverse implementation</td></tr>
+<tr><td>Large known-integer fixtures</td><td>32 / 32 passed, 128–4096 product bits</td><td>Arithmetic validation with supplied factors</td></tr>
+<tr><td>2048-bit subset</td><td>12 / 12 passed</td><td>No primality, key-security, or unknown-factor claim</td></tr>
+<tr><td>Lean proof sources</td><td>23 theorem statements with proof scripts</td><td>Uncompiled in this environment; no kernel-verification claim</td></tr>
+</tbody></table></div>
+<p>The written proofs apply at arbitrary bit lengths. The conditional 2048-bit result specifies sufficient accuracy for an already-supplied factor-ratio estimate, together with guarded numerical evaluation. It does not provide that estimate from N.</p>
+<p><a href="artifacts/selector_audit.md">Read the selector audit</a> for the product-only Jacobian rank bound, the continuous-balance limitation, and exact counterexamples to nearest-prime rounding and treating divisibility as a monotone predicate.</p>
+
+<h2>Paths forward</h2>
+<p>The remaining target is an explicit N-only selector with universal correctness and a total bit-complexity bound. Its analysis must count precomputation, precision, point selection, decoding, and verification. The geometric identities identify sufficient coordinates; they do not by themselves supply the selector.</p>
+<div class="downloads"><a href="paper.pdf">Paper</a><a href="README.md">Reproduction guide</a><a href="notes.md">Earlier derivation</a><a href="figures/captions.md">Figure definitions</a></div>
+</main>
+<footer>Mathematics work — by <a href="https://domthedeveloper.com/">Dom the Developer</a>. Written proofs and reproducible illustrations; no claim of a general fast factoring algorithm.</footer>
+</body>
+</html>
