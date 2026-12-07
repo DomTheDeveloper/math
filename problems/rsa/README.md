@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## Factor Recovery: modular sequences and exact selectors
+
+[Reading page](papers/factor-recovery/) · [PDF](papers/factor-recovery/paper.pdf) · [LaTeX](papers/factor-recovery/paper.tex) · [Complete source](papers/factor-recovery/source.zip) · [Lean companion](lean/projects/factor-recovery/) · [Original record and replay](artifacts/factor-recovery/)
+
+The recovered Prove Factor Recovery framework, with exact residue lifting, factorial and binomial selectors, the balanced p < 4q theorem, a binomial-gcd reduction, polynomial-time promised families, and a counterfamily against fixed polynomial-width terminal windows. All 1,501,715 assertions reproduce, covering 15,658 semiprimes. Lean checks 36 theorems and 3 definitions. General classical polynomial-time factoring and RSA-2048 recovery/security claims remain unproved.
+
 **[Verified 120-bit N-only recovery benchmark](experiments/n-only-120-bit-recovery/)** — complete fixed-seed six-case experiment using a conventional single-polynomial quadratic sieve. One exact 120-bit semiprime was factored from N alone in 4.713 s; five other exact-width holdouts exhausted the same bounded search. [Paper source](experiments/n-only-120-bit-recovery/paper.tex) · [Replay and independent audit](experiments/n-only-120-bit-recovery/) · [Raw results](experiments/n-only-120-bit-recovery/results.json). A reproducible benchmark, not a new factoring algorithm or RSA-280 solution.
 
 ## Locating the Sawtooth: coordinates and rotations

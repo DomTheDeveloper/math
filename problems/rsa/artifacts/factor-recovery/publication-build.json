@@ -1,0 +1,26 @@
+{
+  "title": "Factor Recovery: Modular Sequences, Exact Selectors, and the Cost of Evaluation",
+  "author": "Dom the Developer",
+  "manuscript_date": "2026-12-06",
+  "timezone": "America/Los_Angeles",
+  "pages": 17,
+  "pdf_sha256": "4f64daea20491b377b3b40a2ea0b65da96b278f04767f78dd959221500307eb3",
+  "build_tools": {
+    "pandoc": "3.1.11.1",
+    "tectonic": "0.17.0"
+  },
+  "pdf_build_command": "tectonic -X compile problems/rsa/papers/factor-recovery/paper.tex --keep-logs",
+  "no_overfull_missing_glyph_or_undefined_reference_warnings": true,
+  "visual_review": "All 17 rendered pages inspected; no clipping, overlap, or missing equations observed.",
+  "original_manifest_files_verified": 6,
+  "lean_receipt_source_hashes_verified": 5,
+  "lean_theorems": 36,
+  "lean_definitions": 3,
+  "numerical_assertions": 1501715,
+  "numerical_failures": 0,
+  "source_coverage": "Complete recovered seven-file mathematical archive plus available request summary; no full chat transcript.",
+  "scope": "Exact identities, conditional reductions, promised-family guarantees, and bounded checks; no general polynomial-time factoring or RSA security proof.",
+  "local_links_verified": 51,
+  "release_file_count_excluding_zip": 51,
+  "log_normalization": "Trailing whitespace removed from PDF compiler log; diagnostic content preserved."
+}
