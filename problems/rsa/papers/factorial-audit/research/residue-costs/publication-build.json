@@ -1,0 +1,63 @@
+{
+  "author": "Dom the Developer",
+  "title": "From Residues to Witnesses",
+  "publication_date": "2026-12-06",
+  "status": "PASS",
+  "pdf_pages": 7,
+  "latex_warnings": [],
+  "local_html_links_checked": 10,
+  "broken_local_links": [],
+  "fixed_verification_assertions": 31852,
+  "fresh_lean_compile": false,
+  "factor_recovery": false,
+  "files": {
+    "paper.tex": {
+      "sha256": "c6f07d84c5a30bb5d12dd87c27244c62b6b9ee42974604246527af5d12b25dae",
+      "bytes": 17790
+    },
+    "paper.pdf": {
+      "sha256": "fea65bdff2f5346ae4b2cdb6090206dbe00cc35a0d0273bc16fc7bf6131bee16",
+      "bytes": 108496
+    },
+    "paper.md": {
+      "sha256": "b4f8fd34ecb0174189935676ae5bd418a6f2e0ad01bc496f438f4e320e3330c3",
+      "bytes": 16438
+    },
+    "README.md": {
+      "sha256": "a42a19618f52221f53946525455beaadd8b8d43f9927250451de66aa4cf53f66",
+      "bytes": 4222
+    },
+    "index.html": {
+      "sha256": "c620102557e121a95025a428c3f197d4e11f3894700db57e4807b609891b2ed6",
+      "bytes": 10276
+    },
+    "build.py": {
+      "sha256": "47ea7b337c9f11a750c00ad968374a611255f992900a842e5003aeb72255c2fd",
+      "bytes": 6647
+    },
+    "verify_residue_counts.py": {
+      "sha256": "99ff91d2097c5116e26f82689e74572d1c44b9ff8fc228c7c081ff80d3063ff8",
+      "bytes": 24656
+    },
+    "verification.json": {
+      "sha256": "c8cef662f14b8e8b9388010afc2bcf568cc6adbff2b8a0108df5796d9701fbfc",
+      "bytes": 11618
+    },
+    "report.md": {
+      "sha256": "c76e21e07275ea2f91eb66b2704a22dd8625a78ceecb80808029133307722a9e",
+      "bytes": 5786
+    },
+    "scale-data.csv": {
+      "sha256": "b5379db83f9bc3c8a99bd296bf339eb739507ca29a703fe02177de7e5e167449",
+      "bytes": 9440
+    },
+    "figures/residue-scales.pdf": {
+      "sha256": "388c25451c2310a775bd27bf2dbb368d9ad09bdc2fcc4d771de05c7933e8fa9f",
+      "bytes": 31133
+    },
+    "figures/residue-scales.png": {
+      "sha256": "a3557ad0f6bd07ac20a716afb28228624337594fc8e97bca7a28e3e27b4fb958",
+      "bytes": 213182
+    }
+  }
+}

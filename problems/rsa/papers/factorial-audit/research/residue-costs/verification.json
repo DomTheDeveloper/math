@@ -1,0 +1,470 @@
+{
+  "artifact_sha256": {
+    "report.md": "c76e21e07275ea2f91eb66b2704a22dd8625a78ceecb80808029133307722a9e",
+    "scale-data.csv": "b5379db83f9bc3c8a99bd296bf339eb739507ca29a703fe02177de7e5e167449",
+    "verify_residue_counts.py": "99ff91d2097c5116e26f82689e74572d1c44b9ff8fc228c7c081ff80d3063ff8"
+  },
+  "author": "Dom the Developer",
+  "checks": {
+    "by_name": {
+      "counterexample_allowed_residues": {
+        "failed": 0,
+        "passed": 1
+      },
+      "counterexample_window_count": {
+        "failed": 0,
+        "passed": 2
+      },
+      "crt_cardinality_product": {
+        "failed": 0,
+        "passed": 1154
+      },
+      "crt_class_count_at_least_t_factorial": {
+        "failed": 0,
+        "passed": 1154
+      },
+      "crt_declared_primes_have_field_checks": {
+        "failed": 0,
+        "passed": 15
+      },
+      "crt_density_lower_bound": {
+        "failed": 0,
+        "passed": 1154
+      },
+      "crt_density_upper_bound": {
+        "failed": 0,
+        "passed": 1154
+      },
+      "crt_discriminant_equivalence": {
+        "failed": 0,
+        "passed": 1154
+      },
+      "crt_enumeration_is_bounded": {
+        "failed": 0,
+        "passed": 15
+      },
+      "crt_image_equals_direct_trace": {
+        "failed": 0,
+        "passed": 1154
+      },
+      "crt_local_extremal_bounds": {
+        "failed": 0,
+        "passed": 1154
+      },
+      "crt_maximum_attained_over_all_unit_parameters": {
+        "failed": 0,
+        "passed": 15
+      },
+      "crt_minimum_attained_over_all_unit_parameters": {
+        "failed": 0,
+        "passed": 15
+      },
+      "crt_modulus_has_distinct_declared_primes": {
+        "failed": 0,
+        "passed": 15
+      },
+      "field_discriminant_equivalence": {
+        "failed": 0,
+        "passed": 312
+      },
+      "field_exact_trace_count": {
+        "failed": 0,
+        "passed": 312
+      },
+      "field_first_unit_projection": {
+        "failed": 0,
+        "passed": 312
+      },
+      "field_involution_fixed_count": {
+        "failed": 0,
+        "passed": 312
+      },
+      "field_involution_identity": {
+        "failed": 0,
+        "passed": 9824
+      },
+      "field_involution_orbit_count": {
+        "failed": 0,
+        "passed": 312
+      },
+      "field_legendre_symbol_euler_check": {
+        "failed": 0,
+        "passed": 312
+      },
+      "field_second_unit_projection": {
+        "failed": 0,
+        "passed": 312
+      },
+      "field_square_set_includes_zero": {
+        "failed": 0,
+        "passed": 14
+      },
+      "field_trace_fibre_is_involution_orbit": {
+        "failed": 0,
+        "passed": 9824
+      },
+      "field_trace_projection": {
+        "failed": 0,
+        "passed": 312
+      },
+      "field_unit_pair_count": {
+        "failed": 0,
+        "passed": 312
+      },
+      "field_unit_pair_graph": {
+        "failed": 0,
+        "passed": 312
+      },
+      "field_zero_discriminant_count": {
+        "failed": 0,
+        "passed": 312
+      },
+      "field_zero_discriminants_are_allowed": {
+        "failed": 0,
+        "passed": 312
+      },
+      "fixed_prime_list_has_32_entries": {
+        "failed": 0,
+        "passed": 1
+      },
+      "fixed_prime_list_is_complete": {
+        "failed": 0,
+        "passed": 1
+      },
+      "ordered_odd_prime_bound": {
+        "failed": 0,
+        "passed": 32
+      },
+      "scale_class_counts_within_period": {
+        "failed": 0,
+        "passed": 32
+      },
+      "scale_maximum_class_count_at_least_t_factorial": {
+        "failed": 0,
+        "passed": 32
+      },
+      "scale_maximum_density_lower_bound": {
+        "failed": 0,
+        "passed": 32
+      },
+      "scale_maximum_density_upper_bound": {
+        "failed": 0,
+        "passed": 32
+      },
+      "scale_minimum_class_count_at_least_t_factorial": {
+        "failed": 0,
+        "passed": 32
+      },
+      "scale_minimum_density_lower_bound": {
+        "failed": 0,
+        "passed": 32
+      },
+      "scale_minimum_density_upper_bound": {
+        "failed": 0,
+        "passed": 32
+      },
+      "scale_minimum_equals_unit_count_divided_by_two_power": {
+        "failed": 0,
+        "passed": 32
+      }
+    },
+    "failed": 0,
+    "failure_examples": [],
+    "failure_examples_truncated": false,
+    "passed": 31852
+  },
+  "completed_at_utc": "2026-12-07T08:00:11.873049+00:00",
+  "counterexample": {
+    "a": 1,
+    "allowed_residues": [
+      2,
+      5,
+      7,
+      8,
+      10,
+      13
+    ],
+    "global_period_class_count": 6,
+    "global_period_density_reduced": "2/5",
+    "global_period_size": 15,
+    "meaning": "Global-period density does not determine a particular short-window count.",
+    "modulus": 15,
+    "windows": [
+      {
+        "allowed_count": 0,
+        "inclusive_start": 3,
+        "inclusive_stop": 4,
+        "integer_width": 2
+      },
+      {
+        "allowed_count": 2,
+        "inclusive_start": 7,
+        "inclusive_stop": 8,
+        "integer_width": 2
+      }
+    ]
+  },
+  "finite_fields": {
+    "discriminant_positions_checked": 10136,
+    "involution_elements_checked": 9824,
+    "nonzero_parameter_cases": 312,
+    "ordered_unit_pair_instances": 9824,
+    "prime_moduli": [
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43,
+      47
+    ],
+    "quadratic_nonresidue_parameter_cases": 156,
+    "quadratic_residue_parameter_cases": 156
+  },
+  "hash_policy": "Hashes cover the three companion artifacts; no self-hash of verification.json.",
+  "runtime": {
+    "dependencies": "Python standard library only",
+    "implementation": "CPython",
+    "python_version": "3.12.16"
+  },
+  "scale_data": {
+    "file": "scale-data.csv",
+    "last_row": {
+      "last_odd_prime": 137,
+      "log2_maximum_class_count_illustrative": "144.444170112434",
+      "log2_maximum_density_illustrative": "-30.145045552709",
+      "log2_minimum_class_count_illustrative": "140.433004487012",
+      "log2_minimum_density_illustrative": "-34.156211178131",
+      "log2_modulus_illustrative": "174.589215665143",
+      "maximum_class_count": 30340861124654022053557978756150198272000000,
+      "maximum_density_denominator": 281560496182309565941757755786598242972979,
+      "maximum_density_numerator": 237142170126582736695695769600000,
+      "minimum_class_count": 1881684171988896874276083291940454400000000,
+      "minimum_density_denominator": 97371310809798504698235821633167804070491,
+      "minimum_density_numerator": 5086123643522640830791680000000,
+      "modulus": 36023908815105000242838968099460216033691851270505155,
+      "t": 32,
+      "t_factorial": 263130836933693530167218012160000000,
+      "unit_pair_count": 8081771980093151350132401413856272027379302400000000,
+      "universal_density_lower_denominator": 141733920768,
+      "universal_density_lower_numerator": 1,
+      "universal_density_upper_denominator": 4294967296,
+      "universal_density_upper_numerator": 17
+    },
+    "logarithm_policy": "Illustrative only; never used in pass/fail decisions.",
+    "method": "Exact products of (ell-1)/2 and (ell+1)/2; no large CRT sets enumerated.",
+    "odd_primes": [
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43,
+      47,
+      53,
+      59,
+      61,
+      67,
+      71,
+      73,
+      79,
+      83,
+      89,
+      97,
+      101,
+      103,
+      107,
+      109,
+      113,
+      127,
+      131,
+      137
+    ],
+    "row_count": 32
+  },
+  "schema_version": 1,
+  "scope": {
+    "all_pass_fail_decisions_exact": true,
+    "arbitrary_target_input": false,
+    "factor_recovery": false,
+    "fixed_input_only": true,
+    "formal_proof_for_all_moduli": false,
+    "large_crt_sets_enumerated": false
+  },
+  "small_crt": {
+    "coprime_parameter_cases": 1154,
+    "crt_tuples_enumerated": 54207,
+    "discriminant_positions_checked": 701630,
+    "largest_enumerated_modulus": 1155,
+    "modulus_cases": [
+      {
+        "coprime_parameter_cases": 2,
+        "declared_prime_factors": [
+          3
+        ],
+        "modulus": 3,
+        "observed_maximum_class_count": 2,
+        "observed_minimum_class_count": 1
+      },
+      {
+        "coprime_parameter_cases": 4,
+        "declared_prime_factors": [
+          5
+        ],
+        "modulus": 5,
+        "observed_maximum_class_count": 3,
+        "observed_minimum_class_count": 2
+      },
+      {
+        "coprime_parameter_cases": 6,
+        "declared_prime_factors": [
+          7
+        ],
+        "modulus": 7,
+        "observed_maximum_class_count": 4,
+        "observed_minimum_class_count": 3
+      },
+      {
+        "coprime_parameter_cases": 10,
+        "declared_prime_factors": [
+          11
+        ],
+        "modulus": 11,
+        "observed_maximum_class_count": 6,
+        "observed_minimum_class_count": 5
+      },
+      {
+        "coprime_parameter_cases": 8,
+        "declared_prime_factors": [
+          3,
+          5
+        ],
+        "modulus": 15,
+        "observed_maximum_class_count": 6,
+        "observed_minimum_class_count": 2
+      },
+      {
+        "coprime_parameter_cases": 12,
+        "declared_prime_factors": [
+          3,
+          7
+        ],
+        "modulus": 21,
+        "observed_maximum_class_count": 8,
+        "observed_minimum_class_count": 3
+      },
+      {
+        "coprime_parameter_cases": 20,
+        "declared_prime_factors": [
+          3,
+          11
+        ],
+        "modulus": 33,
+        "observed_maximum_class_count": 12,
+        "observed_minimum_class_count": 5
+      },
+      {
+        "coprime_parameter_cases": 24,
+        "declared_prime_factors": [
+          5,
+          7
+        ],
+        "modulus": 35,
+        "observed_maximum_class_count": 12,
+        "observed_minimum_class_count": 6
+      },
+      {
+        "coprime_parameter_cases": 40,
+        "declared_prime_factors": [
+          5,
+          11
+        ],
+        "modulus": 55,
+        "observed_maximum_class_count": 18,
+        "observed_minimum_class_count": 10
+      },
+      {
+        "coprime_parameter_cases": 60,
+        "declared_prime_factors": [
+          7,
+          11
+        ],
+        "modulus": 77,
+        "observed_maximum_class_count": 24,
+        "observed_minimum_class_count": 15
+      },
+      {
+        "coprime_parameter_cases": 48,
+        "declared_prime_factors": [
+          3,
+          5,
+          7
+        ],
+        "modulus": 105,
+        "observed_maximum_class_count": 24,
+        "observed_minimum_class_count": 6
+      },
+      {
+        "coprime_parameter_cases": 80,
+        "declared_prime_factors": [
+          3,
+          5,
+          11
+        ],
+        "modulus": 165,
+        "observed_maximum_class_count": 36,
+        "observed_minimum_class_count": 10
+      },
+      {
+        "coprime_parameter_cases": 120,
+        "declared_prime_factors": [
+          3,
+          7,
+          11
+        ],
+        "modulus": 231,
+        "observed_maximum_class_count": 48,
+        "observed_minimum_class_count": 15
+      },
+      {
+        "coprime_parameter_cases": 240,
+        "declared_prime_factors": [
+          5,
+          7,
+          11
+        ],
+        "modulus": 385,
+        "observed_maximum_class_count": 72,
+        "observed_minimum_class_count": 30
+      },
+      {
+        "coprime_parameter_cases": 480,
+        "declared_prime_factors": [
+          3,
+          5,
+          7,
+          11
+        ],
+        "modulus": 1155,
+        "observed_maximum_class_count": 144,
+        "observed_minimum_class_count": 30
+      }
+    ],
+    "unit_elements_examined": 317644
+  },
+  "status": "PASS"
+}

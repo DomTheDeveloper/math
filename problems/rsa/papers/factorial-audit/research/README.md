@@ -12,6 +12,13 @@ below does not apply uniformly to the numerical family with the FIPS 186-5
 prime-separation rule; the follow-up proves that limitation and derives the
 correct boundary residuals. No factoring record is claimed.
 
+**Residue-filter follow-up:** [From Residues to Witnesses](residue-costs/)
+distinguishes factor-unit filtering from the known, stronger sum/discriminant
+sieve. It proves a `t!` lower bound on the complete CRT class count, identifies
+the limits of short-interval density estimates, and records 31,852 passing
+exact finite-field assertions. The published hyperbolic-sieve improvement is
+credited to prior work; no new general exponent or factor recovery is claimed.
+
 ## Result and status
 
 We obtained a smaller, rigorously justified product for equal-size prime factors
