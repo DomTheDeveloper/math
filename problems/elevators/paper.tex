@@ -53,10 +53,14 @@ waits, exact uniform-phase averages, and a sawtooth waiting-time series.
 We derive the effects of direction, open doors, finite queues, and multiple
 cars. A down-call storyboard separates a bottom-start bound from the global
 worst phase. A second timing layer separates passing, all-in stops, and
-holding allowances, with bounds in the total floor count. We distinguish
-operational time, relativistic clock time, and illustrative perceived time.
-The Lean companion checks a discrete mathematical core;
-continuous analysis and physics are presented as written derivations.
+holding allowances, with bounds in the total floor count. A literature
+review locates these ideas in prior scheduling and elevator research.
+Our extension is a parametric holding certificate for fixed, reserved
+boarding opportunities, with an exact feasibility proof and executable
+counterexamples. Its slack rule is classical; priority for the integrated
+proof artifact is unconfirmed. We also distinguish operational,
+relativistic, and illustrative perceived time. Lean checks a discrete core;
+continuous analysis and physics remain written derivations.
 
 \subsection*{The question at floor zero}
 Let $N,M$ be nonnegative integers. Number the floors $-N,-N+1,\ldots,0,\ldots,M$.
@@ -529,7 +533,8 @@ This charges passing once. The $m-k$ crossings include the final arrival,
 whose later dwell is outside the wait; they are not all literal pass-throughs.
 Unlike the earlier usable window $\delta$, $\sigma$ may include braking,
 acceleration, and door cycles. Unallocated initial closing/release and
-startup or final braking/opening belong in $b$.
+startup or final braking/opening belong in $b$. Separating travel from extra
+stop losses is established elevator modeling \cite{crites1998}.
 
 \begin{theorem}[Bounds in the total floor count]
 Set $F=L+1=N+M+1$. With the stated sweep, usable capacity, and bounded costs,
@@ -598,221 +603,253 @@ interior skipped-pass bound \textbf{117 s}, and the $N=2,M=3$ bottom-start
 bound \textbf{91 s}. Setting $H=60$ adds $60$ s to each. Two floors give
 $p+s+b=23$ s in the full-stop model.
 \newpage
-\section{Time dilation: what an elevator clock measures}
-Scheduling time and relativistic proper time answer different questions.
-The preceding bounds use a stationary building clock. A clock carried by
-the car accumulates proper time along its trajectory; this distinction is
-physically measurable. Optical-clock experiments have detected motion
-and height effects at everyday speeds and sub-metre elevation changes
-\cite{chou2010}. Those measurements do not imply that relativity causes
-ordinary queue delays.
+\section{Physical clocks and perceived waiting}
+Scheduling time uses a stationary building clock. A clock carried by the
+car accumulates proper time along its trajectory. Optical-clock experiments
+have detected height and motion effects at ordinary scales \cite{chou2010};
+these effects do not explain queue delays.
 
-Let $z(t)$ be height above a stationary reference clock at floor zero,
-$v(t)=dz/dt$, and $\Theta$ the car clock's elapsed proper time. In a local,
-weak, approximately uniform gravitational field, with $|v|\ll c$,
+Let $z(t)$ be height above a clock at floor zero, $v(t)=dz/dt$, and $\Theta$
+the car clock's elapsed time. In a weak, approximately uniform gravitational
+field, with $|v|\ll c$,
 \[
- \frac{d\Theta}{dt}\simeq
- 1+\frac{gz(t)}{c^2}-\frac{v(t)^2}{2c^2},
- \qquad
- \Delta\Theta:=\Theta-T\simeq
- \frac1{c^2}\int_0^T\left(gz(t)-\frac{v(t)^2}{2}\right)dt.
+ \frac{d\Theta}{dt}\simeq1+\frac{gz(t)}{c^2}-\frac{v(t)^2}{2c^2},\qquad
+ \Theta-T\simeq\frac1{c^2}\int_0^T
+ \left(gz(t)-\frac{v(t)^2}{2}\right)dt.
 \]
-The height term is positive above the reference; motion contributes
-negatively regardless of travel direction. In flat spacetime, the exact
-constant-speed expression is $\Theta=T\sqrt{1-v^2/c^2}$.
-The displayed combined model keeps only first-order weak-field and
-small-speed corrections; it is not a complete model of a rotating Earth.
+Height above the reference contributes positively; motion contributes
+negatively in either direction. The flat-spacetime constant-speed formula
+is $\Theta=T\sqrt{1-v^2/c^2}$. Here $c=299\,792\,458$ m/s is the speed of
+light, unrelated to the queue quota; take $g=9.80665$ m/s$^2$.
 
-Here $c$ denotes the speed of light, unrelated to the queue quota. Use $c=299\,792\,458\ \mathrm{m/s}$ and the conventional illustrative
-$g=9.80665\ \mathrm{m/s^2}$. Two separate $60$-second comparisons give:
-\begin{center}
-\begin{tabular}{@{}p{.66\linewidth}r@{}}
-\hline
-Comparison with the reference & Clock difference\\\hline
+\begin{center}\small
+\begin{tabular}{@{}p{.68\linewidth}r@{}}
+\toprule
+Separate $60$-second comparisons & Clock difference\\\midrule
 Stationary clock $30$ m higher & $+0.1964046541$ ps\\
-Clock moving at $2$ m/s, flat-spacetime model & $-1.3351800673$ fs\\\hline
+Clock moving at $2$ m/s in flat spacetime & $-1.3351800673$ fs\\\bottomrule
 \end{tabular}
 \end{center}
-Here $1$ ps $=10^{-12}$ s and $1$ fs $=10^{-15}$ s. The figures are
-calculations under stated assumptions, not measurements of an elevator.
+Here $1$ ps $=10^{-12}$ s and $1$ fs $=10^{-15}$ s. These are model
+calculations, not measurements of an elevator.
 
-\subsection*{A complete up-and-down trajectory}
-For an ideal ascent to $H=30$ m and return at constant speed magnitude
-$v_0=2$ m/s, the trip lasts $T=2H/v_0=30$ s and has average height $H/2$.
-Ignore dwell and idealize the reversal as instantaneous. Then
+\subsection*{A complete up-and-down trip}
+For an ideal ascent to height $Z=30$ m and return at speed magnitude
+$v_0=2$ m/s, $T=2Z/v_0=30$ s and the mean height is $Z/2$. Ignoring dwell
+and idealizing the reversal as instantaneous gives
 \[
- \Delta\Theta\simeq\frac{T}{c^2}
- \left(\frac{gH}{2}-\frac{v_0^2}{2}\right).
+ \Theta-T\simeq\frac{T}{c^2}
+ \left(\frac{gZ}{2}-\frac{v_0^2}{2}\right)=+48.43357349\ \mathrm{fs}.
 \]
-
 \begin{center}
-\begin{tikzpicture}[x=.155cm,y=.06cm,>=Stealth,font=\small]
+\begin{tikzpicture}[x=.155cm,y=.045cm,>=Stealth,font=\small]
 \draw[->] (0,0)--(35,0) node[right] {$t$ (s)};
 \draw[->] (0,0)--(0,36) node[above] {$z$ (m)};
 \draw[dashed,rulegray] (0,15)--(30,15);
 \draw[->,very thick,blue] (0,0)--(15,30);
 \draw[->,very thick,teal] (15,30)--(30,0);
-\node[above] at (15,30) {$H=30$ m};
-\node[below] at (15,0) {$15$};
-\node[below] at (30,0) {$30$};
+\node[above] at (15,30) {$Z=30$ m};
+\node[below] at (15,0) {$15$};\node[below] at (30,0) {$30$};
 \node[left] at (0,15) {$15$};
 \node[align=left,anchor=west] at (42,18)
  {up: $v=+2$ m/s\\down: $v=-2$ m/s\\mean height: $15$ m};
 \end{tikzpicture}
-\captiontext{Figure 7. A closed physical trip. The arrows describe motion; the dashed
-line marks average height, not another elevator floor.}
+\captiontext{Figure 7. The dashed line marks mean height. Actual acceleration and
+stop profiles enter the integral through their measured $z(t),v(t)$.}
 \end{center}
+Gravity contributes $+49.10116352$ fs and motion $-0.667590034$ fs.
+The approximation omits higher-order effects and Earth's rotation.
 
-Gravity contributes $+49.10116352$ fs and motion $-0.667590034$ fs, giving
-$+48.43357349$ fs relative to the clock left at the bottom. Real acceleration
-and stopping profiles require inserting their actual $z(t),v(t)$ into the
-integral. These tiny corrections do not explain waiting tens of seconds;
-they clarify which clock the word ``time'' refers to.
+\subsection*{An illustrative subjective clock}
+For a nonnegative perceived rate $a(u)$, define $P(W)=\int_0^W a(u)\,du$.
+Choosing $a(u)=1+\kappa u$, $\kappa\ge0$, gives
+\[
+ P(W)=W+\frac{\kappa W^2}{2},\qquad
+ \E[P(W)]-P(\E W)=\frac{\kappa}{2}\operatorname{Var}(W)\ge0.
+\]
+At $\kappa=0.02$ s$^{-1}$, waits of $40$ and $80$ seconds map to $56$ and
+$144$ subjective seconds. This is an unfitted toy model. Its convexity
+penalizes variable waits; its monotonicity carries $W\le B$ into
+$P(W)\le P(B)$. Neither perception nor relativity is part of the Lean proof.
 
 \newpage
-\section{Perceived time and the formal proof boundary}
-A third meaning of time is the duration a passenger feels has passed.
-For an illustrative mathematical model, let $a(u)\ge0$ be a subjective
-clock rate after $u$ seconds of waiting and define
+\section{An exact certificate for optional holding}
+Fix opening events $1,\ldots,J$. Leg $r$ takes actual normal time
+$0\le a_r\le u_r$; the first budget includes boundary losses.
+An optional hold $h_j\ge0$ occurs \emph{after} opening $j$.
+Passenger $i$ has a fixed, direction-eligible, reserved boarding event
+$q_i\in\{1,\ldots,J\}$ and an unchanged deadline $D_i$ measured from the
+plan's origin. Capacity reservations must actually provide a place; a car's
+rated capacity alone is insufficient. Set
 \[
- P(W)=\int_0^W a(u)\,du.
+ B_i=\sum_{r=1}^{q_i}u_r,\qquad
+ H_i=\sum_{1\le j<q_i}h_j,\qquad S_i=D_i-B_i.
 \]
-Choose $a(u)=1+\kappa u$ with $\kappa\ge0$, measured in inverse seconds.
-Then
-\[
- P(W)=W+\frac{\kappa W^2}{2}.
-\]
-For $\kappa=0.02\ \mathrm{s}^{-1}$, a $40$-second wait maps to $56$
-subjective seconds, while an $80$-second wait maps to $144$. These values define an illustrative model, not a fitted psychological law. Since $P$ is increasing,
-a deterministic bound $W\le B$ implies $P(W)\le P(B)$ within this model.
+Reject any baseline $B_i>D_i$. A hold after the passenger's boarding event
+is outside that passenger's wait.
 
-Random arrival phase adds a useful distinction:
+\begin{theorem}[Reserved-boarding holding certificate]
+For a fixed hold vector and fixed boarding indices, all deadlines hold for
+\emph{every} normal-time trace $0\le a_r\le u_r$ if and only if
 \[
- \E[P(W)]=\E[W]+\frac{\kappa}{2}\E[W^2],\qquad
- \E[P(W)]-P(\E[W])=\frac{\kappa}{2}\operatorname{Var}(W)\ge0.
+ \boxed{H_i\le S_i\quad\text{for every passenger }i.}
 \]
-Thus substituting the mean wait into a nonlinear perception rule generally
-underestimates the mean transformed wait. The second moment on page~4 supplies the exact correction within this
-quadratic model.
+Necessity assumes that the componentwise maxima $a_r=u_r$ form an
+admissible trace. Sufficiency needs only the individual upper bounds.
+\end{theorem}
+\begin{proof}
+Boarding time is $T_i=\sum_{r=1}^{q_i}a_r+H_i\le B_i+H_i$.
+Thus each certificate inequality implies $T_i\le D_i$.
+If one inequality fails, choose the admissible maximal-time trace
+$a_r=u_r$. That passenger boards at $B_i+H_i>D_i$, a counterexample.
+\end{proof}
 
-\subsection*{What Lean checks}
-The accompanying standalone project uses Lean~4.19.0 and its bundled
-\texttt{Std} library. All \textbf{78 theorem declarations} compile.
-The model uses natural-number ticks; rational timing data can be expressed
-in a common tick unit. Its triangular opening states and explicit route
-lists make the connection between floor geometry and elapsed time visible.
+\subsection*{A runtime rule and a concrete example}
+At opening $j$, let $t$ be elapsed time and $R_i$ each pending passenger's
+remaining normal budget. Assume all remaining maxima are jointly possible
+after the observed history. An extra hold $x\ge0$ and zero later holds
+guarantee pending deadlines on every remaining normal-time trace exactly when
+\[
+ x\le\min_{q_i>j}(D_i-t-R_i).
+\]
+A negative minimum is infeasible. An empty pending set imposes no boarding
+limit. Recheck every hold; shorter actual legs can restore slack. This
+specializes classical \emph{forward time slack} \cite{savelsbergh1992,schulz2026}.
+
+For the six-floor full-stop route, take opening floors
+$(-1,-2,-1,0,1,2,3,2,1,0)$ and normal leg budgets $(10,13,\ldots,13)$ s.
+A boards upward at $-2$ on event $2$, with $(B_A,D_A)=(23,33)$ s;
+B boards downward at $0$ on event $10$, with $(B_B,D_B)=(127,157)$ s.
+Reserve both places. On the illustrated maximal-time trace $a_r=u_r$,
+hold $x$ after event $1$ and $y$ after event $7$.
 
 \begin{center}
-\small
-\begin{tabular}{@{}p{.31\linewidth}p{.65\linewidth}@{}}
-\hline
-Mathematical layer & Representative checked statements\\\hline
-Opening-state geometry & \texttt{height\_level\_iff},
- \texttt{observer\_opening\_phases}, \texttt{observer\_phase\_gaps}\\[4pt]
-Route and cycle costs & \texttt{bounded\_route\_sum},
- \texttt{bounded\_cycle}, \texttt{cycle\_formula}\\[4pt]
-Skipped up-pass routes & \texttt{down\_bottom\_counts},
- \texttt{down\_global\_wait\_bound}\\[4pt]
-Residual waiting bounds & \texttt{longest\_gap},
- \texttt{any\_direction\_wait\_bound}, discrete sharpness\\[4pt]
-Door-window arithmetic & \texttt{door\_window\_correction},
- \texttt{after\_door\_window\_bound}\\[4pt]
-Placement and queue batches & \texttt{optimal\_split},
- \texttt{batches\_cover\_caller}, \texttt{queue\_elapsed\_bound}\\[4pt]
-Pass/stop and holding & \texttt{pass\_stop\_decomposition},
- \texttt{wait\_with\_boundary\_and\_hold\_budget}\\[4pt]
-Limits and examples & Unbounded finite holds and hold counts; ten
- kernel-checked numerical examples\\\hline
-\end{tabular}
+\begin{tikzpicture}[x=.085cm,y=.065cm,>=Latex,font=\footnotesize]
+ \fill[teal!18] (0,0)--(10,0)--(10,20)--(0,30)--cycle;
+ \fill[blue!28] (0,0)--(10,0)--(0,10)--cycle;
+ \draw[teal,very thick] (0,30)--(10,20)--(10,0);
+ \draw[blue,dashed,thick] (0,10)--(10,0);
+ \draw[->] (0,0)--(17,0) node[right] {$x$ (s)};
+ \draw[->] (0,0)--(0,36) node[above] {$y$ (s)};
+ \node[left] at (0,10) {$10$};\node[left] at (0,30) {$30$};
+ \node[below] at (10,0) {$10$};
+ \fill[wine] (10,20) circle (2pt);
+ \node[right,wine] at (11,21) {$(10,20)$};
+ \node[anchor=west,align=left,text width=8.1cm] at (42,18)
+ {$x,y\ge0,\quad x\le10,\quad x+y\le30$.\\
+  A boards at $23+x$; B at $127+x+y$.\\
+  $(x,y)=(10,20)$ meets both deadlines.\\
+  A fixed total cap $x+y\le10$ allows less holding.};
+\end{tikzpicture}
+\captiontext{Figure 8. The full feasible polygon and the smaller fixed-cap triangle.
+This is a synthetic permissiveness comparison, not a dispatcher benchmark.}
 \end{center}
-
-The audit contains no \texttt{sorry}, \texttt{admit},
-\texttt{native\_decide}, or custom axiom. Its reported dependencies are
-only Lean's standard \texttt{propext} and \texttt{Quot.sound}; some proofs
-need no axioms. This does not mean that the entire paper is formalized.
-
-Continuous distributions, fleet phase optimization, relativity, and
-perception remain paper derivations. Door lemmas establish tick arithmetic,
-not a physical controller. The pass/stop lemmas verify a cost ledger,
-not empirical calibration. FIFO service, usable capacity, and finite budgets
-are assumptions. Continuous suprema and discrete ``just missed'' states
-have different boundary conventions; the formal files state them.
+On this maximal-time trace, $(11,0)$ violates A's deadline; $(10,21)$ violates B's.
+The \href{https://domthedeveloper.com/math/problems/elevators/figures/hold-certificate.svg}{companion graphic} shows cabin and passenger states from left to right.
+Changing the route, reservations, or deadlines requires a new certificate.
 
 \newpage
-\section{Reproducibility, scope, and next questions}
-The source, PDF, standalone Lean project, exact Python verifier, and
-machine-readable results accompany this paper. From the problem directory:
-\begin{verbatim}
-tectonic paper.tex
-python3 code/verify.py
-cd lean
-lake build
-lake env lean Audit.lean
-\end{verbatim}
-Exact route and rational-arithmetic checks are recorded in
-\texttt{verification.json}. Coverage includes full-stop and skipped-pass
-routes, arrival phases, tails, FIFO queues,
-remaining bottom dwells, fleet spacing, and timing budgets. Endpoint floors
-belong to the full-stop model; the skipped-pass route needs an interior
-observer. Finite checks reproduce examples and detect implementation errors.
-General guarantees come from the proofs and their stated assumptions.
+\section{Prior work, contribution, and reproducibility}
+\begingroup\small
+The sweep and residual-wait analysis synthesize established scheduling and
+lift round-trip ideas \cite{coffman1982,alsharif2012,gallager2011}.
+Crites--Barto separate travel and extra stop costs \cite{crites1998}.
+Maximum-wait optimization already appears for capacity-one transport
+systems \cite{friese2006}; uniform flow-time bounds require explicit load
+assumptions \cite{hauptmeier2000}. Formal bounded elevator response dates
+at least to Zhang--Mackworth \cite{zhang1993}. A 2005 disclosure already
+checks new allocations against existing waits and route loads
+\cite{kostka2005}. Robust dispatch \cite{sorsa2018}, safe reinforcement
+learning \cite{safe2026}, and SMT scheduling verification \cite{smt2026}
+are active research; their uncertainty sets and verified properties differ.
 
-\subsection*{Contribution and limits}
-This work connects sweep geometry, residual waits, capacity, explicit
-pass/stop costs, and three meanings of time. SCAN and lift round-trip
-analysis have established foundations \cite{coffman1982,alsharif2012};
-the gap-area calculation is periodic residual-life reasoning
-\cite{gallager2011}. We claim a reproducible synthesis, not discovery of
-those ideas or certification of a commercial controller. A hardware deadline
-needs measured local cost bounds, a service policy, and capacity guarantees;
-illustrative specification inputs do not supply those guarantees.
+\textbf{Candidate contribution.} An open, parametric Lean holding certificate,
+concrete-trace refinement, and executable witness checker for fixed reserved
+boarding events. The slack rule is not new \cite{savelsbergh1992,schulz2026}.
+Our targeted review does not establish priority for this integrated artifact
+or superiority over current dispatchers. The separate \href{https://github.com/DomTheDeveloper/math/blob/main/problems/elevators/literature-review.md}{annotated review}
+records source access and unresolved comparisons.
 
-\subsection*{Four follow-up obligations}
-\begin{enumerate}
+\textbf{Proof boundary.} Lean~4.19.0 checks 109 theorem declarations in
+natural-number ticks with \texttt{Std}; fifteen numerical examples are
+axiom-free. There are no unproved placeholders, native-decision shortcuts,
+or custom axioms. The proof does not certify hardware, calibrate costs,
+or establish actual seat reservations. Measured-time slack reclamation,
+continuous probabilities, and clocks remain written derivations.
+The \texttt{README.md} supplies build commands; \texttt{verification.json}
+records counts, the axiom audit, independent Python checks, and source hashes.
+\endgroup
+
+{\footnotesize
+\begin{thebibliography}{16}
 \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
-\item Verify a controller with bounded kinematics, holds, and a fairness rule.
-\item Model destinations, reserved capacity, and bounded arrival bursts.
-\item Optimize fleet phases across all floors and both directions.
-\item Formalize continuous distributions and empirically test perceived-time models.
-\end{enumerate}
-
-{\small
-\begin{thebibliography}{6}
-\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
 \bibitem{coffman1982}
-E.~G. Coffman, Jr. and M.~Hofri.
-``On the Expected Performance of Scanning Disks.''
-\emph{SIAM Journal on Computing} \textbf{11}(1), 60--70 (1982).
+E.~G. Coffman, Jr. and M.~Hofri. On the Expected Performance of Scanning Disks.
+\emph{SIAM J. Comput.} 11(1), 60--70 (1982).
 \href{https://doi.org/10.1137/0211005}{doi:10.1137/0211005}.
-
 \bibitem{alsharif2012}
-L.~Al-Sharif, H.~M. Aldahiyat, and L.~M. Alkurdi.
-``The use of Monte Carlo simulation in evaluating the elevator round trip
-time under up-peak traffic conditions and conventional group control.''
-\emph{Building Services Engineering Research and Technology}
-\textbf{33}(3), 319--338 (2012).
+L.~Al-Sharif, H.~M. Aldahiyat, L.~M. Alkurdi. The use of Monte Carlo simulation
+in evaluating the elevator round trip time under up-peak traffic conditions
+and conventional group control. \emph{BSER\&T} 33(3), 319--338 (2012).
 \href{https://doi.org/10.1177/0143624411414837}{doi:10.1177/0143624411414837}.
-
 \bibitem{gallager2011}
-R.~G. Gallager. \emph{Discrete Stochastic Processes}, MIT~6.262 course notes
-(Spring 2011), Chapter~4, Section~4.4, especially equation~(4.15).
-\href{https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/931ffa0940899c27f34b71ad64fd2bb0_MIT6_262S11_chap04.pdf}{MIT OpenCourseWare: Renewal Processes}.
-
+R.~G. Gallager. \emph{Discrete Stochastic Processes}, MIT~6.262 notes (2011),
+Ch.~4, \S4.4, eq.~4.15.
+\href{https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/931ffa0940899c27f34b71ad64fd2bb0_MIT6_262S11_chap04.pdf}{MIT OpenCourseWare}.
 \bibitem{chou2010}
-C.~W. Chou, D.~B. Hume, T.~Rosenband, and D.~J. Wineland.
-``Optical Clocks and Relativity.''
-\emph{Science} \textbf{329}(5999), 1630--1633 (2010).
-\href{https://doi.org/10.1126/science.1192720}{doi:10.1126/science.1192720}.
+C.~W. Chou et al. Optical Clocks and Relativity. \emph{Science} 329, 1630--1633
+(2010). \href{https://doi.org/10.1126/science.1192720}{doi:10.1126/science.1192720}.
 \bibitem{wmu2021}
-Western Michigan University. \emph{WMU Design Guidelines}, Section 14 2100,
-``Traction Elevators,'' revised March 2021, Sections 3.2--3.4,
-PDF pp.~34--35.
-\href{https://files.wmich.edu/s3fs-public/attachments/u238/2021/WMU\%20Guidelines_14\%200000_Div\%2014\%20Comprehensive__2021\%2003.pdf}{Division 14 specifications}.
-
+Western Michigan University. \emph{Design Guidelines}, \S14~2100, \S\S3.2--3.4,
+PDF pp.~34--35 (March 2021).
+\href{https://files.wmich.edu/s3fs-public/attachments/u238/2021/WMU\%20Guidelines_14\%200000_Div\%2014\%20Comprehensive__2021\%2003.pdf}{Traction-elevator specifications}.
 \bibitem{srvusd2014}
 San Ramon Valley Unified School District. \emph{Elevator Maintenance},
-RFB 642 (2014), PDF p.~22, ``Performance Times, Leveling, and Contract Speed.''
-\href{https://www.srvusd.net/documents/Departments/Business-Services/Purchasing/Prior-Bids-Posting/ELEVATOR-MAINTENANCE-BID-642final.pdf.pdf}{District maintenance specification}.
+RFB~642, PDF p.~22 (2014).
+\href{https://www.srvusd.net/documents/Departments/Business-Services/Purchasing/Prior-Bids-Posting/ELEVATOR-MAINTENANCE-BID-642final.pdf.pdf}{Maintenance specification}.
+\bibitem{crites1998}
+R.~H. Crites, A.~G. Barto. Elevator Group Control Using Multiple Reinforcement
+Learning Agents. \emph{Machine Learning} 33, 235--262 (1998), \S3.3.1.
+\href{https://doi.org/10.1023/A:1007518724497}{doi:10.1023/A:1007518724497}.
+\bibitem{friese2006}
+P.~Friese, J.~Rambau. Online-optimization of multi-elevator transport systems
+with reoptimization algorithms based on set-partitioning models.
+\emph{Discrete Appl. Math.} 154, 1908--1931 (2006).
+\href{https://doi.org/10.1016/j.dam.2006.03.034}{doi:10.1016/j.dam.2006.03.034}.
+\bibitem{hauptmeier2000}
+D.~Hauptmeier, S.~O. Krumke, J.~Rambau. The Online Dial-a-Ride Problem under
+Reasonable Load. \emph{CIAC 2000}, LNCS~1767, 125--136.
+\href{https://doi.org/10.1007/3-540-46521-9_11}{doi:10.1007/3-540-46521-9\_11}.
+\bibitem{zhang1993}
+Y.~Zhang, A.~K. Mackworth. \emph{Design and Analysis of Embedded Real-Time
+Systems: An Elevator Case Study}. UBC TR-93-04 (1993), \S\S6--7.
+\href{https://www.cs.ubc.ca/tr/1993/tr-93-04}{UBC technical report}.
+\bibitem{kostka2005}
+M.~Kostka. \emph{Method for energy-saving elevator control and elevator
+installation}. US20050263355A1 (1 December 2005), claims~6--7.
+\href{https://patents.google.com/patent/US20050263355A1/en}{Published technical disclosure}.
+\bibitem{sorsa2018}
+J.~Sorsa et al. Modeling uncertain passenger arrivals in the elevator
+dispatching problem with destination control. \emph{Optim. Lett.} 12, 171--185
+(2018). \href{https://doi.org/10.1007/s11590-017-1130-0}{doi:10.1007/s11590-017-1130-0}.
+\bibitem{safe2026}
+T.~Zhang et al. Energy-Efficient Resilience Scheduling for Elevator Group
+Control via Queueing-Based Planning and Safe Reinforcement Learning.
+\emph{Machines} 14(3), 352 (2026).
+\href{https://doi.org/10.3390/machines14030352}{doi:10.3390/machines14030352}.
+\bibitem{smt2026}
+H.~Zhang, H.~Lu, L.~Cheng, H.~Wu. Verifying an Elevator Scheduling Control
+System. \emph{ICST Workshops / ITEQS} (2026).
+\href{https://doi.org/10.1109/ICSTW72326.2026.00036}{doi:10.1109/ICSTW72326.2026.00036}.
+\bibitem{savelsbergh1992}
+M.~W.~P. Savelsbergh. The Vehicle Routing Problem with Time Windows:
+Minimizing Route Duration. \emph{ORSA J. Comput.} 4(2), 146--154 (1992).
+\href{https://doi.org/10.1287/ijoc.4.2.146}{doi:10.1287/ijoc.4.2.146}.
+\bibitem{schulz2026}
+A.~Schulz, C.~Pfeiffer. Efficient insertion and reoptimization algorithms for
+a customer-oriented dynamic dial-a-ride problem. \emph{OR Spectrum} 48,
+541--586 (2026), App.~B.
+\href{https://doi.org/10.1007/s00291-026-00847-0}{doi:10.1007/s00291-026-00847-0}.
 \end{thebibliography}
 }
 \end{document}

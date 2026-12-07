@@ -1,0 +1,1151 @@
+{
+  "assumptions": [
+    "fixed ordered opening route",
+    "all listed passengers initially waiting",
+    "unique FIFO rank per floor/direction queue",
+    "declared quotas are actually guaranteed",
+    "normal durations stay within supplied upper bounds",
+    "holds are nonnegative and finite"
+  ],
+  "author": "Dom the Developer",
+  "comparison": {
+    "constraints": [
+      "x <= 10",
+      "x + y <= 30",
+      "x >= 0",
+      "y >= 0"
+    ],
+    "feasible_prefix_envelope_total_hold": 30,
+    "meaning": "same fixed route, quotas and deadlines; later holding is released after A boards",
+    "uniform_total_hold_sufficient_cap": 10
+  },
+  "early_faster_leg_credit": {
+    "additional_credit": 4,
+    "evaluation": {
+      "offline_upper_bound_certificate": {
+        "baseline_feasible": true,
+        "certified": false,
+        "checks": [
+          {
+            "boarding_event": 2,
+            "deadline": 33,
+            "deadline_met": false,
+            "hold_prefix": 14,
+            "normal_upper_prefix": 23,
+            "passenger": "A",
+            "service_upper_bound": 37
+          },
+          {
+            "boarding_event": 10,
+            "deadline": 157,
+            "deadline_met": false,
+            "hold_prefix": 34,
+            "normal_upper_prefix": 127,
+            "passenger": "B",
+            "service_upper_bound": 161
+          }
+        ],
+        "first_failed_deadline": {
+          "boarding_event": 2,
+          "deadline": 33,
+          "deadline_met": false,
+          "excess": 4,
+          "hold_prefix": 14,
+          "normal_upper_prefix": 23,
+          "passenger": "A",
+          "service_upper_bound": 37,
+          "trace_service_time": 37,
+          "witness_kind": "all normal legs at their declared upper bounds"
+        },
+        "upper_bound_trace": {
+          "all_deadlines_met": false,
+          "finish_including_final_hold": 161,
+          "first_failed_deadline": {
+            "boarding_event": 2,
+            "deadline": 33,
+            "deadline_met": false,
+            "passenger": "A",
+            "time": 37
+          },
+          "openings": [
+            {
+              "boarded": [],
+              "direction": -1,
+              "event": 1,
+              "floor": -1,
+              "hold_after": 14,
+              "opening_time": 10
+            },
+            {
+              "boarded": [
+                "A"
+              ],
+              "direction": 1,
+              "event": 2,
+              "floor": -2,
+              "hold_after": 0,
+              "opening_time": 37
+            },
+            {
+              "boarded": [],
+              "direction": 1,
+              "event": 3,
+              "floor": -1,
+              "hold_after": 0,
+              "opening_time": 50
+            },
+            {
+              "boarded": [],
+              "direction": 1,
+              "event": 4,
+              "floor": 0,
+              "hold_after": 0,
+              "opening_time": 63
+            },
+            {
+              "boarded": [],
+              "direction": 1,
+              "event": 5,
+              "floor": 1,
+              "hold_after": 0,
+              "opening_time": 76
+            },
+            {
+              "boarded": [],
+              "direction": 1,
+              "event": 6,
+              "floor": 2,
+              "hold_after": 0,
+              "opening_time": 89
+            },
+            {
+              "boarded": [],
+              "direction": -1,
+              "event": 7,
+              "floor": 3,
+              "hold_after": 20,
+              "opening_time": 102
+            },
+            {
+              "boarded": [],
+              "direction": -1,
+              "event": 8,
+              "floor": 2,
+              "hold_after": 0,
+              "opening_time": 135
+            },
+            {
+              "boarded": [],
+              "direction": -1,
+              "event": 9,
+              "floor": 1,
+              "hold_after": 0,
+              "opening_time": 148
+            },
+            {
+              "boarded": [
+                "B"
+              ],
+              "direction": -1,
+              "event": 10,
+              "floor": 0,
+              "hold_after": 0,
+              "opening_time": 161
+            }
+          ],
+          "services": [
+            {
+              "boarding_event": 2,
+              "deadline": 33,
+              "deadline_met": false,
+              "passenger": "A",
+              "time": 37
+            },
+            {
+              "boarding_event": 10,
+              "deadline": 157,
+              "deadline_met": false,
+              "passenger": "B",
+              "time": 161
+            }
+          ],
+          "unserved": []
+        }
+      },
+      "online_observation_certificate": {
+        "all_guards_accepted": true,
+        "decisions": [
+          {
+            "after_event": 0,
+            "allowed": true,
+            "elapsed": 0,
+            "limiting_passenger": "A",
+            "maximum_safe_additional_hold": 10,
+            "outstanding": [
+              {
+                "boarding_event": 2,
+                "deadline": 33,
+                "passenger": "A",
+                "remaining_normal_upper": 23,
+                "slack": 10
+              },
+              {
+                "boarding_event": 10,
+                "deadline": 157,
+                "passenger": "B",
+                "remaining_normal_upper": 127,
+                "slack": 30
+              }
+            ],
+            "proposed_hold": 0,
+            "status": "feasible"
+          },
+          {
+            "after_event": 1,
+            "allowed": true,
+            "elapsed": 6,
+            "limiting_passenger": "A",
+            "maximum_safe_additional_hold": 14,
+            "outstanding": [
+              {
+                "boarding_event": 2,
+                "deadline": 33,
+                "passenger": "A",
+                "remaining_normal_upper": 13,
+                "slack": 14
+              },
+              {
+                "boarding_event": 10,
+                "deadline": 157,
+                "passenger": "B",
+                "remaining_normal_upper": 117,
+                "slack": 34
+              }
+            ],
+            "proposed_hold": 14,
+            "status": "feasible"
+          },
+          {
+            "after_event": 2,
+            "allowed": true,
+            "elapsed": 33,
+            "limiting_passenger": "B",
+            "maximum_safe_additional_hold": 20,
+            "outstanding": [
+              {
+                "boarding_event": 10,
+                "deadline": 157,
+                "passenger": "B",
+                "remaining_normal_upper": 104,
+                "slack": 20
+              }
+            ],
+            "proposed_hold": 0,
+            "status": "feasible"
+          },
+          {
+            "after_event": 3,
+            "allowed": true,
+            "elapsed": 46,
+            "limiting_passenger": "B",
+            "maximum_safe_additional_hold": 20,
+            "outstanding": [
+              {
+                "boarding_event": 10,
+                "deadline": 157,
+                "passenger": "B",
+                "remaining_normal_upper": 91,
+                "slack": 20
+              }
+            ],
+            "proposed_hold": 0,
+            "status": "feasible"
+          },
+          {
+            "after_event": 4,
+            "allowed": true,
+            "elapsed": 59,
+            "limiting_passenger": "B",
+            "maximum_safe_additional_hold": 20,
+            "outstanding": [
+              {
+                "boarding_event": 10,
+                "deadline": 157,
+                "passenger": "B",
+                "remaining_normal_upper": 78,
+                "slack": 20
+              }
+            ],
+            "proposed_hold": 0,
+            "status": "feasible"
+          },
+          {
+            "after_event": 5,
+            "allowed": true,
+            "elapsed": 72,
+            "limiting_passenger": "B",
+            "maximum_safe_additional_hold": 20,
+            "outstanding": [
+              {
+                "boarding_event": 10,
+                "deadline": 157,
+                "passenger": "B",
+                "remaining_normal_upper": 65,
+                "slack": 20
+              }
+            ],
+            "proposed_hold": 0,
+            "status": "feasible"
+          },
+          {
+            "after_event": 6,
+            "allowed": true,
+            "elapsed": 85,
+            "limiting_passenger": "B",
+            "maximum_safe_additional_hold": 20,
+            "outstanding": [
+              {
+                "boarding_event": 10,
+                "deadline": 157,
+                "passenger": "B",
+                "remaining_normal_upper": 52,
+                "slack": 20
+              }
+            ],
+            "proposed_hold": 0,
+            "status": "feasible"
+          },
+          {
+            "after_event": 7,
+            "allowed": true,
+            "elapsed": 98,
+            "limiting_passenger": "B",
+            "maximum_safe_additional_hold": 20,
+            "outstanding": [
+              {
+                "boarding_event": 10,
+                "deadline": 157,
+                "passenger": "B",
+                "remaining_normal_upper": 39,
+                "slack": 20
+              }
+            ],
+            "proposed_hold": 20,
+            "status": "feasible"
+          },
+          {
+            "after_event": 8,
+            "allowed": true,
+            "elapsed": 131,
+            "limiting_passenger": "B",
+            "maximum_safe_additional_hold": 0,
+            "outstanding": [
+              {
+                "boarding_event": 10,
+                "deadline": 157,
+                "passenger": "B",
+                "remaining_normal_upper": 26,
+                "slack": 0
+              }
+            ],
+            "proposed_hold": 0,
+            "status": "feasible"
+          },
+          {
+            "after_event": 9,
+            "allowed": true,
+            "elapsed": 144,
+            "limiting_passenger": "B",
+            "maximum_safe_additional_hold": 0,
+            "outstanding": [
+              {
+                "boarding_event": 10,
+                "deadline": 157,
+                "passenger": "B",
+                "remaining_normal_upper": 13,
+                "slack": 0
+              }
+            ],
+            "proposed_hold": 0,
+            "status": "feasible"
+          },
+          {
+            "after_event": 10,
+            "allowed": true,
+            "elapsed": 157,
+            "limiting_passenger": null,
+            "maximum_safe_additional_hold": null,
+            "outstanding": [],
+            "proposed_hold": 0,
+            "status": "unbounded"
+          }
+        ],
+        "first_rejected_decision": null,
+        "observed_trace": {
+          "all_deadlines_met": true,
+          "finish_including_final_hold": 157,
+          "first_failed_deadline": null,
+          "openings": [
+            {
+              "boarded": [],
+              "direction": -1,
+              "event": 1,
+              "floor": -1,
+              "hold_after": 14,
+              "opening_time": 6
+            },
+            {
+              "boarded": [
+                "A"
+              ],
+              "direction": 1,
+              "event": 2,
+              "floor": -2,
+              "hold_after": 0,
+              "opening_time": 33
+            },
+            {
+              "boarded": [],
+              "direction": 1,
+              "event": 3,
+              "floor": -1,
+              "hold_after": 0,
+              "opening_time": 46
+            },
+            {
+              "boarded": [],
+              "direction": 1,
+              "event": 4,
+              "floor": 0,
+              "hold_after": 0,
+              "opening_time": 59
+            },
+            {
+              "boarded": [],
+              "direction": 1,
+              "event": 5,
+              "floor": 1,
+              "hold_after": 0,
+              "opening_time": 72
+            },
+            {
+              "boarded": [],
+              "direction": 1,
+              "event": 6,
+              "floor": 2,
+              "hold_after": 0,
+              "opening_time": 85
+            },
+            {
+              "boarded": [],
+              "direction": -1,
+              "event": 7,
+              "floor": 3,
+              "hold_after": 20,
+              "opening_time": 98
+            },
+            {
+              "boarded": [],
+              "direction": -1,
+              "event": 8,
+              "floor": 2,
+              "hold_after": 0,
+              "opening_time": 131
+            },
+            {
+              "boarded": [],
+              "direction": -1,
+              "event": 9,
+              "floor": 1,
+              "hold_after": 0,
+              "opening_time": 144
+            },
+            {
+              "boarded": [
+                "B"
+              ],
+              "direction": -1,
+              "event": 10,
+              "floor": 0,
+              "hold_after": 0,
+              "opening_time": 157
+            }
+          ],
+          "services": [
+            {
+              "boarding_event": 2,
+              "deadline": 33,
+              "deadline_met": true,
+              "passenger": "A",
+              "time": 33
+            },
+            {
+              "boarding_event": 10,
+              "deadline": 157,
+              "deadline_met": true,
+              "passenger": "B",
+              "time": 157
+            }
+          ],
+          "unserved": []
+        }
+      }
+    },
+    "first_normal_leg_observed": 6,
+    "first_normal_leg_upper": 10,
+    "holds_after_1_and_7": [
+      14,
+      20
+    ]
+  },
+  "evaluation": {
+    "offline_upper_bound_certificate": {
+      "baseline_feasible": true,
+      "certified": true,
+      "checks": [
+        {
+          "boarding_event": 2,
+          "deadline": 33,
+          "deadline_met": true,
+          "hold_prefix": 10,
+          "normal_upper_prefix": 23,
+          "passenger": "A",
+          "service_upper_bound": 33
+        },
+        {
+          "boarding_event": 10,
+          "deadline": 157,
+          "deadline_met": true,
+          "hold_prefix": 30,
+          "normal_upper_prefix": 127,
+          "passenger": "B",
+          "service_upper_bound": 157
+        }
+      ],
+      "first_failed_deadline": null,
+      "upper_bound_trace": {
+        "all_deadlines_met": true,
+        "finish_including_final_hold": 157,
+        "first_failed_deadline": null,
+        "openings": [
+          {
+            "boarded": [],
+            "direction": -1,
+            "event": 1,
+            "floor": -1,
+            "hold_after": 10,
+            "opening_time": 10
+          },
+          {
+            "boarded": [
+              "A"
+            ],
+            "direction": 1,
+            "event": 2,
+            "floor": -2,
+            "hold_after": 0,
+            "opening_time": 33
+          },
+          {
+            "boarded": [],
+            "direction": 1,
+            "event": 3,
+            "floor": -1,
+            "hold_after": 0,
+            "opening_time": 46
+          },
+          {
+            "boarded": [],
+            "direction": 1,
+            "event": 4,
+            "floor": 0,
+            "hold_after": 0,
+            "opening_time": 59
+          },
+          {
+            "boarded": [],
+            "direction": 1,
+            "event": 5,
+            "floor": 1,
+            "hold_after": 0,
+            "opening_time": 72
+          },
+          {
+            "boarded": [],
+            "direction": 1,
+            "event": 6,
+            "floor": 2,
+            "hold_after": 0,
+            "opening_time": 85
+          },
+          {
+            "boarded": [],
+            "direction": -1,
+            "event": 7,
+            "floor": 3,
+            "hold_after": 20,
+            "opening_time": 98
+          },
+          {
+            "boarded": [],
+            "direction": -1,
+            "event": 8,
+            "floor": 2,
+            "hold_after": 0,
+            "opening_time": 131
+          },
+          {
+            "boarded": [],
+            "direction": -1,
+            "event": 9,
+            "floor": 1,
+            "hold_after": 0,
+            "opening_time": 144
+          },
+          {
+            "boarded": [
+              "B"
+            ],
+            "direction": -1,
+            "event": 10,
+            "floor": 0,
+            "hold_after": 0,
+            "opening_time": 157
+          }
+        ],
+        "services": [
+          {
+            "boarding_event": 2,
+            "deadline": 33,
+            "deadline_met": true,
+            "passenger": "A",
+            "time": 33
+          },
+          {
+            "boarding_event": 10,
+            "deadline": 157,
+            "deadline_met": true,
+            "passenger": "B",
+            "time": 157
+          }
+        ],
+        "unserved": []
+      }
+    },
+    "online_observation_certificate": {
+      "all_guards_accepted": true,
+      "decisions": [
+        {
+          "after_event": 0,
+          "allowed": true,
+          "elapsed": 0,
+          "limiting_passenger": "A",
+          "maximum_safe_additional_hold": 10,
+          "outstanding": [
+            {
+              "boarding_event": 2,
+              "deadline": 33,
+              "passenger": "A",
+              "remaining_normal_upper": 23,
+              "slack": 10
+            },
+            {
+              "boarding_event": 10,
+              "deadline": 157,
+              "passenger": "B",
+              "remaining_normal_upper": 127,
+              "slack": 30
+            }
+          ],
+          "proposed_hold": 0,
+          "status": "feasible"
+        },
+        {
+          "after_event": 1,
+          "allowed": true,
+          "elapsed": 10,
+          "limiting_passenger": "A",
+          "maximum_safe_additional_hold": 10,
+          "outstanding": [
+            {
+              "boarding_event": 2,
+              "deadline": 33,
+              "passenger": "A",
+              "remaining_normal_upper": 13,
+              "slack": 10
+            },
+            {
+              "boarding_event": 10,
+              "deadline": 157,
+              "passenger": "B",
+              "remaining_normal_upper": 117,
+              "slack": 30
+            }
+          ],
+          "proposed_hold": 10,
+          "status": "feasible"
+        },
+        {
+          "after_event": 2,
+          "allowed": true,
+          "elapsed": 33,
+          "limiting_passenger": "B",
+          "maximum_safe_additional_hold": 20,
+          "outstanding": [
+            {
+              "boarding_event": 10,
+              "deadline": 157,
+              "passenger": "B",
+              "remaining_normal_upper": 104,
+              "slack": 20
+            }
+          ],
+          "proposed_hold": 0,
+          "status": "feasible"
+        },
+        {
+          "after_event": 3,
+          "allowed": true,
+          "elapsed": 46,
+          "limiting_passenger": "B",
+          "maximum_safe_additional_hold": 20,
+          "outstanding": [
+            {
+              "boarding_event": 10,
+              "deadline": 157,
+              "passenger": "B",
+              "remaining_normal_upper": 91,
+              "slack": 20
+            }
+          ],
+          "proposed_hold": 0,
+          "status": "feasible"
+        },
+        {
+          "after_event": 4,
+          "allowed": true,
+          "elapsed": 59,
+          "limiting_passenger": "B",
+          "maximum_safe_additional_hold": 20,
+          "outstanding": [
+            {
+              "boarding_event": 10,
+              "deadline": 157,
+              "passenger": "B",
+              "remaining_normal_upper": 78,
+              "slack": 20
+            }
+          ],
+          "proposed_hold": 0,
+          "status": "feasible"
+        },
+        {
+          "after_event": 5,
+          "allowed": true,
+          "elapsed": 72,
+          "limiting_passenger": "B",
+          "maximum_safe_additional_hold": 20,
+          "outstanding": [
+            {
+              "boarding_event": 10,
+              "deadline": 157,
+              "passenger": "B",
+              "remaining_normal_upper": 65,
+              "slack": 20
+            }
+          ],
+          "proposed_hold": 0,
+          "status": "feasible"
+        },
+        {
+          "after_event": 6,
+          "allowed": true,
+          "elapsed": 85,
+          "limiting_passenger": "B",
+          "maximum_safe_additional_hold": 20,
+          "outstanding": [
+            {
+              "boarding_event": 10,
+              "deadline": 157,
+              "passenger": "B",
+              "remaining_normal_upper": 52,
+              "slack": 20
+            }
+          ],
+          "proposed_hold": 0,
+          "status": "feasible"
+        },
+        {
+          "after_event": 7,
+          "allowed": true,
+          "elapsed": 98,
+          "limiting_passenger": "B",
+          "maximum_safe_additional_hold": 20,
+          "outstanding": [
+            {
+              "boarding_event": 10,
+              "deadline": 157,
+              "passenger": "B",
+              "remaining_normal_upper": 39,
+              "slack": 20
+            }
+          ],
+          "proposed_hold": 20,
+          "status": "feasible"
+        },
+        {
+          "after_event": 8,
+          "allowed": true,
+          "elapsed": 131,
+          "limiting_passenger": "B",
+          "maximum_safe_additional_hold": 0,
+          "outstanding": [
+            {
+              "boarding_event": 10,
+              "deadline": 157,
+              "passenger": "B",
+              "remaining_normal_upper": 26,
+              "slack": 0
+            }
+          ],
+          "proposed_hold": 0,
+          "status": "feasible"
+        },
+        {
+          "after_event": 9,
+          "allowed": true,
+          "elapsed": 144,
+          "limiting_passenger": "B",
+          "maximum_safe_additional_hold": 0,
+          "outstanding": [
+            {
+              "boarding_event": 10,
+              "deadline": 157,
+              "passenger": "B",
+              "remaining_normal_upper": 13,
+              "slack": 0
+            }
+          ],
+          "proposed_hold": 0,
+          "status": "feasible"
+        },
+        {
+          "after_event": 10,
+          "allowed": true,
+          "elapsed": 157,
+          "limiting_passenger": null,
+          "maximum_safe_additional_hold": null,
+          "outstanding": [],
+          "proposed_hold": 0,
+          "status": "unbounded"
+        }
+      ],
+      "first_rejected_decision": null,
+      "observed_trace": {
+        "all_deadlines_met": true,
+        "finish_including_final_hold": 157,
+        "first_failed_deadline": null,
+        "openings": [
+          {
+            "boarded": [],
+            "direction": -1,
+            "event": 1,
+            "floor": -1,
+            "hold_after": 10,
+            "opening_time": 10
+          },
+          {
+            "boarded": [
+              "A"
+            ],
+            "direction": 1,
+            "event": 2,
+            "floor": -2,
+            "hold_after": 0,
+            "opening_time": 33
+          },
+          {
+            "boarded": [],
+            "direction": 1,
+            "event": 3,
+            "floor": -1,
+            "hold_after": 0,
+            "opening_time": 46
+          },
+          {
+            "boarded": [],
+            "direction": 1,
+            "event": 4,
+            "floor": 0,
+            "hold_after": 0,
+            "opening_time": 59
+          },
+          {
+            "boarded": [],
+            "direction": 1,
+            "event": 5,
+            "floor": 1,
+            "hold_after": 0,
+            "opening_time": 72
+          },
+          {
+            "boarded": [],
+            "direction": 1,
+            "event": 6,
+            "floor": 2,
+            "hold_after": 0,
+            "opening_time": 85
+          },
+          {
+            "boarded": [],
+            "direction": -1,
+            "event": 7,
+            "floor": 3,
+            "hold_after": 20,
+            "opening_time": 98
+          },
+          {
+            "boarded": [],
+            "direction": -1,
+            "event": 8,
+            "floor": 2,
+            "hold_after": 0,
+            "opening_time": 131
+          },
+          {
+            "boarded": [],
+            "direction": -1,
+            "event": 9,
+            "floor": 1,
+            "hold_after": 0,
+            "opening_time": 144
+          },
+          {
+            "boarded": [
+              "B"
+            ],
+            "direction": -1,
+            "event": 10,
+            "floor": 0,
+            "hold_after": 0,
+            "opening_time": 157
+          }
+        ],
+        "services": [
+          {
+            "boarding_event": 2,
+            "deadline": 33,
+            "deadline_met": true,
+            "passenger": "A",
+            "time": 33
+          },
+          {
+            "boarding_event": 10,
+            "deadline": 157,
+            "deadline_met": true,
+            "passenger": "B",
+            "time": 157
+          }
+        ],
+        "unserved": []
+      }
+    }
+  },
+  "indexing": {
+    "boarding_at_k": "normal legs 1..k plus holds 0..k-1",
+    "events": "1..n",
+    "holds_after": "0..n; h[0] precedes first opening"
+  },
+  "instance": {
+    "events": [
+      {
+        "direction": -1,
+        "floor": -1,
+        "normal_upper": 10,
+        "quota": 1
+      },
+      {
+        "direction": 1,
+        "floor": -2,
+        "normal_upper": 13,
+        "quota": 1
+      },
+      {
+        "direction": 1,
+        "floor": -1,
+        "normal_upper": 13,
+        "quota": 1
+      },
+      {
+        "direction": 1,
+        "floor": 0,
+        "normal_upper": 13,
+        "quota": 1
+      },
+      {
+        "direction": 1,
+        "floor": 1,
+        "normal_upper": 13,
+        "quota": 1
+      },
+      {
+        "direction": 1,
+        "floor": 2,
+        "normal_upper": 13,
+        "quota": 1
+      },
+      {
+        "direction": -1,
+        "floor": 3,
+        "normal_upper": 13,
+        "quota": 1
+      },
+      {
+        "direction": -1,
+        "floor": 2,
+        "normal_upper": 13,
+        "quota": 1
+      },
+      {
+        "direction": -1,
+        "floor": 1,
+        "normal_upper": 13,
+        "quota": 1
+      },
+      {
+        "direction": -1,
+        "floor": 0,
+        "normal_upper": 13,
+        "quota": 1
+      }
+    ],
+    "holds_after": [
+      0,
+      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      20,
+      0,
+      0,
+      0
+    ],
+    "initial_floor": 0,
+    "observed_normal": [
+      10,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ],
+    "passengers": [
+      {
+        "deadline": 33,
+        "direction": 1,
+        "floor": -2,
+        "name": "A",
+        "rank": 1,
+        "reserved_event": 2
+      },
+      {
+        "deadline": 157,
+        "direction": -1,
+        "floor": 0,
+        "name": "B",
+        "rank": 1,
+        "reserved_event": 10
+      }
+    ]
+  },
+  "lean_shared_fixture": {
+    "claims": [
+      {
+        "boarding_index": 2,
+        "deadline": 33
+      },
+      {
+        "boarding_index": 10,
+        "deadline": 157
+      }
+    ],
+    "expected_arrivals": [
+      33,
+      157
+    ],
+    "initial_hold_h0": 0,
+    "normal_budgets": [
+      10,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ],
+    "post_opening_holds_h1_through_h9": [
+      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      20,
+      0,
+      0
+    ],
+    "scope": "static prefix certificate and componentwise bounded normal trace; measured faster-leg guard is a Python extension"
+  },
+  "limits": [
+    "does not infer reserved quota from nominal car capacity",
+    "does not force door closure against an obstruction or override safety interlocks",
+    "does not certify arbitrary dispatcher route changes or uncontrolled overruns",
+    "not a claim of mathematical priority or improved dispatch performance"
+  ],
+  "negative_examples": [
+    {
+      "witness": {
+        "boarding_event": 2,
+        "deadline": 33,
+        "deadline_met": false,
+        "excess": 1,
+        "hold_prefix": 11,
+        "normal_upper_prefix": 23,
+        "passenger": "A",
+        "service_upper_bound": 34,
+        "trace_service_time": 34,
+        "witness_kind": "all normal legs at their declared upper bounds"
+      },
+      "x": 11,
+      "y": 0
+    },
+    {
+      "witness": {
+        "boarding_event": 10,
+        "deadline": 157,
+        "deadline_met": false,
+        "excess": 1,
+        "hold_prefix": 31,
+        "normal_upper_prefix": 127,
+        "passenger": "B",
+        "service_upper_bound": 158,
+        "trace_service_time": 158,
+        "witness_kind": "all normal legs at their declared upper bounds"
+      },
+      "x": 10,
+      "y": 21
+    }
+  ],
+  "schema_version": 1,
+  "title": "Six-floor direction-aware reserved-service holding certificate",
+  "units": "rational seconds"
+}

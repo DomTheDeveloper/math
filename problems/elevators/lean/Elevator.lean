@@ -751,4 +751,437 @@ theorem example_illustrative_boundary_profile :
       roundTrip (2 - 1) (3 + 10) - 10 + 7 = 23 := by
   decide
 
+/-! ## Committed-route deadline certificates
+
+Openings are numbered `1,...,legs.length`. A hold in list position `j-1`
+occurs AFTER opening `j`; it affects boarding at `b` exactly when `j < b`.
+The input boarding indices must be guaranteed by direction and reserved
+capacity. The arithmetic below does not implement a physical dispatcher.
+-/
+
+def prefixSum (xs : List Nat) (n : Nat) : Nat := (xs.take n).sum
+
+theorem prefixSum_mono (xs : List Nat) (a b : Nat) (hab : a ≤ b) :
+    prefixSum xs a ≤ prefixSum xs b := by
+  induction xs generalizing a b with
+  | nil => simp [prefixSum]
+  | cons x xs ih =>
+    cases a with
+    | zero => simp [prefixSum]
+    | succ a =>
+      cases b with
+      | zero => omega
+      | succ b =>
+        simp only [prefixSum, List.take_succ_cons, List.sum_cons]
+        exact Nat.add_le_add_left (ih a b (by omega)) x
+
+/-- A concrete normal-leg trace has the same length as its committed
+    budget list and is componentwise bounded by it. -/
+inductive LegCostsBounded : List Nat → List Nat → Prop where
+  | nil : LegCostsBounded [] []
+  | cons {a b : Nat} {as bs : List Nat} :
+      a ≤ b → LegCostsBounded as bs → LegCostsBounded (a :: as) (b :: bs)
+
+theorem leg_costs_bounded_refl (xs : List Nat) : LegCostsBounded xs xs := by
+  induction xs with
+  | nil => exact .nil
+  | cons a xs ih => exact .cons (Nat.le_refl a) ih
+
+theorem prefixSum_le_of_leg_costs_bounded (actual budgets : List Nat)
+    (bounded : LegCostsBounded actual budgets) (n : Nat) :
+    prefixSum actual n ≤ prefixSum budgets n := by
+  induction bounded generalizing n with
+  | nil => simp [prefixSum]
+  | cons hab _ ih =>
+    cases n with
+    | zero => simp [prefixSum]
+    | succ n =>
+      simp only [prefixSum, List.take_succ_cons, List.sum_cons]
+      exact Nat.add_le_add hab (ih n)
+
+structure BoardingDeadline where
+  boardingEvent : Nat
+  deadline : Nat
+  deriving DecidableEq, Repr
+
+def validBoardingClaims (legs : List Nat) (claims : List BoardingDeadline) : Prop :=
+  ∀ c ∈ claims, 1 ≤ c.boardingEvent ∧ c.boardingEvent ≤ legs.length
+
+def baseBoardingTime (legs : List Nat) (c : BoardingDeadline) : Nat :=
+  prefixSum legs c.boardingEvent
+
+def predictedBoardingTime (legs holds : List Nat) (c : BoardingDeadline) : Nat :=
+  baseBoardingTime legs c + prefixSum holds (c.boardingEvent - 1)
+
+def deadlineSlack (legs : List Nat) (c : BoardingDeadline) : Nat :=
+  c.deadline - baseBoardingTime legs c
+
+def normalDeadlinesFeasible (legs : List Nat) (claims : List BoardingDeadline) : Prop :=
+  ∀ c ∈ claims, baseBoardingTime legs c ≤ c.deadline
+
+def boardingDeadlinesMet (legs holds : List Nat) (claims : List BoardingDeadline) : Prop :=
+  ∀ c ∈ claims, predictedBoardingTime legs holds c ≤ c.deadline
+
+def prefixHoldCertificate (legs holds : List Nat) (claims : List BoardingDeadline) : Prop :=
+  ∀ c ∈ claims, prefixSum holds (c.boardingEvent - 1) ≤ deadlineSlack legs c
+
+/-- Robustness quantifies over a componentwise box of normal-leg costs.
+    Necessity is physically meaningful only if its all-maxima trace is
+    attainable. Holds here are the measured finite post-opening trace. -/
+def robustBoardingDeadlines (budgets holds : List Nat)
+    (claims : List BoardingDeadline) : Prop :=
+  ∀ actual, LegCostsBounded actual budgets → boardingDeadlinesMet actual holds claims
+
+theorem deadline_iff_slack (base hold deadline : Nat) (fits : base ≤ deadline) :
+    base + hold ≤ deadline ↔ hold ≤ deadline - base := by
+  constructor <;> intro h <;> omega
+
+theorem deadlines_iff_prefix_certificate (legs holds : List Nat)
+    (claims : List BoardingDeadline) (fits : normalDeadlinesFeasible legs claims) :
+    boardingDeadlinesMet legs holds claims ↔ prefixHoldCertificate legs holds claims := by
+  constructor
+  · intro met c hc
+    exact (deadline_iff_slack _ _ _ (fits c hc)).mp (met c hc)
+  · intro cert c hc
+    exact (deadline_iff_slack _ _ _ (fits c hc)).mpr (cert c hc)
+
+theorem robust_deadlines_iff_prefix_certificate (budgets holds : List Nat)
+    (claims : List BoardingDeadline) (fits : normalDeadlinesFeasible budgets claims) :
+    robustBoardingDeadlines budgets holds claims ↔
+      prefixHoldCertificate budgets holds claims := by
+  constructor
+  · intro robust
+    exact (deadlines_iff_prefix_certificate budgets holds claims fits).mp
+      (robust budgets (leg_costs_bounded_refl budgets))
+  · intro cert actual bounded c hc
+    have maxMet := (deadlines_iff_prefix_certificate budgets holds claims fits).mpr cert
+    exact Nat.le_trans
+      (Nat.add_le_add_right
+        (prefixSum_le_of_leg_costs_bounded actual budgets bounded c.boardingEvent) _)
+      (maxMet c hc)
+
+/-- The executable checker includes validity and baseline feasibility.
+    In particular, truncated `deadline - baseline` cannot accept an
+    already-infeasible baseline at zero hold. -/
+def boardingCertificateCheck (legs holds : List Nat)
+    (claims : List BoardingDeadline) : Bool :=
+  claims.all (fun c => decide
+    (1 ≤ c.boardingEvent ∧ c.boardingEvent ≤ legs.length ∧
+      baseBoardingTime legs c ≤ c.deadline ∧
+      prefixSum holds (c.boardingEvent - 1) ≤ deadlineSlack legs c))
+
+theorem boarding_certificate_check_iff (legs holds : List Nat)
+    (claims : List BoardingDeadline) :
+    boardingCertificateCheck legs holds claims = true ↔
+      ∀ c ∈ claims, 1 ≤ c.boardingEvent ∧ c.boardingEvent ≤ legs.length ∧
+        baseBoardingTime legs c ≤ c.deadline ∧
+        prefixSum holds (c.boardingEvent - 1) ≤ deadlineSlack legs c := by
+  simp [boardingCertificateCheck]
+
+theorem boarding_certificate_check_robust_iff (budgets holds : List Nat)
+    (claims : List BoardingDeadline) :
+    boardingCertificateCheck budgets holds claims = true ↔
+      validBoardingClaims budgets claims ∧ robustBoardingDeadlines budgets holds claims := by
+  constructor
+  · intro checked
+    have all := (boarding_certificate_check_iff budgets holds claims).mp checked
+    have fits : normalDeadlinesFeasible budgets claims := fun c hc => (all c hc).2.2.1
+    have cert : prefixHoldCertificate budgets holds claims := fun c hc => (all c hc).2.2.2
+    exact ⟨fun c hc => ⟨(all c hc).1, (all c hc).2.1⟩,
+      (robust_deadlines_iff_prefix_certificate budgets holds claims fits).mpr cert⟩
+  · intro result
+    apply (boarding_certificate_check_iff budgets holds claims).mpr
+    have met := result.2 budgets (leg_costs_bounded_refl budgets)
+    intro c hc
+    have ht := met c hc
+    have hb : baseBoardingTime budgets c ≤ c.deadline :=
+      Nat.le_trans (Nat.le_add_right _ _) ht
+    exact ⟨(result.1 c hc).1, (result.1 c hc).2, hb,
+      (deadline_iff_slack _ _ _ hb).mp ht⟩
+
+/-- Concrete-trace refinement: every passenger accepted by the Boolean
+    certificate meets its deadline for every componentwise-bounded
+    normal-leg trace and the supplied measured post-opening holds. -/
+theorem boarding_certificate_trace_sound (budgets actual holds : List Nat)
+    (claims : List BoardingDeadline)
+    (checked : boardingCertificateCheck budgets holds claims = true)
+    (bounded : LegCostsBounded actual budgets) :
+    ∀ c ∈ claims, predictedBoardingTime actual holds c ≤ c.deadline := by
+  exact ((boarding_certificate_check_robust_iff budgets holds claims).mp checked).2
+    actual bounded
+
+/-! Direction and reserved quota select a first eligible prefix. These
+checks assume quotas are already reserved for this FIFO stream; they do
+not prove that multiple streams can physically share the cabin. -/
+
+inductive TravelDirection where
+  | up
+  | down
+  deriving DecidableEq, Repr
+
+structure ReservedOpening where
+  floor : Nat
+  direction : TravelDirection
+  reservedQuota : Nat
+  deriving DecidableEq, Repr
+
+def eligibleReservedQuota (floor : Nat) (direction : TravelDirection)
+    (opening : ReservedOpening) : Nat :=
+  if opening.floor = floor ∧ opening.direction = direction
+  then opening.reservedQuota else 0
+
+def eligibleReservedQuotas (openings : List ReservedOpening)
+    (floor : Nat) (direction : TravelDirection) : List Nat :=
+  openings.map (eligibleReservedQuota floor direction)
+
+def quotaBoardsAt (quotas : List Nat) (rank event : Nat) : Prop :=
+  0 < rank ∧ 0 < event ∧ event ≤ quotas.length ∧
+    prefixSum quotas (event - 1) < rank ∧ rank ≤ prefixSum quotas event
+
+theorem wrong_direction_has_zero_quota (floor : Nat) (direction : TravelDirection)
+    (opening : ReservedOpening) (wrong : opening.direction ≠ direction) :
+    eligibleReservedQuota floor direction opening = 0 := by
+  simp [eligibleReservedQuota, wrong]
+
+theorem quota_assignment_is_first (quotas : List Nat) (rank event : Nat)
+    (assigned : quotaBoardsAt quotas rank event) (earlier : Nat) (before : earlier < event) :
+    prefixSum quotas earlier < rank := by
+  have hp := prefixSum_mono quotas earlier (event - 1) (by omega)
+  have hr := assigned.2.2.2.1
+  omega
+
+def pendingSlacks (legs : List Nat) (claims : List BoardingDeadline)
+    (stage : Nat) : List Nat :=
+  (claims.filter (fun c => decide (stage < c.boardingEvent))).map (deadlineSlack legs)
+
+/-- `none` means no passenger remains: there is no boarding-deadline
+    restriction. It does not mean the available allowance is zero. -/
+def holdEnvelope (legs : List Nat) (claims : List BoardingDeadline)
+    (stage : Nat) : Option Nat :=
+  (pendingSlacks legs claims stage).min?
+
+theorem pending_slack_mem_iff (legs : List Nat) (claims : List BoardingDeadline)
+    (stage slack : Nat) :
+    slack ∈ pendingSlacks legs claims stage ↔
+      ∃ c ∈ claims, stage < c.boardingEvent ∧ deadlineSlack legs c = slack := by
+  simp [pendingSlacks, List.mem_map, List.mem_filter, and_assoc]
+
+theorem minimum_slack_guard (slacks : List Nat) (E used : Nat)
+    (hmin : slacks.min? = some E) :
+    used ≤ E ↔ ∀ s ∈ slacks, used ≤ s := by
+  have info := List.min?_eq_some_iff'.mp hmin
+  constructor
+  · intro usedBound s hs
+    exact Nat.le_trans usedBound (info.2 s hs)
+  · intro all
+    exact all E info.1
+
+theorem hold_envelope_binding_passenger (legs : List Nat)
+    (claims : List BoardingDeadline) (stage E : Nat)
+    (hmin : holdEnvelope legs claims stage = some E) :
+    ∃ c ∈ claims, stage < c.boardingEvent ∧ deadlineSlack legs c = E := by
+  have hm : E ∈ pendingSlacks legs claims stage :=
+    (List.min?_eq_some_iff'.mp hmin).1
+  exact (pending_slack_mem_iff legs claims stage E).mp hm
+
+theorem hold_envelope_guard (legs : List Nat) (claims : List BoardingDeadline)
+    (stage E used : Nat) (hmin : holdEnvelope legs claims stage = some E) :
+    used ≤ E ↔ ∀ c ∈ claims, stage < c.boardingEvent → used ≤ deadlineSlack legs c := by
+  constructor
+  · intro h c hc pending
+    have mem : deadlineSlack legs c ∈ pendingSlacks legs claims stage :=
+      (pending_slack_mem_iff legs claims stage _).mpr ⟨c, hc, pending, rfl⟩
+    exact (minimum_slack_guard _ E used hmin).mp h _ mem
+  · intro all
+    apply (minimum_slack_guard _ E used hmin).mpr
+    intro s hs
+    obtain ⟨c, hc, pending, eq⟩ := (pending_slack_mem_iff legs claims stage s).mp hs
+    rw [← eq]
+    exact all c hc pending
+
+theorem hold_envelope_none_iff (legs : List Nat) (claims : List BoardingDeadline)
+    (stage : Nat) :
+    holdEnvelope legs claims stage = none ↔
+      ∀ c ∈ claims, c.boardingEvent ≤ stage := by
+  constructor
+  · intro hnone c hc
+    have empty : pendingSlacks legs claims stage = [] :=
+      List.min?_eq_none_iff.mp hnone
+    by_cases pending : stage < c.boardingEvent
+    · have mem := (pending_slack_mem_iff legs claims stage _).mpr
+        ⟨c, hc, pending, rfl⟩
+      rw [empty] at mem
+      cases mem
+    · omega
+  · intro boarded
+    apply List.min?_eq_none_iff.mpr
+    cases hs : pendingSlacks legs claims stage with
+    | nil => rfl
+    | cons slack rest =>
+      have mem : slack ∈ pendingSlacks legs claims stage := by simp [hs]
+      obtain ⟨c, hc, pending, _⟩ := (pending_slack_mem_iff legs claims stage slack).mp mem
+      have hb := boarded c hc
+      omega
+
+/-- Releasing already-boarded passengers cannot decrease the absolute
+    cumulative holding allowance of the remaining passengers. -/
+theorem hold_envelope_stage_mono (legs : List Nat) (claims : List BoardingDeadline)
+    (j k E F : Nat) (hjk : j ≤ k)
+    (hj : holdEnvelope legs claims j = some E)
+    (hk : holdEnvelope legs claims k = some F) : E ≤ F := by
+  obtain ⟨c, hc, pending, eq⟩ := hold_envelope_binding_passenger legs claims k F hk
+  have bound := (hold_envelope_guard legs claims j E E hj).mp (Nat.le_refl E)
+    c hc (by omega)
+  rw [eq] at bound
+  exact bound
+
+theorem prefixSum_eq_total (xs : List Nat) (n : Nat) (hn : xs.length ≤ n) :
+    prefixSum xs n = xs.sum := by
+  simp [prefixSum, List.take_of_length_le hn]
+
+theorem prefixSum_append_unchanged (xs ys : List Nat) (n : Nat)
+    (hn : n ≤ xs.length) : prefixSum (xs ++ ys) n = prefixSum xs n := by
+  simp [prefixSum, List.take_append_of_le_length hn]
+
+/-- At opening `stage`, the spent list records exactly the earlier
+    post-opening holds. Appending `x` delays every still-pending claim.
+    Missing later hold entries denote zero future optional holding. -/
+theorem current_hold_affects_pending (legs spent : List Nat)
+    (c : BoardingDeadline) (stage x : Nat)
+    (hstage : spent.length + 1 = stage) (pending : stage < c.boardingEvent) :
+    predictedBoardingTime legs (spent ++ [x]) c =
+      baseBoardingTime legs c + (spent.sum + x) := by
+  have hlen : (spent ++ [x]).length ≤ c.boardingEvent - 1 := by
+    simp only [List.length_append, List.length_cons, List.length_nil]
+    omega
+  unfold predictedBoardingTime
+  rw [prefixSum_eq_total _ _ hlen, sum_append_nat]
+  simp
+
+theorem current_hold_leaves_boarded (legs spent : List Nat)
+    (c : BoardingDeadline) (stage x : Nat)
+    (hstage : spent.length + 1 = stage) (boarded : c.boardingEvent ≤ stage) :
+    predictedBoardingTime legs (spent ++ [x]) c =
+      predictedBoardingTime legs spent c := by
+  unfold predictedBoardingTime
+  rw [prefixSum_append_unchanged spent [x] (c.boardingEvent - 1) (by omega)]
+
+/-- Exact one-step admission rule, assuming the baseline is feasible and
+    already-boarded passengers met their deadlines. This is classical
+    remaining-slack arithmetic specialized to fixed boarding prefixes.
+    The equivalence sets all later OPTIONAL holds to zero. -/
+theorem optional_hold_guard_exact (legs spent : List Nat)
+    (claims : List BoardingDeadline) (stage E x : Nat)
+    (hstage : spent.length + 1 = stage)
+    (fits : normalDeadlinesFeasible legs claims)
+    (past : ∀ c ∈ claims, c.boardingEvent ≤ stage →
+      predictedBoardingTime legs spent c ≤ c.deadline)
+    (hmin : holdEnvelope legs claims stage = some E) :
+    boardingDeadlinesMet legs (spent ++ [x]) claims ↔ spent.sum + x ≤ E := by
+  constructor
+  · intro met
+    apply (hold_envelope_guard legs claims stage E (spent.sum + x) hmin).mpr
+    intro c hc pending
+    have ht := met c hc
+    rw [current_hold_affects_pending legs spent c stage x hstage pending] at ht
+    exact (deadline_iff_slack _ _ _ (fits c hc)).mp ht
+  · intro guard c hc
+    by_cases pending : stage < c.boardingEvent
+    · rw [current_hold_affects_pending legs spent c stage x hstage pending]
+      apply (deadline_iff_slack _ _ _ (fits c hc)).mpr
+      exact (hold_envelope_guard legs claims stage E (spent.sum + x) hmin).mp
+        guard c hc pending
+    · rw [current_hold_leaves_boarded legs spent c stage x hstage (by omega)]
+      exact past c hc (by omega)
+
+/-- Saturating subtraction is safe for the maximum extra hold only
+    after checking that previously spent holding is still feasible. -/
+theorem optional_hold_guard_max_extra (spent E x : Nat) (feasible : spent ≤ E) :
+    spent + x ≤ E ↔ x ≤ E - spent := by
+  constructor <;> intro h <;> omega
+
+theorem optional_hold_overspent_impossible (spent E x : Nat) (overspent : E < spent) :
+    ¬ spent + x ≤ E := by
+  omega
+
+/-- If the guard is exceeded, a binding pending passenger gives a
+    concrete violated deadline on the all-maxima normal-leg trace. -/
+theorem optional_hold_guard_violation (legs spent : List Nat)
+    (claims : List BoardingDeadline) (stage E x : Nat)
+    (hstage : spent.length + 1 = stage)
+    (fits : normalDeadlinesFeasible legs claims)
+    (hmin : holdEnvelope legs claims stage = some E)
+    (exceeded : E < spent.sum + x) :
+    ∃ c ∈ claims, stage < c.boardingEvent ∧
+      c.deadline < predictedBoardingTime legs (spent ++ [x]) c := by
+  obtain ⟨c, hc, pending, eq⟩ := hold_envelope_binding_passenger legs claims stage E hmin
+  refine ⟨c, hc, pending, ?_⟩
+  rw [current_hold_affects_pending legs spent c stage x hstage pending]
+  have hb := fits c hc
+  unfold deadlineSlack at eq
+  omega
+
+/-- With no pending passenger, appending any finite hold cannot change
+    a recorded boarding time and imposes no boarding-deadline restriction. -/
+theorem optional_hold_no_pending (legs spent : List Nat)
+    (claims : List BoardingDeadline) (stage x : Nat)
+    (hstage : spent.length + 1 = stage)
+    (past : ∀ c ∈ claims, c.boardingEvent ≤ stage →
+      predictedBoardingTime legs spent c ≤ c.deadline)
+    (hnone : holdEnvelope legs claims stage = none) :
+    boardingDeadlinesMet legs (spent ++ [x]) claims := by
+  intro c hc
+  have boarded := (hold_envelope_none_iff legs claims stage).mp hnone c hc
+  rw [current_hold_leaves_boarded legs spent c stage x hstage boarded]
+  exact past c hc boarded
+
+/-! A fully computed two-passenger certificate. Normal-leg budgets
+`[10,13,...,13]` include the chosen scenario's boundary allowance. The
+directional quota witness uses heights above the bottom. Quotas must
+already be guaranteed; this example is not a cabin-control theorem. -/
+
+def deadlineExampleLegs : List Nat := 10 :: List.replicate 9 13
+def deadlineExampleP1 : BoardingDeadline := ⟨2, 33⟩
+def deadlineExampleP2 : BoardingDeadline := ⟨10, 157⟩
+def deadlineExampleClaims : List BoardingDeadline := [deadlineExampleP1, deadlineExampleP2]
+def deadlineExampleHolds : List Nat := [10, 0, 0, 0, 0, 0, 20, 0, 0]
+def deadlineExampleOpenings : List ReservedOpening :=
+  [⟨1, .down, 1⟩, ⟨0, .up, 1⟩, ⟨1, .up, 1⟩, ⟨2, .up, 1⟩,
+   ⟨3, .up, 1⟩, ⟨4, .up, 1⟩, ⟨5, .down, 1⟩, ⟨4, .down, 1⟩,
+   ⟨3, .down, 1⟩, ⟨2, .down, 1⟩]
+
+theorem example_directional_quota_assignments :
+    quotaBoardsAt (eligibleReservedQuotas deadlineExampleOpenings 0 .up) 1 2 ∧
+      quotaBoardsAt (eligibleReservedQuotas deadlineExampleOpenings 2 .down) 1 10 := by
+  unfold quotaBoardsAt
+  decide
+
+theorem example_hold_deadline_trace :
+    boardingCertificateCheck deadlineExampleLegs deadlineExampleHolds deadlineExampleClaims = true ∧
+      predictedBoardingTime deadlineExampleLegs deadlineExampleHolds deadlineExampleP1 = 33 ∧
+      predictedBoardingTime deadlineExampleLegs deadlineExampleHolds deadlineExampleP2 = 157 ∧
+      deadlineExampleHolds.sum = 30 := by
+  decide
+
+theorem example_hold_release_envelopes :
+    holdEnvelope deadlineExampleLegs deadlineExampleClaims 1 = some 10 ∧
+      holdEnvelope deadlineExampleLegs deadlineExampleClaims 2 = some 30 ∧
+      holdEnvelope deadlineExampleLegs deadlineExampleClaims 7 = some 30 ∧
+      holdEnvelope deadlineExampleLegs deadlineExampleClaims 10 = none := by
+  decide
+
+theorem example_hold_guard_violation :
+    predictedBoardingTime deadlineExampleLegs [11] deadlineExampleP1 = 34 ∧
+      predictedBoardingTime deadlineExampleLegs [10, 0, 0, 0, 0, 0, 21, 0, 0]
+        deadlineExampleP1 = 33 ∧
+      predictedBoardingTime deadlineExampleLegs [10, 0, 0, 0, 0, 0, 21, 0, 0]
+        deadlineExampleP2 = 158 := by
+  decide
+
+theorem example_rejects_invalid_certificates :
+    boardingCertificateCheck [10] [] [⟨1, 9⟩] = false ∧
+      boardingCertificateCheck [10] [] [⟨2, 100⟩] = false ∧
+      boardingCertificateCheck [10] [] [⟨0, 100⟩] = false := by
+  decide
+
 end Elevator

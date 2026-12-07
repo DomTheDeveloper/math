@@ -15,7 +15,7 @@ lake build
 lake env lean Audit.lean
 ```
 
-`lake build` checks all 78 theorems in `Elevator.lean`. The second command
+`lake build` checks all 109 theorems in `Elevator.lean`. The second command
 prints the logical axiom dependencies of every theorem. The observed output,
 compiler version, and source SHA-256 are recorded in `verification.txt`.
 
@@ -263,10 +263,140 @@ with equality for the interior observer one floor above the bottom:
 `N=1`, `M=F-2`. This is an attained maximum; uniqueness is not asserted.
 A common boundary or holding allowance can be added to both sides.
 
+## Committed-route deadline certificate
+
+The certificate extension adds a generic executable check and proves its
+soundness for concrete finite traces. It formalizes classical remaining
+slack arithmetic on a committed elevator route; it does not claim that
+minimum slack, fixed-route scheduling, or deadline admission is a new idea.
+
+An opening event has a one-based index `b` in a list of nonnegative normal
+leg budgets. A `BoardingDeadline` contains its guaranteed boarding index
+and deadline. `prefixSum legs b` is the baseline opening time. Hold-list
+entry `j-1` is a hold **after** opening `j`, so the arrival at event `b` is
+
+```text
+predictedBoardingTime legs holds claim
+  = sum(take b legs) + sum(take (b-1) holds).
+```
+
+An optional hold after a passenger boards cannot change that passenger's
+recorded boarding time. Missing hold entries denote zero future optional
+holding, and extra entries after the relevant boarding prefix have no
+effect. This Lean interface contains no separate pre-first-opening hold
+`h0`; use `h0=0` when comparing with an interface that supports one, or
+allocate a bounded initial hold into the first normal leg. A physical
+trace must account for every intervening delay in the normal-leg ledger
+or the measured hold list.
+
+`boardingCertificateCheck budgets holds claims : Bool` checks every claim:
+
+1. Its event is in `1..budgets.length`.
+2. Its baseline is at most its deadline.
+3. Its pre-boarding holding prefix is at most `deadline-baseline`.
+
+The baseline check prevents natural-number truncated subtraction from
+accepting an already-infeasible deadline at zero holding. The checker
+rejects both zero and out-of-range boarding indices. Empty claim lists
+impose no boarding-deadline constraint.
+
+`LegCostsBounded actual budgets` requires equal-length normal-leg lists
+and bounds each actual leg by its committed budget. The main refinement
+theorem, `boarding_certificate_trace_sound`, states that an accepted
+certificate implies **every listed passenger's deadline is met on every
+such concrete trace**, using the supplied measured hold prefixes.
+`boarding_certificate_check_robust_iff` proves the exact equivalence
+between acceptance and valid indices plus this robust guarantee.
+Necessity for the componentwise uncertainty box uses the all-maxima leg
+trace. Applying that necessity to hardware requires the normal-leg maxima
+to be jointly attainable; the sufficiency theorem needs only their bounds.
+
+### Direction, quota, and the reservation obligation
+
+`ReservedOpening` records height above the bottom, departure direction,
+and a reserved boarding quota. `eligibleReservedQuotas` selects only
+openings at the passenger's floor and requested direction. For a positive
+FIFO rank, `quotaBoardsAt` checks that the assigned event is the first
+prefix whose cumulative eligible quota covers that rank.
+`quota_assignment_is_first` proves every earlier prefix insufficient;
+`wrong_direction_has_zero_quota` excludes the upward pass for a downward
+request. The numerical certificate checks both passengers' assignments.
+
+These are proofs about **given guaranteed quota streams**. The physical
+reservation, compatibility between streams, FIFO ordering, and fulfillment
+of each reserved seat remain model obligations. The generic deadline
+checker accepts boarding indices as inputs; it does not independently
+verify a real dispatcher or establish those reservation guarantees.
+Changing the committed route or losing a reserved place requires a new
+certificate. Mandatory obstructions beyond the normal/holding budgets
+invalidate the trace premise.
+
+### Exact optional-hold guard and released slack
+
+At opening `j`, let `H` be holding already spent. The absolute allowance
+for pending passengers is
+
+```text
+E_j = min { deadline_i - baseline_i : boardingEvent_i > j }.
+```
+
+`holdEnvelope` returns `some E_j`, or `none` when nobody remains.
+`optional_hold_guard_exact` proves that, with a feasible baseline and
+already-boarded deadlines satisfied, admitting a hold `x` and then no
+further optional holds meets all deadlines exactly when `H+x <= E_j`.
+The spent list has `j-1` entries, one for each earlier opening, including
+zero holds. `optional_hold_guard_violation` provides a binding passenger
+whose deadline is violated on the all-maxima normal trace if the guard is
+exceeded. It is a concrete witness, not merely failure of an upper bound.
+
+`optional_hold_guard_max_extra` gives `x <= E_j-H` only under the explicit
+feasibility premise `H <= E_j`. `optional_hold_overspent_impossible` proves
+that an overspent state rejects even `x=0`; a saturated subtraction must
+not silently accept it. `hold_envelope_stage_mono` proves that removing
+boarded passengers cannot reduce the remaining absolute allowance.
+`optional_hold_no_pending` proves that `none` imposes no boarding-deadline
+restriction on any subsequent finite hold.
+
+This is a static normal-budget envelope. It does not reclaim unused
+normal-leg budget from an early actual arrival. A runtime guard based on
+measured elapsed time can use that additional slack, but that stronger
+dynamic refinement is outside these Lean statements.
+
+### Fully computed example
+
+The route budgets are `[10,13,13,13,13,13,13,13,13,13]`, with two claims:
+
+| Passenger | Guaranteed opening | Baseline | Deadline | Slack |
+| --- | ---: | ---: | ---: | ---: |
+| Bottom, upward | 2 | 23 | 33 | 10 |
+| Observer, downward | 10 | 127 | 157 | 30 |
+
+The concrete hold list is `[10,0,0,0,0,0,20,0,0]`: ten ticks after opening
+1, then twenty ticks after opening 7 at the top. The first passenger boards
+at `33`; the second boards at `157`. Total holding is `30`. The envelope
+is `some 10` at stage 1, becomes `some 30` after passenger 1 boards at stage
+2, remains `some 30` at stage 7, and becomes `none` after stage 10.
+A single unreleased global cap equal to the initial minimum slack would
+allow only `10` total. This comparison demonstrates the certificate's
+behavior; it is not a performance benchmark or a claim of a new algorithm.
+
+Increasing the first hold to `11` makes the first arrival `34`, violating
+deadline `33`. Keeping the first hold at `10` but increasing the top hold
+to `21` preserves the first arrival `33` and makes the second arrival
+`158`, violating deadline `157`. The accepted trace, both violations,
+directional quota assignments, envelope release, and invalid-input
+rejections are five new kernel-checked numerical examples.
+
+The principal declarations are `boarding_certificate_trace_sound`,
+`boarding_certificate_check_robust_iff`,
+`robust_deadlines_iff_prefix_certificate`, `optional_hold_guard_exact`,
+`optional_hold_guard_violation`, `hold_envelope_stage_mono`, and
+`optional_hold_no_pending`. `Audit.lean` includes every supporting lemma.
+
 ## Verification status
 
-All 78 theorem declarations compile. No `sorry`, `admit`, `native_decide`,
+All 109 theorem declarations compile. No `sorry`, `admit`, `native_decide`,
 or custom `axiom` declaration is used. The complete axiom audit reports only
 Lean's standard `propext` and `Quot.sound` axioms; some statements, including
-all ten numerical examples, use no axioms at all. This is not a claim that
+all fifteen numerical examples, use no axioms at all. This is not a claim that
 the whole project is axiom-free.
