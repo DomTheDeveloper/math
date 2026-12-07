@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## Locating the Sawtooth: The Polynomial-Time Question
+
+[Reading page](papers/sawtooth-polytime/) · [Eight-page IEEE-style PDF](papers/sawtooth-polytime/paper.pdf) · [LaTeX](papers/sawtooth-polytime/paper.tex) · [Complete proof notes](papers/sawtooth-polytime/research.zip)
+
+The follow-up proves a smaller sufficient penalty, necessary kernel scales, strict real projection of the natural complex and hypercomplex energy, and an exact quotient-block area evaluator. It separates compressed function evaluation from coefficient extraction, gives a Fourier sum with constant sufficient accuracy, and states the remaining Boolean, certificate, and factor-sum obligations. A uniform polynomial-time classical evaluator remains open. The results have paper-level proofs; the original coordinate Lean artifact remains separate.
+
 ## Triangles and the Middle-Tooth Test
 
 [Reading page](papers/sawtooth-hypotenuse/followup/) · [PDF](papers/sawtooth-hypotenuse/followup/paper.pdf) · [LaTeX](papers/sawtooth-hypotenuse/followup/paper.tex) · [Complete source](papers/sawtooth-hypotenuse/followup/source.zip) · [Exact verification](papers/sawtooth-hypotenuse/followup/verification.json)

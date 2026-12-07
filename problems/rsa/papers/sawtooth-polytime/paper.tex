@@ -1,0 +1,1088 @@
+% Separate follow-up investigation. No new Lean formalization is claimed.
+\RequirePackage[T1]{fontenc}
+\documentclass[journal,10pt]{IEEEtran}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\usepackage{booktabs,array,tabularx,xcolor,xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ds}{d_*}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\DeclareMathOperator{\dist}{dist}
+\hypersetup{pdftitle={Locating the Sawtooth: The Polynomial-Time Question},
+pdfauthor={Dom the Developer},
+pdfsubject={Uniform evaluation costs, selector parameters, spectral compression, and conditional factorization reductions}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\title{Locating the Sawtooth:\\The Polynomial-Time Question}
+\author{Dom the Developer%
+\thanks{Manuscript dated December 6, 2026. This separate IEEE-style
+follow-up investigates the evaluation problem left by the published
+universal-selector companion. It is not an IEEE publication or an
+acceptance notice. The mathematical results here have paper proofs;
+no new Lean formalization is claimed.}}
+\markboth{Locating the Sawtooth --- Polynomial-Time Investigation, December 6, 2026}%
+{Dom the Developer: The Polynomial-Time Question}
+\maketitle
+
+\begin{abstract}
+An exact formula that selects a divisor does not yet give a fast
+algorithm for evaluating it. We investigate that distinction for the
+universal selectors associated with the sawtooth construction. A known
+upper bound $U$ on the least divisor reduces the sufficient smooth
+penalty from $N^3$ to $N^2U$, while preserving constant-accuracy
+rounding. An explicit near miss proves that the original integral's
+no-divisor bound requires a concentration parameter of order
+$N^2\log N$. These are parameter constraints, not runtime lower bounds.
+A finite Lambert series has the prefix divisor count as a coefficient
+and admits polynomial-cost evaluation inside a fixed disk; extracting
+the distant coefficient introduces different precision and aliasing
+costs. A finite Fourier filter supplies another constant-gap summation
+target. Global polynomial and Fourier representations of the cumulative
+integral have proved degree bounds, without excluding other
+representations. We also establish a strict real-projection bound for
+one-variable norm-square objectives over the complex numbers,
+quaternions, and octonions, and an exact quotient-block area evaluator.
+Explicit conditional runtime bounds identify the uniform evaluator
+sufficient for polynomial-time classical factorization. No such
+evaluator, speed breakthrough, or novelty claim is established.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Integer factorization, bit complexity, rigorous integration, global
+optimization, Lambert series, Fourier approximation, exact recovery.
+\end{IEEEkeywords}
+
+\section{The Question After Exact Recovery}
+\IEEEPARstart{T}{he} preceding universal-selector companion~\cite{selectors}
+constructs explicit functions from an integer $N$ whose certified values
+recover its least divisor. It proves finite accuracy requirements and
+gives a costed classical quadrature scheme. The remaining question is
+whether a different evaluator can reduce the total work to a polynomial
+in the input's binary length.
+
+For $N\ge2$, define
+\begin{align}
+ n&=\lfloor\log_2N\rfloor+1,\notag\\
+ \ds(N)&=\min\{d\in\Z:2\le d\le N,\ d\mid N\}.
+ \label{eq:target}
+\end{align}
+The set is nonempty because it contains $N$. Its least member is prime:
+a composite least member would have a smaller divisor of $N$.
+Thus $\ds(N)=N$ for a prime input. Repeated extraction and exact division
+give a complete prime factorization.
+
+The original prime-row sawtooth concerns $N=pq$ with distinct primes
+$p>q$, a narrower domain. On that domain, $q=\ds(N)$ and the selected
+rotated left guide is
+\begin{equation}
+ u_L=-2p=-2N/\ds(N).
+ \label{eq:guide}
+\end{equation}
+Recovering that selected coordinate therefore carries the factorization
+information. Coordinates involving neighboring primes or prime ranks
+require additional computation; this paper concerns the least-divisor
+selection step.
+
+\subsection{The Cost Model}
+Inputs and integer indices are encoded in binary. A certified numerical
+answer has a proved absolute error bound, for example a dyadic interval
+enclosing the true value. Total work includes setup, parameter
+construction, function evaluation, coefficient generation, precision,
+summation, and certification. Preprocessing that depends on $N$ is
+charged to that input. Unsubscripted logarithms are natural.
+
+A parameter can have numerical size $N^3$ and still need only $O(n)$
+bits. Conversely, a degree-$N$ representation may have exponentially
+many explicit coefficients. Neither a large parameter nor a short
+formula alone determines evaluation cost. Representation-specific
+degree bounds must also be distinguished from lower bounds for every
+possible algorithm.
+
+\subsection{The Existing Exact Targets}
+Let
+\begin{equation}
+ E_N(t)=\sin^2(\pi t)+\sin^2(\pi N/t),\qquad t>0.
+ \label{eq:energy}
+\end{equation}
+On the real axis it is nonnegative, and its zeros are exactly the
+positive integer divisors of $N$. The earlier companion proves
+\begin{equation}
+ \ds(N)-\frac1{16N^3}
+ \le \min_{2\le t\le N}\{t+N^3E_N(t)\}\le\ds(N).
+ \label{eq:oldminimum}
+\end{equation}
+Absolute accuracy $1/4$ in this global minimum suffices for
+nearest-integer recovery.
+
+For $\beta=4N^2n$, it also proves the finite prefix gap
+\begin{equation}
+ J_N(B)=\int_{3/2}^{B+1/2}e^{-\beta E_N(t)}\,dt,
+ \qquad 1\le B\le N,\quad B\in\Z,
+ \label{eq:prefix}
+\end{equation}
+\begin{equation}
+ \begin{cases}
+ J_N(B)\le N^{-7},& \ds(N)>B,\\
+ J_N(B)\ge2N^{-7},& \ds(N)\le B.
+ \end{cases}
+ \label{eq:gap}
+\end{equation}
+Error at most $1/(4N^7)$ and comparison with $3/(2N^7)$ decide the
+prefix predicate. The explicit fixed-mesh realization in that paper
+uses $\Theta(Nn^{3/2})$ samples and has a conservative
+$O(Nn^{11/2})$ bit-operation implementation. These are bounds for a
+prescribed method, not all evaluators.
+
+\section{A Smaller Sufficient Penalty}
+\begin{theorem}[Charge a known upper bound on the least divisor]
+Suppose $2\le\ds(N)\le U\le N$, set $\lambda=N^2U$, and define
+\begin{equation}
+ M_{N,\lambda}=\min_{2\le t\le N}\{t+\lambda E_N(t)\}.
+ \label{eq:weightedminimum}
+\end{equation}
+Then
+\begin{equation}
+ \ds(N)-\frac1{16\lambda}\le M_{N,\lambda}\le\ds(N).
+ \label{eq:weightedvalue}
+\end{equation}
+Every global minimizer satisfies
+\begin{equation}
+ \ds(N)-\frac1{4\lambda}\le t_*\le\ds(N).
+ \label{eq:weightedlocation}
+\end{equation}
+A certified value with absolute error at most $1/4$ rounds to $\ds(N)$.
+\label{thm:penalty}
+\end{theorem}
+\begin{proof}
+A minimum exists by continuity on the compact interval. At $t=\ds(N)$
+the objective equals $\ds(N)\le U$, so
+$E_N(t_*)<U/\lambda=N^{-2}$. Let $a,b$ be nearest integers to
+$t_*,N/t_*$, and put $r=|t_*-a|$, $s=|N/t_*-b|$.
+Here $2\le a\le N$. If $ab\ne N$, then
+\begin{equation}
+ 1\le|N-ab|
+ \le (N/t_*)r+a s\le N(r+s).
+ \label{eq:integergap}
+\end{equation}
+Since $\sin^2(\pi x)\ge4\dist(x,\Z)^2$,
+Cauchy--Schwarz would give $E_N(t_*)\ge2/N^2$, a contradiction.
+Thus $a$ is a divisor of $N$.
+
+Writing $\delta=t_*-a$ gives
+\begin{align}
+ M_{N,\lambda}
+ &\ge a+\delta+4\lambda\delta^2 \notag\\
+ &=a-\frac1{16\lambda}
+   +4\lambda\left(\delta+\frac1{8\lambda}\right)^2
+ \ge\ds(N)-\frac1{16\lambda}.
+ \label{eq:completesquare}
+\end{align}
+Because $\lambda\ge8$ and $M_{N,\lambda}\le\ds(N)$, the alternative
+$a\ge\ds(N)+1$ is impossible. Hence $a=\ds(N)$, and
+$\delta+4\lambda\delta^2\le0$ proves~\eqref{eq:weightedlocation}.
+The rounding margin is $1/4+1/(16\lambda)<1/2$.
+\end{proof}
+
+For a known composite input, $\ds(N)\le\sqrt N$. Taking
+$U=\lceil\sqrt N\rceil$ therefore gives
+\begin{equation}
+ \lambda=N^2\lceil\sqrt N\rceil=\Theta(N^{5/2}).
+ \label{eq:compositepenalty}
+\end{equation}
+The choice is computed from $N$; a primality or compositeness stage,
+if used to select this branch, must be charged separately. Taking
+$U=N$ always remains valid. The improvement changes the objective's
+parameters and recovery proof; it does not supply a fast global
+optimizer.
+
+\section{Necessary Scales for the Same Energy}
+\subsection{An Explicit Near Miss}
+For every odd $N\ge7$, define
+\begin{equation}
+ b_0=\frac{N-1}{2},\qquad
+ t_0=\frac{N}{b_0}=\frac{2N}{N-1}.
+ \label{eq:nearmiss}
+\end{equation}
+Then $b_0$ is integral, $2<t_0<3$, and
+\begin{equation}
+ 0<E_N(t_0)=\sin^2\!\left(\frac{2\pi}{N-1}\right)
+ \le\frac{4\pi^2}{(N-1)^2}.
+ \label{eq:nearmissenergy}
+\end{equation}
+This small positive energy is specified without knowing any factor.
+
+\begin{proposition}[The original no-divisor gap needs concentration]
+For odd $N\ge7$ and $\beta\ge0$,
+\begin{equation}
+ J_{N,\beta}(2):=\int_{3/2}^{5/2}e^{-\beta E_N(t)}\,dt
+ \ge\frac2{N^2}\exp\!\left(-\frac{10\pi^2\beta}{N^2}\right).
+ \label{eq:betanecessarymass}
+\end{equation}
+Consequently, retaining $J_{N,\beta}(2)\le N^{-7}$ requires
+\begin{equation}
+ \boxed{\beta\ge
+ \frac{N^2}{10\pi^2}(5\log N+\log2).}
+ \label{eq:betanecessary}
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $|h|\le N^{-2}$, the interval around $t_0$ lies in $[3/2,5/2]$.
+Moreover,
+\begin{equation}
+ |t_0+h-2|\le\frac3N,\qquad
+ \left|\frac{N}{t_0+h}-b_0\right|<\frac1{4N}.
+\end{equation}
+The second estimate uses $t_0-N^{-2}>2$ and $b_0<N/2$.
+Thus $E_N(t_0+h)<10\pi^2/N^2$. Integrating the resulting lower
+kernel bound over an interval of length $2/N^2$ proves
+\eqref{eq:betanecessarymass}; rearrangement proves~\eqref{eq:betanecessary}.
+\end{proof}
+
+The sufficient published scale $4N^2n$ and the necessary scale agree
+up to constants. In particular, replacing $\beta$ by a polynomial in
+$n$ cannot retain this specific no-divisor bound on every odd input.
+Parity already answers the displayed prefix, so this is not a hard
+factoring instance or a general query lower bound. A changed kernel,
+changed threshold, background subtraction, or compressed evaluator is
+not excluded.
+
+\subsection{Necessary Linear-Penalty Magnitude}
+Suppose $\lambda\ge0$ and the objective in
+\eqref{eq:weightedminimum} satisfies
+$M_{N,\lambda}\ge\ds(N)-\eta$ for a fixed error $\eta\ge0$.
+Testing the point $t_0$ yields
+\begin{equation}
+ \lambda\ge
+ \frac{(\ds(N)-\eta-t_0)_+(N-1)^2}{4\pi^2},
+ \qquad x_+=\max(x,0).
+ \label{eq:lambdanecessary}
+\end{equation}
+Along odd primes, $\ds(N)=N$, so this form of all-input value
+decoding needs $\lambda=\Omega(N^3)$. On odd families satisfying
+$\ds(N)\ge c\sqrt N$ for fixed $c>0$, it needs
+$\lambda=\Omega(N^{5/2})$. Handling primes separately removes the
+prime-family restriction from the remaining branch. These statements
+concern parameter magnitude, not the operations required to optimize
+a succinctly specified function.
+
+\section{Complex Coordinates and Geometric Compression}
+\subsection{A Strict Real-Projection Bound}
+The holomorphic expression
+$\sin^2(\pi z)+\sin^2(\pi N/z)$ loses the real nonnegativity
+certificate: its two terms can cancel at nonreal points~\cite{selectors}.
+The modulus-square extension retains the intended zero set:
+\begin{equation}
+ H_N(z)=|\sin(\pi z)|^2+|\sin(\pi N/z)|^2.
+ \label{eq:complexenergy}
+\end{equation}
+The identity $|\sin(\pi(x+iy))|^2=\sin^2(\pi x)+\sinh^2(\pi y)$
+forces every zero to have $y=0$ and integral $x,N/x$.
+
+\begin{theorem}[Projection strictly improves the natural objective]
+For $N\ge2$, $x\ge2$, and $y\in\R$,
+\begin{equation}
+ \boxed{H_N(x+iy)-E_N(x)
+ \ge\left(\pi^2-\frac1{16}\right)y^2.}
+ \label{eq:projection}
+\end{equation}
+Consequently, for every $\lambda>0$,
+\begin{align}
+ &\min_{\substack{2\le\Re z\le N\\\Im z\in\R}}
+       \{\Re z+\lambda H_N(z)\}\notag\\
+ &\hspace{18mm}=
+ \min_{2\le x\le N}\{x+\lambda E_N(x)\},
+ \label{eq:complexminimum}
+\end{align}
+and every global minimizer lies on the real axis.
+\label{thm:projection}
+\end{theorem}
+\begin{proof}
+Write $r=N/(x^2+y^2)$, so $N/z=rx-iry$ and
+$N/x-rx=ry^2/x$. Since the derivative of $\sin^2(\pi a)$
+has magnitude at most $\pi$,
+\begin{align}
+ H_N(x+iy)-E_N(x)
+ &\ge \sinh^2(\pi y)+\sinh^2(\pi ry)
+       -\pi r y^2/x \notag\\
+ &\ge y^2\left[\pi^2(1+r^2)-\frac{\pi r}{x}\right]\notag\\
+ &=y^2\left[\pi^2\left(r-\frac1{2\pi x}\right)^2
+       +\pi^2-\frac1{4x^2}\right].
+\end{align}
+Use $x\ge2$ to obtain~\eqref{eq:projection}. Every nonreal point
+has strictly larger tilted objective than its real projection.
+The compact real interval supplies an attained minimum, proving
+\eqref{eq:complexminimum}.
+\end{proof}
+
+This removes the extra imaginary coordinate for this particular
+optimization task. It does not assert monotonicity along every
+vertical line or exclude another complex representation or contour
+algorithm. Negative real inputs only mirror the original energy:
+$E_N(-t)=E_N(t)$.
+
+\subsection{One Quaternionic or Octonionic Variable}
+Let $\mathbb A$ be the standard quaternions $\mathbb H$ or
+octonions $\mathbb O$, with their usual norm and conjugation
+\cite{baez}. For $w=x+v$, with $x\ge2$ real and $v$ imaginary, define
+\begin{equation}
+ H_N^{\mathbb A}(w)=
+ \|\sin(\pi w)\|^2+\|\sin(\pi Nw^{-1})\|^2,
+\end{equation}
+using the real-coefficient sine series. If $v\ne0$, then
+$I=v/\|v\|$ satisfies $I^2=-1$. The plane spanned by $1,I$
+is an associative isometric copy of $\C$, even in $\mathbb O$.
+Both sine series and
+$Nw^{-1}=N(x-v)/(x^2+\|v\|^2)$ stay in this plane.
+Theorem~\ref{thm:projection} therefore gives, also at $v=0$,
+\begin{equation}
+ H_N^{\mathbb A}(x+v)-E_N(x)
+ \ge(\pi^2-1/16)\|v\|^2.
+ \label{eq:algebraprojection}
+\end{equation}
+For $\lambda>0$, all global minimizers of
+$\Re w+\lambda H_N^{\mathbb A}(w)$ on $2\le\Re w\le N$
+are real. This statement concerns this one-variable norm-square
+extension; it does not address several independent noncommuting
+variables or other algorithms.
+
+\subsection{Coordinate Length Trades Against Phase Speed}
+On the smaller-factor half, consider the phase vector
+$\boldsymbol\theta_N(t)=(t,N/t)$ for $2\le t\le\sqrt N$.
+For $N\ge16$, its arc length satisfies
+\begin{equation}
+ \frac N2-\sqrt N
+ \le\mathcal L_N=
+ \int_2^{\sqrt N}\sqrt{1+N^2/t^4}\,dt
+ \le\frac N2-2.
+ \label{eq:arclength}
+\end{equation}
+The lower and upper estimates use
+$a\le\sqrt{1+a^2}\le1+a$.
+For any smooth increasing reparameterization $t=t(u)$ on
+$u\in[\alpha,\gamma]$, with $t(\alpha)=2$ and
+$t(\gamma)=\sqrt N$, let $V$ be the maximum Euclidean speed
+of $\boldsymbol\theta_N(t(u))$. Invariance of arc length gives
+\begin{equation}
+ (\gamma-\alpha)V\ge\mathcal L_N\ge N/2-\sqrt N.
+ \label{eq:lengthspeed}
+\end{equation}
+A scalar coordinate therefore cannot make both its interval length
+and both phase derivatives polynomially bounded in $n$.
+The balanced coordinate $z=t-N/t$ already has phase speed between
+$1/\sqrt2$ and $1$, on an interval of length $N/2-2$.
+An arc-length coordinate makes the quadratic energy coefficient
+at every divisor exactly $\pi^2$, but retains length $\Theta(N)$
+and requires costed coordinate evaluation and inversion.
+
+This controls the two phases, not the derivative of their potentially
+cancelling sum. It is a restriction on global scalar balancing,
+not a lower bound for integration or integer factorization.
+
+\subsection{Ordinary Area Can Lose the Arithmetic Information}
+For an integer $2\le B\le N$, the strip
+\begin{equation}
+ \mathcal R_N(B)=
+ \{(x,y):2\le x\le B,\ (N-1)/x<y\le N/x\}
+\end{equation}
+has precisely one integer point $(k,N/k)$ for each divisor
+$k\in[2,B]$. Its ordinary area is nevertheless
+\begin{equation}
+ \operatorname{area}\mathcal R_N(B)=\int_2^B\frac{dx}{x}
+ =\log(B/2),
+ \label{eq:ordinaryarea}
+\end{equation}
+independent of $N$. The transformation $u=\log x$, $v=xy$
+has Jacobian determinant one and sends the strip to
+$[\log2,\log B]\times(N-1,N]$. The integer grid becomes
+\begin{equation}
+ \Lambda=\{(\log k,k\ell):k,\ell\in\Z_{>0}\},
+\end{equation}
+which is not an additive lattice: $(\log2,2)$ and $(\log3,3)$
+belong to it, while $(\log6,5)$ does not. The simple rectangle
+retains a nontrivial arithmetic occupancy problem. Replacing
+ordinary area by a counting measure preserves the factor information,
+but that counting operation must be evaluated.
+
+\section{A Lambert Series That Is Easy to Evaluate}
+Define the integer count and its Boolean threshold by
+\begin{align}
+ D_N(B)&=\sum_{k=2}^{B}[k\mid N],\notag\\
+ P_N(B)&=[D_N(B)>0]=[\ds(N)\le B].
+ \label{eq:count}
+\end{align}
+For $B\ge2$ and $|z|<1$, the finite Lambert series is
+\begin{equation}
+ \mathcal L_B(z)=\sum_{k=2}^{B}\frac{z^k}{1-z^k}
+ =\sum_{m=1}^{\infty}D_m(B)z^m.
+ \label{eq:lambert}
+\end{equation}
+The second equality follows by expanding geometric series, and is
+the finite-support case of the Lambert divisor identity
+\cite[Eq.~27.7.2]{dlmflambert}. In particular,
+$[z^N]\mathcal L_B=D_N(B)$.
+
+\begin{proposition}[Compressed interior evaluation]
+For $|z|\le r<1$ and integer $K\ge1$,
+\begin{equation}
+ \left|\mathcal L_B(z)-
+ \sum_{k=2}^{\min(B,K)}\frac{z^k}{1-z^k}\right|
+ \le\frac{r^{K+1}}{(1-r)^2}.
+ \label{eq:lamberttail}
+\end{equation}
+Hence, for a dyadic complex input $z$ with $|z|\le1/2$,
+evaluating to error $2^{-p}$ has bit cost polynomial in $p$,
+the point's input length, and $\log B$.
+\end{proposition}
+\begin{proof}
+Bound every denominator below by $1-r$ and sum the geometric tail.
+At $r=1/2$, the right side is $2^{1-K}$. Taking $K=p+3$ leaves
+room for numerical error. Only $O(p)$ terms are needed, and
+$|1-z^k|\ge3/4$ for $k\ge2$. Successive powers and controlled
+division and accumulation at $p+O(\log(p+2))$ bits have polynomial
+cost. The derivative sum on this disk is bounded, so input-point
+error can also be charged.
+\end{proof}
+
+This is an actual efficient evaluation result, even when $B$ is
+exponentially large in $\log B$. The coefficient-extraction operation
+has a different cost.
+
+\subsection{Conditioning of a Distant Coefficient}
+Cauchy's formula gives
+\begin{equation}
+ D_N(B)=\frac{r^{-N}}{2\pi}
+ \int_0^{2\pi}\mathcal L_B(re^{i\theta})e^{-iN\theta}\,d\theta.
+ \label{eq:cauchy}
+\end{equation}
+As a functional of boundary values with uniform norm, the extraction
+map has norm $r^{-N}$. The upper bound is the triangle inequality;
+it is attained by a perturbation $\epsilon e^{iN\theta}$.
+Thus a generic certificate based only on uniform boundary error
+requires accuracy at most $r^N/4$ to recover the coefficient within
+$1/4$. At $r=1/2$, that is approximately $N$ precision bits.
+Polynomial cost in this precision does not mean polynomial cost in $n$.
+
+Allowing only $\operatorname{poly}(n)$ accuracy bits forces
+$-\log r=O(\operatorname{poly}(n)/N)$ and brings the contour within
+$O(\operatorname{poly}(n)/N)$ of the unit-circle poles.
+This does not exclude exploiting known structure or correlated error.
+It identifies the conditioning cost in the stated boundary-error model.
+
+\subsection{Rational Degree and Positive Aliases}
+The reduced denominator of $\mathcal L_B$ is, up to a scalar,
+\begin{equation}
+ Q_B(z)=\prod_{d=1}^{B}\Phi_d(z),\qquad
+ \deg Q_B=\sum_{d=1}^{B}\varphi(d)=\Theta(B^2).
+ \label{eq:denominator}
+\end{equation}
+Here $\Phi_d$ is the $d$th cyclotomic polynomial.
+Write $h_j=\sum_{k=1}^{j}1/k$ for the harmonic numbers.
+At a primitive $d$th root $\zeta$, the contributing residues are
+$-\zeta/k$ for multiples $k$ of $d$. For $d\ge2$, their sum is
+$-\zeta h_{\lfloor B/d\rfloor}/d\ne0$; at $d=1$ it is
+$-(h_B-1)\ne0$. No pole cancels.
+To see an elementary quadratic lower bound, count coprime ordered
+pairs in $\{1,\ldots,B\}^2$. Noncoprime pairs number at most
+$\sum_{j=2}^{B}\lfloor B/j\rfloor^2<3B^2/4$.
+Since the coprime count is $2\sum_{d\le B}\varphi(d)-1$,
+\begin{equation}
+ B^2/8<\deg Q_B\le B(B+1)/2.
+\end{equation}
+This degree excludes a small dense rational representation.
+It does not give a circuit-size lower bound: high powers may have
+short repeated-squaring descriptions.
+
+\begin{proposition}[Uncorrected equispaced extraction]
+For integer $Q\ge1$ and $0<r<1$, let $\omega_Q=e^{2\pi i/Q}$ and
+\begin{equation}
+ \widehat a_{N,Q}(r)=\frac1{Qr^N}
+ \sum_{j=0}^{Q-1}\mathcal L_B(r\omega_Q^j)\omega_Q^{-jN}.
+ \label{eq:extractor}
+\end{equation}
+If $Q\le\min(B-1,N-2)$, then
+$\widehat a_{N,Q}(r)-D_N(B)>1$, even with exact sample values.
+\label{prop:alias}
+\end{proposition}
+\begin{proof}
+Roots-of-unity orthogonality gives the exact alias formula
+\begin{equation}
+ \widehat a_{N,Q}(r)=
+ \sum_{\substack{m\ge1\\m\equiv N\pmod Q}}D_m(B)r^{m-N}.
+ \label{eq:alias}
+\end{equation}
+All unwanted terms are nonnegative. Put
+$j_*=\lfloor(N-2)/Q\rfloor$ and $m_*=N-j_*Q$.
+Then $j_*\ge1$ and $2\le m_*\le Q+1\le B$.
+Since $m_*$ counts itself, $D_{m_*}(B)\ge1$, and its alias
+contributes at least $r^{-j_*Q}>1$.
+\end{proof}
+
+Thus this rule needs $Q\ge\min(B,N-1)=\Omega(B)$ for accurate
+coefficient extraction. The contour aliasing mechanism is standard
+\cite[Sec.~12]{trapezoidal}; positivity supplies the explicit
+one-sided obstruction here. Subtracting aliases or deciding only
+whether the coefficient vanishes is a different algorithmic proposal
+whose cost would require a separate proof.
+
+\section{A Constant-Gap Finite Fourier Sum}
+The exact roots-of-unity projector
+\begin{equation}
+ [k\mid N]=\frac1k\sum_{j=0}^{k-1}e^{2\pi i jN/k}
+\end{equation}
+does not shorten the search by itself. Literal expansion across all
+$k\le B$ uses $\Theta(B^2)$ terms, while collapsing each geometric
+sum returns the individual divisibility test.
+
+Use the normalized finite kernel
+\begin{equation}
+ F_M(x)=
+ \begin{cases}
+ \left(\dfrac{\sin(\pi Mx)}{M\sin(\pi x)}\right)^2,&x\notin\Z,\\
+ 1,&x\in\Z,
+ \end{cases}
+ \label{eq:fejer}
+\end{equation}
+where $M$ is a positive integer. It is a continuous trigonometric
+polynomial, since
+\begin{equation}
+ F_M(x)=\frac1{M^2}
+ \sum_{h=-(M-1)}^{M-1}(M-|h|)e^{2\pi ihx}.
+\end{equation}
+\begin{proposition}[A finite spectral count]
+For $B\ge2$, set
+\begin{equation}
+ S_N(B)=\sum_{k=2}^{B}F_{B^2}(N/k).
+\end{equation}
+Then
+\begin{equation}
+ 0\le S_N(B)-D_N(B)\le\frac1{4B}\le\frac18.
+ \label{eq:fejergap}
+\end{equation}
+Absolute error at most $1/8$ in $S_N(B)$ permits exact recovery
+of $D_N(B)$ by rounding, and comparison with $1/2$ decides $P_N(B)$.
+\end{proposition}
+\begin{proof}
+A divisor contributes one. If $k\nmid N$, then
+$\dist(N/k,\Z)\ge1/k$, so $|\sin(\pi N/k)|\ge2/k$ and
+$0\le F_M(N/k)\le k^2/(4M^2)$. Sum this inequality, use
+$\sum_{k=2}^{B}k^2\le B^3$, and take $M=B^2$.
+\end{proof}
+
+The parameter $M$ has $O(n)$ bits. Individual rationally specified
+summands admit polynomial-bit-cost evaluation with argument reduction
+and controlled precision. The integer case is removable and can be
+recognized by exact remainder arithmetic. Direct summation with
+$O(1/B)$ error per term still costs $B\,\operatorname{poly}(n)$.
+The useful open target is a compressed evaluator for the \emph{whole}
+reciprocal-phase sum at constant accuracy.
+
+\section{Which Analytic Representations Remain Expensive?}
+\subsection{The Cumulative Function, Not Only the Energy}
+The earlier report gives an $\Omega(N)$ degree obstruction for
+approximating $\sin^2(\pi N/t)$ uniformly on $[2,3]$.
+There are also direct bounds for the cumulative function queried
+by the selector. Put
+\begin{gather}
+ a=\frac32,\quad b=N+\frac12,\quad
+ \epsilon_N=\frac1{4N^7},\notag\\
+ C_N(t)=\int_a^t e^{-4N^2nE_N(s)}\,ds.
+\end{gather}
+
+\begin{proposition}[Global polynomial and Fourier degree]
+For even $N\ge4$, a polynomial approximating $C_N$ uniformly
+on $[a,b]$ within $\epsilon_N$ has degree at least
+\begin{equation}
+ \frac{\sqrt{Nn}}{4\sqrt2}.
+ \label{eq:cumulativedegree}
+\end{equation}
+For the same even $N\ge4$, let $L=N-1$, $\mu=C_N(b)/L$, and
+$\widetilde C_N(t)=C_N(t)-\mu(t-a)$.
+A trigonometric polynomial of period $L$ that approximates
+$\widetilde C_N$ within $\epsilon_N$ has degree at least
+\begin{equation}
+ \frac{(N-1)\sqrt n}{4\pi}.
+ \label{eq:cumulativefourier}
+\end{equation}
+\label{prop:cumulative}
+\end{proposition}
+\begin{proof}
+Periodicity and $\sin^2(\pi t)\ge4\dist(t,\Z)^2$ give
+\begin{equation}
+ \|C_N\|_\infty
+ \le\frac{(N-1)\sqrt\pi}{2\sqrt\beta}
+ <\frac{\sqrt\pi}{4\sqrt n},\qquad\beta=4N^2n.
+\end{equation}
+Any approximant in the proposition has norm at most
+$1/\sqrt n$. Since $2\mid N$, on
+$|t-2|\le\delta=1/(10N^2\sqrt n)$ one has
+$\beta E_N(t)\le\pi^2/100<1/10$. Thus the kernel exceeds $9/10$,
+whereas $\epsilon_N\le\delta/4$. The approximating polynomial
+must have derivative at least $1/2$ at some
+$\xi\in(2-\delta,2+\delta)$.
+
+Bernstein's inequality~\cite{erdelyi} on $[a,b]$ gives
+\begin{equation}
+ |p'(\xi)|\le
+ \frac{\deg p}{\sqrt{(\xi-a)(b-\xi)}}\|p\|_\infty.
+\end{equation}
+Since $(\xi-a)(b-\xi)\ge N/8$, this proves
+\eqref{eq:cumulativedegree}. For the detrended function,
+$\mu<1/(2N\sqrt n)\le1/8$, so the same small-interval argument
+still forces a derivative of at least $1/2$. Also
+$\|\widetilde C_N\|_\infty\le C_N(b)$ and
+$\widetilde C_N(a)=\widetilde C_N(b)=0$.
+The trigonometric Bernstein inequality
+$\|T'\|_\infty\le(2\pi\deg T/L)\|T\|_\infty$
+proves~\eqref{eq:cumulativefourier}.
+\end{proof}
+
+These are bounds for uniform continuous global representations,
+even if their coefficients were supplied freely. They do not address
+localized bases, rational approximation, direct integer-query
+evaluation, or Boolean-only decisions. Even inputs are easy to
+factor; their use here makes the distinction between representation
+cost and arithmetic hardness explicit.
+
+\subsection{Analyticity Requires Quantitative Parameters}
+Uniform analytic-complexity theorems charge a neighborhood width
+and a bound on the analytic extension, not just expression length
+and requested output accuracy. The representations of Kawamura
+\emph{et al.} encode reciprocal neighborhood width in unary and
+the magnitude bound in binary~\cite[Def.~3.4 and Thm.~3.7]{analytic}.
+
+Already one separated factor,
+$g_\beta(z)=e^{-\beta\sin^2(\pi z)}$, satisfies
+\begin{equation}
+ |g_\beta(iy)|=\exp\!\big(\beta\sinh^2(\pi y)\big).
+\end{equation}
+If it is bounded by $A$ on a strip of half-width $\rho$, then
+\begin{equation}
+ \log A\ge\beta\sinh^2(\pi\rho)\ge\beta\pi^2\rho^2.
+ \label{eq:striptradeoff}
+\end{equation}
+At $\beta=4N^2n$, both $\rho^{-1}$ and $\log A$ cannot be
+polynomially bounded in $n$. This restricts that analytic
+representation; it is not a universal integration lower bound.
+
+\subsection{Oscillatory Modes Can Have Stationary Points}
+The modified-Bessel generating identity~\cite{dlmfbessel} yields
+the absolutely convergent expansion
+\begin{align}
+ e^{-\beta E_N(t)}
+ &=e^{-\beta}\sum_{m,\ell\in\Z}
+ I_m(\beta/2)I_\ell(\beta/2) \notag\\[-2pt]
+ &\hspace{35mm}\cdot e^{2\pi i(mt+\ell N/t)}.
+ \label{eq:bessel}
+\end{align}
+Direct uniform reconstruction of one narrow factor already needs
+$\Omega(\sqrt\beta)$ Fourier modes, as established in the companion
+cost audit. Integration might nevertheless exploit cancellation.
+For its individual mode phase,
+\begin{equation}
+ \phi'_{m,\ell}(t)=2\pi(m-\ell N/t^2).
+\end{equation}
+If $m\ell>0$, a stationary point occurs at
+$t=\sqrt{\ell N/m}$ when this lies in the integration domain.
+All positive diagonal pairs share the point $\sqrt N$.
+Consequently a nonstationary-phase estimate obtained by division
+by $\phi'$ cannot be used uniformly for all relevant modes.
+Aggregated stationary contributions, tails, cancellation, and
+roundoff remain to be bounded by a proposed fast summation method.
+
+\section{Arithmetic Aggregation and Global Certificates}
+\subsection{An Exact Quotient-Block Area Evaluator}
+The triangular divisor map in the companion has prefix area
+$A_N(B)=D_N(B)/2$, with
+\begin{equation}
+ [k\mid N]=
+ \left\lfloor\frac Nk\right\rfloor-
+ \left\lfloor\frac{N-1}{k}\right\rfloor.
+\end{equation}
+Its pointwise construction is inexpensive. There is also an exact
+compression of the full prefix count. Define
+\begin{equation}
+ T_M(B)=\sum_{k=1}^{B}\left\lfloor\frac Mk\right\rfloor.
+\end{equation}
+Then
+\begin{equation}
+ \boxed{D_N(B)=T_N(B)-T_{N-1}(B)-1.}
+ \label{eq:quotientcount}
+\end{equation}
+The last term removes the contribution from $k=1$.
+
+For a positive current quotient $q=\lfloor M/k\rfloor$, its
+constant block ends at
+\begin{equation}
+ r=\min\{B,\lfloor M/q\rfloor\}.
+\end{equation}
+The block contributes exactly $q(r-k+1)$; advance to $r+1$.
+Once the quotient is zero, every remaining summand is zero.
+There are $O(\sqrt M)$ positive blocks: at most $\lfloor\sqrt M\rfloor$
+begin at small indices, and beyond that point the positive quotients
+are below $\sqrt M$ and strictly decrease between blocks. There
+are also at most $B$ blocks.
+
+All indices, products, and accumulators have $O(n)$ bits, since
+$T_M(B)\le MB\le N^2$ in the required range. A constant number of
+schoolbook divisions, multiplications, and additions per block
+therefore gives the exact query cost
+\begin{equation}
+ \boxed{O\!\left(\min(B,\sqrt N)\,n^2\right).}
+ \label{eq:quotientcost}
+\end{equation}
+Independent binary-search queries locate the least divisor within
+$O(\sqrt N\,n^3)$ bit operations. Repeated factor extraction
+preserves this bound: remaining values satisfy $N_j\le N/2^j$,
+and $\sum_j\sqrt{N_j}=O(\sqrt N)$.
+
+This is a proved evaluator improvement over scanning all $B$
+triangular cells for long prefixes. It is still exponential in $n$
+and gives no new best factoring bound. It computes the integer
+count and triangular area; it does not automatically evaluate
+the smooth integral $J_N$ or a tilted global minimum.
+
+\subsection{The Factorial-GCD Target}
+For $1\le B\le N$, define
+\begin{equation}
+ G_N(B)=\gcd(N,B!).
+ \label{eq:factorialgcd}
+\end{equation}
+The exact equivalence
+\begin{equation}
+ G_N(B)>1
+ \quad\Longleftrightarrow\quad
+ \ds(N)\le B
+ \label{eq:gcdequivalence}
+\end{equation}
+follows because a common prime factor appears in $B!$ exactly
+when that prime is at most $B$. At the first crossing,
+\begin{equation}
+ G_N(\ds(N))=\ds(N):
+\end{equation}
+the least prime occurs exactly once in its own factorial and no
+smaller prime divides $N$. This includes prime powers and primes.
+
+An exact $G_N(B)$ evaluator is polynomial-time Turing equivalent
+to complete factorization. One direction uses binary search and
+repeated extraction. Conversely, given
+$N=\prod_i p_i^{e_i}$, count multiples of each prime power:
+\begin{equation}
+ G_N(B)=\prod_i
+ p_i^{\min\left(e_i,\ \sum_{j\ge1}\lfloor B/p_i^j\rfloor\right)}.
+ \label{eq:valuation}
+\end{equation}
+There are at most $n$ relevant primes and $n$ nonzero terms per
+prime; all arithmetic has polynomial bit size. This supplies an
+explicit reverse reduction for the \emph{full} factorial gcd.
+No corresponding reverse polynomial-time claim is made for the
+full prefix count $D_N(B)$.
+
+Writing $B!=\Gamma(B+1)$ changes the notation but not this
+obligation. Materializing and rounding the full factorial requires
+$\Theta(B\log B)$ output and relative-precision bits, as follows
+from $(B/2)^{\lfloor B/2\rfloor}\le B!\le B^B$. Its residue
+modulo $N$ has only $O(n)$ bits, however. That full-output
+obstruction does not exclude a compressed modular factorial or
+direct gcd evaluator. Such an evaluator remains a precise
+arithmetic target whose construction cost must be proved.
+
+\subsection{Boolean Search and Global Minimum Are Exact Targets}
+The predicate $P_N(B)$ is polynomial-time Turing equivalent to
+factorization. Binary search and repeated division give one
+direction; a supplied factorization gives its least prime and
+answers every prefix query in the other direction.
+This equivalence concerns the Boolean threshold, rather than
+requiring the whole integral or count.
+
+The relation of returning any rational value within $1/4$ of
+$M_{N,N^3}$ has the same two-way reduction. Such a value rounds
+to $\ds(N)$ by Theorem~\ref{thm:penalty}; conversely, a known
+factorization supplies $\ds(N)$ itself, which is already a valid
+$1/4$-approximation to the minimum. Therefore a constant requested
+accuracy does not make this particular global evaluation task
+automatically easy.
+
+\subsection{Short Certificates Do Not Construct Themselves}
+A yes instance of $P_N(B)$ has the short witness
+$d\in[2,B]$ with $d\mid N$, verified by integer division.
+A no instance has a complete prime factorization of $N$
+whose primes all exceed $B$. Check its product, bounds, and
+the primality of its listed factors. Deterministic polynomial-time
+primality testing is available~\cite{aks}; the certificate has
+polynomial bit length. Thus this predicate has polynomially
+verifiable certificates for both answers.
+
+A supplied factorization also certifies the global minimum:
+if $q$ is its least prime, Theorem~\ref{thm:penalty} proves
+\begin{equation}
+ M_{N,N^3}\in[q-1/(16N^3),q].
+\end{equation}
+This is an arithmetic certificate for a nonconvex global
+objective. Constructing it is another matter: the factorization
+has not been supplied by $N$'s continuous curve or a local
+critical-point calculation. Polynomial certificate length and
+verification time do not establish polynomial construction time.
+
+\section{Parabolas and a Constant-Gap Integer Reformulation}
+\subsection{The Factor-Sum Promise}
+For a nontrivial integer factor pair $N=pq$ with $p\ge q\ge2$,
+write $S=p+q$ and $g=p-q$. Its factor-root parabola is
+\begin{equation}
+ Q_S(t)=t^2-St+N=(t-p)(t-q).
+ \label{eq:parabola}
+\end{equation}
+The vertex is $(S/2,-g^2/4)$, its derivative at zero is $-S$,
+and its bounded area is
+\begin{equation}
+ A=\int_q^p-Q_S(t)\,dt=g^3/6.
+ \label{eq:parabolaarea}
+\end{equation}
+Each of those measurements encodes information beyond the given
+constant coefficient $N$.
+
+A certified estimate of $S$ within $1/4$ identifies the integer
+sum by rounding. More generally, suppose a procedure returns an
+interval with polynomial-bit rational endpoints and polynomial
+width in $n$, guaranteed to contain a nontrivial factor sum.
+Enumerate its integers and test
+\begin{equation}
+ \Delta=S^2-4N\ge0,\qquad
+ \Delta=g^2,\qquad S\equiv g\pmod2.
+\end{equation}
+Then $(S\pm g)/2$ are integers whose product is $N$; retain those
+with both factors at least two. The candidate count and each exact
+integer-square-root test have polynomial bit cost.
+
+The required promise is a uniform construction of such an interval
+from $N$, together with correct prime-input or empty-case handling.
+An uncertified narrow estimate does not suffice. Normalizing
+$t=\sqrt N\,u$ gives $u^2-\sigma u+1$ with
+$\sigma=S/\sqrt N$. Accuracy $1/(4\sqrt N)$ in $\sigma$
+suffices, requiring only $O(n)$ accuracy bits; the missing
+operation is still efficient evaluation of the unknown coefficient.
+
+The area in~\eqref{eq:parabolaarea} is another conditional target:
+a certified estimate $|\widehat A-A|\le1/24$ lets one round
+$6\widehat A$ to the integer $g^3$,
+take an exact cube root, then obtain $S=\sqrt{g^2+4N}$.
+This presupposes the specified nontrivial factor-root parabola.
+The readily available parabola $t^2-N$ has roots $\pm\sqrt N$
+and does not supply its missing factor-sum coefficient.
+
+\subsection{A Discrete Residual With a Unit Gap}
+A different representation removes small positive point residuals.
+For $N\ge4$, restrict integers to
+\begin{equation}
+ 0\le D\le D_{\max}=\lfloor N/2-2\rfloor.
+\end{equation}
+Let $s_N(D)$ be the nearest integer to $\sqrt{D^2+4N}$ having
+the same parity as $D$, with a fixed tie convention. Define
+\begin{equation}
+ R_N(D)=\frac14|s_N(D)^2-D^2-4N|.
+ \label{eq:discreteresidual}
+\end{equation}
+Same-parity squares differ by a multiple of four, so $R_N(D)$
+is a nonnegative integer: it is zero or at least one.
+At a zero,
+\begin{equation}
+ p=\frac{s_N(D)+D}{2},\qquad
+ q=\frac{s_N(D)-D}{2}
+ \label{eq:discretedecode}
+\end{equation}
+are integers with product $N$. The upper bound on $D$ ensures
+$\sqrt{D^2+4N}\ge D+4$, so $q\ge2$.
+Conversely, each nontrivial pair $p\ge q\ge2$ gives a zero
+at $D=p-q$, because $N/q-q$ decreases on $q\ge2$.
+
+An integer-square-root calculation checks one candidate in
+polynomial bit time. It does not select a zero among the
+$\Theta(N)$ available indices. The specific sufficient target is
+the suffix predicate, for integer $0\le L\le D_{\max}+1$,
+\begin{equation}
+ Z_N(L)=[\exists D\in\Z\cap[L,D_{\max}]:R_N(D)=0].
+ \label{eq:suffix}
+\end{equation}
+It is monotone in $L$. Binary search locates the largest zero,
+which corresponds to the least divisor. The full suffix is empty
+for primes, and $N=2,3$ are immediate cases.
+Conversely, if $\ds(N)=N$, every suffix answer is false.
+Otherwise set $D_*=N/\ds(N)-\ds(N)$; then
+$Z_N(L)=[L\le D_*]$. Thus the suffix target has the same Boolean
+reduction, without asserting a reverse polynomial reduction for
+arbitrary subinterval zero counting.
+
+Changing to split-complex coordinates,
+$a=(p+q)/2$, $b=(p-q)/2$, writes $N=a^2-b^2$.
+This changes the algebraic presentation but retains the integer
+or half-integer grid. A constant residual gap and a low-degree
+equation are useful specifications; they do not yet provide
+a fast global certificate.
+
+\section{The Precise Conditional Runtime}
+Let $T_P(n)$ be a uniform bit-cost bound for deciding
+$P_N(B)$ on all $n$-bit inputs and all $1\le B\le N$.
+All cost bounds below include setup and certification and are chosen
+nondecreasing in their size parameters.
+
+\begin{theorem}[Conditional classical evaluation bounds]
+A uniform prefix-predicate evaluator of cost $T_P(n)$ gives
+complete integer factorization within
+\begin{equation}
+ O\!\left(n^2T_P(n)+n^4\right)
+ \label{eq:conditionalboolean}
+\end{equation}
+bit operations using elementary arithmetic.
+If instead $T_J(n,p)$ bounds certified evaluation of
+\eqref{eq:prefix} with error at most $2^{-p}$, the sufficient cost is
+\begin{equation}
+ O\!\left(n^2T_J(n,7n+2)+n^4\right).
+ \label{eq:conditionalintegral}
+\end{equation}
+A uniform $1/4$-accurate evaluator of
+\eqref{eq:weightedminimum}, using the always-valid $U=N$ and
+cost $T_M(n)$, gives the sufficient bound
+\begin{equation}
+ O\!\left(nT_M(n)+n^4\right).
+ \label{eq:conditionalminimum}
+\end{equation}
+\label{thm:conditional}
+\end{theorem}
+\begin{proof}
+The predicate is false at $B=1$, true at $B=N$, and monotone.
+Binary search finds $\ds(N)$ in $O(n)$ calls. Each exact division
+reduces the remaining input length by at least one, so repeated
+search uses $O(n^2)$ calls in total. Parameter construction, midpoint
+updates, exact divisions, comparisons, and verification fit within
+the conservative $O(n^4)$ arithmetic allowance.
+
+For the integral, $N<2^n$ implies
+$2^{-(7n+2)}<1/(4N^7)$, so the published gap makes every
+predicate decision exact. The minimum evaluator needs no search:
+round its answer using Theorem~\ref{thm:penalty}, then divide.
+At most $O(n)$ such extractions are required.
+\end{proof}
+
+These are conditional upper bounds. If the respective evaluator
+were polynomial in its stated arguments, the resulting classical
+factorization algorithm would be polynomial in $n$. The present
+work does not provide that evaluator. The polynomial in requested
+precision from interior Lambert evaluation cannot be substituted
+for $T_P$ or $T_J$, since coefficient extraction is not included.
+Likewise, lowering a penalty or changing coordinates does not
+complete a global certification algorithm.
+
+\section{Research Targets and Scope}
+The analysis separates several concrete opportunities. A method
+could decide the prefix threshold without recovering the full count
+or integral; compress the reciprocal-phase sum in
+\eqref{eq:fejergap}; obtain certified global information without a
+dense approximation of the whole cumulative curve; or produce a
+short factor-sum interval from $N$. Each proposal needs a uniform
+finite procedure and a total bit-cost proof.
+
+\begin{table}[t]
+\caption{Useful exact targets and the remaining obligation}
+\label{tab:targets}
+\centering\small
+\begin{tabularx}{\columnwidth}{@{}p{0.31\columnwidth}X@{}}
+\toprule
+Target & Remaining uniform computation\\
+\midrule
+Lambert coefficient & Extract the distant coefficient or decide its
+vanishing without the demonstrated precision and alias costs.\\
+Finite spectral sum & Aggregate all reciprocal-phase terms with a
+certified constant error and polynomial total work.\\
+Factorial gcd & Compute the exact gcd without first materializing the
+factorial or supplying the factorization.\\
+Factor-sum interval & Construct a polynomial-width interval with
+guaranteed nontrivial containment and correct empty cases.\\
+Integer residual suffix & Certify zero existence on a suffix in
+polynomial time, beyond inexpensive point tests.\\
+Smooth selector & Prove a uniform global evaluator, including
+setup, precision, verification, and total work.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The representation bounds identify methods that cannot simply be
+declared polynomial because their formulas are short. They do not
+exclude a different arithmetic circuit, transform, cancellation
+argument, or certificate. The successful interior Lambert evaluator
+also shows why a useful local compression result should be preserved
+when the subsequent extraction step remains expensive.
+
+The quotient-block evaluator is a concrete improvement for one
+representation, with a complete $O(\sqrt N\,n^3)$ factor-extraction
+bound. It does not transfer to the smooth integral by notation alone.
+The strict projection theorem removes an extra complex coordinate
+from one objective, while the smaller-penalty theorem improves a
+parameter without resolving its global evaluation.
+
+Detailed proofs accompany this manuscript in notes on spectral
+compression, kernel parameters, global certificates, and geometry
+and algebra. They retain all eight spectral propositions and
+the supporting reductions and quantitative checks.
+This is a separate follow-up to the published selector paper.
+Its analytic results are not part of the existing Lean coordinate
+artifact. No uniform polynomial-time classical evaluator or
+impossibility theorem is established.
+
+\begin{thebibliography}{10}
+\bibitem{selectors}
+Dom the Developer, \emph{Locating the Sawtooth: Universal Selectors from
+$N$}, research companion, Dec.~6, 2026.
+[Online]. Available:
+\url{https://domthedeveloper.com/math/problems/rsa/papers/universal-selectors/}
+
+\bibitem{baez}
+J.~C. Baez, \emph{The Octonions},
+Bulletin of the American Mathematical Society,
+vol.~39, pp.~145--205, 2002.
+[Online]. Available: \url{https://arxiv.org/abs/math/0105155}
+
+\bibitem{dlmflambert}
+NIST, \emph{Digital Library of Mathematical Functions},
+Sec.~27.7, Lambert series as generating functions.
+[Online]. Available: \url{https://dlmf.nist.gov/27.7}
+
+\bibitem{trapezoidal}
+L.~N. Trefethen and J.~A.~C. Weideman,
+\emph{The Exponentially Convergent Trapezoidal Rule},
+SIAM Review, vol.~56, no.~3, pp.~385--458, 2014,
+doi: 10.1137/130932132.
+[Online]. Available:
+\url{https://people.maths.ox.ac.uk/trefethen/publication/PDF/2014_149.pdf}
+
+\bibitem{erdelyi}
+T.~Erd\'elyi, \emph{Lax-Type Inequalities for Polynomials on Subarcs
+of the Unit Circle}, author-hosted paper.
+[Online]. Available:
+\url{https://people.tamu.edu/~terdelyi/papers-online/LAJUNE24.pdf}
+
+\bibitem{analytic}
+A.~Kawamura, N.~Th. M\"uller, C.~R\"osnick, and M.~Ziegler,
+\emph{Parameterized Uniform Complexity in Numerics: From Smooth to
+Analytic, from NP-Hard to Polytime}, arXiv:1211.4974, 2012.
+[Online]. Available: \url{https://arxiv.org/abs/1211.4974}
+
+\bibitem{dlmfbessel}
+NIST, \emph{Digital Library of Mathematical Functions},
+Sec.~10.35, generating function and associated series.
+[Online]. Available: \url{https://dlmf.nist.gov/10.35}
+
+\bibitem{aks}
+M.~Agrawal, N.~Kayal, and N.~Saxena,
+\emph{PRIMES Is in P}, Annals of Mathematics,
+vol.~160, no.~2, pp.~781--793, 2004,
+doi: 10.4007/annals.2004.160.781.
+[Online]. Available:
+\url{https://annals.math.princeton.edu/2004/160-2/p12}
+\end{thebibliography}
+\end{document}

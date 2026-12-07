@@ -1,0 +1,201 @@
+{
+  "title": "Locating the Sawtooth: The Polynomial-Time Question",
+  "continuation_title": "Locating the Sawtooth: Four Routes to Efficient Evaluation",
+  "author": "Dom the Developer",
+  "manuscript_date": "2026-12-06",
+  "status": "Research preprint; uniform polynomial-time evaluator not established",
+  "files": [
+    {
+      "path": "problems/rsa/artifacts/sawtooth-polytime/README.md",
+      "bytes": 982,
+      "sha256": "b76d1f82174d14b30dda352c826d1231871882b95d285cbec6c3726d7d550bf5",
+      "git_sha": "13888e031ba76c76474a7b96fdbb605f082f837e"
+    },
+    {
+      "path": "problems/rsa/artifacts/sawtooth-polytime/bounded-checks.json",
+      "bytes": 18645,
+      "sha256": "16a32f127073943cb5d18f12b2ec942a05a075e9058907c7aea1618d3aef6cb8",
+      "git_sha": "77180e9c46381aa9a47157dc595efdb2a4aacf9a"
+    },
+    {
+      "path": "problems/rsa/artifacts/sawtooth-polytime/continuation-review.md",
+      "bytes": 3487,
+      "sha256": "67045c0f3f1cb5228fbcf62ff028a03763e428f15199f0bbf83aa5572e1eceea",
+      "git_sha": "64a2fd3b362cda69a9874cebe49fbf5298de001f"
+    },
+    {
+      "path": "problems/rsa/artifacts/sawtooth-polytime/index.html",
+      "bytes": 1166,
+      "sha256": "09f0c2fd35859e106eee25c0071ab9ee16e2dd49087c7ce4cbfbb5707bf36fcb",
+      "git_sha": "cb3937eef02970dcd921edb0229336a27e504ac8"
+    },
+    {
+      "path": "problems/rsa/artifacts/sawtooth-polytime/next-steps-build.log",
+      "bytes": 20041,
+      "sha256": "77bfb429aec2d517438284bc4369dbcde5bf5847cc766e39c3ef052273cefbd3",
+      "git_sha": "8302fb6a955a504bd450fafecc04b9ef3526293e"
+    },
+    {
+      "path": "problems/rsa/artifacts/sawtooth-polytime/spectral-identity-checks.json",
+      "bytes": 423,
+      "sha256": "f088f1546775b81bb6a305c8558a0d7451b8b85266343d6726c515ac97c973f1",
+      "git_sha": "1f1d2449de72aed15050bdad4a85992ab3270a62"
+    },
+    {
+      "path": "problems/rsa/code/sawtooth-polytime/README.md",
+      "bytes": 1995,
+      "sha256": "79cb16a04794e3a98487a12b15c03c2fab89668eb85c03d42ce32891c681f06f",
+      "git_sha": "ff98584603a4e8ab3094646ffb80ed2bcbaa3413"
+    },
+    {
+      "path": "problems/rsa/code/sawtooth-polytime/bounded_checks.py",
+      "bytes": 3818,
+      "sha256": "d9bbef0963cc520e3295ac854daf73ba97b648b9f56bd065c9ed4e4a15f78e00",
+      "git_sha": "7167dd7e6e7ad8965384872750875b37d969db14"
+    },
+    {
+      "path": "problems/rsa/code/sawtooth-polytime/index.html",
+      "bytes": 1096,
+      "sha256": "debc3179ed2ab851f8fc83fe7f90afc210f48ab5a35b1651434e7f99f90b6d02",
+      "git_sha": "0f646e785cb00441466eb4e7edaaae799c944087"
+    },
+    {
+      "path": "problems/rsa/code/sawtooth-polytime/make_figures.py",
+      "bytes": 4386,
+      "sha256": "f845a8e22c9953f21a1278873d28fa3eac75d6da3e088f051a5a22c90ddabb96",
+      "git_sha": "7ff9c7ca6880d90fb7e272b60b210ce309c6103a"
+    },
+    {
+      "path": "problems/rsa/code/sawtooth-polytime/spectral_identity_checks.py",
+      "bytes": 2214,
+      "sha256": "cd32f9c7ba9dc4b2b7e561499b9751a5934af13f1460ec0e0b8938e5fb717b61",
+      "git_sha": "37bde235a98487eac19fd71202f53bf9c85cd3ff"
+    },
+    {
+      "path": "problems/rsa/papers/sawtooth-polytime/IEEEtran.cls",
+      "bytes": 281957,
+      "sha256": "da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7",
+      "git_sha": "8d2b1c6478f81e0e2f65cb62debabbf236fb0304"
+    },
+    {
+      "path": "problems/rsa/papers/sawtooth-polytime/README.md",
+      "bytes": 6975,
+      "sha256": "6180483fab93a2f80790ceabd5cc9621219b177269045084bad61d8476baec68",
+      "git_sha": "76ef2753ed45ec0597690f141e946f588ad26357"
+    },
+    {
+      "path": "problems/rsa/papers/sawtooth-polytime/boolean-parabola.md",
+      "bytes": 21163,
+      "sha256": "8a75a12ad00e1d52c83ffa348f0c48180a3a5b1eb127d79efa4fb6c967926003",
+      "git_sha": "f99ba83f96d5a7036c967eea6d2a1a552562328e"
+    },
+    {
+      "path": "problems/rsa/papers/sawtooth-polytime/figures/parabola-localization.pdf",
+      "bytes": 57467,
+      "sha256": "1d1dec10513c9bd4e02f4392050a94d4adb71491fed9ea67184bc04f310acc89",
+      "git_sha": "5429d2f5a31a9f8cf6031c85f224039e42678684"
+    },
+    {
+      "path": "problems/rsa/papers/sawtooth-polytime/figures/parabola-localization.png",
+      "bytes": 242048,
+      "sha256": "bd7cef4511b367af59f28174a84490d51ea9a7db10d1aff65b6820aa8f5f26ed",
+      "git_sha": "4c3b9cbb9881c8ff2393417128004cd5f07117c7"
+    },
+    {
+      "path": "problems/rsa/papers/sawtooth-polytime/figures/parabola-localization.svg",
+      "bytes": 179669,
+      "sha256": "38e16916ba38ad4b5704b77122a0913dae833331e38cd1b8150e8eede91238ed",
+      "git_sha": "6ffb1c978ee43340ed8deedbf3065e84c7ffa1e2"
+    },
+    {
+      "path": "problems/rsa/papers/sawtooth-polytime/figures/powered-filter.pdf",
+      "bytes": 61074,
+      "sha256": "8516933846baee17a05a0dc10298e4c7ec40a5468de22f02fc32316e7cd9af8d",
+      "git_sha": "f893e901bbdb9e4a245224ba345b1097a1d4b417"
+    },
+    {
+      "path": "problems/rsa/papers/sawtooth-polytime/figures/powered-filter.png",
+      "bytes": 294930,
+      "sha256": "b41f3a335b845e732bf8a827e6ac49e6484ad710f5477ef587af9376c2a20223",
+      "git_sha": "9ae9332060aaa460efbf77d0a6d6b70a9091f585"
+    },
+    {
+      "path": "problems/rsa/papers/sawtooth-polytime/figures/powered-filter.svg",
+      "bytes": 186379,
+      "sha256": "bcb1e7d097e2e30a3241a1e9c2cb2af76418b324b95e6661386c9bb05de3e103",
+      "git_sha": "c1ea9a7a78779b8de93e1142b5879ef4fdf166c8"
+    },
+    {
+      "path": "problems/rsa/papers/sawtooth-polytime/geometry-and-algebra.md",
+      "bytes": 24505,
+      "sha256": "b49a3485f085013a877c9267725d0a505c1609e53b6e6b21f0d352b9078968f3",
+      "git_sha": "e0b3c1c4779bbe2a8b17fd5274574b139dffea0e"
+    },
+    {
+      "path": "problems/rsa/papers/sawtooth-polytime/global-certificates.md",
+      "bytes": 9763,
+      "sha256": "d35790053627186a15a423e709e75a878a3eaa1f82cbbff6b987ca467423befe",
+      "git_sha": "a7bd447e3d7e466b802477b97f42614539805660"
+    },
+    {
+      "path": "problems/rsa/papers/sawtooth-polytime/index.html",
+      "bytes": 19889,
+      "sha256": "e93cd8f74cc8c9cb7debab0404e45b8db0f7ee6a8c0437c820164fb83f86947c",
+      "git_sha": "e88db2a8ebc1accc6780af5c96edad69cc889270"
+    },
+    {
+      "path": "problems/rsa/papers/sawtooth-polytime/kernel-parameters.md",
+      "bytes": 5835,
+      "sha256": "fb92e4771157b52dc6b867c80d892ab46629878036d0baa06c69727454edf569",
+      "git_sha": "20972d04a51d02da1c188e8310af623d5550463a"
+    },
+    {
+      "path": "problems/rsa/papers/sawtooth-polytime/next-steps.pdf",
+      "bytes": 222893,
+      "sha256": "517e4ca98db72cef125e7b14f837dd79526875c0b4a1fa2ccb7d4844880607bc",
+      "git_sha": "d08ceb2686f35a1be69bb4921cf424b35f43c73d"
+    },
+    {
+      "path": "problems/rsa/papers/sawtooth-polytime/next-steps.tex",
+      "bytes": 34985,
+      "sha256": "b32ca350e5db4a0b9efd306aed6d606a607c22ca340c8bbaefc4cb71e2623b6f",
+      "git_sha": "0b1fe59b72c0af175053a15fbaf79985cac0bb6d"
+    },
+    {
+      "path": "problems/rsa/papers/sawtooth-polytime/paper-build.log",
+      "bytes": 19159,
+      "sha256": "b9c5495aa47d1b76b9eae0d52dac1aa350581086a51acbef055e52e8cfac6456",
+      "git_sha": "9001ccea145bc2e4ebf30273ac952d6eabdf9fed"
+    },
+    {
+      "path": "problems/rsa/papers/sawtooth-polytime/paper.pdf",
+      "bytes": 136324,
+      "sha256": "34dda18a21a88bdb05a1ef19a1b14cb8dede666114ec26c9b76098ee09928344",
+      "git_sha": "5920509f7f595711ebe5cdedac7512518feb6cd1"
+    },
+    {
+      "path": "problems/rsa/papers/sawtooth-polytime/paper.tex",
+      "bytes": 43688,
+      "sha256": "a10051f4fffe91b9bffd5bb01aaa6d7637ce3c10a38fb87ce1416732c78992b1",
+      "git_sha": "0d3d0f435bee192de08c68bf5b36047976f74979"
+    },
+    {
+      "path": "problems/rsa/papers/sawtooth-polytime/research-review.md",
+      "bytes": 5022,
+      "sha256": "be33c93615d73d9729d879e77f4ef0aa28cf42412ef23803e50fcf05e6d4b675",
+      "git_sha": "6201baccfc82be26361d567de005d181a1bd4b00"
+    },
+    {
+      "path": "problems/rsa/papers/sawtooth-polytime/spectral-compression.md",
+      "bytes": 20723,
+      "sha256": "5564632a6e1cf637a090a6b9834fd3427e974ec4b2bb00460f7190b286396315",
+      "git_sha": "15bbd1bb33ed63320040a6c34bc3af019f72283c"
+    },
+    {
+      "path": "problems/rsa/papers/sawtooth-polytime/spectral-extension.md",
+      "bytes": 19690,
+      "sha256": "0f5b01242dc01d5c7836ef85a6c5f782a7f33994649e9440fc55065a5516acb6",
+      "git_sha": "d470ca9de22fbd4049dc83b0aea462b6927e0d27"
+    }
+  ]
+}

@@ -1,0 +1,820 @@
+% Research update. All new proofs are paper-level; no new Lean claim.
+\RequirePackage[T1]{fontenc}
+\documentclass[journal,10pt]{IEEEtran}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\usepackage{booktabs,array,tabularx,xcolor,xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\poly}{\operatorname{poly}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\arsinh}{arsinh}
+\hypersetup{pdftitle={Locating the Sawtooth: Four Routes to Efficient Evaluation},
+pdfauthor={Dom the Developer},
+pdfsubject={Boolean selectors, Fourier filters, Lambert extraction, and certified geometric localization}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\title{Locating the Sawtooth:\\Four Routes to Efficient Evaluation}
+\author{Dom the Developer%
+\thanks{Manuscript dated December 6, 2026. This research preprint uses
+IEEE-style formatting. The new results have paper-level proofs; no
+additional Lean formalization or cryptographic-size factor recovery is
+claimed. The complete derivations and bounded validation records accompany
+the source bundle.}}
+\markboth{Locating the Sawtooth --- Four Routes to Efficient Evaluation, December 6, 2026}%
+{Dom the Developer: Four Routes to Efficient Evaluation}
+\maketitle
+
+\begin{abstract}
+Exact divisor selectors leave a separate problem: evaluate the selected
+quantity with total cost polynomial in the binary input length. We advance
+four formulations of that problem. Boolean prefixes can be clipped at
+$\lfloor\sqrt N\rfloor$ and connected to the existing classical factorial
+batching bound, with preprocessing charged. A powered Fej\'er filter reduces
+the sufficient Fourier degree from $B^2$ to $O(B\log B)$ while preserving a
+constant divisor-count gap. A Chebyshev argument proves matching degree
+order in a specified uniform-suppression model. A product of the filters
+gives a bounded Boolean selector. Grouping Lambert-series poles by their
+primitive orders yields a finite Ramanujan transform with logarithmic
+precision needs, removing the generic contour-conditioning factor while
+retaining an arithmetic aggregation cost. For factor-root parabolas, every
+linear probe is classified by its sensitivity to the factor sum, and exact
+conditioning formulas identify sufficient localization promises. Bounded
+checks cover 36,668 prefixes with no mismatches; filter values use binary64,
+whereas the Ramanujan checks use exact rational arithmetic. No uniform
+polynomial-time classical evaluator or improvement over general factoring
+benchmarks is established.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Integer factorization, bit complexity, Fej\'er filters, Lambert series,
+Ramanujan sums, polynomial approximation, certified localization.
+\end{IEEEkeywords}
+
+\section{From a Selector to an Evaluator}
+\IEEEPARstart{T}{he} published sawtooth companion~\cite{selectors} constructs
+an $N$-only triangular divisor map, a smooth minimum, and an integral whose
+certified prefix values recover the least divisor. The subsequent
+polynomial-time investigation separates these identities from their
+evaluation cost. This paper takes four next steps: simplify the Boolean
+question, compress a Fourier filter, restructure Lambert extraction, and
+quantify the information required from a geometric measurement.
+
+For an integer $N\ge2$, put
+\begin{align}
+ n&=\lfloor\log_2N\rfloor+1,\notag\\
+ D_N(B)&=\sum_{k=2}^{B}[k\mid N],\qquad
+ P_N(B)=[D_N(B)>0],
+ \label{eq:targets}
+\end{align}
+where $1\le B\le N$ is integral and an empty sum is zero. The least divisor
+$d_*\ge2$ equals $N$ for a prime. For a semiprime $N=pq$ with $p\ge q$,
+$d_*=q$; division then gives $p$. Binary search needs $O(n)$ Boolean
+prefix queries, but this is an oracle-call count until the query itself
+has a costed implementation.
+
+In the triangular construction, each divisor contributes a tooth of area
+$1/2$, so the prefix area is $D_N(B)/2$. The smooth construction instead
+uses $E_N(t)=\sin^2(\pi t)+\sin^2(\pi N/t)$ and a sharply concentrated
+integral. Both connect the graph to arithmetic. This update concerns the
+cost of extracting the arithmetic information, rather than introducing
+another rotation of the same curve.
+
+Inputs, indices, and accuracy requests are encoded in binary. First-answer
+cost includes construction, setup, evaluation, and verification; index
+storage and peak workspace are separate quantities. A value as large as
+$N^3$ has only $O(n)$ bits, whereas a table of $N$ entries can have
+exponential length. Dense degree, circuit size, numerical conditioning,
+parallel depth, and sequential bit work therefore require distinct
+statements. All bounds here concern the explicitly described model.
+
+\section{Route One: the Boolean Prefix}
+\subsection{Exact Clipping}
+Define $G_N(b)=\gcd(N,b!)$, with $1!=1$.
+\begin{proposition}[Clipped Boolean prefix]
+For $1\le B<N$, let $b=\min(B,\lfloor\sqrt N\rfloor)$. Then
+\begin{equation}
+ P_N(B)=[G_N(b)>1].
+ \label{eq:clipping}
+\end{equation}
+For $B=N$, the predicate is true.
+\end{proposition}
+\begin{proof}
+A prime input has no divisor in $[2,N-1]$, and both sides of
+\eqref{eq:clipping} are false. A composite input has a least prime divisor
+at most $\lfloor\sqrt N\rfloor$: otherwise both members of a nontrivial
+factor pair would exceed $\sqrt N$. Clipping cannot remove that least
+divisor. Finally, a prime divides $b!$ exactly when it is at most $b$,
+which gives the gcd threshold. No separate primality test is needed.
+\end{proof}
+
+On semiprimes, the full endpoint gives more than a Boolean result:
+\begin{equation}
+ \gcd(N,\lfloor\sqrt N\rfloor!)=q.
+ \label{eq:separator}
+\end{equation}
+For distinct primes, $q$ is present and $p$ is absent. If $N=q^2$, then
+$q!$ contains exactly one factor $q$. For unrestricted composites the gcd
+can be $N$ itself; for example, $\gcd(30,5!)=30$. That case must not be
+mistaken for a proper divisor.
+
+\subsection{The Existing Batching Bound}
+The repository's factorial audit~\cite{factorialaudit} already contains
+the classical fourth-root batching scale. It is a consolidation here,
+not a new exponent or a new general factoring record. Put
+$m=\lceil\sqrt b\rceil$ and form, over $\Z/N\Z$,
+\begin{equation}
+ F(X)=\prod_{j=1}^{m}(X+j).
+ \label{eq:blockpoly}
+\end{equation}
+Simultaneous evaluation at $0,m,2m,\ldots$ supplies all complete factorial
+blocks; fewer than $m$ factors remain in the incomplete block. The generic
+subproduct/remainder-tree construction uses monic divisors, so it does not
+assume that the residue ring is a field. Sharper interpolation methods
+can have additional unit conditions~\cite{bgs}.
+
+Let $\mathsf M(u)$ be the cost of multiplying $u$-bit integers, with the
+usual monotonicity and superlinearity assumptions. A sufficient generic
+bound is
+\begin{align}
+ T_G(N,b)=O\bigl(&\mathsf M(mn)\log(m+1)
+       +m\mathsf M(n)\notag\\
+       &+\mathsf M(n)\log(n+1)\bigr).
+ \label{eq:batchcost}
+\end{align}
+It charges polynomial construction and simultaneous evaluation, product
+accumulation, the incomplete block, and the final gcd. Storing all tree
+levels takes $O(mn\log(m+1))$ bits in addition to arithmetic workspace.
+With quasi-linear integer multiplication, this gives
+\begin{equation}
+ T_{P}(N,B)=\widetilde O\!\left(
+ \sqrt{\min(B,\sqrt N)}\,n\right)
+ \le\widetilde O(N^{1/4}n).
+ \label{eq:quarter}
+\end{equation}
+Soft-$O$ suppresses logarithmic factors in the displayed size parameters.
+Every construction cost is paid by the first answer. On general inputs,
+nonunit blocks require refinement, including a block gcd equal to $N$;
+the classical complete-factorization theorem supplies that guarantee
+\cite{bgs}. The polynomial number of outer prefix queries does not turn
+$N^{1/4}$ into a polynomial in $n$.
+
+\section{Route Two: Smaller Fourier Filters}
+\subsection{A Constant-Gap Count}
+For an integer $M\ge1$, define
+\begin{equation}
+ \Phi_M(x)=\left|\frac1M\sum_{j=0}^{M-1}e^{2\pi ijx}\right|^2.
+ \label{eq:fejer}
+\end{equation}
+It lies in $[0,1]$, equals one at integers, and otherwise equals
+$(\sin(\pi Mx)/(M\sin(\pi x)))^2$. Its Fourier degree is $M-1$, since
+\begin{equation}
+ \Phi_M(x)=\frac1{M^2}\sum_{h=-(M-1)}^{M-1}
+ (M-|h|)e^{2\pi ihx}.
+ \label{eq:fejerexpansion}
+\end{equation}
+For a nondivisor $k$, rational separation from the integers gives
+\begin{equation}
+ \dist(N/k,\Z)\ge1/k,
+ \qquad \Phi_M(N/k)\le\frac{k^2}{4M^2}.
+ \label{eq:leakage}
+\end{equation}
+The sine inequality used here is $|\sin\pi x|\ge2\dist(x,\Z)$.
+
+The previous order $M=B^2$ can immediately be reduced: taking
+\begin{equation}
+ M=\left\lceil\sqrt{2\sum_{k=2}^{B}k^2}\right\rceil
+   =\Theta(B^{3/2})
+ \label{eq:singleorder}
+\end{equation}
+makes the total nondivisor excess at most $1/8$ by summing
+\eqref{eq:leakage}. Raising a smaller filter to a power does better.
+
+\begin{theorem}[Powered spectral count]
+For $2\le B\le N$, put
+\begin{align}
+ r_B&=\left\lceil\log_4(8(B-1))\right\rceil,\notag\\
+ G_B(x)&=\Phi_B(x)^{r_B},\notag\\
+ U_N(B)&=\sum_{k=2}^{B}G_B(N/k).
+ \label{eq:powered}
+\end{align}
+Then
+\begin{equation}
+ \boxed{0\le U_N(B)-D_N(B)\le1/8.}
+ \label{eq:poweredgap}
+\end{equation}
+The degree of $G_B$ is exactly $r_B(B-1)=O(B\log B)$.
+An approximation to $U_N(B)$ with error at most $1/8$ rounds to $D_N(B)$
+and decides $P_N(B)$ by comparison with $1/2$.
+\end{theorem}
+\begin{proof}
+A divisor contributes one. By \eqref{eq:leakage}, every nondivisor
+contributes at most $(k^2/(4B^2))^{r_B}\le4^{-r_B}$. Their sum is at most
+$(B-1)4^{-r_B}\le1/8$. The highest positive coefficient in
+\eqref{eq:fejerexpansion} is nonzero, so its $r_B$-th power has nonzero
+coefficient at frequency $r_B(B-1)$. The two error allowances sum to
+$1/4$, strictly below the nearest-integer ambiguity threshold.
+\end{proof}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/powered-filter.pdf}
+\caption{The powered filter reduces Fourier degree while retaining the
+proved decision gap. The shaded phase region is the uniform-suppression
+region used in the degree theorem. The lower curve concerns that
+representation model, not general factoring runtime. The outer sum or
+product still requires an evaluator.}
+\label{fig:filter}
+\end{figure*}
+
+\subsection{A Direct Boolean Product}
+\begin{corollary}[Bounded Boolean selector]
+Define
+\begin{equation}
+ V_N(B)=1-\prod_{k=2}^{B}(1-G_B(N/k)).
+ \label{eq:booleanproduct}
+\end{equation}
+Then $0\le V_N(B)\le1$, and
+\begin{equation}
+ \begin{cases}
+ V_N(B)=1,&P_N(B)=1,\\
+ V_N(B)\le1/8,&P_N(B)=0.
+ \end{cases}
+ \label{eq:booleangap}
+\end{equation}
+Absolute error $1/8$ and threshold $1/2$ suffice for a decision.
+\end{corollary}
+\begin{proof}
+A divisor makes one product factor zero. Without a divisor, use
+$1-\prod_j(1-u_j)\le\sum_j u_j$ for $u_j\in[0,1]$ and the preceding
+nondivisor bound. The inequality follows inductively from
+$1-(1-u)(1-v)=u+v-uv\le u+v$.
+\end{proof}
+
+This product asks only for the Boolean output. Each term is inexpensive:
+exactly reduce $N$ modulo $k$, and reduce the numerator phase modulo $k$
+as well. A nonzero denominator satisfies $|\sin(\pi N/k)|\ge2/k$.
+For $u,v\in[0,1]$, $|u^r-v^r|\le r|u-v|$, so $O(n)$ working bits
+suffice to allocate a constant total error across all terms. A telescoping
+product bound gives the same conclusion for \eqref{eq:booleanproduct},
+with approximations clipped to $[0,1]$ if needed. Direct evaluation still
+costs $B\poly(n)$. A product tree has logarithmic parallel depth but
+$B-1$ leaves; sequential work must charge them.
+
+\subsection{Optimal Degree in a Uniform-Suppression Model}
+\begin{lemma}[Chebyshev extremality]
+If a real polynomial $p$ has degree at most $D$, with $|p(u)|\le1$ on
+$[-1,1]$, then for $a>1$,
+\begin{equation}
+ |p(a)|\le T_D(a)=\cosh(D\arcosh a).
+ \label{eq:cheby}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The case $D=0$ is immediate. Otherwise, if after changing sign
+$p(a)>T_D(a)$, put $c=p(a)/T_D(a)>1$. At the $D+1$ extrema
+$x_j=\cos(j\pi/D)$, $p-cT_D$ has alternating signs opposite to
+$T_D(x_j)=(-1)^j$. It has $D$ roots in $(-1,1)$ and the additional
+root $a$, a contradiction. The explicit Chebyshev identity is
+standard~\cite{dlmfcheby}.
+\end{proof}
+
+\begin{theorem}[Uniform filter degree]
+Let $B\ge4$ and $0<\epsilon<1$. If a possibly complex trigonometric
+polynomial $Q$ of degree at most $D$ satisfies $Q(0)=1$ and
+\begin{equation}
+ |Q(x)|\le\epsilon\quad\text{when }\dist(x,\Z)\ge1/B,
+ \label{eq:suppression}
+\end{equation}
+then
+\begin{align}
+ D&\ge\frac{\arcosh(1/\epsilon)}
+                 {2\arsinh(\tan(\pi/B))}\notag\\
+  &\ge\frac B8\arcosh(1/\epsilon).
+ \label{eq:degreelower}
+\end{align}
+\end{theorem}
+\begin{proof}
+Replace $Q$ by $(\operatorname{Re}Q(x)+\operatorname{Re}Q(-x))/2$.
+This preserves its degree bound, value one, and suppression. The result
+is $p(\cos2\pi x)$ for a real polynomial $p$ of degree at most $D$.
+With $c=\cos(2\pi/B)$, we have $p(1)=1$ and $|p(u)|\le\epsilon$
+on $[-1,c]$. Mapping that interval to $[-1,1]$ sends $1$ to
+\begin{equation}
+ a=\frac{3-c}{1+c}=1+2\tan^2(\pi/B).
+\end{equation}
+Apply \eqref{eq:cheby} to the scaled polynomial. Since
+$\arcosh a=2\arsinh(\tan(\pi/B))$, the first inequality follows.
+For $B\ge4$, the tangent chord bound gives $\tan(\pi/B)\le4/B$;
+$\arsinh u\le u$ then gives the second.
+\end{proof}
+
+For $\epsilon=1/(8(B-1))$, this is $\Omega(B\log B)$. The powered
+filter has the matching $O(B\log B)$ degree and obeys
+\eqref{eq:suppression}, since $\Phi_B\le1/4$ on that phase region.
+The conclusion is restricted to uniform suppression on the entire
+specified real phase set. It does not cover an $N$-dependent construction
+required to work only at finitely many rational phases. It is not a
+circuit-size or factoring lower bound: the high-degree filter already
+has the short expression \eqref{eq:powered}.
+
+\subsection{What a Basic Reciprocal-Phase Approximation Certifies}
+For integers $A$ and $K,H\ge1$, let
+\begin{align}
+ T_A(K,H)&=\sum_{j=0}^{H-1}e^{2\pi iA/(K+j)},\notag\\
+ \widetilde T_A(K,H)&=e^{2\pi iA/K}
+       \sum_{j=0}^{H-1}e^{-2\pi iAj/K^2}.
+\end{align}
+The latter is a geometric sum. The exact reciprocal remainder
+\begin{equation}
+ \frac1{K+j}=\frac1K-\frac j{K^2}+
+             \frac{j^2}{K^2(K+j)}
+\end{equation}
+and $|e^{iu}-e^{iv}|\le|u-v|$ prove
+\begin{equation}
+ |T_A-\widetilde T_A|\le
+ \frac{2\pi|A|}{K^3}\frac{(H-1)H(2H-1)}6.
+ \label{eq:phaseerror}
+\end{equation}
+Partitioning the $K$ integer points in $[K,2K)$ into blocks of length
+at most $H\le K$ gives total error at most
+$4\pi|A|H^2/(3K^2)$. For $A\ne0$, the sufficient rule
+\begin{equation}
+ H\le K\sqrt{\frac{3\epsilon}{4\pi|A|}}
+ \label{eq:phaserule}
+\end{equation}
+therefore certifies error $\epsilon$. If $K\le\sqrt N$, $|A|\ge N$,
+and $\epsilon\le1$, its right side is below one, so this rule falls back
+to exact individual terms. This is failure of a conservative sufficient
+certificate, not proof of a large actual error. Cancellation, arithmetic
+grouping, or higher-order phase methods remain outside this conclusion.
+
+\section{Route Three: Structured Lambert Extraction}
+The finite Lambert series satisfies
+\begin{equation}
+ \mathcal L_B(z)=\sum_{k=2}^B\frac{z^k}{1-z^k}
+ =\sum_{m\ge1}D_m(B)z^m,\qquad |z|<1.
+ \label{eq:lambert}
+\end{equation}
+This follows by expanding each geometric series~\cite{dlmflambert}.
+On $|z|\le1/2$, truncating the outer sum after $K$ leaves error at most
+$2^{1-K}$, so interior values can be evaluated with polynomial work in
+the requested accuracy. Generic Cauchy extraction at radius $r$ instead
+amplifies uniform boundary error by $r^{-N}$; this follows directly from
+the coefficient integral and is attained by the perturbation
+$\epsilon(z/r)^N$. The exact structure permits a different extraction.
+
+Let $H_j=\sum_{i=1}^j1/i$ and define the integer Ramanujan sums
+\begin{align}
+ c_d(N)&=\sum_{\substack{1\le a\le d\\(a,d)=1}}
+             e^{2\pi iaN/d}\notag\\
+       &=\sum_{e\mid(d,N)}e\mu(d/e).
+ \label{eq:ramanujan}
+\end{align}
+The second identity is standard~\cite{dlmframanujan}.
+
+\begin{theorem}[Stable finite extraction]
+For integers $N\ge1$ and $B\ge2$,
+\begin{equation}
+ \boxed{D_N(B)=H_B-1+
+ \sum_{d=2}^B\frac{H_{\lfloor B/d\rfloor}}d\,c_d(N).}
+ \label{eq:stableextract}
+\end{equation}
+The total absolute value of its exact contributions is at most $B-1$.
+\end{theorem}
+\begin{proof}
+The roots-of-unity projector gives
+\begin{equation}
+ \frac1{1-z^k}=\frac1k\sum_{\zeta^k=1}\frac1{1-z/\zeta}.
+\end{equation}
+Write $z^k/(1-z^k)=-1+1/(1-z^k)$ and group the roots by primitive
+order $d$. Order one has weight $H_B-1$; order $d\ge2$ has weight
+$H_{\lfloor B/d\rfloor}/d$. At positive coefficient index $N$, the
+primitive-root sum is $c_d(-N)=c_d(N)$, by conjugation and the integer
+formula \eqref{eq:ramanujan}. This proves \eqref{eq:stableextract}.
+For the bound, $|c_d(N)|\le\varphi(d)$, while
+\begin{align}
+ H_B-1+\sum_{d=2}^B\frac{H_{\lfloor B/d\rfloor}}d\varphi(d)
+ &=\sum_{k=2}^B\frac1k\sum_{d\mid k}\varphi(d)\notag\\
+ &=B-1.
+ \label{eq:absoluteweights}
+\end{align}
+The last identity partitions the $k$-th roots by their primitive orders.
+\end{proof}
+
+Thus the structured formula has no $r^{-N}$ amplification. An error
+$\delta$ in every harmonic number contributes at most $B\delta$ to the
+answer, since $|c_d(N)|/d\le1$. Choose $\delta=1/(64B)$ and allocate
+similar budgets to multiplication and summation. Sequential harmonic
+accumulation with $O(\log B)$ guard bits uses only $O(\log B)$ fractional
+bits overall. Rounding a final approximation with error below $1/8$
+recovers the exact integer count.
+
+The arithmetic groups still number $B$. A basic realization constructs
+smallest-prime-factor, M\"obius, and totient tables up to $B$. For
+$g=(d,N)$, it uses
+\begin{equation}
+ c_d(N)=\mu(d/g)\frac{\varphi(d)}{\varphi(d/g)},
+ \label{eq:ramarith}
+\end{equation}
+which follows from \eqref{eq:ramanujan} by prime powers and
+multiplicativity. All exact integers have $O(n)$ bits. Charging sieve
+work, ordinary Euclidean gcds, harmonic computation, and accumulation
+gives the conservative direct bound
+\begin{equation}
+ T_{\rm Ram}=O(Bn^3),\qquad S_{\rm tables}=O(Bn).
+ \label{eq:ramcost}
+\end{equation}
+No factorization of $N$ is supplied. Expanding all primitive roots would
+have $\Theta(B^2)$ entries and is unnecessary. The exact transform removes
+the precision obstacle of generic contour extraction while leaving a
+linear number of arithmetic groups. The bound is weaker than the prior
+quotient-block count method; it is not a new general factoring bound.
+
+\section{Route Four: Certified Geometric Localization}
+For a selected nontrivial pair $N=pq$, $p\ge q\ge2$, let
+\begin{equation}
+ S=p+q,\quad D=p-q,\quad Q_S(t)=t^2-St+N.
+ \label{eq:parabola}
+\end{equation}
+The pair need not consist of primes unless stated. Its roots are $p,q$,
+and $S^2-D^2=4N$. Once an integer sum is available, a nonnegative-square
+test for $S^2-4N$ and a parity test reconstruct candidates. Verification
+also requires $D\ge0$, $p\ge q\ge2$, and $pq=N$, so a trivial pair is
+rejected. The issue is constructing the sum or a short certified interval
+containing it.
+
+\subsection{All Linear Probes Have an Exact Classification}
+\begin{theorem}[Linear measurements]
+Let $\mathcal L$ be a linear functional on
+$\operatorname{span}_{\R}\{1,t,t^2\}$ and put
+$\ell_j=\mathcal L(t^j)$. Then
+\begin{equation}
+ \mathcal L(Q_S)=\ell_2+N\ell_0-S\ell_1.
+ \label{eq:linearprobe}
+\end{equation}
+If $\ell_1=0$, the measurement is independent of the selected sum. If
+$\ell_1\ne0$, then
+\begin{equation}
+ S=\frac{\ell_2+N\ell_0-\mathcal L(Q_S)}{\ell_1}.
+ \label{eq:linearrecover}
+\end{equation}
+With exact coefficients, measurement error $\epsilon$ induces sum error
+at most $\epsilon/|\ell_1|$, before arithmetic rounding.
+\end{theorem}
+\begin{proof}
+Apply linearity to \eqref{eq:parabola}. Subtract the exact and
+approximated measurement equations and divide by $\ell_1$ when nonzero.
+\end{proof}
+
+The coefficients may depend on $N$, but their computation must be charged.
+Point values have $Q_S(t_0)=t_0^2+N-t_0S$; first derivatives have
+$Q'_S(t_0)=2t_0-S$; second derivatives are always $2$. For fixed endpoints,
+\begin{align}
+ \int_a^b Q_S(t)\,dt
+ &=\frac{b^3-a^3}{3}+N(b-a)
+       -S\frac{b^2-a^2}{2}.
+ \label{eq:parabolaintegral}
+\end{align}
+An unweighted symmetric signed integral over $[-a,a]$ loses the
+factor-sum term; an even weight has the same property. The general weighted
+criterion is a zero first moment. An asymmetric integral can preserve the
+information but still requires an evaluator for the unknown coefficient.
+Scaling a probe scales its signal and permitted absolute error together.
+This classification does not cover nonlinear measurements, unsigned
+areas, or unknown factor-dependent endpoints.
+
+The vertex is $(S/2,-D^2/4)$, and the area bounded by the roots and the
+axis is
+\begin{equation}
+ A=\int_q^p(p-t)(t-q)\,dt=D^3/6.
+ \label{eq:rootarea}
+\end{equation}
+Consequently vertex-abscissa error $1/8$, vertex-ordinate error $1/16$,
+or area error $1/24$ is sufficient for exact integer rounding of $S$,
+$D^2$, or $D^3$, respectively. Subsequent integer roots and product
+checks verify the result. These accuracies specify a target; they do not
+construct its evaluator.
+
+For the triangle whose legs are the factors, let
+$H=\sqrt{p^2+q^2}$. Then
+\begin{equation}
+ S=\sqrt{H^2+2N},\qquad
+ \frac{dS}{dH}=\frac{H}{\sqrt{H^2+2N}}\le1.
+ \label{eq:hypotenuse}
+\end{equation}
+A nonnegative hypotenuse interval transfers to a sum interval of no
+greater width. This is specifically the factor-leg triangle; a triangle
+from the original sawtooth's prime-row or rank coordinates needs its own
+coordinate formula. Normalizing $H$ by $\sqrt N$ changes the derivative
+bound to $\sqrt N$, so constant sum accuracy then needs order
+$N^{-1/2}$ normalized accuracy, still only $O(n)$ fractional bits.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/parabola-localization.pdf}
+\caption{Choosing the coefficient $S$ chooses the factor-root parabola.
+The right panel displays the proved gap-to-sum upper bound. Supplied
+factor pairs illustrate conditioning; the plots do not infer these pairs.
+All five highlighted examples from the previous integral records pass
+the first classical Fermat square test. Wider-gap controls are included.}
+\label{fig:parabola}
+\end{figure*}
+
+\subsection{Ratio and Logarithmic Conditioning}
+Let $r=q/p\in(0,1]$ and $f(r)=\sqrt r+1/\sqrt r$. A certified interval
+$0<a\le r\le b\le1$ gives
+\begin{align}
+ q&\in[\sqrt{Na},\sqrt{Nb}],\notag\\
+ W_q&=\frac{\sqrt N(b-a)}{\sqrt a+\sqrt b},\notag\\
+ S&\in[\sqrt N f(b),\sqrt N f(a)],\notag\\
+ W_S&=\sqrt N(f(a)-f(b)).
+ \label{eq:ratiointervals}
+\end{align}
+The monotonicity follows from
+$f'(r)=(r-1)/(2r^{3/2})$. In particular,
+\begin{equation}
+ W_S\le\sqrt N\frac{1-a}{2a^{3/2}}(b-a).
+ \label{eq:ratiowidth}
+\end{equation}
+Near balance, the exact identity
+\begin{equation}
+ f(r)-2=\frac{(1-\sqrt r)^2}{\sqrt r}
+\end{equation}
+has a second-order benefit. A promise $r\ge1-\delta$, $0\le\delta<1$,
+implies
+\begin{equation}
+ 0\le S-2\sqrt N
+ \le\frac{\sqrt N\,\delta^2}{4(1-\delta)^{3/2}}.
+ \label{eq:nearbalance}
+\end{equation}
+For $\delta\le1/2$, a certified scale
+$\delta=O(N^{-1/4}\sqrt{W(n)})$ gives sum width $O(W(n))$.
+A fixed-factor-ratio range or equal factor bit lengths do not imply this
+shrinking uncertainty. An empirical percentage improvement in ratio error
+likewise does not supply a worst-case certified interval.
+
+In logarithmic coordinates $u=\tfrac12\log(p/q)\ge0$,
+\begin{equation}
+ S=2\sqrt N\cosh u,\qquad D=2\sqrt N\sinh u.
+\end{equation}
+An interval $[u_0-\epsilon,u_0+\epsilon]$, $u_0\ge\epsilon\ge0$, has
+sum width $4\sqrt N\sinh u_0\sinh\epsilon$. The one-sided interval
+$[0,\epsilon]$ has width $2\sqrt N(\cosh\epsilon-1)$, again quadratic
+near balance. A short coordinate domain therefore does not by itself
+provide sufficiently narrow output uncertainty.
+
+\subsection{A Constructive Promise and an Exact HILO Threshold}
+\begin{theorem}[Gap-to-sum localization]
+If a certified bound $0\le D\le G$ is available for a nontrivial pair,
+then its integer sum lies in
+\begin{equation}
+ \left[\left\lceil\sqrt{4N}\right\rceil,
+       \left\lfloor\sqrt{4N+G^2}\right\rfloor\right].
+ \label{eq:sumwindow}
+\end{equation}
+The real interval before rounding has width
+\begin{equation}
+ W_G=\frac{G^2}{\sqrt{4N+G^2}+2\sqrt N}
+       \le\frac{G^2}{4\sqrt N}.
+ \label{eq:gapwidth}
+\end{equation}
+Hence it contains at most $G^2/(4\sqrt N)+1$ integer candidates.
+\end{theorem}
+\begin{proof}
+Use $S^2=4N+D^2$, monotonicity of square root, and rationalize the
+upper endpoint minus $2\sqrt N$. Integer endpoint rounding does not
+increase width.
+\end{proof}
+
+A polynomial width $W(n)$ allows exact discriminant and parity checks
+in $O((W(n)+2)n^3)$ conservative schoolbook bit work, plus endpoint
+construction and certification. Candidate sums may first be clipped at
+$\lfloor N/2+2\rfloor$, the largest possible nontrivial sum, so each
+candidate has $O(n)$ bits. A polynomial-bit description of $G$, or
+certified endpoints obtained in polynomial time, is part of that promise.
+The condition $G=O(N^{1/4}\sqrt{W(n)})$ is sufficient. It is not known here
+to hold with an efficiently certified small $G$ for every semiprime.
+
+For odd factors, Fermat's variable is $a=S/2$. Starting at
+$\lceil\sqrt N\rceil$, the specified pair is reached within
+\begin{equation}
+ R\le1+\frac{D^2}{2(S+2\sqrt N)}
+   \le1+\frac{D^2}{8\sqrt N}
+ \label{eq:fermatcount}
+\end{equation}
+candidates; an earlier pair only reduces the count. Even $N$ is already
+divisible by two. This is a promised-family guarantee, not an all-input
+polynomial-time result.
+
+For a semiprime and $2\le B\le\sqrt N$, monotonicity of $x+N/x$ gives
+the exact sum-coordinate decision
+\begin{equation}
+ q\le B\iff S\ge B+N/B
+       \iff S\ge\lceil B+N/B\rceil.
+ \label{eq:sumhilo}
+\end{equation}
+For a certified real sum interval $[L,U]$, first take the integer
+endpoints $L_{\Z}=\lceil L\rceil$ and $U_{\Z}=\lfloor U\rfloor$.
+Writing $T=\lceil B+N/B\rceil$, $L_{\Z}\ge T$ certifies yes and
+$U_{\Z}<T$ certifies no. Only an integer interval with
+$L_{\Z}<T\le U_{\Z}$ remains unresolved by this comparison. A real
+interval can straddle $T$ yet contain only one integer. Equation
+\eqref{eq:sumhilo} transfers information from a sum estimator; it does
+not construct that estimator.
+
+\section{Bounded Validation and the Example Audit}
+The reproducible record \texttt{bounded-checks.json} covers every
+$2\le N\le4096$ at endpoints from
+\begin{equation}
+ \{2,3,5,8,13,21,34,55,64\},\qquad B\le N.
+\end{equation}
+This yields 36,668 prefixes, including 28,035 true and 8,633 false
+predicates, and 794,228 filter terms. There were zero mismatches in count
+rounding, Boolean decisions, or exact Ramanujan extraction.
+
+The filters used binary64 after exact integer remainder reduction. Their
+values are numerical illustrations, not interval certificates. The
+Ramanujan values used exact \texttt{Fraction} arithmetic and small
+arithmetic-function tables. The largest observed nondivisor leakage was
+approximately $0.0123456790123457$, at $N=B=3$, below the proved $1/8$
+allowance. The recorded joint validation took approximately $2.620$
+seconds in Python 3.12.16, including about $0.003084$ seconds of setup.
+This is validation time, not factorization time or an asymptotic estimate.
+
+A separate exact implementation checked 16,128 pairs
+$1\le N\le256$, $2\le B\le64$, including $B>N$ as permitted by the
+Lambert identity. It also found zero failures: 3,004 zero counts and
+13,124 positive counts. These two check sets overlap; their sizes are
+reported separately rather than added as independent evidence.
+
+\begin{table}[t]
+\caption{Structural audit of supplied small pairs}
+\label{tab:pairs}
+\centering
+\small
+\begin{tabular}{rrrr}
+\toprule
+$N$ & $(q,p)$ & $\lceil\sqrt N\rceil$ & Fermat increments\\
+\midrule
+91   & $(7,13)$   & 10 & 0\\
+323  & $(17,19)$  & 18 & 0\\
+1147 & $(31,37)$  & 34 & 0\\
+3599 & $(59,61)$  & 60 & 0\\
+4087 & $(61,67)$  & 64 & 0\\
+3973 & $(29,137)$ & 64 & 19\\
+3991 & $(13,307)$ & 64 & 96\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All five highlighted inputs from the prior certified-integral records
+have a square already at $\lceil\sqrt N\rceil^2-N$; they are first-candidate
+Fermat cases (Table~\ref{tab:pairs}). This does not invalidate those
+integral measurements. It does show that they do not alone cover a broad
+range of factor gaps. Two wider-gap supplied pairs are included as
+structural controls. The plots display the supplied pairs and do not
+claim their recovery from geometric measurements. No cryptographic-size
+execution or new Lean verification was performed.
+
+\section{Costs, Comparisons, and Paths Forward}
+\subsection{What Has Improved}
+The completed improvements are specific: a smaller filter with a matching
+degree order in its stated model; a Boolean product with a constant gap;
+a well-conditioned structured Lambert extraction; and exact localization
+and measurement-conditioning theorems. The Boolean factorial connection
+imports the already known batching bound. None supplies a new uniformly
+polynomial classical evaluator.
+
+\begin{table}[t]
+\caption{Cost statements and their scope}
+\label{tab:costs}
+\centering
+\small
+\begin{tabularx}{\columnwidth}{@{}p{0.39\columnwidth}X@{}}
+\toprule
+Procedure & Stated cost or requirement\\
+\midrule
+Powered sum/product & $B\poly(n)$ direct work; constant final error suffices\\
+Ramanujan transform & $O(Bn^3)$ direct work; $O(Bn)$ table bits\\
+Clipped factorial gcd & $\widetilde O(N^{1/4}n)$ known classical bound\\
+Geometric promise & $O((W(n)+2)n^3)$ after a certified sum window\\
+Prior exact quotient blocks & $O(\sqrt N\,n^3)$ repeated extraction\\
+Prior smooth construction & $O(Nn^{11/2})$ with reused interval work\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For perspective, Harvey--Hittmeir give the rigorous deterministic bound
+\begin{equation}
+ O\!\left(\frac{N^{1/5}\log^{16/5}N}
+                  {(\log\log N)^{3/5}}\right)
+ \label{eq:hhbound}
+\end{equation}
+for complete factorization~\cite{hh}. The standard heuristic GNFS scale is
+$L_N[1/3,1.9230\ldots]$, with the multiple-number-field variant improving
+the constant to $1.9019\ldots$, where
+\begin{equation}
+ L_N[1/3,c]=\exp\!\left((c+o(1))
+                    (\log N)^{1/3}(\log\log N)^{2/3}\right).
+\end{equation}
+The recent factory/batch analysis~\cite{factories} distinguishes shared
+precomputation from later per-input cost. That distinction must be retained
+in first-answer comparisons. The bounds in Table~\ref{tab:costs} do not
+improve these general factoring benchmarks. A bound polynomial in $N^{1/4}$
+is exponential in $n$; no measured RSA-2048 time follows from it.
+
+\subsection{The Cost Ledger}
+For factorial batching, $T_{\rm build}$ and $T_{\rm setup}$ are charged in
+tree construction, and $T_{\rm online}$ includes simultaneous evaluation,
+accumulation, and gcds. Returned factors have polynomial verification
+cost. No prebuilt $N$-dependent index is assumed; stored trees are workspace.
+For the direct Ramanujan route, table construction is part of the first
+answer, and reusing it changes only the amortized accounting. Peak memory
+was not empirically measured in the bounded checks.
+
+For a geometric promise, the cost of constructing and certifying the
+interval is $T_{\rm build}$; it remains unspecified in the general case.
+The polynomial decoding cost cannot be substituted for that missing cost.
+The same rule applies to an asserted global Fourier or product evaluator.
+
+\subsection{Paths Forward}
+A uniform cost-$T(n)$ algorithm for $P_N(B)$ gives a least divisor with
+$O(n)$ queries and complete factorization with at most $O(n^2)$ queries
+and polynomial arithmetic overhead. Thus
+\begin{equation}
+ T_{\rm factor}(n)=O(n^2T(n)+\poly(n)).
+ \label{eq:conditional}
+\end{equation}
+Four concrete obligations remain:
+\begin{enumerate}
+\item Evaluate the Boolean product \eqref{eq:booleanproduct} or another
+prefix predicate without materializing a number of leaves growing as a
+positive power of $N$.
+\item Compress the reciprocal-phase aggregation in \eqref{eq:powered},
+including setup and a certified constant error. Uniform filter degree
+optimality does not preclude a short evaluation circuit.
+\item Aggregate \eqref{eq:stableextract} without enumerating its $B$
+arithmetic groups. Its precision is now controlled; its sequential work
+remains to be reduced.
+\item Construct a polynomial-width certified sum interval from $N$ for
+every intended input, or cover the complement of the close-factor promise
+with another proved efficient method.
+\end{enumerate}
+These are evaluation and certification questions with explicit targets.
+The present work establishes the displayed identities, bounds, and
+bounded checks, while leaving the universal polynomial-time claim open.
+
+\begin{thebibliography}{10}
+\bibitem{selectors}
+Dom the Developer, ``Universal Selectors from $N$,'' expanded published
+edition, Dec.~6, 2026. [Online]. Available:
+\url{https://domthedeveloper.com/math/problems/rsa/papers/universal-selectors/}
+
+\bibitem{factorialaudit}
+Dom the Developer, ``Exact Recovery, Explicit Costs: A Complexity Audit
+of Factorial and Binomial Selectors,'' Dec.~6, 2026. [Online]. Available:
+\url{https://domthedeveloper.com/math/problems/rsa/papers/factorial-audit/}
+
+\bibitem{bgs}
+A.~Bostan, P.~Gaudry, and E.~Schost, ``Linear recurrences with polynomial
+coefficients and application to integer factorization and Cartier--Manin
+operator,'' \emph{SIAM J. Comput.}, vol.~36, no.~6, pp.~1777--1806, 2007.
+doi: 10.1137/S0097539704443793. [Online]. Available:
+\url{https://specfun.inria.fr/bostan/publications/BoGaSc07.pdf}
+
+\bibitem{dlmfcheby}
+NIST, \emph{Digital Library of Mathematical Functions}, Sec.~18.5(i),
+Eq.~18.5.1, ``Chebyshev.'' [Online]. Available:
+\url{https://dlmf.nist.gov/18.5}
+
+\bibitem{dlmflambert}
+NIST, \emph{Digital Library of Mathematical Functions}, Sec.~27.7,
+Eq.~27.7.2, ``Lambert series as generating functions.'' [Online]. Available:
+\url{https://dlmf.nist.gov/27.7}
+
+\bibitem{dlmframanujan}
+NIST, \emph{Digital Library of Mathematical Functions}, Sec.~27.10,
+Eqs.~27.10.4--27.10.5, ``Periodic number-theoretic functions.''
+[Online]. Available: \url{https://dlmf.nist.gov/27.10}
+
+\bibitem{hh}
+D.~Harvey and M.~Hittmeir, ``A log-log speedup for exponent one-fifth
+deterministic integer factorisation,'' arXiv:2105.11105, 2021.
+[Online]. Available: \url{https://arxiv.org/abs/2105.11105}
+
+\bibitem{factories}
+K.~Dvijotham \emph{et al.}, ``Fan Factories: Multiple Number Fields in
+Factorization Factories and Batch NFS,'' working paper, Google DeepMind,
+Nov.~5, 2026. [Online]. Available:
+\url{https://storage.googleapis.com/deepmind-media/papers/Fan_Factories_Multiple_Number_Fields_in_Factorization_Factories_and_Batch_NFS.pdf}
+\end{thebibliography}
+\end{document}
