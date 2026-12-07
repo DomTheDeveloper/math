@@ -117,6 +117,10 @@ by Dom the Developer
 
 ## RSA and integer factorization
 
+- [Selecting the Sawtooth: An Almost-Integer Hypotenuse](problems/rsa/papers/sawtooth-hypotenuse/) · [PDF](problems/rsa/papers/sawtooth-hypotenuse/paper.pdf) · [LaTeX](problems/rsa/papers/sawtooth-hypotenuse/paper.tex) · [Proofs and figure sources](problems/rsa/papers/sawtooth-hypotenuse/README.md) — The selected triangle's hypotenuse lies at most sqrt(26)-5 above N-2p. A quarter-unit approximation recovers the factors; the fast N-only evaluator remains an open requirement.
+
+- [Curves, Calculus, and the Missing Coordinate](problems/rsa/papers/sawtooth-calculus/) · [PDF](problems/rsa/papers/sawtooth-calculus/paper.pdf) · [LaTeX](problems/rsa/papers/sawtooth-calculus/paper.tex) · [Source](problems/rsa/papers/sawtooth-calculus/source.zip) — A five-page Selecting the Sawtooth companion with ten graphic panels, exact coordinate and area formulas, global-minimum and integral-threshold proofs, and explicit sampling-cost limits.
+
 - [Exact Recovery, Explicit Costs](problems/rsa/papers/factorial-audit/) · [PDF](problems/rsa/papers/factorial-audit/paper.pdf) · [LaTeX](problems/rsa/papers/factorial-audit/paper.tex) · [Verification](problems/rsa/papers/factorial-audit/artifacts/verification.json) — A complexity audit distinguishing the known fourth-root factorial evaluator, unresolved binomial-gcd evaluation, and restricted polynomial windows. Includes current classical comparisons and 157,411 fresh exact checks; no new general factoring speedup.
 
 - [Locating the Sawtooth: Universal Selectors from N](problems/rsa/papers/universal-selectors/) · [IEEE PDF](problems/rsa/papers/universal-selectors/paper.pdf) · [TeX](problems/rsa/papers/universal-selectors/paper.tex) · [Full report and proofs](problems/rsa/papers/universal-selectors/REPORT.md) — Exact all-integer selectors, energy and derivative curves, shaded integrals, and certified small-input experiments through 4087; matching prescribed-mesh sample bounds and explicit exponential bit-cost accounting. New analytic results are paper-level, with efficient general classical evaluation still open.

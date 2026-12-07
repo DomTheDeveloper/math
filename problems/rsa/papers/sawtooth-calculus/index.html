@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Dom the Developer">
+  <meta name="description" content="A five-page Selecting the Sawtooth companion on four-guide geometry, parabolas, derivatives, areas, N-only selectors, and evaluation cost.">
+  <meta name="theme-color" content="#17314e">
+  <link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/papers/sawtooth-calculus/">
+  <title>Curves, Calculus, and the Missing Coordinate — Dom the Developer</title>
+  <style>
+    :root { color-scheme: light; --ink:#17314e; --body:#243648; --muted:#5b6f82; --line:#dce5ed; --blue:#1967a2; --paper:#fff; --wash:#f4f7fa; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--paper); color:var(--body); font:17px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    a { color:var(--blue); text-underline-offset:.18em; }
+    a:hover { color:var(--ink); }
+    a:focus-visible { outline:3px solid #d4770b; outline-offset:4px; }
+    .skip { position:absolute; top:-5rem; left:1rem; padding:.5rem 1rem; background:#fff; z-index:10; }
+    .skip:focus { top:.5rem; }
+    main, nav, footer { width:min(100% - 2.5rem,1080px); margin-inline:auto; }
+    nav { display:flex; flex-wrap:wrap; gap:.5rem 1.25rem; padding:1.25rem 0; border-bottom:1px solid var(--line); font-size:.9rem; }
+    header { max-width:930px; padding:3rem 0 1.5rem; }
+    .series { margin:0 0 .9rem; color:var(--muted); font-size:.82rem; font-weight:650; letter-spacing:.12em; text-transform:uppercase; }
+    h1,h2,h3 { color:var(--ink); line-height:1.2; }
+    h1 { margin:.2rem 0 1.2rem; font:500 clamp(2.15rem,5vw,3.4rem)/1.12 Georgia,"Times New Roman",serif; letter-spacing:-.025em; }
+    h2 { margin:2.7rem 0 1rem; font:500 1.9rem/1.25 Georgia,"Times New Roman",serif; }
+    h3 { margin:0 0 .45rem; font-size:1.08rem; }
+    p { margin:.65rem 0 1rem; }
+    .byline,.meta { color:var(--muted); }
+    .byline { margin:.4rem 0; }
+    .meta { font-size:.9rem; }
+    .abstract { max-width:850px; font-size:1.12rem; }
+    .downloads { display:flex; flex-wrap:wrap; gap:.7rem; margin:1.6rem 0 1rem; }
+    .downloads a { display:inline-block; padding:.62rem .95rem; border:1px solid #aebfce; border-radius:6px; font-size:.95rem; font-weight:600; text-decoration:none; }
+    .downloads .primary { color:white; background:var(--ink); border-color:var(--ink); }
+    .downloads a:hover { background:var(--wash); color:var(--ink); }
+    .scope { margin:1.2rem 0 2rem; padding:1.2rem 1.4rem; background:var(--wash); border-left:3px solid #7c9bb7; border-radius:0 5px 5px 0; }
+    .scope p:last-child { margin-bottom:0; }
+    .page-guide { margin:0; padding-left:1.4rem; max-width:900px; }
+    .page-guide li { padding-left:.35rem; margin:.45rem 0; }
+    figure { margin:1.8rem 0 2.6rem; padding:1.15rem 1.1rem; border:1px solid var(--line); border-radius:8px; background:white; }
+    figure img { display:block; width:100%; height:auto; }
+    figcaption { margin:.7rem .25rem .15rem; font-size:.94rem; }
+    .figure-links { margin:.45rem .25rem 0; font-size:.85rem; }
+    .reading { max-width:900px; }
+    footer { margin-top:3rem; padding:1.3rem 0 2rem; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
+    @media(max-width:600px) { body { font-size:16px; } header { padding-top:2rem; } figure { padding:.5rem; } .downloads a { flex:1 1 44%; text-align:center; } .scope { padding:1rem; } }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+    @media print { nav,.downloads,.figure-links,.skip { display:none; } main,footer { width:100%; } header { padding-top:0; } figure { break-inside:avoid; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Breadcrumb">
+    <a href="../../../../">Mathematics work</a>
+    <a href="../../">RSA and integer factorization</a>
+    <a href="../sawtooth-hypotenuse/">The hypotenuse companion</a>
+  </nav>
+  <main id="main">
+    <header>
+      <p class="series">Selecting the Sawtooth</p>
+      <h1>Curves, Calculus, and the Missing Coordinate</h1>
+      <p class="byline">By <strong>Dom the Developer</strong></p>
+      <p class="meta"><time datetime="2026-12-06">December 6, 2026</time> · Five pages · Five vector figures · Ten graphic panels</p>
+      <p class="abstract">Four features of a prime-row sawtooth specify exact targets for recovering semiprime factors. This companion derives their coordinates, examines parabolas, derivatives and shaded areas, and constructs an energy using the product alone. It separates recovery guarantees from the cost of obtaining the required measurements.</p>
+      <div class="downloads" aria-label="Publication downloads">
+        <a class="primary" href="paper.pdf">Read the five-page PDF</a>
+        <a href="paper.tex">LaTeX manuscript</a>
+        <a href="source.zip">Complete source bundle</a>
+        <a href="README.md">Reproduction notes</a>
+      </div>
+    </header>
+    <section class="scope" aria-labelledby="scope-title">
+      <h3 id="scope-title">Results and computational scope</h3>
+      <p>The paper includes coordinate recovery, a linear-measurement lemma, recovery from a constant-accuracy global minimum, and a finite prefix-integral threshold. Its sample-count bound applies to the particular prescribed mesh. Efficient classical evaluation of the required global quantities remains the open step.</p>
+      <p>The numerical illustrations use the fixed example <strong>N = 91 = 13 × 7</strong>. Weighted means use ordinary floating-point quadrature; their plotted values are not certified integral evaluations. These results have paper-level proofs; no new Lean verification is claimed here.</p>
+    </section>
+    <section aria-labelledby="pages-title">
+      <h2 id="pages-title">The five pages</h2>
+      <ol class="page-guide">
+        <li><strong>Four guides and one informative coordinate.</strong> Original and rotated coordinates, their coincidence cases, and selected-coordinate recovery.</li>
+        <li><strong>Parabolas, derivatives, and shaded areas.</strong> The missing factor-sum coefficient, linear measurements, and exact area formulas.</li>
+        <li><strong>An energy from N alone and a global selector.</strong> An oscillatory energy, a local derivative example, and a global-minimum recovery theorem.</li>
+        <li><strong>Integrals that concentrate and integrals that decide.</strong> Weighted means and a finite threshold with an explicit decision gap.</li>
+        <li><strong>Evaluation cost and paths forward.</strong> Prescribed node counts, integral-query costs, preprocessing, and the remaining proof obligations.</li>
+      </ol>
+    </section>
+    <section aria-labelledby="figures-title">
+      <h2 id="figures-title">Figures</h2>
+      <p class="reading">The four original views are redrawn for print in the first three figures. Six additional panels show derivatives, a local energy landscape, weighted integrals, and sample counts.</p>
+      <figure>
+        <img src="figures/geometry.png" width="1750" height="662" alt="The prime-product sawtooth for N equals 91, with four colored guides, alongside its 90-degree rotation." loading="lazy">
+        <figcaption><strong>Figure 1. Four guides and a rotation.</strong> Solid dots are product samples; hollow circles mark interpolated crossings. The supplied factors identify the selected features.</figcaption>
+        <p class="figure-links"><a href="figures/geometry.pdf">Vector PDF</a> · <a href="figures/geometry.png">PNG</a></p>
+      </figure>
+      <figure>
+        <img src="figures/parabola.png" width="1750" height="662" alt="A parabola with roots 7 and 13 and shaded area 36, alongside its first and second derivatives." loading="lazy">
+        <figcaption><strong>Figure 2. The factor-root parabola and its derivatives.</strong> The coefficient S = 20 is supplied. Differentiation retains or removes that coefficient according to the measurement.</figcaption>
+        <p class="figure-links"><a href="figures/parabola.pdf">Vector PDF</a> · <a href="figures/parabola.png">PNG</a></p>
+      </figure>
+      <figure>
+        <img src="figures/energy.png" width="1750" height="662" alt="The N-only energy for 91 with a zero at 7, and a zoom near 8 where local descent points right, away from that zero." loading="lazy">
+        <figcaption><strong>Figure 3. Global energy and a local direction.</strong> The energy uses N alone. A local derivative can point away from the desired divisor; the recovery theorem instead concerns a certified global minimum value.</figcaption>
+        <p class="figure-links"><a href="figures/energy.pdf">Vector PDF</a> · <a href="figures/energy.png">PNG</a></p>
+      </figure>
+      <figure>
+        <img src="figures/integrals.png" width="1750" height="662" alt="Exponential weights narrowing near the divisor 7 and illustrative full-interval weighted means approaching 7." loading="lazy">
+        <figcaption><strong>Figure 4. Concentrating weights and weighted means.</strong> The means use 400,001 trapezoid points over the full interval from 2 to the square root of 91. The separate finite-threshold theorem has a symbolic proof.</figcaption>
+        <p class="figure-links"><a href="figures/integrals.pdf">Vector PDF</a> · <a href="figures/integrals.png">PNG</a> · <a href="figures/illustrative_means.json">Illustrative numerical data</a></p>
+      </figure>
+      <figure>
+        <img src="figures/complexity.png" width="1750" height="662" alt="Theoretical exponential node-count bounds for the prescribed integration mesh, compared with a linear number of binary-search integral queries." loading="lazy">
+        <figcaption><strong>Figure 5. Samples and queries.</strong> The charts show mathematical counts, not measured runtimes. A small number of integral queries still requires an account of the cost of each query.</figcaption>
+        <p class="figure-links"><a href="figures/complexity.pdf">Vector PDF</a> · <a href="figures/complexity.png">PNG</a></p>
+      </figure>
+    </section>
+    <section class="reading" aria-labelledby="source-title">
+      <h2 id="source-title">Source and related work</h2>
+      <p>The <a href="source.zip">source bundle</a> includes the PDF, LaTeX, plotting code, vector figures, PNG previews, numerical data, and the <a href="original/sawtooth_calculus_comparison.png">original four-panel graphic</a>. The <a href="make_figures.py">figure generator</a> uses the versions listed in <a href="requirements.txt">requirements.txt</a>. Build instructions and numerical qualifications are in the <a href="README.md">README</a>.</p>
+      <p>The companion <a href="../sawtooth-hypotenuse/">An Almost-Integer Hypotenuse</a> studies the triangle joining the selected left cavity to the product vertex.</p>
+    </section>
+    <section class="reading" aria-labelledby="forward-title">
+      <h2 id="forward-title">Paths forward</h2>
+      <p>The next proof obligation is a uniform polynomial bound on producing a sufficient certified measurement, with global error control and preprocessing included. The paper identifies interval exclusion, direct threshold evaluation, and compressed representations as directions for investigation.</p>
+    </section>
+  </main>
+  <footer>By <a href="https://domthedeveloper.com/">Dom the Developer</a> · <a href="../../">RSA research catalogue</a></footer>
+</body>
+</html>

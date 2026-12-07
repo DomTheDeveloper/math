@@ -1,0 +1,231 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.65in,headheight=14pt,headsep=14pt,footskip=22pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx,booktabs,array,tabularx}
+\usepackage{xcolor,fancyhdr,titlesec,caption,enumitem}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=navy,urlcolor=bluecite,citecolor=bluecite]{hyperref}
+\definecolor{navy}{HTML}{19324F}
+\definecolor{bluecite}{HTML}{2769A2}
+\definecolor{slate}{HTML}{526779}
+\definecolor{guidegreen}{HTML}{168653}
+\definecolor{guideblue}{HTML}{2778C4}
+\definecolor{guidepurple}{HTML}{8257C5}
+\definecolor{guideorange}{HTML}{E37D0B}
+\hypersetup{pdftitle={Selecting the Sawtooth: Curves, Calculus, and the Missing Coordinate},pdfauthor={Dom the Developer},pdfsubject={Five-page companion in the Selecting the Sawtooth series},pdfkeywords={semiprimes, sawtooth, geometry, calculus, global optimization, numerical integration}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}SELECTING THE SAWTOOTH}
+\fancyhead[R]{\small\sffamily\color{slate}Curves and calculus}
+\fancyfoot[L]{\small\color{slate}Dom the Developer}
+\fancyfoot[R]{\small\color{slate}\thepage\ / 5}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{8pt}{5pt}
+\titleformat{\subsection}{\normalsize\bfseries\color{navy}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{6pt}{3pt}
+\captionsetup{font=small,labelfont={bf,color=navy},skip=4pt,hypcap=false}
+\setlist[itemize]{leftmargin=15pt,itemsep=1pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=17pt,itemsep=1pt,topsep=3pt}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{theorem}[proposition]{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\round}{\operatorname{round}}
+\newcommand{\bits}{\operatorname{bitlength}}
+\newcommand{\fig}[2]{\par\noindent\begin{minipage}{\linewidth}\centering\includegraphics[width=\linewidth]{figures/#1.pdf}\captionof{figure}{#2}\end{minipage}\par}
+\fancypagestyle{firstpage}{\fancyhf{}\fancyfoot[L]{\small\color{slate}Dom the Developer}\fancyfoot[R]{\small\color{slate}\thepage\ / 5}\renewcommand{\headrulewidth}{0pt}}
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\small\sffamily\color{slate}SELECTING THE SAWTOOTH\par}
+\vspace{4pt}
+{\LARGE\bfseries\color{navy}Curves, Calculus, and the Missing Coordinate\par}
+\vspace{6pt}
+{\normalsize Dom the Developer\par}
+{\small December 6, 2026\par}
+\end{center}
+\vspace{-3pt}
+\begin{abstract}
+\noindent Four features of a prime-row sawtooth specify exact targets for recovering semiprime factors. We derive their coordinates, analyze parabolas, derivatives, and shaded areas, and construct an energy using the product alone. We prove recovery from a constant-accuracy global minimum and a finite integral threshold, then show that one prescribed integration scheme uses exponentially many samples. Five figures separate illustrative geometry and numerical plots from proved statements. A fast general classical selector remains unresolved.
+\end{abstract}
+\vspace{-5pt}
+\section{Four guides and one informative coordinate}
+Let $N=pq$ with distinct primes $p>q$. Write $P_k$ for the $k$th prime and $r=\pi(p)$, $s=\pi(q)$. The prime-row ordering is OEIS A339116\cite{oeis}; we use address $1$ for the first product, $6$. Put $B_r=(r-1)(r-2)/2$ and $C_r=r(r-1)/2$. Row $r$ consists of
+\begin{equation}
+ (x,y)=(B_r+j,P_rP_j),\qquad 1\le j<r.
+\end{equation}
+Straight segments interpolate the samples; an intersection inside a segment need not represent an integer product sample.
+\fig{geometry}{The original geometric views, redrawn for print. For $91=13\cdot7$, $L=(11,26)$, $V=(14,91)$, $T=(15,143)$ and $R=(16,34)$. Hollow circles mark interpolated crossings. Supplied factors identify the selected features; this is an illustration.}
+\vspace{-5pt}
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{lll}
+\toprule
+Feature & Original guide & Fresh guide after $(u,v)=(-y,x)$\\
+\midrule
+\textcolor{guidegreen}{Product vertex $V$} & $x=B_r+s$ & $u=-N$\\
+\textcolor{guidepurple}{Tooth peak $T$} & $x=C_r$ & $u=-pp_-$\\
+\textcolor{guideblue}{Left cavity $L$} & $x=B_r+1$ & $u=-2p$\\
+\textcolor{guideorange}{Right cavity $R$} & $x=C_r+1$ & $u=-2p_+$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{-5pt}
+Here $p_-$ and $p_+$ are the preceding and following primes. The guides can coincide: $V=L$ when $q=2$, and $V=T$ when $q=p_-$. Rotating an existing vertical guide makes it horizontal; the right panel draws new vertical projections.
+\begin{proposition}[Selected-coordinate recovery]
+The correct rotated left-cavity coordinate determines the ordered factors by
+\begin{equation}
+ p=-u_L/2,\qquad q=N/p.
+\end{equation}
+An estimate with $|\widehat u_L-u_L|<1$ suffices: $p=\round(-\widehat u_L/2)$.
+\end{proposition}
+\emph{Proof.} The row starts at height $2p$, giving $u_L=-2p$; the divided approximation error is less than $1/2$.\hfill$\square$
+
+Knowing $u=-N$ alone still leaves the correct height $v=B_r+s$ unresolved.
+\newpage
+\section{Parabolas, derivatives, and shaded areas}
+A parabola centered on a guide is $P_j(u)=(u-u_j)^2$. For the known guide, $P_V(u)=(u+N)^2$ is immediately available. For the informative guide, $P_L(u)=(u+2p)^2$ has coefficients containing the unknown factor. Similarly,
+\begin{equation}
+ (u+N)(u+2p)=u^2+(N+2p)u+2Np.
+\end{equation}
+Writing the desired roots does not independently supply these coefficients. Four distinct guides require degree at least four; one such polynomial is $(u+N)(u+pp_-)(u+2p)(u+2p_+)$. The factor-root parabola isolates a single missing coefficient:
+\begin{equation}\label{eq:parabola}
+ H_S(t)=(t-p)(t-q)=t^2-St+N,\qquad S=p+q.
+\end{equation}
+\fig{parabola}{The original factor-root parabola and a new derivative view. In this illustration $S=20$ is supplied. The first derivative retains $S$; the second derivative is the constant $2$. The shaded area between $7$ and $13$ is $36$.}
+\vspace{-4pt}
+\begin{lemma}[Linear measurements]
+For every linear functional $\mathcal L$ fixed independently of $S$ on the space spanned by $1,t,t^2$,
+\begin{equation}\label{eq:linear}
+ \mathcal L(H_S)=\mathcal L(t^2)+N\mathcal L(1)-S\mathcal L(t).
+\end{equation}
+If $\mathcal L(t)=0$, this measurement is independent of $S$. Otherwise it determines $S$, provided the functional and its values on the basis are known.
+\end{lemma}
+\begin{proof}
+Apply linearity to \eqref{eq:parabola} and, when $\mathcal L(t)\ne0$, solve \eqref{eq:linear} for $S$.
+\end{proof}
+In particular,
+\begin{align}
+ H'_S(a)&=2a-S,& H''_S(t)&=2,\label{eq:derivatives}\\
+ \int_0^1H_S(t)\,dt&=N+\tfrac13-\tfrac S2,&
+ \int_{-a}^aH_S(t)\,dt&=\tfrac{2a^3}{3}+2aN.\label{eq:areas}
+\end{align}
+The symmetric integral cancels the unknown coefficient. Integrating $H''_S=2$ twice introduces two constants: the intercept fixes one as $N$, but the other remains $-S$. These observations concern this polynomial family and linear measurements; they are not a general impossibility theorem for calculus methods.
+\subsection{Two exact area decoders}
+With $D=p-q$, substitute $z=t-q$ to obtain
+\begin{equation}
+ A=-\int_q^pH_S(t)\,dt=\int_0^D z(D-z)\,dz=\frac{D^3}{6}.
+\end{equation}
+Hence $D=(6A)^{1/3}$ and $S=\sqrt{D^2+4N}$. Both the curve and these endpoints depend on the selected factors. In the sawtooth itself, the first segment of a row with at least two samples has local form $y(t)=p(2+t)$, $0\le t\le1$, so
+\begin{equation}
+ y'(t)=p,\qquad \int_0^1\bigl(y(t)-2p\bigr)\,dt=p/2.
+\end{equation}
+The selected row is still required. Once $S$ is obtained, the factors are $(S\pm\sqrt{S^2-4N})/2$.
+\newpage
+\section{An energy from \texorpdfstring{$N$}{N} alone and a global selector}
+For $t>0$, define
+\begin{equation}\label{eq:energy}
+ E_N(t)=\sin^2(\pi t)+\sin^2(\pi N/t).
+\end{equation}
+Both terms are nonnegative, so $E_N(t)=0$ exactly when $t$ and $N/t$ are integers. On $[2,\sqrt N]$ the distinct-semiprime promise gives a unique zero, $q$. A short formula for this energy does not yet provide a fast way to locate its zero.
+\fig{energy}{The original $N$-only energy and a new local zoom. For $N=91$, the desired zero is $q=7$. At $t=8$, the derivative is negative, so a sufficiently small descent step moves right, away from that zero. The zoom illustrates a local direction, not a global convergence claim.}
+\vspace{-4pt}
+Direct differentiation gives
+\begin{equation}
+ E'_N(t)=\pi\sin(2\pi t)-\frac{\pi N}{t^2}\sin(2\pi N/t),\qquad
+ E''_N(q)=2\pi^2\left(1+\frac{p^2}{q^2}\right)>0.
+\end{equation}
+Nevertheless, $E'_{91}(8)=-91\sqrt2\pi/128<0$ while $7<8$. Also $E'_N(\sqrt N)=0$ even though $E_N(\sqrt N)>0$ for nonsquare $N$. Thus a stationary point, or the sign of a local derivative, need not identify the divisor.
+\subsection{A constant-accuracy global-minimum theorem}
+Now allow any integer $N\ge2$. Let $d_*=\min\{d\in\Z:2\le d\le N,\ d\mid N\}$, and put
+\begin{equation}\label{eq:global}
+ F_N(t)=t+N^3E_N(t),\quad 2\le t\le N,\qquad M_N=\min F_N(t).
+\end{equation}
+\begin{theorem}\label{thm:min}
+For every $N\ge2$, $d_*-1/(16N^3)\le M_N\le d_*$. Consequently, a certified approximation to $M_N$ with absolute error at most $1/4$ determines $d_*$ by rounding.
+\end{theorem}
+\begin{proof}
+Continuity gives a minimizer $t_*$. Since $F_N(d_*)=d_*$ and $t_*\ge2$, we have $E_N(t_*)<N^{-2}$. Round $t_*$ and $N/t_*$ to integers $a,b$, with absolute errors $r,s\le1/2$. Then $2\le a\le N$ and
+\[
+ |N-ab|\le (N/t_*)r+as\le N(r+s),\qquad E_N(t_*)\ge4(r^2+s^2).
+\]
+If $ab\ne N$, the integer $N-ab$ has absolute value at least $1$, forcing $E_N(t_*)\ge2/N^2$, a contradiction. Thus $a\mid N$ and $a\ge d_*$. For $\delta=t_*-a$,
+\[
+ F_N(t_*)\ge a+\delta+4N^3\delta^2
+ =a-\frac1{16N^3}+4N^3\left(\delta+\frac1{8N^3}\right)^2.
+\]
+This proves the bounds; $1/4+1/(16N^3)<1/2$ proves the rounding claim.
+\end{proof}
+The theorem concerns the \emph{global minimum value}; the minimizer need not equal $d_*$. Computing this certified value efficiently remains unresolved. A nonnegative convex function vanishing at two distinct divisors must vanish throughout the interval between them, so making an all-divisor zero detector globally convex is not an immediate remedy.
+\newpage
+\section{Integrals that concentrate and integrals that decide}
+For a distinct-prime semiprime, an $N$-only weighted mean is
+\begin{equation}\label{eq:mean}
+ Q_\beta(N)=\frac{\displaystyle\int_2^{\sqrt N}t\,e^{-\beta E_N(t)}\,dt}
+ {\displaystyle\int_2^{\sqrt N}e^{-\beta E_N(t)}\,dt},\qquad \beta>0.
+\end{equation}
+Because $q$ is the unique zero on this compact interval, $Q_\beta(N)\to q$ as $\beta\to\infty$. For any neighborhood of $q$, the energy has a positive minimum on its complement; a smaller neighborhood of $q$ has strictly lower energy. The resulting exponential ratio makes the mass outside the neighborhood tend to zero. This is a convergence statement, not a complexity bound or a monotonic-error guarantee.
+\fig{integrals}{New integral views for $N=91$. Left: unnormalized weights $e^{-\beta E_{91}(t)}$ in a local window, with the $\beta=1000$ peak shaded. Right: weighted means computed over the full interval $[2,\sqrt{91}]$. These floating-point illustrations are not certified integral evaluations.}
+\vspace{-4pt}
+\subsection{A finite, universal threshold}
+A prefix construction also works when several divisors are present. Let $n=\bits(N)=\lfloor\log_2N\rfloor+1$, $\beta=4N^2n$, and, for integers $1\le b\le N$, define
+\begin{equation}\label{eq:prefix}
+ J_N(b)=\int_{3/2}^{b+1/2}e^{-\beta E_N(t)}\,dt.
+\end{equation}
+\begin{theorem}\label{thm:gap}
+For $N\ge2$, if $[2,b]$ contains no divisor of $N$, then $J_N(b)\le N^{-7}$. If it contains a divisor, then $J_N(b)\ge2N^{-7}$.
+\end{theorem}
+\begin{proof}
+For $b=1$ the integral is zero. Otherwise round $t$ to $a\in\{2,\ldots,b\}$, choosing the inside integer at half-integer endpoints, and round $N/t$ to an integer $c$. With errors $r,s$, the no-divisor hypothesis gives $ac\ne N$, and
+\[
+ 1\le |N-ac|\le (N/t)r+as\le N(r+s),\qquad E_N(t)\ge4(r^2+s^2)\ge2/N^2.
+\]
+Thus $J_N(b)\le N e^{-8n}\le N^{-7}$, since $n\ge\ln N$. If $d\mid N$, $2\le d\le b$, retain $|t-d|\le\delta=N^{-4}$. This interval lies inside the integration domain, and $dt\ge3$. Using $|\sin x|\le|x|$,
+\[
+ E_N(t)\le\pi^2\delta^2\left(1+N^2/9\right)\le\frac{13\pi^2}{36N^6}.
+\]
+Since $n\le N$, $\beta E_N(t)\le13\pi^2 n/(9N^4)\le13\pi^2/72<3\ln2\le3\ln N$. The weight is therefore at least $N^{-3}$ throughout an interval of length $2N^{-4}$, giving the second bound.
+\end{proof}
+Certified absolute error at most $1/(4N^7)$ permits comparison with $3/(2N^7)$ and decides whether $d_*\le b$. Binary search needs at most $n$ decisions, each requiring only $O(n)$ fractional accuracy bits. The remaining work is to obtain the certified decisions efficiently; an ordinary numerical error estimate is not a certificate.
+\newpage
+\section{Evaluation cost and paths forward}
+Consider the explicit sampling prescription retaining $[a-1/N,a+1/N]$ for $a=2,\ldots,b$ and changing coordinates to $z=t-N/t$. Its transformed interval lengths, panel width, and nodes per panel are
+\begin{equation}\label{eq:mesh}
+ \ell_a=\frac2N+\frac{2}{a^2-N^{-2}},\qquad
+ s=\lceil\sqrt n\rceil,\quad h=\frac1{32Ns},\quad m=4n+4.
+\end{equation}
+If every prescribed node is visited, $Q_b=m\sum_{a=2}^b\lceil\ell_a/h\rceil$. Since $\ell_2>1/2$ and $\sum_{a=2}^b\ell_a<10/3$, every prefix with $b\ge2$ satisfies
+\begin{equation}\label{eq:cost}
+ \boxed{16Nsm<Q_b<108Nsm,\qquad Q_b=\Theta(Nn^{3/2})=\Theta(2^n n^{3/2}).}
+\end{equation}
+The upper bound follows from $\lceil x\rceil<x+1$; the lower bound follows from the interval around $a=2$ alone. This counts the literal mesh, independently of any quadrature error proof. It is not a lower bound for other integrators or for factoring.
+\fig{complexity}{New theoretical count comparison. The band follows \eqref{eq:cost} and $2^{n-1}\le N<2^n$. The query curve illustrates $n$ binary-search calls; calls and internal node visits have different costs. These are mathematical counts, not measured runtimes.}
+\vspace{-5pt}
+If one certified decision costs $C(n)$, the selection cost is $O(nC(n)+\operatorname{poly}(n))$. Precomputing prefixes moves work into construction; it does not remove it. The complete first-answer account is
+\[
+ T_{\rm first}=T_{\rm setup}+T_{\rm build}+T_{\rm online}+T_{\rm verify},
+ \quad\text{with }S_{\rm index}\text{ and }S_{\rm peak}\text{ reported separately}.
+\]
+The displayed exponential prescription does not improve on the standard heuristic GNFS bound $L_N[1/3,(64/9)^{1/3}]$, where $L_N[\alpha,c]=\exp((c+o(1))(\ln N)^\alpha(\ln\ln N)^{1-\alpha})$\cite{harvey}. Polynomial-time classical factorization remains open; Shor's polynomial-time result uses a quantum computer\cite{shor}.
+\subsection{Paths forward}
+For the original semiprime target, sufficient outputs include $|\widehat u_L+2p|<1$, $|\widehat S-(p+q)|<1/2$, a certified interval for $S$ of width $n^{O(1)}$, or the minimum-value guarantee in Theorem~\ref{thm:min}. An efficient prefix-decision procedure also permits the binary search in Theorem~\ref{thm:gap}. The next proof obligation is a uniform polynomial bound on producing one of these outputs, including global error control and preprocessing. Useful directions are certified exclusion of whole intervals, direct threshold evaluation, and compressed representations that avoid almost all prescribed nodes. The present results establish exact recovery relationships and a cost barrier for one scheme; they do not establish a fast general classical selector.
+\vspace{-3pt}
+\begingroup\small
+\begin{thebibliography}{3}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{oeis} G. Wiseman, ``A339116: Triangle of all squarefree semiprimes grouped by greater prime factor, read by rows,'' \emph{OEIS}, 2020. \url{https://oeis.org/A339116}.
+\bibitem{harvey} D. Harvey and M. Hittmeir, ``Deterministic methods for finding elements of large multiplicative order,'' \emph{Research in Number Theory}, vol.~12, art.~123, 2026. \href{https://doi.org/10.1007/s40993-026-00824-0}{doi:10.1007/s40993-026-00824-0}.
+\bibitem{shor} P. W. Shor, ``Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer,'' \emph{SIAM J. Comput.}, vol.~26, no.~5, pp.~1484--1509, 1997. \href{https://arxiv.org/abs/quant-ph/9508027}{arXiv:quant-ph/9508027}.
+\end{thebibliography}
+\endgroup
+\end{document}

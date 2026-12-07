@@ -1,0 +1,72 @@
+[
+  {
+    "path": "paper.pdf",
+    "bytes": 128582,
+    "sha256": "5c9b3d178a34d0803ef267377673d9ee8a861c75e972dc59f805b2ca1ce4608e"
+  },
+  {
+    "path": "paper.tex",
+    "bytes": 13570,
+    "sha256": "b594e9bac0c2ac566f70050d8f494219fd62f5b49d747d53a4e7ef7ba1d2cf6f"
+  },
+  {
+    "path": "README.md",
+    "bytes": 2757,
+    "sha256": "a64f49395a86971993e66bf2ec55df4816ee80cc8fc0dd025d3d9440f581d4fe"
+  },
+  {
+    "path": "index.html",
+    "bytes": 5665,
+    "sha256": "cec26baaf5c132317c96c03ff48eb83094195cc8c1f9525262c13109f9c013f0"
+  },
+  {
+    "path": "requirements.txt",
+    "bytes": 32,
+    "sha256": "4c40934e438ae009a1eb0b5a9322cce029fba6ca1af6e314c088c1957cee0c04"
+  },
+  {
+    "path": "verification.md",
+    "bytes": 2246,
+    "sha256": "1658ccf772d5d3e293c7347ad53216b0ae0180f6ef7862cbd0195730d4e5fb4f"
+  },
+  {
+    "path": "code/make_overview.py",
+    "bytes": 4805,
+    "sha256": "e28dd0cf302314b8d75ea5017cd6f907b7a3bd25410dc7a6ae808e8d3636eb2b"
+  },
+  {
+    "path": "code/make_print_figures.py",
+    "bytes": 4109,
+    "sha256": "bd098dbf0128608c0c0f588da33ebfba613084e56799523de6fa359e95b0acc1"
+  },
+  {
+    "path": "data/illustrative_pairs.json",
+    "bytes": 37507,
+    "sha256": "db5db75a006fe59280e43ad231fb2462a93b27a4bb6dce873620c0462a0d0db3"
+  },
+  {
+    "path": "figures/overview.png",
+    "bytes": 243963,
+    "sha256": "c45ec99e8e5f8c93de57f1c22f4366d395f48a45f214963a253b607f37391fe3"
+  },
+  {
+    "path": "figures/triangle.pdf",
+    "bytes": 27316,
+    "sha256": "93a46210498ac2eeb61d60cc52a043e09a590ada6415c829802cd6d812b7ed63"
+  },
+  {
+    "path": "figures/triangle.png",
+    "bytes": 70045,
+    "sha256": "dda539489b4f15663e1cb2ac52bdb2a7b331703e7e323b262d179fb8ac6afb13"
+  },
+  {
+    "path": "figures/gap.pdf",
+    "bytes": 28484,
+    "sha256": "5bea6e45237b42f4fb1b320a14399d9630a8faae64b0e25900523c7da66f26ad"
+  },
+  {
+    "path": "figures/gap.png",
+    "bytes": 97501,
+    "sha256": "1e80717a24ee27998564cf3ebf414c71f1138eda01905d306ca503d791229a6a"
+  }
+]

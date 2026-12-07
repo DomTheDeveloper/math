@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Dom the Developer">
+  <meta name="description" content="A sharp hypotenuse rounding theorem in the Selecting the Sawtooth series, with exact factor recovery and an explicit computational target.">
+  <link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/papers/sawtooth-hypotenuse/">
+  <title>An Almost-Integer Hypotenuse — Dom the Developer</title>
+  <style>
+    :root{color-scheme:light;--navy:#19324f;--muted:#526779;--line:#dce5ee;--blue:#2769a2}
+    *{box-sizing:border-box}body{margin:0;background:#fbfcfe;color:#24364a;font:17px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+    main{max-width:1080px;margin:0 auto;padding:42px 26px 60px}a{color:var(--blue);text-underline-offset:3px}
+    .series{color:var(--muted);font-size:.8rem;letter-spacing:.13em;font-weight:650}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.12;color:var(--navy);margin:14px 0}
+    h2{color:var(--navy);font-size:1.35rem;margin:30px 0 10px}.byline{color:var(--muted);margin:0 0 22px}.links{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+    .links a{display:inline-block;border:1px solid var(--line);border-radius:7px;padding:9px 16px;background:white;text-decoration:none}.links a:first-child{background:var(--navy);color:white;border-color:var(--navy)}
+    .result{padding:20px 24px;background:#eef5fa;border-left:4px solid var(--blue);border-radius:4px}.equation{font-family:Georgia,serif;font-size:1.25rem;text-align:center;overflow-wrap:anywhere}
+    figure{margin:30px 0}figure img{width:100%;height:auto;background:white;border:1px solid var(--line);border-radius:6px}figcaption{color:var(--muted);font-size:.9rem;margin-top:9px}
+    ul{padding-left:23px}li{margin:6px 0}.cols{display:grid;grid-template-columns:1fr 1fr;gap:30px}footer{border-top:1px solid var(--line);padding-top:20px;margin-top:40px;color:var(--muted);font-size:.9rem}
+    @media(max-width:700px){main{padding:28px 18px 45px}.cols{grid-template-columns:1fr;gap:4px}.equation{font-size:1.1rem}.result{padding:16px}}
+  </style>
+</head>
+<body><main>
+  <div class="series">SELECTING THE SAWTOOTH</div>
+  <h1>An Almost-Integer Hypotenuse</h1>
+  <p class="byline">Exact recovery in the prime-row sawtooth<br>By <strong>Dom the Developer</strong> · December 6, 2026</p>
+  <nav class="links" aria-label="Paper downloads"><a href="paper.pdf">Read the four-page paper</a><a href="paper.tex">LaTeX source</a><a href="source.zip">Complete source</a><a href="../sawtooth-calculus/">Calculus companion</a></nav>
+  <p>A right triangle connects the left cavity to the selected product vertex. Its hypotenuse lies just above an integer that encodes the larger prime factor. This note proves the exact rounding rule, the sharp universal error bound, and the accuracy needed for recovery.</p>
+  <section class="result" aria-labelledby="result-heading">
+    <h2 id="result-heading" style="margin-top:0">The proved pattern</h2>
+    <p>For distinct odd primes <i>p</i> &gt; <i>q</i>, with <i>N</i> = <i>pq</i>, let <i>H</i> be the hypotenuse in the numerical coordinate metric.</p>
+    <p class="equation">0 &lt; H − (N − 2p) ≤ √26 − 5 &lt; 0.1</p>
+    <p>Thus floor(<i>H</i>) = round(<i>H</i>) = <i>N</i> − 2<i>p</i>. Equality in the sharp upper bound occurs only at <i>N</i> = 15.</p>
+  </section>
+  <figure><img src="figures/overview.png" alt="The right triangle for N equals 91 and a scatter plot of the hypotenuse excess, bounded by square root of 26 minus 5."><figcaption>The examples use supplied small prime pairs. The drawn axes have different scales; the theorems use numerical coordinate lengths. The diagonal is the straight chord from L to V.</figcaption></figure>
+  <div class="cols">
+    <section><h2>What the paper establishes</h2><ul><li>A uniform rounding theorem and sharp excess bound.</li><li>Exact recovery from an estimate of the hypotenuse within 1/4.</li><li>Polynomial equivalence between that approximation task and factorization on the promised semiprime family.</li><li>A sufficient error target for the squared hypotenuse, plus fixed-q hyperbola families.</li></ul></section>
+    <section><h2>What remains open here</h2><p>The formula describes the required measurement. It does not compute that measurement efficiently from <i>N</i> alone. The plots use supplied factors, and the note makes no claim of a faster factorization algorithm.</p><p>The exact-hypotenuse task also involves the prime count π(<i>q</i>); the constant-accuracy equivalence avoids needing that count.</p></section>
+  </div>
+  <h2>Figures and reproducibility</h2>
+  <ul><li><a href="figures/triangle.pdf">Triangle figure, vector PDF</a> · <a href="figures/gap.pdf">Excess-bound figure, vector PDF</a></li><li><a href="code/make_overview.py">Overview plotting source</a> · <a href="code/make_print_figures.py">Print plotting source</a></li><li><a href="data/illustrative_pairs.json">276 supplied-pair examples</a> · <a href="README.md">Build instructions and scope</a></li></ul>
+  <h2>Paths forward</h2>
+  <p>Produce a certified quarter-unit hypotenuse estimate from <i>N</i> alone, with a polynomial bound on total work in the input bit length. The accounting must include preprocessing, precision, and verification. The theorem fixes the required accuracy; efficient selection of the correct geometric target remains the next proof obligation.</p>
+  <footer><a href="https://domthedeveloper.com">Mathematics work — by Dom the Developer</a> · <a href="../../">RSA research</a></footer>
+</main></body></html>

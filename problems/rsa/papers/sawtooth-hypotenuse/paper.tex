@@ -1,0 +1,199 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.68in,headheight=14pt,headsep=14pt,footskip=23pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,array}
+\usepackage{xcolor,fancyhdr,titlesec,caption,enumitem,microtype}
+\definecolor{navy}{HTML}{19324F}
+\definecolor{slate}{HTML}{526779}
+\definecolor{bluecite}{HTML}{2769A2}
+\usepackage[colorlinks=true,linkcolor=navy,urlcolor=bluecite,citecolor=bluecite]{hyperref}
+\hypersetup{pdftitle={Selecting the Sawtooth: An Almost-Integer Hypotenuse},pdfauthor={Dom the Developer},pdfsubject={Exact recovery in the prime-row sawtooth},pdfkeywords={semiprime, sawtooth, hypotenuse, approximation, factor recovery}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}SELECTING THE SAWTOOTH}
+\fancyhead[R]{\small\sffamily\color{slate}An almost-integer hypotenuse}
+\fancyfoot[L]{\small\color{slate}Dom the Developer}
+\fancyfoot[R]{\small\color{slate}\thepage\ / 4}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{8pt}{5pt}
+\titleformat{\subsection}{\normalsize\bfseries\color{navy}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{6pt}{3pt}
+\captionsetup{font=small,labelfont={bf,color=navy},skip=4pt,hypcap=false}
+\setlist[enumerate]{leftmargin=17pt,itemsep=3pt,topsep=3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\round}{\operatorname{round}}
+\newcommand{\fig}[2]{\par\noindent\begin{minipage}{\linewidth}\centering\includegraphics[width=\linewidth]{figures/#1.pdf}\captionof{figure}{#2}\end{minipage}\par}
+\fancypagestyle{firstpage}{\fancyhf{}\fancyfoot[L]{\small\color{slate}Dom the Developer}\fancyfoot[R]{\small\color{slate}\thepage\ / 4}\renewcommand{\headrulewidth}{0pt}}
+\begin{document}\thispagestyle{firstpage}
+\begin{center}
+{\small\sffamily\color{slate}SELECTING THE SAWTOOTH\par}\vspace{4pt}
+{\LARGE\bfseries\color{navy}An Almost-Integer Hypotenuse\par}\vspace{4pt}
+{\normalsize Exact recovery in the prime-row sawtooth\par}\vspace{6pt}
+{\normalsize Dom the Developer\par}\vspace{3pt}
+{\small December 6, 2026\par}
+\end{center}\vspace{-4pt}
+\begin{abstract}
+\noindent A right triangle from the left cavity of a prime-row sawtooth to the selected product vertex has hypotenuse $H=\sqrt{(\pi(q)-1)^2+(N-2p)^2}$ for $N=pq$, with distinct primes $p>q$. We prove the sharp bound $0<H-(N-2p)\le\sqrt{26}-5$ for odd $N$. Thus the hypotenuse rounds to $N-2p$, and a certified quarter-unit approximation recovers the factors. Such approximation is polynomial-time equivalent to factorization on this promised family. The result supplies a precise geometric target; it does not supply a fast evaluator from $N$ alone.
+\end{abstract}
+\section{The triangle and its coordinate metric}
+Let $P_k$ be the $k$th prime, $r=\pi(p)$, $s=\pi(q)$, and $B_r=(r-1)(r-2)/2$. In the prime-row ordering\cite{oeis,companion}, the samples in row $r$ are
+\begin{equation}\label{eq:row}
+ (x,y)=(B_r+j,P_rP_j),\qquad 1\le j<r.
+\end{equation}
+We use address $1$ for the first product, $6$. The left cavity and the selected vertex are $L=(B_r+1,2p)$ and $V=(B_r+s,N)$. Put $A=(B_r+1,N)$, on the horizontal product line. Then $LA\perp AV$, with legs
+\begin{equation}\label{eq:legs}
+ a=|AV|=s-1=\pi(q)-1,\qquad b=|LA|=N-2p=p(q-2).
+\end{equation}
+The absolute row offset cancels. Distances use the numerical Euclidean metric $ds^2=dx^2+dy^2$; unequal display scales change pixel lengths. The hypotenuse is the \emph{straight chord} $LV$, rather than the possibly bent sawtooth path:
+\begin{equation}\label{eq:H}
+ \boxed{H=\sqrt{a^2+b^2}=\sqrt{(\pi(q)-1)^2+(N-2p)^2}.}
+\end{equation}
+\fig{triangle}{The triangle for the supplied factors $91=13\cdot7$. Here $L=(11,26)$, $A=(11,91)$ and $V=(14,91)$, so $a=3$, $b=65$ and $H=\sqrt{4234}\approx65.06919394$. The plotted axes have different display scales.}
+When $q=2$, $a=b=H=0$ and $L=A=V$: the triangle degenerates. The factor $p=N/2$ is then already immediate. Sections 2--4 concern $q\ge3$, unless stated otherwise.
+\newpage
+\section{Rounding and the sharp uniform excess}
+\begin{theorem}[Hypotenuse rounding]\label{thm:round}
+For distinct odd primes $p>q$, let $a,b,H$ be as in \eqref{eq:legs}--\eqref{eq:H}. Then
+\begin{equation}\label{eq:eighth}
+ 0<H-b<\frac18,\qquad \lfloor H\rfloor=\round(H)=b=N-2p.
+\end{equation}
+Consequently $p=(N-\lfloor H\rfloor)/2$ and $q=N/p$.
+\end{theorem}
+\begin{proof}
+Every prime except $2$ is odd, so $a=\pi(q)-1\le(q-1)/2$. Distinct odd primes satisfy $p\ge q+2$. Rationalization gives
+\[
+ 0<H-b=\frac{a^2}{H+b}<\frac{a^2}{2b}
+ \le\frac{(q-1)^2}{8p(q-2)}
+ \le\frac{(q-1)^2}{8(q^2-4)}<\frac18.
+\]
+The last inequality uses $(q-1)^2<q^2-4$ for $q\ge3$. Since $b$ is an integer, the rounding and recovery claims follow.
+\end{proof}
+\begin{theorem}[Sharp excess]\label{thm:sharp}
+Under the same hypotheses,
+\begin{equation}\label{eq:sharp}
+ \boxed{0<H-b\le\sqrt{26}-5=0.099019513592\ldots,}
+\end{equation}
+with equality if and only if $(p,q)=(5,3)$, hence $N=15$.
+\end{theorem}
+\begin{proof}
+For $q=3$, $a=1$, $b=p$, and $\sqrt{p^2+1}-p$ strictly decreases for $p>0$. Its maximum among the admissible primes is attained at $p=5$. For $q=5$, $a=2$ and $p\ge7$, so $H-b<2/21$. For $q=7$, $a=3$ and $p\ge11$, so $H-b<9/110$.
+
+For prime $q\ge11$, write $q=6k-1$ or $6k+1$. Apart from $3$, the odd primes at most $q$ lie in the classes $1,5\pmod6$. Counting these candidates gives $a\le2k$ in the first case and $a\le2k+1$ in the second; thus $a\le(q+2)/3$. It follows that
+\[
+ H-b<\frac{a^2}{2b}
+ \le\frac{(q+2)^2}{18p(q-2)}
+ \le\frac{q+2}{18(q-2)}
+ \le\frac{13}{162}<\frac2{21}<\sqrt{26}-5.
+\]
+These cases prove both the bound and the unique equality case.
+\end{proof}
+\fig{gap}{The excess $H-b$ for all 276 supplied prime pairs $3\le q<p\le97$. The dashed line is the proved sharp bound, not a fitted envelope. The points illustrate the theorem; they are not its proof or a performance benchmark.}
+Since $H^2=a^2+b^2$ is an integer but $b<H<b+1$, $H$ is irrational in every nondegenerate case. There is no exact integer hypotenuse in this triangle family.
+\newpage
+\section{The accuracy required of an evaluator}
+\begin{corollary}[Quarter-unit recovery]\label{cor:quarter}
+If a value $\widehat H$ satisfies $|\widehat H-H|\le1/4$, then
+\begin{equation}\label{eq:recover}
+ \boxed{p=\frac{N-\round(\widehat H)}2,\qquad q=\frac Np.}
+\end{equation}
+This also holds in the degenerate case $q=2$.
+\end{corollary}
+\begin{proof}
+For $q\ge3$, Theorem~\ref{thm:round} gives
+\[
+ |\widehat H-b|\le|\widehat H-H|+|H-b|<\frac14+\frac18=\frac38<\frac12.
+\]
+Thus $\round(\widehat H)=b$. For $q=2$, $H=b=0$ and the same rounding conclusion is immediate.
+\end{proof}
+An approximation should be rounded, rather than floored: with $q$ fixed and $p$ increasing, $H-b$ tends to zero, so an arbitrarily small negative error can cross the lower integer boundary.
+
+\begin{theorem}[Computational equivalence at constant accuracy]\label{thm:equiv}
+On distinct-prime semiprimes, computing an $O(\log N)$-bit rational $\widehat H$ with $|\widehat H-H|\le1/4$ is polynomial-time equivalent to finding the ordered factors $(p,q)$.
+\end{theorem}
+\begin{proof}
+A hypotenuse approximation gives the factors by Corollary~\ref{cor:quarter}, using rounding, subtraction and division on numbers of $O(n)$ bits, where $n=\lfloor\log_2N\rfloor+1$. Conversely, given the factors, return $\widehat H=N-2p$. Theorem~\ref{thm:round} gives error less than $1/8$ for odd $N$, while the error is zero when $q=2$. This construction needs no prime-counting computation. Both reductions add polynomial bit complexity.
+\end{proof}
+The equivalence concerns \emph{approximate} $H$. Producing the exact expression \eqref{eq:H} from the factors additionally calls for $\pi(q)$; the preceding proof makes no polynomial-time claim for that exact task. Likewise, writing the formula with $p=N/q$ does not supply the unknown $q$. The triangle in Figure~1 was drawn with supplied factors.
+
+\subsection{An alternative target: the squared hypotenuse}
+\begin{proposition}[A sufficient squared-length error]\label{prop:squared}
+For an odd distinct-prime semiprime, a value $\widehat K$ satisfying
+\begin{equation}\label{eq:squared}
+ |\widehat K-H^2|\le\frac{N}{12}
+\end{equation}
+has $\widehat K>0$ and $|\sqrt{\widehat K}-H|\le1/4$. Therefore its square root determines the factors through \eqref{eq:recover}.
+\end{proposition}
+\begin{proof}
+Since $q\ge3$, $H\ge b=N(1-2/q)\ge N/3$. Hence $\widehat K\ge N^2/9-N/12>0$, as $N\ge15$. Rationalization yields
+\[
+ |\sqrt{\widehat K}-H|
+ =\frac{|\widehat K-H^2|}{\sqrt{\widehat K}+H}
+ \le\frac{N/12}{N/3}=\frac14.
+\]
+\end{proof}
+For an implemented recovery with an $O(n)$-bit rational $\widehat K$, evaluate the square root with certified error at most $1/16$. The combined error from $b$ is then less than $1/4+1/16+1/8=7/16<1/2$, so the final rounding remains correct. Square-root precision itself costs only polynomial work in $n$; obtaining a suitable $\widehat K$ is the unresolved step.
+
+\subsection{Absolute accuracy and total cost}
+A small \emph{relative} error is insufficient by itself. Although $H/N$ can be close to $1$, returning $N$ incurs error approximately $2p$. The recovery theorem needs a constant absolute error. If an evaluator costs $T_H(n)$, the resulting factorization costs $T_H(n)+\operatorname{poly}(n)$. Any preprocessing belongs in the accounting:
+\[
+ T_{\rm first}=T_{\rm setup}+T_{\rm build}+T_{\rm online}+T_{\rm verify},
+ \qquad S_{\rm index},\ S_{\rm peak}.
+\]
+No evaluation-time bound for the missing $N$-only measurement is proved here.
+\newpage
+\section{Hyperbola families, examples, and next targets}
+For a fixed smaller prime $q$, define $a_q=\pi(q)-1$ and $c_q=1-2/q$. Equation~\eqref{eq:H} becomes
+\begin{equation}\label{eq:family}
+ H_q(N)=\sqrt{c_q^2N^2+a_q^2},\qquad H_q(N)^2-c_q^2N^2=a_q^2.
+\end{equation}
+The admissible products in this family lie on a positive hyperbola branch. The continuous extension makes the within-family pattern explicit:
+\[
+ H_q'(N)=\frac{c_q^2N}{H_q(N)}>0,
+ \qquad \frac{d}{dN}\bigl(H_q(N)-c_qN\bigr)
+ =c_q\left(\frac{c_qN}{H_q(N)}-1\right)<0.
+\]
+Thus the excess decreases as the larger factor grows with $q$ fixed. It need not decrease across products whose smaller factor changes.
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{cll}\toprule
+Smaller prime & Hypotenuse family & Linear asymptote\\\midrule
+$q=3$ & $H_3(N)=\sqrt{N^2/9+1}$ & $N/3$\\
+$q=5$ & $H_5(N)=\sqrt{9N^2/25+4}$ & $3N/5$\\
+$q=7$ & $H_7(N)=\sqrt{25N^2/49+9}$ & $5N/7$\\
+$q=11$ & $H_{11}(N)=\sqrt{81N^2/121+16}$ & $9N/11$\\\bottomrule
+\end{tabular}
+\end{center}
+Evaluating a specified branch is straightforward. Selecting the branch for an unknown product requires identifying its smaller factor; within-branch smoothness does not establish a higher/lower decision rule among the branches.
+
+\subsection{Illustrative data and reproducibility}
+\begin{center}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{rrrrrr}\toprule
+$N$ & $(p,q)$ & $a$ & $b=N-2p$ & $H$ & $H-b$\\\midrule
+15  & $(5,3)$   & 1 & 5   & 5.099019514   & 0.099019514\\
+35  & $(7,5)$   & 2 & 21  & 21.095023110  & 0.095023110\\
+77  & $(11,7)$  & 3 & 55  & 55.081757416  & 0.081757416\\
+91  & $(13,7)$  & 3 & 65  & 65.069193940  & 0.069193940\\
+143 & $(13,11)$ & 4 & 117 & 117.068356100 & 0.068356100\\
+221 & $(17,13)$ & 5 & 187 & 187.066832977 & 0.066832977\\\bottomrule
+\end{tabular}
+\end{center}
+The supplied dataset enumerates all pairs of distinct odd primes at most $97$: $\binom{24}{2}=276$ examples. It records $N,p,q,a,b,H$ and the excess, evaluated stably as $a^2/(H+b)$. Values are ordinary floating-point illustrations. The source bundle includes the original two-panel graphic, print figures, plotting code and data; the universal statements rest on the proofs above.
+
+\subsection{Paths forward}
+The explicit target is a uniform procedure using only $N$ that produces a certified quarter-unit approximation to $H$, or a squared-length approximation satisfying \eqref{eq:squared}, with polynomial total work in the input bit length. Such a procedure must compute the measurement without using the unknown cavity, prime index, or factors as input. A candidate must account for all precision, preprocessing and verification costs.
+
+The sharp gap removes uncertainty about the required output accuracy. The open work is producing that output efficiently. Useful directions are direct certified bounds on the squared length, compressed descriptions of hyperbola-branch selection, and interval exclusion with a proved decision rule. The present result does not establish such a rule, a faster factorization algorithm, or an impossibility theorem for geometric methods.
+
+\begingroup\small
+\begin{thebibliography}{2}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{oeis} G. Wiseman, ``A339116: Triangle of all squarefree semiprimes grouped by greater prime factor, read by rows,'' \emph{OEIS}, 2020. \url{https://oeis.org/A339116}.
+\bibitem{companion} Dom the Developer, \emph{Curves, Calculus, and the Missing Coordinate}, Selecting the Sawtooth, December 6, 2026. \href{../sawtooth-calculus/paper.pdf}{Companion paper}.
+\end{thebibliography}
+\endgroup
+\end{document}
