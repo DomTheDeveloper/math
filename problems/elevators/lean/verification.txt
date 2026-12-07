@@ -90,15 +90,48 @@ $ lake env lean Audit.lean
 'Elevator.bottom_start_total_floors_max' depends on axioms: [propext, Quot.sound]
 'Elevator.bottom_start_total_floors_max_sharp' depends on axioms: [propext, Quot.sound]
 'Elevator.example_illustrative_boundary_profile' does not depend on any axioms
+'Elevator.prefixSum_mono' depends on axioms: [propext, Quot.sound]
+'Elevator.leg_costs_bounded_refl' does not depend on any axioms
+'Elevator.prefixSum_le_of_leg_costs_bounded' depends on axioms: [propext]
+'Elevator.deadline_iff_slack' depends on axioms: [propext, Quot.sound]
+'Elevator.deadlines_iff_prefix_certificate' depends on axioms: [propext, Quot.sound]
+'Elevator.robust_deadlines_iff_prefix_certificate' depends on axioms: [propext, Quot.sound]
+'Elevator.boarding_certificate_check_iff' depends on axioms: [propext, Quot.sound]
+'Elevator.boarding_certificate_check_robust_iff' depends on axioms: [propext, Quot.sound]
+'Elevator.boarding_certificate_trace_sound' depends on axioms: [propext, Quot.sound]
+'Elevator.wrong_direction_has_zero_quota' depends on axioms: [propext]
+'Elevator.quota_assignment_is_first' depends on axioms: [propext, Quot.sound]
+'Elevator.pending_slack_mem_iff' depends on axioms: [propext, Quot.sound]
+'Elevator.minimum_slack_guard' depends on axioms: [propext, Quot.sound]
+'Elevator.hold_envelope_binding_passenger' depends on axioms: [propext, Quot.sound]
+'Elevator.hold_envelope_guard' depends on axioms: [propext, Quot.sound]
+'Elevator.hold_envelope_none_iff' depends on axioms: [propext, Quot.sound]
+'Elevator.hold_envelope_stage_mono' depends on axioms: [propext, Quot.sound]
+'Elevator.prefixSum_eq_total' depends on axioms: [propext]
+'Elevator.prefixSum_append_unchanged' depends on axioms: [propext, Quot.sound]
+'Elevator.current_hold_affects_pending' depends on axioms: [propext, Quot.sound]
+'Elevator.current_hold_leaves_boarded' depends on axioms: [propext, Quot.sound]
+'Elevator.optional_hold_guard_exact' depends on axioms: [propext, Quot.sound]
+'Elevator.optional_hold_guard_max_extra' depends on axioms: [propext, Quot.sound]
+'Elevator.optional_hold_overspent_impossible' depends on axioms: [propext, Quot.sound]
+'Elevator.optional_hold_guard_violation' depends on axioms: [propext, Quot.sound]
+'Elevator.optional_hold_no_pending' depends on axioms: [propext, Quot.sound]
+'Elevator.example_directional_quota_assignments' does not depend on any axioms
+'Elevator.example_hold_deadline_trace' does not depend on any axioms
+'Elevator.example_hold_release_envelopes' does not depend on any axioms
+'Elevator.example_hold_guard_violation' does not depend on any axioms
+'Elevator.example_rejects_invalid_certificates' does not depend on any axioms
 Exit status: 0
 
-Theorem declarations: 78
+Theorem declarations: 109
+
+Numerical example declarations: 15
 
 Forbidden proof placeholders/custom-axiom declarations: none
 
-SHA-256 Elevator.lean: 4d6ef3975bd31f30e7ec0779c52b2dac173c5ec50953fbb7d4fbba08f50547d6
+SHA-256 Elevator.lean: c2ea53d76be3baab0ee3192176fca4f3be9d328b13d37e349039705e8cfa9fe8
 
-SHA-256 Audit.lean: ab9351a2668adcbe3063eca9611bc4fa79626920edc7ac4051d1dba8015bbfa0
+SHA-256 Audit.lean: 6e0fcc7e657e8bd781f5976163a4f321925a2cbdd71cde8b4d1197db3b8daa2f
 
 SHA-256 lean-toolchain: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
 

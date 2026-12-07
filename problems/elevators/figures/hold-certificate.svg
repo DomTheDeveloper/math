@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1300" viewBox="0 0 1500 1300" role="img" aria-labelledby="title description">
+<title id="title">Hold certificates for an elevator</title>
+<desc id="description">An illustrative fixed-route optional-hold envelope. One car starts at floor zero just after a missed downward departure. The six floors range from minus two to plus three. Passenger A waits at minus two for upward service, with baseline boarding time twenty-three seconds and deadline thirty-three. Passenger B waits at zero for downward service, with baseline boarding time one hundred twenty-seven seconds and deadline one hundred fifty-seven. The early hold x follows the first opening at minus one and delays both passengers. The later hold y follows the seventh opening at plus three, after A alights, and delays only B. The exact feasible region is x and y nonnegative, x at most ten, and x plus y at most thirty. Four left-to-right scenes show a ten-second early hold, A boarding at thirty-three, a twenty-second late hold at ninety-eight, and B boarding at one hundred fifty-seven. The feasible polygon has vertices zero zero, ten zero, ten twenty, and zero thirty. A conservative total-hold cap of ten is a smaller triangle. This synthetic comparison illustrates classical forward-time slack, not a claim of novelty or dispatch superiority. Dom the Developer.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L7,3.5 L0,7 Z" fill="#204d80"/></marker></defs>
+<rect x="0" y="0" width="1500" height="1300" fill="white" stroke="none" rx="0" stroke-width="1.5"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="50" y="62" fill="#202936" font-size="42" text-anchor="start" font-weight="bold">Hold certificates for an elevator</text>
+<text x="50" y="103" fill="#4e5a68" font-size="25" text-anchor="start" font-weight="normal">Two passengers, one fixed route, and an exact optional-hold envelope</text>
+<text x="1450" y="61" fill="#783b53" font-size="18" text-anchor="end" font-weight="bold">RESEARCH PROTOTYPE</text>
+<text x="50" y="145" fill="#204d80" font-size="26" text-anchor="start" font-weight="bold">Example: x = 10 s early, y = 20 s late</text>
+<circle cx="878" cy="137" r="7" fill="#176d65" stroke="none" stroke-width="1"/>
+<text x="895" y="145" fill="#176d65" font-size="22" text-anchor="start" font-weight="bold">A: bottom → top</text>
+<circle cx="1161" cy="137" r="7" fill="#783b53" stroke="none" stroke-width="1"/>
+<text x="1178" y="145" fill="#783b53" font-size="22" text-anchor="start" font-weight="bold">B: floor 0 → down</text>
+<rect x="50" y="170" width="320" height="400" fill="#fbfcfe" stroke="#d4dce4" rx="9" stroke-width="1.5"/>
+<circle cx="79" cy="201" r="16" fill="#204d80" stroke="none" stroke-width="1"/>
+<text x="79" y="207" fill="white" font-size="20" text-anchor="middle" font-weight="bold">1</text>
+<text x="105" y="208" fill="#202936" font-size="23" text-anchor="start" font-weight="bold">Early hold</text>
+<text x="210" y="244" fill="#204d80" font-size="30" text-anchor="middle" font-weight="bold">t = 10 s</text>
+<text x="210" y="269" fill="#4e5a68" font-size="17" text-anchor="middle" font-weight="normal">Opening event 1</text>
+<rect x="170" y="283" width="88" height="235" fill="#f0f4f8" stroke="none" rx="3" stroke-width="1.5"/>
+<path d="M102,510 L344,510" fill="none" stroke="#d9dfe5" stroke-width="1"/>
+<text x="87" y="516" fill="#4e5a68" font-size="18" text-anchor="end" font-weight="normal">−2</text>
+<path d="M102,472 L344,472" fill="none" stroke="#d9dfe5" stroke-width="1"/>
+<text x="87" y="478" fill="#4e5a68" font-size="18" text-anchor="end" font-weight="normal">−1</text>
+<path d="M102,434 L344,434" fill="none" stroke="#b8a1ab" stroke-width="2"/>
+<text x="87" y="440" fill="#783b53" font-size="18" text-anchor="end" font-weight="bold">0</text>
+<path d="M102,396 L344,396" fill="none" stroke="#d9dfe5" stroke-width="1"/>
+<text x="87" y="402" fill="#4e5a68" font-size="18" text-anchor="end" font-weight="normal">+1</text>
+<path d="M102,358 L344,358" fill="none" stroke="#d9dfe5" stroke-width="1"/>
+<text x="87" y="364" fill="#4e5a68" font-size="18" text-anchor="end" font-weight="normal">+2</text>
+<path d="M102,320 L344,320" fill="none" stroke="#d9dfe5" stroke-width="1"/>
+<text x="87" y="326" fill="#4e5a68" font-size="18" text-anchor="end" font-weight="normal">+3</text>
+<path d="M170,283 L170,518" fill="none" stroke="#bdc9d7" stroke-width="1.5"/>
+<path d="M258,283 L258,518" fill="none" stroke="#bdc9d7" stroke-width="1.5"/>
+<circle cx="310" cy="483" r="5.2" fill="#176d65" stroke="none" stroke-width="1"/>
+<path d="M310,489 L310,500" fill="none" stroke="#176d65" stroke-width="2.8"/>
+<path d="M310,493 L302,499" fill="none" stroke="#176d65" stroke-width="2.8"/>
+<path d="M310,493 L318,499" fill="none" stroke="#176d65" stroke-width="2.8"/>
+<path d="M310,500 L304,509" fill="none" stroke="#176d65" stroke-width="2.8"/>
+<path d="M310,500 L316,509" fill="none" stroke="#176d65" stroke-width="2.8"/>
+<text x="329" y="497" fill="#176d65" font-size="19" text-anchor="start" font-weight="bold">A</text>
+<circle cx="310" cy="407" r="5.2" fill="#783b53" stroke="none" stroke-width="1"/>
+<path d="M310,413 L310,424" fill="none" stroke="#783b53" stroke-width="2.8"/>
+<path d="M310,417 L302,423" fill="none" stroke="#783b53" stroke-width="2.8"/>
+<path d="M310,417 L318,423" fill="none" stroke="#783b53" stroke-width="2.8"/>
+<path d="M310,424 L304,433" fill="none" stroke="#783b53" stroke-width="2.8"/>
+<path d="M310,424 L316,433" fill="none" stroke="#783b53" stroke-width="2.8"/>
+<text x="329" y="421" fill="#783b53" font-size="19" text-anchor="start" font-weight="bold">B</text>
+<rect x="174" y="435" width="80" height="37" fill="#e7eef7" stroke="#204d80" rx="3" stroke-width="2.8"/>
+<path d="M214,437 L214,470" fill="none" stroke="#b4c4d6" stroke-width="1.5"/>
+<text x="214" y="459" fill="#204d80" font-size="14" text-anchor="middle" font-weight="bold">CAR</text>
+<path d="M149,437 L149,469" fill="none" stroke="#204d80" stroke-width="3" marker-end="url(#arrow)"/>
+<circle cx="283" cy="453" r="12" fill="#e3edf8" stroke="#204d80" stroke-width="1.5"/>
+<path d="M280,448 L280,458" fill="none" stroke="#204d80" stroke-width="2.5"/>
+<path d="M286,448 L286,458" fill="none" stroke="#204d80" stroke-width="2.5"/>
+<text x="210" y="541" fill="#204d80" font-size="21" text-anchor="middle" font-weight="bold">Extra hold x = 10 s</text>
+<text x="210" y="561" fill="#4e5a68" font-size="17" text-anchor="middle" font-weight="normal">A and B still waiting</text>
+<rect x="410" y="170" width="320" height="400" fill="#fbfcfe" stroke="#d4dce4" rx="9" stroke-width="1.5"/>
+<circle cx="439" cy="201" r="16" fill="#204d80" stroke="none" stroke-width="1"/>
+<text x="439" y="207" fill="white" font-size="20" text-anchor="middle" font-weight="bold">2</text>
+<text x="465" y="208" fill="#202936" font-size="23" text-anchor="start" font-weight="bold">A boards upward</text>
+<text x="570" y="244" fill="#204d80" font-size="30" text-anchor="middle" font-weight="bold">t = 33 s</text>
+<text x="570" y="269" fill="#4e5a68" font-size="17" text-anchor="middle" font-weight="normal">Opening event 2</text>
+<rect x="530" y="283" width="88" height="235" fill="#f0f4f8" stroke="none" rx="3" stroke-width="1.5"/>
+<path d="M462,510 L704,510" fill="none" stroke="#d9dfe5" stroke-width="1"/>
+<text x="447" y="516" fill="#4e5a68" font-size="18" text-anchor="end" font-weight="normal">−2</text>
+<path d="M462,472 L704,472" fill="none" stroke="#d9dfe5" stroke-width="1"/>
+<text x="447" y="478" fill="#4e5a68" font-size="18" text-anchor="end" font-weight="normal">−1</text>
+<path d="M462,434 L704,434" fill="none" stroke="#b8a1ab" stroke-width="2"/>
+<text x="447" y="440" fill="#783b53" font-size="18" text-anchor="end" font-weight="bold">0</text>
+<path d="M462,396 L704,396" fill="none" stroke="#d9dfe5" stroke-width="1"/>
+<text x="447" y="402" fill="#4e5a68" font-size="18" text-anchor="end" font-weight="normal">+1</text>
+<path d="M462,358 L704,358" fill="none" stroke="#d9dfe5" stroke-width="1"/>
+<text x="447" y="364" fill="#4e5a68" font-size="18" text-anchor="end" font-weight="normal">+2</text>
+<path d="M462,320 L704,320" fill="none" stroke="#d9dfe5" stroke-width="1"/>
+<text x="447" y="326" fill="#4e5a68" font-size="18" text-anchor="end" font-weight="normal">+3</text>
+<path d="M530,283 L530,518" fill="none" stroke="#bdc9d7" stroke-width="1.5"/>
+<path d="M618,283 L618,518" fill="none" stroke="#bdc9d7" stroke-width="1.5"/>
+<circle cx="670" cy="407" r="5.2" fill="#783b53" stroke="none" stroke-width="1"/>
+<path d="M670,413 L670,424" fill="none" stroke="#783b53" stroke-width="2.8"/>
+<path d="M670,417 L662,423" fill="none" stroke="#783b53" stroke-width="2.8"/>
+<path d="M670,417 L678,423" fill="none" stroke="#783b53" stroke-width="2.8"/>
+<path d="M670,424 L664,433" fill="none" stroke="#783b53" stroke-width="2.8"/>
+<path d="M670,424 L676,433" fill="none" stroke="#783b53" stroke-width="2.8"/>
+<text x="689" y="421" fill="#783b53" font-size="19" text-anchor="start" font-weight="bold">B</text>
+<rect x="534" y="473" width="80" height="37" fill="#e7eef7" stroke="#204d80" rx="3" stroke-width="2.8"/>
+<path d="M574,475 L574,508" fill="none" stroke="#b4c4d6" stroke-width="1.5"/>
+<circle cx="562" cy="481" r="5.2" fill="#176d65" stroke="none" stroke-width="1"/>
+<path d="M562,487 L562,498" fill="none" stroke="#176d65" stroke-width="2.8"/>
+<path d="M562,491 L554,497" fill="none" stroke="#176d65" stroke-width="2.8"/>
+<path d="M562,491 L570,497" fill="none" stroke="#176d65" stroke-width="2.8"/>
+<path d="M562,498 L556,507" fill="none" stroke="#176d65" stroke-width="2.8"/>
+<path d="M562,498 L568,507" fill="none" stroke="#176d65" stroke-width="2.8"/>
+<text x="578" y="495" fill="#176d65" font-size="19" text-anchor="start" font-weight="bold">A</text>
+<path d="M509,507 L509,475" fill="none" stroke="#204d80" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="570" y="541" fill="#176d65" font-size="21" text-anchor="middle" font-weight="bold">A boards at 33 s</text>
+<text x="570" y="561" fill="#4e5a68" font-size="17" text-anchor="middle" font-weight="normal">A&#x27;s boarding deadline met</text>
+<rect x="770" y="170" width="320" height="400" fill="#fbfcfe" stroke="#d4dce4" rx="9" stroke-width="1.5"/>
+<circle cx="799" cy="201" r="16" fill="#204d80" stroke="none" stroke-width="1"/>
+<text x="799" y="207" fill="white" font-size="20" text-anchor="middle" font-weight="bold">3</text>
+<text x="825" y="208" fill="#202936" font-size="23" text-anchor="start" font-weight="bold">Late hold</text>
+<text x="930" y="244" fill="#204d80" font-size="30" text-anchor="middle" font-weight="bold">t = 98 s</text>
+<text x="930" y="269" fill="#4e5a68" font-size="17" text-anchor="middle" font-weight="normal">Opening event 7</text>
+<rect x="890" y="283" width="88" height="235" fill="#f0f4f8" stroke="none" rx="3" stroke-width="1.5"/>
+<path d="M822,510 L1064,510" fill="none" stroke="#d9dfe5" stroke-width="1"/>
+<text x="807" y="516" fill="#4e5a68" font-size="18" text-anchor="end" font-weight="normal">−2</text>
+<path d="M822,472 L1064,472" fill="none" stroke="#d9dfe5" stroke-width="1"/>
+<text x="807" y="478" fill="#4e5a68" font-size="18" text-anchor="end" font-weight="normal">−1</text>
+<path d="M822,434 L1064,434" fill="none" stroke="#b8a1ab" stroke-width="2"/>
+<text x="807" y="440" fill="#783b53" font-size="18" text-anchor="end" font-weight="bold">0</text>
+<path d="M822,396 L1064,396" fill="none" stroke="#d9dfe5" stroke-width="1"/>
+<text x="807" y="402" fill="#4e5a68" font-size="18" text-anchor="end" font-weight="normal">+1</text>
+<path d="M822,358 L1064,358" fill="none" stroke="#d9dfe5" stroke-width="1"/>
+<text x="807" y="364" fill="#4e5a68" font-size="18" text-anchor="end" font-weight="normal">+2</text>
+<path d="M822,320 L1064,320" fill="none" stroke="#d9dfe5" stroke-width="1"/>
+<text x="807" y="326" fill="#4e5a68" font-size="18" text-anchor="end" font-weight="normal">+3</text>
+<path d="M890,283 L890,518" fill="none" stroke="#bdc9d7" stroke-width="1.5"/>
+<path d="M978,283 L978,518" fill="none" stroke="#bdc9d7" stroke-width="1.5"/>
+<circle cx="1030" cy="293" r="5.2" fill="#176d65" stroke="none" stroke-width="1"/>
+<path d="M1030,299 L1030,310" fill="none" stroke="#176d65" stroke-width="2.8"/>
+<path d="M1030,303 L1022,309" fill="none" stroke="#176d65" stroke-width="2.8"/>
+<path d="M1030,303 L1038,309" fill="none" stroke="#176d65" stroke-width="2.8"/>
+<path d="M1030,310 L1024,319" fill="none" stroke="#176d65" stroke-width="2.8"/>
+<path d="M1030,310 L1036,319" fill="none" stroke="#176d65" stroke-width="2.8"/>
+<text x="1049" y="307" fill="#176d65" font-size="19" text-anchor="start" font-weight="bold">A</text>
+<circle cx="1030" cy="407" r="5.2" fill="#783b53" stroke="none" stroke-width="1"/>
+<path d="M1030,413 L1030,424" fill="none" stroke="#783b53" stroke-width="2.8"/>
+<path d="M1030,417 L1022,423" fill="none" stroke="#783b53" stroke-width="2.8"/>
+<path d="M1030,417 L1038,423" fill="none" stroke="#783b53" stroke-width="2.8"/>
+<path d="M1030,424 L1024,433" fill="none" stroke="#783b53" stroke-width="2.8"/>
+<path d="M1030,424 L1036,433" fill="none" stroke="#783b53" stroke-width="2.8"/>
+<text x="1049" y="421" fill="#783b53" font-size="19" text-anchor="start" font-weight="bold">B</text>
+<rect x="894" y="283" width="80" height="37" fill="#e7eef7" stroke="#204d80" rx="3" stroke-width="2.8"/>
+<path d="M934,285 L934,318" fill="none" stroke="#b4c4d6" stroke-width="1.5"/>
+<text x="934" y="307" fill="#204d80" font-size="14" text-anchor="middle" font-weight="bold">CAR</text>
+<path d="M869,285 L869,317" fill="none" stroke="#204d80" stroke-width="3" marker-end="url(#arrow)"/>
+<circle cx="1003" cy="301" r="12" fill="#e3edf8" stroke="#204d80" stroke-width="1.5"/>
+<path d="M1000,296 L1000,306" fill="none" stroke="#204d80" stroke-width="2.5"/>
+<path d="M1006,296 L1006,306" fill="none" stroke="#204d80" stroke-width="2.5"/>
+<text x="930" y="541" fill="#204d80" font-size="21" text-anchor="middle" font-weight="bold">Extra hold y = 20 s</text>
+<text x="930" y="561" fill="#4e5a68" font-size="17" text-anchor="middle" font-weight="normal">A alights before this hold</text>
+<rect x="1130" y="170" width="320" height="400" fill="#fbfcfe" stroke="#d4dce4" rx="9" stroke-width="1.5"/>
+<circle cx="1159" cy="201" r="16" fill="#204d80" stroke="none" stroke-width="1"/>
+<text x="1159" y="207" fill="white" font-size="20" text-anchor="middle" font-weight="bold">4</text>
+<text x="1185" y="208" fill="#202936" font-size="23" text-anchor="start" font-weight="bold">B boards down</text>
+<text x="1290" y="244" fill="#204d80" font-size="30" text-anchor="middle" font-weight="bold">t = 157 s</text>
+<text x="1290" y="269" fill="#4e5a68" font-size="17" text-anchor="middle" font-weight="normal">Opening event 10</text>
+<rect x="1250" y="283" width="88" height="235" fill="#f0f4f8" stroke="none" rx="3" stroke-width="1.5"/>
+<path d="M1182,510 L1424,510" fill="none" stroke="#d9dfe5" stroke-width="1"/>
+<text x="1167" y="516" fill="#4e5a68" font-size="18" text-anchor="end" font-weight="normal">−2</text>
+<path d="M1182,472 L1424,472" fill="none" stroke="#d9dfe5" stroke-width="1"/>
+<text x="1167" y="478" fill="#4e5a68" font-size="18" text-anchor="end" font-weight="normal">−1</text>
+<path d="M1182,434 L1424,434" fill="none" stroke="#b8a1ab" stroke-width="2"/>
+<text x="1167" y="440" fill="#783b53" font-size="18" text-anchor="end" font-weight="bold">0</text>
+<path d="M1182,396 L1424,396" fill="none" stroke="#d9dfe5" stroke-width="1"/>
+<text x="1167" y="402" fill="#4e5a68" font-size="18" text-anchor="end" font-weight="normal">+1</text>
+<path d="M1182,358 L1424,358" fill="none" stroke="#d9dfe5" stroke-width="1"/>
+<text x="1167" y="364" fill="#4e5a68" font-size="18" text-anchor="end" font-weight="normal">+2</text>
+<path d="M1182,320 L1424,320" fill="none" stroke="#d9dfe5" stroke-width="1"/>
+<text x="1167" y="326" fill="#4e5a68" font-size="18" text-anchor="end" font-weight="normal">+3</text>
+<path d="M1250,283 L1250,518" fill="none" stroke="#bdc9d7" stroke-width="1.5"/>
+<path d="M1338,283 L1338,518" fill="none" stroke="#bdc9d7" stroke-width="1.5"/>
+<circle cx="1390" cy="293" r="5.2" fill="#176d65" stroke="none" stroke-width="1"/>
+<path d="M1390,299 L1390,310" fill="none" stroke="#176d65" stroke-width="2.8"/>
+<path d="M1390,303 L1382,309" fill="none" stroke="#176d65" stroke-width="2.8"/>
+<path d="M1390,303 L1398,309" fill="none" stroke="#176d65" stroke-width="2.8"/>
+<path d="M1390,310 L1384,319" fill="none" stroke="#176d65" stroke-width="2.8"/>
+<path d="M1390,310 L1396,319" fill="none" stroke="#176d65" stroke-width="2.8"/>
+<text x="1409" y="307" fill="#176d65" font-size="19" text-anchor="start" font-weight="bold">A</text>
+<rect x="1254" y="397" width="80" height="37" fill="#e7eef7" stroke="#204d80" rx="3" stroke-width="2.8"/>
+<path d="M1294,399 L1294,432" fill="none" stroke="#b4c4d6" stroke-width="1.5"/>
+<circle cx="1282" cy="405" r="5.2" fill="#783b53" stroke="none" stroke-width="1"/>
+<path d="M1282,411 L1282,422" fill="none" stroke="#783b53" stroke-width="2.8"/>
+<path d="M1282,415 L1274,421" fill="none" stroke="#783b53" stroke-width="2.8"/>
+<path d="M1282,415 L1290,421" fill="none" stroke="#783b53" stroke-width="2.8"/>
+<path d="M1282,422 L1276,431" fill="none" stroke="#783b53" stroke-width="2.8"/>
+<path d="M1282,422 L1288,431" fill="none" stroke="#783b53" stroke-width="2.8"/>
+<text x="1298" y="419" fill="#783b53" font-size="19" text-anchor="start" font-weight="bold">B</text>
+<path d="M1229,399 L1229,431" fill="none" stroke="#204d80" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="1290" y="541" fill="#783b53" font-size="21" text-anchor="middle" font-weight="bold">B boards at 157 s</text>
+<text x="1290" y="561" fill="#4e5a68" font-size="17" text-anchor="middle" font-weight="normal">B&#x27;s boarding deadline met</text>
+<path d="M381,373 L406,373" fill="none" stroke="#204d80" stroke-width="2.8" marker-end="url(#arrow)"/>
+<path d="M741,373 L766,373" fill="none" stroke="#204d80" stroke-width="2.8" marker-end="url(#arrow)"/>
+<path d="M1101,373 L1126,373" fill="none" stroke="#204d80" stroke-width="2.8" marker-end="url(#arrow)"/>
+<text x="50" y="602" fill="#202936" font-size="22" text-anchor="start" font-weight="normal">Fixed visit sequence: −1 → −2 → −1 → 0 → +1 → +2 → +3 → +2 → +1 → 0</text>
+<text x="50" y="633" fill="#4e5a68" font-size="22" text-anchor="start" font-weight="normal">Start at floor 0 just after a missed down departure. Normal legs: 10 s, then nine legs of 13 s.</text>
+<path d="M50,654 L1450,654" fill="none" stroke="#d4dce4" stroke-width="1.5"/>
+<text x="50" y="697" fill="#202936" font-size="30" text-anchor="start" font-weight="bold">Exactly which holds are safe?</text>
+<text x="132" y="732" fill="#202936" font-size="22" text-anchor="start" font-weight="normal">Late hold y (s)</text>
+<path d="M132.0,749 L132.0,1109" fill="none" stroke="#e2e7ed" stroke-width="1"/>
+<path d="M132,1109.0 L727,1109.0" fill="none" stroke="#e2e7ed" stroke-width="1"/>
+<text x="132.0" y="1138" fill="#4e5a68" font-size="20" text-anchor="middle" font-weight="normal">0</text>
+<text x="115" y="1116.0" fill="#4e5a68" font-size="20" text-anchor="end" font-weight="normal">0</text>
+<path d="M217.0,749 L217.0,1109" fill="none" stroke="#e2e7ed" stroke-width="1"/>
+<path d="M132,1057.5714285714287 L727,1057.5714285714287" fill="none" stroke="#e2e7ed" stroke-width="1"/>
+<text x="217.0" y="1138" fill="#4e5a68" font-size="20" text-anchor="middle" font-weight="normal">5</text>
+<text x="115" y="1064.5714285714287" fill="#4e5a68" font-size="20" text-anchor="end" font-weight="normal">5</text>
+<path d="M302.0,749 L302.0,1109" fill="none" stroke="#e2e7ed" stroke-width="1"/>
+<path d="M132,1006.1428571428571 L727,1006.1428571428571" fill="none" stroke="#e2e7ed" stroke-width="1"/>
+<text x="302.0" y="1138" fill="#4e5a68" font-size="20" text-anchor="middle" font-weight="normal">10</text>
+<text x="115" y="1013.1428571428571" fill="#4e5a68" font-size="20" text-anchor="end" font-weight="normal">10</text>
+<path d="M387.0,749 L387.0,1109" fill="none" stroke="#e2e7ed" stroke-width="1"/>
+<path d="M132,954.7142857142858 L727,954.7142857142858" fill="none" stroke="#e2e7ed" stroke-width="1"/>
+<text x="387.0" y="1138" fill="#4e5a68" font-size="20" text-anchor="middle" font-weight="normal">15</text>
+<text x="115" y="961.7142857142858" fill="#4e5a68" font-size="20" text-anchor="end" font-weight="normal">15</text>
+<path d="M472.0,749 L472.0,1109" fill="none" stroke="#e2e7ed" stroke-width="1"/>
+<path d="M132,903.2857142857143 L727,903.2857142857143" fill="none" stroke="#e2e7ed" stroke-width="1"/>
+<text x="472.0" y="1138" fill="#4e5a68" font-size="20" text-anchor="middle" font-weight="normal">20</text>
+<text x="115" y="910.2857142857143" fill="#4e5a68" font-size="20" text-anchor="end" font-weight="normal">20</text>
+<path d="M557.0,749 L557.0,1109" fill="none" stroke="#e2e7ed" stroke-width="1"/>
+<path d="M132,851.8571428571429 L727,851.8571428571429" fill="none" stroke="#e2e7ed" stroke-width="1"/>
+<text x="557.0" y="1138" fill="#4e5a68" font-size="20" text-anchor="middle" font-weight="normal">25</text>
+<text x="115" y="858.8571428571429" fill="#4e5a68" font-size="20" text-anchor="end" font-weight="normal">25</text>
+<path d="M642.0,749 L642.0,1109" fill="none" stroke="#e2e7ed" stroke-width="1"/>
+<path d="M132,800.4285714285714 L727,800.4285714285714" fill="none" stroke="#e2e7ed" stroke-width="1"/>
+<text x="642.0" y="1138" fill="#4e5a68" font-size="20" text-anchor="middle" font-weight="normal">30</text>
+<text x="115" y="807.4285714285714" fill="#4e5a68" font-size="20" text-anchor="end" font-weight="normal">30</text>
+<path d="M727.0,749 L727.0,1109" fill="none" stroke="#e2e7ed" stroke-width="1"/>
+<path d="M132,749.0 L727,749.0" fill="none" stroke="#e2e7ed" stroke-width="1"/>
+<text x="727.0" y="1138" fill="#4e5a68" font-size="20" text-anchor="middle" font-weight="normal">35</text>
+<text x="115" y="756.0" fill="#4e5a68" font-size="20" text-anchor="end" font-weight="normal">35</text>
+<polygon points="132.0,1109.0 302.0,1109.0 302.0,903.2857142857143 132.0,800.4285714285714" fill="#d9eaf7" stroke="#204d80" stroke-width="3"/>
+<polygon points="132.0,1109.0 302.0,1109.0 132.0,1006.1428571428571" fill="#fae8bd" stroke="#8b5a0d" stroke-width="3" stroke-dasharray="7 5"/>
+<path d="M302.0,903.2857142857143 L642.0,1109.0" fill="none" stroke="#9aafc3" stroke-width="2" stroke-dasharray="7 6"/>
+<path d="M132,749 L132,1109" fill="none" stroke="#202936" stroke-width="1.6"/>
+<path d="M132,1109 L727,1109" fill="none" stroke="#202936" stroke-width="1.6"/>
+<text x="429.5" y="1171" fill="#202936" font-size="23" text-anchor="middle" font-weight="normal">Early hold x (s)</text>
+<text x="455.0" y="987.8571428571429" fill="#4e5a68" font-size="22" text-anchor="start" font-weight="normal">x + y = 30</text>
+<text x="315.0" y="790.1428571428571" fill="#204d80" font-size="20" text-anchor="start" font-weight="normal">x = 10</text>
+<path d="M302.0,800.4285714285714 L302.0,903.2857142857143" fill="none" stroke="#204d80" stroke-width="1.6" stroke-dasharray="7 6"/>
+<circle cx="302.0" cy="903.2857142857143" r="8.5" fill="#204d80" stroke="white" stroke-width="2.5"/>
+<path d="M314.0,903.2857142857143 L340.0,903.2857142857143" fill="none" stroke="#204d80" stroke-width="2"/>
+<text x="349.0" y="911.2857142857143" fill="#204d80" font-size="25" text-anchor="start" font-weight="bold">(10, 20)</text>
+<text x="167.7" y="913.5714285714286" fill="#204d80" font-size="22" text-anchor="start" font-weight="bold">Exact</text>
+<text x="167.7" y="944.4285714285714" fill="#204d80" font-size="22" text-anchor="start" font-weight="bold">envelope</text>
+<text x="145.6" y="1093.5714285714287" fill="#8b5a0d" font-size="18" text-anchor="start" font-weight="bold">10 s cap</text>
+<rect x="805" y="678" width="645" height="194" fill="#f5f8fb" stroke="#d4dce4" rx="7" stroke-width="1.5"/>
+<text x="827" y="714" fill="#202936" font-size="28" text-anchor="start" font-weight="bold">Boarding-deadline ledger</text>
+<text x="827" y="751" fill="#4e5a68" font-size="20" text-anchor="start" font-weight="normal">Passenger</text>
+<text x="1095" y="751" fill="#4e5a68" font-size="20" text-anchor="middle" font-weight="normal">Base</text>
+<text x="1222" y="751" fill="#4e5a68" font-size="20" text-anchor="middle" font-weight="normal">Deadline</text>
+<text x="1360" y="751" fill="#4e5a68" font-size="20" text-anchor="middle" font-weight="normal">Slack</text>
+<text x="827" y="792" fill="#176d65" font-size="23" text-anchor="start" font-weight="bold">A: bottom, up</text>
+<text x="1095" y="792" fill="#176d65" font-size="23" text-anchor="middle" font-weight="bold">23 s</text>
+<text x="1222" y="792" fill="#176d65" font-size="23" text-anchor="middle" font-weight="bold">33 s</text>
+<text x="1360" y="792" fill="#176d65" font-size="23" text-anchor="middle" font-weight="bold">10 s</text>
+<text x="827" y="838" fill="#783b53" font-size="23" text-anchor="start" font-weight="bold">B: floor 0, down</text>
+<text x="1095" y="838" fill="#783b53" font-size="23" text-anchor="middle" font-weight="bold">127 s</text>
+<text x="1222" y="838" fill="#783b53" font-size="23" text-anchor="middle" font-weight="bold">157 s</text>
+<text x="1360" y="838" fill="#783b53" font-size="23" text-anchor="middle" font-weight="bold">30 s</text>
+<rect x="805" y="889" width="645" height="167" fill="#edf4fb" stroke="#b9ccdf" rx="7" stroke-width="1.5"/>
+<text x="827" y="923" fill="#202936" font-size="25" text-anchor="start" font-weight="bold">A pays x. B pays x + y.</text>
+<text x="827" y="958" fill="#202936" font-size="25" text-anchor="start" font-weight="normal">23 + x ≤ 33;   127 + x + y ≤ 157</text>
+<text x="827" y="1000" fill="#204d80" font-size="30" text-anchor="start" font-weight="bold">x ≤ 10,   x + y ≤ 30</text>
+<text x="827" y="1034" fill="#204d80" font-size="23" text-anchor="start" font-weight="normal">with x ≥ 0 and y ≥ 0</text>
+<rect x="805" y="1073" width="645" height="112" fill="#fffaf0" stroke="#ded0b3" rx="7" stroke-width="1.5"/>
+<text x="827" y="1107" fill="#8b5a0d" font-size="25" text-anchor="start" font-weight="bold">Uniform total cap: x + y ≤ 10 s</text>
+<text x="827" y="1140" fill="#204d80" font-size="25" text-anchor="start" font-weight="bold">Exact plan: 10 + 20 = 30 s of holding</text>
+<text x="827" y="1171" fill="#202936" font-size="20" text-anchor="start" font-weight="normal">A&#x27;s completed boarding no longer limits the later hold.</text>
+<path d="M50,1205 L1450,1205" fill="none" stroke="#d4dce4" stroke-width="1.5"/>
+<text x="50" y="1235" fill="#4e5a68" font-size="20" text-anchor="start" font-weight="normal">Assumptions: fixed route, reserved seats, bounded normal leg costs, and holds only at the two marked events.</text>
+<text x="50" y="1262" fill="#4e5a68" font-size="20" text-anchor="start" font-weight="normal">Shown times use the stated budgets exactly; smaller normal costs give earlier service. Inputs are illustrative.</text>
+<text x="50" y="1289" fill="#4e5a68" font-size="19" text-anchor="start" font-weight="normal">Classical forward-time slack, illustrated. Synthetic baseline comparison; no dispatch-superiority claim.</text>
+<text x="1450" y="1289" fill="#4e5a68" font-size="19" text-anchor="end" font-weight="normal">Dom the Developer</text>
+</g></svg>

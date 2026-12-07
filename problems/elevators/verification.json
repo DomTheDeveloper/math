@@ -3,20 +3,21 @@
   "author": "Dom the Developer",
   "publication_date": "2026-12-06",
   "status": "passed",
-  "base_commit": "ebea1fe3dc4155848a105113c46f1b0766ba8392",
+  "base_commit": "91118542d896e187ecb8aee02eb965a374f2a2fc",
   "pdf": {
     "compiler": "Tectonic 0.17.0",
     "command": "tectonic --keep-logs --outdir <temporary output directory> paper.tex",
     "exit_status": 0,
     "page_count": 10,
-    "vector_tikz_diagrams": 7,
+    "vector_tikz_diagrams": 8,
     "metadata_author": "Dom the Developer",
-    "visual_review": "All ten pages reviewed by the paper editor; root re-inspected revised pages 1, 2, 6, 7, 9 and 10 from the final build. No layout defects. Page 5 retains the cabin/person storyboard; page 7 adds timing bars and the floor-count graph.",
+    "visual_review": "Root inspected revised pages 1, 7, 8, 9, and 10 of the final build and the new standalone certificate graphic. Pages 2–6 retain the previously reviewed layout. Independent reviewer checked page 9 theorem, polygon, source claims, and page count. No clipping or collisions found.",
     "tex_warnings": 0,
     "overfull_or_underfull_boxes": 0,
     "unresolved_references": 0,
     "replacement_characters": 0,
-    "near_edge_text_blocks": 0
+    "near_edge_text_blocks": 0,
+    "references": 16
   },
   "lean": {
     "version": "4.19.0",
@@ -24,7 +25,7 @@
     "dependencies": [
       "bundled Std"
     ],
-    "theorem_declarations": 78,
+    "theorem_declarations": 109,
     "commands": [
       "lake build",
       "lake env lean Audit.lean"
@@ -40,9 +41,10 @@
     "custom_axioms": 0,
     "unproved_placeholders": 0,
     "native_decision_shortcuts": 0,
-    "axiom_free_numerical_examples": 10,
+    "axiom_free_numerical_examples": 15,
     "audit": "lean/verification.txt",
-    "source_sha256": "4d6ef3975bd31f30e7ec0779c52b2dac173c5ec50953fbb7d4fbba08f50547d6"
+    "source_sha256": "c2ea53d76be3baab0ee3192176fca4f3be9d328b13d37e349039705e8cfa9fe8",
+    "theorems_added_in_revision": 31
   },
   "exact_numerical_checks": {
     "command": "python3 code/verify.py",
@@ -80,23 +82,26 @@
       "triangular_flight_cases": 94
     },
     "results": "code/results.json",
-    "combined_rational_phase_samples": 988710
+    "combined_rational_phase_samples": 988710,
+    "revision_note": "The original verifier and recorded 2,247,789-assertion results are unchanged in this revision; their prior successful run is retained."
   },
   "web_page": {
     "static_html_parse": "passed",
     "duplicate_ids": 0,
-    "local_links_checked": 28,
+    "local_links_checked": 23,
     "local_link_targets": "passed",
     "fragment_targets": "passed",
+    "fragment_links_checked": 25,
     "browser_rendering": "Not run: no browser executable was available in the execution environment.",
-    "responsive_design": "Responsive CSS, scalable inline SVG and horizontally scrollable precise storyboards/infographic; static source inspection only.",
-    "image_targets_checked": 2,
-    "svg_xml_parse": "passed"
+    "responsive_design": "Responsive CSS and scalable figures, with horizontally scrollable precise storyboards; static source inspection only.",
+    "image_targets_checked": 3,
+    "svg_xml_parse": "passed",
+    "svg_files_checked": 3
   },
   "scope": {
-    "formalized": "Natural-number opening geometry, phase gaps, explicit route costs, residual and door-window arithmetic, minimax placement, FIFO batch arithmetic, unbounded-hold obstruction, and numerical examples. The extension derives skipped-observer stop counts from ordered routes, bounded dwell sums, sharpness and bottom/global comparisons. Passing/stopping cost decomposition and monotonicity, total-floor formulas, fixed-building bottom-start maximum, boundary/holding budgets, arbitrary finite holds, and unbounded counts of bounded activations.",
-    "model_assumptions": "A full-sweep service policy, physical correspondence to tick slots, usable capacity, controller fairness and FIFO enforcement as stated in the paper.",
-    "written_derivations": "Continuous suprema and probability distributions, integrals, multi-car phase optimization, physical proper time and the illustrative perception model. Ideal triangular/trapezoidal motion and physical boundary allocation; component calibration is illustrative, not empirical certification.",
+    "formalized": "Natural-number opening geometry, phase gaps, explicit route costs, residual and door-window arithmetic, minimax placement, FIFO batch arithmetic, unbounded-hold obstruction, and numerical examples. The extension derives skipped-observer stop counts from ordered routes, bounded dwell sums, sharpness and bottom/global comparisons. Passing/stopping cost decomposition and monotonicity, total-floor formulas, fixed-building bottom-start maximum, boundary/holding budgets, arbitrary finite holds, and unbounded counts of bounded activations. The new extension proves robust prefix holding feasibility, a valid-index/baseline-aware Boolean checker, componentwise actual-normal-trace soundness, first directional-quota prefix arithmetic, a static pending-passenger envelope, maximal optional-hold guard and violated-passenger witness.",
+    "model_assumptions": "A full-sweep service policy, physical correspondence to tick slots, usable capacity, controller fairness and FIFO enforcement as stated in the paper. Fixed guaranteed boarding indices; physically valid seat reservations, consistency between queue quota streams, and finite normal-time bounds. Robust necessity assumes jointly attainable normal-time maxima.",
+    "written_derivations": "Continuous suprema and probability distributions, integrals, multi-car phase optimization, physical proper time and the illustrative perception model. Ideal triangular/trapezoidal motion and physical boundary allocation; component calibration is illustrative, not empirical certification. Measured-elapsed runtime slack reclamation is derived in writing and checked in Python, not claimed as Lean-formalized. Runtime necessity assumes remaining maxima are jointly attainable conditional on observed history.",
     "finite_checks": "Finite numerical validation is not a substitute for all-input proofs."
   },
   "source_hygiene": {
@@ -104,8 +109,20 @@
     "public_author": "Dom the Developer",
     "files": {
       "README.md": {
-        "bytes": 17517,
-        "sha256": "e0d9b1e5bcbf755f295e94f7278dcd5318299a2283e61b559bd58910d69cf80c"
+        "bytes": 26561,
+        "sha256": "ce6c487eeecbb06ca5db403a2d455539f737d8ac2eb4e51aeb094f94888ebd50"
+      },
+      "code/certificate_example.json": {
+        "bytes": 28959,
+        "sha256": "a52c98f7ee7b10734be3f7c79c24e15962b33dc2422bc770514e889689ad2404"
+      },
+      "code/certificate_results.json": {
+        "bytes": 5703,
+        "sha256": "483c6569cd2bc8fc21e3598e82df2001147e8c0644cad6c1a21a4cfeed47a864"
+      },
+      "code/hold_certificate.py": {
+        "bytes": 44906,
+        "sha256": "582517f69d40355cb50c1b016823b423ca0ce08c5e7d35de30c871e6b3e4853b"
       },
       "code/results.json": {
         "bytes": 14480,
@@ -127,9 +144,25 @@
         "bytes": 32079,
         "sha256": "2af700fe05b287d0f1a79528ebaae396374d6470901a09134a97aeb3e3f03e50"
       },
+      "figures/hold-certificate.pdf": {
+        "bytes": 269729,
+        "sha256": "7cdeb10df2fb973679cb17dda009c1165e84f70ec5a9ad9f619314eddf406d88"
+      },
+      "figures/hold-certificate.png": {
+        "bytes": 760608,
+        "sha256": "941c4d58bec38ae6bd5d06e5677c5f924251f825ea9022c96d14b0ae60005bb7"
+      },
+      "figures/hold-certificate.svg": {
+        "bytes": 27457,
+        "sha256": "f841d35e7cd5fee91aec903836686ceabe379ed2986e151e9589051e7a9128d0"
+      },
       "figures/make_downward_wait.py": {
         "bytes": 10092,
         "sha256": "4017f09fb094ac9a971a0acf2f312b4bde7398249a852f02847c4ca40155d00f"
+      },
+      "figures/make_hold_certificate.py": {
+        "bytes": 17059,
+        "sha256": "df547b7e5fbc4b71f750fdf25ebcf4bcd247fa8ee7b713837139e2be219e96dd"
       },
       "figures/make_pass_stop_hold.py": {
         "bytes": 9952,
@@ -148,24 +181,24 @@
         "sha256": "9cd2122afe3306c2a9574d5bdab90dc3cc356778014a3b2b324bfe95fa085e0e"
       },
       "index.html": {
-        "bytes": 34466,
-        "sha256": "39722d266de6d43fdf15feab7bb8825b48d6f9f983a7a385d25b7f3c90470634"
+        "bytes": 45739,
+        "sha256": "4a953d9620d942dcc86cef9c09c053e63e3387ad73bb7042e6f20d1454cd667c"
       },
       "lean/.gitignore": {
         "bytes": 23,
         "sha256": "47f2e05258d3593cfc3e6ecc72029f5fe86698aa209bcf8afef9a1236b072dc3"
       },
       "lean/Audit.lean": {
-        "bytes": 3705,
-        "sha256": "ab9351a2668adcbe3063eca9611bc4fa79626920edc7ac4051d1dba8015bbfa0"
+        "bytes": 5295,
+        "sha256": "6e0fcc7e657e8bd781f5976163a4f321925a2cbdd71cde8b4d1197db3b8daa2f"
       },
       "lean/Elevator.lean": {
-        "bytes": 31562,
-        "sha256": "4d6ef3975bd31f30e7ec0779c52b2dac173c5ec50953fbb7d4fbba08f50547d6"
+        "bytes": 51478,
+        "sha256": "c2ea53d76be3baab0ee3192176fca4f3be9d328b13d37e349039705e8cfa9fe8"
       },
       "lean/README.md": {
-        "bytes": 14477,
-        "sha256": "0012a583357fd2ef5b2abb74a5c3e43b9c056cdc09cdafcba3b5fc4b82f98dbb"
+        "bytes": 21220,
+        "sha256": "421cb1a382363b36ec9d783d741798b93952bed5f63048fc3f5bb4224dee9b8f"
       },
       "lean/lake-manifest.json": {
         "bytes": 122,
@@ -180,20 +213,24 @@
         "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
       },
       "lean/verification.txt": {
-        "bytes": 6408,
-        "sha256": "a5da1bfb999db517e6214df906233074a9e608a2b0ded5f0be79e6a93c8e331a"
+        "bytes": 8832,
+        "sha256": "6363d0e9a58c57d9327159addab81f71dde6359117ac4b20aa7421eed82609c1"
+      },
+      "literature-review.md": {
+        "bytes": 41924,
+        "sha256": "0b7f0bf8ea6d23315104d02780411e214b15e881822d6657005ddc4f282ffcf8"
       },
       "paper.pdf": {
-        "bytes": 135163,
-        "sha256": "8621004a7a11a185b54fbbbc9b388f255d4883456f0c931f4525012c52763164"
+        "bytes": 150656,
+        "sha256": "3de3453e4725f057401c4c88238048799e8977f1caa405e1f58131e592f16749"
       },
       "paper.tex": {
-        "bytes": 37865,
-        "sha256": "6e3c6a611a9af152de153cafbd84016bce8969dabad329fdd41c7de96fe4f871"
+        "bytes": 40891,
+        "sha256": "9478e4a272eb32de72a53b7b7950e37ed6807c754b7603f84f7cdf6db753ee20"
       }
     }
   },
-  "revision": "Separate floor-passing, all-in stopping, boundary, and holding budgets; total-floor waiting bounds",
+  "revision": "Primary-literature review and exact reserved-boarding holding certificate with Lean trace refinement",
   "downward_call": {
     "observer": "Interior floor: N,M >= 1",
     "policy": "Full sweep with no upward dwell at the observer; usable capacity at the next downward opening.",
@@ -285,5 +322,189 @@
     "vector_pdf_pages": 1,
     "visual_review": "Root inspected the final infographic; labels, values, source qualification, and holding distinctions are legible.",
     "generator_checks": "Exact illustrative arithmetic and boundary calibration assertions passed."
+  },
+  "holding_certificate": {
+    "status": "passed",
+    "model": "Fixed finite opening route, immutable passenger deadlines, direction-eligible reserved boarding indices, componentwise normal-leg upper budgets, shared finite post-opening holds.",
+    "exact_criterion": "For each passenger i, sum(h_j for j<q_i) <= D_i - sum(u_r for r<=q_i), after validating q_i and baseline feasibility.",
+    "necessity": "The all-maxima normal trace is a violation witness for a failed prefix inequality. Physical necessity requires that trace to be admissible.",
+    "formal_checker": "boardingCertificateCheck",
+    "formal_checker_equivalence": "boarding_certificate_check_robust_iff",
+    "formal_trace_refinement": "boarding_certificate_trace_sound",
+    "formal_static_guard": "optional_hold_guard_exact",
+    "formal_violation_witness": "optional_hold_guard_violation",
+    "formal_directional_quota": "quota_assignment_is_first and wrong_direction_has_zero_quota; actual reservation validity remains an assumption",
+    "runtime_guard": "min_pending(D_i - elapsed - remaining_normal_upper_i); negative remains infeasible, empty pending set is unbounded",
+    "runtime_reclaimed_credit_scope": "Python and written derivation; outside Lean static-envelope statements",
+    "index_convention": "Lean holds begin after event 1. Python holds_after includes index 0 (initial hold) and n (irrelevant final hold); the cross-language fixture has h0=0.",
+    "commands": [
+      "python3 -B code/hold_certificate.py",
+      "python3 -B code/hold_certificate.py --check code/certificate_example.json"
+    ],
+    "exit_statuses": [
+      0,
+      0
+    ],
+    "counts": {
+      "assertions": 306218,
+      "exhaustive_bounded_actual_traces": 8880,
+      "exhaustive_guard_proposals": 70493,
+      "exhaustive_guard_states": 16025,
+      "exhaustive_hold_plans": 35685,
+      "exhaustive_quota_routes": 2742,
+      "fifo_passenger_reservations": 12714,
+      "fixed_unit_hold_repetitions": 25,
+      "invalid_or_violated_inputs": 16480,
+      "large_finite_hold_witnesses": 5,
+      "observed_credit_acceptances": 1210,
+      "repeated_hold_decisions": 11,
+      "seeded_guard_proposals": 39306,
+      "seeded_rational_routes": 1000
+    },
+    "arithmetic": "fractions.Fraction and integers; no floating-point arithmetic",
+    "independent_oracle": "explicit FIFO tickets, unseen predecessors, event-by-event clock advancement; no reservation formula or prefix-sum use in direct_trace/direct_future_allowed",
+    "results": "code/certificate_results.json",
+    "example": "code/certificate_example.json",
+    "six_floor_example": {
+      "A": {
+        "arrival": 33,
+        "baseline": 23,
+        "deadline": 33,
+        "eligible_visit": 2
+      },
+      "B": {
+        "arrival": 157,
+        "baseline": 127,
+        "deadline": 157,
+        "eligible_visit": 10
+      },
+      "accepted_holds": {
+        "after_1": 10,
+        "after_7": 20
+      },
+      "envelope_total": 30,
+      "faster_first_leg": {
+        "A_arrival": 33,
+        "B_arrival": 157,
+        "first_hold_limit": 14,
+        "hold_after_7": 20,
+        "observed": 6,
+        "online_guard_accepts": true,
+        "static_upper_certificate_accepts": false,
+        "upper": 10
+      },
+      "negative_examples": [
+        {
+          "witness": {
+            "boarding_event": 2,
+            "deadline": 33,
+            "deadline_met": false,
+            "excess": 1,
+            "hold_prefix": 11,
+            "normal_upper_prefix": 23,
+            "passenger": "A",
+            "service_upper_bound": 34,
+            "trace_service_time": 34,
+            "witness_kind": "all normal legs at their declared upper bounds"
+          },
+          "x": 11,
+          "y": 0
+        },
+        {
+          "witness": {
+            "boarding_event": 10,
+            "deadline": 157,
+            "deadline_met": false,
+            "excess": 1,
+            "hold_prefix": 31,
+            "normal_upper_prefix": 127,
+            "passenger": "B",
+            "service_upper_bound": 158,
+            "trace_service_time": 158,
+            "witness_kind": "all normal legs at their declared upper bounds"
+          },
+          "x": 10,
+          "y": 21
+        }
+      ],
+      "uniform_cap": 10
+    },
+    "comparison": "30 seconds total permissible holding versus a conservative fixed 10-second total cap; no state-of-the-art dispatcher or energy-performance claim"
+  },
+  "literature_review": {
+    "file": "literature-review.md",
+    "search_cutoff": "2026-12-06",
+    "annotated_entries": 23,
+    "paper_references": 16,
+    "method": "Targeted citation-led primary-source review; publisher and institutional records, author manuscripts, official conference records, and published technical patent disclosures.",
+    "established_prior_art": [
+      "SCAN and cyclic service",
+      "round-trip and separate travel/stop loss accounting",
+      "maximum-wait objectives",
+      "formal bounded elevator response",
+      "waiting-limit and route-load admission checks",
+      "forward time slack",
+      "robust dispatch and safe reinforcement learning",
+      "SMT and proof-assistant elevator verification"
+    ],
+    "candidate_contribution": "Open parametric Lean holding certificate, bounded event-trace refinement, exact-feasibility checker, and admissible counterexample witnesses for fixed reserved boarding events.",
+    "priority": "Unconfirmed. This targeted review does not establish first-ever status or dispatch-performance superiority.",
+    "access_limits": "Source-by-source notes distinguish full text, manuscripts, abstract-only access, and historical metadata. In particular, the full Isabelle/HOL artifact and full Sorsa article were not audited."
+  },
+  "certificate_graphic": {
+    "files": [
+      "figures/hold-certificate.svg",
+      "figures/hold-certificate.png",
+      "figures/hold-certificate.pdf"
+    ],
+    "generator": "figures/make_hold_certificate.py",
+    "svg_size": [
+      1500,
+      1300
+    ],
+    "png_size": [
+      3000,
+      2600
+    ],
+    "vector_pdf_pages": 1,
+    "embedded_raster_images_in_pdf": 0,
+    "opening_times_seconds": [
+      10,
+      33,
+      98,
+      157
+    ],
+    "full_trace_seconds": [
+      10,
+      33,
+      46,
+      59,
+      72,
+      85,
+      98,
+      131,
+      144,
+      157
+    ],
+    "feasible_polygon_vertices": [
+      [
+        0,
+        0
+      ],
+      [
+        10,
+        0
+      ],
+      [
+        10,
+        20
+      ],
+      [
+        0,
+        30
+      ]
+    ],
+    "visual_review": "Generator author and root inspected the four cabin/passenger stages, exact polygon, ledger, assumptions, and source qualification.",
+    "generator_checks": "Independent timeline, bounds, and polygon assertions passed."
   }
 }

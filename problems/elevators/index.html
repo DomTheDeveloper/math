@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Time Series of Elevators: Waiting Bounds, Scheduling, and Time Dilation | Mathematics work</title>
-  <meta name="description" content="A 10-page mathematical account of elevator waiting: separate passing and stopping times, sharp bounds by floor count, door holding and infinite waits, diagrams, examples, and checked Lean proofs.">
+  <meta name="description" content="A 10-page mathematical account of elevator waiting: separate passing and stopping times, sharp bounds by floor count, door holding, an exact boarding-deadline certificate, prior literature, diagrams, examples, and checked Lean proofs.">
   <meta name="author" content="Dom the Developer">
   <link rel="canonical" href="https://domthedeveloper.com/math/problems/elevators/">
   <style>
@@ -65,7 +65,7 @@
       <p class="byline">by <a href="https://domthedeveloper.com/">Dom the Developer</a></p>
       <p class="kind">10-page mathematical paper · December 6, 2026 · Discrete Lean proofs</p>
       <p class="abstract">You are standing on a floor with <i>N</i> floors below and <i>M</i> above. How long can the elevator keep you waiting? The answer depends on what counts as service: seeing the car, catching it in your direction, or finding room to board.</p>
-      <p>This educational paper develops a precise model, proves its waiting bounds, and explains the resulting time series with arrow diagrams and basic examples. It connects elementary scheduling to residual waiting, then separates physical clock effects from an illustrative model of perceived time.</p>
+      <p>This educational paper develops a precise model, proves its waiting bounds, and explains the resulting time series with arrow diagrams and basic examples. It connects elementary scheduling to residual waiting, then separates physical clock effects from an illustrative model of perceived time. A literature review and a reserved-boarding holding certificate distinguish established results from a concrete research contribution.</p>
       <nav class="files" aria-label="Publication files">
         <a href="paper.pdf">Read the PDF</a>
         <a href="paper.tex">LaTeX source</a>
@@ -73,9 +73,11 @@
         <a href="README.md">Build and proof guide</a>
         <a href="code/verify.py">Verification script</a>
         <a href="verification.json">Verification record</a>
+        <a href="literature-review.md">Annotated literature review</a>
+        <a href="code/hold_certificate.py">Holding certificate checker</a>
       </nav>
       <nav class="section-nav" aria-label="On this page">
-        <a href="#model">The model</a><a href="#bounds">Waiting bounds</a><a href="#downward-wait">Down-call proof</a><a href="#example">Examples</a><a href="#timing-model">Passing, stopping, holding</a><a href="#clocks">Three kinds of time</a><a href="#proofs">Proof scope</a>
+        <a href="#model">The model</a><a href="#bounds">Waiting bounds</a><a href="#downward-wait">Down-call proof</a><a href="#example">Examples</a><a href="#timing-model">Passing, stopping, holding</a><a href="#prior-work">Prior work</a><a href="#hold-certificate">Holding certificate</a><a href="#clocks">Three kinds of time</a><a href="#proofs">Proof scope</a>
       </nav>
     </header>
 
@@ -249,6 +251,51 @@
       </details>
     </section>
 
+    <section id="prior-work">
+      <h2>Who has worked this out before?</h2>
+      <p>The sweep bounds synthesize established mathematics. SCAN and lift round-trip analysis describe the geometry and timing; residual-life reasoning supplies the waiting averages. The elementary name “Return-Gap Principle” is explanatory, not a claim of a new field-level theorem.</p>
+      <table>
+        <caption>Representative prior art and the claims it already establishes.</caption>
+        <thead><tr><th scope="col">Prior work</th><th scope="col">What is already established</th><th scope="col">How our scope differs</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="#ref-crites">Crites–Barto, 1998</a></th><td>Separate travel and stop losses; reinforcement-learning passenger dispatch.</td><td>A fixed route and an explicit deterministic cost ledger.</td></tr>
+          <tr><th scope="row"><a href="#ref-friese">Friese–Rambau, 2006</a></th><td>Maximum-wait optimization for capacity-one transport systems.</td><td>A boarding bound, without a new dispatch optimizer.</td></tr>
+          <tr><th scope="row"><a href="#ref-timed">Zhang–Mackworth, 1993</a></th><td>Formal bounded-time elevator response requirements.</td><td>A parametric prefix certificate and a concrete-trace refinement.</td></tr>
+          <tr><th scope="row"><a href="#ref-admission">Kostka, 2005, claims 6–7</a></th><td>New-call checks preserving existing waits and route load limits.</td><td>An explicit shared hold vector and admissible deadline-violation witnesses.</td></tr>
+          <tr><th scope="row"><a href="#ref-safe">Safe RL, 2026</a>; <a href="#ref-smt">SMT verification, 2026</a></th><td>Service-aware action masking and verification of scheduling logic.</td><td>Fixed per-passenger boarding deadlines under declared normal-time bounds.</td></tr>
+          <tr><th scope="row"><a href="#ref-slack">Savelsbergh, 1992</a>; <a href="#ref-dial">Schulz–Pfeiffer, 2026</a></th><td>Forward time slack and preserving downstream time windows.</td><td>Its specialization to the declared elevator boarding model.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Candidate contribution:</strong> an open, parametric Lean holding certificate with fixed eligible boarding commitments, exact feasibility, a bounded-trace guarantee, and an executable witness checker. The minimum-slack rule is classical. Priority for this integrated artifact is unconfirmed, and no superiority over current dispatchers is claimed.</p>
+      <p>The <a href="literature-review.md">longer literature review</a> gives 23 annotated source entries and access limitations. In particular, partial access to close proof-assistant work prevents a universal novelty assertion. The paper contains sixteen references.</p>
+    </section>
+
+    <section id="hold-certificate">
+      <h2>An exact certificate for optional holding</h2>
+      <p>Fix opening events 1 through <i>J</i>. Normal leg <i>r</i> takes actual time <i>a</i><sub>r</sub> ≤ <i>u</i><sub>r</sub>. Extra hold <i>h</i><sub>j</sub> occurs <em>after</em> opening <i>j</i>. Passenger <i>i</i> has a fixed, direction-eligible, reserved boarding event <i>q</i><sub>i</sub> and unchanged deadline <i>D</i><sub>i</sub>. A reservation must guarantee an available place; rated car capacity is insufficient.</p>
+      <div class="result">
+        <p class="equation"><i>B</i><sub>i</sub> = ∑<sub>r ≤ qᵢ</sub> <i>u</i><sub>r</sub>, &nbsp; <i>H</i><sub>i</sub> = ∑<sub>j &lt; qᵢ</sub> <i>h</i><sub>j</sub>, &nbsp; <i>S</i><sub>i</sub> = <i>D</i><sub>i</sub> − <i>B</i><sub>i</sub>.</p>
+        <p><strong>Exact certificate:</strong> reject any baseline <i>B</i><sub>i</sub> &gt; <i>D</i><sub>i</sub>; otherwise require <i>H</i><sub>i</sub> ≤ <i>S</i><sub>i</sub> for every passenger.</p>
+      </div>
+      <p><strong>Proof.</strong> Actual boarding time is the sum of actual normal legs and preceding holds, so it is at most <i>B</i><sub>i</sub> + <i>H</i><sub>i</sub> ≤ <i>D</i><sub>i</sub>. Conversely, a failed certificate yields a violating trace by putting every normal leg at its upper budget. Necessity requires those maxima to be jointly admissible; sufficiency needs only the individual bounds.</p>
+      <p>At opening <i>j</i>, measured elapsed time <i>t</i> and each pending passenger’s remaining normal budget <i>R</i><sub>i</sub> give the optional-hold rule below, with zero later optional holds. Exactness assumes the remaining normal-time maxima are jointly possible after the observed history; sufficiency needs only their bounds. This is classical <a href="#ref-dial">forward time slack</a>.</p>
+      <p class="equation">0 ≤ <i>x</i> ≤ min<sub>pending i</sub>(<i>D</i><sub>i</sub> − <i>t</i> − <i>R</i><sub>i</sub>).</p>
+      <p>A negative minimum is an infeasible state, not permission to hold zero. If nobody remains pending, boarding deadlines impose no further hold limit. Recheck every later hold and recertify route or reservation changes. Faster normal legs can release unused slack.</p>
+      <figure>
+        <div class="storyboard-scroll">
+          <img src="figures/hold-certificate.svg" width="1500" height="1300" loading="lazy" alt="Four elevator cabin and passenger scenes: early hold at floor minus one at 10 seconds; passenger A boards upward at the bottom at 33 seconds; a later hold at the top at 98 seconds; passenger B boards downward at floor zero at 157 seconds. Below is the exact feasible region x at most 10 and x plus y at most 30, with x and y nonnegative. The point ten early, twenty late meets both deadlines; a fixed total cap of ten is a smaller triangle.">
+        </div>
+        <figcaption>Six-floor instance with reserved places, normal legs of 10 seconds followed by nine legs of 13 seconds, and holds at events 1 and 7. <a href="figures/hold-certificate.svg">Full-size SVG</a> · <a href="figures/hold-certificate.pdf">Vector PDF</a> · <a href="figures/hold-certificate.png">PNG</a>.</figcaption>
+      </figure>
+      <table>
+        <thead><tr><th scope="col">Passenger</th><th scope="col">Reserved event</th><th scope="col">Normal budget</th><th scope="col">Deadline</th><th scope="col">Slack</th></tr></thead>
+        <tbody><tr><th scope="row">A: bottom, upward</th><td>2</td><td>23 s</td><td>33 s</td><td>10 s</td></tr><tr><th scope="row">B: floor 0, downward</th><td>10</td><td>127 s</td><td>157 s</td><td>30 s</td></tr></tbody>
+      </table>
+      <p>A pays the early hold <i>x</i>; B pays both <i>x</i> and the later hold <i>y</i>. Exact feasibility is <strong><i>x</i> ≥ 0, <i>y</i> ≥ 0, <i>x</i> ≤ 10, <i>x</i> + <i>y</i> ≤ 30</strong>. The plan (10,20) robustly meets both deadlines, with equality on the maximal-normal-time trace. On that trace, changing the early hold to 11 makes A late; (10,21) makes B late.</p>
+      <p>A conservative fixed total cap of 10 seconds permits less holding than this 30-second plan, because A’s completed boarding no longer limits the late hold. This is a synthetic comparison of hold permissiveness, not evidence of better passenger waits, energy use, or dispatch performance.</p>
+      <p>The <a href="code/hold_certificate.py">exact-arithmetic checker</a>, <a href="code/certificate_example.json">example and counterexamples</a>, and <a href="code/certificate_results.json">recorded validation</a> accompany the proof. Lean checks the static prefix/trace certificate and static envelope; measured-elapsed slack reclamation is a written/Python extension. Actual seat reservations, FIFO enforcement, and hardware execution remain assumptions. Unbounded mandatory obstruction is outside the finite normal-time budget.</p>
+    </section>
+
     <section id="clocks">
       <h2>Three kinds of time</h2>
       <p><strong>Operational time</strong> is the elapsed time on the floor clock. Travel, doors, dispatching, and queues determine it. The paper’s waiting bounds concern this quantity.</p>
@@ -260,7 +307,7 @@
 
     <section id="proofs">
       <h2>What the formal proof establishes</h2>
-      <p>The Lean development compiles 78 theorems with Lean 4.19.0 and checks the discrete core using natural-number time ticks: triangular floor sequences, exact observer-event phases, route counts, cycle arithmetic, separate pass/stop budgets, fixed-floor-count bounds, and holding obstructions. Ten numerical example declarations are axiom-free. The accompanying checker passes 2,247,789 assertions; finite checks do not replace general proofs.</p>
+      <p>The Lean development compiles 109 theorems with Lean 4.19.0 and checks the discrete core using natural-number time ticks: triangular floor sequences, exact observer-event phases, route counts, cycle arithmetic, separate pass/stop budgets, fixed-floor-count bounds, and holding obstructions. Fifteen numerical example declarations are axiom-free. The new certificate extension proves robust prefix feasibility, Boolean-checker soundness, bounded-trace refinement, and an exact static holding guard with a violating-passenger witness. The original checker passes 2,247,789 assertions; the separate holding checker passes 306,218, including independent event-by-event trace comparisons. Finite checks do not replace general proofs.</p>
       <p>The calculus of continuous residual-time averages, physical relativity, and the perceived-time illustration are explained in the paper; they are not claimed as formalized Lean results. Read the <a href="README.md">build and proof guide</a> for the theorem inventory and exact scope.</p>
     </section>
 
@@ -273,6 +320,16 @@
         <li id="ref-clocks">C. W. Chou, D. B. Hume, T. Rosenband, and D. J. Wineland. “Optical Clocks and Relativity.” <cite>Science</cite> 329(5999), 1630–1633 (2010). <a href="https://doi.org/10.1126/science.1192720">doi:10.1126/science.1192720</a>; <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?lang=en&amp;pub_id=905055">NIST paper</a>.</li>
         <li id="ref-wmu">Western Michigan University. <cite>Design Guidelines, Division 14: Conveying Equipment</cite>, March 2021, traction elevators, §§3.2–3.4, PDF pp. 34–35. <a href="https://files.wmich.edu/s3fs-public/attachments/u238/2021/WMU%20Guidelines_14%200000_Div%2014%20Comprehensive__2021%2003.pdf">Institutional specification</a>.</li>
         <li id="ref-srvusd">San Ramon Valley Unified School District. <cite>Elevator Maintenance, RFB 642</cite>, 2014, performance criteria, PDF p. 22. <a href="https://www.srvusd.net/documents/Departments/Business-Services/Purchasing/Prior-Bids-Posting/ELEVATOR-MAINTENANCE-BID-642final.pdf.pdf">Maintenance specification</a>.</li>
+        <li id="ref-crites">R. H. Crites and A. G. Barto. “Elevator Group Control Using Multiple Reinforcement Learning Agents.” <cite>Machine Learning</cite> 33, 235–262 (1998), §3.3.1. <a href="https://doi.org/10.1023/A:1007518724497">doi:10.1023/A:1007518724497</a>.</li>
+        <li id="ref-friese">P. Friese and J. Rambau. “Online-optimization of multi-elevator transport systems with reoptimization algorithms based on set-partitioning models.” <cite>Discrete Applied Mathematics</cite> 154, 1908–1931 (2006). <a href="https://doi.org/10.1016/j.dam.2006.03.034">doi:10.1016/j.dam.2006.03.034</a>.</li>
+        <li id="ref-load">D. Hauptmeier, S. O. Krumke, and J. Rambau. “The Online Dial-a-Ride Problem under Reasonable Load.” <cite>CIAC 2000</cite>, LNCS 1767, 125–136. <a href="https://doi.org/10.1007/3-540-46521-9_11">doi:10.1007/3-540-46521-9_11</a>.</li>
+        <li id="ref-timed">Y. Zhang and A. K. Mackworth. <cite>Design and Analysis of Embedded Real-Time Systems: An Elevator Case Study.</cite> UBC TR-93-04 (1993). <a href="https://www.cs.ubc.ca/tr/1993/tr-93-04">Institutional report</a>.</li>
+        <li id="ref-admission">M. Kostka. <cite>Method for energy-saving elevator control and elevator installation.</cite> US20050263355A1 (December 1, 2005), claims 6–7. <a href="https://patents.google.com/patent/US20050263355A1/en">Published technical disclosure</a>.</li>
+        <li id="ref-robust">J. Sorsa et al. “Modeling uncertain passenger arrivals in the elevator dispatching problem with destination control.” <cite>Optimization Letters</cite> 12, 171–185 (2018). <a href="https://doi.org/10.1007/s11590-017-1130-0">doi:10.1007/s11590-017-1130-0</a>.</li>
+        <li id="ref-safe">T. Zhang et al. “Energy-Efficient Resilience Scheduling for Elevator Group Control via Queueing-Based Planning and Safe Reinforcement Learning.” <cite>Machines</cite> 14(3), 352 (2026). <a href="https://doi.org/10.3390/machines14030352">doi:10.3390/machines14030352</a>.</li>
+        <li id="ref-smt">H. Zhang, H. Lu, L. Cheng, and H. Wu. “Verifying an Elevator Scheduling Control System.” <cite>ICST Workshops / ITEQS</cite> (2026). <a href="https://doi.org/10.1109/ICSTW72326.2026.00036">doi:10.1109/ICSTW72326.2026.00036</a>.</li>
+        <li id="ref-slack">M. W. P. Savelsbergh. “The Vehicle Routing Problem with Time Windows: Minimizing Route Duration.” <cite>ORSA Journal on Computing</cite> 4(2), 146–154 (1992). <a href="https://doi.org/10.1287/ijoc.4.2.146">doi:10.1287/ijoc.4.2.146</a>.</li>
+        <li id="ref-dial">A. Schulz and C. Pfeiffer. “Efficient insertion and reoptimization algorithms for a customer-oriented dynamic dial-a-ride problem.” <cite>OR Spectrum</cite> 48, 541–586 (2026), Appendix B. <a href="https://doi.org/10.1007/s00291-026-00847-0">doi:10.1007/s00291-026-00847-0</a>.</li>
       </ol>
     </section>
   </main>
