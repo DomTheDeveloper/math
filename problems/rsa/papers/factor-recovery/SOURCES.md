@@ -28,9 +28,13 @@ The document date is retained; storage timestamps are not treated as experiment 
 
 ## Editorial additions
 
-All ten substantive sections of the original report are retained. Paths forward becomes section 12 after two additions. The original remains unchanged.
+All ten substantive sections of the original report are retained. Paths forward becomes section 13 after three additions. The original remains unchanged.
 
 Additions comprise the abstract and provenance note; explicit precision hypotheses; the general coprime-modulus count and fixed-base lifting proof; the upper-half selector proof; the input promise for the binomial-gcd reduction; three exact figures; RSA-2048/security/optimality scope; a fresh replay; a cost ledger and request map; and a separately verified Lean companion.
+
+The implementation extension adds the standard-library program and its 2048-bit examples. Section 12 defines the actual scanned product and budget, proves the saturated-batch refinement and balanced prime-gap cutoff, and records the distinctions between a verified integer split, a prime-pair fixture, and an unresolved result. The deliberately close integer-factor control has a composite larger factor; it is not presented as a semiprime benchmark. The negative control uses two independently certified 1024-bit Proth primes. A fourth exact figure shows which dyadic selectors were evaluated within the cap; it is not a factoring success-rate graph.
+
+The [original implementation record](../../artifacts/factor-recovery/implementation/recorded-run.json) retains its observed total time of 22.405889609999576 seconds for the full synthetic semiprime attempt. The [publication replay](../../artifacts/factor-recovery/implementation/replay.json) is a separate observation. The original implementation bundle, regression log, and raw record are retained separately from newly generated validation evidence. This extension preserves the December 6, 2026 publication date and the sole public byline Dom the Developer.
 
 Legacy roman-font TeX commands were normalized for MathML without changing their meaning. The edited paper adds primary references for background, without claiming historical priority or peer review.
 
@@ -50,3 +54,5 @@ The [Lean scope](../../lean/projects/factor-recovery/README.md) and [receipt](..
 - [Handbook of Applied Cryptography, Chapter 3](https://cacr.uwaterloo.ca/hac/about/chap3.pdf): reductions and the distinct factoring/RSA-inversion definitions.
 - [Shor](https://arxiv.org/abs/quant-ph/9508027): polynomial-time quantum factoring.
 - [Agrawal, Kayal, Saxena](https://annals.math.princeton.edu/2004/160-2/p12): polynomial-time primality testing.
+- [Python mathematical functions](https://docs.python.org/3.10/library/math.html): exact integer square roots, gcds, and binomial coefficients.
+- [Python built-in functions](https://docs.python.org/3.10/library/functions.html#pow): modular exponentiation and inverses.

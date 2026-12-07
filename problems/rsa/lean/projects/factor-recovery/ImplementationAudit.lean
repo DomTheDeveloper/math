@@ -1,0 +1,22 @@
+import Implementation
+
+/- Audit every new implementation-contract declaration. -/
+#print axioms FactorRecovery.Implementation.streamProduct
+#print axioms FactorRecovery.Implementation.foldl_mod_product
+#print axioms FactorRecovery.Implementation.streamProduct_eq
+#print axioms FactorRecovery.Implementation.streamProduct_gcd
+#print axioms FactorRecovery.Implementation.streamProduct_reverse
+#print axioms FactorRecovery.Implementation.prefix_product_contract
+#print axioms FactorRecovery.Implementation.prefix_length_contract
+#print axioms FactorRecovery.Implementation.completed_prefix_contract
+#print axioms FactorRecovery.Implementation.proper_divisor_split
+#print axioms FactorRecovery.Implementation.proper_gcd_split
+#print axioms FactorRecovery.Implementation.prime_dvd_list_product
+#print axioms FactorRecovery.Implementation.saturated_batch_has_proper_probe
+#print axioms FactorRecovery.Implementation.near_square_sqrt
+#print axioms FactorRecovery.Implementation.near_square_width_zero
+#print axioms FactorRecovery.Implementation.balanced_remainder
+#print axioms FactorRecovery.Implementation.balanced_window_gap_iff
+#print axioms FactorRecovery.Implementation.balanced_2048_gap_iff
+#print axioms FactorRecovery.Implementation.quadratic_2048_count
+#print axioms FactorRecovery.Implementation.saturated_composite_witness
