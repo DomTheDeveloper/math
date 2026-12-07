@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## Backward Folding and the Cost of Factor Selection
+
+[Reading page](backward-folding/) · [Paper](backward-folding/paper.pdf) · [LaTeX](backward-folding/paper.tex) · [Python and data](backward-folding/source.zip) · [Verification](backward-folding/verification.md)
+
+The exact inverse has two grid preimages and a uniform polynomial bit bound. Cross-depth comparisons reduce to signed modular powers; the first-gap theorem explains both bounded misses and equal-order failure at every depth. Affine shifts and changed multipliers escape particular examples but still need a uniformly fast selector. All 276 small labeled prime pairs are retained, with large inverse timings kept separate from factor recovery.
+
 ## Exact Folding at Cryptographic Bit Lengths
 
 [Reading page](exact-folding/) · [Nine-page paper](exact-folding/paper.pdf) · [LaTeX](exact-folding/paper.tex) · [Python evaluator](exact-folding/code/exact_tent.py) · [Complete package](exact-folding/source.zip) · [Verification](exact-folding/verification.md)

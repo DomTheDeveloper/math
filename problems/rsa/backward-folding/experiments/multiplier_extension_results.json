@@ -1,0 +1,45 @@
+{
+  "author_label": "Dom the Developer",
+  "scope": "Finite-grid arithmetic identities and fixed small certificates",
+  "source_sha256": "81469e7a2685b0d437a70cf0caefe3bf9f77218e564a8bbbad57a04dafc7ec84",
+  "multiplier_grid": {
+    "odd_denominators": "3..101 inclusive",
+    "multipliers": "2..12 inclusive, coprime to the denominator",
+    "depths": "1..8 inclusive",
+    "reference": "Literal iteration of the one-fold integer map"
+  },
+  "affine_grid": {
+    "odd_denominators": "3..201 inclusive",
+    "target": 2,
+    "depths": "1..24 inclusive",
+    "shifts": "-5..5 inclusive",
+    "signs": [
+      -1,
+      1
+    ]
+  },
+  "counts": {
+    "odd_multiplier_output_cases": 82736,
+    "even_multiplier_output_cases": 54488,
+    "forward_gcd_checks": 191712,
+    "affine_signed_checks": 52800,
+    "even_normalization_checks": 52800
+  },
+  "base3_order_certificate": {
+    "N": 2047,
+    "known_primes": [
+      23,
+      89
+    ],
+    "orders": [
+      11,
+      88
+    ],
+    "first_signed_exponents": [
+      11,
+      44
+    ],
+    "first_separating_gap": 11
+  },
+  "all_checks_passed": true
+}

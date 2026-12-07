@@ -1,0 +1,223 @@
+{
+  "author_label": "Dom the Developer",
+  "scope": "Bounded classroom-sized identity validation, not large-modulus factor recovery",
+  "N_strict_upper_bound": 10000,
+  "explicit_known_primes": [
+    3,
+    5,
+    7,
+    11,
+    13,
+    17,
+    19,
+    23,
+    29,
+    31,
+    37,
+    41,
+    43,
+    47,
+    53,
+    59,
+    61,
+    67,
+    71,
+    73,
+    79,
+    83,
+    89,
+    97
+  ],
+  "max_gap": 32,
+  "max_depth": 33,
+  "source_sha256": "a23618d8abd20824dc582875ec05f5d2d52324882150efcc164a8685fde579e8",
+  "counts": {
+    "known_prime_pairs": 276,
+    "small_complete_grid_forward_points": 84448,
+    "small_complete_grid_inverse_output_cases": 42224,
+    "small_complete_grid_collision_buckets": 42224,
+    "small_complete_grid_gcd_checks": 84448,
+    "forward_seed_depth_values": 63756,
+    "forward_signed_difference_checks": 1020096,
+    "forward_signed_sum_checks": 1020096,
+    "forward_unordered_pair_checks": 1020096,
+    "inverse_target_depth_values": 45540,
+    "inverse_signed_difference_checks": 728640,
+    "inverse_signed_sum_checks": 728640,
+    "inverse_unordered_pair_checks": 728640,
+    "same_depth_inverse_pair_checks": 45540,
+    "bounded_gap_separation_checks": 8832,
+    "small_pair_separations_by_gap_32": 269
+  },
+  "all_identity_checks_passed": true,
+  "observed_small_success_examples": [
+    {
+      "N": 35,
+      "seed": 1,
+      "depth_i": 1,
+      "depth_j": 4,
+      "fold_i": 2,
+      "fold_j": 16,
+      "gcd_each_fold": 1,
+      "difference_gcd": 7,
+      "sum_gcd": 1
+    },
+    {
+      "N": 77,
+      "seed": 1,
+      "depth_i": 1,
+      "depth_j": 4,
+      "fold_i": 2,
+      "fold_j": 16,
+      "gcd_each_fold": 1,
+      "difference_gcd": 7,
+      "sum_gcd": 1
+    }
+  ],
+  "universal_obstruction_certificate": {
+    "N": 2047,
+    "known_prime_factors": [
+      23,
+      89
+    ],
+    "order": 11,
+    "order_is_prime": true,
+    "pow_2_order_remainders": [
+      1,
+      1
+    ],
+    "pow_2_one_remainders": [
+      2,
+      2
+    ],
+    "minus_gcd_for_every_positive_gap": "2047 if gap is divisible by 11; 1 otherwise",
+    "plus_gcd_for_every_positive_gap": "1",
+    "scope": "All same-seed pairwise forward/inverse sums and differences, with coprime seed/target. Other operations or bases are not excluded."
+  },
+  "first_gap_followup": {
+    "fixed_probe_bound": 96,
+    "formula": "min(r_p/gcd(r_p,2), r_q/gcd(r_q,2)) when r_p!=r_q; no separating gap when equal",
+    "counts": {
+      "known_pair_first_gap_comparisons": 276,
+      "fixed_bound_gap_probes": 26496,
+      "unequal_order_pairs": 275,
+      "equal_order_pairs": 1,
+      "unequal_order_first_gap_predictions_matched": 275,
+      "equal_order_pairs_without_separation_through_bound": 1
+    },
+    "scope": "Separate follow-up; exact orders are computed from known small prime labels for validation only."
+  },
+  "fixed_escape_examples": {
+    "scope": "Two fixed classroom checks at known N=2047, not general target-selection algorithms.",
+    "affine_shift": {
+      "N": 2047,
+      "target": 2,
+      "depth": 4,
+      "canonical_inverse_numerator": 256,
+      "shift": -3,
+      "shifted_value": 253,
+      "gcd_before_shift": 1,
+      "gcd_after_shift": 23,
+      "equivalent_unfolded_integer": -46,
+      "equivalent_unfolded_gcd": 23
+    },
+    "changed_base": {
+      "N": 2047,
+      "base": 3,
+      "gap": 11,
+      "power_mod_N": 1105,
+      "gcd_power_minus_one": 23,
+      "prime_remainders": {
+        "23": 1,
+        "89": 37
+      }
+    }
+  },
+  "bounded_nonseparating_pairs": [
+    {
+      "N": 2047,
+      "p": 23,
+      "q": 89,
+      "orders": [
+        11,
+        11
+      ],
+      "all_depth_obstruction": true,
+      "predicted_first_gap": null,
+      "observed_first_gap_through_96": null
+    },
+    {
+      "N": 4757,
+      "p": 67,
+      "q": 71,
+      "orders": [
+        66,
+        35
+      ],
+      "all_depth_obstruction": false,
+      "predicted_first_gap": 33,
+      "observed_first_gap_through_96": 33
+    },
+    {
+      "N": 5293,
+      "p": 67,
+      "q": 79,
+      "orders": [
+        66,
+        39
+      ],
+      "all_depth_obstruction": false,
+      "predicted_first_gap": 33,
+      "observed_first_gap_through_96": 33
+    },
+    {
+      "N": 5561,
+      "p": 67,
+      "q": 83,
+      "orders": [
+        66,
+        82
+      ],
+      "all_depth_obstruction": false,
+      "predicted_first_gap": 33,
+      "observed_first_gap_through_96": 33
+    },
+    {
+      "N": 5609,
+      "p": 71,
+      "q": 79,
+      "orders": [
+        35,
+        39
+      ],
+      "all_depth_obstruction": false,
+      "predicted_first_gap": 35,
+      "observed_first_gap_through_96": 35
+    },
+    {
+      "N": 5893,
+      "p": 71,
+      "q": 83,
+      "orders": [
+        35,
+        82
+      ],
+      "all_depth_obstruction": false,
+      "predicted_first_gap": 35,
+      "observed_first_gap_through_96": 35
+    },
+    {
+      "N": 6557,
+      "p": 79,
+      "q": 83,
+      "orders": [
+        39,
+        82
+      ],
+      "all_depth_obstruction": false,
+      "predicted_first_gap": 39,
+      "observed_first_gap_through_96": 39
+    }
+  ],
+  "elapsed_ns": 1519758769
+}

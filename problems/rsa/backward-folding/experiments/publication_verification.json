@@ -1,0 +1,14 @@
+{
+  "author_label": "Dom the Developer",
+  "source_hashes_verified": true,
+  "raw_inverse_aggregates_verified": true,
+  "route_records_checked": 276,
+  "original_gap_budget": 32,
+  "original_budget_separations": 269,
+  "unequal_order_first_gap_matches": 275,
+  "equal_order_obstructions": 1,
+  "generalized_inverse_cases": 137224,
+  "affine_identity_checks": 52800,
+  "all_checks_passed": true,
+  "scope": "Arithmetic and bounded validation; no unknown cryptographic factor recovery"
+}

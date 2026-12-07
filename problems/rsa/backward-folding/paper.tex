@@ -1,0 +1,837 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\hypersetup{pdftitle={Backward Folding and the Cost of Factor Selection},
+pdfauthor={Dom the Developer},
+pdfsubject={Exact inverse folding, order separation, and complete complexity accounting}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\bits}{bits}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\setlength{\emergencystretch}{2em}
+\input{experiments/metrics.tex}
+\title{Backward Folding and the Cost of Factor Selection}
+\author{Dom the Developer}
+\date{December 7, 2026}
+\begin{document}
+\maketitle
+\begin{center}\small
+Proofs, exact arithmetic code, data, and figures:\\
+\url{https://domthedeveloper.com/math/problems/rsa/backward-folding/}
+\end{center}
+\begin{abstract}
+An iterated tent map can be evaluated without tracing its exponentially
+many continuous branches. Its inverse on a fixed odd-denominator rational
+grid is also inexpensive: every attainable output has exactly two
+explicit preimages, one of each parity. We prove a uniform
+$O(b^2(1+\ell))$ schoolbook bit bound, where $b$ is the denominator bit
+length and $\ell$ is the encoded depth length. Inversion preserves gcd
+with the denominator, so a subsequent gcd test can be performed on the
+supplied target itself. Same-seed comparisons at different depths reduce
+exactly to modular-power tests with signs. For a semiprime, we characterize
+their first separating depth gap and prove an all-depth obstruction when
+the two prime-factor orders coincide. Affine shifts and changes of integer
+multiplier escape particular obstructions but still require a costed
+parameter-selection rule. Complete accounting separates target
+construction, first-answer cost, amortized queries, verification, and
+storage. Independent finite checks and inverse measurements through
+8192 bits support the implementation. The results do not establish
+uniformly fast recovery of unknown prime factors.
+\end{abstract}
+
+\section{The backward question}
+A short formula may evaluate a graph with very many pieces. Reversing
+that formula is a second computational question; finding the particular
+input or output associated with an unknown divisor is a third.
+Confusing them can turn a correct fast arithmetic calculation into an
+unsupported factorization claim.
+
+We study these questions for the tent map
+\begin{equation}
+ T(x)=1-\abs{2x-1},\qquad 0\le x\le1.
+ \label{eq:tent}
+\end{equation}
+Although $T^{\circ k}$ has $2^k$ continuous linear branches, modular
+arithmetic describes both its image and its entire inverse image on a
+fixed denominator grid. For odd $N$, exactly two grid preimages survive
+for each attainable output, independently of $k$. An exponential
+branch-search objection is incorrect for this particular inverse.
+
+The triangle-wave identity is classical; see
+Telgarsky~\cite[Lemmas 3.10--3.11]{telgarsky}. Our earlier note
+\cite{forward} supplies its rational-input formula and connection to a
+prime-pair sawtooth index. Standard modular arithmetic and exponentiation
+are treated in \cite[Chapters 3 and 14]{hac}. No novelty claim is made for
+these classical ingredients. Here we supply complete inverse proofs,
+analyze proposed extensions, and expose the costs needed by a
+factor-selection claim.
+
+Unless stated separately, $N\ge3$ is odd. Integers are encoded in binary;
+$b=\bits(N)$, $\ell=\bits(k)$, and $\bits(0)=0$. Remainders modulo
+$M>0$ lie in $[0,M)$. Arithmetic and divisibility decisions are exact.
+For semiprime results, $N=pq$ with distinct odd primes $p,q$, unless
+otherwise stated. Their appearance in a proof or diagnostic experiment
+does not make them available to an $N$-only algorithm.
+
+\section{Exact inverse folding on a rational grid}
+\label{sec:inverse}
+Define the periodic triangle wave
+\[
+ R(u)=1-\abs{1-(u\bmod2)},\qquad u\in\R.
+\]
+It is even and has period two. On $[0,1]$, $R(x)=x$ and $T(x)=R(2x)$.
+Since $R(u)=\pm u+2j$ for an integer $j$, periodicity gives
+$T(R(u))=R(2u)$. Induction yields $T^{\circ k}(x)=R(2^kx)$. Set
+\begin{equation}
+ F_{N,k}(a)=N T^{\circ k}(a/N),\qquad 0\le a\le N.
+ \label{eq:F}
+\end{equation}
+For every positive integer $N$, including even $N$,
+\begin{equation}
+ r=(2^ka)\bmod2N,\qquad F_{N,k}(a)=N-\abs{N-r}.
+ \label{eq:forward}
+\end{equation}
+This follows by writing $2^ka=2Nj+r$ in the triangle-wave expression.
+
+\begin{theorem}[Complete inverse on an odd-denominator grid]
+\label{thm:inverse}
+Let $N$ be odd and $k\ge1$. The attainable output numerators are
+$E_N=\{0,2,4,\ldots,N-1\}$. For $A\in E_N$, put
+\begin{equation}
+ h=(N+1)/2,\qquad u=(h^kA)\bmod N.
+ \label{eq:inverse}
+\end{equation}
+Then
+\[
+ \boxed{F_{N,k}^{-1}(A)=\{u,N-u\}.}
+\]
+The preimages are distinct and have opposite parity. For $A=0$, they
+are $0,N$.
+\end{theorem}
+\begin{proof}
+The residue in \eqref{eq:forward} is even. Both folded possibilities,
+$r$ and $2N-r$, are even, so every output lies in $E_N$. For even $A$,
+\[
+ F_{N,k}(a)=A
+ \iff
+ 2^ka\equiv A\pmod{2N}\ \text{or}\ 2^ka\equiv-A\pmod{2N}.
+\]
+Dividing by two gives $2^{k-1}a\equiv\pm A/2\pmod N$.
+Since $2h\equiv1\pmod N$, multiply by $h^{k-1}$ to obtain
+$a\equiv\pm h^kA\pmod N$; here $hA\equiv A/2\pmod N$ because
+$A$ is even. The representatives in $[0,N]$ are exactly $u,N-u$,
+with both endpoints when $u=0$. Reversing the congruences proves
+that both are preimages. Their sum is odd, so they have opposite
+parity and cannot coincide.
+\end{proof}
+
+At depth zero the map is the identity, with the single preimage $a=A$.
+For $N=1$ and positive depth, zero is the only attainable output and
+has preimages $0,1$. These cases need no modular inversion.
+
+\begin{corollary}[Parity specifies one inverse]
+For $k\ge1$, $F_{N,k}:E_N\to E_N$ is a permutation. Its restriction
+to $\{1,3,\ldots,N\}$ is a bijection onto $E_N$.
+\end{corollary}
+\begin{proof}
+Each output has exactly one even and one odd preimage.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.94\linewidth]{figures/inverse-grid.pdf}
+\caption{Exact grid inversion. Each attainable even target has two
+preimages of opposite parity. Their gcd class is preserved. The
+diagram illustrates exact arithmetic, not a continuous approximation.}
+\label{fig:grid}
+\end{figure}
+
+\begin{theorem}[Uniform inverse bit bound]
+\label{thm:cost}
+The inverse pair can be computed in $O(b^2(1+\ell))$ schoolbook bit
+operations, with $O(b+\ell)$ working bits including inputs. For
+$k=2^b+1$, these bounds are $O(b^3)$ time and $O(b)$ space.
+\end{theorem}
+\begin{proof}
+Binary modular exponentiation computes $h^k\bmod N$ with
+$O(1+\ell)$ modular products. Reduced operands have at most $b$
+bits; a product followed by classical reduction costs $O(b^2)$.
+Multiplication by $A$, a final reduction, and reflection fit within
+the same bound. A constant number of $O(b)$-bit values and the
+exponent suffice. At $k=2^b+1$, the exponent has $b+1$ bits.
+\end{proof}
+
+This quantifies over every valid odd denominator and target, including
+all such denominators of 2048, 4096, and 8192 bits. It is not a
+machine-independent millisecond guarantee. The encoded depth length
+cannot be omitted: an arbitrarily long exponent is an arbitrarily
+long input.
+
+\section{Divisor classes and reverse-step information}
+\label{sec:gcd}
+\begin{theorem}[Gcd preservation in both directions]
+\label{thm:gcd}
+For odd $N$, $\gcd(F_{N,k}(a),N)=\gcd(a,N)$. For the inverse pair,
+\[
+ \boxed{\gcd(A,N)=\gcd(u,N)=\gcd(N-u,N).}
+\]
+\end{theorem}
+\begin{proof}
+The forward expression is congruent to $\pm2^ka\pmod N$ and its
+multiplier is a unit. In the inverse, $u\equiv h^kA\pmod N$ and
+$h^k$ is also a unit. Unit multiplication and negation preserve gcd.
+\end{proof}
+
+By induction, any valid chain consisting only of forward folds,
+inverse-branch choices, and global reflections preserves gcd. A
+coprime starting numerator cannot become a nontrivial-divisor numerator
+through that chain. This does not cover arbitrary additional arithmetic
+on different orbit values.
+
+If $A=F_{N,k}(p)$ were supplied for a prime factor $p$ of $N=pq$,
+the unique odd inverse would recover $p$. However, $\gcd(A,N)=p$
+already recovers it. The missing input is an efficiently selected
+target with the required divisibility property.
+
+\begin{proposition}[Same-depth collisions]
+\label{prop:collision}
+For $a,c\in[0,N]\cap\Z$ and $k\ge1$,
+\[
+ F_{N,k}(a)=F_{N,k}(c)
+ \iff a\equiv c\pmod N\ \text{or}\ a\equiv-c\pmod N.
+\]
+For the inverse pair $u,v=N-u$,
+\[
+ \gcd(u+v,N)=N,\qquad\gcd(u-v,N)=\gcd(A,N).
+\]
+\end{proposition}
+\begin{proof}
+The inverse theorem gives the complete preimage set. Also,
+$u+v=N$ and $u-v=2u-N$, whose gcd with odd $N$ is $\gcd(u,N)$.
+\end{proof}
+
+For $N=35,k=10$, the inverse multiplier is $4$ modulo $35$. Targets
+$2,10,14$ have inverse pairs $\{8,27\},\{5,30\},\{14,21\}$.
+The gcds are $1,5,7$ before and after inversion. The last two recover
+divisors from supplied factor-bearing targets; they do not explain
+how to select those targets from the product alone.
+
+\begin{proposition}[Uniform target probability]
+\label{prop:probability}
+For $N=pq$ with distinct odd primes and a uniformly chosen
+$A\in\{2,4,\ldots,N-1\}$,
+\[
+ \Pr(1<\gcd(A,N)<N)=\frac{p+q-2}{pq-1}.
+\]
+The same probability applies after any inverse depth and branch choice.
+\end{proposition}
+\begin{proof}
+There are $(N-1)/2$ targets. Exactly $(q-1)/2$ are divisible by $p$
+and $(p-1)/2$ by $q$. These sets are disjoint because $0<A<N$.
+Divide their total size by $(N-1)/2$ and use Theorem~\ref{thm:gcd}.
+\end{proof}
+
+Independent uniform trials have expected count $(pq-1)/(p+q-2)$.
+For balanced factors this is $\Theta(\sqrt N)$, exponential in the bit
+length. This analyzes that sampling rule, not every possible selector.
+
+\section{Route I: comparisons across depths}
+\label{sec:depths}
+The same-depth invariant does not dismiss every comparison of different
+depths. Such comparisons can have a nontrivial gcd, but their arithmetic
+can be characterized without the geometric drawing.
+
+\begin{theorem}[Cross-depth reduction]
+\label{thm:depth}
+Let $\gcd(a,N)=1$, $r>s\ge1$, and $d=r-s$. The unordered pair
+\[
+ \{\gcd(F_{N,r}(a)-F_{N,s}(a),N),
+   \gcd(F_{N,r}(a)+F_{N,s}(a),N)\}
+\]
+equals
+\begin{equation}
+ \{\gcd(2^d-1,N),\ \gcd(2^d+1,N)\}.
+ \label{eq:orderpair}
+\end{equation}
+The same assertion holds for any inverse branches at depths $r,s$
+from one fixed coprime attainable target $A$.
+\end{theorem}
+\begin{proof}
+There are signs $\epsilon_j$ with
+$F_{N,j}(a)\equiv\epsilon_j2^ja\pmod N$. Factoring the unit
+$\epsilon_r2^sa$ from the difference and sum leaves
+$2^d-\epsilon_r\epsilon_s$ and $2^d+\epsilon_r\epsilon_s$.
+Signs only interchange the gcds in \eqref{eq:orderpair}.
+For inverse branches, write
+$u_j\equiv\epsilon_j2^{-j}A\pmod N$ and factor the unit
+$\epsilon_r2^{-r}A$. The remainders $1\mp\epsilon_r\epsilon_s2^d$
+give the same pair.
+\end{proof}
+
+For coprime seeds, the seed and absolute starting depth disappear
+from the criterion. A specified gap is cheap to evaluate. Choosing
+a gap that separates unknown factors is a different task.
+All pairs among depths $1,\ldots,K$ reduce to the same $2(K-1)$
+signed gap tests. Trying every absolute-depth pair does not provide
+additional unordered gcd outcomes beyond those gap tests.
+
+For a nonunit seed, put $g_0=\gcd(a,N)$ and
+$\sigma=\epsilon_r\epsilon_s$. The same calculation after dividing by
+$g_0$ gives
+\[
+ \gcd(F_{N,r}(a)\mp F_{N,s}(a),N)
+ =g_0\gcd(2^d\mp\sigma,N/g_0).
+\]
+The analogous formula holds for inverse branches with $g_0=\gcd(A,N)$.
+
+\subsection{The first separating gap}
+The next statements apply to any unit base $g$; their base-two cases
+describe Theorem~\ref{thm:depth}.
+
+\begin{lemma}[First visit to either sign]
+\label{lem:signhit}
+For an odd prime $p$, $\gcd(g,p)=1$, and $r=\ord_p(g)$, the least
+positive $d$ with $g^d\equiv1$ or $-1\pmod p$ is
+\[
+ t(r)=r/\gcd(r,2).
+\]
+The sign at that first visit is $+1$ for odd $r$ and $-1$ for even $r$.
+\end{lemma}
+\begin{proof}
+An odd-order subgroup contains no element of order two, hence no $-1$;
+its first return to $1$ is at $r$. For even $r$, $g^{r/2}$ has
+order two. The only nonidentity root of $x^2=1$ in $\Z/p\Z$ is $-1$.
+An earlier visit to $1$ contradicts the order. An earlier visit to $-1$
+would give a return to $1$ at a positive exponent $2d<r$.
+\end{proof}
+
+\begin{theorem}[Exact first separating gap]
+\label{thm:firstgap}
+Let $N=pq$ with distinct odd primes and $\gcd(g,N)=1$.
+Write $r_p=\ord_p(g)$, $r_q=\ord_q(g)$. Let $d_*$ be the least
+positive gap for which at least one of $\gcd(g^d-1,N)$ and
+$\gcd(g^d+1,N)$ is a proper nontrivial divisor, setting $d_*=\infty$
+when none exists. Then
+\begin{equation}
+ \boxed{
+ d_*=
+ \begin{cases}
+ \displaystyle\min\!\left\{\frac{r_p}{\gcd(r_p,2)},
+                          \frac{r_q}{\gcd(r_q,2)}\right\},
+                         &r_p\ne r_q,\\[3mm]
+ \infty,                 &r_p=r_q.
+ \end{cases}}
+ \label{eq:firstgap}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Put $t_p=t(r_p)$ and $t_q=t(r_q)$. Before $\min(t_p,t_q)$, neither
+prime sees either sign, so both gcds are one. If $t_p<t_q$, at
+$d=t_p$ the residue modulo $p$ equals one sign, while the residue
+modulo $q$ equals neither sign. The gcd for that sign is $p$.
+The other strict inequality is symmetric.
+
+If $t_p=t_q=t$ but the orders differ, an order with first-sign time $t$
+must be either the odd number $t$ or the even number $2t$.
+Thus the orders are $t,2t$, with $t$ odd. At gap $t$ their residues
+have opposite signs by Lemma~\ref{lem:signhit}; the two gcds return
+the different factors.
+
+If $r_p=r_q=r$, the residue-$1$ condition is $r\mid d$ at both
+primes. For even $r$, the residue-$-1$ condition is
+$d\equiv r/2\pmod r$ at both; for odd $r$, neither ever sees $-1$.
+Each gcd is therefore always $1$ or $N$.
+\end{proof}
+
+This characterizes the answer mathematically; it is not an $N$-only
+procedure for finding the hidden orders. Orders obtained from supplied
+prime labels can diagnose a toy experiment but are not free setup
+for an unknown-factor problem.
+
+\begin{corollary}[Equal-order obstruction at every depth]
+\label{cor:2047}
+For $N=2047=23\cdot89$, no pair of depths or global inverse-branch
+choices from one coprime seed yields a nontrivial divisor through the
+sum or difference tests of Theorem~\ref{thm:depth}.
+\end{corollary}
+\begin{proof}
+Both prime orders of $2$ are $11$: $2^{11}-1=2047$, the exponent is
+prime, and $2$ is not $1$ modulo either factor. Apply
+Theorem~\ref{thm:firstgap}. Explicitly, $\gcd(2^d-1,2047)$ is
+$2047$ when $11\mid d$ and $1$ otherwise. The plus gcd is always
+$1$, since both orders are odd.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.94\linewidth]{figures/order-obstruction.pdf}
+\caption{Depth comparison is controlled by modular orders. Equal
+base-two orders obstruct every depth for $2047=23\cdot89$. Other
+misses in a bounded scan can have a finite first gap beyond the limit.}
+\label{fig:order}
+\end{figure}
+
+This obstructs the stated family, not every geometric or arithmetic
+method. The conditional theorem is independent of bit length; the
+displayed small example is not a measured cryptographic-size example.
+
+\section{Extending the target family}
+\label{sec:extensions}
+\subsection{Affine shifts}
+If an inverse branch satisfies
+$x\equiv\epsilon A2^{-k}\pmod N$, $\epsilon\in\{-1,1\}$, then for
+any integer shift $c$,
+\begin{equation}
+ \boxed{\gcd(x+c,N)=\gcd(\epsilon A+c2^k,N).}
+ \label{eq:affine}
+\end{equation}
+Multiplication by the unit $2^k$ proves this. A shift can change the
+gcd class, but success is exactly the modular target condition on
+the right.
+
+For $N=2047$, $A=2$, $k=4$, one inverse representative is $x=256$,
+since $16\cdot256\equiv2\pmod{2047}$. The shift $c=-3$ gives
+\[
+ \gcd(256-3,2047)=\gcd(253,2047)=23.
+\]
+Equivalently, $\gcd(2-3\cdot16,2047)=\gcd(-46,2047)=23$.
+This escapes Corollary~\ref{cor:2047} by changing the operation.
+It supplies no universal rule for choosing $c,k$.
+
+\subsection{General integer multipliers}
+For a positive integer $m$ coprime to odd $N$, define
+\begin{equation}
+ W_{N,m}(a)=N R(ma/N)=N-\abs{N-((ma)\bmod2N)}.
+ \label{eq:general}
+\end{equation}
+The tent iterate has $m=2^k$. The inverse equation is
+$ma\equiv\pm A\pmod{2N}$.
+More generally, if $H_g(x)=R(gx)$ for an integer $g\ge2$, then
+$R(gR(u))=R(gu)$ by evenness and period two. Induction gives
+$H_g^{\circ k}(x)=R(g^kx)$, so the multiplier formulation also
+describes iterated folds with any fixed integer base.
+
+\begin{theorem}[Odd and even multiplier inverses]
+\label{thm:multiplier}
+Assume $\gcd(m,N)=1$.
+\begin{enumerate}
+\item For odd $m$, every $A\in\{0,\ldots,N\}$ has one preimage.
+Let $v=(m^{-1}A)\bmod2N$, using the inverse modulo $2N$.
+The preimage is $a=N-\abs{N-v}$.
+\item For even $m$, the attainable outputs are $E_N$. Let
+$u=(m^{-1}A)\bmod N$ for $A\in E_N$, using the inverse modulo $N$.
+The complete preimage set is $\{u,N-u\}$.
+\end{enumerate}
+Both cases preserve gcd with $N$ in both directions.
+\end{theorem}
+\begin{proof}
+For odd $m$, it is a unit modulo $2N$. The residue solutions are
+$v,-v$. Exactly one representative lies in $[0,N]$, except that
+the residues coincide at endpoint cases $A=0,N$; there is still
+one grid point. Folding $v$ gives that representative.
+
+For $m=2s$, outputs are even. Dividing the congruences by two gives
+$sa\equiv\pm A/2\pmod N$. The unit $s$ gives exactly the stated
+pair, equivalently $a\equiv\pm m^{-1}A\pmod N$.
+Finally $W_{N,m}(a)\equiv\pm ma\pmod N$ and $m$ is a unit,
+so gcd is preserved.
+\end{proof}
+
+An explicitly encoded multiplier must be read and reduced; its length
+is part of the cost. When $m=g^k$ is specified by base and depth,
+modular exponentiation avoids constructing the full power. Changing
+the multiplier does not create a nontrivial gcd in an individual inverse
+of a coprime target.
+
+A new base can change the cross-depth orders. For example,
+\[
+ 3^{11}\equiv1\pmod{23},\qquad3^{11}\equiv37\pmod{89},
+\]
+so $\gcd(3^{11}-1,2047)=23$. Base three escapes the base-two
+obstruction on this input. The cross-depth algebra still reduces to
+$\gcd(g^d-1,N)$ and $\gcd(g^d+1,N)$ for the new base.
+A uniformly efficient base-and-gap selector is not supplied.
+
+\begin{proposition}[A limited random-base bound]
+\label{prop:random}
+Fix a positive numerical gap $d$. For $m$ uniform among the units
+modulo $N=pq$, the probability that either sign test gives a nontrivial
+factor is at most
+\[
+ \min\left\{1,\frac{2d}{p-1}+\frac{2d}{q-1}\right\}.
+\]
+\end{proposition}
+\begin{proof}
+Over each prime field, each nonzero polynomial $X^d-1$, $X^d+1$
+has at most $d$ roots. Success requires a root of one polynomial
+modulo at least one factor. A uniform unit modulo $pq$ has uniform
+nonzero reductions modulo each prime. Apply the union bound.
+\end{proof}
+
+For balanced large primes and a gap whose \emph{numerical value} is
+polynomial in $b$, this bound is exponentially small. It gives no
+useful small bound for a huge gap with a short binary description.
+It is not a general lower bound on parameter selection.
+
+\section{Route II: complete cost accounting}
+\label{sec:accounting}
+\subsection{Caching and removable tests}
+For $Q$ targets at fixed $N,k$, cache $c=h^k\bmod N$. Total inverse
+arithmetic costs
+\begin{equation}
+ O\bigl(b^2(1+\ell+Q)\bigr).
+ \label{eq:batch}
+\end{equation}
+Each later query needs one modular multiplication and a reflection.
+Streaming uses $O(b+\ell)$ arithmetic working bits; storing all pairs
+uses $O(Qb)$ bits. Target generation is additional.
+
+\begin{proposition}[Eliminating the inverse from a gcd test]
+\label{prop:eliminate}
+For a supplied list $(A_j,k_j)$, the gcd of either inverse branch with
+$N$ is $\gcd(A_j,N)$. Omitting the inverse preserves the first
+position giving a nontrivial gcd and the gcd returned there.
+\end{proposition}
+\begin{proof}
+Apply Theorem~\ref{thm:gcd} at each position. This also preserves an
+adaptive selector whose next choice depends only on prior gcd outcomes.
+\end{proof}
+
+If a target generator uses inverse numerators as features, those
+internal costs have not been eliminated. The proposition removes the
+final inverse-then-gcd test on an already produced target.
+
+Consecutive depths have an exact specialized update:
+\[
+ x_j=A2^{-j}\bmod N,\qquad
+ x_{j+1}=
+ \begin{cases}
+ x_j/2,&x_j\text{ even},\\
+ (x_j+N)/2,&x_j\text{ odd}.
+ \end{cases}
+\]
+This modular halving costs $O(b)$ bits of work. A scan need not
+perform a new modular exponentiation at each step; its length,
+comparisons, and gcd operations still must be charged.
+
+\subsection{First answer, amortization, and storage}
+Let $T_{\rm setup}$ denote input-specific generator setup outside the
+inverse arithmetic displayed below, and let a generator cost
+$T_{\rm gen}(j)$ for the first $j$ candidates,
+whose depths have lengths $\ell_i$. If candidate $j$ is the first
+success, generic uncached inversion has bound
+\[
+ T_{\rm build}+T_{\rm setup}+T_{\rm gen}(j)
+ +O\!\left(b^2\sum_{i=1}^{j}(1+\ell_i)\right)+T_{\rm verify}.
+\]
+Fixed-depth caching replaces the arithmetic sum by
+$O(b^2(1+\ell+j))$. For pure gcd extraction,
+Proposition~\ref{prop:eliminate} reduces that stage to $O(jG(b))$,
+where $G(b)=O(b^2)$ is a conservative classical gcd cost.
+No bound on candidate count or generator work follows from these
+expressions.
+
+\begin{table}[tb]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.54\linewidth}@{}}
+\toprule
+Component & Inverse arithmetic & Required selector accounting\\
+\midrule
+$T_{\rm build}$ & No table required &
+Advice, index, training data, and orbit tables used by selection.\\
+$T_{\rm setup}$ & Optional $O(b^2(1+\ell))$ cached power &
+All preprocessing specific to the supplied $N$.\\
+$T_{\rm online}$ & $O(b^2)$ per cached target &
+Every target, depth, interval, and comparison before success.\\
+$T_{\rm verify}$ & $O(b^2(1+\ell))$ fold round trip &
+A proper-divisor check is different and costs $O(b^2)$.\\
+$S_{\rm index}$ & $O(b)$ cached unit &
+All persistent tables and auxiliary information.\\
+$S_{\rm peak}$ & $O(b+\ell)$ while streaming &
+Generator and search state, collected outputs, and index.\\
+\bottomrule
+\end{tabular}
+\caption{A fast arithmetic kernel does not supply the unproved
+selection operation. Every component of first-answer cost remains
+part of a complete claim.}
+\label{tab:ledger}
+\end{table}
+
+A round trip checks $F_{N,k}(u)=A$. Factor verification instead
+checks $1<d<N$ and $N\bmod d=0$. On a promised semiprime a proper
+divisor is a prime factor; without the promise it is only a proper
+divisor. These predicates are not interchangeable successes.
+
+If setup costs $B$ and a repeated query costs $E$, the first answer
+costs $B+E$, while the mean over $Q$ queries can be $B/Q+E$.
+A large table can support cheap online queries without a cheap first
+answer. A uniform polynomial claim cannot omit an exponential table
+or its construction.
+
+\subsection{A sufficient interval-selection predicate}
+Put $H=\floor{\sqrt N}$ and, for $2\le L\le U\le H$, define
+\begin{equation}
+ C_N(L,U)=\sum_{d=L}^{U}
+ \left(\floor{N/d}-\floor{(N-1)/d}\right).
+ \label{eq:interval}
+\end{equation}
+Each summand is one precisely when $d\mid N$. For a promised
+semiprime $N=pq$, $p\le q$, including $p=q$, the only divisor in
+$[2,H]$ is $p$. Hence $C_N(L,U)=\mathbf1_{\{L\le p\le U\}}$.
+
+\begin{theorem}[Conditional interval selection, with setup]
+\label{thm:interval}
+If preprocessing costs $B(b)$ and supports every exact interval
+query \eqref{eq:interval} at cost $\tau(b)$, the smaller factor
+can be identified in
+\[
+ B(b)+O\bigl(b\,\tau(b)+b^2\bigr)
+\]
+bit operations, using at most $\ceil{\log_2(H-1)}$ interval decisions.
+\end{theorem}
+\begin{proof}
+The interval $[2,H]$ contains $p$ and has $H-1$ integer candidates.
+Query one half at each midpoint. The zero-or-one count selects the
+half containing $p$. After the stated number of decisions a singleton
+remains. Integer square root, interval bookkeeping, and division by
+the factor have $O(b^2)$ elementary bounds. Charge setup once and
+each query separately.
+\end{proof}
+
+For even $b$, at most $b/2$ decisions are needed: 1024, 2048, and
+4096 at the requested widths. This assumes the interval evaluator;
+direct summation has not supplied its polynomial bound. The known
+full-range value $C_N(2,H)=1$ gives no location. If setup first
+finds $p$, cheap later comparisons do not erase that cost from $B(b)$.
+
+A prime-pair index also requires a complete decoder. Triangular-row
+arithmetic recovers prime ranks with polynomial bit work; converting
+ranks to actual numerical primes invokes prime unranking. It cannot
+be treated as a free \texttt{nth\_prime} operation. This identifies a
+missing cost in that decoder, not an impossibility for every use
+of an index together with $N$.
+
+\section{Route III: independent checks and measurements}
+\label{sec:experiments}
+\subsection{Finite-grid and structural checks}
+The original inverse audit uses the literal recurrence
+$a_{j+1}=2\min(a_j,N-a_j)$ on every odd $N$ from 1 through 201
+and depths 1 through 20. All 103,020 attainable-output cases have
+the predicted complete preimage lists; 103,020 odd outputs are
+correctly unattainable. There are 206,040 forward grid points and
+206,040 inverse gcd checks. This reference is independent of the
+modular forward formula.
+
+The additional route audit checks cross-depth identities, grid
+behavior, and the first-gap characterization. Table~\ref{tab:counts}
+gives recorded totals. The written proofs stand independently of
+these finite experiments.
+
+An additional independent extension check iterates one generalized
+fold at a time for every odd $N=3,\ldots,101$, coprime multipliers
+$2,\ldots,12$, and depths $1,\ldots,8$. It verifies 82,736
+odd-multiplier and 54,488 even-multiplier inverse output cases,
+with 191,712 gcd checks. An affine grid over odd $N=3,\ldots,201$,
+target $2$, depths $1,\ldots,24$, shifts $-5,\ldots,5$, and both
+signs verifies 52,800 affine identities and 52,800 even-target
+normalizations. All pass; these are small identity checks, not
+cryptographic factor-recovery measurements.
+
+\begin{table}[tb]
+\centering
+\begin{tabular}{@{}lr@{}}
+\toprule
+Recorded check or case family & Count\\
+\midrule
+Forward cross-depth checks & \ForwardDepthChecks\\
+Inverse cross-depth checks & \InverseDepthChecks\\
+Complete-grid inverse/collision cases & \GridCases\\
+Semiprime first-gap checks & \FirstGapChecks\\
+Semiprimes in the original bounded scan & \RoutePairs\\
+Successes within the original gap budget & \RouteSuccess\\
+\bottomrule
+\end{tabular}
+\caption{Additional bounded route audit. Counts are imported from the
+experiment receipt. Identity checks are not counted as factor-selection
+successes.}
+\label{tab:counts}
+\end{table}
+
+\subsection{Budget misses and structural failure}
+The original experiment uses all \RoutePairs{} unordered pairs of
+distinct odd primes from 3 through 97, so all products are below
+10,000. At gaps $1\le d\le\RouteBudget$, it records \RouteSuccess{}
+successes and seven misses. Six have finite first gaps
+$33,33,33,35,35,39$, beyond the original budget. The seventh is
+$2047$, which fails at every gap by Corollary~\ref{cor:2047}.
+
+A separate diagnostic scan through gap 96, together with orders
+computed from known toy prime labels, checks
+Theorem~\ref{thm:firstgap} on all \RoutePairs{} pairs. It does not
+retroactively change the budget-\RouteBudget{} success rate, and the
+labels are not available to an unknown-factor selector.
+
+\begin{table}[tb]
+\centering
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$N$ & $p$ & $q$ & $(r_p,r_q)$ & First gap\\
+\midrule
+2047 & 23 & 89 & $(11,11)$ & None in this family\\
+4757 & 67 & 71 & $(66,35)$ & 33\\
+5293 & 67 & 79 & $(66,39)$ & 33\\
+5561 & 67 & 83 & $(66,82)$ & 33\\
+5609 & 71 & 79 & $(35,39)$ & 35\\
+5893 & 71 & 83 & $(35,82)$ & 35\\
+6557 & 79 & 83 & $(39,82)$ & 39\\
+\bottomrule
+\end{tabular}
+\caption{The original seven budget misses, diagnosed with known small
+prime labels. The first row has an all-depth obstruction; the other
+rows have finite first gaps beyond 32.}
+\label{tab:misses}
+\end{table}
+
+A budget miss means the scan ended before its first success.
+An equal-order miss proves that extending that scan indefinitely
+will not help. Affine shifts and new multipliers are different
+operations, illustrated in Section~\ref{sec:extensions}; their
+examples do not certify a universal parameter rule.
+
+\subsection{Inverse arithmetic through 8192 bits}
+The large-width measurements use three deterministic SHAKE-derived
+odd denominators at each of 2048, 4096, and 8192 bits. These are
+generic odd fixtures; no primality or semiprimality is asserted.
+Every target is $A=2$, so both inverse numerators must be coprime
+to $N$. Each case has three timed calls. Table~\ref{tab:timing}
+reports the median of the three case medians and the largest case
+median on CPython 3.12.16, x86-64.
+
+\begin{table}[tb]
+\centering\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{$k=10^{12}$}
+ & \multicolumn{2}{c}{$k=2^b+1$}\\
+Bits $b$ & Median (ms) & Largest (ms) & Median (ms) & Largest (ms)\\
+\midrule
+2048 & 0.434442 & 0.522054 & 17.053499 & 18.439349\\
+4096 & 1.566000 & 1.582335 & 125.064643 & 126.167398\\
+8192 & 5.884823 & 5.913036 & 926.868384 & 939.536440\\
+\bottomrule
+\end{tabular}
+\caption{Measured inverse calls. The largest entry is the largest
+observed case median, not a worst-case wall-clock theorem. These
+calculations recover supplied-target preimages, not unknown factors.}
+\label{tab:timing}
+\end{table}
+
+The timed call includes validation, computation of $(N+1)/2$,
+modular exponentiation, multiplication and reduction, and ordering
+the preimages. Construction and verification are separately timed.
+There are 18 cases, 54 timed calls, 36 independent forward checks,
+and 36 gcd checks, all passing. There are also 36 repeated-result
+comparisons, 18 sum checks, 18 parity checks, and 36 range checks.
+Both preimages remain coprime in every large case.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.94\linewidth]{figures/inverse-scaling.pdf}
+\caption{Measured inverse evaluation at two depths. Finite timings
+illustrate the implementation; the uniform bit bound is proved in
+Theorem~\ref{thm:cost}.}
+\label{fig:scaling}
+\end{figure}
+
+The code uses exact integers and Python's modular power \cite{python}.
+Raw records retain hexadecimal inputs and outputs, individual times,
+runtime metadata, and source hashes. Exact outputs and counts can be
+reproduced; elapsed times vary. No Lean kernel verification is claimed.
+No unknown cryptographic factor recovery is represented by these
+inverse benchmarks.
+
+\section{Paths forward}
+\noindent\textbf{Proved.}\enspace
+The fixed-grid inverse is complete and uniformly efficient. Its gcd
+invariant, parity classification, and same-depth collision structure
+hold for every valid input. Cross-depth comparisons have the exact
+order reduction and first-gap formula above. Equal orders obstruct
+that family at every depth. Multiplier inversion and affine shifts
+have precise identities describing how they change the task.
+
+\medskip\noindent\textbf{Measured.}\enspace
+Independent grid and route checks support the implementation.
+The bounded comparison experiment separates budget misses from
+proved structural failure. Large calculations verify supplied-target
+inversion through 8192 bits. These success criteria remain separate.
+
+\medskip\noindent\textbf{Open route 1: select useful information from $N$.}\enspace
+A rule must specify how a target, shift, base, gap, or interval is
+obtained without a hidden factor or order oracle. Direct gcd extraction
+requires $1<\gcd(A(N),N)<N$ on the promised inputs. Depth comparisons
+need a separating order condition or an extension handling equal orders.
+Existence of useful parameters does not bound the cost of finding them.
+
+\medskip\noindent\textbf{Open route 2: prove the complete bound.}\enspace
+A polynomial claim needs polynomial total cost in encoded input
+length, including construction, setup, first-answer search, verification,
+precision, and advice. Cheap cached queries cannot replace this
+accounting. The conditional interval theorem specifies a sufficient
+selection operation, but its efficient evaluator remains to be supplied.
+
+\medskip\noindent\textbf{Open route 3: validate selection itself.}\enspace
+Experiments should preserve the original budget, record misses, and
+distinguish supplied-label diagnostics from $N$-only selection.
+Independent implementations must check the predicate actually claimed.
+Round trips certify inversion; they do not certify factor discovery.
+Finite success rates, even perfect rates on a restricted family, do not
+replace an all-input correctness and complexity theorem.
+
+These results establish fast backward arithmetic and precise boundaries
+for proposed selectors. They supply no universal polynomial factorization
+algorithm or factorization complexity improvement over the general
+number field sieve. Either claim needs the missing selection theorem
+and its complete cost analysis.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{3pt}
+\bibitem{telgarsky}
+M. Telgarsky.
+\newblock Benefits of depth in neural networks.
+\newblock In \emph{Proceedings of the 29th Annual Conference on Learning
+Theory}, Proceedings of Machine Learning Research 49, 1517--1539, 2016.
+\newblock \url{https://proceedings.mlr.press/v49/telgarsky16.html}.
+
+\bibitem{hac}
+A. J. Menezes, P. C. van Oorschot, and S. A. Vanstone.
+\newblock \emph{Handbook of Applied Cryptography}.
+\newblock CRC Press, 1996. Chapters 3 and 14, electronic edition.
+\newblock \url{https://cacr.uwaterloo.ca/hac/about/chap3.pdf};
+\url{https://cacr.uwaterloo.ca/hac/about/chap14.pdf}.
+
+\bibitem{python}
+Python Software Foundation.
+\newblock Built-in functions: \texttt{pow}.
+\newblock Python documentation, accessed December 7, 2026.
+\newblock \url{https://docs.python.org/3/library/functions.html#pow}.
+
+\bibitem{forward}
+Dom the Developer.
+\newblock \emph{Exact Folding at Cryptographic Bit Lengths:
+Uniform Forward Evaluation and the Unresolved Prime-Pair Inverse}.
+\newblock Project publication, December 7, 2026.
+\newblock \url{https://domthedeveloper.com/math/problems/rsa/exact-folding/}.
+\end{thebibliography}
+\end{document}
