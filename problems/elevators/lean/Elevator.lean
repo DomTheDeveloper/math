@@ -569,4 +569,186 @@ theorem example_downward_smallest_interior :
       bottomDownBound 1 1 3 5 = 14 ∧ globalDownBound 1 1 3 5 = 22 := by
   decide
 
+/-!
+## Passing time, all-in stop time, and holding allowances
+
+Here `p` is the ledger cost of one floor crossing, `d` is an EXTRA stop
+penalty, and `s = p + d` is the all-in cost of a crossing with a stop.
+This `d` need not equal the usable door-open window in the earlier model:
+it may include acceleration, braking, and door-cycle costs. Any start or
+final-arrival costs not already allocated to calibrated `p` and `s` must
+be covered by a separate nonnegative boundary allowance `b`. Additional
+holding is covered by a total allowance `H`. These theorems verify the
+nonnegative integer ledger, not the physical calibration of those costs.
+-/
+
+/-- `m` counts all crossings and `k` counts crossings with a stop.
+    Physical use requires `k ≤ m`; passing-only crossings cost `p`, and
+    stopped crossings cost the all-in amount `s`. -/
+def routeCostAllIn (m k p s : Nat) : Nat := (m - k) * p + k * s
+
+/-- The extra-stop and all-in-stop ledgers agree, without charging the
+    passing cost twice on stopped crossings. -/
+theorem pass_stop_decomposition (m k p d : Nat) (hk : k ≤ m) :
+    m * p + k * d = routeCostAllIn m k p (p + d) := by
+  have hparts : (m - k) * p + k * p = m * p := by
+    rw [← Nat.add_mul, Nat.sub_add_cancel hk]
+  unfold routeCostAllIn
+  rw [Nat.mul_add]
+  omega
+
+theorem stop_time_at_least_pass (p d : Nat) : p ≤ p + d := by omega
+
+/-- Conversely, an all-in stop budget at least the passing budget has a
+    nonnegative extra-stop representation. -/
+theorem stop_time_extra_exists (p s : Nat) (hps : p ≤ s) :
+    ∃ d : Nat, s = p + d := by
+  exact ⟨s - p, by omega⟩
+
+/-- If stopping is no cheaper than passing, allowing more stops cannot
+    decrease the worst-case ledger cost at a fixed crossing count. -/
+theorem all_in_stop_count_mono (m k K p s : Nat)
+    (hkK : k ≤ K) (hKm : K ≤ m) (hps : p ≤ s) :
+    routeCostAllIn m k p s ≤ routeCostAllIn m K p s := by
+  obtain ⟨d, hd⟩ := stop_time_extra_exists p s hps
+  rw [hd, ← pass_stop_decomposition m k p d (Nat.le_trans hkK hKm),
+    ← pass_stop_decomposition m K p d hKm]
+  exact Nat.add_le_add_left (Nat.mul_le_mul_right d hkK) _
+
+/-- Bounds on each travel and extra-stop item imply the all-in route
+    budget. The bound on the total is derived from the two finite lists. -/
+theorem pass_stop_budget_bound (travel extra : List Nat) (p d s : Nat)
+    (hk : extra.length ≤ travel.length) (hs : s = p + d)
+    (travelBound : ∀ x ∈ travel, x ≤ p)
+    (extraBound : ∀ x ∈ extra, x ≤ d) :
+    travel.sum + extra.sum ≤ routeCostAllIn travel.length extra.length p s := by
+  rw [hs, ← pass_stop_decomposition travel.length extra.length p d hk]
+  exact Nat.add_le_add (bounded_route_sum travel p travelBound)
+    (bounded_route_sum extra d extraBound)
+
+theorem down_bottom_all_in (N M p d s : Nat)
+    (hN : 0 < N) (hM : 0 < M) (hs : s = p + d) :
+    bottomDownBound N M p d = 2 * p + (N + 2 * M - 2) * s := by
+  have hmissing : N + 2 * M - (N + 2 * M - 2) = 2 := by omega
+  unfold bottomDownBound
+  rw [pass_stop_decomposition (N + 2 * M) (N + 2 * M - 2) p d (by omega)]
+  simp only [routeCostAllIn, hmissing, hs]
+
+theorem down_global_all_in (N M p d s : Nat)
+    (hN : 0 < N) (hM : 0 < M) (hs : s = p + d) :
+    globalDownBound N M p d = 2 * p + (2 * (N + M) - 2) * s := by
+  have hmissing : 2 * (N + M) - (2 * (N + M) - 2) = 2 := by omega
+  unfold globalDownBound
+  rw [pass_stop_decomposition (2 * (N + M)) (2 * (N + M) - 2) p d (by omega)]
+  simp only [routeCostAllIn, hmissing, hs]
+
+/-- The complete-stop ledger has `2*L` crossings and `2*L-1` counted
+    stops. Reusing the earlier roundTrip notation here is an algebraic
+    identity, not an identification of `d` with an open-door window. -/
+theorem full_stop_all_in (L p d s : Nat) (hL : 0 < L) (hs : s = p + d) :
+    roundTrip L (p + d) - d = p + (2 * L - 1) * s := by
+  rw [door_window_correction L p d hL,
+    pass_stop_decomposition (2 * L) (2 * L - 1) p d (by omega)]
+  have hmissing : 2 * L - (2 * L - 1) = 1 := by omega
+  simp only [routeCostAllIn, hmissing, Nat.one_mul, hs]
+
+/-- Total floor count `F` is the number of levels, so `F = N+M+1`.
+    The interior-observer assumptions imply `F ≥ 3`. -/
+theorem down_global_total_floors (N M F p d s : Nat)
+    (hN : 0 < N) (hM : 0 < M) (hF : F = N + M + 1) (hs : s = p + d) :
+    globalDownBound N M p d = 2 * p + (2 * F - 4) * s := by
+  rw [down_global_all_in N M p d s hN hM hs]
+  have hcount : 2 * (N + M) - 2 = 2 * F - 4 := by omega
+  rw [hcount]
+
+/-- The complete-stop total-floor formula also applies to the smallest
+    building with two floors. -/
+theorem full_stop_total_floors (F p d s : Nat) (hF : 2 ≤ F) (hs : s = p + d) :
+    roundTrip (F - 1) (p + d) - d = p + (2 * F - 3) * s := by
+  rw [full_stop_all_in (F - 1) p d s (by omega) hs]
+  have hcount : 2 * (F - 1) - 1 = 2 * F - 3 := by omega
+  rw [hcount]
+
+/-- A calibrated base route budget, boundary allowance `b`, and total
+    holding allowance `H` give the stated complete finite bound. -/
+theorem wait_with_boundary_and_hold_budget
+    (actual base boundary b hold H : Nat)
+    (hbase : actual ≤ base) (hb : boundary ≤ b) (hhold : hold ≤ H) :
+    actual + boundary + hold ≤ base + b + H := by
+  exact Nat.add_le_add (Nat.add_le_add hbase hb) hhold
+
+/-- A finite list of extra holds, with each hold at most `perHold`, has
+    total holding budget `holds.length * perHold`. Both the number and
+    the duration bound are visible in the conclusion. -/
+theorem wait_with_finite_holds (actual base boundary b perHold : Nat)
+    (holds : List Nat) (hbase : actual ≤ base) (hb : boundary ≤ b)
+    (bounded : ∀ x ∈ holds, x ≤ perHold) :
+    actual + boundary + holds.sum ≤ base + b + holds.length * perHold := by
+  exact wait_with_boundary_and_hold_budget actual base boundary b holds.sum
+    (holds.length * perHold) hbase hb (bounded_route_sum holds perHold bounded)
+
+/-- Every proposed bound is defeated by a still-finite hold of `B+1`.
+    This does not represent an actually infinite hold as a natural number. -/
+theorem arbitrary_finite_hold_exceeds (base B : Nat) : B < base + (B + 1) := by
+  omega
+
+theorem no_uniform_bound_for_holds (base : Nat) :
+    ¬ ∃ B : Nat, ∀ hold : Nat, base + hold ≤ B := by
+  intro bounded
+  obtain ⟨B, hB⟩ := bounded
+  have hfinite := hB (B + 1)
+  have hexceeds := arbitrary_finite_hold_exceeds base B
+  omega
+
+theorem example_pass_and_stop_times :
+    (2 : Nat) + 8 = 10 ∧
+      roundTrip 5 (2 + 8) - 8 = 92 ∧
+      globalDownBound 2 3 2 8 = 84 ∧
+      bottomDownBound 2 3 2 8 = 64 ∧
+      (2 : Nat) + (2 * 6 - 3) * 10 = 92 ∧
+      (2 : Nat) * 2 + (2 * 6 - 4) * 10 = 84 := by
+  decide
+
+theorem example_endpoint_two_floors :
+    roundTrip (2 - 1) (2 + 8) - 8 = 12 ∧
+      (2 : Nat) + (2 * 2 - 3) * 10 = 12 := by
+  decide
+
+/-- A positive bound on each individual hold does not give a uniform
+    total bound when the number of holds is unbounded. In integer ticks,
+    `B+1` holds each of duration `eta > 0` already exceed `B`. -/
+theorem positive_fixed_hold_count_exceeds (eta B : Nat) (heta : 0 < eta) :
+    B < (List.replicate (B + 1) eta).sum := by
+  rw [List.sum_replicate_nat]
+  have hunit : 1 ≤ eta := by omega
+  have hmul := Nat.mul_le_mul_left (B + 1) hunit
+  simp only [Nat.mul_one] at hmul
+  omega
+
+/-- For a fixed total number of floors, the largest interior-observer
+    bottom-start budget occurs one floor above the bottom. -/
+theorem bottom_start_total_floors_max (N M F p d s : Nat)
+    (hN : 0 < N) (hM : 0 < M) (hF : F = N + M + 1) (hs : s = p + d) :
+    bottomDownBound N M p d ≤ 2 * p + (2 * F - 5) * s := by
+  rw [down_bottom_all_in N M p d s hN hM hs]
+  have hcount : N + 2 * M - 2 ≤ 2 * F - 5 := by omega
+  exact Nat.add_le_add_left (Nat.mul_le_mul_right s hcount) _
+
+theorem bottom_start_total_floors_max_sharp (F p d s : Nat)
+    (hF : 3 ≤ F) (hs : s = p + d) :
+    bottomDownBound 1 (F - 2) p d = 2 * p + (2 * F - 5) * s := by
+  rw [down_bottom_all_in 1 (F - 2) p d s (by omega) (by omega) hs]
+  have hcount : 1 + 2 * (F - 2) - 2 = 2 * F - 5 := by omega
+  rw [hcount]
+
+/-- Illustrative ledger profile, not empirical maxima: passing `3`,
+    extra stop `10`, all-in stop `13`, and boundary allowance `7`. -/
+theorem example_illustrative_boundary_profile :
+    (3 : Nat) + 10 = 13 ∧
+      roundTrip 5 (3 + 10) - 10 + 7 = 127 ∧
+      globalDownBound 2 3 3 10 + 7 = 117 ∧
+      bottomDownBound 2 3 3 10 + 7 = 91 ∧
+      roundTrip (2 - 1) (3 + 10) - 10 + 7 = 23 := by
+  decide
+
 end Elevator

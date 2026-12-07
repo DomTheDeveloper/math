@@ -6,7 +6,8 @@
 
 A ten-page mathematical model of elevator waiting: sharp bounds for a full
 up-and-down sweep, residual waiting time series, open-door intervals, queue
-capacity, multiple cars, and physical and illustrative perceived-time clocks.
+capacity, multiple cars, separate passing/stopping costs, bounded and unbounded
+holding, and physical and illustrative perceived-time clocks.
 
 [Read the paper](paper.pdf) · [LaTeX](paper.tex) ·
 [Publication page](https://domthedeveloper.com/math/problems/elevators/) ·
@@ -120,6 +121,106 @@ this floor's FIFO queue at each eligible visit, at most floor(A/c)+1 visits
 are required. If eligible intervals are bounded by Cmax, the wait is at most
 (floor(A/c)+1)Cmax. Nominal car capacity alone does not establish this quota.
 
+## Passing, stopping, and holding
+
+![Passing and stopping costs, waiting bounds by total floor count, and the three holding cases](figures/pass-stop-hold.png)
+
+[Full-size SVG](figures/pass-stop-hold.svg) · [Vector PDF](figures/pass-stop-hold.pdf)
+
+Let **p** be the base floor-crossing time and **σ ≥ 0** the extra stop penalty.
+The all-in crossing-plus-stop time is **s = p + σ**. Here σ can include
+braking/restart loss and the door/service cycle; it is distinct from the earlier
+pure open-door duration δ. Let **b** cover the unallocated initial unboardable
+closing/release, startup, final braking and final opening, once. Let **H** be
+total extra holding before boarding.
+
+For m crossings and k counted intermediate stops, nonoverlapping budgets give
+
+**W ≤ mp + kσ + b + H = (m−k)p + ks + b + H.**
+
+The s term already includes p. Using mp + ks would double-count travel.
+The m−k crossings without a charged intermediate-stop penalty include final
+arrival; its remaining motion/opening costs belong in b.
+
+### Sharp route counts for F total floors
+
+Write **F = N + M + 1**. Just missing your desired-direction boarding window
+leaves 2F−2 crossings and, under the full-stop sweep, 2F−3 intermediate stops.
+The final opening ends the wait. Therefore
+
+**Wfull(F) ≤ p + (2F−3)s + b + H, for F ≥ 2.**
+
+Any later phase leaves a suffix with nonnegative costs. Taking every allowed
+component at its maximum attains the additive route budget. This is a sharp
+model bound; a real guarantee needs actual component upper limits and capacity.
+At an endpoint, use its sole feasible departure direction.
+
+Skipping the upward stop at an interior observation floor removes one σ:
+
+**Wskip(F) ≤ 2p + (2F−4)s + b + H, for N,M ≥ 1.**
+
+For the bottom-departure scenario, with your upward stop skipped,
+
+**B ≤ 2p + (N+2M−2)s + b + H.**
+
+Among interior positions in a fixed F-floor building, this is largest at
+N=1, M=F−2, giving **2p + (2F−5)s + b + H**. Any residual initial bottom
+service must be included separately. Reusing a common b may be conservative
+after actual bottom departure.
+
+### Representative timing inputs
+
+WMU's traction-elevator guidelines [5] give a 6.1-second brake-to-brake trip
+for a 10-foot floor at 200 feet/minute, with 1.5-second opening and
+2.1-second closing for a 36-inch center-opening door. Cruise travel alone
+would take 3 seconds. Choose the 3-second short door-open dwell listed in
+a separate school-district specification [6]. Combining these as an explicit
+example gives s=6.1+1.5+3+2.1=12.7 seconds, σ=9.7 seconds, and a boundary
+example b=2.1+(6.1−3)+1.5=6.7 seconds.
+
+The rounded illustrative profile is **p=3 s, σ=10 s, s=13 s, b=7 s**.
+These are synthetic inputs from different component specifications, not
+measured averages or certified limits. Reusing the 3.1-second motion overhead
+is a constant-run approximation; component measurement endpoints must be
+compatible and nonoverlapping. Extra start delays require recalibration.
+
+The full-stop formula becomes **Wfull ≤ 26F−29+H seconds**.
+
+| Total floors F | Full-stop bound, H=0 | Skip your upward stop, H=0 |
+| --- | ---: | ---: |
+| 2 | 23 s | No interior floor |
+| 3 | 49 s | 39 s |
+| 6 | 127 s | 117 s |
+| 10 | 231 s | 221 s |
+| 20 | 491 s | 481 s |
+| 30 | 751 s | 741 s |
+
+For N=2, M=3, bottom departure has the common-allowance budget
+2×3+6×13+7=**91 s**. The maximum bottom-start interior placement in a
+six-floor building gives **104 s** at N=1, M=4. Earlier 54/70/75-second
+examples remain examples of the distinct pure-dwell baseline.
+
+### What “infinite waiting” means
+
+- **Bounded total holding:** if H≤Hmax, add Hmax once. Six floors with a
+  60-second total allowance gives 127+60=187 seconds.
+- **A cumulative limit at each visited stop:** if holding occurs only at k
+  counted stops and each visit's total extra holding is at most η, then H≤kη.
+  Nine visits at 30 seconds each give 127+270=397 seconds. A per-activation
+  limit is insufficient when the activation count is unbounded.
+- **Arbitrary finite holds:** for any proposed bound Q, an allowed hold
+  elsewhere lasting Q+1 seconds defeats it. Every individual wait may be
+  finite, but the supremum over allowed waits is infinite.
+- **Permanent nonservice:** define W as the first usable boarding time after
+  the call, with W=+∞ if no such time exists. A car held elsewhere forever
+  produces this outcome if the model permits it. This does not assert that
+  a particular real controller allows it. Holding after boarding is already
+  available does not increase this passenger's wait.
+
+The web page also derives a physical interpretation using ideal triangular
+and trapezoidal acceleration profiles. That derivation and its rational
+numerical checks are distinct from the Lean proofs of the integer cost ledger.
+
 ## Three clocks
 
 - **Operational time:** travel, doors, service events, and queue waiting,
@@ -145,20 +246,20 @@ From this directory:
     lake build
     lake env lean Audit.lean
 
-To regenerate the standalone storyboard from the problem directory, run
-python3 figures/make_downward_wait.py. SVG generation uses the standard library;
-PDF and PNG export require Inkscape.
+To regenerate the standalone graphics from the problem directory, run
+python3 figures/make_downward_wait.py and python3 figures/make_pass_stop_hold.py.
+SVG generation uses the standard library; PDF and PNG export require Inkscape.
 
 The checker independently constructs floor walks and their direction-specific
 events, then evaluates piecewise waits using exact rational arithmetic.
 It checks **8,800 route models**, including **800 endpoint cases**,
 **25,600 eligible schedules**, **280,916 rational arrival-phase samples**,
 **220,000 tail-probability comparisons**, and **4,040 FIFO cases**.
-The recorded run passes **2,129,504 assertions**. Decimal calculations for the
+The recorded run passes **2,247,789 assertions**. Decimal calculations for the
 clock examples are separately identified as approximate physical models.
 The extension also checks 8,000 skipped-observer route models, 707,794 additional rational phases, and 20,800 remaining-bottom-dwell cases. Finite checks do not replace all-input proofs.
 
-## What the 58 Lean theorems cover
+## What the 78 Lean theorems cover
 
 | Area | Selected declarations |
 | --- | --- |
@@ -169,10 +270,14 @@ The extension also checks 8,000 skipped-observer route models, 707,794 additiona
 | Door-window cancellation in natural-number ticks | door_window_correction, after_door_window_bound, round_trip_after_door_bound |
 | Middle-floor minimax arithmetic, including odd spans | placement_lower_bound, optimal_split, split_is_minimax |
 | FIFO batch and elapsed-time arithmetic | batches_cover_caller, previous_batches_insufficient, queue_elapsed_bound |
-| Arbitrary-hold obstruction and numerical examples | no_uniform_bound_with_unbounded_hold, the seven example declarations |
+| Ordered skipped-observer routes and sharp bounds | down_bottom_counts, down_global_counts, down_global_wait_sharp |
+| Passing/stopping cost identity and budgets | pass_stop_decomposition, pass_stop_budget_bound, full_stop_total_floors |
+| Fixed-building bottom-start maximum | bottom_start_total_floors_max, bottom_start_total_floors_max_sharp |
+| Holding budgets and obstruction | wait_with_finite_holds, no_uniform_bound_for_holds, positive_fixed_hold_count_exceeds |
+| Numerical examples | ten example declarations, including the separate pass/stop profile |
 
-All 58 compile. The audit reports only Lean's standard propext and
-Quot.sound among theorem axiom dependencies; the seven numerical examples are
+All 78 compile. The audit reports only Lean's standard propext and
+Quot.sound among theorem axiom dependencies; the ten numerical examples are
 axiom-free. There are no unproved placeholders, native-decision shortcuts,
 or custom axiom declarations.
 
@@ -196,6 +301,8 @@ convention starts immediately after processing a service event.
 | index.html | Responsive publication page and down-call proof |
 | figures/downward-wait.svg, .png, .pdf | Left-to-right cabin-and-person storyboards |
 | figures/make_downward_wait.py | Reproducible diagram generator with route assertions |
+| figures/pass-stop-hold.svg, .png, .pdf | Passing/stopping bars, floor-count graph, and holding distinctions |
+| figures/make_pass_stop_hold.py | Reproducible timing graphic with exact arithmetic assertions |
 | lean/Elevator.lean | Discrete mathematical development |
 | lean/Audit.lean, lean/verification.txt | Complete theorem axiom audit and actual build record |
 | lean/lean-toolchain, lean/lakefile.toml | Pinned standalone build configuration |
@@ -218,3 +325,9 @@ convention starts immediately after processing a service event.
 4. C. W. Chou, D. B. Hume, T. Rosenband, and D. J. Wineland. “Optical Clocks
    and Relativity.” *Science* 329(5999), 1630–1633 (2010).
    [DOI](https://doi.org/10.1126/science.1192720).
+5. Western Michigan University. *Design Guidelines, Division 14: Conveying
+   Equipment*, March 2021, traction elevators, §§3.2–3.4, PDF pp. 34–35.
+   [Institutional specification](https://files.wmich.edu/s3fs-public/attachments/u238/2021/WMU%20Guidelines_14%200000_Div%2014%20Comprehensive__2021%2003.pdf).
+6. San Ramon Valley Unified School District. *Elevator Maintenance, RFB 642*,
+   2014, performance criteria, PDF p. 22.
+   [Maintenance specification](https://www.srvusd.net/documents/Departments/Business-Services/Purchasing/Prior-Bids-Posting/ELEVATOR-MAINTENANCE-BID-642final.pdf.pdf).

@@ -50,10 +50,11 @@ How long can a person wait for an elevator when there are $N$ floors below
 and $M$ above? Floor counts alone impose no finite time bound. A specified
 up-and-down sweep produces two return gaps, which determine sharp worst-case
 waits, exact uniform-phase averages, and a sawtooth waiting-time series.
-We derive the effects of direction, open doors, finite queues, unequal stop
-costs, and multiple cars. A down-call storyboard separates a bottom-start
-bound from the global worst phase. We also distinguish operational time, relativistic
-clock time, and an illustrative perceived-time clock.
+We derive the effects of direction, open doors, finite queues, and multiple
+cars. A down-call storyboard separates a bottom-start bound from the global
+worst phase. A second timing layer separates passing, all-in stops, and
+holding allowances, with bounds in the total floor count. We distinguish
+operational time, relativistic clock time, and illustrative perceived time.
 The Lean companion checks a discrete mathematical core;
 continuous analysis and physics are presented as written derivations.
 
@@ -94,7 +95,7 @@ the doors are open, and $h=\tau+\delta$,
  \boxed{\sup W_{\rm dir}=2(N+M)h-\delta}.
 \]
 The second formula concerns a feasible chosen direction. These are sharp
-bounds within this model, not guarantees for every dispatch policy.
+model bounds. Page~7 separates passing, all-in stopping, and holding budgets.
 \end{keybox}
 \textbf{Scope.} Waiting ends at boarding availability, not at the passenger's
 destination. Either-direction boarding may initially take the passenger
@@ -162,10 +163,13 @@ For any proposed bound $B$, allow the car to remain at another floor for
 $B+1$ seconds before serving the call. The wait exceeds $B$ but is finite.
 This schedule is admissible without a bound on the hold.
 \end{proof}
-Eventual service is weaker than service within a uniform deadline.
-An unlimited queue is a second obstruction, even with fixed speed.
-When $N=M=0$, the moving sweep degenerates: service can be immediate if the
-stationary car is ready, but availability still requires an assumption.
+A bounded total extra hold $H$ adds at most $H$ to a valid route bound.
+Arbitrary finite holds instead give $\sup W=\infty$ even though every
+individual wait can remain finite. Bounding each hold activation is
+insufficient if their number is unbounded. Permanent nonservice is a
+different case: $W=\inf\varnothing=\infty$. Thus eventual service does
+not imply a uniform deadline. An unlimited queue is another obstruction.
+For $N=M=0$, immediate service still requires the stationary car to be ready.
 
 \newpage
 \section{The Return-Gap Principle}
@@ -444,28 +448,24 @@ worst case; missing the down car is the global worst phase.
 
 \newpage
 \section{Queues: when a return is not enough}
-An elevator can arrive on time and still leave someone waiting. To separate
-availability from geometry, let $A\ge0$ be the number of passengers ahead of a
-tagged passenger, and let $c\ge1$ be a \emph{guaranteed service quota for this
-floor's queue} at each eligible visit. Assume first-in, first-out (FIFO)
-boarding, no overtaking, and at most $C_{\max}$ seconds until the next eligible
-visit and between successive eligible visits. A car's advertised capacity is
-not such a quota: it may arrive with its seats already occupied.
+Let $A\ge0$ passengers stand ahead of a tagged passenger, and let $c\ge1$
+be a \emph{guaranteed quota for this floor's queue} at every eligible visit.
+Assume first-in, first-out (FIFO) boarding and gaps at most $C_{\max}$ until
+and between eligible visits. Advertised car capacity is not a queue quota:
+the car may arrive occupied.
 
 \begin{theorem}[A FIFO waiting certificate]
 Under these assumptions, the tagged passenger boards within
 \[
  r=\left\lfloor\frac{A}{c}\right\rfloor+1
    =\left\lceil\frac{A+1}{c}\right\rceil
- \quad\text{visits},\qquad
- W_{\rm queue}\le rC_{\max}.
+ \quad\text{visits},\qquad W_{\rm queue}\le rC_{\max}.
 \]
 \end{theorem}
 \begin{proof}
-Write $A=qc+b$, where $0\le b<c$. After $q$ complete batches of $c$
-passengers, at most $b$ people remain ahead. The next batch includes the
-tagged passenger because $b+1\le c$. Each of the $q+1$ waiting intervals
-is bounded by $C_{\max}$, so their sum is at most $(q+1)C_{\max}$.
+Write $A=qc+b$ with $0\le b<c$. After $q$ batches, at most $b$ people
+remain ahead. Since $b+1\le c$, the next batch includes the tagged passenger.
+The $q+1$ waiting intervals each cost at most $C_{\max}$.
 \end{proof}
 
 \begin{center}
@@ -481,101 +481,122 @@ is bounded by $C_{\max}$, so their sum is at most $(q+1)C_{\max}$.
 \draw[->,thick,teal] (c)--node[above] {$\le C_{\max}$} (d);
 \end{tikzpicture}
 \captiontext{Figure 5. Three eligible batches suffice for $A=7$, $c=3$.
-The guarantee concerns the waiting queue, not the number of empty floors.}
+The guarantee concerns this queue, not the number of empty floors.}
 \end{center}
 
-In the stop-at-every-floor model, $C_{\max}=80$ s gives a $240$-second
-supremal bound. Another checked case, $A=10$ and $c=4$, has the same three-visit
-bound. Arriving just after a service event and receiving exactly $c$ places
-per visit approaches $rC_{\max}$. New passengers joining behind the tagged
-passenger do not alter its FIFO rank.
+With $C_{\max}=80$ s, the displayed case has bound $240$ s; $A=10,c=4$
+also needs at most three visits. Arriving just after service and receiving
+exactly $c$ places per visit approaches $rC_{\max}$. Later arrivals behind
+the tagged passenger do not change its FIFO rank.
 
 \subsection*{A queue is itself a time series}
-If $Q_j$ is queue length immediately before visit $j$, exactly $c$ places
-are offered, and $a_j$ arrivals join afterwards, then
+If $Q_j$ is the queue before visit $j$, exactly $c$ places are offered, and
+$a_j$ arrivals join afterwards, then
 \[
  Q_{j+1}=\max(Q_j-c,0)+a_j.
 \]
-With a minimum quota, the right side is an upper bound. A small long-run
-average arrival rate does not impose a deterministic waiting ceiling:
-an arbitrarily large finite burst can create an arbitrarily large $A$.
-A bound therefore needs a burst restriction, a queue-length bound, or an
-explicit passenger rank.
+A minimum quota makes the right side an upper bound. A small mean arrival
+rate alone does not bound finite bursts or waiting: a certificate needs a
+burst bound, queue bound, or passenger rank. Do not subtract an open-door
+interval unless usable capacity remains throughout that window.
 
-Do not automatically subtract a door interval from the FIFO bound. A
-passenger arriving while the doors are open may find that the available
-places have already been allocated. The window correction on page~3
-requires usable boarding capacity throughout that window.
+\subsection*{Unequal floors, placement, and fleets}
+With symmetric edge times $\tau_i$ and floor dwells $\delta_j$, the full sweep has
+\[
+ C=2\sum_{i=-N}^{M-1}\tau_i+\delta_{-N}+\delta_M
+     +2\sum_{j=-N+1}^{M-1}\delta_j.
+\]
+For fixed costs, its observer gaps still determine the event maximum and
+mean. Cost bounds give deadlines, not uniform-phase probabilities for a
+variable schedule. With homogeneous span $L$, midpoint floors minimize
+$2h\max(N,L-N)$; a fixed-direction event still has period $C$.
+For $K$ cars with one eligible event each per $C$, the largest cyclic gap
+is at least $C/K$. Equal spacing attains it, with mean $C/(2K)$, at the
+observed floor. Opposite-direction events can coincide, so no automatic
+$C/(2K)$ any-direction guarantee follows.
 
 \newpage
-\section{Unequal floors, placement, and several cars}
-The return-gap argument survives when floors have different heights or
-stops have different durations. Let $\tau_i$ be the travel time across edge
-$i\leftrightarrow i+1$, the same in both directions, and let $\delta_j$ be
-the dwell at floor $j$. For a full sweep,
-\[
- C=2\sum_{i=-N}^{M-1}\tau_i
-   +\delta_{-N}+\delta_M
-   +2\sum_{j=-N+1}^{M-1}\delta_j.
-\]
-Each edge is traversed twice; endpoints are visited once and interior
-floors twice. Direction-dependent travel or dwell can instead be summed
-separately along the actual directed route. Compute its two observer return
-gaps $U,D$ and use $\max(U,D)$ and $(U^2+D^2)/(2C)$ as before.
+\section{Passing, stopping, and bounds by total floors}
+Let $p$ budget one floor crossing, $\sigma\ge0$ be an \emph{extra} stop loss,
+and $s=p+\sigma$ the all-in cost of a crossing with a stop. For $m$ crossings
+and $k\le m$ counted stops, with boundary allowance $b$ and total extra
+holding allowance $H$,
+\begin{equation}
+ W\le mp+k\sigma+b+H=(m-k)p+ks+b+H.
+ \label{eq:cost-ledger}
+\end{equation}
+This charges passing once. The $m-k$ crossings include the final arrival,
+whose later dwell is outside the wait; they are not all literal pass-throughs.
+Unlike the earlier usable window $\delta$, $\sigma$ may include braking,
+acceleration, and door cycles. Unallocated initial closing/release and
+startup or final braking/opening belong in $b$.
 
-Fixed repeated costs give exact event formulas. Upper bounds on every local
-cost give a worst-case cycle bound, but do not justify uniform-phase
-probabilities for a variable schedule. For a fixed schedule with a usable
-observer window $\delta_0$, the any-direction window bound is
-$\max(U,D)-\delta_0$.
-
-\subsection*{The best floor in the homogeneous model}
-For fixed $L=N+M$, the event bound is
+\begin{theorem}[Bounds in the total floor count]
+Set $F=L+1=N+M+1$. With the stated sweep, usable capacity, and bounded costs,
 \[
- 2h\max(N,L-N)=h\bigl(L+|2N-L|\bigr).
+ \begin{aligned}
+ W_{\rm full}&\le p+(2F-3)s+b+H &&(F\ge2),\\
+ W_{\rm skip}&\le 2p+(2F-4)s+b+H &&(N,M\ge1).
+ \end{aligned}
 \]
-It is minimized by $N=\lfloor L/2\rfloor$ or $\lceil L/2\rceil$:
-the minimum is $Lh$ for even $L$ and $(L+1)h$ for odd $L$.
-The mean has the same minimizing floors, since
-\[
- \E[W]=\frac{hL}{2}+\frac{2h}{L}\left(N-\frac L2\right)^2.
-\]
-A fixed-direction event still repeats only once per cycle, so its bound
-$C=2Lh$ is independent of the observation floor.
+\end{theorem}
+\begin{proof}
+After a missed departure, both routes cross $2L$ edges. The full-stop route
+has $2L-1$ intervening stops; skipping the observer upward leaves $2L-2$.
+Substitute these counts into \eqref{eq:cost-ledger}.
+\end{proof}
+The bottom-start route on page~5 gives
+$W\le2p+(N+2M-2)s+b+H$. At fixed $F$, its interior-observer maximum
+is $2p+(2F-5)s+b+H$, attained at $N=1$, $M=F-2$ in the additive model.
 
-\subsection*{A local minimax result for $K$ cars}
-Suppose each of $K$ cars supplies one eligible directional event per cycle
-$C$, and arbitrary phase offsets can be chosen. The $K$ cyclic gaps sum
-to $C$, so their largest is at least $C/K$. Equal spacing attains it;
-the mean is then $C/(2K)$. This optimizes events at one observed floor.
-It does not assert simultaneous optimal service throughout a building.
+\subsection*{An illustrative profile, with visible assumptions}
+WMU lists $6.1$ s brake-to-brake over $10$ ft at $200$ ft/min, and
+$1.5/2.1$ s opening/closing for $36$ in center-opening doors
+\cite{wmu2021}. Cruise arithmetic gives $p=3$ s. Choosing SRVUSD's $3$ s
+short dwell \cite{srvusd2014} gives $s\approx6.1+1.5+3+2.1=12.7$ s and
+$\sigma\approx9.7$ s. Choose $p=3$, $\sigma=10$, $s=13$ and $b=7$ s;
+the last rounds $2.1+(6.1-3)+1.5=6.7$ s for boundary losses.
+\textbf{These are illustrative inputs, not universal typical times or
+certified maxima.} A common $b$ can overbudget an already-departed bottom car.
 
 \begin{center}
-\begin{tikzpicture}[x=.165cm,y=.5cm,>=Stealth,font=\small]
-\draw[->,rulegray] (0,3)--(67,3);
-\draw[->,rulegray] (0,.8)--(67,.8);
-\node[left] at (0,3) {car A};
-\node[left] at (0,.8) {car B};
-\draw[dashed,rulegray] (16,0)--(16,4.2);
-\draw[dashed,rulegray] (48,0)--(48,4.2);
-\draw[->,very thick,blue] (16,2.5)--(16,3.6);
-\draw[->,very thick,wine] (48,3.6)--(48,2.5);
-\draw[->,very thick,wine] (16,1.4)--(16,.3);
-\draw[->,very thick,blue] (48,.3)--(48,1.4);
-\node[above] at (16,4.2) {$16$ s};
-\node[above] at (48,4.2) {$48$ s};
-\node[below] at (0,-.15) {$0$};
-\node[below] at (64,-.15) {$C=64$ s};
+\begin{tikzpicture}[>=Latex,font=\footnotesize]
+\begin{scope}[x=.25cm,y=1cm]
+ \node[anchor=west,font=\footnotesize\bfseries] at (0,3.15) {Passing versus an all-in stop};
+ \node[anchor=west] at (0,2.73) {pass component: $p=3$ s};
+ \fill[blue] (0,2.25) rectangle (3,2.55);
+ \node[white] at (1.5,2.40) {$3$};
+ \node[anchor=west] at (0,1.87) {stopped crossing: $s=3+10=13$ s};
+ \fill[blue] (0,1.38) rectangle (3,1.68);
+ \fill[teal] (3,1.38) rectangle (13,1.68);
+ \node[white] at (1.5,1.53) {$3$};
+ \node[white] at (8,1.53) {$\sigma=10$};
+ \node[anchor=west,align=left,text width=4.8cm] at (0,.65)
+  {$b=7$ s is added once.\\Extra holding uses a separate $H$.};
+\end{scope}
+\begin{scope}[shift={(6.2cm,.18cm)},x=.34cm,y=.0054cm]
+ \draw[->] (2,0)--(21,0) node[right] {$F$};
+ \draw[->] (2,0)--(2,585) node[above] {$W$ (s)};
+ \foreach \f in {2,6,10,15,20} {
+  \draw (\f,0)--(\f,-10);\node[below] at (\f,-10) {$\f$};}
+ \foreach \w in {127,250,500} {
+  \draw[rulegray] (2,\w)--(20,\w);
+  \node[left] at (2,\w) {$\w$};}
+ \draw[blue,very thick] (2,23)--(20,491);
+ \draw[wine,thick,dashed] (2,83)--(20,551);
+ \fill[blue] (6,127) circle (2.2pt);
+ \node[anchor=west,fill=white,inner sep=1.5pt] at (6.4,98) {$F=6:\ 127$ s};
+ \node[anchor=west,blue] at (3,555) {$H=0:\ 26F-29$};
+ \node[anchor=west,wine] at (3,495) {$H=60$ s};
+\end{scope}
 \end{tikzpicture}
-\captiontext{Figure 6. Middle floor, $N=M=2$, $h=8$ s: a $C/2$ phase shift makes two
-cars arrive together in opposite directions.}
+\captiontext{Figure 6. Chosen cost budgets and full-stop model maxima, not average
+waits. The dashed curve adds a bounded total $60$ s hold.}
 \end{center}
-
-The diagram is a counterexample to an automatic $C/(2K)$ any-direction
-bound. Both cars visit at phases $16$ and $48$ seconds. Directional waiting
-improves from $64$ to $32$ seconds, while the any-direction event bound
-remains $32$ seconds. Eligibility determines which phase design is useful.
-
+For six floors and $H=0$, the full-stop bound is \textbf{127 s}, the
+interior skipped-pass bound \textbf{117 s}, and the $N=2,M=3$ bottom-start
+bound \textbf{91 s}. Setting $H=60$ adds $60$ s to each. Two floors give
+$p+s+b=23$ s in the full-stop model.
 \newpage
 \section{Time dilation: what an elevator clock measures}
 Scheduling time and relativistic proper time answer different questions.
@@ -676,7 +697,7 @@ quadratic model.
 
 \subsection*{What Lean checks}
 The accompanying standalone project uses Lean~4.19.0 and its bundled
-\texttt{Std} library. All \textbf{58 theorem declarations} compile.
+\texttt{Std} library. All \textbf{78 theorem declarations} compile.
 The model uses natural-number ticks; rational timing data can be expressed
 in a common tick unit. Its triangular opening states and explicit route
 lists make the connection between floor geometry and elapsed time visible.
@@ -698,8 +719,10 @@ Door-window arithmetic & \texttt{door\_window\_correction},
  \texttt{after\_door\_window\_bound}\\[4pt]
 Placement and queue batches & \texttt{optimal\_split},
  \texttt{batches\_cover\_caller}, \texttt{queue\_elapsed\_bound}\\[4pt]
-Limits and examples & Unbounded initial holds; seven kernel-checked
- numerical examples\\\hline
+Pass/stop and holding & \texttt{pass\_stop\_decomposition},
+ \texttt{wait\_with\_boundary\_and\_hold\_budget}\\[4pt]
+Limits and examples & Unbounded finite holds and hold counts; ten
+ kernel-checked numerical examples\\\hline
 \end{tabular}
 \end{center}
 
@@ -708,13 +731,12 @@ The audit contains no \texttt{sorry}, \texttt{admit},
 only Lean's standard \texttt{propext} and \texttt{Quot.sound}; some proofs
 need no axioms. This does not mean that the entire paper is formalized.
 
-In particular, the continuous waiting distributions and integrals,
-multiple-car phase optimization, relativity, and perception model remain
-paper derivations. The door lemmas prove cancellation and residual
-inequalities in ticks, not a continuous door controller. FIFO service and
-available places are explicit assumptions. Continuous event suprema and
-discrete ``just missed'' states use different boundary conventions;
-the formal files document that distinction.
+Continuous distributions, fleet phase optimization, relativity, and
+perception remain paper derivations. Door lemmas establish tick arithmetic,
+not a physical controller. The pass/stop lemmas verify a cost ledger,
+not empirical calibration. FIFO service, usable capacity, and finite budgets
+are assumptions. Continuous suprema and discrete ``just missed'' states
+have different boundary conventions; the formal files state them.
 
 \newpage
 \section{Reproducibility, scope, and next questions}
@@ -727,42 +749,35 @@ cd lean
 lake build
 lake env lean Audit.lean
 \end{verbatim}
-The Python checker constructs integer-floor routes and uses exact rational
-arithmetic for operational waits. The recorded run checks \textbf{8,800
-full-stop routes} and \textbf{8,000 skipped-pass routes}, \textbf{988,710
-rational phase samples}, \textbf{220,000 tail probabilities}, \textbf{4,040
-FIFO cases}, \textbf{20,800 remaining-bottom-dwell cases}, and \textbf{12
-fleet-spacing cases}: \textbf{2,129,504 assertions pass}. Endpoint floors
-are included in the full-stop model; the skipped-pass model requires an
-interior observer. Finite checks reproduce examples and detect implementation
-errors; general guarantees come from the proofs and their assumptions.
+Exact route and rational-arithmetic checks are recorded in
+\texttt{verification.json}. Coverage includes full-stop and skipped-pass
+routes, arrival phases, tails, FIFO queues,
+remaining bottom dwells, fleet spacing, and timing budgets. Endpoint floors
+belong to the full-stop model; the skipped-pass route needs an interior
+observer. Finite checks reproduce examples and detect implementation errors.
+General guarantees come from the proofs and their stated assumptions.
 
 \subsection*{Contribution and limits}
-This work offers a compact synthesis of sweep geometry, residual waiting,
-capacity guarantees, and three meanings of time. SCAN scheduling and
-practical lift round-trip analysis already have substantial foundations
-\cite{coffman1982,alsharif2012}. The gap-area argument is a finite periodic
-version of residual-life reasoning \cite{gallager2011}. We do not claim
-discovery of these established ideas or certification of a commercial
-controller. The useful result is an explicit, reproducible chain from a
-service policy to a waiting certificate, with its mathematical boundary
-made visible.
+This work connects sweep geometry, residual waits, capacity, explicit
+pass/stop costs, and three meanings of time. SCAN and lift round-trip
+analysis have established foundations \cite{coffman1982,alsharif2012};
+the gap-area calculation is periodic residual-life reasoning
+\cite{gallager2011}. We claim a reproducible synthesis, not discovery of
+those ideas or certification of a commercial controller. A hardware deadline
+needs measured local cost bounds, a service policy, and capacity guarantees;
+illustrative specification inputs do not supply those guarantees.
 
 \subsection*{Four follow-up obligations}
 \begin{enumerate}
 \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
-\item Refine the opening-state schedule to a verified controller with
-bounded acceleration, stops, and a proved fairness rule.
-\item Add passenger destinations, reserved capacity, and bounded arrival
-bursts; derive a service guarantee at each individual queue.
-\item Optimize fleet phases across all floors and directions, identifying
-which local guarantees can hold simultaneously.
-\item Formalize the continuous distribution proofs and calibrate any
-perception model against independently collected observations.
+\item Verify a controller with bounded kinematics, holds, and a fairness rule.
+\item Model destinations, reserved capacity, and bounded arrival bursts.
+\item Optimize fleet phases across all floors and both directions.
+\item Formalize continuous distributions and empirically test perceived-time models.
 \end{enumerate}
 
 {\small
-\begin{thebibliography}{4}
+\begin{thebibliography}{6}
 \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
 \bibitem{coffman1982}
 E.~G. Coffman, Jr. and M.~Hofri.
@@ -788,6 +803,16 @@ C.~W. Chou, D.~B. Hume, T.~Rosenband, and D.~J. Wineland.
 ``Optical Clocks and Relativity.''
 \emph{Science} \textbf{329}(5999), 1630--1633 (2010).
 \href{https://doi.org/10.1126/science.1192720}{doi:10.1126/science.1192720}.
+\bibitem{wmu2021}
+Western Michigan University. \emph{WMU Design Guidelines}, Section 14 2100,
+``Traction Elevators,'' revised March 2021, Sections 3.2--3.4,
+PDF pp.~34--35.
+\href{https://files.wmich.edu/s3fs-public/attachments/u238/2021/WMU\%20Guidelines_14\%200000_Div\%2014\%20Comprehensive__2021\%2003.pdf}{Division 14 specifications}.
+
+\bibitem{srvusd2014}
+San Ramon Valley Unified School District. \emph{Elevator Maintenance},
+RFB 642 (2014), PDF p.~22, ``Performance Times, Leveling, and Contract Speed.''
+\href{https://www.srvusd.net/documents/Departments/Business-Services/Purchasing/Prior-Bids-Posting/ELEVATOR-MAINTENANCE-BID-642final.pdf.pdf}{District maintenance specification}.
 \end{thebibliography}
 }
 \end{document}

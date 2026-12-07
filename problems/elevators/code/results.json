@@ -2,20 +2,94 @@
   "boarding_boundary_convention": "Doors open on [event,event+dwell); an instantaneous event is immediately serviceable at its exact time.",
   "byline": "Dom the Developer",
   "counts": {
-    "assertions": 2129504,
+    "all_runs_reach_cruise_cases": 112,
+    "arbitrary_finite_hold_witnesses": 7,
+    "assertions": 2247789,
+    "crossing_stop_bottom_cases": 12144,
+    "crossing_stop_budget_cases": 37536,
+    "crossing_stop_full_cases": 13248,
+    "crossing_stop_skip_cases": 12144,
+    "cruise_reaching_flight_cases": 88,
     "directional_schedules": 16800,
     "eligible_schedules": 25600,
     "endpoint_models": 800,
     "equal_spacing_cases": 12,
     "fifo_cases": 4040,
+    "fixed_floor_bottom_optimization_cases": 1056,
+    "flight_budget_cases": 182,
     "infeasible_endpoint_directions": 800,
     "interior_models": 8000,
+    "per_stop_holding_cases": 64,
+    "physical_boundary_aggregation_cases": 192,
     "rational_phase_samples": 280916,
+    "repeated_bounded_hold_witnesses": 28,
     "route_models": 8800,
     "skip_up_bottom_residual_cases": 20800,
     "skip_up_rational_phase_samples": 707794,
     "skip_up_route_models": 8000,
-    "tail_probability_checks": 220000
+    "some_runs_triangular_cases": 80,
+    "tail_probability_checks": 220000,
+    "total_holding_budget_cases": 96,
+    "triangular_flight_cases": 94
+  },
+  "crossing_stop_budgets": {
+    "bottom_skip_formula": "2*p+(N+2*M-2)*s+b, N,M>=1",
+    "boundary_scope": "b covers unallocated start/final motion and terminal opening. If waiting starts at boarding cutoff before departure, also budget any initial unboardable closing/release time.",
+    "boundary_values_seconds": [
+      "0",
+      "1/2",
+      "5"
+    ],
+    "chosen_illustration": {
+      "F": 6,
+      "M": 3,
+      "N": 2,
+      "b_seconds": 7,
+      "baseline_bottom_seconds": 84,
+      "baseline_full_seconds": 120,
+      "baseline_skip_seconds": 110,
+      "boundary_inclusive_bottom_seconds": 91,
+      "boundary_inclusive_full_seconds": 127,
+      "boundary_inclusive_skip_seconds": 117,
+      "d_seconds": 10,
+      "description": "Chosen rounded component budgets, not universal typical limits or measured observations. The common b=7 bounds whatever boundary costs remain; it can be conservative after actual bottom departure and is not claimed minimal.",
+      "fixed_six_floor_maximum_bottom_seconds": 104,
+      "p_seconds": 3,
+      "s_seconds": 13,
+      "two_floor_full_endpoint_seconds": 23
+    },
+    "component_calibration": {
+      "all_in_s_seconds_exact": "127/10",
+      "boundary_components": "initial closing 21/10 + (motion reference 61/10 - cruise proxy 3) + final opening 15/10 = 67/10 seconds",
+      "boundary_seconds_exact": "67/10",
+      "constant_overhead_assumption": "The motion reference minus cruise proxy, 31/10 seconds, is reused as a run overhead; this is an explicit approximation, not a guarantee for arbitrary motion profiles.",
+      "incremental_sigma_seconds_exact": "97/10",
+      "measurement_endpoint_caveat": "Use the motion, closing, and opening components together only when their measurement endpoints are compatible and do not overlap; otherwise reallocate or remeasure to avoid double counting.",
+      "passage_p_seconds_exact": "3",
+      "scope": "Supplied component illustration under a constant motion-run-overhead approximation; not independently certified timing limits."
+    },
+    "extra_stop_values_seconds": [
+      "0",
+      "1/3",
+      "2",
+      "10"
+    ],
+    "fixed_F_maximum_bottom_formula": "2*p+(2*F-5)*s+b, attained at N=1,M=F-2",
+    "global_full_formula": "p+(2*F-3)*s+b, F>=2 and DOWN feasible",
+    "global_skip_formula": "2*p+(2*F-4)*s+b, interior observer and F>=3",
+    "model": "W <= m*p+k*d+b+H; s=p+d gives (m-k)*p+k*s+b+H.",
+    "parameter_distinction": "The incremental loss d may include acceleration/deceleration and door-cycle costs. It is not the pure door-open dwell delta used in earlier models, and is not a usable boarding-window length.",
+    "passage_values_seconds": [
+      "1/2",
+      "1",
+      "3",
+      "7/2"
+    ],
+    "scope": "Uniform ideal cost ledger or componentwise upper budgets; not measured elevator performance or an empirical guarantee.",
+    "tested_total_floors": [
+      2,
+      24
+    ]
   },
   "fifo": {
     "A_range": [
@@ -34,6 +108,24 @@
       "sharp_supremal_wait_seconds": 240,
       "visits_required": 3
     }
+  },
+  "flight_boundaries": {
+    "allocation": "p=ell/v; d=v/a+doorCycle; b=v/a+finalDoorOpen.",
+    "assumptions": "Ideal symmetric constant acceleration magnitude a>0, speed cap v>0, stationary endpoints for each motion run, no jerk limit; prescribed intermediate door cycles and terminal opening delay.",
+    "boarding_cutoff_caveat": "The allocation starts at actual departure. If a passenger becomes unable to board earlier during door closing, add that initial unboardable closing/release delay to b.",
+    "boundary_reason": "k intermediate stops create k+1 stationary-endpoint motion runs. The extra v/a belongs in b, not in a fictitious extra intermediate stop.",
+    "empirical_scope": "These algebraic checks certify neither actual building timing nor controller, acceleration, door, or holding limits.",
+    "exactness": "The sum is exact in this ideal model if every run reaches cruise speed; it is conservative when some runs are triangular.",
+    "flight_formula": "T(x)=2*sqrt(x/a) for x<=v^2/a; T(x)=x/v+v/a otherwise.",
+    "upper_bound_identity": "(x/v+v/a)^2-4*x/a=(x/v-v/a)^2>=0, so the cruise expression also bounds triangular flights."
+  },
+  "holding_budgets": {
+    "counting_scope": "Only holds before boarding are charged. A subsequent target-floor dwell is not part of waiting.",
+    "finite_hold_witness": "For any proposed bound B, allow one finite hold H=B+1 at an intermediate stop.",
+    "infinite_wait_scope": "Permanent holding elsewhere, starvation, or permanent capacity denial can define a trajectory with no eligible boarding time. Finite sampled witnesses do not prove an infinite trajectory by testing.",
+    "per_stop_rule": "W <= W_base+k*eta for k charged stops with at most eta additional holding at each stop.",
+    "repeated_hold_witness": "For fixed eta>0 and threshold B, q=floor(B/eta)+1 holds of length eta produce q*eta>B. A bound on each event alone does not bound their total count.",
+    "total_budget_rule": "W <= W_base+H_total when all extra holding before boarding sums to at most H_total."
   },
   "method": "Integer-floor route enumeration; Fraction-based event, window, distribution and FIFO checks; Decimal clock illustrations.",
   "multiple_cars": {

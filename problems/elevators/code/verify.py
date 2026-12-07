@@ -423,6 +423,261 @@ def skip_upward_observer_checks() -> dict[str, object]:
     }
 
 
+def route_cost_counts(n: int, m: int, skip_up: bool, origin: str):
+    """Count crossings and charged stops by walking to the next DOWN opening.
+
+    This is a cost ledger, not a claim that an incremental stopping penalty
+    is an open-door boarding window. Initial and final physical allowances
+    are supplied separately as b.
+    """
+    if n < 1 or m < 0 or (skip_up and m == 0):
+        raise ValueError("A DOWN call needs N>=1; skipping UP requires M>=1")
+    if origin not in {"bottom", "observer_departure"}:
+        raise ValueError("Unknown route origin")
+    floors = directed_route(n, m)
+    target = next(i for i, floor in enumerate(floors)
+                  if floor == 0 and floors[(i + 1) % len(floors)] < floor)
+    start = 0 if origin == "bottom" else target
+    crossings = (target - start) % len(floors)
+    if crossings == 0:
+        crossings = len(floors)
+    stop_floors = []
+    runs = []
+    current_run = 0
+    for offset in range(1, crossings + 1):
+        index = (start + offset) % len(floors)
+        floor = floors[index]
+        outgoing = floors[(index + 1) % len(floors)] - floor
+        final = offset == crossings
+        stop = not (skip_up and floor == 0 and outgoing == 1)
+        current_run += 1
+        if final or stop:
+            runs.append(current_run)
+            current_run = 0
+        if stop and not final:
+            stop_floors.append(floor)
+    equal(sum(runs), crossings, "cost ledger accounts for every crossing")
+    equal(len(runs), len(stop_floors) + 1, "stationary endpoint motion runs")
+    return {"crossings": crossings, "stop_floors": stop_floors, "run_floor_counts": runs}
+
+
+def ledger_cost(ledger, p: Q, d: Q, boundary: Q) -> Q:
+    if p <= 0 or d < 0 or boundary < 0:
+        raise ValueError("Require p>0, d>=0, and b>=0")
+    # Separate per-crossing and per-stop lists make the charged costs explicit.
+    return sum([p] * ledger["crossings"], Q(0)) + sum(
+        [d for _ in ledger["stop_floors"]], Q(0)) + boundary
+
+
+def crossing_stop_budget_checks() -> dict[str, object]:
+    passage_values = [Q(1, 2), Q(1), Q(3), Q(7, 2)]
+    extra_values = [Q(0), Q(1, 3), Q(2), Q(10)]
+    boundary_values = [Q(0), Q(1, 2), Q(5)]
+    for floors in range(2, 25):
+        positions = []
+        for n in range(1, floors):
+            m = floors - 1 - n
+            full = route_cost_counts(n, m, False, "observer_departure")
+            equal((full["crossings"], len(full["stop_floors"])),
+                  (2 * floors - 2, 2 * floors - 3), "full global cost counts")
+            skip = bottom = None
+            if m > 0:
+                skip = route_cost_counts(n, m, True, "observer_departure")
+                bottom = route_cost_counts(n, m, True, "bottom")
+                equal((skip["crossings"], len(skip["stop_floors"])),
+                      (2 * floors - 2, 2 * floors - 4), "skip global cost counts")
+                equal((bottom["crossings"], len(bottom["stop_floors"])),
+                      (n + 2 * m, n + 2 * m - 2), "bottom cost counts")
+            positions.append((n, m, full, skip, bottom))
+        for p in passage_values:
+            for d in extra_values:
+                s = p + d
+                for boundary in boundary_values:
+                    bottom_values = []
+                    for n, m, full, skip, bottom in positions:
+                        for name, ledger, expected in [
+                            ("full", full, p + (2 * floors - 3) * s + boundary),
+                            ("skip", skip, 2 * p + (2 * floors - 4) * s + boundary),
+                            ("bottom", bottom, 2 * p + (n + 2 * m - 2) * s + boundary),
+                        ]:
+                            if ledger is None:
+                                continue
+                            COUNTS["crossing_stop_budget_cases"] += 1
+                            COUNTS[f"crossing_stop_{name}_cases"] += 1
+                            value = ledger_cost(ledger, p, d, boundary)
+                            crossings, stops = ledger["crossings"], len(ledger["stop_floors"])
+                            equal(value, crossings * p + stops * d + boundary, "additive stop-loss ledger")
+                            equal(value, (crossings - stops) * p + stops * s + boundary, "all-in stopping-slot conversion")
+                            equal(value, expected, "total-floor cost formula")
+                            if name == "bottom":
+                                bottom_values.append((n, value))
+                    if bottom_values:
+                        COUNTS["fixed_floor_bottom_optimization_cases"] += 1
+                        largest = max(value for _, value in bottom_values)
+                        equal(largest, 2 * p + (2 * floors - 5) * s + boundary, "fixed-F bottom maximum")
+                        equal([n for n, value in bottom_values if value == largest], [1], "unique bottom maximum at N=1")
+
+    p, d, boundary = Q(3), Q(10), Q(7)
+    full = route_cost_counts(2, 3, False, "observer_departure")
+    skip = route_cost_counts(2, 3, True, "observer_departure")
+    bottom = route_cost_counts(2, 3, True, "bottom")
+    endpoint = route_cost_counts(1, 0, False, "observer_departure")
+    maximum_bottom = route_cost_counts(1, 4, True, "bottom")
+    baseline = [ledger_cost(ledger, p, d, Q(0)) for ledger in [full, skip, bottom]]
+    budgeted = [ledger_cost(ledger, p, d, boundary) for ledger in [full, skip, bottom]]
+    equal(baseline, [Q(120), Q(110), Q(84)], "chosen profile baseline ledgers")
+    equal(budgeted, [Q(127), Q(117), Q(91)], "chosen profile boundary-inclusive budgets")
+    equal(ledger_cost(endpoint, p, d, boundary), Q(23), "two-floor top endpoint")
+    equal(ledger_cost(maximum_bottom, p, d, boundary), Q(104), "six-floor maximum bottom budget")
+    calibration_s = Q(127, 10)
+    calibration_sigma = calibration_s - p
+    calibration_boundary = Q(21, 10) + (Q(61, 10) - p) + Q(15, 10)
+    equal(calibration_sigma, Q(97, 10), "component-calibration incremental loss")
+    equal(calibration_boundary, Q(67, 10), "component-calibration boundary allowance")
+    return {
+        "model": "W <= m*p+k*d+b+H; s=p+d gives (m-k)*p+k*s+b+H.",
+        "scope": "Uniform ideal cost ledger or componentwise upper budgets; not measured elevator performance or an empirical guarantee.",
+        "parameter_distinction": "The incremental loss d may include acceleration/deceleration and door-cycle costs. It is not the pure door-open dwell delta used in earlier models, and is not a usable boarding-window length.",
+        "boundary_scope": "b covers unallocated start/final motion and terminal opening. If waiting starts at boarding cutoff before departure, also budget any initial unboardable closing/release time.",
+        "tested_total_floors": [2, 24],
+        "passage_values_seconds": [str(value) for value in passage_values],
+        "extra_stop_values_seconds": [str(value) for value in extra_values],
+        "boundary_values_seconds": [str(value) for value in boundary_values],
+        "global_full_formula": "p+(2*F-3)*s+b, F>=2 and DOWN feasible",
+        "global_skip_formula": "2*p+(2*F-4)*s+b, interior observer and F>=3",
+        "bottom_skip_formula": "2*p+(N+2*M-2)*s+b, N,M>=1",
+        "fixed_F_maximum_bottom_formula": "2*p+(2*F-5)*s+b, attained at N=1,M=F-2",
+        "chosen_illustration": {
+            "description": "Chosen rounded component budgets, not universal typical limits or measured observations. The common b=7 bounds whatever boundary costs remain; it can be conservative after actual bottom departure and is not claimed minimal.",
+            "p_seconds": 3, "d_seconds": 10, "s_seconds": 13, "b_seconds": 7,
+            "F": 6, "N": 2, "M": 3,
+            "baseline_full_seconds": 120, "baseline_skip_seconds": 110, "baseline_bottom_seconds": 84,
+            "boundary_inclusive_full_seconds": 127, "boundary_inclusive_skip_seconds": 117,
+            "boundary_inclusive_bottom_seconds": 91,
+            "two_floor_full_endpoint_seconds": 23,
+            "fixed_six_floor_maximum_bottom_seconds": int(ledger_cost(maximum_bottom, p, d, boundary)),
+        },
+        "component_calibration": {
+            "scope": "Supplied component illustration under a constant motion-run-overhead approximation; not independently certified timing limits.",
+            "passage_p_seconds_exact": str(p),
+            "all_in_s_seconds_exact": str(calibration_s),
+            "incremental_sigma_seconds_exact": str(calibration_sigma),
+            "boundary_seconds_exact": str(calibration_boundary),
+            "boundary_components": "initial closing 21/10 + (motion reference 61/10 - cruise proxy 3) + final opening 15/10 = 67/10 seconds",
+            "constant_overhead_assumption": "The motion reference minus cruise proxy, 31/10 seconds, is reused as a run overhead; this is an explicit approximation, not a guarantee for arbitrary motion profiles.",
+            "measurement_endpoint_caveat": "Use the motion, closing, and opening components together only when their measurement endpoints are compatible and do not overlap; otherwise reallocate or remeasure to avoid double counting.",
+        },
+    }
+
+
+def holding_budget_checks() -> dict[str, object]:
+    for n, m in [(1, 1), (2, 3), (1, 8), (8, 1)]:
+        for skip in [False, True]:
+            ledger = route_cost_counts(n, m, skip, "observer_departure")
+            stops = len(ledger["stop_floors"])
+            base = ledger_cost(ledger, Q(3), Q(10), Q(5))
+            for per_stop in [Q(0), Q(1, 3), Q(2), Q(10)]:
+                # Mixed allocations and saturation check an actual charged-stop
+                # list. Holds at the final boarding event are not charged.
+                for holds in [[per_stop * Q(index % 3, 2) for index in range(stops)],
+                              [per_stop] * stops]:
+                    COUNTS["per_stop_holding_cases"] += 1
+                    require(all(Q(0) <= hold <= per_stop for hold in holds), "individual stationary hold bounds")
+                    actual_total = sum(holds, Q(0))
+                    require(base + actual_total <= base + stops * per_stop, "bounded count of bounded holds")
+                equal(sum([per_stop] * stops, Q(0)), stops * per_stop, "per-stop holding saturation")
+            for total_budget in [Q(0), Q(1, 2), Q(7), Q(100)]:
+                for holds in [[total_budget] + [Q(0)] * (stops - 1),
+                              [total_budget / stops] * stops,
+                              [Q(0)] * (stops - 1) + [total_budget]]:
+                    COUNTS["total_holding_budget_cases"] += 1
+                    equal(sum(holds, Q(0)), total_budget, "explicit total-hold allocation")
+                    equal(base + sum(holds, Q(0)), base + total_budget, "additive holding budget")
+    thresholds = [Q(0), Q(1, 3), Q(1), Q(2), Q(25), Q(1000), Q(10**12)]
+    for proposed in thresholds:
+        COUNTS["arbitrary_finite_hold_witnesses"] += 1
+        hold = proposed + 1
+        require(Q(115) + hold > proposed, "finite hold defeats proposed total-wait ceiling")
+        for per_hold in [Q(1, 4), Q(1), Q(3), Q(10)]:
+            COUNTS["repeated_bounded_hold_witnesses"] += 1
+            count = proposed // per_hold + 1
+            require(count * per_hold > proposed, "unbounded event count defeats per-hold limit")
+            require(count >= 1, "positive number of finite holds")
+    return {
+        "total_budget_rule": "W <= W_base+H_total when all extra holding before boarding sums to at most H_total.",
+        "per_stop_rule": "W <= W_base+k*eta for k charged stops with at most eta additional holding at each stop.",
+        "finite_hold_witness": "For any proposed bound B, allow one finite hold H=B+1 at an intermediate stop.",
+        "repeated_hold_witness": "For fixed eta>0 and threshold B, q=floor(B/eta)+1 holds of length eta produce q*eta>B. A bound on each event alone does not bound their total count.",
+        "infinite_wait_scope": "Permanent holding elsewhere, starvation, or permanent capacity denial can define a trajectory with no eligible boarding time. Finite sampled witnesses do not prove an infinite trajectory by testing.",
+        "counting_scope": "Only holds before boarding are charged. A subsequent target-floor dwell is not part of waiting.",
+    }
+
+
+def flight_boundary_checks() -> dict[str, object]:
+    """Pure constant-acceleration model; no empirical speed/door guarantees."""
+    speeds = [Q(1), Q(3, 2), Q(2), Q(3)]
+    accelerations = [Q(1, 2), Q(1), Q(3, 2), Q(2)]
+    for speed in speeds:
+        for acceleration in accelerations:
+            transition_distance = speed * speed / acceleration
+            distances = {Q(1, 4), Q(1), Q(3), Q(10), Q(50)}
+            distances.update(ratio * transition_distance for ratio in
+                             [Q(1, 16), Q(1, 4), Q(1, 2), Q(1), Q(2), Q(4), Q(16)])
+            for distance in distances:
+                COUNTS["flight_budget_cases"] += 1
+                cruise_budget = distance / speed + speed / acceleration
+                triangular_time_squared = 4 * distance / acceleration
+                # Both sides being nonnegative, the exact square comparison
+                # avoids floating-point square roots even for irrational times.
+                equal(cruise_budget**2 - triangular_time_squared,
+                      (distance / speed - speed / acceleration)**2,
+                      "triangular flight AM-GM square identity")
+                require(cruise_budget**2 >= triangular_time_squared, "triangular flight bounded by cruise budget")
+                if distance <= transition_distance:
+                    COUNTS["triangular_flight_cases"] += 1
+                else:
+                    COUNTS["cruise_reaching_flight_cases"] += 1
+                if distance == transition_distance:
+                    equal(cruise_budget, 2 * speed / acceleration, "flight branches meet at threshold")
+
+    for n, m, skip, origin in [(1, 0, False, "observer_departure"),
+                               (2, 3, False, "observer_departure"),
+                               (2, 3, True, "observer_departure"),
+                               (2, 3, True, "bottom")]:
+        ledger = route_cost_counts(n, m, skip, origin)
+        crossings, stops = ledger["crossings"], len(ledger["stop_floors"])
+        for floor_height in [Q(1, 2), Q(3), Q(5)]:
+            for speed in [Q(1), Q(2)]:
+                for acceleration in [Q(1, 2), Q(2)]:
+                    for door_cycle in [Q(0), Q(5)]:
+                        for final_opening in [Q(0), Q(1)]:
+                            COUNTS["physical_boundary_aggregation_cases"] += 1
+                            distances = [steps * floor_height for steps in ledger["run_floor_counts"]]
+                            movement_budget = sum((distance / speed + speed / acceleration for distance in distances), Q(0))
+                            total_budget = movement_budget + stops * door_cycle + final_opening
+                            p = floor_height / speed
+                            d = speed / acceleration + door_cycle
+                            boundary = speed / acceleration + final_opening
+                            equal(total_budget, crossings * p + stops * d + boundary,
+                                  "k+1 motion runs require one extra boundary allowance")
+                            equal(total_budget, ledger_cost(ledger, p, d, boundary),
+                                  "physical run budget agrees with cost ledger")
+                            if all(distance >= speed * speed / acceleration for distance in distances):
+                                COUNTS["all_runs_reach_cruise_cases"] += 1
+                            else:
+                                COUNTS["some_runs_triangular_cases"] += 1
+    return {
+        "assumptions": "Ideal symmetric constant acceleration magnitude a>0, speed cap v>0, stationary endpoints for each motion run, no jerk limit; prescribed intermediate door cycles and terminal opening delay.",
+        "flight_formula": "T(x)=2*sqrt(x/a) for x<=v^2/a; T(x)=x/v+v/a otherwise.",
+        "upper_bound_identity": "(x/v+v/a)^2-4*x/a=(x/v-v/a)^2>=0, so the cruise expression also bounds triangular flights.",
+        "allocation": "p=ell/v; d=v/a+doorCycle; b=v/a+finalDoorOpen.",
+        "boundary_reason": "k intermediate stops create k+1 stationary-endpoint motion runs. The extra v/a belongs in b, not in a fictitious extra intermediate stop.",
+        "exactness": "The sum is exact in this ideal model if every run reaches cruise speed; it is conservative when some runs are triangular.",
+        "boarding_cutoff_caveat": "The allocation starts at actual departure. If a passenger becomes unable to board earlier during door closing, add that initial unboardable closing/release delay to b.",
+        "empirical_scope": "These algebraic checks certify neither actual building timing nor controller, acceleration, door, or holding limits.",
+    }
+
+
 def clock_examples() -> dict[str, object]:
     with localcontext() as context:
         context.prec = 60
@@ -494,6 +749,9 @@ def main() -> None:
     queue = queue_checks()
     multiple_cars = multiple_car_checks()
     skip_upward_observer = skip_upward_observer_checks()
+    crossing_stop_budgets = crossing_stop_budget_checks()
+    holding_budgets = holding_budget_checks()
+    flight_boundaries = flight_boundary_checks()
     clocks = clock_examples()
     result = {
         "title": "Time Series of Elevators: independent exact verification",
@@ -508,6 +766,9 @@ def main() -> None:
         "fifo": queue,
         "multiple_cars": multiple_cars,
         "skip_upward_observer": skip_upward_observer,
+        "crossing_stop_budgets": crossing_stop_budgets,
+        "holding_budgets": holding_budgets,
+        "flight_boundaries": flight_boundaries,
         **clocks,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
