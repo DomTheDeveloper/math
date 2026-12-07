@@ -1,0 +1,441 @@
+{
+  "title": "Universal selectors: calculus and certificate figures",
+  "author": "Dom the Developer",
+  "manuscript_date": "2026-12-06",
+  "scope": "Sampled calculus/local areas use a supplied small divisor; trace reuses a bounded certified receipt.",
+  "figures": [
+    {
+      "stem": "energy-derivatives",
+      "dimensions_inches": [
+        7.1,
+        4.2
+      ],
+      "description": "N45: sampled E, analytic Eprime and Esecond on [2,6]; E(3+h) versus 26*pi^2*h^2. Gold marks the nondivisor strict local minimum t=5/2. Local divisor 3 is supplied. No interval certificate.",
+      "inputs": {
+        "N": 45,
+        "displayed_window": [
+          2,
+          6
+        ],
+        "displayed_samples": 20001,
+        "supplied_divisor": 3,
+        "local_h_window": [
+          -0.04,
+          0.04
+        ],
+        "local_samples": 1601,
+        "energy_formula": "sin(pi*t)^2+sin(pi*N/t)^2",
+        "first_derivative": "pi*sin(2*pi*t)-pi*N/t^2*sin(2*pi*N/t)",
+        "second_derivative": "2*pi^2*cos(2*pi*t)+2*pi*N/t^3*sin(2*pi*N/t)+2*pi^2*N^2/t^4*cos(2*pi*N/t)",
+        "quadratic_coefficient_exact": "26*pi^2",
+        "known_divisors_in_window": [
+          3,
+          5
+        ],
+        "nondivisor_stationary_point": {
+          "t": "5/2",
+          "E": 1,
+          "Eprime": 0,
+          "Esecond": "2*pi^2*(1296/25-1)"
+        },
+        "derivatives_are_analytic": true,
+        "numerical_interval_certificate": false
+      },
+      "files": [
+        {
+          "path": "papers/universal-selectors/figures/energy-derivatives.pdf",
+          "bytes": 42824,
+          "sha256": "e0ca69c766c4b08f92b905845bf36787492f4cb80659ae73347d098f7ccd0975"
+        },
+        {
+          "path": "papers/universal-selectors/figures/energy-derivatives.png",
+          "bytes": 258201,
+          "sha256": "63b1b04523bc780cfedbe9c2b91a92415e1836f95c35cbbae98b7704e0d3ba48"
+        },
+        {
+          "path": "papers/universal-selectors/figures/energy-derivatives.svg",
+          "bytes": 65005,
+          "sha256": "d3c70bd435ec879b0facb5b23b2078972a617d1c464a760636163c006f0756a1"
+        }
+      ]
+    },
+    {
+      "stem": "integral-local-peak",
+      "dimensions_inches": [
+        7.1,
+        3.4
+      ],
+      "description": "Sampled kernel near supplied divisor3. Normalized coordinate (t-3)/w is in [-6,6]. The shaded area in normalized coordinates is L(3)/w, matching the gold point. The physical prefix integral L(3) is w times that shaded area. L(t)=integral from 3-6w to t of K(s)ds, so Lprime=K. This is C45 minus a constant, not padded J45. The 24001-point trapezoidal curve is not an interval certificate.",
+      "inputs": {
+        "N": 45,
+        "bitlength": 6,
+        "beta": 48600,
+        "supplied_divisor": 3,
+        "gaussian_width_exact": "(48600*26*pi^2)^(-1/2)",
+        "gaussian_width_float": 0.00028316874673621007,
+        "normalized_window": [
+          -6,
+          6
+        ],
+        "physical_window": [
+          2.998300987519583,
+          3.001699012480417
+        ],
+        "sample_count": 24001,
+        "normalized_sample_step": 0.0004999999999997229,
+        "physical_sample_step": 1.4158437336802656e-07,
+        "stable_energy_formula": "sin(pi*h)^2+sin(-pi*N*h/(d*(d+h)))^2",
+        "cumulative_definition": "L(t)=integral from d-6*w to t of exp(-beta*E_N(s)) ds",
+        "relationship_to_unpadded_C": "L(t)=C_N(t)-C_N(d-6*w)",
+        "relationship_to_padded_J": "J_N(x)=C_N(x+1/2); not plotted",
+        "cumulative_plot_ordinate": "L(t)/w",
+        "gold_shaded_area": "L(3)/w in normalized axes; physical area is w times this",
+        "exact_derivative_identity": "dL/dt=K(t); d(L/w)/d((t-d)/w)=K(t)",
+        "sampled_local_total": 0.0005019059323350041,
+        "sampled_local_prefix_to_divisor": 0.00025092726569292623,
+        "gaussian_total_approximation": 0.0005019035356086843,
+        "kernel_at_local_endpoints": [
+          2.2487386571944493e-16,
+          2.4320833697766735e-16
+        ],
+        "integration_method": "float64 composite trapezoid, illustrative only",
+        "numerical_interval_certificate": false
+      },
+      "files": [
+        {
+          "path": "papers/universal-selectors/figures/integral-local-peak.pdf",
+          "bytes": 460091,
+          "sha256": "8be4ecf7227990792c88b94251429404c3d3484e7adb2cc996c63cfe59fa3bc6"
+        },
+        {
+          "path": "papers/universal-selectors/figures/integral-local-peak.png",
+          "bytes": 151803,
+          "sha256": "f4d1e4f1862dabbed8376e4729b3eea7d2923194491bcf515bcc9c4c10ca0492"
+        },
+        {
+          "path": "papers/universal-selectors/figures/integral-local-peak.svg",
+          "bytes": 1807528,
+          "sha256": "844db96fb82dbf6acb1c3b2e6d82e399046e273edfa1cdcae06ac9cf83bcdc97"
+        }
+      ]
+    },
+    {
+      "stem": "selector-search-4087",
+      "dimensions_inches": [
+        3.45,
+        3.1
+      ],
+      "description": "All12 actual prefix queries and certified decisions from the existing N4087 receipt. Final boundary B60 false/B61 true, least divisor61, 957135 callbacks, 3.823 seconds. This plot performs no new integral evaluations.",
+      "inputs": {
+        "receipt_path": "artifacts/universal-selectors/certified-4087-result.json",
+        "receipt_sha256": "a6f1a42d16e7b6292e033d590bd6de0c06d14d36b12b306349d8b60ec6f39528",
+        "N": 4087,
+        "bits": 12,
+        "least_divisor": 61,
+        "query_count": 12,
+        "callbacks": 957135,
+        "seconds": 3.8228551629981666,
+        "elapsed_seconds_including_validation": 3.8228649180018692,
+        "threshold_exact": "3/38094515957636385319479566",
+        "trace": [
+          {
+            "query": 1,
+            "B": 2044,
+            "certified_decision": true,
+            "candidates_before": [
+              2,
+              4087
+            ],
+            "candidates_after": [
+              2,
+              2044
+            ],
+            "remaining_candidates": 2043,
+            "callback_evaluations": 128077
+          },
+          {
+            "query": 2,
+            "B": 1022,
+            "certified_decision": true,
+            "candidates_before": [
+              2,
+              2044
+            ],
+            "candidates_after": [
+              2,
+              1022
+            ],
+            "remaining_candidates": 1021,
+            "callback_evaluations": 98725
+          },
+          {
+            "query": 3,
+            "B": 511,
+            "certified_decision": true,
+            "candidates_before": [
+              2,
+              1022
+            ],
+            "candidates_after": [
+              2,
+              511
+            ],
+            "remaining_candidates": 510,
+            "callback_evaluations": 85046
+          },
+          {
+            "query": 4,
+            "B": 256,
+            "certified_decision": true,
+            "candidates_before": [
+              2,
+              511
+            ],
+            "candidates_after": [
+              2,
+              256
+            ],
+            "remaining_candidates": 255,
+            "callback_evaluations": 78075
+          },
+          {
+            "query": 5,
+            "B": 128,
+            "certified_decision": true,
+            "candidates_before": [
+              2,
+              256
+            ],
+            "candidates_after": [
+              2,
+              128
+            ],
+            "remaining_candidates": 127,
+            "callback_evaluations": 74113
+          },
+          {
+            "query": 6,
+            "B": 64,
+            "certified_decision": true,
+            "candidates_before": [
+              2,
+              128
+            ],
+            "candidates_after": [
+              2,
+              64
+            ],
+            "remaining_candidates": 63,
+            "callback_evaluations": 71225
+          },
+          {
+            "query": 7,
+            "B": 32,
+            "certified_decision": false,
+            "candidates_before": [
+              2,
+              64
+            ],
+            "candidates_after": [
+              33,
+              64
+            ],
+            "remaining_candidates": 32,
+            "callback_evaluations": 68095
+          },
+          {
+            "query": 8,
+            "B": 48,
+            "certified_decision": false,
+            "candidates_before": [
+              33,
+              64
+            ],
+            "candidates_after": [
+              49,
+              64
+            ],
+            "remaining_candidates": 16,
+            "callback_evaluations": 70330
+          },
+          {
+            "query": 9,
+            "B": 56,
+            "certified_decision": false,
+            "candidates_before": [
+              49,
+              64
+            ],
+            "candidates_after": [
+              57,
+              64
+            ],
+            "remaining_candidates": 8,
+            "callback_evaluations": 70223
+          },
+          {
+            "query": 10,
+            "B": 60,
+            "certified_decision": false,
+            "candidates_before": [
+              57,
+              64
+            ],
+            "candidates_after": [
+              61,
+              64
+            ],
+            "remaining_candidates": 4,
+            "callback_evaluations": 70666
+          },
+          {
+            "query": 11,
+            "B": 62,
+            "certified_decision": true,
+            "candidates_before": [
+              61,
+              64
+            ],
+            "candidates_after": [
+              61,
+              62
+            ],
+            "remaining_candidates": 2,
+            "callback_evaluations": 71393
+          },
+          {
+            "query": 12,
+            "B": 61,
+            "certified_decision": true,
+            "candidates_before": [
+              61,
+              62
+            ],
+            "candidates_after": [
+              61,
+              61
+            ],
+            "remaining_candidates": 1,
+            "callback_evaluations": 71167
+          }
+        ],
+        "final_false_B": 60,
+        "final_true_B": 61,
+        "final_boundary_receipts": [
+          {
+            "N": 4087,
+            "B": 60,
+            "beta": 801771312,
+            "working_precision_bits": 208,
+            "eval_limit": 250000,
+            "integral_enclosure": "[+/- 3.38e-153]",
+            "real_radius": "[1.6896568832281529359838938216378228462461848919189082947939876e-153 +/- 4.54e-215]",
+            "finite": true,
+            "imag_contains_zero": true,
+            "certified_decision": false,
+            "callback_evaluations": 70666,
+            "seconds": 0.2770778730009624,
+            "radius_below_sufficient_tolerance": true
+          },
+          {
+            "N": 4087,
+            "B": 61,
+            "beta": 801771312,
+            "working_precision_bits": 208,
+            "eval_limit": 250000,
+            "integral_enclosure": "[1.34139926417677098764311582457564042e-5 +/- 2.48e-41]",
+            "real_radius": "[2.0326004512216681007717704511479628639433662540742486522198920e-41 +/- 8.80e-105]",
+            "finite": true,
+            "imag_contains_zero": true,
+            "certified_decision": true,
+            "callback_evaluations": 71167,
+            "seconds": 0.28704322100020363,
+            "radius_below_sufficient_tolerance": true
+          }
+        ],
+        "new_integral_evaluations_performed_by_plotter": 0
+      },
+      "files": [
+        {
+          "path": "papers/universal-selectors/figures/selector-search-4087.pdf",
+          "bytes": 22838,
+          "sha256": "82744aa7c84d396acab5cb6928bd9223d862cf1705e47257331247b3134245d0"
+        },
+        {
+          "path": "papers/universal-selectors/figures/selector-search-4087.png",
+          "bytes": 86151,
+          "sha256": "91984c54e6e32defa3e0f355b4b723f509e56a968650caafcebc6c194e552845"
+        },
+        {
+          "path": "papers/universal-selectors/figures/selector-search-4087.svg",
+          "bytes": 18531,
+          "sha256": "fc4be91c9d3f754249778670aad59edadf0a766e3d98f197d35efe17e51543fa"
+        }
+      ]
+    }
+  ],
+  "updated_measured_cost_chart": {
+    "stem": "certified-evaluation-cost",
+    "nominal_dimensions_inches": [
+      7.1,
+      3.6
+    ],
+    "rows": [
+      {
+        "N": 91,
+        "bits": 7,
+        "least_factor": 7,
+        "query_count": 6,
+        "callbacks": 11169,
+        "seconds": 0.04116882599919336
+      },
+      {
+        "N": 323,
+        "bits": 9,
+        "least_factor": 17,
+        "query_count": 8,
+        "callbacks": 52086,
+        "seconds": 0.2010524549987167
+      },
+      {
+        "N": 1147,
+        "bits": 11,
+        "least_factor": 31,
+        "query_count": 10,
+        "callbacks": 222601,
+        "seconds": 0.8635213380002824
+      },
+      {
+        "N": 3599,
+        "bits": 12,
+        "least_factor": 59,
+        "query_count": 12,
+        "callbacks": 856845,
+        "seconds": 3.3369639509983244
+      },
+      {
+        "N": 4087,
+        "bits": 12,
+        "least_factor": 61,
+        "query_count": 12,
+        "callbacks": 957135,
+        "seconds": 3.8228551629981666
+      }
+    ],
+    "sources": [
+      {
+        "path": "artifacts/universal-selectors/certified-toy-results.json",
+        "sha256": "99a038e42b33ce4312c26acd0eec3b1cced648460b40766b92cef343982fe4da"
+      },
+      {
+        "path": "artifacts/universal-selectors/certified-toy-retry.json",
+        "sha256": "1db0cd1294b181072090ce19f783c518ff90dd2336950c70e885218b484f57a2"
+      },
+      {
+        "path": "artifacts/universal-selectors/certified-4087-result.json",
+        "sha256": "a6f1a42d16e7b6292e033d590bd6de0c06d14d36b12b306349d8b60ec6f39528"
+      }
+    ],
+    "interpretation": "Successful searches only; the first inconclusive N3599 attempt remains in its receipt. No scaling law inferred."
+  }
+}

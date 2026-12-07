@@ -53,14 +53,14 @@ code{font:.9em/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:
 <p class="byline">by Dom the Developer</p>
 <p class="date">Manuscript dated <time datetime="2026-12-06">December 6, 2026</time></p>
 </header>
-<p>Three explicit constructions select the least divisor of every integer N ≥ 2 using N alone: a smooth global minimum, a finite prefix integral, and a triangular divisor map. Their recovery rules have analytic proofs. The strongest completed evaluation bound here is N times a polynomial in the input bit length, so a general polynomial-time classical evaluator remains open.</p>
+<p>Three explicit constructions select the least divisor of every integer N ≥ 2 using N alone: a smooth global minimum, a finite prefix integral, and a triangular divisor map. Their recovery rules have analytic proofs. This expanded edition adds analytic derivative curves, shaded local integrals, the certified 4087 search trace, and a matching count for the prescribed quadrature mesh. Its conservative elementary realization has first-answer cost O(N n⁶), where n is input bit length; a general polynomial-time classical evaluator remains open.</p>
 <nav class="files" aria-label="Paper and reproducibility files">
 <a class="primary" href="paper.pdf">Read the PDF</a><a href="paper.tex">LaTeX source</a><a href="REPORT.md">Full research report</a><a href="research.zip">Research bundle</a><a href="../../code/universal-selectors/">Code and receipts</a>
 </nav>
-<nav class="contents" aria-label="On this page"><a href="#selectors">Three selectors</a><a href="#map">The divisor map</a><a href="#cost">Evaluation bound</a><a href="#measurements">Certified experiments</a><a href="#next">The remaining problem</a></nav>
+<nav class="contents" aria-label="On this page"><a href="#selectors">Three selectors</a><a href="#map">The divisor map</a><a href="#calculus">Curves and derivatives</a><a href="#cost">Evaluation bound</a><a href="#measurements">Certified experiments</a><a href="#next">The remaining problem</a></nav>
 <aside class="status" aria-label="Claim status">
 <p><strong>Paper-level proofs:</strong> all-input recovery, fixed-accuracy decoding, a finite integral decision gap, and an explicit sufficient quadrature bound.</p>
-<p><strong>Measured:</strong> 11 certified prefix queries, complete integral searches for N = 2,…,64, and four additional small searches through N = 3599. The initial inconclusive 3599 run is retained alongside its successful retry.</p>
+<p><strong>Measured:</strong> 11 certified prefix queries, complete integral searches for N = 2,…,64, and five additional small searches through N = 4087. The initial inconclusive 3599 run is retained alongside its successful retry.</p>
 <p><strong>Scope:</strong> the new analytic theorems have not been formalized in Lean. The original paper’s separate 39-theorem Lean artifact is unchanged. These results establish no polynomial-time classical factorization algorithm.</p>
 </aside>
 
@@ -107,18 +107,28 @@ code{font:.9em/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:
 <p>The selected peak is (d<sub>*</sub> + 1/2, 1) at 0° and (−1, d<sub>*</sub> + 1/2) after rotation. All rotated peaks share the guide u = −1; the informative selected coordinate is their vertical position. This enumeration is distinct from the original prime-row map.</p>
 </section>
 
+<section aria-labelledby="calculus">
+<h2 id="calculus">Curves, slopes, and shaded integrals</h2>
+<p>The energy is zero at integer divisors. Its analytic derivatives show why a stationary point alone is insufficient: for N = 45, the point t = 5/2 is a strict local minimum with energy 1. A valid divisor witness has zero energy.</p>
+<div class="equation"><span class="nowrap">E′<sub>N</sub>(t) = π sin(2πt) − (πN/t²) sin(2πN/t).</span><br><span class="nowrap">E″<sub>N</sub>(d) = 2π²(1 + N²/d⁴) &gt; 0 at every divisor d.</span></div>
+<figure><a href="figures/energy-derivatives.png"><img src="figures/energy-derivatives.png" alt="The N=45 energy, its analytic derivatives, and local quadratic behavior, with divisor zeros and a nondivisor local minimum distinguished." loading="lazy" decoding="async"></a><figcaption>Analytic energy, slope, and curvature on a displayed small-input window. The highlighted local minimum at t = 2.5 is not a divisor.</figcaption></figure>
+<p>For the continuous upper-endpoint integral C<sub>N</sub>(x) = ∫<sub>3/2</sub><sup>x</sup> exp[−4N²n E<sub>N</sub>(t)] dt, the fundamental theorem of calculus gives C′<sub>N</sub>(x) = exp[−4N²n E<sub>N</sub>(x)]. The discrete prefix is J<sub>N</sub>(B) = C<sub>N</sub>(B + 1/2). The area curve is strictly increasing, although its slope can be extremely small between peaks.</p>
+<figure><a href="figures/integral-local-peak.png"><img src="figures/integral-local-peak.png" alt="A resolved local integral peak near the illustrative divisor 3 of 45, with shaded area and a cumulative local integral curve." loading="lazy" decoding="async"></a><figcaption>A local zoom resolves the narrow peak. The shading and cumulative curve are numerical illustrations, separate from the interval-certified decisions in the recorded experiment.</figcaption></figure>
+<p><a href="../../artifacts/universal-selectors/calculus-and-cost.md">Read the derivative and complexity proofs</a>.</p>
+</section>
+
 <section aria-labelledby="cost">
 <h2 id="cost">The strongest completed evaluation bound</h2>
 <p>The substitution z = t − N/t balances the energy’s local curvature at every divisor. Retaining small intervals around candidate integers, bounding the omitted tails, and applying a certified high-order quadrature rule gives the sufficient sample bound</p>
 <div class="equation"><strong><span class="nowrap">108N⌈√n⌉(4n + 4) = O(Nn<sup>3/2</sup>).</span></strong><small>Elementary-function samples; polynomial bit cost per sample.</small></div>
-<p>The resulting bit-operation upper bound is <strong>N · poly(n)</strong>. It remains exponential in input length and is worse than elementary trial division. It is a proved sufficient construction, without a lower-bound claim about other possible integrators.</p>
+<p>The retained interval around integer 2 has transformed length greater than 1/2. It alone forces more than 16N⌈√n⌉ panels, proving a matching <strong>Θ(Nn<sup>3/2</sup>)</strong> count when every prescribed node is visited. A specified elementary Clenshaw–Curtis realization gives the conservative bit-operation upper bound <strong>O(Nn<sup>6</sup>)</strong>. It remains exponential in input length and is worse than elementary trial division. The lower bound concerns this fixed mesh and does not constrain other possible integrators or factoring algorithms.</p>
 <p>This particular high-order scheme has not been implemented in the experiments below. An input-specific prefix table can share its sample order across all endpoints, with O(Nn) stored bits, but that construction cost belongs in the first-answer runtime. The <a href="REPORT.md">full report</a> gives the strip bound and error allocation; independent mathematical review notes are included in the <a href="research.zip">research bundle</a>.</p>
 </section>
 
 <section aria-labelledby="measurements">
 <h2 id="measurements">Certified experiments and their measured scope</h2>
 <p>A separate implementation uses python-flint 0.9.0 and Arb’s adaptive interval integrator. It accepts a decision only when a finite returned enclosure lies entirely on one side of the exact threshold. The integrator receives N and the prefix endpoint, without divisor locations; small-input answers are checked afterward.</p>
-<p>All 11 fixed prefix queries were certified correctly. Integral binary search completed for all 63 integers from 2 through 64, taking approximately 1.06 seconds in the recorded environment. Four additional completed searches are shown below.</p>
+<p>All 11 fixed prefix queries were certified correctly. Integral binary search completed for all 63 integers from 2 through 64, taking approximately 1.06 seconds in the recorded environment. Five additional completed searches are shown below.</p>
 <div class="table-wrap">
 <table class="measurements">
 <caption>Observed successful searches; times describe one host, and callback counts are not bit-operation counts.</caption>
@@ -128,15 +138,31 @@ code{font:.9em/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:
 <tr><th scope="row">323</th><td>9</td><td>17</td><td>8</td><td>52,086</td><td>0.201</td></tr>
 <tr><th scope="row">1147</th><td>11</td><td>31</td><td>10</td><td>222,601</td><td>0.864</td></tr>
 <tr><th scope="row">3599</th><td>12</td><td>59</td><td>12</td><td>856,845</td><td>3.337</td></tr>
+<tr><th scope="row">4087</th><td>12</td><td>61</td><td>12</td><td>957,135</td><td>3.823</td></tr>
 </tbody>
 </table>
 </div>
-<p>The first 3599 attempt was inconclusive with a 50,000-callback budget per query. A single retry at 250,000 per query succeeded. Both receipts are preserved; together those attempts used 906,848 callbacks and about 3.53 seconds. Four observations do not establish a scaling law.</p>
+<p>The first 3599 attempt was inconclusive with a 50,000-callback budget per query. A single retry at 250,000 per query succeeded. Both receipts are preserved; together those attempts used 906,848 callbacks and about 3.53 seconds. The fresh N = 4087 run used 12 certified decisions to recover q = 61 and p = 67. Its 3.823-second measurement includes post-search validation. These five observations do not establish a scaling law; no 2048-bit recovery was performed.</p>
 <figure>
-<a href="figures/certified-evaluation-cost.png"><img src="figures/certified-evaluation-cost.png" alt="Callback counts on a logarithmic axis for four completed searches: 11,169 for 91; 52,086 for 323; 222,601 for 1147; and 856,845 for the successful 3599 retry." width="1903" height="963" loading="lazy" decoding="async"></a>
-<figcaption>Logarithmically many queries can still contain substantial evaluation work. The final bar covers the successful retry only. Raw enclosures, budgets, timings, failures, source code, and reproducibility instructions are included in the <a href="research.zip">research bundle</a>.</figcaption>
+<a href="figures/certified-evaluation-cost.png"><img src="figures/certified-evaluation-cost.png" alt="Callback counts for five completed small searches, ending with 957,135 for the fresh 4087 run; the 3599 bar records its successful retry." width="1903" height="963" loading="lazy" decoding="async"></a>
+<figcaption>Logarithmically many queries can still contain substantial evaluation work. The 3599 bar covers its successful retry only; the 4087 bar is a separate measured run. Raw enclosures, budgets, timings, failures, source code, and reproducibility instructions are included in the <a href="research.zip">research bundle</a>.</figcaption>
 </figure>
+<figure><a href="figures/selector-search-4087.png"><img src="figures/selector-search-4087.png" alt="The actual twelve certified prefix decisions for N=4087, narrowing to the least divisor 61." loading="lazy" decoding="async"></a><figcaption>The retained execution trace ends with a false prefix at B = 60 and a true prefix at B = 61. Exact division then gives 4087/61 = 67. <a href="../../artifacts/universal-selectors/certified-4087-result.json">Original measured receipt</a>.</figcaption></figure>
 <p class="small">The numerical helpers cap inputs at 4096, and the recorded runs cover only the stated examples. A separate 511-case decoder check used an explicit divisibility oracle; it is not counted as an integral experiment.</p>
+</section>
+
+<section aria-labelledby="comparison">
+<h2 id="comparison">Time complexity and the comparison standard</h2>
+<p>The 12-bit timing measures the adaptive Arb executable. The prescribed-mesh proof concerns a separate theoretical construction. With interval work reused across prefixes, its conservative first-answer cost is O(Nn⁶); independently regenerating every binary-search integral adds a factor O(n).</p>
+<div class="table-wrap"><table><caption>Asymptotic statements, not a same-platform timing comparison</caption><thead><tr><th>Method</th><th>Growth</th><th>Qualification</th></tr></thead><tbody>
+<tr><td>Prescribed selector construction</td><td>O(Nn⁶) = O(2ⁿn⁶)</td><td>Conservative bit upper bound</td></tr>
+<tr><td>Harvey–Hittmeir deterministic factoring</td><td>N<sup>1/5+o(1)</sup></td><td>Rigorous general upper bound</td></tr>
+<tr><td>Standard GNFS</td><td>L<sub>N</sub>[1/3, 1.9230…]</td><td>Heuristic classical benchmark</td></tr>
+<tr><td>Multiple number field sieve</td><td>L<sub>N</sub>[1/3, 1.9019…]</td><td>Heuristic improved constant</td></tr>
+<tr><td>Shor’s algorithm</td><td>Polynomial in n</td><td>Quantum computation model</td></tr>
+</tbody></table></div>
+<p>Here L<sub>N</sub>[α,c] = exp[(c + o(1))(ln N)<sup>α</sup>(ln ln N)<sup>1−α</sup>]. Recent <a href="https://storage.googleapis.com/deepmind-media/papers/Fan_Factories_Multiple_Number_Fields_in_Factorization_Factories_and_Batch_NFS.pdf">Fan Factories</a> results improve later per-input costs when work is shared. A first answer must include its preprocessing. These expressions do not predict elapsed time for a particular 2048-bit modulus.</p>
+<p>The prescribed selector has not beaten the state of the art. <a href="https://arxiv.org/abs/2105.11105">Deterministic reference</a> · <a href="https://link.springer.com/article/10.1007/s40993-026-00824-0">Classical context</a> · <a href="https://arxiv.org/abs/quant-ph/9508027">Quantum reference</a>.</p>
 </section>
 
 <section aria-labelledby="next">
