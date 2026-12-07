@@ -15,7 +15,7 @@ lake build
 lake env lean Audit.lean
 ```
 
-`lake build` checks all 41 theorems in `Elevator.lean`. The second command
+`lake build` checks all 58 theorems in `Elevator.lean`. The second command
 prints the logical axiom dependencies of every theorem. The observed output,
 compiler version, and source SHA-256 are recorded in `verification.txt`.
 
@@ -93,10 +93,70 @@ renewal formulas, continuous open-door distributions, multiple-car phasing, spec
 general relativity, and perceived-time illustrations are **not formalized
 here**. The accompanying paper gives their derivations and sources.
 
+## Passing upward while the caller wants to go down
+
+A separate route model handles an interior observer (`N > 0`, `M > 0`).
+The car leaves the bottom, passes the observer on its upward trip without
+stopping, turns at the top, and returns down. Floor numbers in this model
+are heights above the bottom, so the observer is at level `N`.
+
+`downBottomCrossings` explicitly lists every adjacent-floor arrival or
+crossing, including the upward pass at `N` and the final downward arrival.
+`downBottomStops` lists exactly the intervening dwell stops in their travel
+order. The filter theorems prove that removing observer-floor entries from
+the crossing lists produces exactly the stop lists, preserving order and
+multiplicity. Waiting stops at the final arrival before its dwell begins.
+The upward pass incurs no dwell at the observer.
+
+For the bottom-departure route the certified counts are `N+2*M` crossings
+and `N+2*M-2` stops. The missed-downward-departure route prepends crossings
+and stops `N-1, ..., 0`; its counts are `2*(N+M)` and `2*(N+M)-2`.
+The following formulas use per-edge travel time `t` and per-stop maximum
+`d`. A dwell list with one duration per listed stop, each at most `d`, is
+bounded by:
+
+```text
+B = (N + 2*M)*t + (N + 2*M - 2)*d
+G = 2*(N + M)*t + (2*(N + M) - 2)*d
+```
+
+`B` starts **just after bottom departure**. If the car has `r <= d` ticks
+of its initial bottom dwell left, its bound is `B+r`, at most `B+d`.
+`G` starts **just after missing the downward departure at the observer**.
+The residual bound applies when some part of this no-boarding interval
+has already elapsed. Filling every counted dwell with `d` attains the
+full-route bounds in the discrete event convention.
+
+The comparison identities are verified exactly:
+
+```text
+G - B       = N*(t+d)
+G - (B+d)   = N*t + (N-1)*d
+G + d       = cycle N M (t+d) - d
+```
+
+Thus skipping the observer on the upward pass saves one additional dwell
+relative to the previous stop-every-floor door-window model. For
+`N=2, M=3, t=3, d=5`, the explicit crossing list is
+`[1,2,3,4,5,4,3,2]`, the dwell list is `[1,3,4,5,4,3]`, and `B=54`,
+`B+d=59`, `G=70`. The smallest interior case `N=M=1` is also checked:
+crossings `[1,2,1]`, stops `[2]`, `B=14`, `G=22` for `t=3,d=5`.
+
+New theorem groups are `down_bottom_stop_spec`,
+`down_bottom_stops_filter`, `down_global_stops_filter`,
+`down_bottom_counts`, `down_global_counts`, `down_bottom_wait_bound`,
+`down_global_wait_bound`, `down_global_phase_wait_bound`,
+`down_bottom_wait_sharp`, `down_global_wait_sharp`,
+`down_bottom_remaining_dwell`, `down_global_eq_bottom_plus`,
+`down_global_minus_bottom_departure`, `down_global_minus_bottom_open`,
+`down_skipped_pass_saves_one_dwell`, and two `example_downward_*` checks.
+The terminal cases `N=0` or `M=0` are excluded from this interior route
+model rather than being forced through its formulas.
+
 ## Verification status
 
-All 41 theorem declarations compile. No `sorry`, `admit`, `native_decide`,
+All 58 theorem declarations compile. No `sorry`, `admit`, `native_decide`,
 or custom `axiom` declaration is used. The complete axiom audit reports only
 Lean's standard `propext` and `Quot.sound` axioms; some statements, including
-all five numerical examples, use no axioms at all. This is not a claim that
+all seven numerical examples, use no axioms at all. This is not a claim that
 the whole project is axiom-free.
