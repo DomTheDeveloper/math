@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>RSA-2048: size, separation, and the cost that remains</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../../code/site.css" />
+</head>
+<body>
+<h1 id="rsa-2048-size-separation-and-the-cost-that-remains">RSA-2048:
+size, separation, and the cost that remains</h1>
+<p>By <strong>Dom the Developer</strong> · December 6, 2026</p>
+<h2 id="outcome">Outcome</h2>
+<p><strong>No new factoring record was established.</strong> We
+generated 100 disposable 2048-bit RSA fixtures, checked the relevant
+numerical size and separation conditions, and calculated structural
+costs using public modulus information. The factors were retained as
+checking witnesses from generation. They were not recovered from the
+public moduli.</p>
+<p>The <a href="rsa2048-cost-verification.json">verification receipt</a>
+contains <strong>3,104 passing exact integer assertions, zero
+failures</strong>. The tighter public interval is correct, but its
+dense-batch size remains approximately <code>2^509</code> to
+<code>2^510</code> in this sample. Neither selector products nor search
+iterations were executed.</p>
+<p>Files:</p>
+<ul>
+<li><a href="rsa2048-cost-report.md">Complete generated experiment
+report</a>.</li>
+<li><a href="verify_cost_shapes.py">Pinned structural verifier</a>.</li>
+<li><a href="disposable-rsa2048-fixtures.json">Disposable public
+fixtures and generation record</a>.</li>
+<li><a href="generate_fixtures.py">Separate fixture generator</a>.</li>
+</ul>
+<h2 id="what-the-numerical-family-means">1. What the numerical family
+means</h2>
+<p>Use the prime-size and separation conditions in <a
+href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf">FIPS
+186-5, Appendix A.1.1</a> as a concrete baseline. Set</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1024</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">⌈</mo><msqrt><msup><mn>2</mn><mn>2047</mn></msup></msqrt><mo stretchy="true" form="postfix">⌉</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>P</mi><mo>=</mo><msup><mn>2</mn><mn>1024</mn></msup><mo>−</mo><mn>1</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>G</mi><mo>=</mo><msup><mn>2</mn><mn>924</mn></msup><mo>,</mo><mspace width="1.0em"></mspace><mi>g</mi><mo>=</mo><mi>G</mi><mo>+</mo><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+k=1024,\quad
+A=\left\lceil\sqrt{2^{2047}}\right\rceil,\quad
+P=2^{1024}-1,\quad G=2^{924},\quad g=G+2.
+</annotation></semantics></math></p>
+<p>The promised primes satisfy <code>A&lt;=q&lt;p&lt;=P</code> and
+<code>Delta=p-q&gt;G</code>. Since the difference of odd primes is even,
+<code>Delta&gt;=g</code>. The fixtures also check the public exponent
+and canonical private-exponent arithmetic. The library supplies
+generation-based primality evidence, not formal primality
+certificates.</p>
+<p>These numerical checks do not certify a FIPS-validated implementation
+or all generation requirements. Specially arranging factors near a
+public endpoint would also not make a representative random-key
+benchmark. Here a standard cryptographic generator produced 100
+candidate key pairs, all accepted, with zero discarded key pairs or
+retries by our checking harness. Internal prime candidate screening by
+the cryptographic library is not counted here. Published witnesses make
+the fixtures unsuitable for actual cryptographic use.</p>
+<h2 id="the-earlier-small-defect-shortcut-is-excluded-on-this-family">2.
+The earlier small-defect shortcut is excluded on this family</h2>
+<p>Let <code>D=P^2-N</code>. The exact identity</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>−</mo><mi>P</mi><mi>Δ</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>+</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">
+D-P\Delta=(P-p)(P+q)\ge0
+</annotation></semantics></math></p>
+<p>implies</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>≥</mo><mi>P</mi><mi>Δ</mi><mo>&gt;</mo><mi>P</mi><mi>G</mi><mo>&gt;</mo><mfrac><mi>N</mi><msup><mn>2</mn><mn>100</mn></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D\ge P\Delta&gt;PG&gt;\frac{N}{2^{100}}.
+</annotation></semantics></math></p>
+<p>Also <code>P^2&lt;2A^2&lt;=2N</code>, so <code>D&lt;N</code>. Thus
+the growing mathematical family with the gap parameter 100 fixed
+satisfies</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msup><mn>2</mn><mrow><mi>−</mi><mn>100</mn></mrow></msup><mi>N</mi><mo>&lt;</mo><mi>D</mi><mo>&lt;</mo><mi>N</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{2^{-100}N&lt;D&lt;N.}
+</annotation></semantics></math></p>
+<p>In particular, <code>D=Theta(N)</code> on this numerical family. The
+earlier sufficient promise <code>D=O(N^(19/20-eta))</code> cannot hold
+uniformly along an unbounded family with these constraints for fixed
+<code>eta&gt;0</code> and a fixed big-O constant.</p>
+<p>At exactly 2048 bits, a sharper comparison is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>D</mi><msup><mi>N</mi><mrow><mn>19</mn><mi>/</mi><mn>20</mn></mrow></msup></mfrac><mo>&gt;</mo><mfrac><mi>G</mi><msup><mi>P</mi><mrow><mn>9</mn><mi>/</mi><mn>10</mn></mrow></msup></mfrac><mo>&gt;</mo><msup><mn>2</mn><mn>2.4</mn></msup><mo>&gt;</mo><mn>5.27</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac D{N^{19/20}}&gt;
+\frac G{P^{9/10}}&gt;2^{2.4}&gt;5.27.
+</annotation></semantics></math></p>
+<p>The verifier checks the weaker coefficient-one statement
+<code>D^20&gt;N^19</code> using exact integers. A finite numerical
+comparison is not a calibrated runtime comparison and cannot resolve
+unspecified big-O constants.</p>
+<p>This rules out that particular small-<code>D</code> regime. It is not
+a lower bound on all factoring algorithms or on every other localization
+rule.</p>
+<h2 id="a-tighter-public-interval-that-incorporates-separation">3. A
+tighter public interval that incorporates separation</h2>
+<p>Define</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>,</mo><mrow><mo stretchy="true" form="prefix">⌈</mo><mfrac><mi>N</mi><mi>P</mi></mfrac><mo stretchy="true" form="postfix">⌉</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>r</mi><mo>=</mo><mfrac><mrow><msqrt><mrow><msup><mi>g</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>N</mi></mrow></msqrt><mo>−</mo><mi>g</mi></mrow><mn>2</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>U</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mi>r</mi><mo stretchy="false" form="postfix">⌋</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+L=\max\left(A,\left\lceil\frac NP\right\rceil\right),\qquad
+r=\frac{\sqrt{g^2+4N}-g}{2},\qquad U=\lfloor r\rfloor.
+</annotation></semantics></math></p>
+<p>The integer endpoint is computed exactly as</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">⌊</mo><mfrac><mrow><mo>isqrt</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>g</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>g</mi></mrow><mn>2</mn></mfrac><mo stretchy="true" form="postfix">⌋</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+U=\left\lfloor\frac{\operatorname{isqrt}(g^2+4N)-g}{2}\right\rfloor.
+</annotation></semantics></math></p>
+<p><strong>Theorem.</strong> <code>L&lt;=q&lt;=U&lt;p</code>.
+Consequently the odd interval product over <code>[L,U]</code> has gcd
+exactly <code>q</code> with <code>N</code>.</p>
+<p><strong>Proof.</strong> The lower endpoint follows from
+<code>q&gt;=A</code> and <code>q=N/p&gt;=N/P</code>. For the upper
+endpoint, <code>q(q+g)&lt;=q(q+Delta)=N</code>. The function
+<code>t(t+g)</code> is strictly increasing for positive <code>t</code>,
+so <code>q&lt;=r</code> and hence <code>q&lt;=U</code>. Finally
+<code>r&lt;sqrt(N)&lt;p</code>. The product includes <code>q</code> and
+contains no multiple of <code>p</code>. The verifier constructs these
+endpoints from <code>N,k</code> alone; witnesses enter only afterward to
+check them.</p>
+<h3 id="exactness-in-a-limited-model">Exactness in a limited model</h3>
+<p>For a positive real number <code>t</code> and <code>p=N/t</code>, the
+numerical conditions</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>≤</mo><mi>t</mi><mo>≤</mo><mi>p</mi><mo>≤</mo><mi>P</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>p</mi><mo>−</mo><mi>t</mi><mo>≥</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">
+A\le t\le p\le P,\qquad p-t\ge g
+</annotation></semantics></math></p>
+<p>hold exactly when</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>N</mi><mi>/</mi><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>t</mi><mo>≤</mo><mi>r</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\max(A,N/P)\le t\le r.
+</annotation></semantics></math></p>
+<p>Thus this is the complete feasible interval for the continuous
+relaxation of the public size and gap inequalities. Integrality,
+divisibility, and primality are additional information. This
+limited-model exactness is not a general computational lower bound.</p>
+<p>The real width is maximized at <code>N=AP</code>, where it equals</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><msqrt><mrow><msup><mi>g</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>A</mi><mi>P</mi></mrow></msqrt><mo>−</mo><mi>g</mi></mrow><mn>2</mn></mfrac><mo>−</mo><mi>A</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{\sqrt{g^2+4AP}-g}{2}-A.
+</annotation></semantics></math></p>
+<p>Below <code>AP</code> the lower endpoint is constant and the width
+increases. Above <code>AP</code> its derivative is
+<code>1/(2r+g)-1/P&lt;0</code>. Since <code>A/P</code> tends to
+<code>1/sqrt(2)</code> and <code>g/P</code> tends to
+<code>2^-100</code>, the maximum remains a positive constant times
+<code>sqrt(N)</code>. Actual prime families with wide intervals can be
+obtained in fixed separated proportional subintervals, using the prime
+number theorem.</p>
+<h2 id="restricted-boundary-promises-remain-possible">4. Restricted
+boundary promises remain possible</h2>
+<p>The gap rule rules out small <code>D</code>, but the correct boundary
+residuals are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>−</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>N</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>F</mi><mo>=</mo><mi>N</mi><mo>−</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+E=P(P-g)-N,\qquad F=N-A(A+g).
+</annotation></semantics></math></p>
+<p>Both are nonnegative. Since <code>r(r+g)=N</code>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>−</mo><mi>g</mi><mo>−</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>+</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>F</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>+</mo><mi>A</mi><mo>+</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+E=(P-g-r)(P+r),\qquad F=(r-A)(r+A+g).
+</annotation></semantics></math></p>
+<p>Therefore the real interval width satisfies</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>−</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>N</mi><mi>/</mi><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>F</mi><mrow><mi>r</mi><mo>+</mo><mi>A</mi><mo>+</mo><mi>g</mi></mrow></mfrac><mo>,</mo><mfrac><mrow><mi>r</mi><mi>E</mi></mrow><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>+</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>F</mi><mrow><mn>2</mn><mi>A</mi><mo>+</mo><mi>g</mi></mrow></mfrac><mo>,</mo><mfrac><mi>E</mi><mrow><mn>2</mn><mi>P</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+r-\max(A,N/P)
+=\min\left(\frac{F}{r+A+g},\frac{rE}{P(P+r)}\right)
+\le\min\left(\frac F{2A+g},\frac E{2P}\right).
+</annotation></semantics></math></p>
+<p>Combining this with the previously checked <a
+href="https://doi.org/10.1007/s40993-022-00387-w">Harvey–Hittmeir
+interval theorem</a> gives the boundary-sensitive bound</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mo>,</mo><mi>F</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mi>N</mi><mrow><mn>3</mn><mi>/</mi><mn>4</mn></mrow></msup></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>9</mn><mo>+</mo><mi>κ</mi></mrow></msup><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>κ</mi><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+O\!\left[
+\left(1+\frac{\min(E,F)}{N^{3/4}}\right)
+(\log N)^{9+\kappa}\right],\qquad\kappa&gt;0.
+</annotation></semantics></math></p>
+<p>This is a conditional application of existing extraction theory. A
+suitably small boundary residual could help on a restricted family, even
+while the minimum gap is satisfied. Nothing here proves such
+localization for ordinary random keys, its frequency, or a new general
+complexity exponent. The independent mathematical review covered this
+argument; the fixture program checks <code>E&gt;=0</code> and the exact
+endpoints, not a lattice implementation.</p>
+<h2 id="what-the-2048-bit-experiment-calculated">5. What the 2048-bit
+experiment calculated</h2>
+<p>For the improved endpoint, let</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">⌊</mo><mfrac><mrow><mi>U</mi><mo>+</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mo stretchy="true" form="postfix">⌋</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">⌊</mo><mfrac><mi>L</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">⌋</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+H=\left\lfloor\frac{U+1}{2}\right\rfloor-\left\lfloor\frac L2\right\rfloor.
+</annotation></semantics></math></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Quantity</th>
+<th style="text-align: right;">Minimum</th>
+<th style="text-align: right;">Median</th>
+<th style="text-align: right;">Maximum</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>log2(sqrt(H))</code>, dense-batch size model</td>
+<td style="text-align: right;">508.992203</td>
+<td style="text-align: right;">509.829184</td>
+<td style="text-align: right;">510.047352</td>
+</tr>
+<tr class="even">
+<td><code>log2(1+(U-L)/N^(1/4))</code>, interval-extraction model</td>
+<td style="text-align: right;">507.203540</td>
+<td style="text-align: right;">508.787882</td>
+<td style="text-align: right;">509.219968</td>
+</tr>
+<tr class="odd">
+<td><code>log2</code> of witness-derived consecutive Fermat
+increments</td>
+<td style="text-align: right;">997.325843</td>
+<td style="text-align: right;">1014.266594</td>
+<td style="text-align: right;">1017.375730</td>
+</tr>
+</tbody>
+</table>
+<p>The first two rows suppress arithmetic overhead and polynomial
+factors. They are not observed factorization runtimes or
+security-strength estimates. The last row is the logarithm of an exact
+count for one specified search procedure, computed using the retained
+checking witnesses; no search was run.</p>
+<p>The new upper endpoint removes only <code>2.955e-30</code> to
+<code>1.276e-29</code> of the odd terms remaining after the stronger
+public lower bound is used. Exact integer differences and high-precision
+decimal division preserve this reduction; ordinary displayed floating
+logarithms cannot show it.</p>
+<p>For consecutive unfiltered Fermat search, the general proof gives at
+least <code>2^821+1</code> candidate tests on the stated numerical
+family. Indeed, with <code>a_F=(p+q)/2</code>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>F</mi></msub><mo>−</mo><msqrt><mi>N</mi></msqrt><mo>=</mo><mfrac><msup><mi>Δ</mi><mn>2</mn></msup><mrow><mn>4</mn><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mi>F</mi></msub><mo>+</mo><msqrt><mi>N</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>&gt;</mo><msup><mn>2</mn><mn>821</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+a_F-\sqrt N=\frac{\Delta^2}{4(a_F+\sqrt N)}&gt;2^{821}.
+</annotation></semantics></math></p>
+<p>The exact increment count is the floor of this expression. This
+statement does not bound other factoring methods. A
+width-<code>2048^2</code> terminal product window also misses the factor
+on all fixtures, as certified from endpoints.</p>
+<h3 id="cost-accounting-scope">Cost-accounting scope</h3>
+<p>The actual computation generated witnesses and checked formulas. It
+built no factoring index, allocated no dense selector polynomial, and
+performed no factor-recovery evaluation. Generation and verification
+timings appear in the receipt with those labels. A first-answer
+factoring runtime, solver peak memory, or amortized factoring rate was
+not measured and is not claimed.</p>
+<h2 id="literature-status-correction">6. Literature status
+correction</h2>
+<p>The earlier audit uses the established one-fifth deterministic
+algorithm and standard heuristic GNFS as comparisons. It should not be
+read as an exhaustive claim about the newest announced bounds. Further
+checking found:</p>
+<ul>
+<li><a href="https://hexagonmath.org/2610.00600v1">Rudich–Rousseau,
+October 2026</a>: a preprint claiming deterministic <code>N^o(1)</code>
+factoring with a public Lean development. We have not rebuilt or audited
+that development.</li>
+<li><a
+href="https://github.com/google-research/google-research/blob/master/cogentic_research_papers/deterministic_factoring_l34/README.md">Cogentic
+deterministic preprint, November 2026</a>: a claimed unconditional bound
+<code>O(exp(3*(ln N)^(3/4)))</code>; the README describes its full
+formalization as forthcoming.</li>
+<li><a
+href="https://github.com/google-research/google-research/blob/master/cogentic_research_papers/integer_factorization/README.md">Cogentic
+randomized preprint</a>: a claimed unconditional Las Vegas bound
+<code>L_N[1/3,105]</code>; 105 is one hundred five. Its formalization is
+also described as forthcoming. We have not independently verified either
+proof.</li>
+</ul>
+<p>None is an RSA-2048 factorization accomplished by this work. For
+practical record context, <a
+href="https://cognition.com/blog/factoring-rsa-260">Cognition’s RSA-260
+announcement</a> and <a href="https://saweis.net/posts/rsa-896">Stephen
+Weis’s RSA-896 announcement</a> publish factorizations completed in
+September 2026. The published products and bit lengths were checked
+here; the factors’ primality was not independently certified. RSA-896 is
+896 bits, the largest primary-announced RSA challenge factorization
+verified in this search. Both announcements describe GNFS computations,
+not a polynomial-time factoring breakthrough.</p>
+<h2 id="paths-forward">Paths forward</h2>
+<p>The numerical size-and-gap constraints have now been fully converted
+into their real feasible interval. A further general improvement needs
+additional information or an evaluator with a better charged cost. Any
+proposal must prove coverage on the intended input family and account
+for construction, preprocessing, evaluation, verification, and storage.
+Fixed-fixture structural checks remain useful for rejecting errors; they
+cannot establish a factoring record.</p>
+</body>
+</html>

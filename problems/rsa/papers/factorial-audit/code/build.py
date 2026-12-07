@@ -38,7 +38,14 @@ subprocess.run(
      "--css=code/site.css", "--include-before-body=code/navigation.html",
      "--metadata=pagetitle:Exact Recovery, Explicit Costs | Mathematics work",
      "--metadata=lang:en", "--output=index.html"], cwd=BASE, check=True)
+subprocess.run(
+    ["pandoc", "README.md", "--from=markdown+tex_math_single_backslash",
+     "--to=html5", "--standalone", "--mathml", "--css=../../code/site.css",
+     "--metadata=pagetitle:RSA-2048: size, separation, and the cost that remains",
+     "--metadata=lang:en", "--output=index.html"],
+    cwd=BASE / "research/rsa2048", check=True)
 files = ["paper.tex", "paper.pdf", "paper.md", "index.html",
+         "research/rsa2048/index.html",
          "figures/complexity-scales.pdf", "figures/block-balance.pdf",
          "figures/selector-windows.pdf"]
 manifest = {

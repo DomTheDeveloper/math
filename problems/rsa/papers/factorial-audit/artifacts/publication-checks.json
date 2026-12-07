@@ -1,10 +1,18 @@
 {
   "status": "PASS",
-  "pdf_pages": 8,
+  "pdf_pages": 9,
   "pdf_author": "Dom the Developer",
-  "local_html_links_checked": 17,
+  "local_html_links_checked": 24,
+  "local_html_links_by_page": {
+    "index.html": 18,
+    "research/rsa2048/index.html": 6
+  },
   "broken_links": [],
   "latex_warnings": [],
+  "manifest_hashes_checked": 8,
+  "rsa2048_fixtures": 100,
+  "rsa2048_exact_assertions": 3104,
+  "rsa2048_fixture_and_verifier_hashes_match": true,
   "root_homepage_changed": false,
   "fresh_lean_compile": false
 }

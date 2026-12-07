@@ -7,31 +7,35 @@
   "latex_warnings": [],
   "files": {
     "paper.tex": {
-      "sha256": "8ca1efc70cba52907c58e50498ccf410d0d6667d3cd2c5cc7ede83c7e9494c6e",
-      "bytes": 19583
+      "sha256": "2f0390308d177750808f6172ca0f1cd1a94cc4257725bb003708667d4729df5f",
+      "bytes": 20130
     },
     "paper.pdf": {
-      "sha256": "5fe8015a6c2ba48a12359f20082d165aa34c2d9bc30aec3a7baa50a164bfb5aa",
-      "bytes": 154380
+      "sha256": "7afce63103da6fc2da2900dd668d7dd2b95668f545629455bb3a29fde106393f",
+      "bytes": 155687
     },
     "paper.md": {
-      "sha256": "d7a1d7d1486c9dac2a3a934c817f9a044a928a5d3ebd8c02487c4f8da1d29da8",
-      "bytes": 18856
+      "sha256": "418352e6ce19050836dd51955b920010950d5e4c190f6f48f07a747a18269f13",
+      "bytes": 19343
     },
     "index.html": {
-      "sha256": "1ee3dc53490bfd034f5fa3e95eca443e2d7e6cd79d978c98e9581ff4a938e6d8",
-      "bytes": 5403
+      "sha256": "7da30e587dbc9a8919d97933590e800767c2401b31c465cea583cfab3d158015",
+      "bytes": 5827
+    },
+    "research/rsa2048/index.html": {
+      "sha256": "ef5b9cfba05fed15214704f65076fc834253cb9cda3f037f5f2aa34a0f3ec316",
+      "bytes": 22568
     },
     "figures/complexity-scales.pdf": {
-      "sha256": "bcd98903d80e44d73b9191f10acc4cdab27a0d88bf365e1eff3880a360798eaf",
+      "sha256": "ca213dc12fd02bd3aeffad98b8c721527e576fccd0f46ba3761f887f5858ae4f",
       "bytes": 21743
     },
     "figures/block-balance.pdf": {
-      "sha256": "53d6ad709b589a2cdd0f68f9271b582911430f9c71caab9b641652e24bcb7c17",
+      "sha256": "09ab211626c3f29c549145c104a226968f39216573b577d018a5d842ef554f02",
       "bytes": 28122
     },
     "figures/selector-windows.pdf": {
-      "sha256": "fc93cdef5d3a2066f1c79a02f16c8098aa4c607a2fd7c5ac947aed8620c2e10c",
+      "sha256": "734d7857563a944f0d9b68b78821d607fec3a35cce48ec2048dc5a463127df66",
       "bytes": 24055
     }
   }
