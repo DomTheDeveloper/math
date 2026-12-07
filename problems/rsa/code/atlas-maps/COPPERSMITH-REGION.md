@@ -1,64 +1,94 @@
-# The Coppersmith region oracle: the N^{1/4} wall, measured and extended
+# Coppersmith region recovery: checked emptiness and conditional coverage
 
-Going harder on the one real lever (a public, poly-time factor-locator) means
-building the strongest tool that exists and pinning its wall exactly. That tool
-is Coppersmith/Howgrave-Graham. This module (`coppersmith_region.py`, on the
-repo's exact-LLL `residue-lifts/lattice_recovery.py`) turns it into a REGION/EMPTY
-oracle, measures its sharp `N^{1/4}` wall, and genuinely extends it with a
-residue-class hybrid. Verified (`all_ok`).
+**Correction, December 7, 2026 — Dom the Developer.**
 
-## 1. The strongest public region/empty oracle, and its exact wall
+A classical Coppersmith/Howgrave-Graham small-root construction provides a local
+factor-recovery method near the fourth-root scale for balanced factors. The
+asymptotic statement is not a guarantee that this repository's finite-dimensional
+LLL implementation finds every root whenever an interval's width is at most
+floor(N^(1/4)). In particular, failure to recover a factor cannot certify an
+empty interval.
 
-`region_oracle(N, lo, hi)` returns **found** `p` or, for width `<= ~N^{1/4}`,
-**empty** — a public, polynomial-time decision on whether `N` has a factor in the
-window. It is the strongest such oracle known. Its wall is Coppersmith's
-determinant bound, and the measurement is unambiguous (window `2 N^beta` around
-the true factor, 170-bit `N`):
+## Verified counterexample
 
-| `beta` | 0.18 | 0.22 | **0.26** | 0.30 |
-| --- | ---: | ---: | ---: | ---: |
-| found / 4 | 4 | 4 | **0** | 0 |
+At main commit `4c7412b35ce1d1e7289aa6a2c9aead796836b05b`, the default
+`region_oracle(N, lo, hi, m=6)` returned `("empty", None)` for:
 
-The transition is **exactly at `beta = 1/4`**. Below it the oracle always
-recovers; above it, never. And emptiness is **sound**: over 15 windows placed
-away from both factors (width `<= N^{1/4}`), `15/15` were certified empty with
-`0` false "found".
+- N = 1057353606337323335272073
+- lo = 1070487453182, hi = 1070488467220
+- p = 1070488423799, q = 987730070527
 
-## 2. The residue-class extension (new): width `M * N^{1/4}`
+Direct multiplication and exact division verify the factors, and p is in the
+closed interval. Its width is 1014039 = floor(N^(1/4)); the exhaustive scan
+cutoff is exceeded. Two additional counterexamples at m=1 and m=2 are in
+`verify_certified_region.py`. The old dispatcher and lattice functions were
+replayed from source extracts at that pinned commit, with only comments,
+docstrings and blank lines removed and the extracts fingerprinted. These are
+failures of the finite implementation's emptiness inference, not
+counterexamples to Coppersmith's theorem.
 
-The honest core of the "combine two weak evaluators" hybrid. If, in addition to a
-window, one knows `q ≡ r (mod M)`, substitute `q = r + M z`; the monic shift
-`f(z) = z + r M^{-1} (mod N)` has the small root `z0=(q-r)/M` modulo the divisor,
-so Coppersmith on `z` recovers it when `|z0| <= ~N^{1/4}`. The recoverable
-`q`-window therefore widens by a factor `M`, to `~ M * N^{1/4}`.
+## Sound region contract
 
-Verified: with only **12 bits** of `q mod M` (`M = 2^12`), recovery succeeds on
-`q`-windows of width `~ M * N^{1/4}` that plain Coppersmith cannot touch —
-`4/4` at both 128- and 170-bit `N` (and the `M=1` baseline recovers only the
-`~N^{1/4}` window). The hybrid decoder is real and now in the repo.
+The replacement returns **found** with an independently divisible integer
+inside [lo,hi], **empty** only with an exhaustive scan or an exact certificate,
+and **unknown** otherwise. A wider interval may or may not be certified;
+there is no success guarantee from a numeric width threshold alone.
 
-## 3. Why this pins the open problem (and does not cross it)
+Proof: let d be any proper divisor in [lo,hi], let c be the integer midpoint
+and R the maximum distance to an endpoint. Use the scaled coefficient rows of
+the polynomials
 
-Both faces of the frontier are now a single, sharp statement:
+    N^max(0,m-i) (c+x)^i,  i = 0,...,2m.
 
-- **Window width.** The oracle covers windows of width `~N^{1/4}`. Covering the
-  factor domain `q in [sqrt(N/2), sqrt N]` (width `~sqrt N`) needs
-  `~sqrt N / N^{1/4} = N^{1/4}` oracle calls — the box. A poly-time oracle for a
-  window of width `N^{1/4 + eps}` would give `N^{1/4 - eps}` factoring — i.e. it
-  would **improve Coppersmith's bound**, which is believed essentially tight for
-  this problem.
-- **Residue bits.** `M` genuine bits of `q mod M` cut the calls to `N^{1/4}/M`.
-  Killing the exponent needs `M ~ N^{1/4}` *public* gap-residue bits produced with
-  **vanishing density** — the same wall the residue sieve (density
-  `prod (ell+(N|ell))/(2 ell)`, non-vanishing) does not cross.
+For z=d-c, each polynomial is a multiple of d^m: if i<=m use d|N and c+z=d;
+if i>m use the power of d. Their integer combinations have the same
+divisibility. The row basis is triangular. Exact integer back substitution
+checks that a proposed reduced vector belongs to the basis lattice. Unscaling
+its j-th coordinate by R^j gives integer coefficients a_j. If
 
-So the two open doors — "a wider-than-`N^{1/4}` public window" and "`~N^{1/4}`
-public gap-residue bits with vanishing density" — are the *same* wall, now stated
-exactly. The decoder side is maxed out and verified; the public information side
-is the breakthrough that remains. No crack; RSA-280 stands.
+    sum_j |a_j| R^j < lo^m,
 
-### Sources
-Coppersmith, *J. Cryptology* 1997; Howgrave-Graham (1997); May, survey of
-Coppersmith's method (2010). Exact LLL + Howgrave-Graham:
-`residue-lifts/lattice_recovery.py`. Oracle, wall, and residue extension:
-`coppersmith_region.py`.
+then |sum_j a_j z^j| < d^m, since |z|<=R and d>=lo. Divisibility by d^m
+therefore forces the polynomial to vanish. This holds for every divisor in
+the interval, without assuming which factor is larger.
+
+Every such certified polynomial has all possible divisor offsets as roots.
+A constant common polynomial gcd rules out all roots. Removing repeated
+factors from a nonconstant gcd preserves its roots; a linear squarefree gcd
+has exactly one possible rational root. Check integrality, interval membership
+and exact division. If that root does not correspond to a divisor, the region
+is empty. Higher-degree unresolved gcds and absence of qualifying rows yield
+unknown. The optional existing root heuristic may return a verified factor,
+but its failure cannot justify empty.
+
+Reproduce: `python problems/rsa/code/atlas-maps/verify_certified_region.py`.
+The bounded local replay passed 215 checks: three false-empty regressions
+(now unknown), 200 literal small-region checks, nine wider literal comparisons
+(three found, six empty), and three certificate/invalid-input checks. The
+regression cases are public synthetic controls, not RSA challenge factors.
+
+## Historical measurements and scope
+
+The previous 170-bit cohort recorded 4/4 successes at beta=0.18 and 0.22
+and 0/4 at beta=0.26 and 0.30. These finite measurements are not a sharp
+complexity boundary. The earlier 15/15 empty-window report used the unsound
+dispatcher and is withdrawn as a certification result. Its test on windows
+known in advance to be empty could not detect false negatives.
+
+The supplied-residue technique is unchanged: if a divisor q satisfies
+q=r (mod M), gcd(N,M)=1, and q=r+Mz, then z+r*M^(-1) is zero modulo q.
+For a balanced-factor small-root construction this can expand the conditional
+window scale by M. This does not provide the correct residue from N alone.
+The earlier 12-bit-residue cohort recorded 4/4 recoveries at both 128 and
+170 bits; these are historical conditional recovery measurements, not new
+public localization evidence.
+
+A hypothetical complete cover of a balanced domain by fourth-root-sized
+intervals still has about N^(1/4) windows. Unknown results require additional
+work; no global coverage, new factoring exponent, GNFS improvement, or
+RSA-280 factorization follows. The fourth-root scale is not a lower bound
+against all region algorithms.
+
+Sources: Coppersmith, J. Cryptology (1997); Howgrave-Graham (1997); May's
+survey of Coppersmith's method (2010). This is a correctness fix to a local
+oracle, not a new small-root theorem.
