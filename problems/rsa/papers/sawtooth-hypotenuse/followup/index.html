@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Dom the Developer">
+<meta name="description" content="Sharp triangle recovery theorems, exact middle-tooth counterexamples, and the remaining certified HILO target in the Selecting the Sawtooth series.">
+<title>Triangles and the Middle-Tooth Test — Dom the Developer</title>
+<style>
+:root{color-scheme:light;--navy:#19324f;--muted:#526779;--line:#dce5ee;--blue:#2769a2}*{box-sizing:border-box}
+body{margin:0;background:#fbfcfe;color:#24364a;font:17px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1080px;margin:auto;padding:42px 26px 60px}a{color:var(--blue);text-underline-offset:3px}
+.series{color:var(--muted);font-size:.8rem;letter-spacing:.13em;font-weight:650}h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.15;color:var(--navy);margin:14px 0}
+h2{color:var(--navy);font-size:1.35rem;margin:30px 0 10px}.byline{color:var(--muted);margin:0 0 22px}.links{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+.links a{border:1px solid var(--line);border-radius:7px;padding:9px 15px;background:#fff;text-decoration:none}.links a:first-child{background:var(--navy);color:white;border-color:var(--navy)}
+.result{padding:18px 24px;background:#eef5fa;border-left:4px solid var(--blue);border-radius:4px}.equation{font-family:Georgia,serif;font-size:1.2rem;text-align:center;overflow-wrap:anywhere}
+figure{margin:28px 0}figure img{width:100%;height:auto;background:white;border:1px solid var(--line);border-radius:6px}figcaption{color:var(--muted);font-size:.9rem;margin-top:8px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:30px}ul{padding-left:23px}li{margin:6px 0}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.94rem}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}th{color:var(--navy)}
+footer{border-top:1px solid var(--line);padding-top:20px;margin-top:40px;color:var(--muted);font-size:.9rem}@media(max-width:700px){main{padding:28px 18px 45px}.cols{grid-template-columns:1fr;gap:4px}.result{padding:16px}.equation{font-size:1.06rem}}
+</style></head><body><main>
+<div class="series">SELECTING THE SAWTOOTH</div>
+<h1>Triangles and the Middle-Tooth Test</h1>
+<p class="byline">By <strong>Dom the Developer</strong> · December 6, 2026</p>
+<nav class="links" aria-label="Publication downloads"><a href="paper.pdf">Read the six-page paper</a><a href="paper.tex">LaTeX source</a><a href="source.zip">Complete source bundle</a><a href="../">Original hypotenuse note</a></nav>
+<p>The left, top, right, and middle-tooth triangles give precise quantities to seek. This follow-up proves what their distances recover, identifies exact signed comparison targets, and tests whether a candidate crossing can replace the unknown product vertex.</p>
+<section class="result"><h2 style="margin-top:0">Every nonzero selected-row chord recovers a factor</h2>
+<p>For a chord from the true vertex at <i>N</i> = <i>pq</i> to another sample on the same row, its hypotenuse <i>H</i> lies just above the vertical separation <i>p</i>|<i>t</i> − <i>q</i>|:</p>
+<p class="equation">0 &lt; H − p|t − q| ≤ √26 − 5 &lt; 0.1</p>
+<p>Rounding gives the integer separation, and one gcd with <i>N</i> gives <i>p</i>. A certified raw-length error of at most 1/4 is sufficient. The paper proves the sharp bound, including the endpoint-prime-2 cases.</p></section>
+<figure><img src="figures/guide_triangles.png" alt="Three right triangles from the selected N equals 91 vertex to the left, top, and right guide endpoints."><figcaption>Supplied toy factors illustrate the geometry. The next-row endpoint R needs separate analysis; the same-row rounding theorem does not automatically apply to it.</figcaption></figure>
+<h2>The actual middle candidate can point the wrong way</h2>
+<p>For <i>N</i> = 51, the complete larger-factor candidate domain is [11, 13, 17]. All three rows cross the target height, so 13 is the unique middle. Its interpolated crossing lies to the left of both candidate comparison locations, while the true vertex belongs to the later row 17.</p>
+<figure><img src="figures/actual_middle.png" alt="For N equals 51, the unique middle row is 13, but its false crossing reverses both geometric signs relative to the true vertex on row 17."><figcaption>Both exact statistics reverse sign when the candidate crossing replaces the true target. A second exact trace for the balanced product 143 fails after an initially correct search step.</figcaption></figure>
+<div class="cols"><section><h2>Why the fingerprint persists</h2><p>The convex-extension theorem proves that every interpolated crossing shares the near-integer property, even on a wrong row. From any sample anchor with product <i>mt</i>, the rounded length is |<i>N</i> − <i>mt</i>| and its gcd with <i>N</i> is gcd(<i>N</i>, <i>mt</i>).</p><p>That tests the supplied anchor primes. It does not select the correct anchor or provide a higher/lower direction.</p></section>
+<section><h2>What the other identities retain</h2><p>The three-anchor combination <i>K</i><sub>3</sub> − 2<i>K</i><sub>5</sub> + <i>K</i><sub>7</sub> equals 2 + 8<i>m</i><sup>2</sup> for every target point. It cancels the target and records the supplied row scale.</p><p>The two-anchor corrected squared-distance difference retains the unknown address and gives an exact signed comparator, provided the distances to that true point are obtained.</p></section></div>
+<h2>The precise comparator target</h2>
+<p class="equation">K<sub>T,R</sub> = 2x<sub>*</sub> − 2C − 1</p>
+<p>This is an odd integer: a negative sign means the true row is at or before the candidate, and a positive sign means it is later. Error strictly below 1 preserves the sign. Wider left/top anchors increase the gap to <i>d</i>(<i>d</i> + 2) after checking candidate divisibility.</p>
+<p>The paper connects this sign exactly to the finite divisor-prefix integral in the <a href="../../sawtooth-calculus/">calculus companion</a>. It supplies an evaluation target and a certified error margin, not a proved fast evaluator.</p>
+<h2>Proof notes and bounded verification</h2>
+<p><a href="geometry_results.md">Geometry proofs</a> · <a href="midpoint_results.md">Midpoint and membership proofs</a> · <a href="verification.json">Machine-readable results</a> · <a href="verify_triangles.py">Fixed-fixture verifier</a> · <a href="verification.md">Verification scope</a></p>
+<div class="table-wrap"><table><thead><tr><th>Checked fixtures</th><th>Count</th></tr></thead><tbody>
+<tr><td>Ordered nonzero same-row chord cases</td><td>4,600</td></tr><tr><td>Correct / false left-crossing cases</td><td>276 / 2,910</td></tr><tr><td>General-anchor interpolated diagonals</td><td>54,266</td></tr><tr><td>Three-anchor combinations</td><td>6,300</td></tr><tr><td>Squared-length integrality membership cases</td><td>3,186</td></tr></tbody></table></div>
+<p>These use supplied primes at most 97. Crossing sweeps use the height condition 2<i>m</i> ≤ <i>N</i> ≤ <i>mm</i><sub>−</sub>; the two named search traces separately enforce their complete factor domains. Exact crossing checks verify the 1/8 bound and rounding/gcd identities. The sharp constant follows the written proof. These are bounded mathematical checks, not factorization benchmarks.</p>
+<p>The proof notes also show that, within the stated semiprime crossing setup, an exactly integral squared left hypotenuse is equivalent to candidate membership. This is a divisibility test, rather than a direction toward a different row.</p>
+<h2>Additional figures and sources</h2>
+<ul><li><a href="figures/anchor_identity.pdf">Conditional two-anchor identity</a> · <a href="figures/anchor_identity.png">PNG</a></li><li><a href="figures/right_counterexample.pdf">Right-guide counterexample, N = 21</a> · <a href="figures/false_crossing.pdf">False crossing, N = 115</a></li><li><a href="figures/triangle_targets.pdf">Combined four-panel figure</a> · <a href="figures/actual_middle.pdf">Actual middle, vector PDF</a></li><li><a href="make_triangle_targets.py">Guide-figure source</a> · <a href="make_actual_middle.py">Middle-figure source</a> · <a href="README.md">Build instructions</a></li></ul>
+<h2>Paths forward</h2>
+<p>Obtain a selected-row chord, a true-target signed statistic, or the equivalent prefix integral from the available input and search state with a uniform total-cost bound. Any surrogate must have a proof that its sign agrees with the true target on every allowed input. Count candidate construction, preprocessing, certified precision, and verification as well as query count. The results sharpen this target while ruling out the specific interpolated-crossing shortcut.</p>
+<footer><a href="https://domthedeveloper.com">Mathematics work — by Dom the Developer</a> · <a href="../../../">RSA research</a> · <a href="../../sawtooth-calculus/">Calculus companion</a> · <a href="../paper.pdf">Original published paper</a></footer>
+</main></body></html>

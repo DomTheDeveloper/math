@@ -1,0 +1,233 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.62in,headheight=14pt,headsep=13pt,footskip=22pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,array,tabularx}
+\usepackage{xcolor,fancyhdr,titlesec,caption,enumitem,microtype}
+\definecolor{navy}{HTML}{19324F}\definecolor{slate}{HTML}{526779}\definecolor{bluecite}{HTML}{2769A2}
+\usepackage[colorlinks=true,linkcolor=navy,urlcolor=bluecite,citecolor=bluecite]{hyperref}
+\hypersetup{pdftitle={Selecting the Sawtooth: Triangles and the Middle-Tooth Test},pdfauthor={Dom the Developer},pdfsubject={Exact chord recovery, conditional comparators, and false crossings}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}SELECTING THE SAWTOOTH}\fancyhead[R]{\small\sffamily\color{slate}Triangles and the middle-tooth test}
+\fancyfoot[L]{\small\color{slate}Dom the Developer}\fancyfoot[R]{\small\color{slate}\thepage\ / 6}\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3.5pt}
+\setlength{\abovedisplayskip}{5.5pt plus 1pt minus 1pt}\setlength{\belowdisplayskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.6em}{}\titlespacing*{\section}{0pt}{7pt}{4pt}
+\titleformat{\subsection}{\normalsize\bfseries\color{navy}}{}{0pt}{}\titlespacing*{\subsection}{0pt}{6pt}{3pt}
+\captionsetup{font=small,labelfont={bf,color=navy},skip=4pt,hypcap=false}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\round}{\operatorname{round}}\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\fig}[4][\linewidth]{\par\noindent\begin{minipage}{\linewidth}\centering\includegraphics[width=#1,trim=#3,clip]{figures/#2.pdf}\captionof{figure}{#4}\end{minipage}\par}
+\fancypagestyle{firstpage}{\fancyhf{}\fancyfoot[L]{\small\color{slate}Dom the Developer}\fancyfoot[R]{\small\color{slate}\thepage\ / 6}\renewcommand{\headrulewidth}{0pt}}
+\begin{document}\thispagestyle{firstpage}
+\begin{center}
+{\small\sffamily\color{slate}SELECTING THE SAWTOOTH\par}\vspace{4pt}
+{\LARGE\bfseries\color{navy}Triangles and the Middle-Tooth Test\par}\vspace{6pt}
+{\normalsize Dom the Developer\par}\vspace{3pt}{\small December 6, 2026\par}
+\end{center}\vspace{-4pt}
+\begin{abstract}
+\noindent We prove sharp hypotenuse bounds and a gcd decoder for all nonzero selected-row sample chords. Two anchors yield signed row comparisons, while three symmetric anchors can cancel the target. The near-integer property also holds at every interpolated crossing, including false rows. An exact counterexample at the unique middle candidate reverses both geometric directions. The true comparator matches a finite divisor-prefix integral decision; efficient evaluation remains unproved.
+\end{abstract}
+\section{Three guide triangles}
+Let $N=pq$ with distinct primes $p>q$. Write $P_j$ for the $j$th prime, $r=\pi(p)$, $s=\pi(q)$, and
+\[
+ B_r=(r-1)(r-2)/2,\qquad C_r=r(r-1)/2.
+\]
+The prime-row samples are $(B_r+j,pP_j)$ for $1\le j<r$\cite{oeis,hypotenuse}. We assign address $1$ to the first product, $6$. With $p_-,p_+$ the neighboring primes,
+\begin{equation}\label{eq:guides}
+ L=(B_r+1,2p),\quad V=(B_r+s,N),\quad T=(C_r,pp_-),\quad R=(C_r+1,2p_+).
+\end{equation}
+For endpoint $X$, projection onto $y=N$ gives legs $a_X,b_X$ and $H_X=\sqrt{a_X^2+b_X^2}$. These are straight chords in the numerical metric $dx^2+dy^2$; display scales and the bent sawtooth path give different lengths.
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{clll}\toprule
+Endpoint & Horizontal leg & Vertical leg & Hypotenuse\\\midrule
+$L$ & $s-1$ & $N-2p$ & $\sqrt{(s-1)^2+(N-2p)^2}$\\
+$T$ & $r-1-s$ & $p(p_--q)$ & $\sqrt{(r-1-s)^2+p^2(p_--q)^2}$\\
+$R$ & $r-s$ & $|N-2p_+|$ & $\sqrt{(r-s)^2+(N-2p_+)^2}$\\\bottomrule
+\end{tabular}
+\end{center}
+\fig[.80\linewidth]{guide_triangles}{0 25 0 15}{Three triangles for the supplied factors $91=13\cdot7$. The squared lengths are $H_L^2=4234$, $H_T^2=2705$ and $H_R^2=3253$. The endpoint $R$ belongs to the next row.}
+$H_L=0$ exactly when $q=2$; then $p=N/2$ is immediate. $H_T=0$ exactly when $q=p_-$. $H_R$ never vanishes. For a zero chord, $\gcd(N,0)=N$, so it supplies no nontrivial factor certificate.
+\newpage
+\section{Every nonzero chord on the selected row}
+\begin{theorem}[Uniform chord recovery]\label{thm:chord}
+For a sample $W_j=(B_r+j,pP_j)$ with $j\ne s$, set $t=P_j$, $a=|j-s|$, $d=|t-q|$, $b=pd$ and $H=|VW_j|$. Then
+\begin{equation}\label{eq:chord}
+ 0<H-b<\frac18,\qquad \round(H)=\lfloor H\rfloor=p|t-q|,\qquad \gcd(N,\round(H))=p.
+\end{equation}
+The statement includes $q=2$ whenever another sample exists in the row.
+\end{theorem}
+\begin{proof}
+Rationalization gives $H-b=a^2/(H+b)<a^2/(2pd)$. If both $q,t$ are odd, their intervening prime gaps are at least $2$, so $a\le d/2$ and $d<p$. Hence $H-b<d/(8p)<1/8$.
+
+If one endpoint prime is $2$, the other is $d+2$. Counting odd integers from $3$ through $d+2$ gives $a\le(d+1)/2$, while $p\ge d+4$. Thus
+\[
+ H-b<\frac{(d+1)^2}{8pd}\le\frac{(d+1)^2}{8d(d+4)}<\frac18,
+\]
+because $d(d+4)-(d+1)^2=2d-1>0$. The integer $b$ is recovered by flooring or rounding. Finally $\gcd(pq,p|t-q|)=p\gcd(q,t)=p$, since $q,t$ are distinct primes.
+\end{proof}
+If $j=s$, the chord is zero and is excluded. The row $p=3$ has only its $q=2$ sample, so no eligible chord exists there. For any eligible chord, a certified estimate $|\widehat H-H|\le1/4$ still gives $\round(\widehat H)=b$, because its distance from $b$ is below $1/4+1/8<1/2$.
+\begin{proposition}[Sharp uniform excess]\label{prop:sharp}
+Every distinct pair of samples on any prime row satisfies
+\begin{equation}\label{eq:sharp}
+ 0<H-b\le\eta,\qquad \eta=\sqrt{26}-5<\frac1{10},
+\end{equation}
+with equality only on row $5$, between the samples at smaller primes $2$ and $3$.
+\end{proposition}
+\begin{proof}
+For odd endpoint primes $u<v$, put $d=v-u$. In $(u,v]$, each block of three odd integers contains a composite multiple of $3$; counting the remainder gives $a\le(d+2)/3$. Since the row prime is at least $v+2\ge d+5$,
+\[
+ H-pd<\frac{(d+2)^2}{18d(d+5)}\le\frac4{63}<\eta.
+\]
+The middle inequality is equivalent to $(d-2)(d+14)\ge0$. If an endpoint is $2$, the sharp left-cavity theorem\cite{hypotenuse} applies. Explicitly, the other endpoint $u=3$ gives $\sqrt{p^2+1}-p$, maximal at $p=5$; $u=5,7$ give bounds $2/21,9/110$. For $u\ge11$, the residue count $\pi(u)-1\le(u+2)/3$ gives $H-b<(u+2)/(18(u-2))\le13/162<\eta$. This proves the equality case too.
+\end{proof}
+For an adjacent sample, $|j-s|=1$, so the prime gap $g=|P_j-q|$ satisfies
+\begin{equation}\label{eq:adjacent}
+ H^2=(pg)^2+1,\qquad \gcd\!\left(N,\sqrt{H^2-1}\right)=p.
+\end{equation}
+For $N=91$, the two incident lengths are $\sqrt{677}$ and $\sqrt{2705}$; their rounded values $26,52$ each have gcd $13$ against $91$.
+\subsection{Three anchors can cancel the target}
+On any candidate row $m>7$, take $A_3=(B_{\pi(m)}+2,3m)$, $A_5=(B_{\pi(m)}+3,5m)$ and $A_7=(B_{\pi(m)}+4,7m)$. For every point $Q$, let $K_t=|Q-A_t|^2$. Then
+\begin{equation}\label{eq:three}
+ \boxed{\mathcal C(Q;m)=K_3-2K_5+K_7=2+8m^2.}
+\end{equation}
+Indeed, with $A=A_5$ and $D=(1,2m)$, the anchors are $A-D,A,A+D$, and expansion gives $|Q-A+D|^2-2|Q-A|^2+|Q-A-D|^2=2|D|^2$. On the selected row $m=p$, this yields $p=\sqrt{(\mathcal C-2)/8}$. But it holds for \emph{every target and every candidate row}: it returns the scale of the supplied anchors, while canceling the target. It does not select the unknown row.
+\newpage
+\section{Known anchors and signed row comparisons}
+Assume now that $N$ is odd; its possible larger-factor primes form
+\begin{equation}\label{eq:domain}
+ \mathcal D_N=\{m\text{ prime}:\sqrt N<m\le N/3\}.
+\end{equation}
+For a candidate $m=P_{r_0}$, put $\ell=B_{r_0}+1$, $C=C_{r_0}$. Its anchors are $L_m=(\ell,2m)$, $T_m=(C,mm_-)$ and $R_m=(C+1,2m_+)$. The true point is $V=(x_*,N)$, with unknown integer $x_*=B_r+s$.
+\begin{proposition}[Two-anchor identity]\label{prop:two}
+For known anchors $A=(a,\alpha)$ and $B=(b,\beta)$ with $b>a$, let $D_A,D_B$ be their distances to the true $V$. Then
+\begin{equation}\label{eq:two}
+ K_{A,B}=D_A^2-D_B^2-\bigl[(N-\alpha)^2-(N-\beta)^2\bigr]
+ =2(b-a)\left(x_*-\frac{a+b}{2}\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Expand both squared distances. Subtracting their known vertical terms leaves $(x_*-a)^2-(x_*-b)^2=2(b-a)x_*+a^2-b^2$.
+\end{proof}
+Thus two measured distances determine $x_*$. An error $|\widehat K-K|<b-a$ suffices to round $x_*=(a+b)/2+K/[2(b-a)]$. Distances to the vertical lines $x=a,x=b$ obey the same identity without the vertical correction. The anchors do not themselves provide these measured distances.
+\begin{corollary}[Boundary HILO]\label{cor:hilo}
+Using $T_m,R_m$ in \eqref{eq:two} gives the odd integer
+\begin{equation}\label{eq:TR}
+ \boxed{K_{T,R}=2x_*-2C-1,\qquad K_{T,R}<0\iff p\le m,\quad K_{T,R}>0\iff p>m.}
+\end{equation}
+Certified error strictly below $1$ preserves its sign.
+\end{corollary}
+\begin{proof}
+Rows through $m$ have addresses at most $C$; subsequent rows start at $C+1$. Apply Proposition~\ref{prop:two} with horizontal anchors $C,C+1$.
+\end{proof}
+Check $m\mid N$ first. If it succeeds, a factor is already found; otherwise the negative sign means $p<m$. The adaptive comparator has specification $(N,m)\mapsto\sgn K_{T,R}$; $m$ may be internal search state of a solver whose only initial input is $N$.
+\fig[.60\linewidth]{anchor_identity}{0 62 0 45}{The two-anchor identity requires distances to the true unknown $V$; known anchors alone do not provide those radii.}
+\subsection{Wider anchors increase the signed gap}
+Let $d=C-\ell=r_0-2>0$ and $\mu=(\ell+C)/2$. The left/top statistic is $K_{L,T}=2d(x_*-\mu)$. After $m\nmid N$ is established, an earlier row has $x_*\le\ell-1$ and a later row has $x_*\ge C+1$. Therefore
+\begin{equation}\label{eq:LT}
+ p<m\Longrightarrow K_{L,T}\le-d(d+2),\qquad
+ p>m\Longrightarrow K_{L,T}\ge d(d+2).
+\end{equation}
+An additive error below $d(d+2)$ preserves this sign. This improves the tolerance of the desired statistic; its evaluation remains required. Raw distance errors $\epsilon_A,\epsilon_B$ can cause squared-difference error as large as $2D_A\epsilon_A+\epsilon_A^2+2D_B\epsilon_B+\epsilon_B^2$.
+\newpage
+\section{The literal middle can give the opposite direction}
+A candidate ascending row crosses $y=N$ exactly when $2m\le N\le mm_-$. A crossing inside the segment from smaller primes $P_j$ to $P_{j+1}$ has address
+\begin{equation}\label{eq:crossing}
+ w_m=B_{r_0}+j+\frac{N-mP_j}{m(P_{j+1}-P_j)},\qquad W_m=(w_m,N).
+\end{equation}
+The peak endpoint is handled directly. Substituting $W_m$ into \eqref{eq:two} reconstructs $w_m$, not $x_*$. All distances to a false crossing remain mutually consistent.
+
+For $N=51=17\cdot3$, the domain \eqref{eq:domain} is exactly $[11,13,17]$. All three rows cross height $51$, since their lower heights are $22,26,34$ and their peaks are $77,143,221$. Thus $m=13$ is the unique literal middle even after filtering for crossings. Yet
+\[
+ V=(17,51),\qquad W_{13}=(162/13,51),\qquad \ell=11,\ C=15,\ \mu=13.
+\]
+\fig{actual_middle}{0 45 0 27}{An exact failure at the unique middle candidate. Both the center statistic and the peak/reset-boundary statistic reverse the true sign when the candidate crossing replaces $V$. The true row is drawn only partly.}
+The exact signs are $K_{L,T}(V)=32>0$ but $K_{L,T}(W_{13})=-56/13<0$, and $K_{T,R}(V)=3>0$ but $K_{T,R}(W_{13})=-79/13<0$. Both surrogate decisions discard the later true row $17$. Moreover $|L_mW_{13}|^2=105986/169$ rounds in length to $25$, so hypotenuse inversion returns the nonfactor $(51-25)/2=13$.
+\subsection{A balanced example after a correct first step}
+For $143=13\cdot11$, the candidate list is $[13,17,19,23,29,31,37,41,43,47]$. With the lower-median convention, candidate $29$ has center $41$ and crossing $38+28/29<41$, correctly sending the search earlier. The remaining list is $[13,17,19,23]$. Its lower median $17$ has center $37/2$ and crossing $19+6/17>37/2$, which sends the search later. The true address is $15$: $K_{L,T}(V)=-35$, while $K_{L,T}(W_{17})=145/17>0$. The second step discards the correct row despite balanced factors and an initially correct direction.
+\newpage
+\section{Why the near-integer fingerprint survives false crossings}
+\begin{theorem}[Convex extension to every crossing]\label{thm:convex}
+Fix any sample anchor $A_j=(B_{\pi(m)}+j,mt)$ on a candidate row $m$, and any point $W=(x,N)$ on its ascending piecewise linear graph. Then
+\begin{equation}\label{eq:convex}
+ \boxed{0\le |W-A_j|-|N-mt|\le\eta,\qquad \eta=\sqrt{26}-5.}
+\end{equation}
+For integer $N$,
+\begin{equation}\label{eq:candidategcd}
+ \round|W-A_j|=\lfloor|W-A_j|\rfloor=|N-mt|,
+ \qquad \gcd\!\left(N,\round|W-A_j|\right)=\gcd(N,mt).
+\end{equation}
+\end{theorem}
+\begin{proof}
+On one sample-to-sample segment, parameterize the displacement from $A_j$ as an affine vector $u(\lambda)$, $0\le\lambda\le1$. Because the ascending graph is monotone and the anchor is a sample, the vertical displacement has constant sign on that segment; split at the anchor if needed. Its absolute value $b(\lambda)$ is therefore affine. The function
+\[
+ \delta(\lambda)=\|u(\lambda)\|-b(\lambda)
+\]
+is convex, being a norm of an affine map minus an affine function. Hence
+\[
+ \delta(\lambda)\le(1-\lambda)\delta(0)+\lambda\delta(1)\le\eta
+\]
+by Proposition~\ref{prop:sharp}; an endpoint equal to the anchor has excess zero. The lower bound is $\|u\|\ge b$. Apply this on every segment. For integer height, $|N-mt|$ is an integer and $0\le\delta<1/2$, proving rounding and flooring. Finally $\gcd(N,N-mt)=\gcd(N,mt)$.
+\end{proof}
+Thus even multiple near-integer diagonals at an interpolated crossing do not certify the correct row. Their gcds test the factors of the supplied anchor product $mt$. A factor can be revealed when $m$ or $t$ divides $N$, but the identity does not select that anchor or provide a higher/lower direction.
+
+For the left anchor $t=2$, an ascending crossing has vertical leg $N-2m$, so
+\begin{equation}\label{eq:returns-m}
+ \frac{N-\round|L_mW_m|}{2}=m.
+\end{equation}
+This returns the already chosen candidate, including false candidates. The $N=51,m=13$ triangle in Figure~3 is one instance. Minimizing the correction also fails: for $N=91$, the wrong row $m=17$ has excess $0.0415377091\ldots$, below the true row's $\sqrt{4234}-65=0.0691939400\ldots$.
+\subsection{The next-row endpoint is a different case}
+The uniform same-row theorem does not apply to $R$. For $N=21=7\cdot3$, $V=(5,21)$ and $R=(7,22)$ give $a_R=2$, $b_R=1$, $H_R=\sqrt5$, so $\round(H_R)=2\ne b_R$. Even exact knowledge of its vertical leg obeys
+\[
+ \gcd(N,|N-2p_+|)=\gcd(pq,2p_+)=1
+\]
+for odd $N$; when $q=2$, the gcd is the already known factor $2$. These statements concern that decoder, not every possible use of the right guide.
+\subsection{Which fixed squared-distance combinations retain location?}
+For fixed known anchors $(a_i,b_i)$ and fixed known weights $w_i$, expansion gives
+\begin{equation}\label{eq:weights}
+ \sum_iw_i\bigl[(x-a_i)^2+(N-b_i)^2\bigr]
+ =\alpha x^2-2\beta x+\gamma(N),
+\end{equation}
+where $\alpha=\sum_iw_i$, $\beta=\sum_iw_i a_i$, and $\gamma(N)=\sum_iw_i[a_i^2+(N-b_i)^2]$. If $\alpha=\beta=0$, horizontal location cancels. If also $\sum_iw_i b_i=0$, height cancels as well, as in \eqref{eq:three}. Otherwise a separately obtained value can constrain $x$ linearly or quadratically. The expansion does not obtain that value.
+
+For the selected three-anchor row, squared-length errors at most $1/4$ each give error at most $1$ in $\mathcal C$, hence error at most $1/8$ in $(\mathcal C-2)/8=p^2$; rounding and an integer square root recover $p$. On a candidate row, the same computation recovers $m$. This classification is limited to fixed weighted sums. It is not an impossibility theorem for nonlinear measurements, adaptive anchors, other geometries, or a new algorithm.
+\newpage
+\section{The exact arithmetic bridge and the cost still required}
+For an integer threshold $m\ge\sqrt N$, put $b=\lfloor(N-1)/m\rfloor$. Since $N=pq$,
+\begin{equation}\label{eq:bridge}
+ \boxed{p>m\iff mq<N\iff q\le\left\lfloor\frac{N-1}{m}\right\rfloor=b.}
+\end{equation}
+Also $b<\sqrt N<p$. Thus $[2,b]$ contains a divisor of $N$ exactly when it contains $q$. For the following integral statement, restrict to $m\in\mathcal D_N$, ensuring $2\le b<\sqrt N$. The finite threshold theorem in the calculus companion\cite{calculus} then applies directly. Define
+\begin{equation}\label{eq:energy}
+ E_N(t)=\sin^2(\pi t)+\sin^2(\pi N/t),\quad
+ n=\lfloor\log_2N\rfloor+1,\quad \beta=4N^2n,
+\end{equation}
+\begin{equation}\label{eq:J}
+ J_N(b)=\int_{3/2}^{b+1/2} e^{-\beta E_N(t)}\,dt.
+\end{equation}
+The companion's proved gap gives
+\begin{equation}\label{eq:gap}
+ p\le m\Longrightarrow J_N(b)\le N^{-7},\qquad
+ p>m\Longrightarrow J_N(b)\ge2N^{-7}.
+\end{equation}
+Certified absolute error at most $1/(4N^7)$ permits comparison with $3/(2N^7)$. The true geometric HILO sign and the divisor-prefix integral decision are therefore exact reformulations of the same selection question. The bridge supplies a specification, not a fast certified integral evaluator. For larger thresholds giving $b<2$, the prefix is empty and its decision is immediate; no reversed-limit integral is used.
+\subsection{Queries are only one part of the runtime}
+An ordered candidate list has at most $N$ entries, so a correct binary search uses $O(n)$ queries. If one certified comparison costs $C(n)$, their work is $O(nC(n))$. Candidate construction or navigation, prime indices, anchor coordinates, precision and verification also require accounting:
+\begin{equation}\label{eq:cost}
+ T_{\rm first}=T_{\rm setup}+T_{\rm build}+T_{\rm online}+T_{\rm verify},
+ \qquad S_{\rm index},\ S_{\rm peak}.
+\end{equation}
+Report amortized costs separately. No polynomial bound on the missing comparator is established. The companion's prescribed sampling mesh has exponentially many node visits in $n$; this is a result for that prescription, not a universal lower bound.
+\subsection{Bounded verification and reproducibility}
+Fixed fixtures use supplied primes at most $97$. Exact checks cover 4,600 ordered chord cases; 276 correct and 2,910 false left crossings; 54,266 general-anchor diagonals; and 6,300 three-anchor combinations. Crossing counts use $2m\le N\le mm_-$; the $N=51,143$ traces separately enforce the full factor domain. The crossing checks establish the $1/8$ bound and rounding/gcd identities; the sharp $\eta$ extension is proved above. The \texttt{verification.json} record and source code are provided. These are bounded checks, not benchmarks.
+\subsection{Paths forward}
+The sufficient targets are: a nonzero selected-row chord with raw-length error at most $1/4$; true-target $K_{T,R}$ with error below $1$; true-target $K_{L,T}$ with error below $d(d+2)$ after $m\nmid N$; or $J_N(b)$ with certified error at most $1/(4N^7)$.
+
+A next construction must obtain one of these quantities from the input and current search state with a uniform total-cost bound. Any surrogate point or curve must have a proved sign agreement with the true target on every allowed input. The canonical crossing fails this requirement, including at a unique literal middle and after a correct first step. A different global measurement with a proved efficient selection guarantee remains open.
+\begingroup\small
+\begin{thebibliography}{3}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{hypotenuse} Dom the Developer, \emph{An Almost-Integer Hypotenuse}, Selecting the Sawtooth, December 6, 2026. \href{../paper.pdf}{Published note}; \href{https://github.com/DomTheDeveloper/math/tree/main/problems/rsa/papers/sawtooth-hypotenuse}{canonical source}.
+\bibitem{calculus} Dom the Developer, \emph{Curves, Calculus, and the Missing Coordinate}, Selecting the Sawtooth, December 6, 2026. \href{../../sawtooth-calculus/paper.pdf}{Calculus companion}; \href{https://github.com/DomTheDeveloper/math/tree/main/problems/rsa/papers/sawtooth-calculus}{canonical source}.
+\bibitem{oeis} G. Wiseman, ``A339116: Triangle of all squarefree semiprimes grouped by greater prime factor, read by rows,'' \emph{OEIS}, 2020. \url{https://oeis.org/A339116}.
+\end{thebibliography}\endgroup
+\end{document}
