@@ -1,0 +1,62 @@
+{
+  "title": "Certified Recovery and the GNFS Comparison",
+  "byline": "Dom the Developer",
+  "manuscript_date": "December 7, 2026",
+  "area_supplied_fixtures": [
+    {
+      "N": 15,
+      "supplied_p": 5,
+      "supplied_q": 3,
+      "b": 1,
+      "h": 5,
+      "E": 5,
+      "n": 4,
+      "radius": 2,
+      "full_irrational_endpoint_comparison_passed": true
+    },
+    {
+      "N": 91,
+      "supplied_p": 13,
+      "supplied_q": 7,
+      "b": 3,
+      "h": 65,
+      "E": 195,
+      "n": 7,
+      "radius": 2,
+      "full_irrational_endpoint_comparison_passed": true
+    },
+    {
+      "N": 143,
+      "supplied_p": 13,
+      "supplied_q": 11,
+      "b": 4,
+      "h": 117,
+      "E": 468,
+      "n": 8,
+      "radius": 2,
+      "full_irrational_endpoint_comparison_passed": true
+    }
+  ],
+  "perimeter_supplied_fixture": {
+    "N": 77,
+    "supplied_p": 11,
+    "supplied_q": 7,
+    "b": 3,
+    "h": 55,
+    "R": "331/6",
+    "maximum_error": "23/12",
+    "estimate": "685/12",
+    "centered_estimate": 57,
+    "height_cell": "(53,57]",
+    "tie_rule": "At the upper midpoint, choose the lower lattice height 55."
+  },
+  "symbolic_2048_bound": {
+    "log2_upper": "1123/1620",
+    "large_q_radius_upper": "150726508544/424664775",
+    "radius_is_strictly_below": 355,
+    "open_interval_max_integers": 710,
+    "open_interval_max_odd_integers": 355,
+    "scope": "Exact rational comparison from the written proof; no 2048-bit prime or key is generated or tested."
+  },
+  "figure_scope": "Known factors and exact formulas. Floating-point coordinates are used only for drawing. No unknown-input search, selected-measurement evaluator, or runtime benchmark."
+}

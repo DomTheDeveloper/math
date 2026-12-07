@@ -6,6 +6,12 @@
 
 The follow-up proves a smaller sufficient penalty, necessary kernel scales, strict real projection of the natural complex and hypercomplex energy, and an exact quotient-block area evaluator. It separates compressed function evaluation from coefficient extraction, gives a Fourier sum with constant sufficient accuracy, and states the remaining Boolean, certificate, and factor-sum obligations. A uniform polynomial-time classical evaluator remains open. The results have paper-level proofs; the original coordinate Lean artifact remains separate.
 
+## Certified Recovery and the GNFS Comparison
+
+[Reading page](papers/sawtooth-hypotenuse/certified/) · [Eight-page PDF](papers/sawtooth-hypotenuse/certified/paper.pdf) · [LaTeX](papers/sawtooth-hypotenuse/certified/paper.tex) · [Complete source](papers/sawtooth-hypotenuse/certified/source.zip) · [Verification scope](papers/sawtooth-hypotenuse/certified/verification.md)
+
+The follow-up doubles the selected-area error allowance to sqrt(N), proves strict factor intervals and a conditional 2048-bit bound of 355 odd candidates, and fixes the rational-perimeter error budget and tie convention. Full proofs, exact bounded controls, and two figures separate conditional recovery from the unresolved measurement evaluator. The complexity comparison includes standard GNFS, the many-polynomial constant, and explicit preprocessing qualifications; no unconditional improvement or RSA security break is established.
+
 ## Sharper Measurements and the Selection Test
 
 [Reading page](papers/sawtooth-hypotenuse/forward/) · [Six-page PDF](papers/sawtooth-hypotenuse/forward/paper.pdf) · [LaTeX](papers/sawtooth-hypotenuse/forward/paper.tex) · [Complete source](papers/sawtooth-hypotenuse/forward/source.zip) · [Verification scope](papers/sawtooth-hypotenuse/forward/verification.md)

@@ -1,0 +1,302 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.62in,headheight=14pt,headsep=13pt,footskip=22pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,array,tabularx}
+\usepackage{xcolor,fancyhdr,titlesec,caption,microtype}
+\definecolor{navy}{HTML}{19324F}\definecolor{slate}{HTML}{526779}\definecolor{bluecite}{HTML}{2769A2}
+\usepackage[colorlinks=true,linkcolor=navy,urlcolor=bluecite,citecolor=bluecite]{hyperref}
+\hypersetup{pdftitle={Selecting the Sawtooth: Certified Recovery and the GNFS Comparison},pdfauthor={Dom the Developer},pdfsubject={Certified area and perimeter recovery, exact endpoints, uniform bit complexity, and conditional RSA applicability}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}SELECTING THE SAWTOOTH}\fancyhead[R]{\small\sffamily\color{slate}Certified recovery and complexity}
+\fancyfoot[L]{\small\color{slate}Dom the Developer}\fancyfoot[R]{\small\color{slate}\thepage\ / 8}\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.6em}{}\titlespacing*{\section}{0pt}{8pt}{4pt}
+\titleformat{\subsection}{\normalsize\bfseries\color{navy}}{}{0pt}{}\titlespacing*{\subsection}{0pt}{6pt}{3pt}
+\captionsetup{font=small,labelfont={bf,color=navy},skip=4pt,hypcap=false}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\fig}[3][\linewidth]{\par\noindent\begin{minipage}{\linewidth}\centering\includegraphics[width=#1,trim=0 54 0 60,clip]{figures/#2.pdf}\captionof{figure}{#3}\end{minipage}\par}
+\newcommand{\Llat}{\mathcal L_N}
+\fancypagestyle{firstpage}{\fancyhf{}\fancyfoot[L]{\small\color{slate}Dom the Developer}\fancyfoot[R]{\small\color{slate}\thepage\ / 8}\renewcommand{\headrulewidth}{0pt}}
+\begin{document}\thispagestyle{firstpage}
+\begin{center}
+{\small\sffamily\color{slate}SELECTING THE SAWTOOTH\par}\vspace{4pt}
+{\LARGE\bfseries\color{navy}Certified Recovery\par and the GNFS Comparison\par}\vspace{6pt}
+{\normalsize Dom the Developer\par}\vspace{3pt}{\small December 7, 2026\par}
+\end{center}\vspace{-4pt}
+\begin{abstract}
+\noindent We strengthen selected-area recovery to absolute error $\sqrt N$, give open factor intervals with explicit candidate bounds, and prove exact endpoint statements for a rational normalized perimeter. At 2048 input bits, a sufficient $2^{-1024}$ normalized-area error leaves an interval containing at most 710 integers, of which at most 355 are odd. These are conditional recovery guarantees. Their complete cost retains the unresolved selected-measurement evaluator. We distinguish algebraic applicability from a security result and compare the conditional bounds with established heuristic NFS benchmarks.
+\end{abstract}
+\section{The selected measurements and their promises}
+Throughout, let $N=pq$, where $p>q\ge3$ are distinct odd primes. Following the preceding companion\cite{forward}, set
+\begin{equation}\label{eq:setup}
+n=\lfloor\log_2N\rfloor+1,\quad b=\pi(q)-1,\quad h=N-2p,\quad E=bh.
+\end{equation}
+Here $b$ counts odd primes at most $q$, $h=p(q-2)>0$, and $E$ is the rectangle or super-triangle area, twice the right-triangle area. Counting odd candidates gives
+\[
+1\le b\le(q-1)/2,\qquad
+\mu=E/N=b-2b/q\in(b-1,b).
+\]
+Thus a supplied exact area gives $b=\lceil E/N\rceil$. Its normalized reduced denominator is $q$, because $q\nmid b(q-2)$. These identities describe selected data; they do not evaluate that data from the public integer.
+\fig{area_certificate}{Certified area information preserves the base interval and gives a short enclosure of the supplied smaller factor. The illustration does not compute the selected area from an unknown-factor input.}
+\subsection{Representation is part of the theorem}
+A supplied estimate is an ordinary rational $M=a/d$, $d>0$, with total encoding length $B$; reduction is not required. Integer arithmetic is exact. Any numerical evaluation error must fit the stated certificate. No exact-real oracle is assigned unit cost. Extended proofs accompany the \href{area_audit.md}{area}, \href{reduction_audit.md}{perimeter}, and \href{gnfs_audit.md}{complexity} notes.
+\newpage
+\section{A full square-root area tolerance}
+\begin{theorem}[Certified area recovery]\label{thm:area}
+Suppose a rational $M$ satisfies $|M-E|\le\sqrt N$. Define
+\[
+b_M=\lceil M/N\rceil,\qquad
+\widetilde p=\frac{b_MN-M}{2b_M},\qquad
+\widetilde q=\frac N{\widetilde p}.
+\]
+Then $b_M=b$, $\widetilde p>0$, and
+\begin{equation}\label{eq:qerror}
+|\widetilde q-q|<\frac q{2b-1},\qquad |\widetilde q-q|<n/2.
+\end{equation}
+The open interval $(\widetilde q-n/2,\widetilde q+n/2)$ contains $q$, at most $n$ integers, and at most $\lceil n/2\rceil$ odd integers.
+\end{theorem}
+\begin{proof}
+The exact distances to the base interval boundaries are
+\[
+E-(b-1)N=p(q-2b)\ge p>\sqrt N,\qquad
+bN-E=2bp>\sqrt N.
+\]
+Both inequalities are strict, even when $|M-E|=\sqrt N$, so the ceiling remains $b$. Put $e=M-E$ and $t=\sqrt{q/p}<1$. Then
+\[
+\widetilde p=p-\frac e{2b},\qquad
+\widetilde p\ge p-\frac{\sqrt N}{2b}>p/2>0,
+\]
+and exact subtraction yields
+\begin{equation}\label{eq:areaerror}
+|\widetilde q-q|
+=\frac{q|e|}{2bp-e}
+\le\frac{q\sqrt N}{2bp-\sqrt N}
+=\frac{qt}{2b-t}<\frac q{2b-1}.
+\end{equation}
+For $q\ge17$, Rosser--Schoenfeld's bound $\pi(q)>q/\log q$\cite[Cor.~1, (3.5)]{rs} gives $2b-1=2\pi(q)-3>q/\log q$. Indeed, $x/\log x$ increases for $x\ge17$, and $17/\log17>3$. Therefore
+\[
+|\widetilde q-q|<\log q<\tfrac12\log N<n/2.
+\]
+For $q=5,7,11,13$, the respective ratios $q/(2b-1)$ are $5/3,7/5,11/7,13/9$, all below $2$, while $n\ge6$. For $q=3$, $b=1$, $p\ge5$, and $t\le\sqrt{3/5}<4/5$ give
+\[
+|\widetilde q-3|\le\frac{3t}{2-t}<\frac{3(4/5)}{2-4/5}=2\le n/2.
+\]
+An open interval of integer length $n$ contains at most $n$ integers: $n+1$ distinct integers would have extreme points at distance at least $n$. Rescaling the odd-integer spacing by two gives at most $\lceil n/2\rceil$ odd integers. Intersecting with $[3,\lfloor\sqrt N\rfloor]$ retains the unique promised smaller divisor and cannot increase the counts.
+\end{proof}
+\subsection{Endpoints and smallest inputs}
+The input error condition is closed, while the factor enclosure is open. Strictness comes from $p>q$ and the rank margins. At $N=15$, the positive error endpoint has displacement at most $3\sqrt{15}/(10-\sqrt{15})<2$, equivalent to $\sqrt{15}<4$. At $N=21$, the corresponding inequality is $5\sqrt{21}<28$. The negative endpoints have larger denominators and smaller displacement.
+
+The preceding $\sqrt N/2$ allowance and closed-interval $n+1$ count\cite{forward} are both sharpened here. Postprocessing need not represent the real square root in the hypothesis. For rational-only fixtures, the stronger condition $|M-E|\le\lfloor\sqrt N\rfloor$ is convenient and sufficient.
+\newpage
+\section{Refined radii and ordinary bit complexity}
+\begin{theorem}[A rational radius]\label{thm:radius}
+Under Theorem~\ref{thm:area}, $|\widetilde q-q|<r_n:=\max\{2,n/5\}$. Its open interval contains at most $\lceil2r_n\rceil$ integers and $\lceil r_n\rceil$ odd integers.
+\end{theorem}
+\begin{proof}
+For $q\ge53$, put $u=q/\log q$. Monotonicity and $\log53<4$ give $u>53/4>12$. Thus $2b-1>2u-3>7u/4$, and~\eqref{eq:areaerror} implies
+\[
+|\widetilde q-q|<\tfrac47\log q<\tfrac27\log N
+<\tfrac{2\log2}{7}n<n/5.
+\]
+For $5\le q\le47$, the exact rank values give $q/(2b-1)<2$; for $q=3$, the previous proof applies. The complete finite list of $(q,b)$ is
+\[
+\begin{gathered}
+(5,2),(7,3),(11,4),(13,5),(17,6),(19,7),(23,8),\\
+(29,9),(31,10),(37,11),(41,12),(43,13),(47,14).
+\end{gathered}
+\]
+The logarithm bounds are elementary: $e^{7/10}>\sum_{j=0}^4(7/10)^j/j!=482921/240000>2$ and $e^4>\sum_{j=0}^8 4^j/j!=16831/315>53$. An open interval of length $w$ contains at most $\lceil w\rceil$ integers; scaling by two gives the odd count.
+\end{proof}
+\begin{corollary}[2048-bit area certificate]\label{cor:2048area}
+At $n=2048$, $|\widetilde q-q|<355$. The open interval contains at most 710 integers and 355 odd integers. Error $|z-\mu|\le2^{-1024}$ in the normalized area is sufficient.
+\end{corollary}
+\begin{proof}
+For $q<53$, the error is below $2$. For $53\le q<2^{20}$, it is below $(4/7)\log q<(80/7)\log2<8$. Otherwise $q<2^{1024}$ and the decreasing function $\log x/x$ gives
+\[
+|\widetilde q-q|<\frac{\log q}{2-3\log q/q},\qquad
+3\log q/q\le60\log2/2^{20}<42/2^{20}.
+\]
+The series $\log2=2\sum_{k\ge0}3^{-(2k+1)}/(2k+1)$ has first two terms $56/81$ and remaining sum strictly below $1/540$. Hence
+\[
+|\widetilde q-q|<\frac{1024(1123/1620)}{2-42/2^{20}}
+=\frac{150726508544}{424664775}<355.
+\]
+The open-interval counts follow. Finally $N<2^{2048}$ implies $2^{-1024}<1/\sqrt N$, so $|Nz-E|\le N2^{-1024}<\sqrt N$.
+\end{proof}
+In general, $2^{-\lceil n/2\rceil}$ normalized error suffices. These are certified accuracy budgets, not optimality claims or evaluation algorithms. If $0<\alpha\le1$ and $|M-E|\le\alpha\sqrt N$,~\eqref{eq:areaerror} gives error below $\alpha r_n$, or below $355\alpha$ at 2048 bits. For $\alpha=0$, exact algebra gives $\widetilde q=q$; an empty open interval is not used.
+
+With $M=a/d$ of $B$ bits, the ceiling and rational center use $O(n+B)$-bit operands. A constant number of schoolbook multiplications and divisions costs $O((n+B)^2)$. After clipping to the physical range, $O(n)$ candidate checks on $O(n)$-bit integers cost $O(n^3)$; sequential working space is $O(n+B)$. Thus
+\[
+\boxed{T_{\rm total}(N)\le T_M(N)+O((n+B(N))^2+n^3),\quad
+S_{\rm post}=O(n+B).}
+\]
+The cost $T_M$ of producing and certifying the selected estimate remains unresolved. Candidate counts are not operation counts or measured runtimes.
+\newpage
+\section{The rational perimeter and exact endpoints}
+Let $c_N=\lceil\sqrt N\rceil$, and normalize the half-perimeter of the rectangle with sides $b,2c_Nh$:
+\begin{equation}\label{eq:perimeter}
+R=h+\delta,\qquad \delta=\frac b{2c_N}.
+\end{equation}
+\begin{theorem}[Sharp elementary excess]\label{thm:excess}
+For every promised input, $0<\delta\le1/6$. Equality occurs at $N=35$ and $N=77$.
+\end{theorem}
+\begin{proof}
+For $q=3$, $b=1$ and $c_N\ge4$, so $\delta\le1/8$. For a larger prime $q=6k-1$, the odd-prime candidates are $3$ and at most $2k-1$ integers coprime to $6$, giving $b\le2k$. Thus $3b\le q+1\le c_N$. For $q=6k+1$, the corresponding count gives $b\le2k+1$. Since $q+2>3$ is divisible by $3$, the larger prime satisfies $p\ge q+4$. Hence
+\[
+pq\ge q(q+4)>(q+1)^2,\qquad c_N\ge q+2\ge3b.
+\]
+Thus $b/(2c_N)\le1/6$. At $35$, $(b,c_N)=(2,6)$; at $77$, $(b,c_N)=(3,9)$. Positivity follows from $b\ge1$. The lower endpoint is not attained, but approaches zero along $q=3$ and unbounded prime $p$.
+\end{proof}
+Because $p$ is odd, $h\equiv N-2\pmod4$. Let $r\in\{0,1,2,3\}$ be this residue and $\Llat=r+4\mathbb Z$. Nearest-lattice rounding with the smaller point chosen on a tie is
+\begin{equation}\label{eq:decode}
+D_N(x)=r+4\left\lceil\frac{x-r-2}{4}\right\rceil,
+\qquad D_N(x)=h\ \Longleftrightarrow\ -2<x-h\le2.
+\end{equation}
+\begin{theorem}[Closed rational error budget]\label{thm:rounding}
+If $|\widehat R-R|\le23/12$, then $h=D_N(\widehat R-1/12)$.
+\end{theorem}
+\begin{proof}
+Write $e=\widehat R-R$. The excess bound gives
+$-2<e+\delta-1/12\le2$, exactly the interval in~\eqref{eq:decode}.
+\end{proof}
+\fig{perimeter_lattice}{The height lies on a spacing-four lattice. Centering the excess by $1/12$ permits the closed rational error allowance $23/12$. The permitted upper endpoint rounds to the smaller height; the lower endpoint is excluded.}
+\subsection{Scope of sharpness}
+At $N=77$, $h=55$, $R=331/6$, and the maximum allowed estimate gives $\widehat R-1/12=57=h+2$, a permitted tie. A small positive increase makes this rule return $59$, whose implied value $(77-59)/2=9$ is not a divisor. Thus $23/12$ is sharp for this centered rule. Wider errors can permit several lattice candidates.
+\newpage
+\section{Equivalence, wider errors, and complete costs}
+\begin{theorem}[Integer output protocol]\label{thm:integer}
+If an integer $m$ satisfies $|m-R|\le2$, the nearest point of $\Llat$ to $m-1/2$ is uniquely $h$.
+\end{theorem}
+\begin{proof}
+Since $0<\delta<1$, the integer $m-h$ lies in $(-2,3)$ and hence in $\{-1,0,1,2\}$. Subtracting $1/2$ puts each possibility strictly within distance $2$ of $h$. There is no tie. The integer-output promise is essential; arbitrary rational estimates with error $2$ need not obey this conclusion.
+\end{proof}
+\begin{theorem}[Wider-error interval]\label{thm:wide}
+For a known rational $\varepsilon\ge0$, if $|\widehat R-R|\le\varepsilon$, then
+\[
+h\in\mathcal H=[\widehat R-\varepsilon-1/6,\widehat R+\varepsilon)\cap\Llat,
+\quad
+|\mathcal H|\le K:=\left\lceil\frac\varepsilon2+\frac1{24}\right\rceil.
+\]
+\end{theorem}
+\begin{proof}
+The estimate promise and $0<\delta\le1/6$ give the two endpoints, including the strict upper one. The half-open interval has length $2\varepsilon+1/6$. A half-open interval of length $\ell$ contains at most $\lceil\ell/4\rceil$ points of a spacing-four lattice.
+\end{proof}
+At $\varepsilon=23/12$, $K=1$; at $\varepsilon=2$, $K=2$. Intersecting with $0<h<N$ keeps candidate arithmetic at $O(n)$ bits. Under the semiprime promise, the corresponding value $a=(N-h)/2$ with $\sqrt N<a<N$ and $a\mid N$ is the unique larger factor. This is conditional verification of supplied measurement information.
+
+For a $B$-bit rational estimate, Theorem~\ref{thm:rounding} uses a constant number of integer operations on $O(n+B)$-bit operands. Schoolbook arithmetic gives
+\[
+T_{\rm decode}=O((n+B)^2),\qquad S_{\rm decode}=O(n+B).
+\]
+For Theorem~\ref{thm:wide}, let $L$ be the total encoding length of $N,\widehat R,\varepsilon$. Exact endpoints followed by sequential candidate checks give
+\[
+T_{\rm decode}=O(L^2+Kn^2),\qquad S_{\rm decode}=O(L+n).
+\]
+A polynomially bounded error permits polynomially many candidates. It does not bound the cost of producing the estimate.
+\begin{theorem}[Uniform approximation equivalence]\label{thm:equivalence}
+On distinct odd semiprimes, these tasks reduce to one another with polynomial bit-cost overhead: return the ordered factors; return a rational $\widehat R$ within $23/12$ of $R$ with combined numerator--denominator encoding at most $4n+16$ bits; return an integer $m$ within $2$ of $R$.
+\end{theorem}
+\begin{proof}
+Theorems~\ref{thm:rounding} and~\ref{thm:integer} give the height; $p=(N-h)/2$ and $q=N/p$ give the factors with $O(n^2)$ overhead. Conversely, supplied factors give $h=N-2p$, and returning $h$ satisfies both approximation promises because $|h-R|\le1/6$. This return has $O(n)$ bits and does not compute $\pi(q)$, $b$, or $c_N$.
+\end{proof}
+The forward guarantees hold for every estimate meeting the protocol. The bound $4n+16$ fixes a convenient linear encoding convention, not an optimum; the integer output $h$ satisfies it. If an evaluator takes time $T_R(n)$ and returns the stated encoding, the complete conditional bound is
+\begin{equation}\label{eq:totalperimeter}
+\boxed{T_{\rm factor}(n)\le T_R(n)+O(n^2).}
+\end{equation}
+The wider-error version is $T_{R,\varepsilon}(n)+O(L(n)^2+K(n)n^2)$. No new bound on either evaluator is established. These are reductions between search tasks, not an evaluator construction or a general lower bound.
+\newpage
+\section{Uniform complexity and the NFS comparison}
+For fixed $0<\alpha<1$ and $c>0$, define
+\[
+L_N[\alpha,c]=\exp\!\bigl((c+o(1))(\ln N)^\alpha(\ln\ln N)^{1-\alpha}\bigr).
+\]
+The original general number field sieve analysis\cite{gnfs} gives the heuristic benchmark
+\[
+c_G=(64/9)^{1/3}\approx1.923,\qquad T_{\rm GNFS}=L_N[1/3,c_G].
+\]
+Coppersmith's many-polynomial modification\cite{coppersmith} gives the smaller heuristic constant
+\[
+c_M=\left(\frac{92+26\sqrt{13}}{27}\right)^{1/3}\approx1.901883.
+\]
+Both analyses explicitly rely on heuristic assumptions. The standard $1.923$ constant is not the unique best theoretical NFS constant; neither expression is a proved lower bound on factoring.
+\subsection{Translate the input variable correctly}
+Since $\ln N=n\ln2+O(1)$,
+\begin{align*}
+L_N[1/3,c]
+&=\exp\!\bigl((c+o(1))(n\ln2)^{1/3}[\ln(n\ln2)]^{2/3}\bigr)\\
+&=\exp\!\bigl((c(\ln2)^{1/3}+o(1))n^{1/3}(\ln n)^{2/3}\bigr).
+\end{align*}
+For every fixed $k>0$,
+\[
+\frac{k\ln n}{(n\ln2)^{1/3}[\ln(n\ln2)]^{2/3}}\longrightarrow0.
+\]
+Therefore $n^k=o(L_N[1/3,c])$ for every fixed $c>0$. A proved uniform polynomial-time evaluator, at the certified accuracy and polynomial output size, would compose with our decoders to give a polynomial-time method on the promised family. Its bound would grow more slowly than these heuristic NFS models. The evaluator premise remains unproved; the implication is the result established here.
+
+Conversely, the comparison scale $N^\eta$ for fixed $\eta>0$ is exponential in $n$ and eventually exceeds $L_N[1/3,c]$. A small fixed exponent of $N$ is not itself an asymptotic improvement. A loose upper bound alone also does not determine an algorithm's actual growth.
+\subsection{Preprocessing and current comparisons}
+The November 2026 working paper \emph{Fan Factories}\cite{fan} reports, under its NFS heuristics and RAM model, a preprocessing budget $L_N[1/3,c_G]$ followed by per-input cost $L_N[1/3,1.7929]$ at that budget choice. It distinguishes leading asymptotic estimates from runtime predictions. This limited recent check illustrates resource-sensitive comparison; it is not an exhaustive survey or a finite 2048-bit speed claim.
+
+A complete comparison retains construction, setup, online work, verification, and space:
+\[
+T_{\rm first}=T_{\rm build}+T_{\rm setup}+T_{\rm online}+T_{\rm verify}.
+\]
+An amortized term $T_{\rm build}/K$ is appropriate only if the same construction genuinely supports $K$ inputs. Index size and peak memory remain separate resources. Prime-rank queries, selected-curve construction, precision, and implicit-equation evaluation belong in the cost when a proposed evaluator uses them.
+\subsection{A finite size is not an asymptotic theorem}
+Exactly 2048-bit inputs form a finite set. An unrestricted hardwired table could hide huge construction and storage behind a constant online lookup. A meaningful asymptotic claim needs one uniform algorithm for varying $n$. A practical 2048-bit comparison additionally needs finite constants, resource use, and comparable measurements; an asymptotic bound alone does not locate a crossover point.
+\newpage
+\section{Two-prime 2048-bit scope and evidence}
+FIPS 186-5 specifies two RSA prime factors with equal bit length, each half the modulus length\cite[\S5.1, App.~A.1.1]{fips}. Thus its two-prime 2048-bit class has 1024-bit prime factors. Every theorem proved here for distinct odd semiprimes applies to that subclass, subject to its measurement and representation promises. Restricting the quantified domain creates no new information or running-time bound.
+
+The qualification ``two-prime'' matters: PKCS~\#1 also permits moduli with more than two distinct odd prime factors\cite[\S\S3--3.1]{rfc}. The promise $N=pq$ does not automatically include that broader class. FIPS also cautions that conformance does not itself ensure the security of a particular implementation or overall system\cite{fips}.
+\begin{corollary}[A size-specific perimeter certificate]\label{cor:balanced}
+If additionally $q\ge2^{1023}$, then $0<R-h<1/1024$. Any rational estimate with
+\[
+|\widehat R-R|\le4095/2048
+\]
+recovers $h$ by nearest-lattice rounding of $\widehat R-1/2048$, with no tie.
+\end{corollary}
+\begin{proof}
+Rosser--Schoenfeld\cite[Cor.~1, (3.6)]{rs} give $\pi(x)<1.25506x/\log x$ for $x>1$. Since $c_N>q$ and $b<\pi(q)$,
+\[
+0<\delta<\frac{0.62753}{\log q}
+\le\frac{0.62753}{1023\log2}<\frac1{1024}.
+\]
+For the last inequality, $\log2>2/3$ gives $1023\log2>682$, and the exact comparison is $62753\cdot1024=64259072<68200000$. One proof of $\log2>2/3$ differentiates $\log x-2(x-1)/(x+1)$: its derivative is $(x-1)^2/[x(x+1)^2]>0$ for $x>1$. The centered intrinsic error is therefore strictly between $-1/2048$ and $1/2048$. Adding the stated estimate error leaves total distance strictly below $2$.
+\end{proof}
+This is a convenient dyadic sufficient budget, not a sharp size-restricted optimum. It does not provide the perimeter evaluator.
+\subsection{What is established at 2048 bits?}
+\begin{center}\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}p{.46\linewidth}X@{}}\toprule
+Statement & Status\\\midrule
+Algebra applies to the stated two-prime class & Yes, with the same input promises.\\
+Certified area information gives at most 710 integer candidates, 355 odd & Conditional theorem; no evaluation time is supplied.\\
+Certified perimeter information gives the height or a short lattice interval & Conditional theorem with explicit endpoints.\\
+Fast evaluation from $N$ alone & Unresolved.\\
+An unknown-factor 2048-bit run or security break & Not established.\\
+An unconditional improvement over NFS & Not established.\\\bottomrule
+\end{tabularx}
+\end{center}
+\subsection{Proof, checking, and publication are separate}
+The displayed arguments prove the general claims subject to their stated external prime-count bounds. The \href{verify_certified.py}{fixed verifier} uses 276 supplied distinct odd-prime pairs through 97, with largest product 8633. It checks exact endpoints, enclosure, and counts without searching candidate intervals. The \href{verification.md}{verification record} and \href{verification.json}{exact report} distinguish these finite controls from the proofs. Supplied-factor examples do not measure recovery from unknown factors. No new proof-assistant formalization or large-key timing is claimed. Publication makes the argument reviewable; it does not turn a conditional theorem into an evaluator or confer peer-review validation.
+\newpage
+\section{Paths forward and primary sources}
+The strongest completed statements here are certified recovery theorems. The area result doubles the prior absolute tolerance to $\sqrt N$, improves the general open-interval count, and gives tighter finite radii. The perimeter result fixes the exact excess maximum, representation protocol, endpoint convention, and bit-cost accounting. The equivalence theorem identifies the computational obligation precisely.
+
+A complete improvement theorem needs a uniform evaluator of a selected measurement from $N$, a proved error certificate for every promised input, ordinary output size, and a bound on all construction, arithmetic, precision, and space costs. A randomized evaluator must additionally state its success probability and whether its bound is worst-case, expected, or high-probability. The complete expression must then be compared in the same model with the named benchmark.
+
+These are specific proof obligations. None of the present identities proves that an evaluator is impossible, and none supplies it. Conditional applicability to two-prime 2048-bit moduli is established; a fast 2048-bit factorization method and a strict NFS improvement remain unproved.
+\subsection{Reproducibility and prior work}
+The \href{area_audit.md}{area audit}, \href{reduction_audit.md}{perimeter audit}, and \href{gnfs_audit.md}{complexity audit} contain extended proofs and scope. The \href{README.md}{research notes}, \href{verification.md}{verification record}, and \href{source.zip}{source archive} document the release. The \href{verify_certified.py}{fixed verifier} checks supplied fixtures. The figures illustrate supplied mathematical data; their construction is not a measurement evaluator. This paper follows the preceding six-page companion\cite{forward}; earlier publications are not revised by this manuscript.
+
+\begingroup\small
+\begin{thebibliography}{7}\setlength{\itemsep}{5pt}\setlength{\parskip}{0pt}
+\bibitem{forward} Dom the Developer. \emph{Sharper Measurements and the Selection Test}. Selecting the Sawtooth, December 7, 2026. \href{../forward/paper.pdf}{Previous companion}. The earlier selected-area tolerance is $\sqrt N/2$.
+\bibitem{rs} J. B. Rosser and L. Schoenfeld. \emph{Approximate formulas for some functions of prime numbers}. Illinois J. Math. \textbf{6}(1), 64--94 (1962). \href{https://doi.org/10.1215/ijm/1255631807}{DOI: 10.1215/ijm/1255631807}. Corollary~1, (3.5)--(3.6), supplies the stated explicit prime-count bounds.
+\bibitem{gnfs} J. P. Buhler, H. W. Lenstra Jr., and C. Pomerance. \emph{Factoring integers with the number field sieve}. In \emph{The Development of the Number Field Sieve}, Lecture Notes in Mathematics 1554, 50--94 (1993). \href{https://link.springer.com/chapter/10.1007/BFb0091539}{DOI: 10.1007/BFb0091539}. The analysis explicitly uses heuristic assumptions.
+\bibitem{coppersmith} D. Coppersmith. \emph{Modifications to the Number Field Sieve}. J. Cryptology \textbf{6}(3), 169--180 (1993). \href{https://link.springer.com/article/10.1007/BF00198464}{DOI: 10.1007/BF00198464}. See the introduction for heuristic status and p.~177 for the optimized many-polynomial constant.
+\bibitem{fan} K. (Dj) Dvijotham et al. \emph{Fan Factories: Multiple Number Fields in Factorization Factories and Batch NFS}. Google DeepMind working paper, November 5, 2026. \href{https://storage.googleapis.com/deepmind-media/papers/Fan_Factories_Multiple_Number_Fields_in_Factorization_Factories_and_Batch_NFS.pdf}{Primary paper}, pp.~1--3. The quoted comparison retains its preprocessing budget and model qualifications.
+\bibitem{fips} National Institute of Standards and Technology. \emph{Digital Signature Standard (DSS)}. FIPS PUB 186-5, February 3, 2023. \href{https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf}{Official standard}. \S5.1 and Appendix~A.1.1 give the two-prime modulus conditions; introductory qualifications discuss implementation and system security.
+\bibitem{rfc} K. Moriarty, B. Kaliski, J. Jonsson, and A. Rusch. \emph{PKCS \#1: RSA Cryptography Specifications Version 2.2}. RFC~8017, November 2016. \href{https://www.rfc-editor.org/rfc/rfc8017.html}{Official RFC}, \S\S3--3.1. The specification also permits multiprime RSA.
+\end{thebibliography}\endgroup
+\end{document}
