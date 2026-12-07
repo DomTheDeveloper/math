@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selecting the Sawtooth: Block Products and the Fourth-Root Bound</title>
+  <meta name="author" content="Dom the Developer">
+  <meta name="description" content="A proof-focused companion connecting sawtooth selection to classical fourth-root block products, interval refinements, and their precise limits.">
+  <link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/papers/hilo-block-products/">
+  <style>
+    :root{color-scheme:light;--ink:#202c3b;--muted:#526273;--blue:#205b91;--green:#137c68;--rule:#d9e1e9}
+    *{box-sizing:border-box}body{max-width:1100px;margin:auto;padding:2rem clamp(1rem,4vw,3rem) 3rem;color:var(--ink);background:#fff;font:1.12rem/1.65 Georgia,"Times New Roman",serif}a{color:var(--blue);text-underline-offset:.18em}a:hover{color:var(--green)}a:focus-visible{outline:3px solid var(--green);outline-offset:4px}h1,h2,h3{line-height:1.18;text-wrap:balance}h1{font-size:clamp(2.2rem,5.6vw,3.7rem);letter-spacing:-.035em;margin:.6rem 0 1rem}h2{font-size:1.8rem;margin:2.4rem 0 .8rem}h3{font-size:1.25rem}p{margin:.7rem 0 1rem}.meta,nav,.files,figcaption,footer,th{font-family:system-ui,sans-serif}.meta,nav,figcaption,footer{font-size:.9rem;color:var(--muted)}nav,.files{display:flex;flex-wrap:wrap;gap:.6rem 1.15rem}.meta{margin-top:1.1rem}.deck{font-size:1.3rem;max-width:53rem}.files{padding:1rem 0 1.2rem;border-bottom:1px solid var(--rule);font-size:1rem}.result{border-left:4px solid var(--green);padding:.5rem 1.4rem;margin:1.8rem 0;background:#f4f9f7}.result p{margin:.55rem 0}figure{margin:1.7rem 0}img{display:block;width:100%;height:auto}figcaption{margin-top:.6rem;line-height:1.5}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:1rem}th,td{text-align:left;vertical-align:top;padding:.8rem .6rem;border-bottom:1px solid var(--rule)}th{font-size:.9rem}ul{padding-left:1.4rem}li{margin:.5rem 0}math{font-size:1.35rem;overflow-x:auto;padding:1rem 0}footer{border-top:1px solid var(--rule);margin-top:3rem;padding-top:1.2rem}code{font-size:.9em}.skip{position:absolute;left:-10000px}.skip:focus{left:1rem;top:.5rem;background:#fff;padding:.5rem}@media(max-width:600px){body{font-size:1.05rem}.result{padding:.4rem .9rem}th,td{padding:.6rem .4rem}math{font-size:1.1rem}}
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to article</a>
+<nav aria-label="Breadcrumb"><a href="../../">RSA and factorization</a><a href="https://domthedeveloper.com/">Dom the Developer</a></nav>
+<main id="main">
+<header>
+  <p class="meta">RESEARCH NOTE · DECEMBER 6, 2026</p>
+  <h1>Selecting the Sawtooth:<br>Block Products and the Fourth-Root Bound</h1>
+  <p><strong>Dom the Developer</strong></p>
+  <p class="deck">An exact high/low question connects prime-product geometry to classical polynomial block evaluation. Shorter products improve the constants; their limits can also be proved.</p>
+  <div class="files"><a href="paper.pdf">Read the paper · PDF</a><a href="paper.tex">LaTeX source</a><a href="README.md">Reproduction guide</a><a href="experiment/README.md">Experiments</a><a href="lean/README.md">Lean proofs</a><a href="REFERENCES.md">References</a></div>
+</header>
+
+<section aria-labelledby="result-heading">
+  <h2 id="result-heading">The fourth-root result</h2>
+  <p>Let <var>N</var> = <var>pq</var> for distinct primes <var>p</var> &gt; <var>q</var>, and let <var>S</var> = ⌊√<var>N</var>⌋. The only nontrivial divisor at most <var>S</var> is <var>q</var>. Computing a factorial modulo <var>N</var>, followed by a gcd, therefore recovers that factor.</p>
+  <div class="result">
+    <math display="block" aria-label="The greatest common divisor of N and S factorial is q"><mrow><mi mathvariant="normal">gcd</mi><mo>(</mo><mi>N</mi><mo>,</mo><mi>S</mi><mo>!</mo><mo>)</mo><mo>=</mo><mi>q</mi></mrow></math>
+    <p>With fast polynomial multiplication, product trees and monic remainder trees give total cost <strong><var>N</var><sup>1/4</sup> times a polynomial in log <var>N</var></strong>. Construction, evaluation, the exact tail, and gcd work are included.</p>
+  </div>
+  <p>This is the established Pollard–Strassen method, described by <a href="https://arxiv.org/abs/1201.2116">Costa and Harvey</a> and in the earlier <a href="../batched-evaluation/">Batched Public Evaluation</a> paper. This companion supplies the explicit HILO connection and interval arguments. It establishes no new factoring exponent.</p>
+  <figure><img src="figures/block-products.svg" width="1284" height="620" alt="For N equals 91, three polynomial evaluations give factorial residue 63, whose gcd with 91 is 7."><figcaption>The gcd value contains the factor. A Boolean answer that a factor exists below √<var>N</var> is already known on this promise.</figcaption></figure>
+</section>
+
+<section aria-labelledby="improvements-heading">
+  <h2 id="improvements-heading">Can we improve it?</h2>
+  <p>We can reduce the number of factors in the product. Each retained set below contains a multiple of the smaller prime and excludes every multiple of the larger prime.</p>
+  <div class="table-wrap"><table><caption>Constant refinements within the classical block method</caption><thead><tr><th scope="col">Retained product</th><th scope="col">Number of factors</th><th scope="col">Principal block parameter</th></tr></thead><tbody>
+  <tr><td>All integers through <var>S</var></td><td><var>S</var></td><td><var>N</var><sup>1/4</sup></td></tr>
+  <tr><td>Integers above ⌊<var>S</var>/2⌋ through <var>S</var></td><td>⌈<var>S</var>/2⌉</td><td><var>N</var><sup>1/4</sup>/√2 asymptotically</td></tr>
+  <tr><td>Odd integers above ⌊<var>S</var>/3⌋ through <var>S</var>, for odd <var>N</var></td><td><var>S</var>/3 + O(1)</td><td><var>N</var><sup>1/4</sup>/√3 asymptotically</td></tr>
+  </tbody></table></div>
+  <p>For even semiprimes, gcd(<var>N</var>, 2) immediately gives the smaller prime. Odd-term filtering is itself classical. These comparisons concern block parameters, not measured elapsed-time improvements or a novelty claim.</p>
+  <p><strong>The cutoff constants are sharp in these two families.</strong> Increasing either fixed fractional cutoff leaves infinitely many semiprimes whose product gcd is 1. The proof uses an unconditional prime-interval result of <a href="https://arxiv.org/abs/1002.0442">Dusart</a>. It limits those suffix families, without asserting a lower bound on general factoring.</p>
+  <p>For an intermediate threshold <var>B</var>, using the shorter prefix or suffix further reduces the product length to min(<var>B</var> − 1, <var>S</var> − <var>B</var>). The suffix branch must retain the gcd value: its answer is <var>g</var> ≤ <var>B</var>. The paper proves this rule and gives a counterexample to simply negating a nontrivial-gcd test.</p>
+</section>
+
+<section aria-labelledby="geometry-heading">
+  <h2 id="geometry-heading">What the pattern tells us</h2>
+  <figure><img src="figures/sawtooth-maps.png" loading="lazy" alt="The forward prime-product sawtooth and its inverse drawing, with one exact integer vertex for N equals 91 and additional fractional crossings."><figcaption>The discrete prime-pair map has a unique inverse. Connecting adjacent samples adds fractional crossings to the drawing.</figcaption></figure>
+  <p>A full binary-search word on a power-of-two row interval is exactly the target row offset in binary. The midpoint jumps have known magnitudes; the signs are the unknown decisions. Encoding those decisions does not supply a fast way to evaluate them from <var>N</var>.</p>
+  <figure><img src="figures/binary-paths.png" loading="lazy" alt="Known small target rows produce binary words equal to their offsets, with midpoint jumps following signed powers of two."><figcaption>These are known-row reference examples. The paper states the exact decision-to-search equivalence for numeric HILO thresholds.</figcaption></figure>
+</section>
+
+<section aria-labelledby="verification-heading">
+  <h2 id="verification-heading">Proof and verification</h2>
+  <ul>
+    <li><strong>Written proofs:</strong> discrete inversion, transcript encoding, divisor thresholds, factorial gcd, exact block tails, composite-ring evaluation, interval refinements, restricted sharpness, and full costs.</li>
+    <li><strong>Fixed experiments:</strong> 136 small semiprimes, maximum <var>N</var> = 3127; 3,045 thresholds, 6,090 interval checks, and 16,728 individually checked block values. A separate script checks the odd-suffix refinement.</li>
+    <li><strong>Lean 4.35.0:</strong> 16 elementary and conditional component theorems, checked without admitted proofs or nonstandard axioms. The formal companion does not certify the full primality-to-gcd argument, evaluator, or complexity bounds.</li>
+  </ul>
+  <p>The word-size FLINT harness tests actual product and monic remainder trees, including repeated points and noninvertible differences. Its timings describe bounded correctness checks; they do not establish scaling. The <a href="experiment/results.json">recorded experiment</a>, <a href="experiment/refinement_results.json">interval supplement</a>, and <a href="lean/verification.json">Lean receipt</a> state their exact scope.</p>
+</section>
+
+<section aria-labelledby="comparison-heading">
+  <h2 id="comparison-heading">The comparison that matters</h2>
+  <p><a href="https://arxiv.org/abs/2105.11105">Harvey and Hittmeir already prove a deterministic one-fifth exponent</a>, with logarithmic factors. The fourth-root exposition and its constant refinements do not surpass that result.</p>
+  <figure><img src="figures/complexity.svg" loading="lazy" alt="Principal logarithmic work scales for square-root, fourth-root, and known one-fifth bounds as input bit length increases."><figcaption>At 2048 input bits, the principal fourth-root parameter is about 2<sup>512</sup>. This is a symbolic scale comparison, with logarithmic factors and constants omitted; no cryptographic-size run is reported.</figcaption></figure>
+</section>
+
+<section aria-labelledby="forward-heading">
+  <h2 id="forward-heading">Paths forward</h2>
+  <p>A smaller exponent requires a different evaluation or search argument with its complete cost proved. A compressed product must expose its gcd or threshold without expansion; a transcript predictor must be exact. The next useful result must remove a counted expense and compare against the appropriate published bound.</p>
+</section>
+</main>
+<footer>By Dom the Developer. <a href="../../">RSA collection</a> · <a href="../batched-evaluation/">Earlier block-product paper</a> · <a href="../factorial-audit/">Related complexity audit</a> · <a href="REFERENCES.md">Sources and attribution</a></footer>
+</body>
+</html>

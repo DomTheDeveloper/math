@@ -58,6 +58,12 @@ The visual companion retains the four original geometric plots and adds six pane
 
 The final supported general evaluation bound is soft-O(N^(1/4)), with leading growth 2^(b/4). The companion audit distinguishes that bound from one-call symbolic selectors and polynomial-time routines with restricted success. It compares established deterministic one-fifth methods and heuristic GNFS, with 157,411 fresh bounded checks and no new general factoring-speedup claim.
 
+## Selecting the Sawtooth: block products and the fourth-root bound
+
+[Reading page](papers/hilo-block-products/) · [PDF](papers/hilo-block-products/paper.pdf) · [LaTeX](papers/hilo-block-products/paper.tex) · [Fixed experiments](papers/hilo-block-products/experiment/) · [Lean companion](papers/hilo-block-products/lean/) · [Attribution](papers/hilo-block-products/REFERENCES.md)
+
+The exact HILO threshold connects sawtooth selection to the classical Pollard–Strassen block-product method, with construction, evaluation, tail, gcd, and verification costs included. Upper-half and odd-suffix products improve the leading block parameter by constant factors; a separate proof establishes sharp cutoff fractions within those two fixed suffix families. The primary harness verifies 3,045 thresholds across 136 small semiprimes, and Lean checks 16 elementary or conditional component theorems. The known deterministic one-fifth exponent already improves on the fourth-root bound. No new factoring exponent or cryptographic-scale recovery is claimed.
+
 ## Locating the Sawtooth: universal selectors from N
 
 [Reading page](papers/universal-selectors/) · [IEEE PDF](papers/universal-selectors/paper.pdf) · [LaTeX](papers/universal-selectors/paper.tex) · [Complete report](papers/universal-selectors/REPORT.md) · [Research archive](papers/universal-selectors/research.zip) · [Code](code/universal-selectors/) · [Proof and computation records](artifacts/universal-selectors/)
