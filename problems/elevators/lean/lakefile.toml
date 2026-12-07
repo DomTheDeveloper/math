@@ -1,0 +1,6 @@
+name = "elevator_waiting"
+version = "0.1.0"
+defaultTargets = ["Elevator"]
+
+[[lean_lib]]
+name = "Elevator"

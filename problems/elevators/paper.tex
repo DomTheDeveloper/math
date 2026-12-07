@@ -1,0 +1,731 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.78in,headheight=15pt,headsep=16pt,footskip=24pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{microtype,xcolor,graphicx,tikz,fancyhdr,titlesec,enumitem,tcolorbox,hyperref}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\definecolor{ink}{HTML}{203247}
+\definecolor{blue}{HTML}{285D87}
+\definecolor{teal}{HTML}{16756E}
+\definecolor{wine}{HTML}{793D51}
+\definecolor{pale}{HTML}{EEF4F7}
+\definecolor{rulegray}{HTML}{CFD7DF}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=wine,
+ pdftitle={Time Series of Elevators: Waiting Bounds, Scheduling, and Time Dilation},
+ pdfauthor={Dom the Developer},
+ pdfsubject={A ten-page mathematical model with a checked discrete Lean core}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{Time Series of Elevators}}
+\fancyhead[R]{\small Dom the Developer}
+\fancyfoot[L]{\footnotesize December 6, 2026}
+\fancyfoot[R]{\footnotesize \thepage\ / 10}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=1.4em}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{0.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{9pt}
+\titleformat{\subsection}{\normalsize\bfseries\color{wine}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{9pt}{4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\captiontext}[1]{\par{\footnotesize\color{ink}#1}\par}
+\newtcolorbox{keybox}[1][]{colback=pale,colframe=blue,boxrule=0.5pt,
+ arc=1.5mm,left=9pt,right=9pt,top=7pt,bottom=7pt,#1}
+\begin{document}
+\thispagestyle{empty}
+{\color{wine}\small\bfseries MATHEMATICAL MODELS \quad / \quad ELEVATORS}\par
+\vspace{7pt}
+{\fontsize{27}{30}\selectfont\bfseries\color{ink}Time Series of Elevators}\par
+{\Large\color{ink}Waiting Bounds, Scheduling, and Time Dilation}\par
+\vspace{4pt}
+{\large Dom the Developer}\hfill December 6, 2026\par
+{\small\href{https://domthedeveloper.com/}{domthedeveloper.com}
+\quad$\cdot$\quad A model study with a checked discrete Lean core}\par
+\vspace{7pt}
+\textbf{Abstract.}
+How long can a person wait for an elevator when there are $N$ floors below
+and $M$ above? Floor counts alone impose no finite time bound. A specified
+up-and-down sweep produces two return gaps, which determine sharp worst-case
+waits, exact uniform-phase averages, and a sawtooth waiting-time series.
+We derive the effects of direction, open doors, finite queues, unequal stop
+costs, and multiple cars. We also distinguish operational time, relativistic
+clock time, and an illustrative perceived-time clock.
+The Lean companion checks a discrete mathematical core;
+continuous analysis and physics are presented as written derivations.
+
+\subsection*{The question at floor zero}
+Let $N,M$ be nonnegative integers. Number the floors $-N,-N+1,\ldots,0,\ldots,M$.
+Your floor is $0$: the building has $N+M+1$ floors, but only
+$L=N+M$ adjacent-floor intervals. Unless stated otherwise, $L\geq1$.
+The distinction prevents an extra-floor counting error.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.48cm,>=Latex,font=\small]
+ \fill[pale] (-1.5,-0.43) rectangle (1.45,0.43);
+ \foreach \y/\lab in {-2/{-N},-1/{-1},0/{0},1/{1},2/{\cdots},3/{M}} {
+  \draw[rulegray] (-1.2,\y)--(1.2,\y);
+  \node[left] at (-1.3,\y) {$\lab$};
+ }
+ \draw[blue,very thick,->] (-0.6,-1.8)--(-0.6,2.8);
+ \draw[teal,very thick,->] (0.6,2.8)--(0.6,-1.8);
+ \node[blue,above] at (-0.6,3.15) {up};
+ \node[teal,above] at (0.6,3.15) {down};
+ \node[right,wine,font=\small\bfseries] at (1.55,0) {you: floor $0$};
+ \draw[decorate,decoration={brace,amplitude=5pt},wine] (4.0,0.3)--(4.0,3);
+ \node[right,align=left] at (4.2,1.65) {$M$ floors\\above};
+ \draw[decorate,decoration={brace,amplitude=5pt},wine] (4.0,-2)--(4.0,-0.3);
+ \node[right,align=left] at (4.2,-1.15) {$N$ floors\\below};
+\end{tikzpicture}
+\captiontext{Figure 1. One shaft, two directions, and an observation floor.
+The arrows show the repeated sweep; the labels need not be to scale.}
+\end{center}
+
+\begin{keybox}
+\textbf{The practical answer under a uniform full sweep.}
+Let adjacent-floor travel take $\tau>0$ seconds and each open-door interval
+take $\delta\geq0$ seconds. With available space, immediate boarding while
+the doors are open, and $h=\tau+\delta$,
+\[
+ \boxed{\sup W_{\rm any}=2\max(N,M)h-\delta},\qquad
+ \boxed{\sup W_{\rm dir}=2(N+M)h-\delta}.
+\]
+The second formula concerns a feasible chosen direction. These are sharp
+bounds within this model, not guarantees for every dispatch policy.
+\end{keybox}
+\textbf{Scope.} Waiting ends at boarding availability, not at the passenger's
+destination. Either-direction boarding may initially take the passenger
+the wrong way. Queued passengers need an additional service guarantee.
+
+\newpage
+\section{A clocked sweep and its geometry}
+Assume one car repeatedly visits every floor, reverses only at $-N$ and $M$,
+and neither pauses outside the specified stops nor skips them. At an opening
+it remains available for $\delta$ seconds, then travels for $\tau$ seconds
+to the next floor. Successive openings at adjacent floors are separated by
+$h=\tau+\delta$. This full-sweep policy is related to the established
+SCAN scheduling idea \cite{coffman1982}; it does not describe every commercial
+elevator controller.
+
+\subsection*{A triangular position sequence}
+Start an opening at the bottom at time $0$. For $k=0,1,\ldots,2L$,
+the floor at the $k$th opening is
+\begin{equation}
+ x_k=-N+L-\lvert L-k\rvert,\qquad t_k=kh,\qquad C=2Lh.
+ \label{eq:triangle}
+\end{equation}
+After $2L$ slots the state repeats. Interior floors occur twice; endpoints
+occur once per cycle. The final bottom event begins the next cycle, so it
+is not counted twice.
+
+\begin{center}
+\begin{tikzpicture}[x=0.7cm,y=0.43cm,>=Latex,font=\small]
+ \draw[->] (0,-2.6)--(10.8,-2.6) node[right]{slot $k$};
+ \draw[->] (0,-2.6)--(0,3.8) node[above]{floor};
+ \draw[rulegray,dashed] (0,0)--(10.3,0);
+ \draw[blue,very thick,->] (0,-2)--(5,3);
+ \draw[teal,very thick,->] (5,3)--(10,-2);
+ \foreach \k/\y in {0/-2,1/-1,2/0,3/1,4/2,5/3,6/2,7/1,8/0,9/-1,10/-2}
+  \fill[ink] (\k,\y) circle (2pt);
+ \foreach \k in {0,2,5,8,10} \node[below] at (\k,-2.6){$\k$};
+ \node[left] at (0,-2){$-2$}; \node[left] at (0,0){$0$};
+ \node[left] at (0,3){$3$};
+ \node[wine,above left] at (2,0){up event};
+ \node[wine,above right] at (8,0){down event};
+ \node[blue,above] at (5,3.25){turn at the top};
+\end{tikzpicture}
+\captiontext{Figure 2. For $N=2$, $M=3$, opening-event positions form a
+triangle. Lines connect samples; with $\delta>0$, actual motion includes
+flat dwells and is not linear between these samples.}
+\end{center}
+
+At an interior observation floor the upward opening has phase $Nh$ and the
+downward opening has phase $(N+2M)h$. Their cyclic separations are
+\begin{equation}
+ U=2Mh,\qquad D=2Nh,\qquad U+D=C.
+ \label{eq:gaps}
+\end{equation}
+The upper excursion is $0\uparrow M\downarrow0$; the lower is
+$0\downarrow(-N)\uparrow0$. Each slot contributes one departure dwell and
+one travel interval. Lean classifies these opening phases in the triangular
+sequence and derives both time gaps.
+
+\begin{proposition}[Why floors alone cannot bound the wait]
+No finite bound depending only on $N,M$ holds over all dispatch policies and
+stop durations, even if every call is eventually served.
+\end{proposition}
+\begin{proof}
+For any proposed bound $B$, allow the car to remain at another floor for
+$B+1$ seconds before serving the call. The wait exceeds $B$ but is finite.
+This schedule is admissible without a bound on the hold.
+\end{proof}
+Eventual service is weaker than service within a uniform deadline.
+An unlimited queue is a second obstruction, even with fixed speed.
+When $N=M=0$, the moving sweep degenerates: service can be immediate if the
+stationary car is ready, but availability still requires an assumption.
+
+\newpage
+\section{The Return-Gap Principle}
+Consider distinct service events $s_1,\ldots,s_r$ in a period of length $C$.
+Their positive cyclic gaps are $g_1,\ldots,g_r$, with $\sum_i g_i=C$.
+In the instantaneous-service model, an arrival exactly at an event is served
+then; an arrival between events waits for the next event.
+
+\begin{theorem}[Return-Gap Principle]
+The supremal instantaneous-service wait equals the largest cyclic gap:
+\begin{equation}
+ \sup_t W_{\rm event}(t)=\max_i g_i.
+ \label{eq:return-gap}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Inside a gap of length $g_i$, an arrival $u$ seconds after the previous event
+waits $g_i-u$, where $0<u<g_i$. This never exceeds $\max_j g_j$.
+If $g_i$ is a largest gap, choosing $u$ arbitrarily close to zero
+makes the wait arbitrarily close to $g_i$.
+\end{proof}
+The word \emph{supremum} matters: a passenger arriving exactly at an event
+waits zero, so the limiting worst value need not be attained. A discrete
+just-missed-event convention can attain the same bound.
+
+\begin{corollary}[Uniform-sweep event bounds]
+For either direction, the two gaps in \eqref{eq:gaps} give
+\[
+ \sup W_{\rm event,any}=2\max(N,M)h.
+\]
+For a fixed feasible direction, there is one opportunity per cycle, giving
+\[
+ \sup W_{\rm event,dir}=C=2(N+M)h.
+\]
+\end{corollary}
+At an endpoint there is one distinct visit, one feasible departure direction,
+and one gap $C$. A second gap of zero is an algebraic convenience, not a
+second physical visit.
+
+\subsection*{Open doors: the passenger has not missed the whole stop}
+Suppose each event starts a boarding window $[s_i,s_i+\delta)$, and a passenger
+with available space boards immediately anywhere in that window.
+Because $\tau>0$, the sweep's windows do not overlap. The unavailable
+portion of gap $g_i$ has length $g_i-\delta$. Therefore
+\begin{equation}
+ \sup W_{\rm any}=2\max(N,M)(\tau+\delta)-\delta,\quad
+ \sup W_{\rm dir}=2L(\tau+\delta)-\delta.
+ \label{eq:windows}
+\end{equation}
+For $\delta>0$, arrival exactly at closure attains the bound under this
+half-open-window convention; arrival just after closure approaches it.
+When $\delta=0$, retain instantaneous service at each event.
+For an excursion extending $d$ floors away, the same expression is
+\begin{equation}
+ B(d)=2d\tau+(2d-1)\delta,\qquad d\geq1.
+ \label{eq:closed}
+\end{equation}
+There are $2d$ journeys and only $2d-1$ intervening dwells after those doors
+close. This explains the subtracted dwell by direct counting.
+
+\begin{keybox}
+\textbf{What the bound counts.}
+The opening at your return ends the wait; its dwell is not added.
+An already-open, full car is not a boarding opportunity. Door obstruction,
+maintenance, priority interruptions, or unbounded stops require separate
+budgets. Queues require guaranteed available places.
+\end{keybox}
+
+\newpage
+\section{The waiting-time series and its distribution}
+Between service events, remaining wait decreases at one second per second.
+Immediately after an event it jumps to the next gap length. This produces
+a sawtooth time series, even though the event-position sequence is triangular.
+
+\begin{center}
+\begin{tikzpicture}[x=0.093cm,y=0.047cm,>=Latex,font=\small]
+ \draw[->] (0,-3)--(86,-3) node[right]{$t$ (s)};
+ \draw[->] (0,-3)--(0,57) node[above]{$W$ (s)};
+ \draw[rulegray,dashed] (0,48)--(48,48);
+ \draw[rulegray,dashed] (0,32)--(80,32);
+ \draw[blue,line width=1.5pt] (0,48)--(48,0);
+ \draw[teal,line width=1.5pt] (48,32)--(80,0);
+ \draw[wine,dashed,->] (48,1)--(48,30);
+ \foreach \x in {0,48,80} \fill[ink] (\x,0) circle (2pt);
+ \draw[blue,fill=white] (0,48) circle (2.3pt);
+ \draw[teal,fill=white] (48,32) circle (2.3pt);
+ \node[left] at (0,48){$48$};\node[left] at (0,32){$32$};
+ \node[below] at (0,-3){$0$};\node[below] at (48,-3){$48$};
+ \node[below] at (80,-3){$80$};
+ \node[blue,above] at (24,43){upper excursion};
+ \node[teal,above] at (66,36){lower excursion};
+\end{tikzpicture}
+\captiontext{Figure 3. Event wait for $N=2$, $M=3$, $h=8$ s, starting at
+an upward opening. Solid points mean zero wait at an event; hollow points
+indicate one-sided limits.}
+\end{center}
+
+\textbf{Sampling assumption.} Arrival time is uniform over a cycle and
+independent of its deterministic phase. This is a chosen probability model,
+not a claim about actual passengers.
+Write $x_+=\max(x,0)$. Within a gap $g$, the portion with wait greater than
+$w\geq0$ has length $(g-w)_+$. Consequently,
+\begin{equation}
+ \Prob(W_{\rm event,any}>w)=\frac{(U-w)_++(D-w)_+}{C}.
+ \label{eq:tail}
+\end{equation}
+Integrating the two triangular areas gives
+\begin{align}
+ \E W_{\rm event,any}
+ &=\frac{U^2+D^2}{2C}
+ =\frac{h(N^2+M^2)}{N+M}
+ =\frac C4+\frac{(U-D)^2}{4C}, \label{eq:mean}\\
+ \E[W_{\rm event,any}^{\,2}]&=\frac{U^3+D^3}{3C}.
+ \label{eq:second}
+\end{align}
+The second line is a second moment, not the square of the mean.
+A fixed direction has mean event wait $C/2$. At an endpoint the single gap
+also gives mean $C/2$; the zero-gap terms vanish in these formulas.
+
+\subsection*{Uneven gaps are expensive}
+For a periodic sequence, $\E W=\sum_i g_i^2/(2C)$ by the same area calculation.
+Long gaps are more likely to contain an arrival and more costly when they do.
+The renewal-process analogue is $\E[G^2]/(2\E[G])$ under IID positive gaps
+and finite first and second moments \cite{gallager2011}; no renewal assumption
+is needed for our deterministic periodic calculation.
+
+Open windows replace the areas by $(g_i-\delta)^2/2$, so
+\[
+ \E W_{\rm window}=\frac{\sum_i(g_i-\delta)^2}{2C},
+\]
+using only distinct positive gaps. There is positive probability of zero wait
+during open intervals.
+For an interior floor,
+$\Prob(\text{next event is up})=D/C=N/L$.
+With $N=9,M=1$, the next opening is upward $90\%$ of the time: the long
+lower excursion precedes it. Equal visit counts need not give equal
+probabilities when sampling time.
+
+\newpage
+\section{Basic examples: count the journey before the seconds}
+These examples use instantaneous events. Here $h$ is the complete
+dwell-plus-travel slot, and a worst value denotes a supremum.
+For a boarding window, subtract its width from the worst value.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrr rrrr@{}}
+\toprule
+$N$&$M$&$h$ (s)&Worst any&Worst direction&Mean any&Mean direction\\
+\midrule
+1&1&4&8&16&4&8\\
+2&3&8&48&80&20.8&40\\
+1&9&6&108&120&49.2&60\\
+5&5&6&60&120&30&60\\
+0&10&6&120&120&60&60\\
+\bottomrule
+\end{tabular}
+\captiontext{Table 1. All waiting times are seconds; means assume uniform
+phase. The endpoint in the last row has one feasible departure direction.}
+\end{center}
+
+\subsection*{Example 1: one floor below, one above}
+Let $\tau=4$ s and $\delta=0$. A car just leaving your floor can travel
+$0\uparrow1\downarrow0$ in $8$ s. If you missed an upward car and insist on
+going up, its next upward event follows
+$0\uparrow1\downarrow0\downarrow(-1)\uparrow0$, taking $16$ s.
+Direction doubles the bound without adding any floors.
+
+\subsection*{Example 2: two below, three above, with open doors}
+Let $\tau=3$ s and $\delta=5$ s, so $h=8$ s and $C=80$ s. Place an upward
+opening at floor zero at time $0$. Then
+\[
+\begin{array}{c|rrrrrrrrrrr}
+ t\text{ (s)}&0&8&16&24&32&40&48&56&64&72&80\\
+ \hline
+ \text{floor}&0&1&2&3&2&1&0&-1&-2&-1&0
+\end{array}
+\]
+The next downward opening is at $48$ s and the next upward opening at
+$80$ s. The initial doors close at $5$ s. An arrival at closure therefore
+waits $43$ s for either direction, or $75$ s for the next upward car.
+An arrival just after closure waits arbitrarily close to those values.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,x=0.09cm,y=1cm]
+ \draw[->] (0,0)--(85,0) node[right]{seconds};
+ \draw[teal,line width=5pt] (0,0)--(5,0);
+ \draw[teal,line width=5pt] (48,0)--(53,0);
+ \draw[teal,line width=5pt] (80,0)--(84,0);
+ \foreach \x/\lab in {0/0,5/5,48/48,80/80}
+  \node[below] at (\x,-0.09){$\lab$};
+ \draw[blue,->,thick] (5,0.5)--(48,0.5)
+  node[midway,above]{43 s: either direction};
+ \draw[wine,->,thick] (5,1.13)--(80,1.13)
+  node[midway,above]{75 s: upward only};
+ \node[teal,below] at (27,-0.6){thick segments: doors open at your floor};
+\end{tikzpicture}
+\captiontext{Figure 4. Starting at closure removes the initial five seconds
+from the event bound. The rightmost window continues beyond the drawing.}
+\end{center}
+
+The corresponding window means are
+\[
+ \E W_{\rm any}=\frac{43^2+27^2}{160}=16.1125\text{ s},\qquad
+ \E W_{\rm dir}=\frac{75^2}{160}=35.15625\text{ s}.
+\]
+
+\subsection*{Example 3: location matters in the same building}
+The $N=1,M=9$ and $N=M=5$ rows both have eleven floors and a $120$ s
+cycle. Moving the observer toward the middle changes the longest
+any-direction event wait from $108$ s to $60$ s.
+The directional bound remains $120$ s: one complete directional return
+is still needed.
+
+\newpage
+\section{Queues: when a return is not enough}
+An elevator can arrive on time and still leave someone waiting. To separate
+availability from geometry, let $A\ge0$ be the number of passengers ahead of a
+tagged passenger, and let $c\ge1$ be a \emph{guaranteed service quota for this
+floor's queue} at each eligible visit. Assume first-in, first-out (FIFO)
+boarding, no overtaking, and at most $C_{\max}$ seconds until the next eligible
+visit and between successive eligible visits. A car's advertised capacity is
+not such a quota: it may arrive with its seats already occupied.
+
+\begin{theorem}[A FIFO waiting certificate]
+Under these assumptions, the tagged passenger boards within
+\[
+ r=\left\lfloor\frac{A}{c}\right\rfloor+1
+   =\left\lceil\frac{A+1}{c}\right\rceil
+ \quad\text{visits},\qquad
+ W_{\rm queue}\le rC_{\max}.
+\]
+\end{theorem}
+\begin{proof}
+Write $A=qc+b$, where $0\le b<c$. After $q$ complete batches of $c$
+passengers, at most $b$ people remain ahead. The next batch includes the
+tagged passenger because $b+1\le c$. Each of the $q+1$ waiting intervals
+is bounded by $C_{\max}$, so their sum is at most $(q+1)C_{\max}$.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small]
+\tikzset{batch/.style={draw=blue,rounded corners=3pt,fill=pale,
+ minimum width=2.65cm,minimum height=1.0cm,align=center}}
+\node[batch] (a) at (0,0) {$7$ ahead\\you: rank $8$};
+\node[batch] (b) at (3.9,0) {$4$ ahead\\after visit $1$};
+\node[batch] (c) at (7.8,0) {$1$ ahead\\after visit $2$};
+\node[batch,draw=teal] (d) at (11.7,0) {you board\\at visit $3$};
+\draw[->,thick,blue] (a)--node[above] {$\le C_{\max}$} (b);
+\draw[->,thick,blue] (b)--node[above] {$\le C_{\max}$} (c);
+\draw[->,thick,teal] (c)--node[above] {$\le C_{\max}$} (d);
+\end{tikzpicture}
+\captiontext{Figure 5. Three eligible batches suffice for $A=7$, $c=3$.
+The guarantee concerns the waiting queue, not the number of empty floors.}
+\end{center}
+
+For the running $80$-second cycle, this example gives a $240$-second
+supremal bound. Another checked case, $A=10$ and $c=4$, has the same three-visit
+bound. Arriving just after a service event and receiving exactly $c$ places
+per visit approaches $rC_{\max}$. New passengers joining behind the tagged
+passenger do not alter its FIFO rank.
+
+\subsection*{A queue is itself a time series}
+If $Q_j$ is queue length immediately before visit $j$, exactly $c$ places
+are offered, and $a_j$ arrivals join afterwards, then
+\[
+ Q_{j+1}=\max(Q_j-c,0)+a_j.
+\]
+With a minimum quota, the right side is an upper bound. A small long-run
+average arrival rate does not impose a deterministic waiting ceiling:
+an arbitrarily large finite burst can create an arbitrarily large $A$.
+A bound therefore needs a burst restriction, a queue-length bound, or an
+explicit passenger rank.
+
+Do not automatically subtract a door interval from the FIFO bound. A
+passenger arriving while the doors are open may find that the available
+places have already been allocated. The window correction on page~3
+requires usable boarding capacity throughout that window.
+
+\newpage
+\section{Unequal floors, placement, and several cars}
+The return-gap argument survives when floors have different heights or
+stops have different durations. Let $\tau_i$ be the travel time across edge
+$i\leftrightarrow i+1$, the same in both directions, and let $\delta_j$ be
+the dwell at floor $j$. For a full sweep,
+\[
+ C=2\sum_{i=-N}^{M-1}\tau_i
+   +\delta_{-N}+\delta_M
+   +2\sum_{j=-N+1}^{M-1}\delta_j.
+\]
+Each edge is traversed twice; endpoints are visited once and interior
+floors twice. Direction-dependent travel or dwell can instead be summed
+separately along the actual directed route. Compute its two observer return
+gaps $U,D$ and use $\max(U,D)$ and $(U^2+D^2)/(2C)$ as before.
+
+Fixed repeated costs give exact event formulas. Upper bounds on every local
+cost give a worst-case cycle bound, but do not justify uniform-phase
+probabilities for a variable schedule. For a fixed schedule with a usable
+observer window $\delta_0$, the any-direction window bound is
+$\max(U,D)-\delta_0$.
+
+\subsection*{The best floor in the homogeneous model}
+For fixed $L=N+M$, the event bound is
+\[
+ 2h\max(N,L-N)=h\bigl(L+|2N-L|\bigr).
+\]
+It is minimized by $N=\lfloor L/2\rfloor$ or $\lceil L/2\rceil$:
+the minimum is $Lh$ for even $L$ and $(L+1)h$ for odd $L$.
+The mean has the same minimizing floors, since
+\[
+ \E[W]=\frac{hL}{2}+\frac{2h}{L}\left(N-\frac L2\right)^2.
+\]
+A fixed-direction event still repeats only once per cycle, so its bound
+$C=2Lh$ is independent of the observation floor.
+
+\subsection*{A local minimax result for $K$ cars}
+Suppose each of $K$ cars supplies one eligible directional event per cycle
+$C$, and arbitrary phase offsets can be chosen. The $K$ cyclic gaps sum
+to $C$, so their largest is at least $C/K$. Equal spacing attains it;
+the mean is then $C/(2K)$. This optimizes events at one observed floor.
+It does not assert simultaneous optimal service throughout a building.
+
+\begin{center}
+\begin{tikzpicture}[x=.165cm,y=.5cm,>=Stealth,font=\small]
+\draw[->,rulegray] (0,3)--(67,3);
+\draw[->,rulegray] (0,.8)--(67,.8);
+\node[left] at (0,3) {car A};
+\node[left] at (0,.8) {car B};
+\draw[dashed,rulegray] (16,0)--(16,4.2);
+\draw[dashed,rulegray] (48,0)--(48,4.2);
+\draw[->,very thick,blue] (16,2.5)--(16,3.6);
+\draw[->,very thick,wine] (48,3.6)--(48,2.5);
+\draw[->,very thick,wine] (16,1.4)--(16,.3);
+\draw[->,very thick,blue] (48,.3)--(48,1.4);
+\node[above] at (16,4.2) {$16$ s};
+\node[above] at (48,4.2) {$48$ s};
+\node[below] at (0,-.15) {$0$};
+\node[below] at (64,-.15) {$C=64$ s};
+\end{tikzpicture}
+\captiontext{Figure 6. Middle floor, $N=M=2$, $h=8$ s: a $C/2$ phase shift makes two
+cars arrive together in opposite directions.}
+\end{center}
+
+The diagram is a counterexample to an automatic $C/(2K)$ any-direction
+bound. Both cars visit at phases $16$ and $48$ seconds. Directional waiting
+improves from $64$ to $32$ seconds, while the any-direction event bound
+remains $32$ seconds. Eligibility determines which phase design is useful.
+
+\newpage
+\section{Time dilation: what an elevator clock measures}
+Scheduling time and relativistic proper time answer different questions.
+The preceding bounds use a stationary building clock. A clock carried by
+the car accumulates proper time along its trajectory; this distinction is
+physically measurable. Optical-clock experiments have detected motion
+and height effects at everyday speeds and sub-metre elevation changes
+\cite{chou2010}. Those measurements do not imply that relativity causes
+ordinary queue delays.
+
+Let $z(t)$ be height above a stationary reference clock at floor zero,
+$v(t)=dz/dt$, and $\Theta$ the car clock's elapsed proper time. In a local,
+weak, approximately uniform gravitational field, with $|v|\ll c$,
+\[
+ \frac{d\Theta}{dt}\simeq
+ 1+\frac{gz(t)}{c^2}-\frac{v(t)^2}{2c^2},
+ \qquad
+ \Delta\Theta:=\Theta-T\simeq
+ \frac1{c^2}\int_0^T\left(gz(t)-\frac{v(t)^2}{2}\right)dt.
+\]
+The height term is positive above the reference; motion contributes
+negatively regardless of travel direction. In flat spacetime, the exact
+constant-speed expression is $\Theta=T\sqrt{1-v^2/c^2}$.
+The displayed combined model keeps only first-order weak-field and
+small-speed corrections; it is not a complete model of a rotating Earth.
+
+Here $c$ denotes the speed of light, unrelated to the queue quota. Use $c=299\,792\,458\ \mathrm{m/s}$ and the conventional illustrative
+$g=9.80665\ \mathrm{m/s^2}$. Two separate $60$-second comparisons give:
+\begin{center}
+\begin{tabular}{@{}p{.66\linewidth}r@{}}
+\hline
+Comparison with the reference & Clock difference\\\hline
+Stationary clock $30$ m higher & $+0.1964046541$ ps\\
+Clock moving at $2$ m/s, flat-spacetime model & $-1.3351800673$ fs\\\hline
+\end{tabular}
+\end{center}
+Here $1$ ps $=10^{-12}$ s and $1$ fs $=10^{-15}$ s. The figures are
+calculations under stated assumptions, not measurements of an elevator.
+
+\subsection*{A complete up-and-down trajectory}
+For an ideal ascent to $H=30$ m and return at constant speed magnitude
+$v_0=2$ m/s, the trip lasts $T=2H/v_0=30$ s and has average height $H/2$.
+Ignore dwell and idealize the reversal as instantaneous. Then
+\[
+ \Delta\Theta\simeq\frac{T}{c^2}
+ \left(\frac{gH}{2}-\frac{v_0^2}{2}\right).
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=.155cm,y=.06cm,>=Stealth,font=\small]
+\draw[->] (0,0)--(35,0) node[right] {$t$ (s)};
+\draw[->] (0,0)--(0,36) node[above] {$z$ (m)};
+\draw[dashed,rulegray] (0,15)--(30,15);
+\draw[->,very thick,blue] (0,0)--(15,30);
+\draw[->,very thick,teal] (15,30)--(30,0);
+\node[above] at (15,30) {$H=30$ m};
+\node[below] at (15,0) {$15$};
+\node[below] at (30,0) {$30$};
+\node[left] at (0,15) {$15$};
+\node[align=left,anchor=west] at (42,18)
+ {up: $v=+2$ m/s\\down: $v=-2$ m/s\\mean height: $15$ m};
+\end{tikzpicture}
+\captiontext{Figure 7. A closed physical trip. The arrows describe motion; the dashed
+line marks average height, not another elevator floor.}
+\end{center}
+
+Gravity contributes $+49.10116352$ fs and motion $-0.667590034$ fs, giving
+$+48.43357349$ fs relative to the clock left at the bottom. Real acceleration
+and stopping profiles require inserting their actual $z(t),v(t)$ into the
+integral. These tiny corrections do not explain waiting tens of seconds;
+they clarify which clock the word ``time'' refers to.
+
+\newpage
+\section{Perceived time and the formal proof boundary}
+A third meaning of time is the duration a passenger feels has passed.
+For an illustrative mathematical model, let $a(u)\ge0$ be a subjective
+clock rate after $u$ seconds of waiting and define
+\[
+ P(W)=\int_0^W a(u)\,du.
+\]
+Choose $a(u)=1+\kappa u$ with $\kappa\ge0$, measured in inverse seconds.
+Then
+\[
+ P(W)=W+\frac{\kappa W^2}{2}.
+\]
+For $\kappa=0.02\ \mathrm{s}^{-1}$, a $40$-second wait maps to $56$
+subjective seconds, while an $80$-second wait maps to $144$. These values
+\emph{define a toy model}; they are not a psychological law, measured
+perception data, or a relativistic prediction. Since $P$ is increasing,
+a deterministic bound $W\le B$ implies $P(W)\le P(B)$ within this model.
+
+Random arrival phase adds a useful distinction:
+\[
+ \E[P(W)]=\E[W]+\frac{\kappa}{2}\E[W^2],\qquad
+ \E[P(W)]-P(\E[W])=\frac{\kappa}{2}\operatorname{Var}(W)\ge0.
+\]
+Thus substituting the mean wait into a nonlinear perception rule generally
+underestimates the mean transformed wait. The second moment on page~4
+supplies the needed correction. This is a consequence of the chosen
+quadratic rule, not evidence about human behavior.
+
+\subsection*{What Lean checks}
+The accompanying standalone project uses Lean~4.19.0 and its bundled
+\texttt{Std} library. All \textbf{41 theorem declarations} compile.
+The model uses natural-number ticks; rational timing data can be expressed
+in a common tick unit. Its triangular opening states and explicit route
+lists make the connection between floor geometry and elapsed time visible.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.31\linewidth}p{.65\linewidth}@{}}
+\hline
+Mathematical layer & Representative checked statements\\\hline
+Opening-state geometry & \texttt{height\_level\_iff},
+ \texttt{observer\_opening\_phases}, \texttt{observer\_phase\_gaps}\\[4pt]
+Route and cycle costs & \texttt{bounded\_route\_sum},
+ \texttt{bounded\_cycle}, \texttt{cycle\_formula}\\[4pt]
+Residual waiting bounds & \texttt{longest\_gap},
+ \texttt{any\_direction\_wait\_bound}, discrete sharpness\\[4pt]
+Door-window arithmetic & \texttt{door\_window\_correction},
+ \texttt{after\_door\_window\_bound}\\[4pt]
+Placement and queue batches & \texttt{optimal\_split},
+ \texttt{batches\_cover\_caller}, \texttt{queue\_elapsed\_bound}\\[4pt]
+Limits and examples & Unbounded initial holds; five kernel-checked
+ numerical examples\\\hline
+\end{tabular}
+\end{center}
+
+The audit contains no \texttt{sorry}, \texttt{admit},
+\texttt{native\_decide}, or custom axiom. Its reported dependencies are
+only Lean's standard \texttt{propext} and \texttt{Quot.sound}; some proofs
+need no axioms. This does not mean that the entire paper is formalized.
+
+In particular, the continuous waiting distributions and integrals,
+multiple-car phase optimization, relativity, and perception model remain
+paper derivations. The door lemmas prove cancellation and residual
+inequalities in ticks, not a continuous door controller. FIFO service and
+available places are explicit assumptions. Continuous event suprema and
+discrete ``just missed'' states use different boundary conventions;
+the formal files document that distinction.
+
+\newpage
+\section{Reproducibility, scope, and next questions}
+The source, PDF, standalone Lean project, exact Python verifier, and
+machine-readable results accompany this paper. From the problem directory:
+\begin{verbatim}
+tectonic paper.tex
+python3 code/verify.py
+cd lean
+lake build
+lake env lean Audit.lean
+\end{verbatim}
+The Python script uses only the standard library. It generates actual
+integer-floor walks before extracting events, and integrates their
+piecewise waiting functions with exact rational arithmetic. The recorded
+run checks \textbf{8,800 route models}, \textbf{25,600 eligible schedules},
+\textbf{280,916 rational phase samples}, \textbf{220,000 tail probabilities},
+\textbf{4,040 FIFO cases}, and \textbf{12 fleet-spacing cases}:
+\textbf{1,290,509 assertions pass}. Endpoint floors are included. Finite
+exhaustion reproduces examples and detects implementation errors; the
+general guarantees come from the proofs and their stated assumptions.
+
+\subsection*{Contribution and limits}
+This work offers a compact synthesis of sweep geometry, residual waiting,
+capacity guarantees, and three meanings of time. SCAN scheduling and
+practical lift round-trip analysis already have substantial foundations
+\cite{coffman1982,alsharif2012}. The gap-area argument is a finite periodic
+version of residual-life reasoning \cite{gallager2011}. We do not claim
+discovery of these established ideas or certification of a commercial
+controller. The useful result is an explicit, reproducible chain from a
+service policy to a waiting certificate, with its mathematical boundary
+made visible.
+
+\subsection*{Four follow-up obligations}
+\begin{enumerate}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item Refine the opening-state schedule to a verified controller with
+bounded acceleration, stops, and a proved fairness rule.
+\item Add passenger destinations, reserved capacity, and bounded arrival
+bursts; derive a service guarantee at each individual queue.
+\item Optimize fleet phases across all floors and directions, identifying
+which local guarantees can hold simultaneously.
+\item Formalize the continuous distribution proofs and calibrate any
+perception model against independently collected observations.
+\end{enumerate}
+
+{\small
+\begin{thebibliography}{4}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{coffman1982}
+E.~G. Coffman, Jr. and M.~Hofri.
+``On the Expected Performance of Scanning Disks.''
+\emph{SIAM Journal on Computing} \textbf{11}(1), 60--70 (1982).
+\href{https://doi.org/10.1137/0211005}{doi:10.1137/0211005}.
+
+\bibitem{alsharif2012}
+L.~Al-Sharif, H.~M. Aldahiyat, and L.~M. Alkurdi.
+``The use of Monte Carlo simulation in evaluating the elevator round trip
+time under up-peak traffic conditions and conventional group control.''
+\emph{Building Services Engineering Research and Technology}
+\textbf{33}(3), 319--338 (2012).
+\href{https://doi.org/10.1177/0143624411414837}{doi:10.1177/0143624411414837}.
+
+\bibitem{gallager2011}
+R.~G. Gallager. \emph{Discrete Stochastic Processes}, MIT~6.262 course notes
+(Spring 2011), Chapter~4, Section~4.4, especially equation~(4.15).
+\href{https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/931ffa0940899c27f34b71ad64fd2bb0_MIT6_262S11_chap04.pdf}{MIT OpenCourseWare: Renewal Processes}.
+
+\bibitem{chou2010}
+C.~W. Chou, D.~B. Hume, T.~Rosenband, and D.~J. Wineland.
+``Optical Clocks and Relativity.''
+\emph{Science} \textbf{329}(5999), 1630--1633 (2010).
+\href{https://doi.org/10.1126/science.1192720}{doi:10.1126/science.1192720}.
+\end{thebibliography}
+}
+\end{document}

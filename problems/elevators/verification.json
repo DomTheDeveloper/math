@@ -1,0 +1,142 @@
+{
+  "title": "Time Series of Elevators: Waiting Bounds, Scheduling, and Time Dilation",
+  "author": "Dom the Developer",
+  "publication_date": "2026-12-06",
+  "status": "passed",
+  "base_commit": "d103e028189cea65a4b2587039c6519686cf57e6",
+  "pdf": {
+    "compiler": "Tectonic 0.17.0",
+    "command": "tectonic --keep-logs --outdir <temporary output directory> paper.tex",
+    "exit_status": 0,
+    "page_count": 10,
+    "vector_tikz_diagrams": 7,
+    "metadata_author": "Dom the Developer",
+    "visual_review": "All ten pages inspected as rendered images; page 8 re-inspected after increasing axis contrast.",
+    "tex_warnings": 0,
+    "overfull_or_underfull_boxes": 0,
+    "unresolved_references": 0,
+    "replacement_characters": 0,
+    "near_edge_text_blocks": 0
+  },
+  "lean": {
+    "version": "4.19.0",
+    "compiler_commit": "6caaee842e94",
+    "dependencies": [
+      "bundled Std"
+    ],
+    "theorem_declarations": 41,
+    "commands": [
+      "lake build",
+      "lake env lean Audit.lean"
+    ],
+    "exit_statuses": [
+      0,
+      0
+    ],
+    "reported_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "custom_axioms": 0,
+    "unproved_placeholders": 0,
+    "native_decision_shortcuts": 0,
+    "axiom_free_numerical_examples": 5,
+    "audit": "lean/verification.txt"
+  },
+  "exact_numerical_checks": {
+    "command": "python3 code/verify.py",
+    "status": "passed",
+    "arithmetic": "Fraction for operational quantities; Decimal for illustrative clock calculations",
+    "counts": {
+      "assertions": 1290509,
+      "directional_schedules": 16800,
+      "eligible_schedules": 25600,
+      "endpoint_models": 800,
+      "equal_spacing_cases": 12,
+      "fifo_cases": 4040,
+      "infeasible_endpoint_directions": 800,
+      "interior_models": 8000,
+      "rational_phase_samples": 280916,
+      "route_models": 8800,
+      "tail_probability_checks": 220000
+    },
+    "results": "code/results.json"
+  },
+  "web_page": {
+    "static_html_parse": "passed",
+    "duplicate_ids": 0,
+    "local_links_checked": 18,
+    "local_link_targets": "passed",
+    "fragment_targets": "passed",
+    "browser_rendering": "Not run: no browser executable was available in the execution environment.",
+    "responsive_design": "Responsive CSS and scalable inline SVG; static source inspection only."
+  },
+  "scope": {
+    "formalized": "Natural-number opening geometry, phase gaps, explicit route costs, residual and door-window arithmetic, minimax placement, FIFO batch arithmetic, unbounded-hold obstruction, and numerical examples.",
+    "model_assumptions": "A full-sweep service policy, physical correspondence to tick slots, usable capacity, controller fairness and FIFO enforcement as stated in the paper.",
+    "written_derivations": "Continuous suprema and probability distributions, integrals, multi-car phase optimization, physical proper time and the illustrative perception model.",
+    "finite_checks": "Finite numerical validation is not a substitute for all-input proofs."
+  },
+  "source_hygiene": {
+    "git_diff_check": "passed",
+    "public_author": "Dom the Developer",
+    "files": {
+      "README.md": {
+        "bytes": 8607,
+        "sha256": "1b33e448f2461d473fe8264bb1ab250d2320faf47a022ac15ee062e883140a54"
+      },
+      "code/results.json": {
+        "bytes": 5679,
+        "sha256": "dc703ab07d09161f7a0b3522fb78c1a2e3efd0b01eed4f74ac95369dbcb7c894"
+      },
+      "code/verify.py": {
+        "bytes": 18495,
+        "sha256": "8a06cb16d7ee64e70bea7e3f76cb0b6782126122e0f5c4d395cd5f766383f59c"
+      },
+      "index.html": {
+        "bytes": 18551,
+        "sha256": "3d7760ab667089eff64634c68598c7d1357e25067090ca1fdb4d9626059ce554"
+      },
+      "lean/.gitignore": {
+        "bytes": 23,
+        "sha256": "47f2e05258d3593cfc3e6ecc72029f5fe86698aa209bcf8afef9a1236b072dc3"
+      },
+      "lean/Audit.lean": {
+        "bytes": 1877,
+        "sha256": "4204779d30d33ce4fbbafb5f23765f81ae932d9414138b26d6b10e4ef787d36d"
+      },
+      "lean/Elevator.lean": {
+        "bytes": 12793,
+        "sha256": "2d08b9457eb44db2969f1cf2e8474de27046966c4a413cb22a1dcc88261b54da"
+      },
+      "lean/README.md": {
+        "bytes": 6451,
+        "sha256": "b5f4dc5887d5234198919407eaa78c86cd219adfc8502ffde45def6e4a03fbf7"
+      },
+      "lean/lake-manifest.json": {
+        "bytes": 122,
+        "sha256": "6e76f5042243a4667cc71a48279bca9bb60c473c4280dd528cec48835029f117"
+      },
+      "lean/lakefile.toml": {
+        "bytes": 106,
+        "sha256": "cb7543f338a0eb6e575d6fb488c6b517f3c1a742199a56f32ce276315d512a79"
+      },
+      "lean/lean-toolchain": {
+        "bytes": 25,
+        "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+      },
+      "lean/verification.txt": {
+        "bytes": 3548,
+        "sha256": "e6aa6e92881015b39726282ac9252d41a70a7f2ff704f28edcf567f1248f0de9"
+      },
+      "paper.pdf": {
+        "bytes": 113484,
+        "sha256": "becd36c82737e4a8b310f05bfc267f9e19fd143b4b53e249f37751857d7ee36e"
+      },
+      "paper.tex": {
+        "bytes": 32804,
+        "sha256": "9d7ec5c1577c6fecd9aaf7be003bb45e189e5b8a085b805abcfe927855de6bf7"
+      }
+    }
+  }
+}
