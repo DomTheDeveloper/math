@@ -10,6 +10,13 @@ This companion to [Factor Recovery](../factor-recovery/) identifies the final su
 
 The audit compares the construction with established deterministic exponent-one-fifth algorithms and the heuristic GNFS benchmark. It does not establish a new general factoring speedup or an RSA-2048 factorization.
 
+[RSA-2048 follow-up and literature update](research/rsa2048/): 100 generated
+2048-bit fixtures, 3,104 exact structural checks, and a tighter public interval.
+The one-fifth result is an established comparison benchmark; newer late-2026
+preprints claim stronger bounds whose full proofs were not independently
+verified here. The follow-up records their scope separately from practical
+factorization records.
+
 ![Analytical leading complexity scales, with polynomial factors and the GNFS lower-order exponent omitted. These curves are not measured times, calibrated operation counts, or security-strength estimates.](figures/complexity-scales.png)
 
 ## Evidence

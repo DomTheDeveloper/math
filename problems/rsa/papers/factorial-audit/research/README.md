@@ -5,6 +5,13 @@ By **Dom the Developer** · December 6, 2026
 Research follow-up to [Exact Recovery, Explicit Costs](../paper.pdf), published
 in [PR #383](https://github.com/DomTheDeveloper/math/pull/383).
 
+**RSA-2048 follow-up:** [Size, separation, and the cost that remains](rsa2048/)
+adds 100 generated 2048-bit fixtures, 3,104 exact structural checks, a tighter
+public interval, and a literature-status correction. The small-`D` promise
+below does not apply uniformly to the numerical family with the FIPS 186-5
+prime-separation rule; the follow-up proves that limitation and derives the
+correct boundary residuals. No factoring record is claimed.
+
 ## Result and status
 
 We obtained a smaller, rigorously justified product for equal-size prime factors

@@ -297,9 +297,11 @@ O\!\left(
 \frac{N^{1/5}\log^{16/5}N}{(\log\log N)^{3/5}}
 \right).
 \]
-The exponent $1/5$ is also identified as the current deterministic
-benchmark in December 2026 literature \cite{umans}.
-The audited dense construction does not improve it.
+The exponent $1/5$ also appears as a benchmark in December 2026
+literature \cite{umans}. We use this established comparison, without
+independently assessing stronger bounds claimed in other late-2026
+preprints \cite{cogentic,rudich}. The audited dense construction does
+not improve the one-fifth bound.
 
 The conventional general number field sieve (GNFS) has heuristic
 expected complexity \cite{largeorder}
@@ -432,6 +434,7 @@ meet that obligation. The present result is exact recovery with
 $\softO(N^{1/4})$ established general evaluation and an unresolved
 faster evaluator.
 
+\clearpage
 \begin{thebibliography}{9}
 \small\setlength{\parskip}{0pt}\setlength{\itemsep}{2pt}
 \bibitem{companion}
@@ -465,5 +468,11 @@ C. Umans and S. Wang.
 Polynomial Factorization and Integer Factorization}.
 ISAAC 2026, LIPIcs 399, 59:1--59:17. December 2, 2026.
 \url{https://doi.org/10.4230/LIPIcs.ISAAC.2026.59}.
+\bibitem{cogentic} Cogentic. Integer factorization research preprints.
+November 25, 2026. Claims not independently verified in this audit.
+\url{https://github.com/google-research/google-research/tree/master/cogentic_research_papers}.
+\bibitem{rudich} I.~Rudich and L.-M.~Rousseau.
+\emph{Deterministic Factoring in Time $N^{o(1)}$}. Preprint,
+October 29, 2026. \url{https://hexagonmath.org/2610.00600v1}.
 \end{thebibliography}
 \end{document}
