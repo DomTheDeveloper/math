@@ -1,0 +1,108 @@
+{
+  "title": "Selecting the Sawtooth: Sharper Measurements and the Selection Test",
+  "byline": "Dom the Developer",
+  "manuscript_date": "December 7, 2026",
+  "files": [
+    {
+      "path": "FIGURES.md",
+      "bytes": 6909,
+      "sha256": "286289051295f38fbe15aa1b95eb2e04039901d2159cedd51c6997f193244179"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8009,
+      "sha256": "4d4466ee84545a689f59cccd71c733df94f23d922359c4ebcafaf660f8ca64d7"
+    },
+    {
+      "path": "area_structure.md",
+      "bytes": 13129,
+      "sha256": "f4c1676d50d667be62befbd82e11c45df7daa46031ccd7a345127b56e4e12155"
+    },
+    {
+      "path": "figures/area_precision.pdf",
+      "bytes": 45676,
+      "sha256": "ccaf2b784a82faf72b944497dc917aeff55f195e71fba1f8234711940797e3a2"
+    },
+    {
+      "path": "figures/area_precision.png",
+      "bytes": 363426,
+      "sha256": "4fb3d7067ae925f4f8df49f46291d7155b4c91b4c420e781546064ed75a5eee5"
+    },
+    {
+      "path": "figures/candidate_curve.pdf",
+      "bytes": 41773,
+      "sha256": "035ed4dec56f19272224ee6c9d95f8d3608b2510c5f82d2ae8c60e4e01d92a5c"
+    },
+    {
+      "path": "figures/candidate_curve.png",
+      "bytes": 339742,
+      "sha256": "4681114cb4578186466a4831f9f67ebe44b6b90cb8e7f745cad15ea2787546d0"
+    },
+    {
+      "path": "figures/normalized_parabola.pdf",
+      "bytes": 36692,
+      "sha256": "c8f51da99a8f5845ac22993891b8fcaacce4bb0b349439801f7a9640e26cd4fc"
+    },
+    {
+      "path": "figures/normalized_parabola.png",
+      "bytes": 275754,
+      "sha256": "5c07a6df24590bbfc382bd335897a697075fadb088adc34493ae12ecdbb364f8"
+    },
+    {
+      "path": "illustration_data.json",
+      "bytes": 8462,
+      "sha256": "8c92d4b18914ba750c2def6c1f06587002719cb9253cc3292d9a98ab394c3933"
+    },
+    {
+      "path": "index.html",
+      "bytes": 18167,
+      "sha256": "d479a8688b3df5ac349e99a2268c28bcf29eb672632542c1d41b4e1c1ff4eff3"
+    },
+    {
+      "path": "invariant_analysis.md",
+      "bytes": 12464,
+      "sha256": "adaa89de58a648e5676bf665ada9472d54e5509ef984e6424800705ac2102a73"
+    },
+    {
+      "path": "make_forward_figures.py",
+      "bytes": 20361,
+      "sha256": "1c8ead3ba2f7a117f17ed67e3af84c9e47937cf88ab1434ba39b58cb40775199"
+    },
+    {
+      "path": "paper.pdf",
+      "bytes": 206946,
+      "sha256": "17b567c6ef19225d120fa0bb3c889ad30f95776c02a335ff83ddbd142377b342"
+    },
+    {
+      "path": "paper.tex",
+      "bytes": 19309,
+      "sha256": "cf5af75c1e49afa4f04ebde1caa40d63e24847c8d37b05442345d5aef491cf98"
+    },
+    {
+      "path": "perimeter_structure.md",
+      "bytes": 13793,
+      "sha256": "cabfd48ea05206a56711d105292c8fd7e8d4337ea4229accbd1a8d4c77d63346"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 99,
+      "sha256": "3fc2d184c7ffcca3c8e876c19c00a14029b4c89087630c66e40c7741114d591c"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 18584,
+      "sha256": "729c816bec1bcacfa5973ff79022f57906dfd7ca81a85015c28479e8c5e675a2"
+    },
+    {
+      "path": "verification.md",
+      "bytes": 5875,
+      "sha256": "932481c78ff42eea47c41208033201b72765aef6543d6454d6944fcaf693aaeb"
+    },
+    {
+      "path": "verify_forward.py",
+      "bytes": 18823,
+      "sha256": "2051f36056cd0855768c74ee9a2b5c0b354d5c90e058b119f52cffc0b088dd7a"
+    }
+  ],
+  "archive_note": "source.zip contains the listed files and this manifest. The manifest excludes itself, the archive, and temporary build products."
+}

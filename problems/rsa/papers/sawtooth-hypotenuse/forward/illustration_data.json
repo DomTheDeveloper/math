@@ -1,0 +1,379 @@
+{
+  "title": "Exact illustration data for normalized area and its candidate curve",
+  "byline": "Dom the Developer",
+  "manuscript_date": "December 7, 2026",
+  "scope": "Fixed supplied toy inputs only. Rational labels and knot identities are exact. Plotting coordinates use ordinary floats. No N-only target evaluator, arbitrary-input factor solver, timing benchmark, or large-key experiment is included.",
+  "normalized_area": {
+    "rows": [
+      {
+        "q": 3,
+        "b": 1,
+        "mu": "1/3",
+        "reduced_denominator": 3
+      },
+      {
+        "q": 5,
+        "b": 2,
+        "mu": "6/5",
+        "reduced_denominator": 5
+      },
+      {
+        "q": 7,
+        "b": 3,
+        "mu": "15/7",
+        "reduced_denominator": 7
+      },
+      {
+        "q": 11,
+        "b": 4,
+        "mu": "36/11",
+        "reduced_denominator": 11
+      },
+      {
+        "q": 13,
+        "b": 5,
+        "mu": "55/13",
+        "reduced_denominator": 13
+      },
+      {
+        "q": 17,
+        "b": 6,
+        "mu": "90/17",
+        "reduced_denominator": 17
+      },
+      {
+        "q": 19,
+        "b": 7,
+        "mu": "119/19",
+        "reduced_denominator": 19
+      },
+      {
+        "q": 23,
+        "b": 8,
+        "mu": "168/23",
+        "reduced_denominator": 23
+      }
+    ],
+    "successive_gaps": [
+      {
+        "from_q": 3,
+        "to_q": 5,
+        "gap": "13/15"
+      },
+      {
+        "from_q": 5,
+        "to_q": 7,
+        "gap": "33/35"
+      },
+      {
+        "from_q": 7,
+        "to_q": 11,
+        "gap": "87/77"
+      },
+      {
+        "from_q": 11,
+        "to_q": 13,
+        "gap": "137/143"
+      },
+      {
+        "from_q": 13,
+        "to_q": 17,
+        "gap": "235/221"
+      },
+      {
+        "from_q": 17,
+        "to_q": 19,
+        "gap": "313/323"
+      },
+      {
+        "from_q": 19,
+        "to_q": 23,
+        "gap": "455/437"
+      }
+    ],
+    "proved_global_lower_gap": "13/15",
+    "sharp_pair": [
+      3,
+      5
+    ]
+  },
+  "area_precision_N91": {
+    "N": 91,
+    "supplied_p": 13,
+    "supplied_q": 7,
+    "b": 3,
+    "h": 65,
+    "E": 195,
+    "open_area_interval": [
+      189,
+      201
+    ],
+    "strict_error_bound": 6,
+    "open_induced_prime_interval": [
+      12,
+      14
+    ],
+    "samples": [
+      {
+        "supplied_area_estimate": 190,
+        "ceiling_base": 3,
+        "induced_prime_estimate": "83/6",
+        "nearest_odd_integer": 13,
+        "within_open_guarantee": true
+      },
+      {
+        "supplied_area_estimate": 195,
+        "ceiling_base": 3,
+        "induced_prime_estimate": 13,
+        "nearest_odd_integer": 13,
+        "within_open_guarantee": true
+      },
+      {
+        "supplied_area_estimate": 200,
+        "ceiling_base": 3,
+        "induced_prime_estimate": "73/6",
+        "nearest_odd_integer": 13,
+        "within_open_guarantee": true
+      }
+    ]
+  },
+  "candidate_curve_N91": {
+    "rank_interpolation_primes": [
+      2,
+      3,
+      5,
+      7,
+      11
+    ],
+    "open_domain": [
+      "sqrt(91)",
+      "91/2"
+    ],
+    "lower_endpoint_area": "(81*sqrt(91)+273)/4",
+    "prime_ratio_knots": [
+      {
+        "ratio_prime": 2,
+        "x": "91/2",
+        "interpolated_base": 0,
+        "candidate_area": 0,
+        "inside_open_domain": false,
+        "supplied_target": false
+      },
+      {
+        "ratio_prime": 3,
+        "x": "91/3",
+        "interpolated_base": 1,
+        "candidate_area": "91/3",
+        "inside_open_domain": true,
+        "supplied_target": false
+      },
+      {
+        "ratio_prime": 5,
+        "x": "91/5",
+        "interpolated_base": 2,
+        "candidate_area": "546/5",
+        "inside_open_domain": true,
+        "supplied_target": false
+      },
+      {
+        "ratio_prime": 7,
+        "x": 13,
+        "interpolated_base": 3,
+        "candidate_area": 195,
+        "inside_open_domain": true,
+        "supplied_target": true
+      },
+      {
+        "ratio_prime": 11,
+        "x": "91/11",
+        "interpolated_base": 4,
+        "candidate_area": "3276/11",
+        "inside_open_domain": false,
+        "supplied_target": false
+      }
+    ],
+    "supplied_target_point": [
+      13,
+      195
+    ],
+    "derivative_at_13": "undefined",
+    "left_derivative_limit": "-59/4",
+    "right_derivative_limit": "-47/2",
+    "derivative_jump_right_minus_left": "-35/4",
+    "segment_curvature": "positive on each open interpolation segment",
+    "global_convexity": false
+  },
+  "normalized_parabola": {
+    "domain": [
+      0,
+      1
+    ],
+    "F": "2*u-u^2",
+    "F_prime": "2-2*u",
+    "F_second": -2,
+    "quadratic_vertex": [
+      1,
+      1
+    ],
+    "physical_coordinate": "y=h*u",
+    "all_normalized_fixtures_coincide": true,
+    "supplied_fixtures": [
+      {
+        "N": 15,
+        "supplied_p": 5,
+        "supplied_q": 3,
+        "b": 1,
+        "h": 5,
+        "E": 5,
+        "samples": [
+          {
+            "u": 0,
+            "physical_y": 0,
+            "physical_cumulative_area": 0,
+            "F": 0,
+            "F_prime": 2,
+            "F_second": -2
+          },
+          {
+            "u": "1/4",
+            "physical_y": "5/4",
+            "physical_cumulative_area": "35/16",
+            "F": "7/16",
+            "F_prime": "3/2",
+            "F_second": -2
+          },
+          {
+            "u": "1/2",
+            "physical_y": "5/2",
+            "physical_cumulative_area": "15/4",
+            "F": "3/4",
+            "F_prime": 1,
+            "F_second": -2
+          },
+          {
+            "u": "3/4",
+            "physical_y": "15/4",
+            "physical_cumulative_area": "75/16",
+            "F": "15/16",
+            "F_prime": "1/2",
+            "F_second": -2
+          },
+          {
+            "u": 1,
+            "physical_y": 5,
+            "physical_cumulative_area": 5,
+            "F": 1,
+            "F_prime": 0,
+            "F_second": -2
+          }
+        ]
+      },
+      {
+        "N": 91,
+        "supplied_p": 13,
+        "supplied_q": 7,
+        "b": 3,
+        "h": 65,
+        "E": 195,
+        "samples": [
+          {
+            "u": 0,
+            "physical_y": 0,
+            "physical_cumulative_area": 0,
+            "F": 0,
+            "F_prime": 2,
+            "F_second": -2
+          },
+          {
+            "u": "1/4",
+            "physical_y": "65/4",
+            "physical_cumulative_area": "1365/16",
+            "F": "7/16",
+            "F_prime": "3/2",
+            "F_second": -2
+          },
+          {
+            "u": "1/2",
+            "physical_y": "65/2",
+            "physical_cumulative_area": "585/4",
+            "F": "3/4",
+            "F_prime": 1,
+            "F_second": -2
+          },
+          {
+            "u": "3/4",
+            "physical_y": "195/4",
+            "physical_cumulative_area": "2925/16",
+            "F": "15/16",
+            "F_prime": "1/2",
+            "F_second": -2
+          },
+          {
+            "u": 1,
+            "physical_y": 65,
+            "physical_cumulative_area": 195,
+            "F": 1,
+            "F_prime": 0,
+            "F_second": -2
+          }
+        ]
+      },
+      {
+        "N": 143,
+        "supplied_p": 13,
+        "supplied_q": 11,
+        "b": 4,
+        "h": 117,
+        "E": 468,
+        "samples": [
+          {
+            "u": 0,
+            "physical_y": 0,
+            "physical_cumulative_area": 0,
+            "F": 0,
+            "F_prime": 2,
+            "F_second": -2
+          },
+          {
+            "u": "1/4",
+            "physical_y": "117/4",
+            "physical_cumulative_area": "819/4",
+            "F": "7/16",
+            "F_prime": "3/2",
+            "F_second": -2
+          },
+          {
+            "u": "1/2",
+            "physical_y": "117/2",
+            "physical_cumulative_area": 351,
+            "F": "3/4",
+            "F_prime": 1,
+            "F_second": -2
+          },
+          {
+            "u": "3/4",
+            "physical_y": "351/4",
+            "physical_cumulative_area": "1755/4",
+            "F": "15/16",
+            "F_prime": "1/2",
+            "F_second": -2
+          },
+          {
+            "u": 1,
+            "physical_y": 117,
+            "physical_cumulative_area": 468,
+            "F": 1,
+            "F_prime": 0,
+            "F_second": -2
+          }
+        ]
+      }
+    ]
+  },
+  "figure_stems": [
+    "area_precision",
+    "candidate_curve",
+    "normalized_parabola"
+  ],
+  "all_exact_illustration_assertions_passed": true
+}

@@ -119,6 +119,8 @@ by Dom the Developer
 
 ## RSA and integer factorization
 
+- [Sharper Measurements and the Selection Test](problems/rsa/papers/sawtooth-hypotenuse/forward/) · [PDF](problems/rsa/papers/sawtooth-hypotenuse/forward/paper.pdf) · [LaTeX](problems/rsa/papers/sawtooth-hypotenuse/forward/paper.tex) · [Proof and verification scope](problems/rsa/papers/sawtooth-hypotenuse/forward/verification.md) — A coarse selected-area estimate localizes the smaller factor to at most n+1 integers. A rational perimeter gives a constant-accuracy equivalent target; candidate curves, normalized parabolas, and limited obstruction theorems identify the unresolved selection cost.
+
 - [Base, Height, and Reflected Shapes](problems/rsa/papers/sawtooth-hypotenuse/measures/) · [PDF](problems/rsa/papers/sawtooth-hypotenuse/measures/paper.pdf) · [LaTeX](problems/rsa/papers/sawtooth-hypotenuse/measures/paper.tex) · [Proof and verification scope](problems/rsa/papers/sawtooth-hypotenuse/measures/verification.md) — Classifies selected bases, heights, areas, perimeters, angles, and reflected shapes. Proves an area gcd identity and conditional recovery with explicit precision; symbolic 2048-bit bounds do not supply a fast selected-measurement evaluator.
 
 - [Triangles and the Middle-Tooth Test](problems/rsa/papers/sawtooth-hypotenuse/followup/) · [PDF](problems/rsa/papers/sawtooth-hypotenuse/followup/paper.pdf) · [LaTeX](problems/rsa/papers/sawtooth-hypotenuse/followup/paper.tex) · [Exact checks](problems/rsa/papers/sawtooth-hypotenuse/followup/verification.json) — Extends the sharp hypotenuse bound to every sample chord, derives a signed distance target, and proves why interpolated crossings can give the wrong middle-tooth direction. A fast evaluator of the true target remains unresolved.
