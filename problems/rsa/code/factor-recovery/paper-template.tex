@@ -1,0 +1,62 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.85in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage{booktabs,longtable,array,calc}
+\usepackage{xcolor,xurl,microtype,fancyhdr,titlesec,enumitem,caption}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{183047}
+\definecolor{accent}{HTML}{8B3F42}
+\definecolor{muted}{HTML}{536574}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,
+pdftitle={Factor Recovery: Modular Sequences, Exact Selectors, and the Cost of Evaluation},
+pdfauthor={Dom the Developer},
+pdfsubject={Modular factor recovery identities, reductions, promised families, and bounded verification},
+pdfkeywords={semiprime, factorial, binomial, modular lifting, Lean, factor recovery}}
+\urlstyle{same}
+\setcounter{secnumdepth}{-1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlist{nosep,leftmargin=1.5em}
+\titleformat{\section}{\large\bfseries\color{ink}}{}{0pt}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{accent}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{16pt}{6pt}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}Dom the Developer}
+\fancyhead[R]{\small\color{muted}Factor Recovery}
+\fancyfoot[L]{\small\color{muted}Research preprint -- December 6, 2026}
+\fancyfoot[R]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>0.72\textheight 0.72\textheight\else\Gin@nat@height\fi}
+\makeatother
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{5pt}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\bfseries\color{accent}MATHEMATICS WORK -- RESEARCH PREPRINT\par}
+\vspace{8pt}
+{\Huge\bfseries\color{ink}$title$\par}
+\vspace{6pt}
+{\Large\color{ink}$subtitle$\par}
+\vspace{10pt}
+{\large $author$\par}
+\vspace{3pt}
+{\normalsize\color{muted}$date$\par}
+\vspace{8pt}
+{\small\href{https://domthedeveloper.com}{domthedeveloper.com}\par}
+\end{center}
+\vspace{3pt}\hrule\vspace{7pt}
+$body$
+\end{document}

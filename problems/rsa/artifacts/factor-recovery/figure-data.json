@@ -1,0 +1,187 @@
+{
+  "author": "Dom the Developer",
+  "scope": "Exact illustrations of stated arithmetic identities; not a performance benchmark",
+  "residue_count_hypotheses": "k>=1; prime base ell; gcd(N,ell)=1; ordered pairs modulo ell^k",
+  "residue_growth": [
+    {
+      "k": 1,
+      "base_2_modulus": 2,
+      "base_2_pairs": 1,
+      "base_5_modulus": 5,
+      "base_5_pairs": 4
+    },
+    {
+      "k": 2,
+      "base_2_modulus": 4,
+      "base_2_pairs": 2,
+      "base_5_modulus": 25,
+      "base_5_pairs": 20
+    },
+    {
+      "k": 3,
+      "base_2_modulus": 8,
+      "base_2_pairs": 4,
+      "base_5_modulus": 125,
+      "base_5_pairs": 100
+    },
+    {
+      "k": 4,
+      "base_2_modulus": 16,
+      "base_2_pairs": 8,
+      "base_5_modulus": 625,
+      "base_5_pairs": 500
+    },
+    {
+      "k": 5,
+      "base_2_modulus": 32,
+      "base_2_pairs": 16,
+      "base_5_modulus": 3125,
+      "base_5_pairs": 2500
+    },
+    {
+      "k": 6,
+      "base_2_modulus": 64,
+      "base_2_pairs": 32,
+      "base_5_modulus": 15625,
+      "base_5_pairs": 12500
+    },
+    {
+      "k": 7,
+      "base_2_modulus": 128,
+      "base_2_pairs": 64,
+      "base_5_modulus": 78125,
+      "base_5_pairs": 62500
+    },
+    {
+      "k": 8,
+      "base_2_modulus": 256,
+      "base_2_pairs": 128,
+      "base_5_modulus": 390625,
+      "base_5_pairs": 312500
+    },
+    {
+      "k": 9,
+      "base_2_modulus": 512,
+      "base_2_pairs": 256,
+      "base_5_modulus": 1953125,
+      "base_5_pairs": 1562500
+    },
+    {
+      "k": 10,
+      "base_2_modulus": 1024,
+      "base_2_pairs": 512,
+      "base_5_modulus": 9765625,
+      "base_5_pairs": 7812500
+    },
+    {
+      "k": 11,
+      "base_2_modulus": 2048,
+      "base_2_pairs": 1024,
+      "base_5_modulus": 48828125,
+      "base_5_pairs": 39062500
+    },
+    {
+      "k": 12,
+      "base_2_modulus": 4096,
+      "base_2_pairs": 2048,
+      "base_5_modulus": 244140625,
+      "base_5_pairs": 195312500
+    }
+  ],
+  "terminal_windows": [
+    {
+      "N": 657263,
+      "q": 409,
+      "p": 1607,
+      "bits": 20,
+      "B": 810,
+      "width": 400,
+      "lower": 410,
+      "upper": 810,
+      "integer_terms": 401,
+      "residue": 269751,
+      "gcd": 1,
+      "B_mod_q": 401,
+      "neighboring_multiples": [
+        409,
+        818
+      ]
+    },
+    {
+      "N": 677713,
+      "q": 409,
+      "p": 1657,
+      "bits": 20,
+      "B": 823,
+      "width": 400,
+      "lower": 423,
+      "upper": 823,
+      "integer_terms": 401,
+      "residue": 467487,
+      "gcd": 409,
+      "B_mod_q": 5,
+      "neighboring_multiples": [
+        409,
+        818
+      ]
+    }
+  ],
+  "base_five_lifts": [
+    {
+      "alpha": 0,
+      "beta": 0,
+      "u": 1,
+      "v": 2,
+      "integer_product": 2,
+      "residue_mod_25": 2,
+      "is_integer_factor_pair": false
+    },
+    {
+      "alpha": 1,
+      "beta": 3,
+      "u": 6,
+      "v": 17,
+      "integer_product": 102,
+      "residue_mod_25": 2,
+      "is_integer_factor_pair": false
+    },
+    {
+      "alpha": 2,
+      "beta": 1,
+      "u": 11,
+      "v": 7,
+      "integer_product": 77,
+      "residue_mod_25": 2,
+      "is_integer_factor_pair": true
+    },
+    {
+      "alpha": 3,
+      "beta": 4,
+      "u": 16,
+      "v": 22,
+      "integer_product": 352,
+      "residue_mod_25": 2,
+      "is_integer_factor_pair": false
+    },
+    {
+      "alpha": 4,
+      "beta": 2,
+      "u": 21,
+      "v": 12,
+      "integer_product": 252,
+      "residue_mod_25": 2,
+      "is_integer_factor_pair": false
+    }
+  ],
+  "figure_files": [
+    "residue-counts.pdf",
+    "residue-counts.svg",
+    "residue-counts.png",
+    "terminal-windows.pdf",
+    "terminal-windows.svg",
+    "terminal-windows.png",
+    "base-five-lifts.pdf",
+    "base-five-lifts.svg",
+    "base-five-lifts.png"
+  ]
+}

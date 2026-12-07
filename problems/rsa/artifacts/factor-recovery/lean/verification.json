@@ -1,0 +1,99 @@
+{
+  "title": "Factor Recovery: Lean arithmetic companion",
+  "author": "Dom the Developer",
+  "verified_at_utc": "2026-12-07T04:04:42.633730+00:00",
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_version": "v4.19.0",
+  "environment": "Existing built Mathlib v4.19.0 cache; focused source and audit compilation. A fresh Lake dependency build was not performed.",
+  "build_exit_code": 0,
+  "axiom_audit_exit_code": 0,
+  "warnings_as_errors": true,
+  "theorems": 36,
+  "definitions": 3,
+  "audited_public_declarations": 39,
+  "axioms_observed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "source_scan": {
+    "sorry": false,
+    "admit": false,
+    "custom_axioms": false,
+    "native_decide": false
+  },
+  "durations_seconds": {
+    "compile": 2.829484002000754,
+    "audit": 3.5922777830000996
+  },
+  "commands": [
+    "lean -DwarningAsError=true -o FactorRecovery.olean FactorRecovery.lean (with LEAN_PATH set to the existing Mathlib v4.19.0 cache)",
+    "lean -DwarningAsError=true Audit.lean (with the same cache and the companion output directory on LEAN_PATH)"
+  ],
+  "source_sha256": {
+    "FactorRecovery.lean": "9b16615a74572baaf8656c417a0c1c9f96132b467b6f2250467384e04e4905d6",
+    "Audit.lean": "421e8ecca094a2704c999382a5607b2b9a76f580b71600252a6ae4de8638d429",
+    "lakefile.toml": "f6b90c941fbfd398ab525758d3eb5b38be166759008e8c6033d669489dda17c8",
+    "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "check.sh": "023236f76b8d9a0d390789fca95ed6fc09640e05ae7c371bbdd99e27bf8a1927"
+  },
+  "scope": [
+    "Factorial gcd selector for all ordered semiprimes, including squares and modular reduction",
+    "Exact prime-support transfer from a factorial to a divisor",
+    "Terminal-window multiple and gcd success equivalences",
+    "Close-gap and small-factor sufficient conditions",
+    "Balanced p < 4q correction selector",
+    "Upper-half interval selector",
+    "Lift product algebra, modular cross-term reduction, and binary digit cases",
+    "Seven named numerical witness theorems"
+  ],
+  "not_formalized": [
+    "General local-pair cardinality theorem",
+    "Full dyadic weighted/unweighted telescoping theorem",
+    "Prime-power valuation and bit identity",
+    "Binomial-gcd polynomial-time equivalence and total bit complexity",
+    "Infinite counterfamily via Bertrand",
+    "RSA security or a general fast evaluator"
+  ],
+  "declarations": [
+    "FactorRecovery.mod_one_zero",
+    "FactorRecovery.prime_dvd_factorial_iff",
+    "FactorRecovery.support_gcd",
+    "FactorRecovery.smaller_le_sqrt",
+    "FactorRecovery.sqrt_lt_larger",
+    "FactorRecovery.factorial_selector_distinct",
+    "FactorRecovery.factorial_selector_square",
+    "FactorRecovery.factorial_selector",
+    "FactorRecovery.factorial_selector_mod",
+    "FactorRecovery.recover_other_factor",
+    "FactorRecovery.lift_product_expansion",
+    "FactorRecovery.lift_mod_reduction",
+    "FactorRecovery.binary_even_digit_cases",
+    "FactorRecovery.binary_odd_digit_cases",
+    "FactorRecovery.intervalProduct",
+    "FactorRecovery.terminalProduct",
+    "FactorRecovery.terminal_multiple_iff",
+    "FactorRecovery.intervalProduct_dvd_factorial",
+    "FactorRecovery.prime_dvd_intervalProduct_iff",
+    "FactorRecovery.terminal_selector_iff",
+    "FactorRecovery.terminal_selector_values",
+    "FactorRecovery.selector_from_factorial_support",
+    "FactorRecovery.correction",
+    "FactorRecovery.correction_denominator_dvd",
+    "FactorRecovery.correction_times_denominator",
+    "FactorRecovery.correction_dvd_factorial",
+    "FactorRecovery.balanced_half_lt",
+    "FactorRecovery.balanced_correction_selector",
+    "FactorRecovery.terminal_small_factor",
+    "FactorRecovery.close_gap_window_bound",
+    "FactorRecovery.terminal_close_gap",
+    "FactorRecovery.upper_half_selector",
+    "FactorRecovery.nonmonotone_witness",
+    "FactorRecovery.odd_correction_witness",
+    "FactorRecovery.higher_prime_power_witness",
+    "FactorRecovery.crt_witness",
+    "FactorRecovery.filter_intersection_witness",
+    "FactorRecovery.terminal_failure_witness",
+    "FactorRecovery.terminal_success_witness"
+  ]
+}

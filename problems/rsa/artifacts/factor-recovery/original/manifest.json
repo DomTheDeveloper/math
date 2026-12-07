@@ -1,0 +1,34 @@
+{
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 1805,
+      "sha256": "2419339e9c2ab3189f964534c722e06172bb1ec896859fec9078935fb4723361"
+    },
+    {
+      "name": "factorization-framework.md",
+      "bytes": 21789,
+      "sha256": "61dbef20724014ce8222f821c400cc75ffac8d8f87ad12ea0b1c967b62f1d8ab"
+    },
+    {
+      "name": "promised-family-results.json",
+      "bytes": 3388,
+      "sha256": "bcf3e2c2d08bd73ebab53df2581312f389d104fcf30514fdc8ea784dc35c40a1"
+    },
+    {
+      "name": "promised_family_examples.py",
+      "bytes": 2867,
+      "sha256": "4183fdb7fe8b4b44302c7f059c9ea5bb568bcf62bf45f0995810d7bc8df12f81"
+    },
+    {
+      "name": "verification-results.json",
+      "bytes": 5502,
+      "sha256": "66fdf19732bd41680bc077bade13d315712be96b0499e3625bc74d0b6278e0c8"
+    },
+    {
+      "name": "verify_framework.py",
+      "bytes": 13123,
+      "sha256": "11bd5c7b1a55c708def8359274e4163c9049641a1a84f6442c29b9459d82732c"
+    }
+  ]
+}

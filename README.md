@@ -25,6 +25,8 @@ by Dom the Developer
 
 ## Number theory
 
+- [Factor Recovery: Modular Sequences, Exact Selectors, and the Cost of Evaluation](problems/rsa/papers/factor-recovery/) · [PDF](problems/rsa/papers/factor-recovery/paper.pdf) · [LaTeX](problems/rsa/papers/factor-recovery/paper.tex) · [Lean](problems/rsa/lean/projects/factor-recovery/) — Exact factorial and binomial selectors, promised-family guarantees, an infinite terminal-window counterfamily, and 1,501,715 reproduced checks. The general efficient evaluator remains open.
+
 - [Collective evaluation: exact checks and RSA applicability](problems/rsa/experiments/collective-evaluation/) · [Preserved research record](problems/rsa/artifacts/research-record/) — 215,595 exact small-ring output comparisons; a 2,048-point geometric grid passes the supplied-factor structural check on all five generated 1,024-bit products. Evaluation-point count and RSA bit length are recorded separately; no factor recovery is claimed.
 
 - [The Geometry of Empty Cavities](problems/rsa/papers/cavity-lattice/) · [Complete paper](problems/rsa/papers/cavity-lattice/paper.md) · [C/GMP](problems/rsa/papers/cavity-lattice/count.c) · [Measured evidence](problems/rsa/papers/cavity-lattice/results.json) — Exact modular lattice counts and ranked local recovery; no general factoring exponent improvement.

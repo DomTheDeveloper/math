@@ -1,0 +1,42 @@
+import FactorRecovery
+
+/- Audit every public declaration in the companion. -/
+#print axioms FactorRecovery.mod_one_zero
+#print axioms FactorRecovery.prime_dvd_factorial_iff
+#print axioms FactorRecovery.support_gcd
+#print axioms FactorRecovery.smaller_le_sqrt
+#print axioms FactorRecovery.sqrt_lt_larger
+#print axioms FactorRecovery.factorial_selector_distinct
+#print axioms FactorRecovery.factorial_selector_square
+#print axioms FactorRecovery.factorial_selector
+#print axioms FactorRecovery.factorial_selector_mod
+#print axioms FactorRecovery.recover_other_factor
+#print axioms FactorRecovery.lift_product_expansion
+#print axioms FactorRecovery.lift_mod_reduction
+#print axioms FactorRecovery.binary_even_digit_cases
+#print axioms FactorRecovery.binary_odd_digit_cases
+#print axioms FactorRecovery.intervalProduct
+#print axioms FactorRecovery.terminalProduct
+#print axioms FactorRecovery.terminal_multiple_iff
+#print axioms FactorRecovery.intervalProduct_dvd_factorial
+#print axioms FactorRecovery.prime_dvd_intervalProduct_iff
+#print axioms FactorRecovery.terminal_selector_iff
+#print axioms FactorRecovery.terminal_selector_values
+#print axioms FactorRecovery.selector_from_factorial_support
+#print axioms FactorRecovery.correction
+#print axioms FactorRecovery.correction_denominator_dvd
+#print axioms FactorRecovery.correction_times_denominator
+#print axioms FactorRecovery.correction_dvd_factorial
+#print axioms FactorRecovery.balanced_half_lt
+#print axioms FactorRecovery.balanced_correction_selector
+#print axioms FactorRecovery.terminal_small_factor
+#print axioms FactorRecovery.close_gap_window_bound
+#print axioms FactorRecovery.terminal_close_gap
+#print axioms FactorRecovery.upper_half_selector
+#print axioms FactorRecovery.nonmonotone_witness
+#print axioms FactorRecovery.odd_correction_witness
+#print axioms FactorRecovery.higher_prime_power_witness
+#print axioms FactorRecovery.crt_witness
+#print axioms FactorRecovery.filter_intersection_witness
+#print axioms FactorRecovery.terminal_failure_witness
+#print axioms FactorRecovery.terminal_success_witness

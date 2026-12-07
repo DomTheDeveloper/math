@@ -1,0 +1,253 @@
+{
+  "scope": "Exact mathematical verification, not a general factoring complexity claim",
+  "domain": {
+    "max_N": 65535,
+    "semiprimes": 15658,
+    "squares": 54,
+    "even": 3512,
+    "balanced_p_lt_4q": 1664,
+    "gap_p_minus_q_le_2_b_squared": 2995,
+    "gap_p_minus_q_le_2_b": 330
+  },
+  "checks": {
+    "weighted_factorial_identity": 254,
+    "upper_half_identity": 254,
+    "dyadic_bit_valuation": 51037,
+    "factorial_selector": 15658,
+    "dyadic_selector": 15658,
+    "upper_half_selector": 15658,
+    "balanced_one_selector": 1664,
+    "balanced_only_first_selector": 1664,
+    "central_valuation_gcd": 1305172,
+    "toy_window_observation": 15658,
+    "promised_window_selector": 2995,
+    "window_exact_criterion": 15658,
+    "linear_promised_window_selector": 330,
+    "odd_prefix_selector": 12146,
+    "local_pair_count": 46,
+    "local_children_count": 18533,
+    "binary_lift_equation": 12285,
+    "witness_nonmonotone": 1,
+    "witness_higher_prime_power": 1,
+    "witness_filter_intersection": 1,
+    "witness_window_primality": 1,
+    "witness_window_failure": 1,
+    "witness_ratio_window_primality": 1,
+    "witness_ratio_window_success": 1,
+    "witness_crt_failure": 1,
+    "binomial_row_identity": 10189,
+    "coprime_index_row_obstruction": 6848
+  },
+  "failures": [],
+  "observations": {
+    "nonmonotone_sequences": 10486,
+    "first_nonmonotone_N": 39,
+    "odd_correction_needed_cases": 321,
+    "first_missing_odd_correction_N": 9,
+    "windows_covering_entire_2_to_B": 15658,
+    "linear_width_window_successes": 12601,
+    "window_small_input_warning": "All quadratic-width windows in the exhaustive N<=65535 domain cover the entire factorial range; their success cannot establish scaling."
+  },
+  "lifting": [
+    {
+      "base": 2,
+      "k": 1,
+      "ordered_pairs": 1,
+      "children_per_pair": 2
+    },
+    {
+      "base": 2,
+      "k": 2,
+      "ordered_pairs": 2,
+      "children_per_pair": 2
+    },
+    {
+      "base": 2,
+      "k": 3,
+      "ordered_pairs": 4,
+      "children_per_pair": 2
+    },
+    {
+      "base": 2,
+      "k": 4,
+      "ordered_pairs": 8,
+      "children_per_pair": 2
+    },
+    {
+      "base": 2,
+      "k": 5,
+      "ordered_pairs": 16,
+      "children_per_pair": 2
+    },
+    {
+      "base": 2,
+      "k": 6,
+      "ordered_pairs": 32,
+      "children_per_pair": 2
+    },
+    {
+      "base": 2,
+      "k": 7,
+      "ordered_pairs": 64,
+      "children_per_pair": 2
+    },
+    {
+      "base": 2,
+      "k": 8,
+      "ordered_pairs": 128,
+      "children_per_pair": 2
+    },
+    {
+      "base": 2,
+      "k": 9,
+      "ordered_pairs": 256,
+      "children_per_pair": 2
+    },
+    {
+      "base": 2,
+      "k": 10,
+      "ordered_pairs": 512,
+      "children_per_pair": 2
+    },
+    {
+      "base": 2,
+      "k": 11,
+      "ordered_pairs": 1024,
+      "children_per_pair": 2
+    },
+    {
+      "base": 2,
+      "k": 12,
+      "ordered_pairs": 2048,
+      "children_per_pair": 2
+    },
+    {
+      "base": 5,
+      "k": 1,
+      "ordered_pairs": 4,
+      "children_per_pair": 5
+    },
+    {
+      "base": 5,
+      "k": 2,
+      "ordered_pairs": 20,
+      "children_per_pair": 5
+    },
+    {
+      "base": 5,
+      "k": 3,
+      "ordered_pairs": 100,
+      "children_per_pair": 5
+    },
+    {
+      "base": 5,
+      "k": 4,
+      "ordered_pairs": 500,
+      "children_per_pair": 5
+    },
+    {
+      "base": 5,
+      "k": 5,
+      "ordered_pairs": 2500,
+      "children_per_pair": 5
+    }
+  ],
+  "counterexamples": {
+    "nonmonotone": {
+      "N": 39,
+      "q": 3,
+      "p": 13,
+      "B": 6,
+      "rows": [
+        {
+          "m": 1,
+          "coefficient": 2,
+          "gcd": 1
+        },
+        {
+          "m": 2,
+          "coefficient": 6,
+          "gcd": 3
+        },
+        {
+          "m": 3,
+          "coefficient": 20,
+          "gcd": 1
+        }
+      ]
+    },
+    "higher_prime_power": {
+      "N": 159,
+      "q": 3,
+      "p": 53,
+      "m": 6,
+      "coefficient": 924,
+      "gcd": 3,
+      "valuation_terms": [
+        0,
+        1
+      ]
+    },
+    "unsafe_filter_intersection": {
+      "N": 69,
+      "q": 3,
+      "p": 23,
+      "B": 8,
+      "upper_half": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "odd_upper_half": [
+        5,
+        7
+      ],
+      "upper_gcd": 3,
+      "odd_upper_gcd": 1
+    },
+    "uncertified_window": {
+      "N": 657263,
+      "bits": 20,
+      "B": 810,
+      "w": 400,
+      "lower": 410,
+      "upper": 810,
+      "terms": 401,
+      "residue": 269751,
+      "gcd": 1,
+      "q": 409,
+      "p": 1607,
+      "factor_gap": 1198
+    },
+    "near_square_ratio_window": {
+      "N": 677713,
+      "bits": 20,
+      "B": 823,
+      "w": 400,
+      "lower": 423,
+      "upper": 823,
+      "terms": 401,
+      "residue": 467487,
+      "gcd": 409,
+      "q": 409,
+      "p": 1657,
+      "k": 2
+    },
+    "crt_representative": {
+      "N": 437,
+      "coefficient": 184756,
+      "crt_modulus": 2310,
+      "representative": 2266,
+      "true_gcd": 19,
+      "representative_gcd": 1
+    }
+  },
+  "runtime_seconds": 1.3369777879997855,
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "source_sha256": "11bd5c7b1a55c708def8359274e4163c9049641a1a84f6442c29b9459d82732c",
+  "factor_independence_note": "Generating factors are used for validation and promise classification. The terminal-window evaluator receives N and c only. Valuation formulas with a supplied prime are checkers, not N-only solvers."
+}
