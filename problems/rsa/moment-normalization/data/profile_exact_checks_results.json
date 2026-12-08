@@ -1,0 +1,137 @@
+{
+  "status": "PASS",
+  "author": "Dom the Developer",
+  "exact_checks": {
+    "exact_predeclared_inputs": true,
+    "four_rows_only": true,
+    "largest_input_eight_bits": true,
+    "no_large_modulus_trials": true,
+    "N15_enclosed": true,
+    "N15_prescribed_B": true,
+    "N15_sum_width_budget": true,
+    "N15_distance_radius_budget": true,
+    "N15_one_zero_retaining_panel": true,
+    "N15_zero_retaining_width_under_one_over_100_sqrtB": true,
+    "N15_panel_count_accounting": true,
+    "N15_parameter_width_accounting": true,
+    "N15_positive_region_has_over_96_percent_of_mass": true,
+    "N15_zero_panel_has_under_2_point_5_percent_of_mass": true,
+    "N15_positive_region_omission_exceeds_100_sum_tolerances": true,
+    "N35_enclosed": true,
+    "N35_prescribed_B": true,
+    "N35_sum_width_budget": true,
+    "N35_distance_radius_budget": true,
+    "N35_one_zero_retaining_panel": true,
+    "N35_zero_retaining_width_under_one_over_100_sqrtB": true,
+    "N35_panel_count_accounting": true,
+    "N35_parameter_width_accounting": true,
+    "N35_positive_region_has_over_96_percent_of_mass": true,
+    "N35_zero_panel_has_under_2_point_5_percent_of_mass": true,
+    "N35_positive_region_omission_exceeds_100_sum_tolerances": true,
+    "N77_enclosed": true,
+    "N77_prescribed_B": true,
+    "N77_sum_width_budget": true,
+    "N77_distance_radius_budget": true,
+    "N77_one_zero_retaining_panel": true,
+    "N77_zero_retaining_width_under_one_over_100_sqrtB": true,
+    "N77_panel_count_accounting": true,
+    "N77_parameter_width_accounting": true,
+    "N77_positive_region_has_over_96_percent_of_mass": true,
+    "N77_zero_panel_has_under_2_point_5_percent_of_mass": true,
+    "N77_positive_region_omission_exceeds_100_sum_tolerances": true,
+    "N143_enclosed": true,
+    "N143_prescribed_B": true,
+    "N143_sum_width_budget": true,
+    "N143_distance_radius_budget": true,
+    "N143_one_zero_retaining_panel": true,
+    "N143_zero_retaining_width_under_one_over_100_sqrtB": true,
+    "N143_panel_count_accounting": true,
+    "N143_parameter_width_accounting": true,
+    "N143_positive_region_has_over_96_percent_of_mass": true,
+    "N143_zero_panel_has_under_2_point_5_percent_of_mass": true,
+    "N143_positive_region_omission_exceeds_100_sum_tolerances": true
+  },
+  "exact_check_count": 48,
+  "source_record_sha256": "ae17dc76d42c2e7d6f22ae11705be1d692a069bf9e4650891b5f35337a25d825",
+  "fixed_inputs": [
+    15,
+    35,
+    77,
+    143
+  ],
+  "arithmetic": "Python integer and Fraction comparisons only; no floating-point comparisons.",
+  "summaries": [
+    {
+      "N": 15,
+      "final_panels": 327,
+      "zero_retaining_panels": 1,
+      "positive_energy_region_mass_fraction_lower": [
+        "1704849359819236459772882436485181952549679292753103125",
+        "1754290106343952023419101829993666862115684133040553984"
+      ],
+      "zero_retaining_region_mass_fraction_upper": [
+        "13630916592646221460355734579475077696909947883268428125",
+        "673459580337660907997110910772346040089000683884609798144"
+      ],
+      "omitted_sum_error_in_tolerance_units_lower": [
+        "66936557030407086345165434297685808439396717639795773283738526616469013896936412003065810103186913991",
+        "546812681195752981093125556779405341338292357723303109106442651602488249799843980805878294255763456"
+      ]
+    },
+    {
+      "N": 35,
+      "final_panels": 325,
+      "zero_retaining_panels": 1,
+      "positive_energy_region_mass_fraction_lower": [
+        "3961929641620699538352961095274213408118660139389696875",
+        "4092570690686679562151327554656187883933034931434815488"
+      ],
+      "zero_retaining_region_mass_fraction_upper": [
+        "1580219928415436963931406886608566270019302410561528125",
+        "65475261660411352088301734876210817550321620677864456192"
+      ],
+      "omitted_sum_error_in_tolerance_units_lower": [
+        "33642098312331420253571934145906451564759102425115343208968433955222103339197963811011451612600347789",
+        "273406340597876490546562778389702670669146178861651554553221325801244124899921990402939147127881728"
+      ]
+    },
+    {
+      "N": 77,
+      "final_panels": 1296,
+      "zero_retaining_panels": 1,
+      "positive_energy_region_mass_fraction_lower": [
+        "106999228421526527624074626764916644645373866875764421875",
+        "108038106163875291886213823080260658721195054228540751872"
+      ],
+      "zero_retaining_region_mass_fraction_upper": [
+        "158085422967477075997076660819822484216117905333269959375",
+        "20742565101470389366169757263629158334615762319067972632576"
+      ],
+      "omitted_sum_error_in_tolerance_units_lower": [
+        "136887304444154368469239288316754624495654175384346594634990197460530413443715318027264154677347527563",
+        "273406340597876490546562778389702670669146178861651554553221325801244124899921990402939147127881728"
+      ]
+    },
+    {
+      "N": 143,
+      "final_panels": 334,
+      "zero_retaining_panels": 1,
+      "positive_energy_region_mass_fraction_lower": [
+        "323526408481023505085962625491257462664187230250080421875",
+        "334397432319873009943899250094295081759620146810541047808"
+      ],
+      "zero_retaining_region_mass_fraction_upper": [
+        "132690194445123807216674467829507980222613300198470165625",
+        "5350265006868759824604475905536110290672211337367175299072"
+      ],
+      "omitted_sum_error_in_tolerance_units_lower": [
+        "270394288949175475477228546692393653910023353256750791947303565580411834995294877721519922416461872063",
+        "2187250724783011924372502227117621365353169430893212436425770606409952999199375923223513177023053824"
+      ]
+    }
+  ],
+  "scope": "Finite endpoint checks only; experimental mpmath.iv enclosures and the written normalizer theorem remain trusted inputs.",
+  "conclusion": "Positive energy does not justify zero contribution: even with one zero-retaining panel, the remaining panels carry over 96% of mass and omitting them exceeds 100 allowed sum-error units in all four fixed examples.",
+  "large_modulus_trials": 0,
+  "formal_verification": false
+}

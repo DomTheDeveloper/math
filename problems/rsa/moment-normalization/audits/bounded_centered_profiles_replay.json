@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "author": "Dom the Developer",
+  "fixed_inputs": [
+    15,
+    35,
+    77,
+    143
+  ],
+  "fixture_count": 4,
+  "non_timing_non_RSS_fields_match": true,
+  "exact_check_count": 48,
+  "exact_check_fields_match_except_input_record_hash": true,
+  "stable_record_sha256": "261504320f210768818fb0db7a811f1451d47223b09501df32e764e636b8dbe8",
+  "excluded_variable_fields": [
+    "S_peak_process_RSS_KiB",
+    "S_peak_process_RSS_KiB_at_end",
+    "T_import_seconds",
+    "T_online_seconds",
+    "T_partition_and_budget_verify_seconds",
+    "T_post_verify_seconds",
+    "T_setup_seconds",
+    "T_verify_seconds"
+  ],
+  "frozen_inputs_preserved": true,
+  "frozen_input_sha256": {
+    "bounded_centered_profiles.py": "b191dfa7c6d06b86392ad33281ac1083346bf410ab4d2756b1ff72a88c2a3646",
+    "bounded_centered_profiles_results.json": "ae17dc76d42c2e7d6f22ae11705be1d692a069bf9e4650891b5f35337a25d825",
+    "profile_exact_checks.py": "1ff51fd9af3adfd88889297a4502b4c9afadc71ba0cc554b34012ecd224de68d",
+    "profile_exact_checks_results.json": "d2cecd1810bec9d14b062dbd05b70b93d2feb40a63a86e22183a32d17b520fa3"
+  },
+  "large_modulus_trials": 0,
+  "formal_verification": false
+}

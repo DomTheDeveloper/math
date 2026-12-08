@@ -1,0 +1,100 @@
+{
+  "status": "PASS",
+  "author": "Dom the Developer",
+  "exact_check_count": 47,
+  "exact_checks": {
+    "four_fixed_inputs_only": true,
+    "actual_record_inputs_match": true,
+    "same_interval_precision": true,
+    "same_limits": true,
+    "no_large_inputs": true,
+    "N15_same_input": true,
+    "N15_both_enclosed": true,
+    "N15_same_panel_count": true,
+    "N15_same_evaluation_count": true,
+    "N15_same_dyadic_partition": true,
+    "N15_S0_enclosure_is_nested": true,
+    "N15_Q_total_enclosure_is_nested": true,
+    "N15_radius_budget": true,
+    "N15_positive_roundoff_sized_radius_reduction": true,
+    "N15_known_value_exact_postcheck": true,
+    "N35_same_input": true,
+    "N35_both_enclosed": true,
+    "N35_same_panel_count": true,
+    "N35_same_evaluation_count": true,
+    "N35_same_dyadic_partition": true,
+    "N35_S0_enclosure_is_nested": true,
+    "N35_Q_total_enclosure_is_nested": true,
+    "N35_radius_budget": true,
+    "N35_positive_roundoff_sized_radius_reduction": true,
+    "N35_known_value_exact_postcheck": true,
+    "N77_same_input": true,
+    "N77_both_enclosed": true,
+    "N77_same_panel_count": true,
+    "N77_same_evaluation_count": true,
+    "N77_same_dyadic_partition": true,
+    "N77_S0_enclosure_is_nested": true,
+    "N77_Q_total_enclosure_is_nested": true,
+    "N77_radius_budget": true,
+    "N77_positive_roundoff_sized_radius_reduction": true,
+    "N77_known_value_exact_postcheck": true,
+    "N143_same_input": true,
+    "N143_both_enclosed": true,
+    "N143_same_panel_count": true,
+    "N143_same_evaluation_count": true,
+    "N143_same_dyadic_partition": true,
+    "N143_S0_enclosure_is_nested": true,
+    "N143_Q_total_enclosure_is_nested": true,
+    "N143_radius_budget": true,
+    "N143_positive_roundoff_sized_radius_reduction": true,
+    "N143_known_value_exact_postcheck": true,
+    "ablation_replay_matches_non_timing_non_RSS_fields": true,
+    "saved_evidence_preserved": true
+  },
+  "fixed_inputs": [
+    15,
+    35,
+    77,
+    143
+  ],
+  "summaries": [
+    {
+      "N": 15,
+      "panels": 327,
+      "evaluations": 653,
+      "partition_unchanged": true,
+      "radius_reduction_positive_and_below_1e_minus_40": true
+    },
+    {
+      "N": 35,
+      "panels": 325,
+      "evaluations": 649,
+      "partition_unchanged": true,
+      "radius_reduction_positive_and_below_1e_minus_40": true
+    },
+    {
+      "N": 77,
+      "panels": 1296,
+      "evaluations": 2591,
+      "partition_unchanged": true,
+      "radius_reduction_positive_and_below_1e_minus_40": true
+    },
+    {
+      "N": 143,
+      "panels": 334,
+      "evaluations": 667,
+      "partition_unchanged": true,
+      "radius_reduction_positive_and_below_1e_minus_40": true
+    }
+  ],
+  "stable_ablation_record_sha256": "42bc1bb756410e20d44076e9b56cf32ed6fb59ef44e477fafe33db0856d2b4ed",
+  "source_sha256": {
+    "bounded_centered_profiles_results.json": "ae17dc76d42c2e7d6f22ae11705be1d692a069bf9e4650891b5f35337a25d825",
+    "cancellation_free_profiles_results.json": "5bae68156197f6b7baf01b7c6cf5bc67aa190f8ca6d5b930c1f35a144f5b5afa",
+    "cancellation_free_profiles.py": "58fecdf8ad0e8ea714cbfe1be95b5b1fb13068120df8fc40e337ca1f6a4ad867"
+  },
+  "conclusion": "Cancellation-free forms slightly tighten roundoff enclosures but do not reduce any partition or evaluation count in these four fixed examples.",
+  "scope": "Finite experiment only; no scaling or runtime-speedup claim. Experimental mpmath.iv and the written analytic theorem remain trust inputs.",
+  "formal_verification": false,
+  "large_modulus_trials": 0
+}

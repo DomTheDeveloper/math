@@ -2,19 +2,52 @@
   "status": "PASS",
   "author": "Dom the Developer",
   "date": "2026-12-08",
-  "revision": 2,
-  "repository_base_commit": "a4c398689c939c2ffc3d64f67c7fcee9a0a38575",
-  "repository_base_tree": "9753ab0a2b735ba4d3b7fde8edf6bd20e7065803",
+  "revision": 3,
+  "repository_base_commit": "19d5fceae16f0562d6b4f4fa34daad50370a94dc",
+  "repository_base_tree": "3b52121d58dc9d6169a94b9daad83c9bf6a9f756",
   "canonical_project_preserved": true,
   "original_publication_date_preserved": true,
   "sole_public_byline": "Dom the Developer",
   "root_homepage_unchanged": true,
   "earlier_projects_unchanged": true,
-  "preserved_prior_evidence_files": 19,
-  "new_audit_files_match_source": 3,
-  "local_references_checked": 122,
+  "preserved_prior_scientific_and_support_files": 23,
+  "new_frozen_scientific_and_figure_files_match_source": 29,
+  "local_references_checked": 178,
   "local_reference_errors": [],
+  "sparse_checkout_reference_handling": {
+    "count": 4,
+    "method": "Absent sibling files were resolved against the recorded base Git tree.",
+    "references": [
+      {
+        "origin": "problems/rsa/moment-normalization/README.md",
+        "reference": "../moment-evaluation/",
+        "resolution": "base-tree"
+      },
+      {
+        "origin": "problems/rsa/moment-normalization/index.html",
+        "reference": "../moment-evaluation/",
+        "resolution": "base-tree"
+      },
+      {
+        "origin": "problems/rsa/moment-normalization/index.html",
+        "reference": "../moment-evaluation/",
+        "resolution": "base-tree"
+      },
+      {
+        "origin": "problems/rsa/moment-normalization/index.html",
+        "reference": "../moment-evaluation/",
+        "resolution": "base-tree"
+      }
+    ]
+  },
   "page_review": {
+    "unique_fragment_ids": 12,
+    "table_header_count": 18,
+    "responsive_static_structure_checked": true,
+    "HTML_table_headers_and_fragment_ids_checked": true,
+    "image_alt_and_dimensions_checked": true,
+    "browser_rendering_completed": false,
+    "browser_note": "This check parses static HTML and CSS structure; runtime MathJax/CDN loading and rendered desktop/mobile layouts were not tested.",
     "MathJax_configuration_validated": true,
     "inline_delimiter_character_codes": [
       [
@@ -26,35 +59,110 @@
         41
       ]
     ],
-    "responsive_static_structure_checked": true,
-    "HTML_table_headers_and_fragment_ids_checked": true,
-    "browser_rendering_completed": false,
-    "limitation": "The available local Chromium launcher has no browser binary; runtime MathJax loading and rendered desktop/mobile layouts were not tested."
+    "display_delimiter_character_codes": [
+      [
+        92,
+        91
+      ],
+      [
+        92,
+        93
+      ]
+    ],
+    "runtime_CDN_loading_tested": false
+  },
+  "pdf_review": {
+    "pages": 16,
+    "pdf_sha256": "7447845a09dfee27c1948c6442be608073a05616dbf740540c7e3ca0e1dad21d",
+    "all_pages_visually_reviewed": true,
+    "independent_final_visual_review": "PASS",
+    "warnings_or_box_alerts": []
   },
   "replay": {
-    "original_four_fixtures_pass": true,
-    "original_non_timing_non_RSS_fields_match": true,
-    "new_fixed_exact_comparisons": 13,
-    "new_record_matches_byte_for_byte": true,
-    "all_frozen_inputs_preserved": true
+    "status": "PASS",
+    "author": "Dom the Developer",
+    "fixed_inputs": [
+      15,
+      35,
+      77,
+      143
+    ],
+    "largest_input_bits": 8,
+    "three_additional_unique_inputs": [
+      35,
+      77,
+      143
+    ],
+    "original_form_runs": 4,
+    "separate_ablation_runs": 4,
+    "global_constant_checks": 30,
+    "cost_constant_checks": 12,
+    "independent_refinement_constant_checks": 17,
+    "main_endpoint_checks": 48,
+    "ablation_comparison_checks": 47,
+    "replays": [
+      {
+        "source": "global_constants_check.py",
+        "record_byte_identical": true
+      },
+      {
+        "source": "cost_constants_check.py",
+        "record_byte_identical": true
+      },
+      {
+        "source": "global_refinements_audit_check.py",
+        "record_byte_identical": true
+      },
+      {
+        "source": "replay_profiles.py",
+        "record_byte_identical": true
+      },
+      {
+        "source": "compare_profile_forms.py",
+        "record_byte_identical": true
+      }
+    ],
+    "frozen_inputs_preserved": true,
+    "conditional_2048_numerical_margin": "3/524800 > 0",
+    "large_modulus_trials": 0,
+    "factor_search": false,
+    "Jacobian_weight_implemented": false,
+    "formal_verification": false,
+    "trust_boundary": "Experimental mpmath.iv and written analytic proofs remain trusted; finite checks do not establish general evaluation cost."
   },
-  "independent_corollary_review": {
-    "mathematical_result": "PASS",
-    "public_descriptions_consistent": true,
-    "minor_wording_clarifications_incorporated": [
-      "Explicit exact-root projected-quadratic reference for the final-stage certificate.",
-      "Four original fixtures and the revision checker distinguished in reproduction instructions."
-    ]
+  "historical_programs": "No additional numerical rerun was needed for unchanged prior programs; their source and recorded evidence are byte-identical to the base tree.",
+  "figure": {
+    "source_and_PDF_and_PNG_match_frozen_source": true,
+    "PDF_page_14_visually_reviewed": true,
+    "outward_rounding": "Exact rational bounds are rounded down for lower bounds and up for upper bounds, to 0.01 percentage point.",
+    "claims": "Four predeclared 4\u20138-bit inputs; no runtime gain or scaling claim."
   },
-  "largest_centered_integral_numerical_input": 15,
-  "new_integral_trials": 0,
-  "new_moduli_constructed_or_tested": 0,
+  "fixed_original_form_inputs": [
+    15,
+    35,
+    77,
+    143
+  ],
+  "largest_centered_integral_numerical_input": 143,
+  "largest_input_bits": 8,
+  "additional_unique_inputs": [
+    35,
+    77,
+    143
+  ],
+  "repeated_prior_input": 15,
+  "original_form_runs": 4,
+  "separate_ablation_runs": 4,
+  "prior_numerical_analytical_allowance_preserved": "1/32",
+  "recorded_total_Q_radius_bound": "less than 1/16",
   "large_modulus_trials": 0,
+  "factor_search": false,
   "factor_recovery_claimed": false,
   "efficient_evaluator_claimed": false,
+  "Jacobian_weight_implemented": false,
   "formal_verification": false,
-  "six_costs_for_complete_2048_evaluation": "Unmeasured; existing fixed-input timings do not establish scaling.",
+  "six_costs_for_complete_2048_evaluation": "Unmeasured; fixed tiny timings do not establish scaling.",
   "checksum_manifest_verified": true,
   "source_archive_member_bytes_verified": true,
-  "git_diff_whitespace_check": "Clean; prior unchanged hard line breaks are outside this revision diff."
+  "git_diff_whitespace_check": "Clean"
 }

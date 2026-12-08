@@ -1,5 +1,7 @@
 # Revision 2: 2048-bit analytical specialization
 
+> **Historical revision 2.** This note records the earlier bounds and numerical scope. [Revision 3](revision-3.md) supplies the current sharper theorems and the expanded fixed input list through N = 143; the earlier scientific records remain preserved.
+
 **Dom the Developer — December 8, 2026**
 
 This is a revision of **Universal Normalization of Hyperbola Moments** at its

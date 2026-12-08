@@ -5,8 +5,8 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,tabularx,array,enumitem}
 \usepackage[dvipsnames]{xcolor}
-\usepackage{caption,fancyhdr,hyperref}
-\hypersetup{colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Universal Normalization of Hyperbola Moments},pdfauthor={Dom the Developer},pdfsubject={Revision 2: uniform finite normalizer bounds and a conditional 2048-bit accuracy corollary}}
+\usepackage{caption,fancyhdr,graphicx,placeins,hyperref}
+\hypersetup{colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Universal Normalization of Hyperbola Moments},pdfauthor={Dom the Developer},pdfsubject={Revision 3: signed cancellation, energy-coordinate weights, cover costs, and bounded diagnostics}}
 \captionsetup{font=small,labelfont=bf,hypcap=false}
 \setlength{\headheight}{13pt}
 \pagestyle{fancy}\fancyhf{}
@@ -22,10 +22,10 @@
 \newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
 \newcommand{\dist}{\operatorname{dist}}\newcommand{\bits}{\operatorname{bitlength}}
 \title{\vspace{-0.8em}\textbf{Universal Normalization of Hyperbola Moments}}
-\author{Dom the Developer}\date{December 8, 2026\\[0.2em]\small Revision 2: 2048-bit analytical specialization}
+\author{Dom the Developer}\date{December 8, 2026\\[0.2em]\small Revision 3: sharper accuracy, cover costs, and bounded diagnostics}
 \begin{document}\maketitle
 \begin{abstract}
-A finite hyperbola moment can be normalized with an explicit expression in the product alone. For distinct odd primes $N=pq$ with $q<p<2q$, put $b=\bits(N)$ and $B=20N(b+2)$. We prove the uniform enclosure $1-1/(1000B)<\sqrt{\pi B}\,Z_B<1+501/(1000B)$ for its full arclength normalizer. A centered formula with one integral and no integral denominator approximates the factor sum within $1/(8\sqrt B)$ and, after projection, squared distance within $1/32$. Revision 2 specializes this all-size theorem to a 2048-bit product of distinct 1024-bit odd primes: $B=41000N$, exact-expression distance error is below $0.001385$, and a stated numerical accuracy budget would give total error below $0.027$. Feasible integration at that size is unproved. The full proof supplies finite endpoint, curvature, Gaussian, and outer-well bounds. Integer projections give whole-block mass certificates, with Hiary's 2016 rational-tangent antecedent explicitly credited. A fixed-grid false-convergence certificate uses 89 exact integer/rational checks. The sole and largest centered-integral numerical trial remains the known four-bit input $N=15$; its result records are unchanged. No large-modulus evaluation, factor recovery, efficient general evaluator, or priority claim is supplied.
+For distinct odd primes $N=pq$ with $q<p<2q$, let $b=\bits(N)$ and $B=20N(b+2)$. A uniform product-only normalizer turns a hyperbola moment into one centered integral. Revision 3 exploits signed local cancellation to prove squared-distance error below $3/[400(b+2)]$ for the unchanged exact estimator. For the stated 2048-bit family this is below $3/820000$; the existing numerical accuracy conditions would imply total error below $0.0254$. A different weight, $|E'|/(2\sqrt E)$, yields exact-expression error below $9/(100B)$ by pairing local energy branches; its numerical evaluation is unimplemented. A conditional cover theorem charges omitted contribution, retained quadrature, endpoint representation, construction and verification. A separate lower bound applies only to independent sine-range upper sums. Four fixed original-form calculations at $N=15,35,77,143$ pass the earlier error budget. Each has one zero-retaining panel, yet positive-energy panels carry over 96\% of mass, and omitting them exceeds 100 sum-error tolerances. Four cancellation-free ablations preserve every partition and evaluation count. The largest numerical input is eight bits. Earlier proof and evidence files remain unchanged. Neither sharper accuracy nor the conditional cost statements supply feasible 2048-bit integration, factor recovery, or a general efficient evaluator.
 \end{abstract}
 
 \section{The product-only normalizer and the remaining integral}
@@ -70,13 +70,13 @@ S_0=2r+\sqrt{\pi B}\,Y_B.
 \end{equation}
 Let $\Pi_N$ be projection onto $[2r,cr]$, and put $S_*=\Pi_N(S_0)$ and $Q_*=S_*(S_*-2r)$. Then
 \begin{equation}\label{eq:single-accuracy}
-\boxed{|S_0-S|<\frac1{8\sqrt B}},\qquad
-\boxed{|Q_*-Q|<\frac{c-1}{4\sqrt{20(b+2)}}<\frac1{32}},
+\boxed{|S_0-S|<\frac r{15B}},\qquad
+\boxed{|Q_*-Q|<\frac{c-1}{150(b+2)}<\frac3{400(b+2)}},
 \end{equation}
 where $Q=(p-r)^2+(q-r)^2=S(S-2r)$.
 \end{theorem}
 
-Sections 2--4 prove both theorems with uniform constants. The leading normalizer $1/\sqrt{\pi B}$ is consistent with classical Laplace analysis \cite{dlmf}; the finite proof must also control all other wells and the moving endpoints. This work makes no priority claim over that literature. Multiple integer intersections or a zero at an endpoint would change the leading normalization, so the promise in \eqref{eq:promise} is substantive.
+Sections 2--4 prove both theorems with uniform constants. Theorem~\ref{thm:single} strengthens the earlier bounds $1/(8\sqrt B)$ and $1/32$ without changing the estimator. The leading normalizer $1/\sqrt{\pi B}$ agrees with classical Laplace analysis \cite{dlmf}; the finite proof also controls every other well and the moving endpoints. The new weight and cost specification in Sections~\ref{sec:jacobian}--\ref{sec:cover} have separate assumptions and evaluation obligations. Multiple integer intersections or an endpoint zero would change the leading normalization. No literature-priority claim is made.
 
 \section{Uniform geometry near the integer point}
 Measure signed arclength $s$ from $\gamma(0)=(q,p)$, increasing with the horizontal coordinate. The exact zero is interior. Indeed,
@@ -190,36 +190,53 @@ BT(N,B)&=20\sqrt{20\pi}\,N^2(b+2)^{3/2}e^{-15(b+2)}\notag\\
 We used $20\sqrt{20\pi}<2^8$, $N<2^b$, $b+2\le2^b$, and $e>2$. Inserting \eqref{eq:Gspecial}--\eqref{eq:Tspecial} into \eqref{eq:master} gives \eqref{eq:normalizer}, proving Theorem~\ref{thm:normalizer}. No unknown-factor-dependent remainder remains.
 
 \section{First moments and an explicit numerical error budget}
-\subsection{Proof of the stronger sum and distance bounds}
+\subsection{Signed cancellation for the unchanged estimator}
 Let $u=N/x^2\in[1,2]$. Differentiating $H$ with respect to signed arclength gives
 \begin{equation}\label{eq:HLipschitz}
-\left|\frac{dH}{ds}\right|=\frac{u-1}{\sqrt{1+u^2}}\le\frac1{\sqrt5},
-\qquad |H(s)-S|\le |s|/\sqrt5.
+\left|\frac{dH}{ds}\right|=\frac{u-1}{\sqrt{1+u^2}}\le\frac1{\sqrt5}.
 \end{equation}
-The ratio is increasing in $u$, with derivative $(1+u)/(1+u^2)^{3/2}$.
-Writing $M=\sqrt{\pi B}$, the centered formula has the exact error identity
+Since $H(s)=\langle(1,1),\gamma(s)\rangle$, the curvature bound also gives $|H''(s)|\le1/r$. Thus on the symmetric local arc,
+\begin{equation}\label{eq:localH}
+H(s)-S=h_1s+R_H(s),\qquad |h_1|\le1/\sqrt5,\qquad
+|R_H(s)|\le s^2/(2r).
+\end{equation}
+Put $M=\sqrt{\pi B}$, $f=e^{-BE}$, and $g=e^{-\pi^2Bs^2}$. The exact identity remains
 \begin{equation}\label{eq:erroridentity}
 S_0-S=M\int_I(H-S)e^{-BE}\,ds+(S-2r)(D_N-1).
 \end{equation}
-On the local arc, \eqref{eq:localenergy} and \eqref{eq:HLipschitz} bound the first absolute moment by
-\begin{equation}\label{eq:firstlocal}
-\frac{M}{\sqrt5}\int_{\R}|s|e^{-aBs^2}\,ds
-=\frac{\sqrt\pi}{\sqrt5\,a\sqrt B}<\frac1{9\sqrt B}.
-\end{equation}
-The final inequality follows from $81(22/7)<5(307/40)^2$. Outside the local arc, $|H-S|\le(c-2)r$ and the normalized mass is below $1/(1000B)$. The other term of \eqref{eq:erroridentity} is below $501(c-2)r/(1000B)$. Hence
+The gain comes from subtracting the zero
+$\int_{-1/4}^{1/4}h_1s\,g(s)\,ds=0$ before taking absolute values. This symmetry is in arclength, not an arbitrary horizontal panel. Using \eqref{eq:densitycomparison} and \eqref{eq:localH},
 \begin{align}
-|S_0-S|&<\frac1{9\sqrt B}+\frac{251(c-2)r}{500B}\notag\\
-&<\frac1{\sqrt B}\left(\frac19+\frac{251}{40000}\right)
-<\frac1{8\sqrt B}.\label{eq:firstbound}
+\left|M\int_{-1/4}^{1/4}(H-S)f\,ds\right|
+&\le \frac{M}{2r}\int_{\R}s^2e^{-aBs^2}\,ds
++\frac{34BM}{\sqrt5}\int_{\R}|s|^5e^{-aBs^2}\,ds\notag\\
+&=\frac{\pi}{4a^{3/2}rB}
++\frac{68\sqrt\pi}{\sqrt5\,a^3B^{3/2}}
+<\frac1{20rB}.\label{eq:firstlocal}
 \end{align}
-We used $c-2<1/8$, $r/\sqrt B=1/\sqrt{20(b+2)}<1/10$, and $1/8-1/9-251/40000=2741/360000>0$.
-
-The true sum lies in $[2r,cr]$, so projection cannot increase its error. On this range the derivative of $g(s)=s(s-2r)$ is at most $2(c-1)r$. Therefore
+Here the Gaussian moments are $\sqrt\pi/(2(aB)^{3/2})$ and $2/(aB)^3$. For explicit constant checks,
 \[
-|Q_*-Q|<\frac{(c-1)r}{4\sqrt B}
-=\frac{c-1}{4\sqrt{20(b+2)}}<\frac9{320}<\frac1{32},
+400(22/7)^2<9(307/40)^3,\qquad
+544^2(22/7)<5(307/40)^6.
 \]
-using $c-1<9/8$ and $\sqrt{20(b+2)}>10$. This proves Theorem~\ref{thm:single} without invoking the older $1/8$ concentration theorem.
+They imply $\pi/(4a^{3/2})<3/80$ and $68\sqrt\pi/(\sqrt5a^3)<1/8$. The additional factor $r/\sqrt B<1/10$ then gives $3/80+1/80=1/20$ in \eqref{eq:firstlocal}.
+
+The outer normalized mass is below $1/(1000B)$, and the normalizer error is below $501/(1000B)$. Since both $|H-S|$ and $S-2r$ are at most $(c-2)r$, the corresponding terms of \eqref{eq:erroridentity} total less than $251(c-2)r/(500B)$. Therefore
+\begin{align}
+|S_0-S|
+&<\frac rB\left(\frac1{20N}+\frac{251(c-2)}{500}\right)\notag\\
+&<\frac rB\left(\frac1{300}+\frac{251}{4000}\right)
+=\frac{793r}{12000B}<\frac r{15B}.\label{eq:firstbound}
+\end{align}
+We used $N\ge15$, $c-2<1/8$, and the positive margin $1/15-793/12000=7/12000$.
+
+Projection onto $[2r,cr]$ cannot increase sum error. The derivative of $g_r(t)=t(t-2r)$ on this range is at most $2(c-1)r$, so
+\[
+|Q_*-Q|<\frac{2(c-1)N}{15B}
+=\frac{c-1}{150(b+2)}
+<\frac3{400(b+2)}.
+\]
+This proves Theorem~\ref{thm:single}. It changes the analytical error bound, not the integral, its domain, or the work needed to evaluate it.
 
 \subsection{From an exact expression to an actual enclosure}
 Theorem~\ref{thm:single} concerns the exact integral. It does not produce a numerical value for it. For sum recovery, a validated absolute error $1/16$ in $S_0$ already leaves total sum error below $1/4$; nearest-integer rounding is unambiguous. All scalar arithmetic belongs in that numerical error.
@@ -228,11 +245,11 @@ For a constant-accuracy squared-distance value, use the stronger sufficient tole
 \begin{equation}\label{eq:numericaltolerance}
 |\widehat S_0-S_0|\le\frac1{128r}.
 \end{equation}
-With exact projection and quadratic evaluation, the total distance error is below $1/32+(c-1)/64=(c+1)/64$. A separately certified final-stage arithmetic error at most $1/128$ gives
+With exact projection and quadratic evaluation, the numerical contribution is at most $(c-1)/64$. A separately certified final-stage arithmetic error at most $1/128$, added to Theorem~\ref{thm:single}, gives
 \begin{equation}\label{eq:finalnumeric}
-|\widehat Q-Q|<\frac{2c+3}{128}<\frac1{16}.
+|\widehat Q-Q|<\frac3{400(b+2)}+\frac{c-1}{64}+\frac1{128}<\frac1{32}.
 \end{equation}
-The final allowance covers numerical projection, root use and quadratic arithmetic. It is not absorbed into an integral-error estimate.
+The final allowance covers numerical projection, root use and quadratic arithmetic relative to their exact values. It is not absorbed into an integral-error estimate. The last comparison uses $b\ge4$ and $c-1<9/8$. The frozen numerical fixtures retain their earlier, more conservative analytical allowance of $1/32$ and report total radii below $1/16$; they have not been relabeled as realizations of this sharper bound.
 
 Here is an explicit allocation for \eqref{eq:numericaltolerance}. Compute integers $R=\lceil\sqrt N\rceil$, $K=\lceil\sqrt B\rceil$ and set $\delta=1/(128R)$, $\overline M=2K>M$. From \eqref{eq:range}, $0\le Y_B<N$. If approximations have absolute errors $\varepsilon_r,\varepsilon_M,\varepsilon_Y$, and the final multiply/add error is $\varepsilon_{\rm op}$, then
 \begin{equation}\label{eq:scalarbudget}
@@ -248,40 +265,269 @@ whenever $\varepsilon_Y\le1$. Expand $\widehat M\widehat Y-MY=M(\widehat Y-Y)+\w
 \end{equation}
 Each contribution in \eqref{eq:scalarbudget} is at most $\delta/4$. These tolerances have reciprocal logarithms $O(b)$. Scalar precision is polynomial in bit length, but this argument supplies no work bound for obtaining $\varepsilon_Y$.
 
-\subsection{Revision 2: a 2048-bit analytical corollary}\label{sec:2048}
-This revision adds a specialization of the preceding proof, not a new large-input experiment. It retains the original publication date and all earlier numerical records. The factor-size assumption is relevant to the two-prime RSA setting in FIPS 186-5, \S5.1, which requires equal prime bit lengths, each half the modulus bit length \cite{fips}. The theorem below does not infer those assumptions from a public integer's length alone.
+\subsection{The 2048-bit family and the existing numerical budgets}\label{sec:2048}
+The factor-size assumption is relevant to the two-prime RSA setting in FIPS 186-5, \S5.1, which requires equal prime bit lengths, each half the modulus bit length \cite{fips}. Length alone does not establish that factorization promise.
 
-\begin{corollary}[2048-bit product with two 1024-bit primes]\label{cor:2048}
-Let $N$ have bit length 2048 and be the product of distinct 1024-bit odd primes $p>q$. Then $p<2q$, $B=41000N$, and Theorems~\ref{thm:normalizer} and~\ref{thm:single} apply. In particular,
+\begin{corollary}[2048-bit analytical accuracy]\label{cor:2048}
+Let $N$ have bit length 2048 and be the product of distinct 1024-bit odd primes $p>q$. Then $p<2q$, $B=41000N$, and
 \begin{equation}\label{eq:2048exact}
-\boxed{|Q_*-Q|<\frac{3/\sqrt2-1}{4\sqrt{41000}}
-<\frac{277}{200000}=0.001385.}
+\boxed{|Q_*-Q|<\frac3{820000}<0.000003659.}
 \end{equation}
-If a numerical evaluation additionally satisfies \eqref{eq:numericaltolerance}, and its output has a separately certified absolute error at most $1/128$ relative to $g_r(\Pi_N(\widehat S_0))$, where $g_r(s)=s(s-2r)$ uses the exact root $r$, then
+If a computed $\widehat S_0$ satisfies \eqref{eq:numericaltolerance}, and the output $\widehat Q$ has separately certified error at most $1/128$ relative to $g_r(\Pi_N(\widehat S_0))$ with the exact $r$, then
 \begin{equation}\label{eq:2048numeric}
-\boxed{|\widehat Q-Q|<\frac{277}{200000}
-+\frac{c-1}{64}+\frac1{128}<\frac{27}{1000}.}
+\boxed{|\widehat Q-Q|<\frac3{820000}+\frac{13}{512}
+<\frac{127}{5000}=0.0254.}
 \end{equation}
 \end{corollary}
 \begin{proof}
-The prime lengths give $2^{1023}\le q<p<2^{1024}\le2q$. Thus the balance promise holds, and $20(b+2)=20\cdot2050=41000$. Substitute this value into Theorem~\ref{thm:single}. For the displayed rational bound, elementary squaring gives
+The prime lengths imply $2^{1023}\le q<p<2^{1024}\le2q$, and $20(b+2)=41000$. Substitution into Theorem~\ref{thm:single} gives \eqref{eq:2048exact}. The numerical sum error propagates by nonexpansive projection and $|g_r'|\le2(c-1)r$. Its distance contribution is at most $(c-1)/64<9/512$; adding $1/128$ gives $13/512$. Finally,
 \[
-c<\frac{212133}{100000},\qquad \sqrt{41000}>\frac{5062}{25},\qquad
-\frac{112133}{80992000}<\frac{277}{200000}.
-\]
-Indeed, $2\cdot212133^2>9\cdot100000^2$, $5062^2<41000\cdot25^2$, and $112133\cdot200000<277\cdot80992000$. These are integer comparisons, so no decimal estimate is needed.
-
-Projection onto the exact sum range is nonexpansive. The derivative bound $|g'|\le2(c-1)r$ sends the sum tolerance $1/(128r)$ to distance error at most $(c-1)/64$. Add the exact-expression bound and the separate final-stage allowance. Since $c-1<9/8$,
-\[
-\frac{277}{200000}+\frac{c-1}{64}+\frac1{128}
-<\frac{277}{200000}+\frac{13}{512}
-=\frac{42841}{1600000}<\frac{27}{1000}.
+\frac{127}{5000}-\frac{13}{512}-\frac3{820000}
+=\frac3{524800}>0.
 \]
 \end{proof}
 
-The first assertion is an analytical guarantee for every product satisfying the hypotheses, including those of 2048 bits. The second is conditional on obtaining a numerical enclosure to the stated accuracy. Neither assertion establishes that the required integration is feasible, or that any 2048-bit factor has been recovered. No 2048-bit integral, sum, or distance value has been computed here. The largest centered-integral numerical input remains $N=15$.
+The two prime lengths and the product length are separate hypotheses: two 1024-bit primes do not alone force a 2048-bit product. The former revision's analytical bound $0.001385$ remains valid; \eqref{eq:2048exact} is a stronger proof for the same estimator, not a measured improvement in error or runtime. The new conditional numerical bound likewise does not supply its evaluation certificates.
 
-The revision's thirteen fixed integer/rational checks audit the substitutions and constants only; they generate no primes and evaluate no large-input integral. The two prime lengths and the product length are separate hypotheses: two 1024-bit primes do not by themselves force a 2048-bit product. For a complete 2048-bit evaluation, build, setup, online integration, final verification, index storage, and peak storage remain unmeasured. The earlier small-fixture timings cannot fill those six gaps.
+No 2048-bit integral, numerical distance, or factor has been computed. The largest centered-integral numerical input is now $N=143$, eight bits. Construction, setup, online integration, verification, index storage and peak storage for a complete 2048-bit evaluation remain unmeasured. Tiny-fixture timings cannot supply those costs.
+
+\section{Energy-coordinate normalization with a different weight}\label{sec:jacobian}
+The next construction changes the integrand. It is an exact analytical expression; none of the numerical fixtures below implements it. Wherever $E(x)>0$, define
+\begin{equation}\label{eq:Jdefinition}
+J_N(x)=\frac{|E'(x)|}{2\sqrt{E(x)}}=|(\sqrt E)'(x)|.
+\end{equation}
+Assign zero at the isolated zero of $E$, which changes no integral. For $u=N/x^2$,
+\[
+E'=2\pi\{\sin(\pi x)\cos(\pi x)-u\sin(\pi N/x)\cos(\pi N/x)\}.
+\]
+Cauchy--Schwarz gives
+\begin{equation}\label{eq:Jbound}
+|E'|\le2\pi\sqrt E\sqrt{\cos^2(\pi x)+u^2\cos^2(\pi N/x)}
+\le2\pi w\sqrt E,\qquad 0\le J_N\le\pi w
+\end{equation}
+almost everywhere. In particular the weight is bounded and integrable. Put
+\begin{equation}\label{eq:Jintegrals}
+\widetilde Z_B=\int_IJ_Ne^{-BE}\,dx,\qquad
+\widetilde Y_B=\int_I(H-2r)J_Ne^{-BE}\,dx,\qquad
+\widetilde M=\sqrt{B/\pi},
+\end{equation}
+and set $\widetilde D=\widetilde M\widetilde Z_B$,
+$\widetilde S_0=2r+\widetilde M\widetilde Y_B$,
+$\widetilde S_*=\Pi_N(\widetilde S_0)$ and
+$\widetilde Q_*=\widetilde S_*(\widetilde S_*-2r)$.
+
+\subsection{The two local branches and their Gaussian mass}
+On $0<|s|\le1/4$, each coordinate displacement from $(q,p)$ has magnitude at most $1/4$. The horizontal coordinate increases and the vertical one decreases. Since $\sin(2\pi z)$ has the sign of $z$ on this displacement range, the derivative of each squared-sine term is positive for $s>0$ and negative for $s<0$. Thus $E_s$ has the sign of $s$.
+
+Let $t_0=\sqrt a/4$. Both local endpoints have energy at least $a/16$, so the intermediate-value theorem gives two local monotone branches on which $t=\sqrt E$ ranges from zero to $t_0$. Their union is called the core. These branches are centered at the unknown factor point and serve only in the proof; their efficient construction is not supplied. On either branch $J_N\,dx=|dt|$. Hence the normalized core mass is exactly
+\[
+2\sqrt{B/\pi}\int_0^{t_0}e^{-Bt^2}\,dt.
+\]
+Outside the core, $E\ge3/(4N)$. This follows from \eqref{eq:outerenergy} outside the original local arc, and from $E\ge a/16>3/(4N)$ on its remaining pieces.
+
+\begin{theorem}[Jacobian normalizer]\label{thm:Jnormalizer}
+For $T=T(N,B)$ as in \eqref{eq:tails}, and
+\[
+G_J=\frac4{\sqrt{\pi aB}}e^{-aB/16},
+\]
+one has
+\begin{equation}\label{eq:Jnormalizer}
+1-G_J\le\widetilde D\le1+T,\qquad
+\boxed{|\widetilde D-1|<\frac1{1000NB}.}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The missing normalized Gaussian tail beyond $t_0$ is at most $G_J$. By \eqref{eq:Jbound}, the outside-core mass is at most
+$\widetilde M\pi r e^{-3B/(4N)}=T$. Writing the full mass as one minus the missing Gaussian part plus the outside-core part proves the enclosure and
+$|\widetilde D-1|\le\max\{G_J,T\}$.
+
+The earlier tail estimate \eqref{eq:Tspecial} gives
+\[
+NBT<N\,2^{-22-(23/2)b}<2^{-22-(21/2)b}\le2^{-64}<1/1000.
+\]
+Since $a>7$, $\pi>3$ and $a/16>1/3$,
+$G_J<B^{-1/2}e^{-B/3}$. Also $N\le B/120$ and the positive cubic exponential term gives $e^{B/3}\ge B^3/162$. Therefore
+\[
+NBG_J<\frac{B^{3/2}}{120}e^{-B/3}
+\le\frac{27}{20B^{3/2}}<\frac{27}{20B}
+\le\frac3{4000}<\frac1{1000}.
+\]
+The minimum $B=1800$ suffices for the last comparison.
+\end{proof}
+
+\subsection{Paired branches and the stronger distance bound}
+Let $v_+(t)$ and $v_-(t)$ be the positive and negative arclength magnitudes at core level $t$. The energy bounds give
+$t/\pi\le v_\pm\le t/\sqrt a$. For $t>0$,
+\[
+0\le v_\pm-\frac t\pi
+=\frac{\pi^2v_\pm^2-t^2}{\pi(\pi v_\pm+t)}
+\le\frac{34v_\pm^3}{\pi^2}
+\le\frac{34t^3}{\pi^2a^{3/2}},
+\]
+and continuity handles $t=0$. Both magnitudes lie in an interval of that same length. Thus, with $C=34/(\pi^2a^{3/2})$,
+\begin{equation}\label{eq:branchpair}
+|v_+-v_-|\le Ct^3,\qquad
+|H(v_+)+H(-v_-)-2S|
+\le\frac C{\sqrt5}t^3+\frac{t^2}{ra}.
+\end{equation}
+The second assertion uses \eqref{eq:localH}. It requires no exact symmetry of the hyperbola or its energy.
+
+\begin{theorem}[Accuracy with the Jacobian weight]\label{thm:Jaccuracy}
+Under \eqref{eq:promise},
+\begin{equation}\label{eq:Jaccuracy}
+\boxed{|\widetilde S_0-S|<\frac1{25rB}},\qquad
+\boxed{|\widetilde Q_*-Q|<\frac9{100B}.}
+\end{equation}
+For the family in Corollary~\ref{cor:2048}, the latter bound is $9/(4100000N)$.
+\end{theorem}
+\begin{proof}
+Pair the two core branches and integrate the positive majorant in \eqref{eq:branchpair} over $t\ge0$:
+\begin{align}
+\left|\widetilde M\int_{\rm core}(H-S)J_Ne^{-BE}\,dx\right|
+&\le\sqrt{B/\pi}\int_0^\infty
+\left(\frac C{\sqrt5}t^3+\frac{t^2}{ra}\right)e^{-Bt^2}\,dt\notag\\
+&=\frac1{4arB}
++\frac{17}{\sqrt5\,\pi^{5/2}a^{3/2}B^{3/2}}.\label{eq:Jcore}
+\end{align}
+The two half-line Gaussian moments are $1/(2B^2)$ and $\sqrt\pi/(4B^{3/2})$. Since $a>15/2$ and
+$680^2<5\cdot3^5(307/40)^3$, the coefficients in \eqref{eq:Jcore} are respectively below $1/30$ and $1/40$. Using $r/\sqrt B<1/10$, the core contribution is below $43/(1200rB)$.
+
+The exact identity is
+\[
+\widetilde S_0-S
+=\widetilde M\int_I(H-S)J_Ne^{-BE}\,dx
++(S-2r)(\widetilde D-1).
+\]
+The outer centered moment and normalizer error must be added in absolute value. Their total is less than
+\[
+(c-2)r\{T+\max(G_J,T)\}
+<\frac{2(c-2)r}{1000NB}<\frac1{4000rB}.
+\]
+Consequently
+\[
+|\widetilde S_0-S|
+<\frac1{rB}\left(\frac{43}{1200}+\frac1{4000}\right)
+=\frac{433}{12000rB}<\frac1{25rB},
+\]
+with positive coefficient margin $47/12000$. Projection and the quadratic derivative bound give
+$|\widetilde Q_*-Q|<2(c-1)/(25B)<9/(100B)$.
+\end{proof}
+
+The outside-core estimate is analytical; its proof describes the core using the unknown factor point. It is not an efficiently constructed exclusion cover from $N$. Globally the absolute Jacobian still counts every monotone energy branch. Moreover, $|E'|$ has cusps at positive-energy critical points, and direct interval division by $\sqrt E$ can meet $0/0$ near the zero. The analytic Taylor/DFT criterion in the next section does not automatically apply to this weight. A validated branch partition, regularity analysis and numerical enclosure method would be additional work. No Jacobian-weighted numerical trial is reported.
+
+\section{Global integration cost and a certified-cover criterion}\label{sec:cover}
+This section concerns the original analytic integrand. Normalize its amplitude by defining
+\begin{equation}\label{eq:Cintegrand}
+C_N=Y_B/r=\int_I f_N(x)\,dx,\qquad
+f_N(x)=(H(x)/r-2)w(x)e^{-BE(x)}.
+\end{equation}
+For real $x\in I$,
+\begin{equation}\label{eq:amplitude}
+0\le(H/r-2)w\le(c-2)\sqrt5<1/3,
+\end{equation}
+using $c<17/8$ and $\sqrt5<8/3$. The analytic estimates need $N\ge15$; the semiprime promise is used when invoking the normalizer or interpreting the result as a factor-sum approximation.
+
+\subsection{A lower bound for an explicitly restricted panel model}
+Consider a partition into real panels $J_j$ of lengths $\ell_j$. On each panel the method separately encloses the two sine-squared ranges, adds those independent ranges to obtain an energy lower bound $e_j$, and uses an amplitude upper bound $A_j\ge\sup_{J_j}(H/r-2)w$. Its entire upper certificate is the nonnegative sum
+\begin{equation}\label{eq:restrictedmodel}
+U=\sum_j\ell_j A_j e^{-Be_j}.
+\end{equation}
+The model permits arbitrary adaptation and exact arithmetic. It excludes correlated arithmetic exclusions, cancellations between panels, and replacing part of the sum with a separate global theorem.
+
+\begin{proposition}[Independent-range panel count]\label{prop:panelcount}
+If \eqref{eq:restrictedmodel} certifies $C_N\le U\le1/\sqrt B$, it uses
+\begin{equation}\label{eq:panelcount}
+K>\frac{\sqrt N}{25}.
+\end{equation}
+For a 2048-bit input this implies $K>2^{1018}$ within this model only.
+\end{proposition}
+\begin{proof}
+On the band $J=[r/\sqrt2,3r/4]$, let $t=x/r$. The decreasing function $t+1/t-2$ is at least $3/4+4/3-2=1/12$, while $w\ge1$. A panel of length at least one contains a full period of $\sin^2(\pi x)$. Its reciprocal-coordinate range has length
+$N\ell_j/(\alpha_j\beta_j)\ge\ell_j$, since its endpoints lie in $I$ and $\alpha_j\beta_j\le N$. Thus both independent exact sine-squared ranges are $[0,1]$, and any valid independently summed lower bound has $e_j\le0$.
+
+If this panel meets $J$, its amplitude upper bound is at least $1/12$, so its contribution to $U$ is at least $1/12$. This exceeds $1/\sqrt B$ because $B\ge1800>144$. Every panel meeting $J$ must therefore have length less than one. Those panels cover $J$, so
+\[
+K>|J|=(3/4-1/\sqrt2)r>r/25,
+\]
+where $1/\sqrt2<71/100$. For 2048 bits, $N\ge2^{2047}$ implies $r>2^{1023}$, and $25<32$ gives the final assertion.
+\end{proof}
+
+The target is deliberately loose: under \eqref{eq:promise}, $C_N\le(c-2)Z_B<1/(4\sqrt B)$ follows from Theorem~\ref{thm:normalizer}. A sufficiently accurate enclosure can meet $1/\sqrt B$. Proposition~\ref{prop:panelcount} is not a lower bound for correlated certificates, arbitrary integrators, or factorization.
+
+\subsection{An analytic neighborhood with an explicit magnitude bound}
+Put $K_B=\lceil\sqrt B\rceil$ and $R_B=1/(64K_B)$. For a real center $u\in I$, the disk $|z-u|\le R_B$ has $r/2<|z|<2r$, hence $|N/z|<2r$ and $|N/z^2|<4$. The four zeros of $1+N^2/z^4$ have modulus $r$ and arguments $\pi/4,3\pi/4,5\pi/4,7\pi/4$, outside this disk. Thus the branch of $w$ positive at $u$ is analytic throughout the disk, with $|w(z)|<5$ and $|H(z)/r-2|<6$.
+
+Writing $z=x+iy$ gives $|y|\le R_B$ and $|\operatorname{Im}(N/z)|\le4R_B$. The identities
+$\operatorname{Re}\sin^2(a+it)\ge-\sinh^2t$ and
+$|\sinh t|\le2|t|$ for $|t|\le1$ yield
+\[
+-\operatorname{Re}E(z)\le68\pi^2R_B^2<680R_B^2.
+\]
+Since $BR_B^2\le1/4096$, one has
+$|e^{-BE(z)}|\le e^{680/4096}<e^{1/6}<2$. Therefore
+\begin{equation}\label{eq:complexbound}
+|f_N(z)|<M_0:=60\qquad(|z-u|\le R_B).
+\end{equation}
+The pole, branch and magnitude controls depend only on $N$. This is a centered-integrand version of the earlier bounded-disk Taylor construction \cite{moment}.
+
+\subsection{Cover construction, omitted contribution and retained quadrature}
+\begin{theorem}[Conditional cover-compression criterion]\label{thm:cover}
+Let $0<\epsilon\le1$. Suppose a verified certificate supplies a union $\mathcal R$ of $m$ retained intervals of total length $L$ and proves
+\begin{equation}\label{eq:omittedbudget}
+0\le\int_{I\setminus\mathcal R}f_N(x)\,dx\le\epsilon/4.
+\end{equation}
+The work to construct and verify the certificate is charged in full. Suppose its endpoints have explicit rational or quadratic-algebraic descriptions of at most $P_c$ bits, with validated arithmetic.
+
+There is a local quadrature specification with at most
+\begin{equation}\label{eq:coverpanels}
+K\le m+128K_BL
+\end{equation}
+panels and total absolute error at most $\epsilon$ in $C_N$. Conditional on polynomial-cost validated routines for the algebraic endpoints, elementary complex functions, roots of unity and finite sums, its additional bit cost is
+\begin{equation}\label{eq:covercost}
+O\!\left((m+K_BL)\,
+\operatorname{poly}\bigl(b+\log(1/\epsilon)+P_c+\log(m+1)\bigr)\right).
+\end{equation}
+Thus a polynomial-time cover construction and verification, $P_c=\operatorname{poly}(b)$, $m+K_BL=\operatorname{poly}(b)$ and $\epsilon=2^{-\operatorname{poly}(b)}$ would suffice for polynomial additional integration work.
+\end{theorem}
+\begin{proof}
+If $L=0$, the omitted bound already suffices. Otherwise subdivide each retained component into panels of width at most $R_B/2$. Summing the ceiling bounds gives \eqref{eq:coverpanels}. For a panel centered at $u$, write
+\[
+f_N(u+(R_B/2)t)=\sum_{k\ge0}\gamma_k t^k.
+\]
+Cauchy's estimate and \eqref{eq:complexbound} give $|\gamma_k|\le M_0 2^{-k}$; points on the real panel have $|t|\le1/2$. Let $\omega_j=e^{2\pi ij/J}$ and define the exact discrete coefficients
+\[
+d_k=\frac1J\sum_{j=0}^{J-1}
+f_N(u+(R_B/2)\omega_j)\omega_j^{-k},
+\qquad0\le k<J.
+\]
+Absolute convergence and roots-of-unity orthogonality give
+\begin{equation}\label{eq:DFTalias}
+d_k=\sum_{s\ge0}\gamma_{k+sJ},\qquad
+|d_k-\gamma_k|\le
+\frac{M_0\,2^{-k-J}}{1-2^{-J}}.
+\end{equation}
+On $|t|\le1/2$, the Taylor tail is at most
+$(4/3)M_0\,4^{-J}$; aliasing is at most $(8/3)M_0\,2^{-J}$. Their sum is bounded by $4M_0\,2^{-J}$. Integration over total retained length $L$ therefore has error at most $4M_0L\,2^{-J}$. Choose
+\begin{equation}\label{eq:DFTdegree}
+J=\max\!\left\{1,\left\lceil\log_2\frac{16M_0L}{\epsilon}\right\rceil\right\}
+\end{equation}
+to allocate at most $\epsilon/4$ to these analytic errors.
+
+If every computed coefficient has error at most
+$\eta=\epsilon/(8L)$, using $\sum_{k=0}^{J-1}|t|^k\le2$ and integrating gives a further error at most $2\eta L=\epsilon/4$. Allocate another $\epsilon/4$ to polynomial integration, endpoint representation and accumulated arithmetic. Coverage changes from approximate endpoints, including boundary slivers, belong in this allowance. Adding \eqref{eq:omittedbudget} proves the total error claim.
+
+Since $L<r$, one has $J=O(b+\log(1/\epsilon))$. The coefficients are bounded averages with no growing interpolation norm, and even naive $O(J^2)$ sums suffice. If $L$ is too small to matter, \eqref{eq:amplitude} bounds its entire contribution directly. Under the stated validated-arithmetic assumptions, these facts and \eqref{eq:coverpanels} yield \eqref{eq:covercost}. Arbitrary exact-real endpoints, free coverage, and free verification have not been assumed.
+\end{proof}
+
+A concrete sufficient version of \eqref{eq:omittedbudget} covers the complement by disjoint intervals $D_j$ of lengths $\ell_j$ with certified lower energies $\lambda_j\ge0$ and verifies
+\begin{equation}\label{eq:masssum}
+\frac13\sum_j\ell_j e^{-B\lambda_j}\le\epsilon/4.
+\end{equation}
+Merely showing $\lambda_j>0$ does not prove this quantitative sum. Section~\ref{sec:profiles} exhibits tiny fixtures where discarding all positive-energy panels violates the sum tolerance by over a factor of 100.
+
+The earlier integer-window construction has total retained length below two but visits $\Theta(\sqrt N)$ neighborhoods \cite{moment}. Its $O(\sqrt{Nb})$ local panel count and arithmetic-conditioned $O(\sqrt N\,\operatorname{poly}(b))$ bit cost do not meet the compression condition. A short retained length alone is insufficient.
+
+Theorem~\ref{thm:cover} applies to the original analytic $f_N$. It does not apply automatically to \eqref{eq:Jdefinition}: the absolute-value cusps and behavior near the energy zero require their own branch partition, regularity and numerical error analysis. Neither a cheap global cover nor an implementation of this Taylor/DFT specification is supplied here. Sharper analytical accuracy alone does not construct either one.
 
 \section{Whole-block mass certificates from integer projections}
 The next statement concerns arbitrary $N>0$ on $I=[\sqrt{N/2},\sqrt N]$; it needs no primality or factor information. It gives a quantitative integration use for an arithmetic projection certificate.
@@ -368,7 +614,7 @@ Indeed, $E(x)\le1/N$ and \eqref{eq:rounding} force $uv=N$ by \eqref{eq:integerga
 
 For comparison, independent sine-range boxes over a real panel of width at least one each include a full range $[0,1]$, because both coordinate ranges have width at least one on $I$. Their energy lower bound is zero. Such a panel has density upper bound at least $\sqrt2$, so a normalizer upper certificate $Z\le4/\sqrt B$ with $B\ge1800$ cannot retain it. That particular procedure needs more than $(1-1/\sqrt2)\sqrt N$ panels. This restricted observation does not apply to correlated certificates, all ratio computations, or arbitrary evaluators.
 
-\section{An exact rational certificate for the fixed grid failure}
+\section{An exact rational certificate for the fixed grid failure}\label{sec:grid}
 The earlier note \cite{moment} exhibited false convergence for $N=2491=47\cdot53$, $B=697480$: the trapezoid grids with $4,8,16,32,64$ panels share a misleading best node. The new program \path{rational_counterexample.py} proves the finite inequalities using integer dyadic intervals, exact fractions, integer square roots, and explicit Taylor remainders. It accepts no target arguments. Floating-point timers do not enter certificate comparisons.
 
 \subsection{Enclosures without a numerical transcendental backend}
@@ -411,56 +657,99 @@ These statements concern exact finite sums, conditional on written analytic lemm
 
 All 89 source checks pass. Independent replay reproduces every non-timing certificate field exactly. An additional bounded audit passes 484 comparisons covering outward arithmetic and exact known trigonometric values; no correctness fault was found for this fixed certificate. The branch argument above is an explicit obligation beyond the rational tangent identity alone. Python execution and the written real-analysis arguments remain trust assumptions. This is not proof-assistant verification.
 
-\section{Evidence, cost accounting and reproducibility}
-The evidence has distinct scopes. Nineteen fixed rational comparisons check constants in the normalizer proof. An independent analytic audit passes 21 supplemental exact comparisons and reviews the geometric and tail arguments. Two fixed block certificates exclude $[57,63]$ and retain $[52,54]$ for the known 13-bit product $5353$. The rational grid certificate performs 89 checks on the known 12-bit product $2491$. Those three diagnostics do not numerically integrate the centered formula; the separate $N=15$ illustration below is the only new integration trial.
+\section{Evidence, diagnostics and resource accounting}\label{sec:profiles}
+The earlier scientific files remain byte-identical: the 19 normalizer constant checks, 21 independent diagnostics, two fixed block certificates, 89 rational grid checks, 484 supplemental arithmetic checks, the original $N=15$ interval record, and the 13 revision-2 constants retain their separate scopes. Revision 3 adds 30 fixed global-bound comparisons, 12 cost comparisons and 17 independent refinement-audit comparisons. Written calculus, branch and coverage proofs remain mathematical inputs; finite constant checks are not formal verification.
+
+\subsection{Four fixed original-form calculations}
+The predeclared list is exactly $N\in\{15,35,77,143\}$. It repeats the previous $N=15$ fixture and adds three unique inputs, with largest bit length eight. The complete original centered integral is enclosed by a dyadic partition with caps of 20,000 panels and 30 online seconds per input. All four finish within both caps; no failure is omitted. Known witnesses $(3,5),(5,7),(7,11),(11,13)$ enter only the final algebraic containment checks.
 
 \begin{table}[htbp]
 \centering\small
-\begin{tabularx}{\linewidth}{@{}p{0.12\linewidth}X@{}}
+\begin{tabular}{@{}rrrrrr@{}}
 \toprule
-Cost & Recorded scope for the exact rational grid certificate\\
+$N$ & Bits & $B$ & Panels & Evaluations & $Q$-radius below\\
 \midrule
-$T_{\rm build}$ & Interpreted Python. Building the Machin interval took 0.304 ms; interpreter startup and imports are excluded from these phase timings.\\
-$T_{\rm setup}$ & Fixed-domain roots, nodes and setup checks: 3.511 ms.\\
-$T_{\rm online}$ & Energy enclosures at 65 fixed nodes: 32.436 ms. No factor search or numerical integration.\\
-$T_{\rm verify}$ & Remaining exact checks and certificate construction: 1.967 ms.\\
-$S_{\rm index}$ & Zero bytes of precomputed factor-index data. All fixtures and constants are explicitly supplied.\\
-$S_{\rm peak}$ & Whole-process resident high-water mark: 9,472 KiB, including Python; not a per-node memory measurement.\\
+15 & 4 & 1,800 & 327 & 653 & 0.047892\\
+35 & 6 & 5,600 & 325 & 649 & 0.047302\\
+77 & 7 & 13,860 & 1,296 & 2,591 & 0.047676\\
+143 & 8 & 28,600 & 334 & 667 & 0.046943\\
 \bottomrule
-\end{tabularx}
-\caption{One fixed certificate run. Output serialization is excluded from phase timings. These observations support no asymptotic runtime extrapolation.}
+\end{tabular}
+\caption{Four fixed original-form inputs. Radius displays are rounded upward from exact rational endpoints; all are below $1/16$. These records retain the earlier analytical allowance $1/32$.}
+\label{tab:profiles}
 \end{table}
 
-The block fixture records two certificates and zero numerical sine or exponential evaluations. Its construction and verification times remain in the JSON; they are not scaling measurements. A future general centered-integral evaluator must additionally count projection selection, global coverage, retained quadrature, scalar precision, final verification and memory. Replacing the normalizer does not make that global work disappear.
+Interval endpoint maps and integrand ranges give outward panel contributions. Floating priority controls refinement order only. A fresh endpoint accumulation and exact rational dyadic coverage checks verify the completed partition. Every $S_0$ interval has width at most $1/(64\sqrt N)$, so its midpoint meets \eqref{eq:numericaltolerance}. Interval projection and quadratic arithmetic are propagated together with the older analytical allowance $1/32$. The records have not been reprocessed using the sharper theorem; their radii are not numerical realizations of the 2048-bit bound $0.0254$.
 
-\subsection{One bounded numerical illustration of the centered formula}
-The sole and largest centered-integral numerical fixture is $N=15$, $b=4$, $B=1800$; revision 2 adds no integration trial. It directly encloses $Y_B$, with no normalizer integral or ratio. A complete adaptive dyadic partition covers the entire spatial interval, using 327 final panels and 653 interval evaluations within limits of 20,000 panels and 30 seconds. Monotonicity of $H$ bounds the positive centered factor by endpoint values.
+The $N=15$ numerical endpoints, dyadic partition and evaluation count agree exactly with the earlier single-input record. That record's exact decimal estimate $2.03267$ and error below $0.047894$ remain valid. The other inputs are additional tiny diagnostics, not a scaling study. Sign-aware rational squaring verifies containment of $S^2-2S\sqrt N$ after integration.
 
-The endpoints, $\pi$, roots, prefactor, projection and quadratic are intervals. A fresh sum of the retained panel endpoints independently checks incremental updates. Exact rational leaf endpoints verify full coverage without gaps or overlaps. The saved $S_0$ width is at most $1/(64\sqrt N)$, so its midpoint meets \eqref{eq:numericaltolerance}.
-Outward-rounded displays are
-\begin{equation}\label{eq:toyintervals}
-\begin{aligned}
-S_0&\in[7.99803197267216,\ 8.00206428927532],\\
-Q&\in[1.98477617069869,\ 2.08055943440648].
-\end{aligned}
+\subsection{A small zero-retaining set does not certify small omitted mass}
+After integration, let $A$ be the union of final panels whose interval energy lower bound is strictly positive, and let $R$ be the remaining panels. This classifies enclosures; it does not change refinement, stopping or the integration formula. With $M=\sqrt{\pi B}$, define
+$d_-=1-1/(1000B)$ and $d_+=1+501/(1000B)$. If $L_A$ and $C_A$ are recorded lower bounds for $MZ_A$ and $MY_A$, and $U_R$ is an upper bound for $MZ_R$, Theorem~\ref{thm:normalizer} implies
+\begin{equation}\label{eq:profilefractions}
+\frac{Z_A}{Z_B}>\frac{L_A}{d_+},\qquad
+\frac{Z_R}{Z_B}<\frac{U_R}{d_-}.
 \end{equation}
-The second interval includes the analytic allowance $|Q_*-Q|<1/32$. Exact binary-rational endpoints in the JSON define the certificate; the midpoint radius is below $0.047892<1/16$. Exact comparisons with these endpoints also certify
-\begin{equation}\label{eq:toyestimate}
-\widehat Q=2.03267,\qquad |\widehat Q-Q|<0.047894<1/16.
+For a rational lower root bound $r_-\le r$, discarding $A$ would give
+\begin{equation}\label{eq:omissionfailure}
+S_0-S_{0,R}=MY_A\ge C_A,\qquad
+\frac{|S_0-S_{0,R}|}{1/(128r)}
+\ge128r_-C_A.
 \end{equation}
-Only afterward does the program consult $(3,5)$ and verify containment of $Q=64-16\sqrt{15}$ by sign-aware rational squaring inequalities.
 
-This run uses experimental \texttt{mpmath.iv} 1.3.0 at 50 digits. The arithmetic backend remains a trust assumption, unlike the exact rational grid certificate in Section 6. Independent fresh-process replays match every non-timing and non-RSS field. No formal verification is claimed. Import, setup, online and verification times are respectively $76.028$, $0.201$, $232.077$ and $3.881$ ms; there is no compilation or factor index. Peak whole-process RSS is 14,036 KiB. These costs describe one four-bit example and imply no runtime scaling law.
+Every partition has exactly one zero-retaining panel, of width less than $1/(100\sqrt B)$. Nevertheless, the certified positive-region mass fractions exceed respectively
+$0.971817$, $0.968078$, $0.990384$ and $0.967490$.
+The zero-retaining fractions are respectively below
+$0.020241$, $0.024135$, $0.007622$ and $0.024801$.
+All displays round outward from exact fractions. The omitted sum-error ratios in \eqref{eq:omissionfailure} exceed $122.412$, $123.047$, $500.673$ and $123.622$. Thus all four omitted regions carry over 96\% of mass and violate the sufficient sum tolerance by more than a factor of 100. Forty-eight exact comparisons verify parameters, accounting, widths, mass bounds and error ratios.
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/profiles.pdf}
+\caption{Fixed-input certificate diagnostics. (A) Lower bounds for the positive-energy region's fraction of total normalizer mass and upper bounds for the zero-retaining region, rounded outward to 0.01 percentage point. The bar heights need not sum to 100\%. (B) Original and cancellation-free expressions have identical final panel counts. These four predeclared 4--8-bit diagnostics imply no runtime speedup or scaling law.}
+\label{fig:profiles}
+\end{figure}
 
-The publication's full derivations are in \path{proofs/normalizer.md} and \path{proofs/blocks.md}. The four original fixed programs are under \path{code/}, with unchanged records under \path{data/}. Revision 2 adds its corollary proof and bounded exact checks separately. Independent audit receipts state their own proof and execution scope. Reproduction runs copies of the original programs in a temporary directory so frozen timing records remain intact.
+This failure is about an unjustified omission rule, not a general impossibility theorem. Positive energy close to the zero can still support nearly all the Gaussian mass. A constructive compression result must supply the quantitative budget in \eqref{eq:omittedbudget}.
 
+\subsection{Cancellation-free arithmetic changes rounding, not these partitions}
+A separate four-input ablation substitutes the exact identities
+\begin{equation}\label{eq:stableforms}
+H(x)-2r=\frac{(r-x)^2}{x},\qquad
+t=\min\{(c-2)r,\max\{0,MY_B\}\},\qquad Q_*=t(2r+t).
+\end{equation}
+The first uses $r^2=N$; the second follows from $S_*=2r+t$. These are the same estimator, with the same monotone endpoint bounds, interval precision, caps and stopping requirements.
+
+All four ablation calculations pass. Every dyadic partition, panel count and evaluation count is unchanged. The new $S_0$ and $Q$ intervals are nested in the original ones, but each positive $Q$-radius reduction is less than $10^{-40}$. Forty-seven comparisons verify these assertions, known-value containment and a fresh replay. This is a rounding-level improvement at 50 digits; no reduction in integration work or runtime speedup is established. These four ablation runs add no new unique input and do not implement the Jacobian weight.
+
+\subsection{All six costs and the arithmetic trust boundary}
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$N$ & Setup (ms) & Online (ms) & Verify (ms) & Process RSS (KiB)\\
+\midrule
+15 & 0.192 & 155.209 & 7.326 & 14,604\\
+35 & 0.135 & 222.422 & 6.278 & 14,604\\
+77 & 0.089 & 623.710 & 27.196 & 16,908\\
+143 & 0.166 & 155.292 & 6.381 & 16,908\\
+\bottomrule
+\end{tabular}
+\caption{Observed original-form diagnostic costs, rounded for display. Output serialization and separate fresh-process replay are excluded. RSS is a process-wide high-water mark, so later inputs can inherit earlier maxima.}
+\end{table}
+For $T_{\rm build}$, this is interpreted Python with no compilation; the numerical-library import alone took 35.968 ms. Interpreter startup and standard-library imports were unmeasured. $T_{\rm setup}$ covers roots, parameter and prefactor construction. $T_{\rm online}$ includes all adaptive panel evaluations, queue updates and stored mass enclosures. $T_{\rm verify}$ includes fresh sums, exact coverage and budget checks, profiles and algebraic post-checks. $S_{\rm index}=0$: there is no precomputed factor-location index. $S_{\rm peak}$ is whole-process RSS, including Python and libraries, not an isolated per-input memory measurement. The ablation has its own frozen phase record.
+
+Both numerical programs use experimental \texttt{mpmath.iv} 1.3.0 at 50 decimal digits. The backend and written uniform theorem remain trusted inputs; exact rational post-checks do not formally verify either. Fresh-process replays preserve every non-timing/non-RSS field. The exact-check replay excludes only the input-record hash that changes with fresh timings; its mathematical conclusions are identical.
+
+Programs and data are organized separately in the package. The revision-3 wrapper copies their unchanged bytes into the flat temporary layout expected by the scientific scripts, replays the fixed lists and constants, compares the records, and verifies that saved evidence remains unchanged. The historical replay helpers remain available. No wrapper or integrator accepts a general target. All 2048-bit statements in this revision are analytical or conditional; no cryptographic-size input was generated or evaluated.
+
+\FloatBarrier
 \section{Paths forward}
-The normalizer subproblem now has a uniform, factor-independent enclosure at the precision needed for the centered formula. The remaining integral still ranges over the full oscillatory arc. No step of the proof supplies its dominant location or a polynomial-time evaluation method.
+The three directions now have distinct results and remaining obligations. Signed arclength cancellation strengthens the existing formula without changing the numerical integrand. The Jacobian construction provides a much smaller exact-expression error through a different weight, but its proof uses local branches whose efficient construction is unresolved. The cover theorem identifies quantitative conditions under which additional local integration work would be polynomial, while charging the global certificate that would make those conditions useful.
 
-The block certificate gives a concrete way to exclude whole regions while accounting for their mass. The next useful result would reduce the total number or cost of those certificates, aggregate many projections at once, or collectively evaluate the remaining contributions. Such a result must include the construction cost of its exclusion certificates and the precision of every retained contribution. Hiary's established short-interval method remains the relevant antecedent for the rational-tangent component; the present local count is not a new factoring exponent.
+A valid next step must control the total omitted contribution, the number and scaled length of retained components, and the construction and verification cost of the cover. The four tiny diagnostics show why a zero-retaining panel count alone cannot replace that certificate. Cancellation-free identities improve numerical formulation but do not supply global complexity control. The original analytic Taylor/DFT argument cannot be transferred automatically to the cusped Jacobian weight.
 
-The universal bounds concern exact expressions, and the fixed diagnostics concern their stated inputs. Corollary~\ref{cor:2048} proves analytical accuracy for the stated 2048-bit family and a conditional numerical guarantee; the cost of meeting its integration tolerance remains unresolved. There is no large-modulus or 2048-bit recovery trial, no universal complexity lower bound, and no claim of a fast general classical factoring algorithm. The error budget identifies the remaining computation and the certificate it would need.
+The paper proves stronger accuracy and limited cost statements, and reports a fixed eight-bit maximum numerical input. It does not prove feasible 2048-bit evaluation or factor recovery. No universal factoring lower bound or general efficient classical factoring algorithm is claimed. The original normalizer, whole-block certificates, and rational-tangent attribution remain part of the foundation; each proposed evaluation improvement must carry its own complete error and resource accounting.
 
 \begin{thebibliography}{9}
 \bibitem{dlmf} NIST, \emph{Digital Library of Mathematical Functions}, \S2.3(iii), ``Laplace's Method.'' \url{https://dlmf.nist.gov/2.3#iii}. Accessed December 8, 2026.

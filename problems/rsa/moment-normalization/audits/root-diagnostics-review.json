@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "fixture_values": [
+    15,
+    35,
+    77,
+    143
+  ],
+  "main_checks": 48,
+  "ablation_checks": 47,
+  "both_replay_receipts_byte_identical": true,
+  "reported_decimal_bounds_outward": true,
+  "panels": [
+    327,
+    325,
+    1296,
+    334
+  ],
+  "factor_search": false,
+  "large_modulus_trials": 0
+}

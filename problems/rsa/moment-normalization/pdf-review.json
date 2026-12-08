@@ -2,55 +2,72 @@
   "title": "Universal Normalization of Hyperbola Moments",
   "author": "Dom the Developer",
   "date": "2026-12-08",
-  "revision": 2,
-  "status": "Compiled, mathematically audited and visually inspected",
-  "page_count": 10,
+  "revision": 3,
+  "status": "Compiled and visually inspected; scientific proofs independently audited",
+  "page_count": 16,
   "build": {
-    "engine": "Tectonic",
-    "command": "tectonic paper.tex --outdir /workspace/scratch/adccd543d819/moment-normalization-r2-review/tmp/pdfs --keep-logs",
+    "engine": "Tectonic 0.17.0",
+    "command": "tectonic paper.tex --outdir /workspace/scratch/adccd543d819/moment-r3-review --keep-logs",
     "exit_code": 0,
     "warnings_errors_or_box_alerts": []
   },
   "files": {
     "paper.pdf": {
-      "bytes": 133845,
-      "sha256": "d49d88da971c4bacac5bd10626d7c6aa9f82c28e622ec3c9bdd2f98d1616c529"
+      "bytes": 195102,
+      "sha256": "7447845a09dfee27c1948c6442be608073a05616dbf740540c7e3ca0e1dad21d"
     },
     "paper.tex": {
-      "bytes": 35995,
-      "sha256": "110b375792d3790dd3432d6948d5db5472445213bb228e7b78a3b4fe1e5e953c"
+      "bytes": 54769,
+      "sha256": "4aedf72dd4ed26dfdc82835aa3c1e375a814805d6c4fd3ed500f1c58411c5702"
     }
   },
   "review": {
-    "all_ten_pages_reviewed": true,
-    "individual_corollary_page": "/workspace/scratch/adccd543d819/moment-normalization-r2-review/tmp/pdfs/review-05.png",
+    "all_sixteen_pages_reviewed": true,
+    "method": "Rendered page images examined in four contact sheets; the 2048-bit corollary and diagnostic figure page additionally inspected at full page resolution.",
+    "individual_pages": [
+      "/workspace/scratch/adccd543d819/moment-r3-review/tmp/pdfs/review-05.png",
+      "/workspace/scratch/adccd543d819/moment-r3-review/tmp/pdfs/review-14.png"
+    ],
     "page_images": [
-      "/workspace/scratch/adccd543d819/moment-normalization-r2-review/tmp/pdfs/review-01.png",
-      "/workspace/scratch/adccd543d819/moment-normalization-r2-review/tmp/pdfs/review-02.png",
-      "/workspace/scratch/adccd543d819/moment-normalization-r2-review/tmp/pdfs/review-03.png",
-      "/workspace/scratch/adccd543d819/moment-normalization-r2-review/tmp/pdfs/review-04.png",
-      "/workspace/scratch/adccd543d819/moment-normalization-r2-review/tmp/pdfs/review-05.png",
-      "/workspace/scratch/adccd543d819/moment-normalization-r2-review/tmp/pdfs/review-06.png",
-      "/workspace/scratch/adccd543d819/moment-normalization-r2-review/tmp/pdfs/review-07.png",
-      "/workspace/scratch/adccd543d819/moment-normalization-r2-review/tmp/pdfs/review-08.png",
-      "/workspace/scratch/adccd543d819/moment-normalization-r2-review/tmp/pdfs/review-09.png",
-      "/workspace/scratch/adccd543d819/moment-normalization-r2-review/tmp/pdfs/review-10.png"
+      "/workspace/scratch/adccd543d819/moment-r3-review/tmp/pdfs/review-01.png",
+      "/workspace/scratch/adccd543d819/moment-r3-review/tmp/pdfs/review-02.png",
+      "/workspace/scratch/adccd543d819/moment-r3-review/tmp/pdfs/review-03.png",
+      "/workspace/scratch/adccd543d819/moment-r3-review/tmp/pdfs/review-04.png",
+      "/workspace/scratch/adccd543d819/moment-r3-review/tmp/pdfs/review-05.png",
+      "/workspace/scratch/adccd543d819/moment-r3-review/tmp/pdfs/review-06.png",
+      "/workspace/scratch/adccd543d819/moment-r3-review/tmp/pdfs/review-07.png",
+      "/workspace/scratch/adccd543d819/moment-r3-review/tmp/pdfs/review-08.png",
+      "/workspace/scratch/adccd543d819/moment-r3-review/tmp/pdfs/review-09.png",
+      "/workspace/scratch/adccd543d819/moment-r3-review/tmp/pdfs/review-10.png",
+      "/workspace/scratch/adccd543d819/moment-r3-review/tmp/pdfs/review-11.png",
+      "/workspace/scratch/adccd543d819/moment-r3-review/tmp/pdfs/review-12.png",
+      "/workspace/scratch/adccd543d819/moment-r3-review/tmp/pdfs/review-13.png",
+      "/workspace/scratch/adccd543d819/moment-r3-review/tmp/pdfs/review-14.png",
+      "/workspace/scratch/adccd543d819/moment-r3-review/tmp/pdfs/review-15.png",
+      "/workspace/scratch/adccd543d819/moment-r3-review/tmp/pdfs/review-16.png"
     ],
     "contacts": [
-      "/workspace/scratch/adccd543d819/moment-normalization-r2-review/tmp/pdfs/contact-1.png",
-      "/workspace/scratch/adccd543d819/moment-normalization-r2-review/tmp/pdfs/contact-2.png",
-      "/workspace/scratch/adccd543d819/moment-normalization-r2-review/tmp/pdfs/contact-3.png"
+      "/workspace/scratch/adccd543d819/moment-r3-review/tmp/pdfs/contact-1.png",
+      "/workspace/scratch/adccd543d819/moment-r3-review/tmp/pdfs/contact-2.png",
+      "/workspace/scratch/adccd543d819/moment-r3-review/tmp/pdfs/contact-3.png",
+      "/workspace/scratch/adccd543d819/moment-r3-review/tmp/pdfs/contact-4.png"
     ],
-    "findings": "No clipping, overlap, unreadable tables or broken formulas observed. The new corollary and its proof fit on page 5; interpretation follows on page 6. The final page contains paths forward and references.",
-    "mathematical_review": "The original uniform theorem and the new corollary received independent review. A separate read-only check found no mathematical mismatch across the public descriptions; its two wording clarifications were incorporated."
+    "findings": "No clipping, overlap, unreadable equations or table overflow observed. The figure and both tables fit within the text area. Proofs and caveats remain adjacent; the final page contains references.",
+    "mathematical_review": "The signed-cancellation proof, Jacobian A/B/C statements, restricted-model bound and conditional cover criterion received independent review. The DFT coefficient paragraph states the finite geometric sum explicitly.",
+    "independent_final_review": {
+      "result": "PASS",
+      "pdf_sha256": "7447845a09dfee27c1948c6442be608073a05616dbf740540c7e3ca0e1dad21d",
+      "reviewed": "All four contact sheets and individual pages 5 and 14; no layout issue found."
+    }
   },
-  "previous_revision_pdf_sha256": "07b98b3b6d5f3f6420a7e927aa93bb9dbbfc2685520a55c7dced0361d3e50c0f",
+  "previous_revision_pdf_sha256": "d49d88da971c4bacac5bd10626d7c6aa9f82c28e622ec3c9bdd2f98d1616c529",
   "scope": [
-    "All-size analytical theorem under its balanced distinct-prime promise.",
+    "Sharper all-size analytical estimates under the balanced distinct-prime promise.",
     "2048-bit corollary additionally assumes two distinct 1024-bit odd primes.",
-    "Conditional numerical guarantee does not establish feasible integration.",
-    "No new numerical integration trial; largest centered-integral test remains N=15.",
-    "Original numerical and arithmetic evidence preserved byte for byte.",
-    "No large-modulus evaluation, factor recovery, formal verification or efficient-evaluator claim."
+    "Conditional numerical certificates do not establish feasible integration.",
+    "Four predeclared original-form inputs: 15, 35, 77 and 143; four separate arithmetic ablations.",
+    "Largest centered-integral numerical input is 143, eight bits; N=15 repeats the earlier input.",
+    "The Jacobian-weight integral remains unimplemented.",
+    "Prior scientific evidence is byte-identical; no large-modulus trial, factor search or formal verification."
   ]
 }

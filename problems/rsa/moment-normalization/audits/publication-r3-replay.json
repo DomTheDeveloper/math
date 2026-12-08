@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "author": "Dom the Developer",
+  "fixed_inputs": [
+    15,
+    35,
+    77,
+    143
+  ],
+  "largest_input_bits": 8,
+  "three_additional_unique_inputs": [
+    35,
+    77,
+    143
+  ],
+  "original_form_runs": 4,
+  "separate_ablation_runs": 4,
+  "global_constant_checks": 30,
+  "cost_constant_checks": 12,
+  "independent_refinement_constant_checks": 17,
+  "main_endpoint_checks": 48,
+  "ablation_comparison_checks": 47,
+  "replays": [
+    {
+      "source": "global_constants_check.py",
+      "record_byte_identical": true
+    },
+    {
+      "source": "cost_constants_check.py",
+      "record_byte_identical": true
+    },
+    {
+      "source": "global_refinements_audit_check.py",
+      "record_byte_identical": true
+    },
+    {
+      "source": "replay_profiles.py",
+      "record_byte_identical": true
+    },
+    {
+      "source": "compare_profile_forms.py",
+      "record_byte_identical": true
+    }
+  ],
+  "frozen_inputs_preserved": true,
+  "conditional_2048_numerical_margin": "3/524800 > 0",
+  "large_modulus_trials": 0,
+  "factor_search": false,
+  "Jacobian_weight_implemented": false,
+  "formal_verification": false,
+  "trust_boundary": "Experimental mpmath.iv and written analytic proofs remain trusted; finite checks do not establish general evaluation cost."
+}
