@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "scope": "Fixed exact rational constant checks only.",
+  "checks": {
+    "pi_lower_square_exceeds_49_over_5": true,
+    "pi_upper_square_below_10": true,
+    "quartic_constant_below_34": true,
+    "a_lower_bound": true,
+    "local_correction_below_half": true,
+    "gaussian_tail_at_B_above_400": true,
+    "outer_tail_constant_below_2_to_8": true,
+    "outer_tail_bound_below_1_over_1000": true,
+    "c_minus_2_below_1_over_8": true,
+    "centered_sum_bias_below_1_over_5000": true,
+    "c_minus_1_below_561_over_500": true,
+    "Q_constant_below_0_281": true,
+    "numerical_sum_budget_below_one_quarter": true,
+    "local_first_moment_constant_below_1_over_9": true,
+    "first_moment_sum_constant_below_1_over_8": true,
+    "uniform_absolute_Q_error_below_1_over_32": true,
+    "independent_route_coefficient_below_6_over_5": true,
+    "independent_route_decimal_margin": true,
+    "independent_route_centered_addition_below_0_01": true
+  },
+  "local_correction_squared_margin": "4715351997043/5017600000",
+  "large_modulus_trials": 0,
+  "formal_verification": false
+}

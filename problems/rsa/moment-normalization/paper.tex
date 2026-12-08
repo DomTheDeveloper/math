@@ -1,0 +1,435 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=0.84in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{caption,fancyhdr,hyperref}
+\hypersetup{colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Universal Normalization of Hyperbola Moments},pdfauthor={Dom the Developer},pdfsubject={Uniform finite normalizer bounds, a single centered integral, and exact block certificates}}
+\captionsetup{font=small,labelfont=bf,hypcap=false}
+\setlength{\headheight}{13pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Universal Normalization of Hyperbola Moments}
+\fancyhead[R]{\small Dom the Developer}\fancyfoot[C]{\thepage}
+\setlength{\parskip}{0.32em}\setlength{\parindent}{1em}
+\setlist{itemsep=2pt,topsep=4pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\dist}{\operatorname{dist}}\newcommand{\bits}{\operatorname{bitlength}}
+\title{\vspace{-0.8em}\textbf{Universal Normalization of Hyperbola Moments}}
+\author{Dom the Developer}\date{December 8, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+A finite hyperbola moment can be normalized with an explicit expression in the product alone. For a product of distinct odd primes $N=pq$ with $q<p<2q$, put $b=\bits(N)$ and $B=20N(b+2)$. We prove the uniform enclosure $1-1/(1000B)<\sqrt{\pi B}\,Z_B<1+501/(1000B)$ for its full arclength normalizer. A centered formula with one integral and no integral denominator then approximates the factor sum within $1/(8\sqrt B)$. After projection to the known sum range, its squared-distance error is less than $1/32$. The proof supplies finite endpoint, curvature, Gaussian, and outer-well bounds; it is not an asymptotic claim with factor-dependent constants. Integer projections also give whole-block mass certificates, including a fixed interval with mass below $2^{-170}$. We identify the rational-tangent antecedent in Hiary's 2016 interval factorization method. Finally, 89 exact integer/rational checks re-establish the earlier fixed-grid false-convergence example without a numerical transcendental backend. A separate bounded integration of the centered formula succeeds on the predeclared known input $N=15$. These are accuracy theorems and small certificate checks; no efficient general evaluator, large-modulus recovery, or priority claim is supplied.
+\end{abstract}
+
+\section{The product-only normalizer and the remaining integral}
+Assume throughout the factor-sum conclusions that
+\begin{equation}\label{eq:promise}
+N=pq,\qquad p>q\ge3\text{ distinct odd primes},\qquad p<2q.
+\end{equation}
+Define
+\begin{equation}\label{eq:parameters}
+r=\sqrt N,\quad S=p+q,\quad b=\bits(N),\quad
+B=20N(b+2),\quad c=\frac3{\sqrt2},\quad I=[r/\sqrt2,r].
+\end{equation}
+The balance condition is a promise, not a consequence of knowing $b$. On $I$ let
+\begin{equation}\label{eq:functions}
+E(x)=\sin^2(\pi x)+\sin^2(\pi N/x),\quad
+w(x)=\sqrt{1+(N/x^2)^2},\quad H(x)=x+N/x.
+\end{equation}
+The measure $ds=w(x)\,dx$ is arclength on $xy=N$. For $\beta>0$, set
+\begin{equation}\label{eq:integrals}
+Z_\beta=\int_I we^{-\beta E}\,dx,\qquad
+Y_\beta=\int_I(H-2r)we^{-\beta E}\,dx.
+\end{equation}
+These formulas depend only on $N$ and the supplied parameter. The unknown factor point appears in their analysis, not in their definitions. The elementary spatial bounds are
+\begin{equation}\label{eq:range}
+\sqrt2\le w\le\sqrt5,\qquad 2r\le H\le cr,\qquad
+\mathcal L:=\int_Iw\,dx\le\sqrt5(1-1/\sqrt2)r<r.
+\end{equation}
+The earlier ratio moment is $\mu_B=2r+Y_B/Z_B$ \cite{moment}. The present result removes numerical integration of its denominator at the accuracy needed below.
+
+\begin{theorem}[Uniform finite normalization]\label{thm:normalizer}
+Under \eqref{eq:promise}, with $D_N=\sqrt{\pi B}\,Z_B$,
+\begin{equation}\label{eq:normalizer}
+\boxed{1-\frac1{1000B}<D_N<1+\frac{501}{1000B}.}
+\end{equation}
+In particular, $|D_N-1|<501/(1000B)<1/B$.
+\end{theorem}
+
+\begin{theorem}[A single centered integral]\label{thm:single}
+Define the exact, product-only expression
+\begin{equation}\label{eq:single}
+S_0=2r+\sqrt{\pi B}\,Y_B.
+\end{equation}
+Let $\Pi_N$ be projection onto $[2r,cr]$, and put $S_*=\Pi_N(S_0)$ and $Q_*=S_*(S_*-2r)$. Then
+\begin{equation}\label{eq:single-accuracy}
+\boxed{|S_0-S|<\frac1{8\sqrt B}},\qquad
+\boxed{|Q_*-Q|<\frac{c-1}{4\sqrt{20(b+2)}}<\frac1{32}},
+\end{equation}
+where $Q=(p-r)^2+(q-r)^2=S(S-2r)$.
+\end{theorem}
+
+Sections 2--4 prove both theorems with uniform constants. The leading normalizer $1/\sqrt{\pi B}$ is consistent with classical Laplace analysis \cite{dlmf}; the finite proof must also control all other wells and the moving endpoints. This work makes no priority claim over that literature. Multiple integer intersections or a zero at an endpoint would change the leading normalization, so the promise in \eqref{eq:promise} is substantive.
+
+\section{Uniform geometry near the integer point}
+Measure signed arclength $s$ from $\gamma(0)=(q,p)$, increasing with the horizontal coordinate. The exact zero is interior. Indeed,
+\begin{equation}\label{eq:clearance}
+q-r/\sqrt2=\frac{q(2q-p)}{2(q+r/\sqrt2)}>\frac14,
+\qquad r-q>\frac12.
+\end{equation}
+The first inequality uses the positive integer $2q-p\ge1$ and $r/\sqrt2<q$. For the second, $p-q\ge2$ gives $r^2\ge q(q+2)>(q+1/2)^2$. Arclength is at least horizontal displacement, so the entire signed interval $[-1/4,1/4]$ lies on the integration arc. Simultaneously integer coordinates on this arc give only $(q,p)$.
+
+\begin{lemma}[Curvature and chord]\label{lem:chord}
+For $\rho(s)=\|\gamma(s)-\gamma(0)\|$ and $K=1/\sqrt{2N}$,
+\begin{equation}\label{eq:chord}
+s^2-\frac{K^2s^4}{12}\le\rho(s)^2\le s^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The curvature is
+$\kappa(x)=2N/(x^2+(N/x)^2)^{3/2}\le1/\sqrt{2N}$.
+For the unit tangent $\tau$, this gives $\|\tau(u)-\tau(v)\|\le K|u-v|$, hence
+$\langle\tau(u),\tau(v)\rangle\ge1-K^2(u-v)^2/2$.
+Integrate twice along the arc, using
+$\int_0^{|s|}\int_0^{|s|}(u-v)^2\,du\,dv=|s|^4/6$.
+The upper bound is the chord--arclength inequality. Reversing orientation handles negative $s$.
+\end{proof}
+
+\begin{lemma}[Local energy comparison]\label{lem:energy}
+On $|s|\le1/4$, with $a=\pi^2-34/16>307/40$,
+\begin{equation}\label{eq:localenergy}
+\pi^2s^2-34s^4\le E(s)\le\pi^2s^2,
+\qquad E(s)\ge as^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For every real $t$, $t^2-t^4/3\le\sin^2t\le t^2$.
+For the lower bound use $\cos u\le1-u^2/2+u^4/24$: the fourth derivative of the difference is $1-\cos u\ge0$, with vanishing initial data, and the functions are even. Apply the sine bounds to both displacements from the integer point. Their squared sum is $\rho^2$ and their fourth-power sum is at most $\rho^4\le s^4$. Lemma~\ref{lem:chord} gives
+\[
+\pi^2s^2-\left(\frac{\pi^4}{3}+\frac{\pi^2}{24N}\right)s^4\le E(s)\le\pi^2s^2.
+\]
+Since $N\ge15$, $\pi^2<10$ and $\pi^4<100$, the quartic coefficient is below $34$. Finally $\pi^2>49/5$ implies
+$a>49/5-34/16=307/40>0$.
+\end{proof}
+The universal quadratic term is the arclength Hessian $E''(0)=2\pi^2$. It explains why the leading Gaussian mass does not depend on the unknown factor ratio. The curvature estimate controls the next error uniformly, rather than treating that observation as an evaluation algorithm.
+
+\section{A normalizer enclosure with explicit tails}
+Define
+\begin{equation}\label{eq:tails}
+G(\beta)=\frac4{\pi^{3/2}\sqrt\beta}e^{-\pi^2\beta/16},\qquad
+T(N,\beta)=r\sqrt{\pi\beta}\,e^{-3\beta/(4N)}.
+\end{equation}
+We prove the more general finite bound
+\begin{equation}\label{eq:master}
+1-G(\beta)\le\sqrt{\pi\beta}\,Z_\beta
+\le1+\frac1{2\beta}+T(N,\beta)\qquad(\beta>0).
+\end{equation}
+
+\subsection{Local Gaussian comparison}
+From Lemma~\ref{lem:energy} and $1-e^{-u}\le u$ for $u\ge0$,
+\begin{equation}\label{eq:densitycomparison}
+0\le e^{-\beta E(s)}-e^{-\beta\pi^2s^2}
+\le34\beta s^4e^{-a\beta s^2}\qquad(|s|\le1/4).
+\end{equation}
+The fourth Gaussian moment bounds the local excess by
+\[
+\int_{-1/4}^{1/4}\bigl(e^{-\beta E(s)}-e^{-\beta\pi^2s^2}\bigr)\,ds
+\le\frac{3\cdot34\sqrt\pi}{4a^{5/2}\beta^{3/2}}.
+\]
+After multiplication by $\sqrt{\pi\beta}$, this is less than $1/(2\beta)$. For a rational check, use $\pi<22/7$ and $a>307/40$:
+\begin{equation}\label{eq:rationalconstant}
+4\left(\frac{3\cdot34\cdot22}{4\cdot7}\right)^2
+<\left(\frac{307}{40}\right)^5.
+\end{equation}
+The positive difference is $4715351997043/5017600000$.
+The full Gaussian has normalized mass one. Its missing endpoints satisfy
+\[
+\int_{|s|>h}e^{-\lambda s^2}\,ds\le\frac{e^{-\lambda h^2}}{\lambda h}
+\quad(h,\lambda>0),
+\]
+by replacing $1$ with $|s|/h$ on each tail. With $h=1/4$ and $\lambda=\pi^2\beta$, this gives the normalized error $G(\beta)$. Thus the local arc alone proves the lower bound in \eqref{eq:master}.
+
+\subsection{The entire outer arc, including every false well}
+Choose nearest integers $u,v$ to $x,N/x$ and let $\eta^2=(x-u)^2+(N/x-v)^2$. Since $\sin^2(\pi t)\ge4\dist(t,\Z)^2$,
+\begin{equation}\label{eq:rounding}
+E(x)\ge4\eta^2,\qquad
+|uv-N|\le\sqrt{x^2+(N/x)^2}\,\eta+\eta^2/2.
+\end{equation}
+The second inequality follows from Cauchy--Schwarz on the coordinate errors and $|ab|\le(a^2+b^2)/2$. On $I$, the squared coordinate norm is at most $5N/2$. Consequently $E(x)\le1/N$ implies
+\begin{equation}\label{eq:integergap}
+|uv-N|\le\sqrt{5/8}+1/(8N)<1.
+\end{equation}
+The integer product must equal $N$. Both rounded coordinates exceed one. Moreover, $(p-1)^2-N=p(p-q-2)+1\ge1$ implies $p-r>1$, so a horizontal coordinate at most $r$ cannot round to $p$. The pair must be $(q,p)$. Every incorrect rounding cell therefore has $E>1/N$.
+
+For $|s|\ge1/4$, the speed bound $w\le\sqrt5$ gives $|x-q|\ge|s|/\sqrt5\ge1/(4\sqrt5)$. In the correct rounding cell, $E\ge4(x-q)^2\ge1/20$. Combining the two types of cell yields
+\begin{equation}\label{eq:outerenergy}
+E(x)\ge\min\{1/N,1/20\}\ge3/(4N)
+\qquad(|s|\ge1/4).
+\end{equation}
+The total arclength is below $r$, so all outer mass is at most $r e^{-3\beta/(4N)}$. After normalization this is $T(N,\beta)$. Together with the local upper comparison it proves \eqref{eq:master}.
+
+\subsection{Specializing to the exact integer parameter}
+For $B=20N(b+2)$ we have $b\ge4$ and $B\ge1800$. The Gaussian tail satisfies
+\begin{equation}\label{eq:Gspecial}
+BG(B)<\sqrt B e^{-B/2}\le8/B^{3/2}<1/1000.
+\end{equation}
+Here $e^{B/2}\ge B^2/8$, and the final strict inequality holds for $B>400$.
+For the other tail,
+\begin{align}
+BT(N,B)&=20\sqrt{20\pi}\,N^2(b+2)^{3/2}e^{-15(b+2)}\notag\\
+&<2^{8+(7/2)b-15(b+2)}
+=2^{-22-(23/2)b}\le2^{-68}<1/1000.\label{eq:Tspecial}
+\end{align}
+We used $20\sqrt{20\pi}<2^8$, $N<2^b$, $b+2\le2^b$, and $e>2$. Inserting \eqref{eq:Gspecial}--\eqref{eq:Tspecial} into \eqref{eq:master} gives \eqref{eq:normalizer}, proving Theorem~\ref{thm:normalizer}. No unknown-factor-dependent remainder remains.
+
+\section{First moments and an explicit numerical error budget}
+\subsection{Proof of the stronger sum and distance bounds}
+Let $u=N/x^2\in[1,2]$. Differentiating $H$ with respect to signed arclength gives
+\begin{equation}\label{eq:HLipschitz}
+\left|\frac{dH}{ds}\right|=\frac{u-1}{\sqrt{1+u^2}}\le\frac1{\sqrt5},
+\qquad |H(s)-S|\le |s|/\sqrt5.
+\end{equation}
+The ratio is increasing in $u$, with derivative $(1+u)/(1+u^2)^{3/2}$.
+Writing $M=\sqrt{\pi B}$, the centered formula has the exact error identity
+\begin{equation}\label{eq:erroridentity}
+S_0-S=M\int_I(H-S)e^{-BE}\,ds+(S-2r)(D_N-1).
+\end{equation}
+On the local arc, \eqref{eq:localenergy} and \eqref{eq:HLipschitz} bound the first absolute moment by
+\begin{equation}\label{eq:firstlocal}
+\frac{M}{\sqrt5}\int_{\R}|s|e^{-aBs^2}\,ds
+=\frac{\sqrt\pi}{\sqrt5\,a\sqrt B}<\frac1{9\sqrt B}.
+\end{equation}
+The final inequality follows from $81(22/7)<5(307/40)^2$. Outside the local arc, $|H-S|\le(c-2)r$ and the normalized mass is below $1/(1000B)$. The other term of \eqref{eq:erroridentity} is below $501(c-2)r/(1000B)$. Hence
+\begin{align}
+|S_0-S|&<\frac1{9\sqrt B}+\frac{251(c-2)r}{500B}\notag\\
+&<\frac1{\sqrt B}\left(\frac19+\frac{251}{40000}\right)
+<\frac1{8\sqrt B}.\label{eq:firstbound}
+\end{align}
+We used $c-2<1/8$, $r/\sqrt B=1/\sqrt{20(b+2)}<1/10$, and $1/8-1/9-251/40000=2741/360000>0$.
+
+The true sum lies in $[2r,cr]$, so projection cannot increase its error. On this range the derivative of $g(s)=s(s-2r)$ is at most $2(c-1)r$. Therefore
+\[
+|Q_*-Q|<\frac{(c-1)r}{4\sqrt B}
+=\frac{c-1}{4\sqrt{20(b+2)}}<\frac9{320}<\frac1{32},
+\]
+using $c-1<9/8$ and $\sqrt{20(b+2)}>10$. This proves Theorem~\ref{thm:single} without invoking the older $1/8$ concentration theorem.
+
+\subsection{From an exact expression to an actual enclosure}
+Theorem~\ref{thm:single} concerns the exact integral. It does not produce a numerical value for it. For sum recovery, a validated absolute error $1/16$ in $S_0$ already leaves total sum error below $1/4$; nearest-integer rounding is unambiguous. All scalar arithmetic belongs in that numerical error.
+
+For a constant-accuracy squared-distance value, use the stronger sufficient tolerance
+\begin{equation}\label{eq:numericaltolerance}
+|\widehat S_0-S_0|\le\frac1{128r}.
+\end{equation}
+With exact projection and quadratic evaluation, the total distance error is below $1/32+(c-1)/64=(c+1)/64$. A separately certified final-stage arithmetic error at most $1/128$ gives
+\begin{equation}\label{eq:finalnumeric}
+|\widehat Q-Q|<\frac{2c+3}{128}<\frac1{16}.
+\end{equation}
+The final allowance covers numerical projection, root use and quadratic arithmetic. It is not absorbed into an integral-error estimate.
+
+Here is an explicit allocation for \eqref{eq:numericaltolerance}. Compute integers $R=\lceil\sqrt N\rceil$, $K=\lceil\sqrt B\rceil$ and set $\delta=1/(128R)$, $\overline M=2K>M$. From \eqref{eq:range}, $0\le Y_B<N$. If approximations have absolute errors $\varepsilon_r,\varepsilon_M,\varepsilon_Y$, and the final multiply/add error is $\varepsilon_{\rm op}$, then
+\begin{equation}\label{eq:scalarbudget}
+|\widehat S_0-S_0|\le
+2\varepsilon_r+\overline M\varepsilon_Y+(N+1)\varepsilon_M+\varepsilon_{\rm op}
+\end{equation}
+whenever $\varepsilon_Y\le1$. Expand $\widehat M\widehat Y-MY=M(\widehat Y-Y)+\widehat Y(\widehat M-M)$ to obtain this bound. It suffices to require
+\begin{equation}\label{eq:allocations}
+\varepsilon_r\le\delta/8,\quad
+\varepsilon_Y\le\delta/(8K),\quad
+\varepsilon_M\le\delta/[4(N+1)],\quad
+\varepsilon_{\rm op}\le\delta/4.
+\end{equation}
+Each contribution in \eqref{eq:scalarbudget} is at most $\delta/4$. These tolerances have reciprocal logarithms $O(b)$. Scalar precision is polynomial in bit length, but this argument supplies no work bound for obtaining $\varepsilon_Y$.
+
+\section{Whole-block mass certificates from integer projections}
+The next statement concerns arbitrary $N>0$ on $I=[\sqrt{N/2},\sqrt N]$; it needs no primality or factor information. It gives a quantitative integration use for an arithmetic projection certificate.
+
+\begin{theorem}[Projection certificate]\label{thm:projection}
+Let $a,d\in\Z$ not both vanish. Suppose the complete image of a measurable set $J\subseteq I$ under
+$L_{a,d}(x)=aN/x+dx$ is enclosed in $[\ell,u]$, with
+$\eta=\dist([\ell,u],\Z)>0$. Then
+\begin{equation}\label{eq:projectionenergy}
+E(x)\ge\frac{4\eta^2}{a^2+d^2}\qquad(x\in J).
+\end{equation}
+Writing $\mathcal L_J=\int_Jw\,dx$ and $\lambda=4B\eta^2/(a^2+d^2)$ gives
+\begin{equation}\label{eq:blockmass}
+Z_J\le\mathcal L_Je^{-\lambda},\quad
+A_J\le cr\mathcal L_Je^{-\lambda},\quad
+0\le Y_J\le(c-2)r\mathcal L_Je^{-\lambda},
+\end{equation}
+where $A_J=\int_JHwe^{-BE}\,dx$ and $Y_J=\int_J(H-2r)we^{-BE}\,dx$.
+\end{theorem}
+\begin{proof}
+For nearest integers $m,n$ to $x,N/x$, let $\rho^2=(x-m)^2+(N/x-n)^2$. The number $an+dm$ is integral, so
+\[
+\eta\le\dist(L_{a,d}(x),\Z)
+\le|a(N/x-n)+d(x-m)|\le\sqrt{a^2+d^2}\,\rho.
+\]
+Since $E\ge4\rho^2$, this proves \eqref{eq:projectionenergy}. Integrating with the ranges in \eqref{eq:range} proves \eqref{eq:blockmass}.
+\end{proof}
+The certificate retains the correlation between the two hyperbola coordinates. Independent interval bounds on the two sine terms may lose it entirely.
+
+\subsection{A rational enclosure and a fixed excluded interval}
+For a block $[v-h,v+h]$ with $v>h>0$ and $a>0$, the exact identity
+\[
+\frac{N}{v+t}=\frac Nv-\frac{Nt}{v^2}+\frac{Nt^2}{v^2(v+t)}
+\]
+has a nonnegative remainder for $|t|\le h$. Set $C=aN/v+dv$ and $D=d-aN/v^2$. Then
+\begin{equation}\label{eq:projectionrange}
+L_{a,d}([v-h,v+h])\subseteq
+\left[C-|D|h,\ C+|D|h+\frac{aNh^2}{v^2(v-h)}\right].
+\end{equation}
+Rational $v,h$ give rational endpoints. If they lie strictly between consecutive integers $k,k+1$, their gap is the smaller of $\ell-k$ and $k+1-u$. Otherwise the certificate makes no exclusion claim.
+
+For the fixed known input $N=5353$, $b=13$, $B=1605900$, choose $v=60$, $h=3$, $a=2$, $d=3$. The interval $[57,63]\subset I$ contains seven integer centers. Exact arithmetic gives
+\begin{equation}\label{eq:fixedprojection}
+C=\frac{10753}{30},\quad D=\frac{47}{1800},\quad
+\frac{aNh^2}{v^2(v-h)}=\frac{5353}{11400},
+\end{equation}
+\begin{equation}\label{eq:fixedrange}
+L_{2,3}([57,63])\subseteq
+\left[\frac{71671}{200},\frac{2046193}{5700}\right]\subset(358,359),
+\qquad\eta=\frac{107}{5700}.
+\end{equation}
+Therefore
+\begin{equation}\label{eq:fixedenergy}
+E(x)\ge\frac{11449}{105592500}>\frac1{10000},\qquad BE(x)>174.
+\end{equation}
+The domain inclusion is checked by $2\cdot57^2\ge N$ and $63^2\le N$. Since $\mathcal L_{[57,63]}\le6\sqrt5<16$ and $e>2$,
+\begin{equation}\label{eq:fixedmass}
+\boxed{Z_{[57,63]}<2^{-170}},\qquad A_{[57,63]}/r<3\cdot2^{-170}.
+\end{equation}
+No numerical sine or exponential is needed. For a necessary non-exclusion control, use $v=53,h=1,a=1,d=2$. The rational enclosure contains $207$, so its integer gap is zero. It correctly retains $[52,54]$, which contains the known point $(53,101)$ with $2\cdot53+101=207$. The known factors are consulted only in this final consistency check.
+
+\subsection{Rational tangents and the established antecedent}
+For positive integers $v,h$ with $h\le v/2$ and $32Nh^3\le v^3$, Dirichlet approximation supplies integers $1\le a\le4h$ and $d$ such that
+$|d-aN/v^2|\le1/(4h)$. This follows by placing the $4h+1$ fractional parts of $jN/v^2$ in $4h$ equal subintervals and subtracting a pair. The width of \eqref{eq:projectionrange} is consequently at most
+\begin{equation}\label{eq:blockwidth}
+2h|d-aN/v^2|+\frac{aNh^2}{v^2(v-h)}
+\le\frac12+\frac{8Nh^3}{v^3}\le\frac34.
+\end{equation}
+It contains at most one integer. If none is present, Theorem~\ref{thm:projection} gives a mass bound; the size of its positive gap still matters. If an integer $m$ is present, any lattice point in the block lies on $ay+dx=m$. For $a,d>0$, there are at most two real intersections with $xy=N$. Testing an intersection requires both coordinates to be integers; an integer horizontal coordinate alone is insufficient.
+
+At $v\asymp\sqrt N$, this sufficient rule permits $h\asymp N^{1/6}$. A cover at that scale has $\Theta(N^{1/3})$ blocks. This is a count for the specified local construction, not a measured runtime or a universal obstruction.
+
+The reciprocal rational-tangent idea is established prior work. Hiary's 2016 algorithm tests short intervals collectively by rational approximation and proves $N^{1/3+o(1)}$ bit complexity \cite{hiary}. Its local reciprocal identity and continued-fraction construction are direct antecedents of this discussion. This note gives a self-contained connection to moment error budgets; it claims neither a new $N^{1/3}$ method nor an improvement to that result.
+
+\subsection{From an exact divisor-free block to an integration tail}
+Let $N\ge15$ be any integer. Suppose a supplied exact certificate establishes that none of the consecutive integers $m,\ldots,n$ divides $N$. Set
+$J=I\cap[m-1/2,n+1/2]$. Then
+\begin{equation}\label{eq:divisorblock}
+E(x)>1/N\quad(x\in J),\qquad
+Z_J\le\mathcal L_Je^{-B/N},\qquad
+Y_J\le(c-2)r\mathcal L_Je^{-B/N}.
+\end{equation}
+Indeed, $E(x)\le1/N$ and \eqref{eq:rounding} force $uv=N$ by \eqref{eq:integergap}. Such small energy rules out a half-integer tie in the horizontal coordinate, so its nearest integer lies in $\{m,\ldots,n\}$, contradicting the certificate. The exact lattice-exclusion work must be charged to the evaluator; treating it as a constant-time oracle would hide the unresolved cost.
+
+For comparison, independent sine-range boxes over a real panel of width at least one each include a full range $[0,1]$, because both coordinate ranges have width at least one on $I$. Their energy lower bound is zero. Such a panel has density upper bound at least $\sqrt2$, so a normalizer upper certificate $Z\le4/\sqrt B$ with $B\ge1800$ cannot retain it. That particular procedure needs more than $(1-1/\sqrt2)\sqrt N$ panels. This restricted observation does not apply to correlated certificates, all ratio computations, or arbitrary evaluators.
+
+\section{An exact rational certificate for the fixed grid failure}
+The earlier note \cite{moment} exhibited false convergence for $N=2491=47\cdot53$, $B=697480$: the trapezoid grids with $4,8,16,32,64$ panels share a misleading best node. The new program \path{rational_counterexample.py} proves the finite inequalities using integer dyadic intervals, exact fractions, integer square roots, and explicit Taylor remainders. It accepts no target arguments. Floating-point timers do not enter certificate comparisons.
+
+\subsection{Enclosures without a numerical transcendental backend}
+An interval has integer endpoints divided by $2^{160}$. Addition and negation are exact on that grid; products and quotients round outward by integer floor and ceiling. Square roots use \texttt{isqrt} with an exact remainder test. Reciprocals reject intervals containing zero. These operations preserve enclosure, including negative intervals.
+
+For $\pi$, the program uses alternating arctangent series in Machin's identity,
+\begin{equation}\label{eq:machin}
+\pi=16\arctan(1/5)-4\arctan(1/239).
+\end{equation}
+It takes 48 and 16 terms respectively and bounds each remainder by the first omitted term. The angle branch can be proved explicitly. Put $\alpha=\arctan(1/5)$ and $\zeta=\arctan(1/239)$. Tangent double-angle formulas give $\tan(2\alpha)=5/12$, $\tan(4\alpha)=120/119$, and $\tan(4\alpha-\zeta)=1$. Moreover,
+\[
+0<4\left(\frac15-\frac1{3\cdot5^3}\right)-\frac1{239}
+<4\alpha-\zeta<\frac45<\frac\pi2.
+\]
+Thus the angle is $\pi/4$, proving \eqref{eq:machin} without selecting a branch from a decimal approximation.
+
+After reduction by an even integer, every trigonometric argument is certified to lie in $(-4,4)$. Horner evaluation encloses the sine polynomial through degree 65 and the cosine polynomial through degree 64. Taylor's theorem, including the next vanishing coefficient, supplies errors at most $4^{67}/67!$ and $4^{66}/66!$. Rational interval operations round the polynomial and remainder outward. A positive rational Taylor sum proves $e^{7/3}>10$; a rational factorial-series enclosure of $e$ suffices for the denominator floor. No numerical call to sine, cosine, exponential, arctangent, or a floating-point square root is used.
+
+\subsection{The finite inequalities and their consequences}
+Let $x_* = \sqrt{N/2}+\tfrac14(\sqrt N-\sqrt{N/2})$. The 65-node certificate proves
+\begin{equation}\label{eq:certificatevalues}
+\begin{gathered}
+0.04398<E(x_*)<0.044,\qquad E(x_j)-E(x_*)>0.0342\quad(j\ne*),\\
+102.90621<H(x_*)<102.90623.
+\end{gathered}
+\end{equation}
+It also proves $\sqrt N<50$, $Z_B>0.00028$ using the earlier analytic floor, and the rational comparisons
+\begin{align}
+B(0.0342)&>\tfrac73\,10004,&64\cdot2\cdot50&<10^4,\notag\\
+B(0.04398)&>\tfrac73\,13003,&3\cdot50&<10^3.\label{eq:expintegerbounds}
+\end{align}
+The shared node is interior in every grid. All other trapezoid weights, relative to its weight, sum to at most $64\sqrt{5/2}\,e^{-B(0.0342)}$. Multiplying by the range of $H$, which is below $r<50$, and using \eqref{eq:expintegerbounds} gives
+\begin{equation}\label{eq:falseagreement}
+|\mu_m-H(x_*)|<10^{-10000},\qquad
+|\mu_m-\mu_{m'}|<2\cdot10^{-10000}.
+\end{equation}
+The discrete normalizers are below $10^{-13000}$, whereas the continuous one is above $0.00028$. The earlier concentration theorem places $\mu_B$ in $[99.875,100.125]$. Exact rational subtraction proves $|\mu_m-\mu_B|>2.7812$.
+
+These statements concern exact finite sums, conditional on written analytic lemmas. The program neither computes the true integral nor evaluates a ratio to ten thousand digits. Four final checks reproduce the positive-energy endpoint minimum: $0.1559<E(r)<0.1560$ and $33<E''(r)<34$.
+
+All 89 source checks pass. Independent replay reproduces every non-timing certificate field exactly. An additional bounded audit passes 484 comparisons covering outward arithmetic and exact known trigonometric values; no correctness fault was found for this fixed certificate. The branch argument above is an explicit obligation beyond the rational tangent identity alone. Python execution and the written real-analysis arguments remain trust assumptions. This is not proof-assistant verification.
+
+\section{Evidence, cost accounting and reproducibility}
+The evidence has distinct scopes. Nineteen fixed rational comparisons check constants in the normalizer proof. An independent analytic audit passes 21 supplemental exact comparisons and reviews the geometric and tail arguments. Two fixed block certificates exclude $[57,63]$ and retain $[52,54]$ for the known 13-bit product $5353$. The rational grid certificate performs 89 checks on the known 12-bit product $2491$. Those three diagnostics do not numerically integrate the centered formula; the separate $N=15$ illustration below is the only new integration trial.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}p{0.12\linewidth}X@{}}
+\toprule
+Cost & Recorded scope for the exact rational grid certificate\\
+\midrule
+$T_{\rm build}$ & Interpreted Python. Building the Machin interval took 0.304 ms; interpreter startup and imports are excluded from these phase timings.\\
+$T_{\rm setup}$ & Fixed-domain roots, nodes and setup checks: 3.511 ms.\\
+$T_{\rm online}$ & Energy enclosures at 65 fixed nodes: 32.436 ms. No factor search or numerical integration.\\
+$T_{\rm verify}$ & Remaining exact checks and certificate construction: 1.967 ms.\\
+$S_{\rm index}$ & Zero bytes of precomputed factor-index data. All fixtures and constants are explicitly supplied.\\
+$S_{\rm peak}$ & Whole-process resident high-water mark: 9,472 KiB, including Python; not a per-node memory measurement.\\
+\bottomrule
+\end{tabularx}
+\caption{One fixed certificate run. Output serialization is excluded from phase timings. These observations support no asymptotic runtime extrapolation.}
+\end{table}
+
+The block fixture records two certificates and zero numerical sine or exponential evaluations. Its construction and verification times remain in the JSON; they are not scaling measurements. A future general centered-integral evaluator must additionally count projection selection, global coverage, retained quadrature, scalar precision, final verification and memory. Replacing the normalizer does not make that global work disappear.
+
+\subsection{One bounded numerical illustration of the centered formula}
+The only new integration fixture is $N=15$, $b=4$, $B=1800$. It directly encloses $Y_B$, with no normalizer integral or ratio. A complete adaptive dyadic partition covers the entire spatial interval, using 327 final panels and 653 interval evaluations within limits of 20,000 panels and 30 seconds. Monotonicity of $H$ bounds the positive centered factor by endpoint values.
+
+The endpoints, $\pi$, roots, prefactor, projection and quadratic are intervals. A fresh sum of the retained panel endpoints independently checks incremental updates. Exact rational leaf endpoints verify full coverage without gaps or overlaps. The saved $S_0$ width is at most $1/(64\sqrt N)$, so its midpoint meets \eqref{eq:numericaltolerance}.
+Outward-rounded displays are
+\begin{equation}\label{eq:toyintervals}
+\begin{aligned}
+S_0&\in[7.99803197267216,\ 8.00206428927532],\\
+Q&\in[1.98477617069869,\ 2.08055943440648].
+\end{aligned}
+\end{equation}
+The second interval includes the analytic allowance $|Q_*-Q|<1/32$. Exact binary-rational endpoints in the JSON define the certificate; the midpoint radius is below $0.047892<1/16$. Exact comparisons with these endpoints also certify
+\begin{equation}\label{eq:toyestimate}
+\widehat Q=2.03267,\qquad |\widehat Q-Q|<0.047894<1/16.
+\end{equation}
+Only afterward does the program consult $(3,5)$ and verify containment of $Q=64-16\sqrt{15}$ by sign-aware rational squaring inequalities.
+
+This run uses experimental \texttt{mpmath.iv} 1.3.0 at 50 digits. The arithmetic backend remains a trust assumption, unlike the exact rational grid certificate in Section 6. Independent fresh-process replays match every non-timing and non-RSS field. No formal verification is claimed. Import, setup, online and verification times are respectively $76.028$, $0.201$, $232.077$ and $3.881$ ms; there is no compilation or factor index. Peak whole-process RSS is 14,036 KiB. These costs describe one four-bit example and imply no runtime scaling law.
+
+
+The full derivations are \path{normalizer_derivation.md} and \path{block_derivation.md}. Fixed programs and result records are \path{normalizer_constants_check.py}, \path{block_fixture.py}, \path{rational_counterexample.py}, and \path{single_integral_fixture.py}, each with its corresponding JSON. Independent audit receipts state their own proof and execution scope. Reproduction should run copies of the fixed programs in a temporary directory so frozen timing records remain intact.
+
+\section{Paths forward}
+The normalizer subproblem now has a uniform, factor-independent enclosure at the precision needed for the centered formula. The remaining integral still ranges over the full oscillatory arc. No step of the proof supplies its dominant location or a polynomial-time evaluation method.
+
+The block certificate gives a concrete way to exclude whole regions while accounting for their mass. The next useful result would reduce the total number or cost of those certificates, aggregate many projections at once, or collectively evaluate the remaining contributions. Such a result must include the construction cost of its exclusion certificates and the precision of every retained contribution. Hiary's established short-interval method remains the relevant antecedent for the rational-tangent component; the present local count is not a new factoring exponent.
+
+The universal bounds concern exact expressions, and the fixed diagnostics concern their stated inputs. There is no large-modulus or 2048-bit recovery trial, no universal complexity lower bound, and no claim of a fast general classical factoring algorithm. The error budget identifies a precise remaining computation to attempt and certify.
+
+\begin{thebibliography}{9}
+\bibitem{dlmf} NIST, \emph{Digital Library of Mathematical Functions}, \S2.3(iii), ``Laplace's Method.'' \url{https://dlmf.nist.gov/2.3#iii}. Accessed December 8, 2026.
+\bibitem{hiary} G. A. Hiary, ``A deterministic algorithm for integer factorization,'' \emph{Mathematics of Computation} \textbf{85} (2016), no. 300, 2065--2069. Author manuscript, arXiv:1408.2608v3, \url{https://arxiv.org/abs/1408.2608}. Journal citation confirmed at \url{https://people.math.osu.edu/hiary.1/}.
+\bibitem{moment} Dom the Developer, \emph{Certifying the Moment: Numerical Evidence and Evaluation Costs}, December 8, 2026. \url{https://domthedeveloper.com/math/problems/rsa/moment-evaluation/}. Earlier six-fixture interval implementation and finite concentration proof; separate from the present normalization theorem.
+\end{thebibliography}
+\end{document}

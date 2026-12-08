@@ -1,0 +1,51 @@
+{
+  "title": "Universal Normalization of Hyperbola Moments",
+  "author": "Dom the Developer",
+  "date": "2026-12-08",
+  "status": "Compiled, mathematically reviewed and visually inspected",
+  "page_count": 9,
+  "build": {
+    "engine": "Tectonic",
+    "command": "tectonic paper.tex --outdir tmp/pdfs --keep-logs",
+    "exit_code": 0,
+    "warnings_errors_or_box_alerts": []
+  },
+  "files": {
+    "paper.pdf": {
+      "bytes": 126440,
+      "sha256": "07b98b3b6d5f3f6420a7e927aa93bb9dbbfc2685520a55c7dced0361d3e50c0f"
+    },
+    "paper.tex": {
+      "bytes": 32105,
+      "sha256": "8113d457518d783dbf01d4d4ce83e22c30ac497b3da9153053fa3d3b8edc3f42"
+    }
+  },
+  "review": {
+    "all_nine_pages_reviewed": true,
+    "individual_evidence_page": "tmp/pdfs/review-08.png",
+    "page_images": [
+      "tmp/pdfs/review-01.png",
+      "tmp/pdfs/review-02.png",
+      "tmp/pdfs/review-03.png",
+      "tmp/pdfs/review-04.png",
+      "tmp/pdfs/review-05.png",
+      "tmp/pdfs/review-06.png",
+      "tmp/pdfs/review-07.png",
+      "tmp/pdfs/review-08.png",
+      "tmp/pdfs/review-09.png"
+    ],
+    "contacts": [
+      "tmp/pdfs/contact-1.png",
+      "tmp/pdfs/contact-2.png",
+      "tmp/pdfs/contact-3.png"
+    ],
+    "findings": "No clipping, overlap, unreadable tables, or broken formulas observed. Final page has substantive scope and references; no forced page padding.",
+    "root_review": "Full source and all nine pages reviewed; scalar allocations and separate final-stage arithmetic allowance checked. No blocking issue."
+  },
+  "scope": [
+    "Uniform analytical bounds under distinct odd balanced-semiprime promise.",
+    "One bounded N=15 centered-integral run with experimental mpmath.iv.",
+    "Exact rational constants, fixed block and grid certificates have separate arithmetic scope.",
+    "No formal verification, large-modulus trial, general efficient evaluator, or novelty priority claim."
+  ]
+}

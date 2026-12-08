@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "non_timing_fields_reproduce_exactly": true,
+  "frozen_evidence_preserved": true,
+  "source_sha256": "ce09fe1150725ec0db57b9ccbcdfcc6586f81df3647d9c99a728b6b0ed3554d5",
+  "result_sha256": "05517afa79592e24fde50dc358acd50e8e3652f4b46bfc9e6c045acfb51d4e9e",
+  "panels": 327,
+  "interval_evaluations": 653,
+  "root_review": "Read endpoint mapping, monotone centered integrand, directed summation, dyadic coverage, interval projection/quadratic, and exact post-verification. No blocking issue found.",
+  "trust_boundary": "Experimental mpmath.iv; written mathematical proof and ordinary Python remain assumptions. No formal verification."
+}

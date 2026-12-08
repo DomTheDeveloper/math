@@ -1,0 +1,39 @@
+{
+  "author": "Dom the Developer",
+  "date": "2026-12-08",
+  "status": "PASS",
+  "source_sha256": "88a06f3ce028e6b34e63015f8b90c15e8650268fb24625eeeb2d83e5b19eee43",
+  "fixed_certificate_checks": 89,
+  "all_non_timing_certificate_fields_replayed_exactly": true,
+  "independent_bounded_arithmetic_checks": 484,
+  "reviewed_components": [
+    "outward dyadic addition, subtraction, negation, product and quotient",
+    "sign-safe reciprocal bounds",
+    "integer-square-root and square enclosures",
+    "alternating-series arctangent remainder",
+    "Machin identity and first-quadrant branch",
+    "period reduction and bounded Taylor remainder for sine/cosine",
+    "rational bounds for exponential deductions",
+    "grid weight/denominator prefactors and true-moment separation"
+  ],
+  "findings": [
+    "No correctness fault found for the fixed certificate.",
+    "The source checks the rational tangent identity. Its mathematical identification with pi also uses a first-quadrant branch argument; that argument is supplied explicitly in the audit and manuscript.",
+    "The certificate proves the finite-grid inequalities using integer/rational arithmetic; the comparison with the continuous moment additionally invokes the written concentration theorem."
+  ],
+  "trust_boundary": "Python integer/Fraction/isqrt execution and written real-analysis proofs; no mpmath or transcendental numerical backend, and no formal verification.",
+  "source_files_modified": false,
+  "integration_trials": 0,
+  "large_modulus_trials": 0,
+  "recorded_original_costs": {
+    "T_build_pi_seconds": 0.000304261000110273,
+    "T_setup_seconds": 0.0035107900000639347,
+    "T_online_energy_evaluation_seconds": 0.03243642299992189,
+    "T_verify_seconds": 0.001966611000057128,
+    "S_index_bytes": 0,
+    "S_peak_process_RSS_KiB": 9472,
+    "scope": "Fixed certificate only; interpreter startup/import and output serialization excluded from phase timings."
+  },
+  "supplemental_script": "rational_audit_checks.py",
+  "supplemental_script_sha256": "9c7e3a028f7e3dd39f37364402fcf882f1cc4537a954d812585bc658875c0470"
+}

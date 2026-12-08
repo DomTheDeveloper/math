@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## Universal Normalization of Hyperbola Moments
+
+[Reading page](moment-normalization/) · [Nine-page paper](moment-normalization/paper.pdf) · [LaTeX](moment-normalization/paper.tex) · [Complete package](moment-normalization/source.zip) · [Verification scope](moment-normalization/verification.md)
+
+For distinct odd balanced semiprimes, a uniform finite normalizer bound removes the integral denominator and yields an analytical squared-distance error below 1/32. One bounded N=15 integration meets the full numerical error budget below 1/16. Exact whole-block mass certificates and 89 rational grid checks accompany the proof, with Hiary's rational-tangent antecedent explicitly attributed. General efficient evaluation remains unresolved; no large-modulus trial is reported.
+
 ## Certifying the Moment: Numerical Evidence and Evaluation Costs
 
 [Reading page](moment-evaluation/) · [Eight-page paper](moment-evaluation/paper.pdf) · [LaTeX](moment-evaluation/paper.tex) · [Complete package](moment-evaluation/source.zip) · [Verification scope](moment-evaluation/verification.md)

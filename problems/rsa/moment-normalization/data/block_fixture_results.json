@@ -1,0 +1,118 @@
+{
+  "status": "PASS",
+  "author": "Dom the Developer",
+  "scope": "Two fixed whole-block certificates for known 13-bit N; no factor search.",
+  "N": 5353,
+  "B": 1605900,
+  "input_bit_length": 13,
+  "arithmetic": "Exact Python integer/Fraction arithmetic; no numerical transcendental backend.",
+  "python_version": "3.12.16",
+  "mathematical_inputs": [
+    "sin^2(pi*t) >= 4*dist(t,Z)^2",
+    "Cauchy-Schwarz for the integer-linear projection",
+    "Exact reciprocal Taylor identity with positive remainder",
+    "e > 2 and w <= sqrt(5) on the balanced spatial interval"
+  ],
+  "blocks": [
+    {
+      "u": 60,
+      "h": 3,
+      "weight_a": 2,
+      "weight_c": 3,
+      "x_block": [
+        57,
+        63
+      ],
+      "integer_centers_in_block": 7,
+      "center": {
+        "numerator": "10753",
+        "denominator": "30"
+      },
+      "slope": {
+        "numerator": "47",
+        "denominator": "1800"
+      },
+      "curvature_remainder": {
+        "numerator": "5353",
+        "denominator": "11400"
+      },
+      "projection_lower": {
+        "numerator": "71671",
+        "denominator": "200"
+      },
+      "projection_upper": {
+        "numerator": "2046193",
+        "denominator": "5700"
+      },
+      "integer_gap": {
+        "numerator": "107",
+        "denominator": "5700"
+      },
+      "energy_lower_bound": {
+        "numerator": "11449",
+        "denominator": "105592500"
+      },
+      "Z_block_bound": "strictly less than 2^-170",
+      "normalized_numerator_bound": "A_block/sqrt(N) strictly less than 3*2^-170"
+    },
+    {
+      "u": 53,
+      "h": 1,
+      "weight_a": 1,
+      "weight_c": 2,
+      "x_block": [
+        52,
+        54
+      ],
+      "integer_centers_in_block": 3,
+      "center": {
+        "numerator": "207",
+        "denominator": "1"
+      },
+      "slope": {
+        "numerator": "5",
+        "denominator": "53"
+      },
+      "curvature_remainder": {
+        "numerator": "101",
+        "denominator": "2756"
+      },
+      "projection_lower": {
+        "numerator": "10966",
+        "denominator": "53"
+      },
+      "projection_upper": {
+        "numerator": "570853",
+        "denominator": "2756"
+      },
+      "integer_gap": {
+        "numerator": "0",
+        "denominator": "1"
+      },
+      "energy_lower_bound": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    }
+  ],
+  "post_verification_witness": [
+    53,
+    101
+  ],
+  "costs": {
+    "T_build": "No compilation; interpreted Python",
+    "T_setup": "Fixed integer fixture constants; no index or target discovery",
+    "T_online_seconds": 0.000991317000170966,
+    "T_verify_seconds": 2.2892000060892315e-05,
+    "S_index_bytes": 0,
+    "S_peak_process_RSS_KiB": 9216,
+    "whole_block_certificates": 2,
+    "sine_or_exponential_evaluations": 0,
+    "elapsed_seconds": 0.001414539000052173
+  },
+  "limitations": [
+    "This is an exact check of fixed certificates, not a formally verified proof assistant run.",
+    "No uniform success rate for the projection gap test is established.",
+    "No large-modulus or challenge computation is performed."
+  ]
+}

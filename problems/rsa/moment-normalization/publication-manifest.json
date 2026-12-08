@@ -1,0 +1,177 @@
+{
+  "title": "Universal Normalization of Hyperbola Moments",
+  "author": "Dom the Developer",
+  "date": "2026-12-08",
+  "repository_base_commit": "3b809762b0905e442ea7d9c77c0281d6cffe0ba2",
+  "repository_base_tree": "dee095b97941d5330c598f1822dc4919d4ac67de",
+  "frozen_files": [
+    {
+      "source_path": "paper.pdf",
+      "publication_path": "paper.pdf",
+      "sha256": "07b98b3b6d5f3f6420a7e927aa93bb9dbbfc2685520a55c7dced0361d3e50c0f",
+      "bytes": 126440,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "paper.tex",
+      "publication_path": "paper.tex",
+      "sha256": "8113d457518d783dbf01d4d4ce83e22c30ac497b3da9153053fa3d3b8edc3f42",
+      "bytes": 32105,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "pdf-review.json",
+      "publication_path": "pdf-review.json",
+      "sha256": "2c94ff5ff640dc6965854ebba231dbd83ebf9e8ca4668066f0c4ae3c64dc7af3",
+      "bytes": 1906,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "reproduce.py",
+      "publication_path": "reproduce.py",
+      "sha256": "f67aa6c4ae6e9bef970fce6c699d7462bda1c37fe35e97e8c1ac91b02e083e51",
+      "bytes": 2762,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "requirements.txt",
+      "publication_path": "requirements.txt",
+      "sha256": "2af1cf6a453480d1871517b43bfb230ef01f7b5ff499fb54469b20bdba6f1ddb",
+      "bytes": 90,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "normalizer_derivation.md",
+      "publication_path": "proofs/normalizer.md",
+      "sha256": "eeeea7b440ac52072d2bfb95b264449be02d4e00ee79f3c8d006c4bb8cf5ee29",
+      "bytes": 16008,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "block_derivation.md",
+      "publication_path": "proofs/blocks.md",
+      "sha256": "2aaa59da3846358b125e41e971c9d37051f1b919523d95f32fa09624ec90d116",
+      "bytes": 14556,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "single_integral_fixture.md",
+      "publication_path": "proofs/single-integral-fixture.md",
+      "sha256": "7b41c3fe8399d72ca8cece5b0124c804eab88827ebc5c3add68d4333e6613d93",
+      "bytes": 5219,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "normalizer_constants_check.py",
+      "publication_path": "code/normalizer_constants_check.py",
+      "sha256": "f73b2f315a70191fc5a4d1cbed3d621cb82dfea937f9614abee3a0395cb9b11e",
+      "bytes": 2241,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "block_fixture.py",
+      "publication_path": "code/block_fixture.py",
+      "sha256": "4c09fcdb053e72a117a168d4379929c9049b75a10f06f97d8aeeecad451044c7",
+      "bytes": 5727,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "rational_counterexample.py",
+      "publication_path": "code/rational_counterexample.py",
+      "sha256": "88a06f3ce028e6b34e63015f8b90c15e8650268fb24625eeeb2d83e5b19eee43",
+      "bytes": 8793,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "single_integral_fixture.py",
+      "publication_path": "code/single_integral_fixture.py",
+      "sha256": "ce09fe1150725ec0db57b9ccbcdfcc6586f81df3647d9c99a728b6b0ed3554d5",
+      "bytes": 10551,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "rational_audit_checks.py",
+      "publication_path": "code/rational_audit_checks.py",
+      "sha256": "9c7e3a028f7e3dd39f37364402fcf882f1cc4537a954d812585bc658875c0470",
+      "bytes": 2918,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "normalizer_constants_results.json",
+      "publication_path": "data/normalizer_constants_results.json",
+      "sha256": "070396c64c03dfaddc68dc041517886378719542d236398042ba1293107a3a02",
+      "bytes": 1097,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "block_fixture_results.json",
+      "publication_path": "data/block_fixture_results.json",
+      "sha256": "f580a1ebfc0d69f9e6b5604af8e4dd039fef8938abedf580230ab62193513356",
+      "bytes": 3098,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "rational_counterexample_results.json",
+      "publication_path": "data/rational_counterexample_results.json",
+      "sha256": "3af56338f8f73541b8b5a8e2a08163fe6621e011192e2fc96d34236edff89fc5",
+      "bytes": 22111,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "single_integral_fixture_results.json",
+      "publication_path": "data/single_integral_fixture_results.json",
+      "sha256": "05517afa79592e24fde50dc358acd50e8e3652f4b46bfc9e6c045acfb51d4e9e",
+      "bytes": 19533,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "normalizer-independent-audit.md",
+      "publication_path": "audits/normalizer-independent-audit.md",
+      "sha256": "966f30c0f1641c4015b549f17d590fba6bd82584f2d579b2c0d123b24b2d1238",
+      "bytes": 5153,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "normalizer-independent-audit.json",
+      "publication_path": "audits/normalizer-independent-audit.json",
+      "sha256": "c9addb5d1e1ceca533a76d514b881abb7a4c4000cea7319043bd45e9b96af937",
+      "bytes": 2717,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "rational-audit.json",
+      "publication_path": "audits/rational-audit.json",
+      "sha256": "d4d92ffdb033e186f7609bfa36db425dad5aa39da3745f8113289131539aa605",
+      "bytes": 2099,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "single-integral-replay-audit.json",
+      "publication_path": "audits/single-integral-replay-audit.json",
+      "sha256": "54d0184ef850dcf181b87a57472c5074449cecb167f6e545a3befe1d07ffb573",
+      "bytes": 811,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "single-integral-root-review.json",
+      "publication_path": "audits/single-integral-root-review.json",
+      "sha256": "521fe16925f609f1d51a1ed4811082f96f55f04c44bd9b24c2b32da50eda3cf4",
+      "bytes": 661,
+      "preserved_exactly": true
+    }
+  ],
+  "derived_files": [
+    {
+      "path": "README.md",
+      "source_sha256": "3c4b44a94f7803607f52d9d1370c43d639ffca6fd16c4a410769447dd59302e7",
+      "changes": "Relative links adjusted to the organized publication layout; publication-verification links added."
+    },
+    {
+      "path": "index.html",
+      "source_sha256": "421cc00464e9636c61cd8c5f610de6715402212f823fffd6536a96a6e7fcbc66",
+      "changes": "Relative links adjusted to the organized publication layout; publication-verification links added."
+    }
+  ],
+  "scope": "Preserve the reviewed scientific artifacts. No external write, formal verification or general efficient-evaluator claim is implied.",
+  "packaging_repair": "The same publication change repairs stale README/index hashes and the source snapshot in the earlier collision-distance project, without changing its scientific files."
+}

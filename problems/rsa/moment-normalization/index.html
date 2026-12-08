@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Dom the Developer">
+<meta name="description" content="A uniform finite normalizer bound removes the integral denominator from a hyperbola moment. Full proofs, exact block certificates, and one bounded N=15 numerical illustration.">
+<link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/moment-normalization/">
+<title>Universal Normalization of Hyperbola Moments — Dom the Developer</title>
+<style>
+:root{color-scheme:light;--bg:#f5f7fa;--paper:#fff;--ink:#203346;--muted:#586a7b;--line:#d8e1e8;--accent:#245d7f;--soft:#eaf2f8;--warm:#fff5e5;--edge:#a96622}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent);text-underline-offset:.2em}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.wrap{width:min(100% - 3rem,1020px);margin:auto}nav{display:flex;flex-wrap:wrap;gap:.6rem 1.3rem}.top{padding:1.4rem 0;border-bottom:1px solid var(--line);justify-content:space-between;font-size:.9rem}header{padding:3.3rem 0 2rem}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}h1{font-size:clamp(2.2rem,5.5vw,4rem);margin:.5rem 0 1rem;max-width:900px}h2{font-size:clamp(1.6rem,3vw,2.25rem);margin:0 0 1rem}h3{font-size:1.1rem;margin:1.6rem 0 .6rem}p{margin:.7rem 0 1rem}.kicker{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:650}.lead{font-size:1.15rem;color:var(--muted);max-width:780px}.meta{font-size:.94rem;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.5rem}.button{display:inline-flex;align-items:center;min-height:44px;padding:.6rem 1rem;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);font-size:.92rem;text-decoration:none;font-weight:600}.button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.status{padding:1rem 1.2rem;background:var(--warm);border-left:3px solid var(--edge);margin-bottom:2.5rem}.status p{margin:.25rem 0}.toc{font-size:.9rem;padding-bottom:1.2rem;border-bottom:1px solid var(--line)}section{padding:2.7rem 0;border-bottom:1px solid var(--line);scroll-margin-top:1rem}.measure{max-width:800px}.equation{padding:.8rem 1rem;margin:1.2rem 0;background:var(--soft);border-radius:4px;overflow-x:auto}.equation mjx-container[display="true"]{margin:.5em 0!important}figure{margin:1.8rem 0 0}img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line)}figcaption{font-size:.9rem;color:var(--muted);margin-top:.65rem}.split{display:grid;grid-template-columns:1.12fr 1fr;gap:2rem;align-items:center}.split figure{margin:0}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.94rem}th,td{padding:.8rem .7rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:.78rem;text-transform:uppercase;color:var(--muted);letter-spacing:.03em}td:last-child{font-variant-numeric:tabular-nums}pre{background:var(--paper);padding:1rem;border:1px solid var(--line);border-radius:4px;overflow-x:auto}code{font: .88em ui-monospace,SFMono-Regular,Consolas,monospace}.files{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem 2rem}.files li{padding:.7rem 0;border-bottom:1px solid var(--line)}.files strong{display:block}.files span{font-size:.9rem}.paths{padding-left:1.3rem}.paths li{margin:.9rem 0;padding-left:.2rem}footer{padding:2rem 0 2.8rem;color:var(--muted);font-size:.88rem}.skip{position:absolute;top:-5rem;left:1rem;padding:.6rem 1rem;background:var(--paper)}.skip:focus{top:1rem}
+@media(max-width:760px){.wrap{width:min(100% - 2rem,1020px)}header{padding-top:2.4rem}.split,.files{grid-template-columns:1fr}.split{gap:1.2rem}section{padding:2.1rem 0}.equation{padding:.6rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121d27;--paper:#1b2b38;--ink:#e5eef5;--muted:#aabfcc;--line:#354d5e;--accent:#91cae7;--soft:#203746;--warm:#2c271f;--edge:#deb176}.button.primary{color:#153045}}
+@media print{body{background:#fff;color:#111}.wrap{width:100%}.top,.actions,.toc,.skip{display:none}header{padding-top:0}section{padding:1.3rem 0}figure{break-inside:avoid}}
+
+.subtitle{display:block;font-size:.6em;line-height:1.28;margin-top:.45rem;letter-spacing:-.01em}.evidence-note{max-width:820px}.comparison td:first-child{min-width:10rem}.nowrap{white-space:nowrap}.refs{font-size:.92rem}.status strong{display:block}mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}table caption{text-align:left;font-weight:650;margin-bottom:.55rem}.table-wrap:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+
+.paper-body p,.paper-body ul,.paper-body ol{max-width:850px}.paper-body h2{font-size:clamp(1.55rem,3vw,2.1rem)}.math.display{display:block;max-width:100%;overflow-x:auto;padding:.8rem 1rem;background:var(--soft);margin:1.2rem 0;border-radius:4px}.math.display mjx-container{margin:.5rem 0!important}.table-wrap{margin:1rem 0}h2{scroll-margin-top:1rem}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body><a class="skip" href="#main">Skip to the research</a><div class="wrap">
+<nav class="top" aria-label="Main navigation"><a href="../../../index.html">Mathematics work</a><a href="../index.html">RSA catalog</a><a href="../moment-evaluation/">Preceding moment note</a></nav>
+<header><p class="kicker">Research note · Analysis and number theory</p>
+<h1>Universal Normalization of Hyperbola Moments</h1>
+<p class="lead">An explicit finite normalizer, one centered integral, and a complete error budget for squared distance.</p>
+<p class="meta">By <a href="https://domthedeveloper.com">Dom the Developer</a> · <time datetime="2026-12-08">December 8, 2026</time> · Nine-page paper</p>
+<div class="actions"><a class="button primary" href="paper.pdf">Read the paper</a><a class="button" href="paper.tex">TeX source</a><a class="button" href="source.zip">Complete package</a><a class="button" href="README.md">Research note</a></div></header>
+<aside class="status" aria-label="Research status"><strong>Uniform accuracy under an explicit balance promise.</strong><p>The exact formula has squared-distance error below 1/32. One fixed four-bit numerical illustration reaches the full 1/16 error budget. General efficient evaluation remains open.</p></aside>
+<nav class="toc" aria-label="On this page"><a href="#result">Result</a><a href="#a-finite-uniform-normalizer">Normalizer</a><a href="#one-centered-integral-and-the-distance-guarantee">Distance</a><a href="#the-one-new-integration-trial">N = 15</a><a href="#whole-block-certificates">Block certificates</a><a href="#the-grid-counterexample-without-a-transcendental-backend">Rational audit</a><a href="#costs-and-reproducibility">Reproduce</a><a href="#paths-forward">Paths forward</a></nav>
+<main id="main" class="paper-body"><section id="result" class="level2">
+<h2>Result</h2>
+<p>The full normalizer of the balanced hyperbola moment has a uniform approximation that depends only on the product. This removes numerical integration of the denominator at the stated accuracy. A single centered integral then gives a squared-distance estimate with analytical error below <strong>1/32</strong>.</p>
+<p>The theorem does not provide an efficient general evaluator for the remaining integral. One bounded numerical illustration, <strong>N = 15 only</strong>, meets the complete rounding and integration budget: the exact decimal estimate <strong>2.03267</strong> has certified error below <strong>0.047894 &lt; 1/16</strong>. That experiment uses the experimental <code>mpmath.iv</code> backend. The separate rational block and grid certificates use exact integer/rational arithmetic. None of these results is a formal-verification or large-modulus recovery claim.</p>
+</section>
+<section id="a-finite-uniform-normalizer" class="level2">
+<h2>1. A finite, uniform normalizer</h2>
+<p>Assume</p>
+<p><span class="math display">\[
+N=pq,\qquad p&gt;q\ge3\text{ distinct odd primes},\qquad p&lt;2q.
+\]</span></p>
+<p>Write <span class="math inline">\(r=\sqrt N\)</span>, <span class="math inline">\(b=\operatorname{bitlength}(N)\)</span>, <span class="math inline">\(B=20N(b+2)\)</span>, <span class="math inline">\(c=3/\sqrt2\)</span>, and <span class="math inline">\(I=[r/\sqrt2,r]\)</span>. Define</p>
+<p><span class="math display">\[
+E(x)=\sin^2(\pi x)+\sin^2(\pi N/x),\qquad
+w(x)=\sqrt{1+(N/x^2)^2},\qquad H(x)=x+N/x.
+\]</span></p>
+<p>The full normalizer is <span class="math inline">\(Z_B=\int_Iw e^{-BE}\,dx\)</span>. The paper proves</p>
+<p><span class="math display">\[
+\boxed{1-\frac1{1000B}&lt;\sqrt{\pi B}\,Z_B&lt;1+\frac{501}{1000B}.}
+\]</span></p>
+<p>The constants are uniform over the promised family. The proof covers the moving endpoints and every false well, with no factor-dependent remainder constant. The balance and distinct-prime assumptions are necessary as stated; several integer intersections or an endpoint zero would change the leading normalization.</p>
+<p>The proof uses signed arclength from the integer point. A curvature bound gives a fourth-order chord estimate, and then</p>
+<p><span class="math display">\[
+\pi^2s^2-34s^4\le E(s)\le\pi^2s^2\qquad(|s|\le1/4).
+\]</span></p>
+<p>A local Gaussian comparison is combined with the complete outer-arc energy gap <span class="math inline">\(E\ge3/(4N)\)</span>. The explicit tails prove the finite enclosure above. The leading term agrees with classical <a href="https://dlmf.nist.gov/2.3#iii">Laplace analysis in DLMF §2.3(iii)</a>. That background does not replace the uniform tail proof, and no literature priority claim is made.</p>
+</section>
+<section id="one-centered-integral-and-the-distance-guarantee" class="level2">
+<h2>2. One centered integral and the distance guarantee</h2>
+<p>Set</p>
+<p><span class="math display">\[
+Y_B=\int_I(H-2r)w e^{-BE}\,dx,\qquad
+S_0=2r+\sqrt{\pi B}\,Y_B.
+\]</span></p>
+<p>There is no integral in this formula’s denominator. Every input is determined by <span class="math inline">\(N\)</span>. A first-moment bound strengthens the previous accuracy target:</p>
+<p><span class="math display">\[
+\boxed{|S_0-(p+q)|&lt;\frac1{8\sqrt B}.}
+\]</span></p>
+<p>Project <span class="math inline">\(S_0\)</span> onto the known sum range <span class="math inline">\([2r,cr]\)</span>, obtaining <span class="math inline">\(S_*\)</span>. For <span class="math inline">\(Q_* = S_*(S_*-2r)\)</span> and the geometric squared distance <span class="math inline">\(Q=(p-r)^2+(q-r)^2\)</span>,</p>
+<p><span class="math display">\[
+\boxed{|Q_*-Q|&lt;\frac{c-1}{4\sqrt{20(b+2)}}&lt;\frac1{32}.}
+\]</span></p>
+<p>These are bounds for the exact integral-defined expressions. An actual implementation must certify the integral, endpoints, roots, prefactor, projection, and final quadratic. The paper supplies one sufficient scalar allocation. Numerical error at most <span class="math inline">\(1/(128r)\)</span> in <span class="math inline">\(S_0\)</span>, followed by a separately certified final-stage arithmetic allowance of <span class="math inline">\(1/128\)</span>, is sufficient for total <span class="math inline">\(Q\)</span> error below <span class="math inline">\(1/16\)</span>. The required precision has <span class="math inline">\(O(b)\)</span> bits. That statement is not an integration-time bound.</p>
+</section>
+<section id="the-one-new-integration-trial" class="level2">
+<h2>3. The one new integration trial</h2>
+<p>The only predeclared input is <span class="math inline">\(N=15\)</span>, with <span class="math inline">\(B=1800\)</span>. The program directly encloses <span class="math inline">\(Y_B\)</span> on a complete dyadic partition. It evaluates no normalizer integral and uses no factor location in its integrand, refinement priority, or stopping test. Known factors <span class="math inline">\((3,5)\)</span> are consulted only afterward.</p>
+<div class="table-wrap" role="region" aria-label="Research evidence and costs" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">Quantity</th>
+<th scope="col">Outward-rounded enclosure or observation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(S_0\)</span></td>
+<td>[7.99803197267216, 8.00206428927532]</td>
+</tr>
+<tr class="even">
+<td>Final <span class="math inline">\(Q\)</span> interval, including the analytical allowance</td>
+<td>[1.98477617069869, 2.08055943440648]</td>
+</tr>
+<tr class="odd">
+<td>Exact decimal estimate</td>
+<td>2.03267</td>
+</tr>
+<tr class="even">
+<td>Certified estimate error</td>
+<td>Less than 0.047894, hence less than 1/16</td>
+</tr>
+<tr class="odd">
+<td>Final panels</td>
+<td>327</td>
+</tr>
+<tr class="even">
+<td>Interval evaluations</td>
+<td>653</td>
+</tr>
+<tr class="odd">
+<td>Predeclared limits</td>
+<td>20,000 panels and 30 seconds</td>
+</tr>
+</tbody>
+</table></div>
+<p>The exact binary-rational endpoints in the JSON define the certificate, rather than these decimal displays. A fresh endpoint sum checks the incremental accumulator. Exact rational leaf endpoints prove full coverage without gaps or overlaps. Interval propagation includes scalar rounding and the analytical <span class="math inline">\(1/32\)</span> allowance. Sign-aware rational squaring checks containment of <span class="math inline">\(64-16\sqrt{15}\)</span> independently.</p>
+<p>The run used <code>mpmath</code> 1.3.0 with 50 interval decimal digits. Its experimental interval backend remains a trust assumption. Fresh-process replays reproduce all non-timing and non-RSS fields. This one four-bit example validates the stated implementation on its declared input; it supports no runtime scaling inference.</p>
+<p><a href="proofs/single-integral-fixture.md">Fixture explanation</a> · <a href="code/single_integral_fixture.py">Program</a> · <a href="data/single_integral_fixture_results.json">Frozen result</a> · <a href="audits/single-integral-replay-audit.json">Replay receipt</a> · <a href="audits/single-integral-root-review.json">Independent review</a></p>
+</section>
+<section id="whole-block-certificates" class="level2">
+<h2>4. Whole-block certificates</h2>
+<p>For integer coefficients <span class="math inline">\(a,d\)</span> not both zero, consider <span class="math inline">\(L(x)=aN/x+dx\)</span>. If the entire image of a real block <span class="math inline">\(J\)</span> is enclosed in a rational interval at distance <span class="math inline">\(\eta&gt;0\)</span> from the integers, then</p>
+<p><span class="math display">\[
+E(x)\ge\frac{4\eta^2}{a^2+d^2}\qquad(x\in J).
+\]</span></p>
+<p>This gives a mass bound for the whole block, including all its real points. The certificate preserves the correlation between the two hyperbola coordinates. It can be stronger than independently bounding the two sine ranges.</p>
+<p>For the fixed known input <span class="math inline">\(N=5353\)</span>, the choice <span class="math inline">\(J=[57,63]\)</span>, <span class="math inline">\(a=2\)</span>, <span class="math inline">\(d=3\)</span> proves <span class="math inline">\(Z_J&lt;2^{-170}\)</span> by exact rational arithmetic, with no numerical sine or exponential call. This excludes seven integer centers at once. A second block, <span class="math inline">\([52,54]\)</span>, contains the known integer point and is correctly left unexcluded. A supplied divisor-free integer-block certificate can likewise be lifted to a whole-region energy gap <span class="math inline">\(E&gt;1/N\)</span> and a mass bound; obtaining that certificate must be charged to the evaluator.</p>
+<p>The reciprocal rational-tangent technique has an established antecedent in <a href="https://arxiv.org/abs/1408.2608">Hiary’s 2016 paper</a>, which treats short intervals collectively and proves <span class="math inline">\(N^{1/3+o(1)}\)</span> bit complexity. The paper gives explicit attribution. Its conservative local block rule and <span class="math inline">\(N^{1/3}\)</span> block count are not a new factoring algorithm or exponent improvement.</p>
+<p><a href="proofs/blocks.md">Full block proof</a> · <a href="code/block_fixture.py">Fixed program</a> · <a href="data/block_fixture_results.json">Frozen evidence</a></p>
+</section>
+<section id="the-grid-counterexample-without-a-transcendental-backend" class="level2">
+<h2>5. The grid counterexample without a transcendental backend</h2>
+<p>For the fixed known input <span class="math inline">\(N=2491\)</span>, the earlier five trapezoid grids differ from one another by less than <span class="math inline">\(2\cdot10^{-10000}\)</span> while missing the continuous moment by more than 2.7812. The new certificate re-establishes the required finite inequalities with 160-bit dyadic intervals, exact fractions, integer square roots, a Machin enclosure of pi, and explicit Taylor remainders.</p>
+<p>All <strong>89 exact checks</strong> pass, and every non-timing certificate field reproduces exactly. The proof includes the first-quadrant argument selecting the correct branch of Machin’s identity. An independent bounded audit passes <strong>484</strong> further arithmetic and exact-value checks; no correctness fault was found for this fixed certificate. The continuous-moment comparison still invokes the written analytical theorem. Python integer execution and those proofs remain trust assumptions; no proof-assistant verification is claimed.</p>
+<p><a href="code/rational_counterexample.py">Exact program</a> · <a href="data/rational_counterexample_results.json">Frozen certificate</a> · <a href="audits/rational-audit.json">Independent audit</a> · <a href="code/rational_audit_checks.py">484 supplemental checks</a></p>
+</section>
+<section id="costs-and-reproducibility" class="level2">
+<h2>6. Costs and reproducibility</h2>
+<div class="table-wrap" role="region" aria-label="Research evidence and costs" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">Cost</th>
+<th scope="col">Single-integral N=15 run</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Build/import</td>
+<td>No compilation; arithmetic-library import 0.076028431 s</td>
+</tr>
+<tr class="even">
+<td>Setup</td>
+<td>0.000200598 s</td>
+</tr>
+<tr class="odd">
+<td>Online integration</td>
+<td>0.232077429 s</td>
+</tr>
+<tr class="even">
+<td>Verification</td>
+<td>0.003880846 s</td>
+</tr>
+<tr class="odd">
+<td>Index storage</td>
+<td>0 bytes</td>
+</tr>
+<tr class="even">
+<td>Peak storage</td>
+<td>Whole-process RSS 14,036 KiB; 327 retained panels</td>
+</tr>
+</tbody>
+</table></div>
+<p>These times describe one observed run. Output serialization is excluded; RSS includes Python and libraries. The separate rational grid and block programs have their own phase records. Their times do not measure integration or provide an asymptotic performance comparison.</p>
+<p>To replay all four fixed programs without overwriting frozen evidence:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-r</span> requirements.txt</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> reproduce.py</span></code></pre></div>
+<p>The helper accepts no target input. It runs unchanged copies in a temporary directory and compares every non-timing/non-RSS field. The three rational programs use the Python standard library; only the single-integral fixture requires <code>mpmath</code>. Build the manuscript with <code>tectonic paper.tex</code>.</p>
+<p><a href="proofs/normalizer.md">Normalizer proof</a> · <a href="code/normalizer_constants_check.py">19 exact constant checks</a> · <a href="data/normalizer_constants_results.json">Constant results</a> · <a href="audits/normalizer-independent-audit.md">Independent proof audit</a> · <a href="audits/normalizer-independent-audit.json">Audit receipt</a></p>
+</section>
+<section id="paths-forward" class="level2">
+<h2>Paths forward</h2>
+<p>The normalizer has a uniform product-only enclosure, and the single-integral implementation meets the full accuracy budget on one fixed example. Efficient general evaluation remains unresolved. Useful next results would aggregate many integer projections, reduce the total cost of exclusion certificates, or collectively evaluate the retained contributions while preserving a complete error budget.</p>
+<p>The work reports no unknown-factor or large-modulus trial, no 2048-bit recovery, no universal lower bound, and no polynomial-time general classical factoring algorithm. The <a href="https://domthedeveloper.com/math/problems/rsa/moment-evaluation/">preceding moment-evaluation note</a> retains the earlier six-fixture results and distinct evaluation-cost analysis.</p>
+</section>
+</main><footer><p><a href="verification.md">Verification scope</a> · <a href="publication-manifest.json">Publication provenance</a> · <a href="pdf-review.json">PDF review</a> · <a href="SHA256SUMS">SHA-256 sums</a></p><p>Dom the Developer · December 8, 2026</p><nav aria-label="Footer navigation"><a href="../index.html">RSA catalog</a><a href="../moment-evaluation/">Certifying the Moment</a><a href="../../../index.html">Mathematics work</a></nav></footer></div></body></html>

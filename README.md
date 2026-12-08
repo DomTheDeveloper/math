@@ -25,6 +25,8 @@ by Dom the Developer
 
 ## Number theory
 
+- [Universal Normalization of Hyperbola Moments](problems/rsa/moment-normalization/) · [PDF](problems/rsa/moment-normalization/paper.pdf) · [LaTeX](problems/rsa/moment-normalization/paper.tex) · [Verification scope](problems/rsa/moment-normalization/verification.md) — Uniform finite normalization and a single-integral distance theorem, exact block certificates, and one bounded N=15 numerical illustration. Efficient general evaluation remains unresolved.
+
 - [Certifying the Moment: Numerical Evidence and Evaluation Costs](problems/rsa/moment-evaluation/) · [PDF](problems/rsa/moment-evaluation/paper.pdf) · [LaTeX](problems/rsa/moment-evaluation/paper.tex) · [Verification scope](problems/rsa/moment-evaluation/verification.md) — Six fixed small-input interval certificates, an exact grid false-convergence example, and explicit Fourier, sampling and Taylor evaluation costs. General efficient evaluation remains unresolved.
 
 - [Collision Geometry of Semiprimes](problems/rsa/collision-distance/) · [PDF](problems/rsa/collision-distance/paper.pdf) · [LaTeX](problems/rsa/collision-distance/paper.tex) · [Interactive geometry](problems/rsa/collision-distance/collision-demo.html) — Exact collision and distance theorems, bounded reproducible checks, and a proof of many false minima in an N-only wave potential; efficient general factor selection remains unresolved.
