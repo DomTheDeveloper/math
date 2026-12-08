@@ -25,6 +25,8 @@ by Dom the Developer
 
 ## Number theory
 
+- [Certifying the Moment: Numerical Evidence and Evaluation Costs](problems/rsa/moment-evaluation/) · [PDF](problems/rsa/moment-evaluation/paper.pdf) · [LaTeX](problems/rsa/moment-evaluation/paper.tex) · [Verification scope](problems/rsa/moment-evaluation/verification.md) — Six fixed small-input interval certificates, an exact grid false-convergence example, and explicit Fourier, sampling and Taylor evaluation costs. General efficient evaluation remains unresolved.
+
 - [Collision Geometry of Semiprimes](problems/rsa/collision-distance/) · [PDF](problems/rsa/collision-distance/paper.pdf) · [LaTeX](problems/rsa/collision-distance/paper.tex) · [Interactive geometry](problems/rsa/collision-distance/collision-demo.html) — Exact collision and distance theorems, bounded reproducible checks, and a proof of many false minima in an N-only wave potential; efficient general factor selection remains unresolved.
 
 - [Locating the Sawtooth: The Polynomial-Time Question](problems/rsa/papers/sawtooth-polytime/) · [IEEE-style PDF](problems/rsa/papers/sawtooth-polytime/paper.pdf) · [LaTeX](problems/rsa/papers/sawtooth-polytime/paper.tex) · [Complete proofs](problems/rsa/papers/sawtooth-polytime/research.zip) — Smaller sufficient penalties, complex projection, exact quotient-block area evaluation, spectral compression, and explicit remaining polynomial-time obligations.

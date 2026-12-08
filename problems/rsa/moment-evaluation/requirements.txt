@@ -1,0 +1,2 @@
+# Arithmetic version used by the frozen interval certificates.
+mpmath==1.3.0

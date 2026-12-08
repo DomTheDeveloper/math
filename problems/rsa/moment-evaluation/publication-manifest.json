@@ -1,0 +1,140 @@
+{
+  "author": "Dom the Developer",
+  "date": "2026-12-08",
+  "source": "Completed moment-evaluation research note",
+  "repository_base_commit": "aa207fa4f0d466176c2c41ea09774d27fc848417",
+  "repository_base_tree": "80a8ae646b6a3207f7efdbb061b1fbb54798988e",
+  "scope": "Publication packaging only; original PDF, TeX, numerical evidence, proofs, figures and scientific programs preserve their original bytes. Reading-page and reproduction helpers are added.",
+  "frozen_files": [
+    {
+      "source_path": "paper.pdf",
+      "publication_path": "paper.pdf",
+      "sha256": "4b99048a153f01082c5d05db00b1be2dc1fa4ea807de505d40d2172f23886927",
+      "bytes": 149601,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "paper.tex",
+      "publication_path": "paper.tex",
+      "sha256": "c47fd9de6982d63f95a73b0e3b09f53549682e829c858b0e8cb69ca77158a868",
+      "bytes": 27567,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "verification.json",
+      "publication_path": "verification.json",
+      "sha256": "f4214ee496542d90d1033f31ab98cf7267a3c77e126b0ec699e3e13274feeb12",
+      "bytes": 1865,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "pdf-review.json",
+      "publication_path": "pdf-review.json",
+      "sha256": "fa2c6a7f86e5a61820457987d28156a5490104792aa8f8ef7dfa27309be4c616",
+      "bytes": 2437,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "toy_interval_moment.py",
+      "publication_path": "code/toy_interval_moment.py",
+      "sha256": "81e10e7a0b0f89e6250209ff8e25c055ec6a614b4071c62d23f0c3b41b1008bd",
+      "bytes": 7697,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "sampling_audit.py",
+      "publication_path": "code/sampling_audit.py",
+      "sha256": "e186183f35273be1cbf3c95003c099ee8f4326352f6283b760dfca80f12904bf",
+      "bytes": 7644,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "verify_replay.py",
+      "publication_path": "code/verify_replay.py",
+      "sha256": "f4e9a8d73e7a7a7b003f0da64a862eac6cf36483b90e9d335dca62cba1147d9b",
+      "bytes": 3230,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "figures.py",
+      "publication_path": "code/figures.py",
+      "sha256": "026e62526ee59deea48df30320721ac4898e9950a2a35e9a0dc2540dc5965193",
+      "bytes": 3152,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "toy_interval_results.json",
+      "publication_path": "data/toy_interval_results.json",
+      "sha256": "bc43fb909febfdabc8cc28d5ea06a73d77d64563ec20444089b7921c068ffc97",
+      "bytes": 22648,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "sampling_results.json",
+      "publication_path": "data/sampling_results.json",
+      "sha256": "c96b2762017e49ba70f9291842cb0b8a72ba3f27fc1868fbf5283675f8a2c53d",
+      "bytes": 7105,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "finite-moment-proof.md",
+      "publication_path": "proofs/finite-moment-proof.md",
+      "sha256": "9e92a74f481a6d43dee05db165f1debfc795d44e5c579e0e661af36c0d418107",
+      "bytes": 8876,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "fourier_derivation.md",
+      "publication_path": "proofs/fourier_derivation.md",
+      "sha256": "cbdf146a73678e9df62dd684426298cf55438a7a4ec777de6490b9d5cc288dbb",
+      "bytes": 17078,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "sampling_derivation.md",
+      "publication_path": "proofs/sampling_derivation.md",
+      "sha256": "2c9b7388f4f68cbcae338882eba571fa4ba2c2cfcc77fb79bc631df0eb284ad1",
+      "bytes": 12372,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "evaluator_derivation.md",
+      "publication_path": "proofs/evaluator_derivation.md",
+      "sha256": "a444e795e61f25e49bd2e36c6c89b7a78926cca9f19319160d25e6b4e6b20458",
+      "bytes": 20614,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "figures/false-convergence.png",
+      "publication_path": "figures/false-convergence.png",
+      "sha256": "e4962d558de7f6fe67484d56df673b646268cce0369cd5b5655cf6867d2b1a8e",
+      "bytes": 176935,
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "figures/false-convergence.pdf",
+      "publication_path": "figures/false-convergence.pdf",
+      "sha256": "6c8fc689c7b149938db1e456ceb2b5b06bbee0b4d78bb859e9d2b962b794c45d",
+      "bytes": 36931,
+      "preserved_exactly": true
+    }
+  ],
+  "derived_files": [
+    {
+      "publication_path": "README.md",
+      "source_path": "README.md",
+      "source_sha256": "872bca26482706bfb49e558d83f25f3c23f048239c5708deb2d5ae18ea2fd3b6",
+      "changes": "Preserved the research narrative; adjusted Markdown math delimiters and links, and replaced the reproduction section with the organized publication layout and temporary-directory helpers."
+    }
+  ],
+  "added_files": [
+    "index.html",
+    "verification.md",
+    "publication-checks.json",
+    "code/reproduce.py",
+    "figures.py",
+    "requirements.txt",
+    "SHA256SUMS",
+    "source.zip"
+  ]
+}

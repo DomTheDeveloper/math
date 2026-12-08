@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "fixed_fixture_count": 6,
+  "maximum_input_bit_length": 13,
+  "large_modulus_trials": 0,
+  "formal_proof_checker_used": false,
+  "interval_backend": {
+    "library": "mpmath",
+    "version": "1.3.0",
+    "interval_decimal_precision": 50,
+    "trust_boundary": "Experimental mpmath.iv; not formally verified."
+  },
+  "replay_seconds": 0.32116234400018584,
+  "results": [
+    {
+      "N": 15,
+      "exact_records_match": true,
+      "unique_integer_sum": 8,
+      "exact_Q_containment": true,
+      "Q_width_less_than_0_85_sqrt_N": true
+    },
+    {
+      "N": 35,
+      "exact_records_match": true,
+      "unique_integer_sum": 12,
+      "exact_Q_containment": true,
+      "Q_width_less_than_0_85_sqrt_N": true
+    },
+    {
+      "N": 143,
+      "exact_records_match": true,
+      "unique_integer_sum": 24,
+      "exact_Q_containment": true,
+      "Q_width_less_than_0_85_sqrt_N": true
+    },
+    {
+      "N": 2491,
+      "exact_records_match": true,
+      "unique_integer_sum": 100,
+      "exact_Q_containment": true,
+      "Q_width_less_than_0_85_sqrt_N": true
+    },
+    {
+      "N": 5183,
+      "exact_records_match": true,
+      "unique_integer_sum": 144,
+      "exact_Q_containment": true,
+      "Q_width_less_than_0_85_sqrt_N": true
+    },
+    {
+      "N": 5353,
+      "exact_records_match": true,
+      "unique_integer_sum": 154,
+      "exact_Q_containment": true,
+      "Q_width_less_than_0_85_sqrt_N": true
+    }
+  ],
+  "review": [
+    "Exact rational partition coverage checked on every replay.",
+    "All non-timing enclosure records and evaluation counts matched exactly.",
+    "Factors occur only in post-verification; the integrator receives N.",
+    "Directed endpoint accumulation and analytic range intersections independently reviewed.",
+    "mpmath.iv remains an experimental, unverified arithmetic trust boundary."
+  ]
+}

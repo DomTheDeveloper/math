@@ -1,0 +1,56 @@
+{
+  "title": "Certifying the Moment: Numerical Evidence and Evaluation Costs",
+  "author": "Dom the Developer",
+  "document_date": "2026-12-08",
+  "status": "Final PDF compiled and visually reviewed",
+  "build": {
+    "engine": "Tectonic",
+    "command": "tectonic paper.tex --outdir tmp/pdfs --keep-logs",
+    "exit_code": 0,
+    "page_count": 8,
+    "pdf_bytes": 149601,
+    "warnings_errors_or_box_alerts": []
+  },
+  "files": {
+    "paper.tex": {
+      "sha256": "c47fd9de6982d63f95a73b0e3b09f53549682e829c858b0e8cb69ca77158a868",
+      "bytes": 27567
+    },
+    "paper.pdf": {
+      "sha256": "4b99048a153f01082c5d05db00b1be2dc1fa4ea807de505d40d2172f23886927",
+      "bytes": 149601
+    }
+  },
+  "render_review": {
+    "renderer": "pdftoppm, 90 dpi",
+    "pages": [
+      "tmp/pdfs/review-01.png",
+      "tmp/pdfs/review-02.png",
+      "tmp/pdfs/review-03.png",
+      "tmp/pdfs/review-04.png",
+      "tmp/pdfs/review-05.png",
+      "tmp/pdfs/review-06.png",
+      "tmp/pdfs/review-07.png",
+      "tmp/pdfs/review-08.png"
+    ],
+    "contact_sheets": [
+      "tmp/pdfs/contact-1.png",
+      "tmp/pdfs/contact-2.png"
+    ],
+    "coverage": "All eight final pages reviewed in contact sheets; table/trust-boundary page 3 and dense coefficient/cost page 7 also inspected at individual-page scale.",
+    "findings": "No clipping, overlaps, broken headings, or stale review pages observed. Equations, tables, embedded figure, and source references are readable."
+  },
+  "content_review": {
+    "root_review": "Passed; final numerical-division wording corrected and recompiled.",
+    "final_division": "Integral budgets exclude final numerical division; its enclosure is a separate obligation within the stated accuracy margin."
+  },
+  "scope": [
+    "Six fixed known-input interval fixtures only, 4 to 13 bits.",
+    "mpmath.iv arithmetic and transcendental enclosure backend remain an experimental trust boundary.",
+    "Written analytic proofs and finite exact post-checks are not formal verification.",
+    "Integer-window Taylor/DFT evaluator is unimplemented; its bit-cost statement is conditional on validated polynomial-cost scalar routines.",
+    "Toy timings are not used to infer asymptotic runtime.",
+    "No large-modulus or 2048-bit recovery trial, external publication, or cryptographic target work is claimed."
+  ],
+  "preserved_root_verification_sha256": "f4214ee496542d90d1033f31ab98cf7267a3c77e126b0ec699e3e13274feeb12"
+}
