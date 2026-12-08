@@ -3,13 +3,13 @@
   "files": [
     {
       "path": ".gitignore",
-      "bytes": 132,
-      "sha256": "c2b75213e06d9d1ca2d63d4b4fcce6d10b9f271f64a384a6f4d002e75cae19fb"
+      "bytes": 163,
+      "sha256": "734266ec5f097058c2e6e0395bfd62423264a216f36c68b362e03410637c0041"
     },
     {
       "path": "README.md",
-      "bytes": 3057,
-      "sha256": "f328accf49042e3cb0182eb475da4800fc030d2b6138b9d4150e28c1e57bc6fd"
+      "bytes": 7365,
+      "sha256": "2e13b66ba6fe390dfdafd8e262702acae5e3fe6cc04246c08bd5ab503635763f"
     },
     {
       "path": "backward-folding-audit.md",
@@ -18,8 +18,8 @@
     },
     {
       "path": "code/README.md",
-      "bytes": 1638,
-      "sha256": "4ea565df83a7ac8ed4354abca9abfa7357addb1c535d689ed660ed9b66fe18df"
+      "bytes": 4666,
+      "sha256": "d63d6af52231cc2031bcea6e949d1f629d73ced7d040d5ff7e26117290ccef8f"
     },
     {
       "path": "code/benchmark_inverse_tent.py",
@@ -35,6 +35,11 @@
       "path": "code/check_small_inverse.py",
       "bytes": 3568,
       "sha256": "a7b0cb00060beb2ea50d2091e78b19d234c8d710250a17704afc289caf2d5e4c"
+    },
+    {
+      "path": "code/disposable-rsa2048/run_experiment.py",
+      "bytes": 12177,
+      "sha256": "4e9a2e16b058dabdc5354e955cf929fddb8f99cb104c3b12b58351fb4d55fe38"
     },
     {
       "path": "code/validate_depth_comparisons.py",
@@ -55,6 +60,21 @@
       "path": "experiments/depth_comparison_summary.json",
       "bytes": 5115,
       "sha256": "25301267966812448da2ed37de9faf35b82162a60307653d81389e61a3268995"
+    },
+    {
+      "path": "experiments/final_protocol.json",
+      "bytes": 4817,
+      "sha256": "6bfc571f8fe84e16897e3aa28312af217447fa3a9b931def1ccdb9691d850591"
+    },
+    {
+      "path": "experiments/final_publication_verification.json",
+      "bytes": 1207,
+      "sha256": "fca535b1d7d65446fde3ae2c80578610a888822e80acb9f81f55f6c8ce0240bf"
+    },
+    {
+      "path": "experiments/fold_selection_checks.json",
+      "bytes": 3478,
+      "sha256": "21046e34472e5644c1cf8874726b16f31f38aecaf1c85bbb8681f2ba2bfb2328"
     },
     {
       "path": "experiments/inverse_results.json",
@@ -87,9 +107,59 @@
       "sha256": "041bbe9d1c9b5cdb9e5a7d085a9d454a660353cb5fe0091e2e12fdfbd5a4d340"
     },
     {
+      "path": "experiments/rsa2048_fold_results.json",
+      "bytes": 413742,
+      "sha256": "9fa1d43020f1396e20829a49786575db821566674021aabc92a8ff1c4d84915f"
+    },
+    {
       "path": "experiments/small_inverse_audit.json",
       "bytes": 1599,
       "sha256": "a61d79f27dff7e75a0a98cad3ee39d4e1f3ea3505186de9f7f7ccc22af9f559a"
+    },
+    {
+      "path": "figures/final-depth-density.pdf",
+      "bytes": 15421,
+      "sha256": "0d83c16345072446cf0ee9d59de9747fb3d07875b67fff4377d73fc435c25d81"
+    },
+    {
+      "path": "figures/final-depth-density.png",
+      "bytes": 86726,
+      "sha256": "39c52ef33a1d66008aa768b92a33b1e42b3b225b12474858075c88d51c8e38a3"
+    },
+    {
+      "path": "figures/final-depth-density.svg",
+      "bytes": 17442,
+      "sha256": "711e24464e67ac6a54e5ec2a3114467bb72701f309c70de7072ebefa8bfa5c41"
+    },
+    {
+      "path": "figures/final-displacement-grid.pdf",
+      "bytes": 15031,
+      "sha256": "11ccac94804fe7f047127035e87a37824465326d8c85b3e101146b23bea4d928"
+    },
+    {
+      "path": "figures/final-displacement-grid.png",
+      "bytes": 104174,
+      "sha256": "2b25378b4081e5be6ef072801f4e1f474f170bd3f008ee9399b224c07632f891"
+    },
+    {
+      "path": "figures/final-displacement-grid.svg",
+      "bytes": 42902,
+      "sha256": "3951e10fcb09ca874c9904b71be66a09455480d96577442eb9d26a2a754a91a7"
+    },
+    {
+      "path": "figures/final-evaluation-timings.pdf",
+      "bytes": 15429,
+      "sha256": "95fe2c95292e12c5cd6a6cf81f16a1a61dc556562811963ade0e18a15984c756"
+    },
+    {
+      "path": "figures/final-evaluation-timings.png",
+      "bytes": 99066,
+      "sha256": "2ea0857e1fa4d46b4f3a8f0d16e02a22ff86e4286194cfb256087196c344794b"
+    },
+    {
+      "path": "figures/final-evaluation-timings.svg",
+      "bytes": 20132,
+      "sha256": "3ebae95fcea035af4c074400958feb8b8c449506544b9f44ad705350b8442eea"
     },
     {
       "path": "figures/inverse-grid.pdf",
@@ -137,24 +207,34 @@
       "sha256": "92ef1b00c5fb0b4c13779a18a6db64b656a9963909abe8566c6d2e89fc407463"
     },
     {
+      "path": "final_sections.tex",
+      "bytes": 26389,
+      "sha256": "6daefb32a346c325c8cffc36b155767277826387aa2eafccdeabbb1fa8a61776"
+    },
+    {
+      "path": "fold_selection_theorems.md",
+      "bytes": 14428,
+      "sha256": "12d729f9715590d953af49536f2fab3a2afcd09de29261ac047ad127e88fe08b"
+    },
+    {
       "path": "index.html",
-      "bytes": 10254,
-      "sha256": "a990746a328780f3b0862b4f4f37ce024d388382373bbbeedb4cbccd99eac376"
+      "bytes": 16389,
+      "sha256": "0770309043acff6c040137713fc6f9581e0863718da8184d6f240fe43321cc30"
     },
     {
       "path": "package_source.py",
-      "bytes": 1915,
-      "sha256": "247df74ce6216dc78e4344cc7faa4045c4b7678a020065cfa96d3d5412d32c94"
+      "bytes": 2064,
+      "sha256": "f0df05ebee156bd1bd68d69e76ed5e4c96c1e2de2563f35d3f651f6b35188872"
     },
     {
       "path": "paper.pdf",
-      "bytes": 159428,
-      "sha256": "0703387af6b42d94da19159179e9a2aedb30f9ee19c895c474a7a5fdaf945510"
+      "bytes": 249621,
+      "sha256": "7139c0cca4c97147d37695f398f6b24cefd107903c42ffeb8399f956698dbb8d"
     },
     {
       "path": "paper.tex",
-      "bytes": 34653,
-      "sha256": "96b882539ffe6d280723ae0e23c144ec618e0606e8489621102c1d7d22e96cc3"
+      "bytes": 33475,
+      "sha256": "0a88c1fd94f3852c321c0451623f499f0be3e3aefe7d9dc774d35c3d65b58d6a"
     },
     {
       "path": "render_figures.py",
@@ -162,9 +242,24 @@
       "sha256": "88684c012f54f54646274eb9f118378904d711600d8a015a8d80787c6c9b9bca"
     },
     {
+      "path": "render_final_figures.py",
+      "bytes": 5684,
+      "sha256": "993daf37b5de6ed9eddb9c571d004afb803947519999d22be644dd9b311960df"
+    },
+    {
+      "path": "rsa2048_fold_report.md",
+      "bytes": 10432,
+      "sha256": "835de0639f13b266985c88c785115304688d04d6855a941ade2e119b8eb1bea3"
+    },
+    {
       "path": "verification.md",
-      "bytes": 3931,
-      "sha256": "3ef366b5d3a0e86e94cb27783fdf97a5d26ef185bfa6b7119da1ef244822d95c"
+      "bytes": 7399,
+      "sha256": "32fb25ac8729ed3a3518afba568eed8d9c875cab13ea6bcdf22b04b0c85041db"
+    },
+    {
+      "path": "verify_final_results.py",
+      "bytes": 12408,
+      "sha256": "1bd340aa94dfcfba0cd6087c46d49fd141d6a165330d7ea120b8d9ba94c65cc1"
     },
     {
       "path": "verify_publication.py",

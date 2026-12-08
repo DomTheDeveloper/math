@@ -1,0 +1,686 @@
+% Fragment only; no preamble or author declaration.
+% Requires amsmath, amssymb, amsthm and theorem/lemma/proposition/corollary/remark.
+% Citation keys: hac, toth2010, fips1865, cryptography-rsa.
+
+\section{Scope and the exact tent-fold model}
+\label{fs:scope}
+
+The following results concern a specified discrete tent-fold model. An
+arbitrary product-index sawtooth requires its own definition and cannot
+automatically be identified with this model.
+Unless stated otherwise, $N\geq3$ is odd and $a\in\{0,\ldots,N\}$. Define
+\[
+ \rho_N(z)=\min(r,2N-r),\qquad r=z\bmod2N,\quad 0\leq r<2N,
+ \qquad W_m(a)=\rho_N(ma).
+\]
+The tent map and its integer-grid iterates are
+\[
+ T(x)=1-|2x-1|,\qquad F_{N,k}(a)=NT^{\circ k}(a/N).
+\]
+Since $W_h(a)\equiv\pm ha\pmod{2N}$ and folding removes that sign,
+\begin{equation}
+ W_g\circ W_h=W_{gh},\qquad F_{N,k}=W_{2^k}.
+ \label{fs:composition}
+\end{equation}
+The second identity follows by induction from $W_2(a)=NT(a/N)$ and
+includes $k=0$.
+
+For odd $m$ coprime to $N$, $W_m$ is a permutation of the full grid:
+invertible multiplication modulo $2N$ induces an invertible map after
+identifying opposite residues. For $k\geq1$, the original map
+$W_{2^k}$ is instead two-to-one onto
+\[
+ E_N=\{0,2,\ldots,N-1\}.
+\]
+These two domains must not be conflated.
+Write $b=\operatorname{bitlength}(N)$ throughout. Polynomial dependence
+on the numerical value $N$ does not establish polynomial dependence
+on the input length $b$.
+
+\section{A complete displacement calculation}
+\label{fs:displacement}
+
+For real $t$, define the even, $N$-periodic quadratic function
+\[
+ Q_N(t)=r(N-r),\qquad r=t\bmod N,\quad 0\leq r<N.
+\]
+Real arguments are needed because half-integers occur below.
+
+\begin{lemma}[Quadratic displacement identity]
+\label{fs:quadratic}
+For real $a,c\in[0,N]$,
+\begin{equation}
+ N|a-c|=
+ 2Q_N\!\left(\frac{a+c}{2}\right)
+ +2Q_N\!\left(\frac{a-c}{2}\right)-Q_N(a)-Q_N(c).
+ \label{fs:qidentity}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $u=(a+c)/2$ and $v=|a-c|/2$. Then $u\in[0,N]$ and
+$v\in[0,N/2]$, so the first two terms are $2u(N-u)+2v(N-v)$.
+Subtracting the last two terms cancels the quadratics because
+$2u^2+2v^2=a^2+c^2$, leaving $2Nv=N|a-c|$.
+\end{proof}
+
+\begin{lemma}[Residue sums]
+\label{fs:residue-sums}
+For positive integral $L$, integral $c$, and $d=\gcd(c,L)$,
+\begin{equation}
+ \sum_{a=0}^{L-1}Q_L(ca)=\frac{L(L^2-d^2)}6.
+ \label{fs:full-residue-sum}
+\end{equation}
+For odd integral $c$, with $d=\gcd(c,N)$,
+\begin{equation}
+ \sum_{a=0}^{N}Q_N(ca/2)
+ =\frac{N(4N^2-d^2)}{24}+\frac{N^2}{8}.
+ \label{fs:half-residue-sum}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $L=dn$. Multiplication by $c$ visits each of
+$0,d,\ldots,(n-1)d$ exactly $d$ times in a complete residue cycle.
+Thus the first sum is
+\[
+ d^3\sum_{j=0}^{n-1}j(n-j)
+ =\frac{d^3n(n^2-1)}6=\frac{L(L^2-d^2)}6.
+\]
+For the second assertion, use
+$Q_N(ca/2)=Q_{2N}(ca)/4$ and
+$\gcd(c,2N)=\gcd(c,N)$. Pair $a$ with $2N-a$ in the full cycle.
+The middle term is $Q_{2N}(cN)=N^2$ and the zero endpoint contributes
+zero. Consequently the half-interval sum is
+\[
+ \frac18\left\{\frac{2N(4N^2-d^2)}6+N^2\right\},
+\]
+as claimed.
+\end{proof}
+
+\begin{theorem}[Both multiplier parities]
+\label{fs:both-parities}
+Let
+\[
+ D(m,N)=\sum_{a=0}^{N}|W_m(a)-a|,\quad
+ h=\gcd(m,N),\quad d_-=\gcd(m-1,N),\quad d_+=\gcd(m+1,N).
+\]
+For every integral $m$,
+\begin{equation}
+ D(m,N)=
+ \begin{cases}
+ \displaystyle\frac{2N^2+1+h^2-2d_-^2-2d_+^2}{6},
+       &m\text{ odd},\\[6pt]
+ \displaystyle\frac{4N^2+6N+2+2h^2-d_-^2-d_+^2}{12},
+       &m\text{ even}.
+ \end{cases}
+ \label{fs:general-displacement}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{fs:quadratic} with $c=W_m(a)$. Because
+$c\equiv\pm ma\pmod{2N}$, periodicity and evenness replace the two
+half-arguments, up to interchange, by $(m-1)a/2$ and $(m+1)a/2$.
+Also $Q_N(c)=Q_N(ma)$. Hence
+\begin{align}
+ ND(m,N)
+ &=2\sum_{a=0}^{N}Q_N((m-1)a/2)
+   +2\sum_{a=0}^{N}Q_N((m+1)a/2)\notag\\
+ &\quad-\sum_{a=0}^{N}Q_N(a)-\sum_{a=0}^{N}Q_N(ma).
+ \label{fs:displacement-reduction}
+\end{align}
+The final sums are $N(N^2-1)/6$ and $N(N^2-h^2)/6$;
+their additional endpoint $a=N$ contributes zero.
+
+If $m$ is odd, the half-multipliers are integers and, since $N$ is
+odd, $\gcd((m\pm1)/2,N)=d_\pm$. Substitution of
+\eqref{fs:full-residue-sum} gives the first line of
+\eqref{fs:general-displacement}.
+If $m$ is even, $m\pm1$ are odd. Substituting
+\eqref{fs:half-residue-sum} into \eqref{fs:displacement-reduction} gives
+\[
+ ND(m,N)=
+ \frac{N(4N^2+6N+2+2h^2-d_-^2-d_+^2)}{12}.
+\]
+Division by $N$ proves the second line.
+\end{proof}
+
+\begin{corollary}[Original tent iterates]
+\label{fs:tent-displacement}
+For $k\geq1$, let $d_\pm=\gcd(2^k\pm1,N)$. Then
+\begin{equation}
+ \mathcal D_k(N):=\sum_{a=0}^{N}|F_{N,k}(a)-a|
+ =\frac{4N^2+6N+4-d_-^2-d_+^2}{12}.
+ \label{fs:tent-moment}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Set $m=2^k$ in Theorem~\ref{fs:both-parities}. This multiplier is even
+and coprime to odd $N$.
+\end{proof}
+
+\begin{remark}[Evaluation cost]
+At $k=0$ the map is the identity and the displacement is zero; the
+even-multiplier formula must not be used for that case.
+For binary-encoded $k\geq1$, with $\ell=\operatorname{bitlength}(k)$,
+one modular power $2^k\bmod N$, two gcds, and elementary arithmetic
+evaluate \eqref{fs:tent-moment}. A conservative schoolbook bound is
+$O(b^2(1+\ell))$ bit operations and $O(b+\ell)$ storage.
+The output has $O(b)$ bits. Neither the $N+1$ grid points nor the $k$
+folds are enumerated. These bounds concern a supplied depth; selecting
+a useful depth remains a separate cost. A more succinct symbolic
+exponent representation requires its own evaluation analysis.
+\end{remark}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/final-displacement-grid.pdf}
+\caption{Exact discrete folds for $N=35$. The connecting segments guide the eye; the statistic is a sum over integer grid points, not a continuous area. Depth $1$ has $d_-=d_+=1$ and displacement $426$; depth $6$ has signed gcds $7,5$ and displacement $420$.}
+\label{fig:final-grid}
+\end{figure}
+
+\section{Inverse branches and adaptive collision patterns}
+\label{fs:inverse}
+
+\begin{proposition}[Exact inverse domain]
+\label{fs:inverse-domain}
+For $k\geq1$, an output is attainable exactly when $A\in E_N$.
+For an attainable target $A\in E_N$, let $h_2=(N+1)/2$ and
+$u=h_2^kA\bmod N$, represented in $0\leq u<N$. Then
+\begin{equation}
+ F_{N,k}^{-1}(A)=\{u,N-u\}.
+ \label{fs:inverse-pair}
+\end{equation}
+The forward map and each valid inverse branch preserve the gcd with $N$.
+\end{proposition}
+\begin{proof}
+Every forward output is even. For $A\in E_N$, the equation
+$F_{N,k}(a)=A$ is equivalent to
+$2^ka\equiv\pm A\pmod{2N}$. Dividing by $2$ gives
+$2^{k-1}a\equiv\pm A/2\pmod N$, and therefore
+$a\equiv\pm h_2^kA\pmod N$. Its representatives on the full grid
+are exactly $u,N-u$; $u=0$ gives the endpoints. They are distinct
+because $N$ is odd. This also proves surjectivity onto $E_N$.
+Folding changes a residue only by sign modulo $N$, and $2$ is a unit.
+Thus $\gcd(F_{N,k}(a),N)=\gcd(a,N)$, including every valid inverse
+solution.
+\end{proof}
+
+\begin{proposition}[Adaptive unit-fold normal form]
+\label{fs:adaptive}
+Start at $a_0$ coprime to $N$. Allow forward folds with unit multipliers
+and valid inverse branches, chosen adaptively from $N$ and the previous
+history. Along the actual trajectory there are units $U_t$ modulo $N$
+such that $a_t\equiv U_ta_0\pmod N$. In particular,
+\begin{equation}
+ \gcd(a_t\mp a_s,N)=\gcd(U_tU_s^{-1}\mp1,N).
+ \label{fs:collision}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Each step multiplies the residue by a chosen unit or its inverse and
+possibly changes its sign. Induction gives $U_t$. Cancel the unit
+$a_0$, then $U_s$, in the gcd of a sum or difference.
+\end{proof}
+
+A useful collision must therefore produce different sign behavior at
+the two prime components, as in the classical modular-root and gcd
+framework \cite{hac}. The proposition does not make parameter selection
+free. If all multipliers are powers of $2$, inverse powers, and signs,
+the effective ratios remain signed powers of $2$.
+
+\begin{remark}[Scope]
+This invariant does not cover all invertible coordinate changes:
+translation by $1$ modulo $15$ sends the unit $2$ to the nonunit $3$.
+Addition and subtraction need not preserve the unit class; the
+signed-gcd tests already use this fact. The statement concerns the
+specified operations and collision outputs, not unrestricted work
+inside a selector.
+\end{remark}
+
+\section{Exactly when a depth can succeed}
+\label{fs:depth}
+
+Assume $N=pq$ with distinct odd primes. Set
+\[
+ \begin{gathered}
+ r_p=\operatorname{ord}_p(2),\quad r_q=\operatorname{ord}_q(2),\quad
+ a=\frac{r_p}{\gcd(r_p,2)},\quad c=\frac{r_q}{\gcd(r_q,2)},\\[4pt]
+ M=\operatorname{lcm}(a,c),\qquad L=\operatorname{lcm}(r_p,r_q).
+ \end{gathered}
+\]
+Let $\eta=1$ if $v_2(r_p)\ne v_2(r_q)$, and $\eta=0$ otherwise.
+A depth is successful when at least one of
+$\gcd(2^k-1,N)$ and $\gcd(2^k+1,N)$ is strictly between $1$ and $N$.
+
+\begin{theorem}[Complete-period density]
+\label{fs:depth-density}
+For $k$ uniform on $\{1,\ldots,L\}$,
+\begin{equation}
+ P_{\rm depth}=\frac1a+\frac1c-\frac{2-\eta/2}{M}.
+ \label{fs:depth-probability}
+\end{equation}
+A successful depth exists if and only if $r_p\ne r_q$.
+\end{theorem}
+\begin{proof}
+The $p$-component reaches either sign exactly when $a\mid k$.
+If $r_p$ is odd, its sign is always positive; otherwise at $k=at$
+it is $(-1)^t$. The same holds at $q$. Exactly one component
+reaching a sign contributes $1/a+1/c-2/M$.
+
+Both components reach signs at multiples of $M$. If both orders are
+odd, $L=M$ and both signs are positive. Otherwise $L=2M$, with common
+sign events at $M$ and $2M$. At $2M$ both are positive. At $M$,
+equal positive $2$-adic valuations give two negative signs; unequal
+valuations give a negative sign at the larger-valuation component and
+a positive sign at the other, including when its order is odd.
+The extra contribution is therefore $\eta/(2M)$.
+
+If $\eta=1$, the density is positive. If $\eta=0$, it is
+$(1/a-1/M)+(1/c-1/M)$, a sum of nonnegative terms. It vanishes
+exactly when $a=c=M$, which, with equal valuations, means $r_p=r_q$.
+\end{proof}
+
+For $2047=23\cdot89$, both orders are $11$, since
+$2^{11}-1=2047$ and $11$ is prime. Every depth fails.
+For $35=5\cdot7$, the orders $4,3$ instead give density $7/12$.
+The component orders are a conditional description of the target;
+they are not outputs of the fast fold evaluator. Positive density
+does not establish a small first successful depth or an efficient
+$N$-only selection rule. This complete-period probability also does
+not describe an arbitrary finite deterministic schedule.
+
+\section{The density of useful unit mirrors}
+\label{fs:unit-density}
+
+\begin{theorem}[Exact count and a bit-size bound]
+\label{fs:uniform}
+For $g$ uniform in $U_N=(\mathbb Z/N\mathbb Z)^\times$,
+\begin{equation}
+ P_{\rm unit}:=
+ \Pr\bigl(1<\gcd(g-1,N)<N\ \text{or}\ 1<\gcd(g+1,N)<N\bigr)
+ =\frac{2(p+q)-10}{(p-1)(q-1)}.
+ \label{fs:unit-probability}
+\end{equation}
+When both primes have $1024$ bits,
+\begin{equation}
+ 2^{-1022}<P_{\rm unit}<2^{-1021}.
+ \label{fs:unit-probability-bounds}
+\end{equation}
+Independent uniform sampling with replacement has expected candidate
+count strictly between $2^{1021}$ and $2^{1022}$.
+\end{theorem}
+\begin{proof}
+By CRT, the proper minus-gcd event contains
+$(q-2)+(p-2)=p+q-4$ unit residues. The plus event has the same count.
+Their intersection consists of the two opposite-sign classes.
+Inclusion--exclusion gives $2(p+q)-10$.
+
+Put $A=2^{1023}$ and $B=2^{1024}-1$. For $p,q\geq5$,
+\[
+ f(p,q)=\frac{2(p+q)-10}{(p-1)(q-1)}
+ =\frac2{q-1}+\frac{2-6/(q-1)}{p-1}
+\]
+decreases in either argument. Thus
+$f(B,B)\leq f(p,q)\leq f(A,A)$. Direct multiplication gives
+\[
+ f(B,B)>\frac4{B+1}=2^{-1022},\qquad
+ f(A,A)<\frac4A=2^{-1021};
+\]
+the first strict inequality holds for $B>7$.
+The independent-draw expectation is $1/P_{\rm unit}$.
+\end{proof}
+
+Each unit modulo odd $N$ has a unique odd representative modulo $2N$,
+so the result also applies to odd unit mirrors.
+If all residues are sampled and $\gcd(g,N)$ is counted too, the success
+count is $3(p+q)-12$: add the $p+q-2$ proper nonunits.
+These are distribution-specific results, not lower bounds for an
+informed nonuniform selector or for general factoring. Powers of $2$
+need not be uniform among units. If unit sampling rejects nonunits,
+its rejection costs and any factors discovered during rejection must
+also be accounted for.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/final-depth-density.pdf}
+\caption{Two different exact sampling distributions on six known small products. Uniform units and uniform depths over a complete period have distinct success probabilities. The equal-order example $2047$ has zero base-$2$ depth probability despite useful unit mirrors. These are not measured RSA-2048 recovery probabilities.}
+\label{fig:final-density}
+\end{figure}
+
+\section{Factor-sensitive means and dependent measurements}
+\label{fs:means}
+
+\begin{lemma}[Fixed-point count]
+\label{fs:fixed}
+For odd $m$, including nonunits,
+\[
+ F(m):=\#\operatorname{Fix}(W_m)
+ =\gcd(m-1,N)+\gcd(m+1,N).
+\]
+\end{lemma}
+\begin{proof}
+A fixed point satisfies $(m-1)a\equiv0\pmod{2N}$ or
+$(m+1)a\equiv0\pmod{2N}$. Dividing by $2$ gives kernels modulo $N$
+of sizes $d_-$ and $d_+$. Each has one additional representative
+of residue zero on the full grid. Their intersection is exactly
+$\{0,N\}$, since both congruences imply $2a\equiv0\pmod{2N}$.
+Inclusion--exclusion gives $d_-+d_+$.
+\end{proof}
+
+Let a bar denote the mean over all odd unit representatives below
+$2N$, and let $S=p+q$.
+
+\begin{theorem}[Mean identities]
+\label{fs:mean-identities}
+For a distinct-prime semiprime,
+\begin{align}
+ \overline D_U(N)&=\frac{N^2-2N-4S-7}{3},
+       \label{fs:mean-displacement}\\
+ \overline{F^2}_U&=2N+4S+26,
+       \label{fs:mean-fixed-square}\\
+ 3\overline D_U+\overline{F^2}_U&=N^2+19.
+       \label{fs:mean-dependence}
+\end{align}
+\end{theorem}
+\begin{proof}
+For unit $m$, \eqref{fs:general-displacement} becomes
+$D(m,N)=(N^2+1-d_-^2-d_+^2)/3$.
+Modulo $p$, the mean squared shifted gcd is
+$[p^2+(p-2)]/(p-1)=p+2$. CRT gives
+$\mathbb E[d_-^2]=(p+2)(q+2)=N+2S+4$.
+Negation gives the same mean for $d_+^2$, proving
+\eqref{fs:mean-displacement}.
+
+For the cross term, the residues $m=\pm1$ each contribute $p$,
+and the other $p-3$ prime-component units contribute $1$.
+Its mean is $[2p+(p-3)]/(p-1)=3$.
+Thus $\mathbb E[d_-d_+]=9$ by CRT.
+Expand $F^2=(d_-+d_+)^2$ to obtain
+\eqref{fs:mean-fixed-square}, then add the two mean formulas.
+\end{proof}
+
+If the mean is supplied, polynomial arithmetic recovers
+\begin{equation}
+ S=\frac{N^2-2N-7-3\overline D_U}{4},\qquad
+ p,q=\frac{S\mp\sqrt{S^2-4N}}2.
+ \label{fs:mean-decoder}
+\end{equation}
+This does not evaluate the mean. The direct method still scans $N$
+candidate multipliers; supplying $\varphi(N)=N+1-S$ would already
+supply factor-sensitive information.
+Equation~\eqref{fs:mean-dependence} shows that combining these two
+means gives no additional independent measurement.
+
+Define also
+\[
+ A(N)=\sum_{\substack{1\leq m<2N\\m\ {\rm odd}}}D(m,N),\qquad
+ G_2(N)=\sum_{a=1}^{N}\gcd(a,N)^2.
+\]
+Odd representatives and their shifts each cover all residues modulo
+$N$. Summing \eqref{fs:general-displacement} gives
+\begin{equation}
+ A(N)=\frac{2N^3+N-3G_2(N)}6.
+ \label{fs:all-displacement}
+\end{equation}
+Grouping by gcd value, as in classical divisor-sum methods
+\cite{toth2010}, gives
+\begin{align}
+ G_2(N)
+ &=(p-1)(q-1)+p^2(q-1)+q^2(p-1)+N^2\notag\\
+ &=N^2+3N+1+(N-1)S-S^2.
+ \label{fs:gcd-square-sum}
+\end{align}
+The resulting quadratic in $S$ has discriminant
+$5(N+1)^2-4G_2(N)=(N-1-2S)^2$.
+For distinct odd-prime semiprimes $N\geq21$, $S$ is its smaller
+root because $N-1-2S=(p-2)(q-2)-5\geq0$.
+The exceptional $N=15$ takes the larger root; alternatively verify
+both candidate sums. This total is again factor-equivalent.
+A direct evaluator costs $O(Nb^2)$ with $O(b)$ streamed arithmetic
+storage. This is an implementation bound, not a universal lower bound.
+
+\begin{proposition}[Sufficient approximation accuracy]
+\label{fs:precision}
+An estimate with
+$|\widehat{\overline D_U}-\overline D_U|<8/3$ determines $S$
+by nearest-admissible-integer rounding in \eqref{fs:mean-decoder}.
+For $u=\overline D_U/N^2$, a sufficient condition is
+\[
+ |\widehat u-u|<\frac8{3N^2}.
+\]
+\end{proposition}
+\begin{proof}
+The sum error is $3|\widehat{\overline D_U}-\overline D_U|/4$.
+Also $(p-1)(q-1)=N+1-S$ is divisible by $4$, so admissible sums
+satisfy $S\equiv N+1\pmod4$ and are spaced by $4$.
+Error strictly below $2$ permits unique nearest rounding.
+An error in $u$ is multiplied by $N^2$.
+\end{proof}
+
+The normalized guarantee needs roughly $2b$ fractional bits, still
+polynomial storage. Precision alone is not a computational lower
+bound. A certified fast evaluator remains to be constructed.
+
+\section{The final divisor-sum and floor-sum audit}
+\label{fs:psi-audit}
+
+The last attempt to remove the unknown unit normalization gives a
+legitimate exact simplification, but not a fast evaluator.
+
+\begin{theorem}[The unit squared-gcd mean]
+\label{fs:psi}
+For every odd $N\geq3$,
+\begin{equation}
+ H_2(N):=\frac1{\varphi(N)}
+   \sum_{m\in U_N}\gcd(m-1,N)^2
+ =\sum_{d\mid N}\frac{J_2(d)}{\varphi(d)}
+ =\sum_{d\mid N}\psi(d),
+ \label{fs:psi-sum}
+\end{equation}
+where
+\[
+ J_2(d)=d^2\prod_{\ell\mid d,\ \ell\ {\rm prime}}(1-\ell^{-2}),
+ \qquad
+ \psi(d)=d\prod_{\ell\mid d,\ \ell\ {\rm prime}}(1+\ell^{-1}).
+\]
+Consequently
+$\overline D_U(N)=[N^2+1-2\sum_{d\mid N}\psi(d)]/3$.
+\end{theorem}
+\begin{proof}
+Use $g^2=\sum_{d\mid g}J_2(d)$ and interchange finite sums:
+\[
+ \sum_{m\in U_N}\gcd(m-1,N)^2
+ =\sum_{d\mid N}J_2(d)\,
+       \#\{m\in U_N:m\equiv1\pmod d\}.
+\]
+Reduction $U_N\to U_d$ is surjective with fibers of size
+$\varphi(N)/\varphi(d)$. Prime power by prime power, a unit modulo
+$\ell^f$ has $\ell^{e-f}$ unit lifts modulo $\ell^e$ for
+$1\leq f\leq e$; for $f=0$, all $\varphi(\ell^e)$ units are allowed.
+Divide by $\varphi(N)$ and use $J_2(d)/\varphi(d)=\psi(d)$.
+Equal means for the two shifted gcds finish the displacement formula.
+\end{proof}
+
+For $N=pq$, the remaining sum is
+\[
+ \sum_{d\mid N}\psi(d)
+ =1+(p+1)+(q+1)+(p+1)(q+1)=N+2S+4.
+\]
+The visible totient denominator has canceled, but a factor-sensitive
+divisor sum remains. Neither this cancellation nor a multiplicative
+expression supplies its value without further computation.
+
+The divisor indicator gives the exact $N$-only expression
+\begin{equation}
+ H_2(N)=\sum_{d=1}^{N}\psi(d)
+ \left(
+ \left\lfloor\frac Nd\right\rfloor-
+ \left\lfloor\frac{N-1}{d}\right\rfloor
+ \right).
+ \label{fs:weighted-floor-sum}
+\end{equation}
+It has $N$ candidate terms and nontrivial weights. The usual partition
+by distinct values of $\lfloor N/d\rfloor$ has order $\sqrt N$ blocks
+and still leaves weighted block sums. A proposed reduction to a fixed
+linear floor sum must explicitly handle the varying denominator and
+these weights. No polynomial-time reduction or certified fast evaluator
+was obtained. Writing an exact sum does not complete its computation.
+
+\section{The saved 2048-bit experiment}
+\label{fs:benchmark}
+
+These figures refer to the recorded experiment in
+\texttt{rsa2048\_fold\_results.json}; this final proof audit added no
+new large-input trial.
+Ten separate calls to the \texttt{cryptography} RSA generator used
+a $2048$-bit modulus and public exponent $65537$
+\cite{cryptography-rsa}. Every output was retained. All had a
+$2048$-bit product, two distinct $1024$-bit probable-prime factors,
+and $pq=N$; all twenty factors were distinct.
+Independent probable-prime checks passed, but no primality
+certificates were produced.
+
+The checked conditions included
+\[
+ p^2,q^2\geq2^{2047},\quad p,q<2^{1024},\quad |p-q|>2^{924},
+ \quad \gcd(65537,p-1)=\gcd(65537,q-1)=1.
+\]
+They match the corresponding interval, separation, and exponent
+conditions in FIPS~186-5 \cite{fips1865}; these checks alone do not
+constitute full FIPS validation. Gap bit lengths were $1019$--$1022$.
+Factors were not tailored to the schedule.
+
+The schedule was written before generation. A separate evaluator
+received only modulus records, schedule, repetition count, and
+identifiers. Its inspected code did not read the factor-witness file.
+The generator and later validator held the factors. This is separation
+by code and interface, not an operating-system isolation claim.
+
+The eighteen depths were
+\[
+ 1024,\ 2048,\ 4096,\ 8192,\ 65536,\ 1000000,
+\]
+and $2^j-1,2^j+1$ for
+$j\in\{32,64,128,512,1024,2048\}$.
+The maximum depth has $2049$ binary digits.
+There were $180$ distinct modulus/depth pairs. Both implementations
+ran three times per modulus in alternating order, producing $1080$
+repeated evaluations.
+
+\paragraph{Outcome and validation.}
+The recovery count was $0/10$. All $180$ pairs had
+$d_-=d_+=1$, and hence
+\[
+ \mathcal D_k(N)=\frac{(N+1)(2N+1)}6.
+\]
+The diagnostic $J_k=d_-^2+d_+^2-2$ was zero throughout.
+For a distinct-prime semiprime, $0<J_k<N^2-1$ characterizes a proper
+signed-gcd event, whereas $J_k=N^2-1$ is a trivial collapse.
+A separate $N=35,k=6$ control returned gcds $7,5$ and is excluded
+from the $2048$-bit recovery count.
+
+All baseline and revised results agreed exactly.
+The $180$ residues were subsequently checked modulo the known
+factors. Forty forward/inverse checks passed at depth $2^{2048}+1$,
+using four $N$-derived indices per modulus; those sampled indices
+were all coprime to their moduli. These validate arithmetic and
+round trips, not recovery of unknown factors. The large-input
+displacements evaluate the proved formula rather than independently
+enumerating its $N+1$ summands.
+
+\paragraph{Evaluator revision and timing.}
+A shared chain $z_0=2\bmod N$, $z_{j+1}=z_j^2\bmod N$ gives
+$z_j=2^{2^j}\bmod N$. Neighboring-depth residues are
+$2z_j\bmod N$ and $2^{-1}z_j\bmod N$.
+Inverse doubling uses $z_j/2$ when $z_j$ is even and $(z_j+N)/2$
+otherwise. One chain of $2048$ squarings supplies the twelve paired
+depths; the six ordinary depths use ordinary modular powers.
+This per-modulus chain was built inside the online timing and cannot
+be reused across different moduli. For maximum checkpoint
+$j_{\max}$ and $t$ outputs, the paired-depth cost, including gcds,
+is $O(b^2(j_{\max}+t))$ with schoolbook arithmetic.
+
+The sum of ten per-modulus median batch times decreased from
+$0.867028788$ to $0.254038483$ seconds, a ratio of $3.412982$.
+Each batch covers all eighteen depths. These sums of medians are
+not elapsed times of contiguous single passes. The average per-modulus
+median decreased from $86.703$ to $25.404$ milliseconds.
+This is an evaluation speedup, with no observed factor-recovery speedup.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/final-evaluation-timings.pdf}
+\caption{Per-modulus median times for all eighteen prescribed depths, with three runs per implementation. The revised arithmetic reproduced the same outputs. No factors were recovered from any of the ten generated moduli.}
+\label{fig:final-timings}
+\end{figure}
+
+\begin{center}
+\begin{tabular}{lr}
+\hline
+Recorded quantity & Value\\
+\hline
+Fixture generation & $0.623973$ s\\
+Additional fixture validation & $0.281934$ s\\
+$T_{\rm build}$: persistent index construction & $0$ s\\
+$T_{\rm setup}$: evaluator parsing/preparation & $0.000105$ s\\
+$T_{\rm online}$: baseline, sum of batch medians & $0.867029$ s\\
+$T_{\rm online}$: shared, sum of batch medians & $0.254038$ s\\
+All timed repetitions of both methods & $3.432061$ s\\
+$T_{\rm verify}$: residue and inverse checks & $1.119877$ s\\
+$S_{\rm index}$: persistent lookup index & $0$ bytes\\
+$S_{\rm peak}$: evaluator child peak RSS & $49.796875$ MiB\\
+Evaluator process wall time & $3.523473$ s\\
+Script-measured experiment interval & $6.124300$ s\\
+First successful factor-answer time & Not observed\\
+\hline
+\end{tabular}
+\end{center}
+
+Peak RSS covers the evaluator child, including runtime and data
+overhead, not total parent-plus-child memory.
+The script-measured interval starts after initial standard-library
+imports and directory setup, includes subsequent cryptography/SymPy
+imports and the stated calculations, and ends before final result-file
+writes and report creation. The environment was Python~3.12.16,
+cryptography~50.0.0, OpenSSL~4.0.1, and Linux on x86-64.
+Fixture generation is disclosed experimental preparation, not
+preprocessing required of an evaluator handed $N$.
+The $180$ pairs are correlated tests on ten inputs, not $180$
+independent key trials. No population success rate or factor-recovery
+complexity comparison with the number field sieve follows.
+
+\section{Paths forward}
+\label{fs:paths-forward}
+
+\paragraph{Proved.}
+The displacement formulas, inverse-domain statement, adaptive collision
+normal form, complete-period depth density, uniform-unit count and
+stated bit-size bounds, aggregate identities, dependence relation, and
+sufficient precision guarantees follow from the preceding proofs.
+No priority claim for these formulations is made.
+
+\paragraph{Measured.}
+The saved schedule returned no factors from ten ordinary generated
+RSA-2048 moduli. The revised evaluator reproduced the same results
+about $3.41$ times faster on that run. A separate small-instance audit
+checked complete periods and residue counts for six known products
+and $27\,858$ grid points for three aggregate examples.
+Such checks support arithmetic correctness, not cryptographic-size
+factor recovery.
+
+\paragraph{Unresolved construction.}
+A complete fast method requires an actual $N$-only rule selecting a
+useful effective ratio, or an efficient evaluator of a factor-sensitive
+aggregate, with exactness or a sufficient certified error bound.
+Its accounting must include parameter selection, failed attempts,
+preprocessing, arithmetic, precision, and storage.
+Equal orders obstruct the restricted base-$2$ mechanism; uniform
+mirror sampling has the stated small success density; dependent
+observables supply no extra equation. None of these conclusions is
+a lower bound against every factoring algorithm.
+
+\medskip
+\noindent\textbf{Status: unresolved.}
+The results establish fast evaluation of specified folded quantities.
+They do not establish a polynomial-time factoring algorithm, successful
+general RSA-2048 factor recovery, or an improvement over the general
+number field sieve.

@@ -24,10 +24,27 @@ explicitly outside that family.
 | Additional complete grids | Labeled products N ≤ 221, depths 1–16; 42,224 inverse/collision cases |
 | General multipliers | Odd N from 3 through 101, coprime multipliers 2–12, depths 1–8; 82,736 odd and 54,488 even inverse output cases; 191,712 gcd checks |
 | Affine shifts | Odd N from 3 through 201, target 2, depths 1–24, shifts -5 through 5, both signs; 52,800 affine identities and 52,800 parity normalizations |
+| Final small-product audit | Six labeled products; 13,028 residue candidates and 5,285 complete-period depth checks; 27,858 grid points for three aggregate examples |
+| Generated RSA-2048 diagnostic | Ten disposable moduli, 18 prescribed depths each, three runs of two implementations; 180 distinct cases and 1,080 repeated evaluations; 0/10 factor recoveries |
 
 The reference grid computations use literal one-fold recurrences. Nonunit
 and endpoint seeds in the structural checks are not counted as discoveries.
 No primality or semiprimality is asserted for the large generic denominators.
+
+The separate generated RSA-2048 diagnostic uses ordinary `cryptography` /
+OpenSSL generation with public exponent 65537. All ten products have 2048
+bits and distinct 1024-bit factors. The twenty factors are distinct across
+the cohort. Shape, separation, product, and exponent checks passed; independent
+SymPy probable-prime checks passed. These are not primality certificates or
+full FIPS validation. The saved factors are generation witnesses, not recovered
+answers. The evaluator receives only N and the fixed schedule through its
+interface; this is not a claim of operating-system isolation.
+
+All 180 saved cases have both signed gcds equal to one. Independent residue
+checks modulo the supplied factors and 40 forward/inverse checks passed.
+The N = 35, k = 6 positive control is excluded from the large-input count.
+Large displacement values evaluate a proved formula; their N + 1 summands
+were not enumerated. The final proof audit added no new large-input trial.
 
 ## Original budget and follow-up
 
@@ -57,6 +74,20 @@ the number of targets before success. Full accounting includes build,
 setup, online work, verification, stored advice, and peak space.
 A fold round trip and a proper-divisor check certify different claims.
 
+For the generated RSA-2048 diagnostic, shared squarings reduce the sum of ten
+per-modulus median 18-depth batch times from **0.867028788 s** to
+**0.254038483 s**, a **3.412982× evaluator speedup**. These sums of medians
+are not elapsed times of contiguous passes. All timed repetitions total
+3.432061 s. The evaluator child peaks at 52,215,808 bytes (49.796875 MiB);
+this excludes the parent's memory. The recorded 6.124300 s experiment
+interval starts after initial standard-library imports and directory setup
+and ends before final result-file writes. Generation, setup, verification,
+and memory scopes are itemized in the paper and experiment report.
+
+The revised evaluator reproduced the same zero-success result. No
+factor-recovery speedup is measured, and ten correlated schedules do not
+establish a population success probability.
+
 ## Integrity and reproduction
 
 The publication verifier checks source hashes, recomputes timing aggregates
@@ -65,12 +96,32 @@ baseline and follow-up counts. Source archives include SHA-256 manifests.
 Replay scripts write receipts beside their source; frozen publication
 receipts remain in experiments/.
 
+`verify_final_results.py` separately verifies the frozen protocol and driver
+hashes, fixture products and fingerprints, the 180 saved residues against
+their supplied witnesses, all signed gcds and displacement outputs, the 40
+round trips, timing aggregates, and the bounded small enumerations. It does
+not generate a new benchmark, rerun primality tests, or accept arbitrary
+targets. Its receipt is
+[final_publication_verification.json](experiments/final_publication_verification.json).
+
+The final written proofs cover both multiplier parities, adaptive unit-fold
+collision invariants, complete-period depth probabilities, uniform-unit
+counts, factor-sensitive means, their dependence relation, and the exact
+divisor-sum reduction. The unit-target inverse is explicitly conditioned on
+an attainable target. The displacement formula for original tent iterates
+requires positive depth; depth zero is the identity with zero displacement.
+Uniform-sampling bounds are distribution-specific, not general factoring
+lower bounds. No Lean verification of these new proofs is claimed.
+
 ## Paths forward
 
-Proved: exact arithmetic and the stated structural classification.
+Proved: exact arithmetic, displacement and aggregate identities, and the
+stated structural classification and sampling counts.
 
-Measured: the finite checks and large inverse arithmetic.
+Measured: the finite checks, large inverse arithmetic, and 0/10 recoveries
+on the saved generated RSA-2048 cohort, with a 3.41× evaluator speedup.
 
-Open: a uniform fast N-only target, parameter, or interval selector.
+Open: a uniform fast N-only target, parameter, or interval selector, or a
+certified efficient evaluator for a factor-sensitive aggregate.
 No unknown RSA factor recovery, general polynomial factorization bound,
 or improvement over GNFS is established.

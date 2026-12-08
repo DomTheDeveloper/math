@@ -19,6 +19,8 @@ def main():
         "backward-folding-audit.md", "depth-comparison-proof.md",
         "verification.md", "render_figures.py", "verify_publication.py",
         "package_source.py", "code/README.md",
+        "final_sections.tex", "rsa2048_fold_report.md", "fold_selection_theorems.md",
+        "render_final_figures.py", "verify_final_results.py",
     ]
     for directory, patterns in (
         ("code", ("*.py",)),
@@ -26,7 +28,7 @@ def main():
         ("figures", ("*.pdf", "*.svg", "*.png")),
     ):
         for pattern in patterns:
-            names.extend(str(path.relative_to(ROOT)) for path in (ROOT / directory).glob(pattern))
+            names.extend(str(path.relative_to(ROOT)) for path in (ROOT / directory).rglob(pattern))
     names = sorted(set(names))
     manifest = {"author_label": "Dom the Developer", "files": []}
     for name in names:

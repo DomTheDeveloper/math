@@ -1,0 +1,25 @@
+{
+  "author_label": "Dom the Developer",
+  "small_products": 6,
+  "small_grid_points": 27858,
+  "small_depth_residue_checks": 5285,
+  "small_residue_candidates": 13028,
+  "disposable_moduli": 10,
+  "saved_residues_verified": 180,
+  "saved_schedule_factor_recoveries": 0,
+  "forward_inverse_checks": 40,
+  "baseline_sum_of_medians_seconds": 0.8670287880004253,
+  "shared_sum_of_medians_seconds": 0.2540384830003859,
+  "evaluation_speedup_ratio": 3.4129820716930834,
+  "prime_validation_scope": "Recorded probable-prime checks retained; not repeated or converted into certificates.",
+  "source_sha256": {
+    "code/disposable-rsa2048/run_experiment.py": "4e9a2e16b058dabdc5354e955cf929fddb8f99cb104c3b12b58351fb4d55fe38"
+  },
+  "data_sha256": {
+    "final_protocol.json": "6bfc571f8fe84e16897e3aa28312af217447fa3a9b931def1ccdb9691d850591",
+    "fold_selection_checks.json": "21046e34472e5644c1cf8874726b16f31f38aecaf1c85bbb8681f2ba2bfb2328",
+    "rsa2048_fold_results.json": "9fa1d43020f1396e20829a49786575db821566674021aabc92a8ff1c4d84915f"
+  },
+  "all_checks_passed": true,
+  "scope": "Reverification of frozen supplied-witness data and bounded small grids; no new factor search or new timing benchmark."
+}
