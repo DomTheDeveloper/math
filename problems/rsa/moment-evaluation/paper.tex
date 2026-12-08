@@ -1,0 +1,348 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,tabularx,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem,caption,placeins,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Certifying the Moment: Numerical Evidence and Evaluation Costs},pdfauthor={Dom the Developer},pdfsubject={Toy interval integration, quantitative evaluation schemes, and restricted cost bounds}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\poly}{\operatorname{poly}}\newcommand{\E}{\mathbb E}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.5em}
+\setlength{\parskip}{2pt}\setlength{\headheight}{14pt}
+\captionsetup{font=small,labelfont=bf,hypcap=false}
+\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.85}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Certifying the Moment}
+\fancyhead[R]{\small Dom the Developer}\fancyfoot[C]{\thepage}
+\title{\LARGE\bfseries Certifying the Moment:\\[3pt]\Large Numerical Evidence and Evaluation Costs}
+\author{Dom the Developer}\date{December 8, 2026}
+\begin{document}\maketitle\thispagestyle{empty}
+\begin{abstract}
+A finite concentrated moment on the hyperbola $xy=N$ approximates the sum of two balanced prime factors to a fixed absolute error. This addendum studies the cost and reliability of evaluating that moment. A complete interval partition encloses the moment for six fixed known-input toys of at most 13 bits, using 26--684 final panels. The arithmetic trust boundary is the experimental \texttt{mpmath.iv} backend; no formal verification is claimed. A separate fixed example shows that five nested normalized trapezoid ratios can agree within $2\cdot10^{-10000}$ while remaining more than $2.7812$ from the true moment. We give a quantitative Fourier truncation certificate, a lower bound restricted to retaining original Fourier terms, rejection-sampling costs, and a constructive integer-window Taylor scheme. These results establish concrete evaluations and explicit costs for specified methods. They do not establish a polynomial-in-bit-length evaluator, a general factoring lower bound, or any large-modulus recovery experiment.
+\end{abstract}
+
+\section{The finite moment and the certification target}
+Assume
+\begin{equation}\label{eq:promise}
+N=pq,\qquad p>q\ge3\text{ distinct primes},\qquad p/q<2.
+\end{equation}
+The balance condition is an explicit promise. Put $r=\sqrt N$, $S=p+q$, and $b=\lfloor\log_2N\rfloor+1$. On $I=[r/\sqrt2,r]$, define
+\begin{align}
+E_N(x)&=\sin^2(\pi x)+\sin^2(\pi N/x),&
+w_N(x)&=\sqrt{1+(N/x^2)^2},\label{eq:kernel}\\
+H_N(x)&=x+N/x,&
+Z_\beta&=\int_Iw_N(x)e^{-\beta E_N(x)}\,dx,\label{eq:integrals}\\
+A_\beta&=\int_IH_N(x)w_N(x)e^{-\beta E_N(x)}\,dx,&
+\mu_\beta&=A_\beta/Z_\beta.
+\end{align}
+The measure $w_N(x)\,dx$ is arclength. The functions and integration interval depend only on $N$. The factors enter the proof and the post-checks, not the defining integral.
+
+\begin{theorem}[Finite concentration]\label{thm:concentration}
+For every $\beta\ge\beta_0:=20N\ln(4N)$,
+\begin{equation}\label{eq:concentration}
+Z_\beta\ge z_0:=\frac2{\pi e\sqrt\beta},\qquad |\mu_\beta-S|\le\frac18.
+\end{equation}
+\end{theorem}
+\begin{proof}
+We summarize the quantitative argument. The integer inequalities $2q-p\ge1$ and $p-q\ge2$ imply $q-r/\sqrt2>1/4$ and $r-q>1/2$. In signed arclength $s$ from $(q,p)$, chord distance is at most $|s|$, so $E_N(x(s))\le\pi^2s^2$. Integrating over $|s|\le1/(\pi\sqrt\beta)$ gives the stated lower bound for $Z_\beta$.
+
+For nearest integers $a,c$ to $x,N/x$, write $\rho^2=(a-x)^2+(c-N/x)^2$ and $R^2=x^2+(N/x)^2\le5N/2$. Then
+\[
+E_N(x)\ge4\rho^2,\qquad |ac-N|\le R\rho+\rho^2/2.
+\]
+If $E_N(x)\le1/N$, the last bound is at most $\sqrt{5/8}+1/(8N)<1$. Thus $ac=N$, which on this domain forces $(a,c)=(q,p)$. Outside $U=\{|x-q|<1/16\}\cap I$, either rounding is incorrect, giving $E_N(x)>1/N$, or $a=q$ and $E_N(x)\ge1/64$. Hence $E_N(x)\ge1/(5N)$ outside $U$.
+
+The total arclength $L=\int_Iw_N\,dx\le r$, so the normalized measure obeys
+\begin{equation}\label{eq:tail}
+\Pr(X\notin U)\le\frac{\pi e r\sqrt\beta}{2}e^{-\beta/(5N)}.
+\end{equation}
+The right side decreases for $\beta\ge\beta_0$. At $\beta_0$ it equals $\pi e\sqrt{20}\sqrt{\ln(4N)}/(512N^3)$, which is at most $1/(16r)$ for $N\ge15$. Finally, $|H_N'|\le1$ on $I$, while the range of $H_N$ has width $(3/\sqrt2-2)r<r$. Therefore $|\mu_\beta-S|\le1/16+r\Pr(X\notin U)\le1/8$.
+\end{proof}
+
+The experiments use the exact integer
+\begin{equation}\label{eq:integerbeta}
+B_N=20N(b+2),\qquad \beta_0\le B_N<2\beta_0\quad(N\ge15).
+\end{equation}
+This avoids representing a logarithmic concentration parameter exactly. Theorem~\ref{thm:concentration} applies without changing its accuracy guarantee. A certified moment interval of width at most $1/8$ has midpoint error at most $1/16$; adding the analytic error gives distance at most $3/16$ from the integer $S$. Equivalently, adding $[-1/8,1/8]$ to that interval produces an interval of width at most $3/8$ containing the true sum.
+
+The squared-distance target is $Q=S^2-2rS$. Since both $S$ and $\mu_\beta$ lie in $[2r,3r/\sqrt2]$,
+\begin{equation}\label{eq:Qmoment}
+\left|\mu_\beta^2-2r\mu_\beta-Q\right|
+\le\frac{3/\sqrt2-1}{4}r<0.281r.
+\end{equation}
+The issue studied below is the cost of obtaining the required numerical certificate.
+
+\begin{corollary}[Width of a computed squared-distance certificate]\label{cor:computedQ}
+Intersect the sum interval derived from a moment enclosure of width at most $1/8$ with $[2r,3r/\sqrt2]$. Exact monotone propagation through $g(s)=s(s-2r)$ gives a $Q$ interval of width at most
+\begin{equation}
+\frac34\left(\frac3{\sqrt2}-1\right)r<0.841r.
+\end{equation}
+Its midpoint has error below $0.421r$. The implemented version also rounds square-root bounds outward; all six recorded actual $Q$ widths are below $0.85r$.
+\end{corollary}
+\begin{proof}
+The sum interval has width at most $3/8$, while $0<g'(s)\le2(3/\sqrt2-1)r$ on the stated range. Multiply these bounds. The final sentence is a finite check of the saved outward intervals, not an additional general numerical-rounding theorem.
+\end{proof}
+
+\section{Six interval integrations on fixed small inputs}
+The program \path{toy_interval_moment.py} accepts only the six fixtures in Table~\ref{tab:toys}. It receives $N$ for integration; known prime witnesses are consulted afterward. It partitions the normalized domain $t\in[0,1]$, where $x=r/\sqrt2+(r-r/\sqrt2)t$, into dyadic panels. For each complete panel it bounds the density by interval arithmetic and multiplies that range by the panel length. It integrates the centered numerator
+\begin{equation}
+Y_\beta=\int_I(H_N(x)-2r)w_N(x)e^{-\beta E_N(x)}\,dx,\qquad
+\mu_\beta=2r+Y_\beta/Z_\beta,
+\end{equation}
+at $\beta=B_N$, using the monotonicity of $H_N$ to tighten endpoint bounds. Centering reduces dependency loss and unnecessary cancellation.
+
+A priority queue bisects the panel contributing most to a heuristic uncertainty score. The queue controls work order only: every returned bound includes the full partition. The denominator interval is intersected with the analytic floor in \eqref{eq:concentration}, and the moment is intersected with its known range $[2r,3r/\sqrt2]$. Stopping requires an interval width at most $1/8$. The program then verifies exact coverage and adjacency of all normalized panels using rational endpoints.
+
+\begin{center}\begin{minipage}{\textwidth}\centering\small
+\begin{tabular}{@{}rrlrrr@{}}\toprule
+$N$ & Known $S$ & Enclosed $\mu_{B_N}$ & Panels & Evaluations & Online ms\\\midrule
+15 & 8 & $[7.94593,8.06873]$ & 28 & 55 & 9.550\\
+35 & 12 & $[11.95132,12.06862]$ & 26 & 51 & 8.652\\
+143 & 24 & $[23.96356,24.06467]$ & 27 & 53 & 9.330\\
+2491 & 100 & $[99.94983,100.06953]$ & 69 & 137 & 23.775\\
+5183 & 144 & $[143.98611,144.09413]$ & 79 & 157 & 26.395\\
+5353 & 154 & $[153.93779,154.06272]$ & 684 & 1367 & 232.546\\\bottomrule
+\end{tabular}
+\captionof{table}{Six fixed known-input fixtures, at 4--13 bits. Display endpoints are rounded outward; exact binary rational endpoints are in \texttt{toy\_interval\_results.json}. Timings describe one observed run and are not scaling estimates.}\label{tab:toys}
+\end{minipage}\end{center}
+
+All six runs met the stopping condition, below the cap of 100,000 live panels. Maximum dyadic levels ranged from 11 to 25. The sum interval obtained from the theorem contains the known sum in every case; the resulting $Q$ enclosure is checked independently by squared rational inequalities against $S^2-2S\sqrt N$. No large-modulus or 2048-bit trial was run.
+
+\paragraph{Arithmetic trust boundary.}
+The computation uses \texttt{mpmath} 1.3.0, with \texttt{iv.dps=50}. Its interval operations and transcendental implementations are trusted to enclose their exact mathematical results. The official documentation describes interval support as experimental \cite{mpmath}. The exact partition and rational post-checks strengthen reproducibility, but they do not formally verify the arithmetic backend or independently prove every transcendental bound. These are interval certificates under that stated trust boundary, not proof-assistant certificates.
+
+\section{A grid sequence that falsely appears converged}
+Consider the fixed known input $2491=47\cdot53$, so $S=100$ and $B_N=697480$. Let $\mu_m$ be the ratio of composite-trapezoid approximations to $A_{B_N}$ and $Z_{B_N}$ on $m\in\{4,8,16,32,64\}$ equal panels. Every grid contains
+\begin{equation}
+x_* =r/\sqrt2+\tfrac14(r-r/\sqrt2)\approx38.946211266.
+\end{equation}
+The separate 60-digit interval audit checks all 65 finest-grid nodes and establishes
+\begin{align}
+0.04398&<E_N(x_*)<0.044,\label{eq:gridchecks}\\
+E_N(x_j)-E_N(x_*)&>0.0342\quad(x_j\ne x_*),\\
+102.90621&<H_N(x_*)<102.90623.
+\end{align}
+As $x_*$ is interior on every grid and $\sqrt2\le w_N\le\sqrt5$, all other node weights relative to it sum to at most $64\sqrt{5/2}\,e^{-697480(0.0342)}$. Multiplying by the range bound $r$ gives
+\begin{equation}\label{eq:falseconvergence}
+|\mu_m-H_N(x_*)|<10^{-10000},\qquad
+|\mu_m-\mu_{m'}|<2\cdot10^{-10000}.
+\end{equation}
+Nevertheless Theorem~\ref{thm:concentration} puts the true moment in $[99.875,100.125]$, so every one of these finite-grid ratios exceeds it by more than $2.7812$.
+
+This is a statement about the exact finite sums, conditional on the audited interval inequalities. It does not rely on floating-point underflow or on numerically evaluating the tiny sums. The denominator already exposes the failure:
+\begin{equation}\label{eq:normalizercheck}
+Z_m\le\sqrt5\,|I|\,e^{-697480(0.04398)}<10^{-13000},
+\qquad Z_{B_N}\ge z_0>0.00028.
+\end{equation}
+Agreement among normalized approximations cannot replace a global error bound. The fixture performs 65 node-energy evaluations and 90 structural or interval checks; it does not compute the true integrals or the discrete moment ratios numerically. The actual interval integration in Section~2 is a separate calculation.
+
+\begin{center}\begin{minipage}{\textwidth}\centering
+\includegraphics[width=\textwidth]{figures/false-convergence.pdf}
+\captionof{figure}{Fixed-input failure of normalized grid agreement. The independently enclosed moment and the denominator floor separate the true integral from the shared finite-grid value. The plot summarizes a toy diagnostic, not a large-input benchmark.}
+\end{minipage}\end{center}
+\FloatBarrier
+
+\section{Fourier truncation: an explicit certificate and its cost}
+Put $z=\beta/2$. The modified-Bessel generating function \cite{dlmf35} gives
+\begin{equation}\label{eq:fourier}
+e^{-\beta\sin^2(\pi t)}=\sum_{k\in\Z}a_ke^{2\pi i kt},\qquad
+a_k=e^{-z}I_{|k|}(z)\ge0,\qquad\sum_ka_k=1.
+\end{equation}
+Absolute uniform convergence permits multiplication and integration, giving the exact representation
+\begin{equation}
+e^{-\beta E_N(x)}=\sum_{k,\ell\in\Z}a_ka_\ell e^{2\pi i(kx+\ell N/x)}.
+\end{equation}
+The retained integrals have phases $kx+\ell N/x$ and weights $w_N$ or $H_Nw_N$. An exact representation alone supplies no evaluation-cost bound.
+
+\subsection{A sufficient finite cutoff}
+Let $\delta_K=\sum_{|k|>K}a_k$. The generating function identifies $a_k$ as the probabilities of the difference of two independent Poisson variables of mean $z/2$. For $t>0$, a Chernoff bound gives
+\begin{equation}
+\delta_K\le2\exp[-Kt+z(\cosh t-1)].
+\end{equation}
+For any desired $0<\delta<1$, put
+\begin{equation}\label{eq:cutoff}
+D=\ln(2/\delta),\qquad K=\left\lceil2\sqrt{zD}+D\right\rceil.
+\end{equation}
+Then $\delta_K\le\delta$: use $\cosh t-1\le t^2$ for $0\le t\le1$, choosing $t=\sqrt{D/z}$ when $D\le z$, and $t=1$ otherwise.
+
+Let $F_K$ retain the rectangle $|k|,|\ell|\le K$, and define $Z_K=\int_Iw_NF_K$ and $A_K=\int_IH_Nw_NF_K$. Omitted coefficient mass is at most $2\delta_K$. Since $L\le r$ and $H_N\le3r$,
+\begin{equation}\label{eq:fouriererrors}
+\|e^{-\beta E_N}-F_K\|_\infty\le2\delta_K,\quad
+|Z-Z_K|\le2r\delta_K,\quad |A-A_K|\le6N\delta_K.
+\end{equation}
+If numerical evaluation of the retained sums additionally incurs errors $\eta_0$ in $Z_K$ and $\eta_1$ in $A_K$, the quotient identity gives
+\begin{equation}\label{eq:quotient}
+\left|\frac{\widetilde A}{\widetilde Z}-\mu_\beta\right|
+\le\frac{12N\delta_K+\eta_1+3r\eta_0}{z_0-2r\delta_K-\eta_0},
+\end{equation}
+provided the denominator is positive. A concrete sufficient allocation is
+\begin{equation}\label{eq:budgets}
+\delta_K\le\frac{z_0}{256N},\qquad
+\eta_0\le\frac{z_0}{128r},\qquad
+\eta_1\le\frac{z_0}{128},
+\end{equation}
+which makes \eqref{eq:quotient} at most $5/63<1/8$. Coefficient-evaluation errors must be included in $\eta_0,\eta_1$.
+
+At $\beta=\beta_0$ or $B_N$, \eqref{eq:cutoff} with \eqref{eq:budgets} has $D=O(\ln N)$ and $K=O(\sqrt N\ln N)$. Its rectangle therefore has
+\begin{equation}\label{eq:modecount}
+(2K+1)^2=O(N(\ln N)^2)
+\end{equation}
+complex terms. This counts a sufficient truncation, before the retained oscillatory integrals have been evaluated. It is not a complete runtime bound.
+
+\subsection{A lower bound restricted to original Fourier terms}
+The integral formulas for $I_0$ and integer-order $I_k$ \cite{dlmf32} yield
+\[
+0\le a_k\le a_0=\frac1{2\pi}\int_{-\pi}^{\pi}e^{-z(1-\cos\theta)}d\theta
+\le\frac{\sqrt\pi}{2\sqrt\beta},
+\]
+where $1-\cos\theta\ge2\theta^2/\pi^2$ and extension to a Gaussian integral give the last inequality. If a finite set $\mathcal S\subset\Z^2$ retains $M$ original terms, then at $x=q$ every phase equals one. The uniform truncation error is therefore exactly the omitted coefficient mass:
+\begin{equation}
+\|e^{-\beta E_N}-F_{\mathcal S}\|_\infty
+=1-\sum_{(k,\ell)\in\mathcal S}a_ka_\ell
+\ge1-\frac{M\pi}{4\beta}.
+\end{equation}
+Consequently uniform error at most $1/2$ requires
+\begin{equation}\label{eq:restrictedlower}
+M\ge\frac{2\beta}{\pi}=\Omega(N\ln N)
+\end{equation}
+at the stated concentration parameters.
+
+The requirement is uniform kernel approximation by a subset of original product terms. It does not cover compressed summation, changed coefficients, a different basis, direct kernel evaluation, or approximation of the integrals alone. Oscillatory cancellation can matter after integration; this argument does not rule out an efficient way to exploit it. The expanded Fourier note also records endpoint-sensitive stationary phases and the absence of a fundamental strip for the ordinary unwindowed Mellin transform. Neither a special-function name nor an unqualified Mellin formula supplies the missing cost certificate.
+
+\section{Costs of two specified rejection samplers}
+Let $C$ be the correct nearest-integer rounding cell around $(q,p)$. The proof of Theorem~\ref{thm:concentration} gives $E_N(x)>1/N$ outside $C$, while inside $C$ it gives $E_N(x)\ge4(x-q)^2$. Thus
+\begin{equation}\label{eq:Ztwo}
+\frac2{\pi e\sqrt\beta}\le Z_\beta
+\le\sqrt5\int_{\R}e^{-4\beta(x-q)^2}dx+Le^{-\beta/N}
+=\frac{\sqrt{5\pi}}{2\sqrt\beta}+Le^{-\beta/N}.
+\end{equation}
+For $\beta\ge\beta_0$, the remainder is uniformly dominated by a constant multiple of $\beta^{-1/2}$. Hence $Z_\beta=\Theta(\beta^{-1/2})$ and $L=\Theta(r)$.
+
+A uniform-arclength proposal, accepted with probability $e^{-\beta E_N(x)}$, has exact acceptance probability $Z_\beta/L$. A uniform-horizontal proposal, accepted with probability $w_N(x)e^{-\beta E_N(x)}/\sqrt5$, has probability $Z_\beta/(\sqrt5|I|)$. For both, the expected number of proposals until one acceptance is
+\begin{equation}\label{eq:samplingcost}
+\Theta(r\sqrt\beta)=\Theta(N\sqrt{\ln N})
+\end{equation}
+when $\beta=\beta_0$ or $B_N$. This is a proposal-count result granting ideal exact continuous proposals and decisions. Finite-precision implementation and error control add obligations.
+
+The result concerns these two samplers. It is not a lower bound on arbitrary sampling, integration, or arithmetic methods. Likewise, a narrow peak can obstruct a uniform spacing rule without imposing a universal node count: arithmetic-aware grids can include every integer with $O(\sqrt N)$ nodes. Adaptive exclusion must instead account rigorously for all omitted regions.
+
+\paragraph{A deterministic dynamics caveat.}
+The endpoint $x=r$ always satisfies $E_N'(r)=0$, with
+\[
+E_N''(r)=4\pi^2\cos(2\pi r)+(2\pi/r)\sin(2\pi r).
+\]
+For the same $N=2491$ fixture, the audit gives $0.1559<E_N(r)<0.1560$ and $33<E_N''(r)<34$. Gradient descent can therefore approach a positive-energy false minimum at that endpoint. This excludes a general guarantee for that particular local dynamics, not for every global evaluator.
+
+\section{An explicit integer-window Taylor construction}
+The following construction is analytic and unimplemented. It is distinct from the adaptive interval-range method used for the six fixtures. Set $B=B_N$, $c=3/\sqrt2$, and retain the denominator floor $z_0=2/(\pi e\sqrt B)$. Sufficient total integration budgets are
+\begin{equation}\label{eq:taylorbudgets}
+D_Z=\frac{z_0}{32cr},\qquad D_A=\frac{z_0}{32}.
+\end{equation}
+If the denominator and numerator errors obey these bounds, then
+\begin{equation}
+\left|\frac{\widetilde A}{\widetilde Z}-\mu_B\right|
+\le\frac{D_A+crD_Z}{z_0-D_Z}\le\frac2{31}<\frac18.
+\end{equation}
+These budgets cover geometry, coefficient, integration, and accumulation errors. The bound is for exact division of $\widetilde A$ by $\widetilde Z$; final numerical division must be enclosed separately, using the margin between $2/31$ and $1/8$.
+
+\subsection{Discarding most of the domain with a proved tail}
+Let
+\begin{equation}
+K_N=\lceil r\rceil,\quad K_B=\lceil\sqrt B\rceil,\quad
+\delta=\frac1{2K_N},\quad J_k=I\cap[k-\delta,k+\delta].
+\end{equation}
+Enumerate all integers from $\lfloor r/\sqrt2\rfloor$ through $K_N$, discarding empty windows. This uses only $N$ and explicitly visits $O(\sqrt N)$ integer neighborhoods. Outside them, $E_N(x)\ge4\delta^2=1/K_N^2$. As $K_N^2\le2N$ for $N\ge15$, the omitted errors satisfy
+\begin{equation}\label{eq:windowtails}
+T_Z\le r e^{-10(b+2)}\le D_Z/4,\qquad
+T_A\le cN e^{-10(b+2)}\le D_A/4.
+\end{equation}
+The comparisons follow from $N<2^b$ and elementary constant bounds; the full derivation records them explicitly. The total retained length is less than two because $\sum_k|J_k|\le(K_N+1)/K_N<2$.
+
+\subsection{A bounded analytic neighborhood and local polynomials}
+Take the rational disk radius
+\begin{equation}
+R_T=\frac1{64K_B}.
+\end{equation}
+For a real center $u\in I$ and $|\zeta-u|\le R_T$, the reciprocals stay away from zero, $|\operatorname{Im}(N/\zeta)|\le4R_T$, and $\operatorname{Re}(1+N^2/\zeta^4)>1$. The principal square root in $w_N$ is therefore analytic. Using $\operatorname{Re}\sin^2(a+it)\ge-\sinh^2t$, one obtains
+\begin{equation}\label{eq:analyticbounds}
+|w_N(\zeta)e^{-BE_N(\zeta)}|\le5e,\qquad
+|H_N(\zeta)w_N(\zeta)e^{-BE_N(\zeta)}|\le20er.
+\end{equation}
+The constants are uniform in $u$ and do not use the factors.
+
+Divide each window into $P_0=\lceil64K_B/K_N\rceil$ equal panels. They have width at most $R_T$, and their total number is at most $130K_B=O(\sqrt{Nb})$. On a panel, Cauchy's coefficient bound makes the degree-$m$ Taylor remainder at most $M_f2^{-m}$ for an integrand bounded by $M_f$ on the disk. The total retained length gives errors at most $10e2^{-m}$ for $Z$ and $40er2^{-m}$ for $A$. The explicit choice
+\begin{equation}\label{eq:degree}
+m=\left\lceil\log_2(2560\pi e^2r\sqrt B)\right\rceil=O(b)
+\end{equation}
+makes them at most $D_Z/4,D_A/4$. Together with \eqref{eq:windowtails}, half of each budget remains for numerical work. A small Taylor remainder alone does not certify computed coefficients.
+
+\subsection{A coefficient route and the conditional bit-cost statement}
+The expanded evaluator note supplies a stable alternative to an unanalysed derivative recurrence. Normalize the numerator to $C=A/r$ and use the common absolute integration budget
+\begin{equation}
+D=\frac{z_0}{128r}
+\end{equation}
+for $C$ and $Z$. With exact $r$, these budgets imply quotient error below $4/127<1/16$; computed root error must also be included. Both normalized integrands are bounded by $M=20e$ on the disks in \eqref{eq:analyticbounds}.
+
+Use panels of width at most $R_T/2$, requiring at most $260K_B$ panels. For
+\[
+f(u+(R_T/2)t)=\sum_{k\ge0}\gamma_kt^k,
+\]
+one has $|\gamma_k|\le M2^{-k}$ and $|t|\le1/2$ on the panel. Sampling on the circle $|t|=1$ with $J=T+1$ roots of unity, where $T=2b+24$, gives exact discrete coefficients
+\begin{equation}
+d_k=\frac1J\sum_{j=0}^{J-1}f(u+(R_T/2)\omega_j)\omega_j^{-k},\qquad
+|d_k-\gamma_k|\le\frac{M2^{-k-J}}{1-2^{-J}}.
+\end{equation}
+Thus aliasing has a proved bound. Across all retained panels, truncation contributes at most $D/96$, aliasing at most $D/24$, coefficient errors of at most $D/64$ each contribute at most $D/16$, and integration/accumulation can be assigned $D/4$. Including the omitted-domain allowance $D/4$ leaves total error below $D$.
+
+Here $\log(1/D)$ and $\log K_B$ are $O(b)$. The discrete coefficient map averages bounded values; it has no exponentially large coefficient norm. On the sampling disks the exponential argument has real part at most $17/64$. Large negative real parts can be discarded with an absolute-error certificate, while phase reduction, roots of unity, and elementary functions require validated guard digits. These facts explain the polynomial precision requested by the specification.
+
+\begin{proposition}[Cost with explicit arithmetic assumptions]
+The integer-window construction has a proved analytic panel bound $O(\sqrt{Nb})$ and degree $O(b)$. If its elementary functions, algebraic endpoints, coefficients, and accumulated arithmetic are enclosed by validated subroutines of polynomial bit cost at the requested precision, the total bit cost is $O(\sqrt N\,\poly(b))$.
+\end{proposition}
+This conditional bit-cost statement remains exponential in $b$. No implementation or timing of the Taylor/DFT construction is supplied. In particular, the six-fixture timings cannot be credited to it. Its value here is an explicit finite evaluation plan with error allocations, rather than a claimed polynomial-time solution.
+
+\section{The six-part cost record and reproducibility}
+The cost record distinguishes reusable preparation, input setup, online evaluation, verification, index storage, and peak working storage:
+\begin{equation}
+(T_{\rm build},T_{\rm setup},T_{\rm online},T_{\rm verify},S_{\rm index},S_{\rm peak}).
+\end{equation}
+For the frozen six-fixture interval run, the observations are as follows.
+\begin{center}\begin{minipage}{\textwidth}\centering\small
+\begin{tabularx}{\textwidth}{@{}p{0.16\textwidth}X@{}}\toprule
+Component & Recorded scope and observation\\\midrule
+$T_{\rm build}$ & Interpreted Python; no compilation. Import initialization took 21.311 ms. No input-dependent factor index was built.\\
+$T_{\rm setup}$ & Domain, integer concentration parameter, root bounds, and denominator floor: 0.061--0.146 ms per fixture.\\
+$T_{\rm online}$ & Complete adaptive partition calculation: 8.652--232.546 ms; per-fixture values are in Table~\ref{tab:toys}.\\
+$T_{\rm verify}$ & Exact partition checks, known-witness sum containment, and rational $Q$ checks: 0.118--2.223 ms per fixture.\\
+$S_{\rm index}$ & Zero bytes of a data-dependent retained factor index. The fixed fixture list is a scope restriction.\\
+$S_{\rm peak}$ & Peak whole-process resident set: 14,364 KiB, including interpreter and libraries. The live queue held at most 684 panels; this is not a per-panel byte estimate.\\\bottomrule
+\end{tabularx}
+\captionof{table}{Measured costs of one small-input run. No asymptotic scaling is fitted to these timings.}
+\end{minipage}\end{center}
+
+The analytic Fourier count measures retained modes; the rejection bound measures proposals; the Taylor construction measures cells and local arithmetic. They are different cost measures and cannot be substituted for one another. A full implementation must also charge for coefficient or function evaluation, arithmetic precision, error certification, and memory. Preprocessing shared across inputs must be recorded and amortized explicitly.
+
+The supplied materials are \path{toy_interval_moment.py} with \path{toy_interval_results.json}; \path{sampling_audit.py} with \path{sampling_results.json}; and the expanded notes \path{sampling_derivation.md}, \path{fourier_derivation.md}, and \path{evaluator_derivation.md}. The figure is reproduced by \texttt{figures.py}. The interval code is restricted to the six fixtures, and the sampling diagnostic accepts no target arguments. Exact output endpoints are serialized as integer ratios. The mathematical construction and experimental arithmetic backend have separate verification boundaries.
+
+\section{Paths forward}
+The numerical work establishes that a complete interval calculation can certify this finite moment on the six fixed small inputs. It also provides a denominator-based test that rejects a striking false-convergence sequence. The explicit global methods replace an unspecified evaluation step with concrete truncation, precision, and operation-count obligations.
+
+The next general result would need a uniform bound in $b$ on the complete certified calculation. Possibilities include collective evaluation of oscillatory terms, stronger exclusion of integer windows, or a different representation of the normalized moment. Each requires an explicit error budget and a cost bound. The present term and proposal lower bounds are restricted to their stated representations and samplers; they do not rule out other approaches. No polynomial-time general evaluator or unknown 2048-bit recovery follows from the toy measurements.
+
+\begin{thebibliography}{9}
+\bibitem{mpmath}
+The mpmath development team, ``Contexts: Arbitrary-precision interval arithmetic (iv),'' mpmath documentation. \url{https://mpmath.org/doc/current/contexts.html}. Accessed December 8, 2026.
+\bibitem{dlmf35}
+NIST, \emph{Digital Library of Mathematical Functions}, \S10.35, ``Generating Function and Associated Series,'' especially equations 10.35.1--2. \url{https://dlmf.nist.gov/10.35}.
+\bibitem{dlmf32}
+NIST, \emph{Digital Library of Mathematical Functions}, \S10.32, ``Integral Representations,'' especially equations 10.32.1 and 10.32.3. \url{https://dlmf.nist.gov/10.32}.
+\end{thebibliography}
+\end{document}

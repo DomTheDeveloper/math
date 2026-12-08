@@ -1,0 +1,120 @@
+{
+  "status": "PASS",
+  "author": "Dom the Developer",
+  "date": "2026-12-08",
+  "repository_base_commit": "aa207fa4f0d466176c2c41ea09774d27fc848417",
+  "repository_base_tree": "80a8ae646b6a3207f7efdbb061b1fbb54798988e",
+  "frozen_artifact_count": 16,
+  "frozen_artifacts": [
+    {
+      "path": "paper.pdf",
+      "matches": true
+    },
+    {
+      "path": "paper.tex",
+      "matches": true
+    },
+    {
+      "path": "verification.json",
+      "matches": true
+    },
+    {
+      "path": "pdf-review.json",
+      "matches": true
+    },
+    {
+      "path": "code/toy_interval_moment.py",
+      "matches": true
+    },
+    {
+      "path": "code/sampling_audit.py",
+      "matches": true
+    },
+    {
+      "path": "code/verify_replay.py",
+      "matches": true
+    },
+    {
+      "path": "code/figures.py",
+      "matches": true
+    },
+    {
+      "path": "data/toy_interval_results.json",
+      "matches": true
+    },
+    {
+      "path": "data/sampling_results.json",
+      "matches": true
+    },
+    {
+      "path": "proofs/finite-moment-proof.md",
+      "matches": true
+    },
+    {
+      "path": "proofs/fourier_derivation.md",
+      "matches": true
+    },
+    {
+      "path": "proofs/sampling_derivation.md",
+      "matches": true
+    },
+    {
+      "path": "proofs/evaluator_derivation.md",
+      "matches": true
+    },
+    {
+      "path": "figures/false-convergence.png",
+      "matches": true
+    },
+    {
+      "path": "figures/false-convergence.pdf",
+      "matches": true
+    }
+  ],
+  "root_homepage_unchanged": true,
+  "root_homepage_sha256": "8a231c54289d7786a9ea83ee2939a96ed1399ea79b256eb8e7b7aac016f1612a",
+  "local_links_checked": 120,
+  "local_link_errors": [],
+  "git_diff_whitespace_check_passed": false,
+  "fixed_replay": {
+    "status": "PASS",
+    "fixture_count": 6,
+    "maximum_input_bit_length": 13,
+    "all_interval_records_and_counts_match": true,
+    "all_unique_sum_and_exact_Q_checks_pass": true,
+    "sampling_checks_passed": 90,
+    "sampling_deterministic_fields_match": true,
+    "frozen_files_modified": false,
+    "large_modulus_trials": 0
+  },
+  "figure_helper": {
+    "status": "PASS",
+    "regenerated_PNG_matches_frozen_PNG": true,
+    "published_figure_unchanged": true
+  },
+  "page_review": {
+    "static_responsive_checks": "Viewport meta, 760px responsive breakpoint, wrapping navigation, accessible tables with local horizontal scrolling, responsive images, focus styles, reduced-motion rule, and print styling present.",
+    "browser_render_review_completed": false,
+    "limitation": "Local Chromium launcher exists, but its browser binary is absent; Playwright could not launch. No desktop/mobile screenshot claim is made.",
+    "math_renderer": "MathJax 3 via jsDelivr CDN; runtime network loading was not tested."
+  },
+  "scientific_scope": "Experimental mpmath.iv arithmetic trust boundary; written proofs and bounded checks, no formal verification or general efficient evaluator claim.",
+  "git_diff_check_findings": [
+    {
+      "path": "proofs/evaluator_derivation.md",
+      "lines": [
+        3,
+        4
+      ],
+      "reason": "Two trailing spaces are intentional Markdown hard line breaks in the byte-preserved source."
+    },
+    {
+      "path": "proofs/finite-moment-proof.md",
+      "lines": [
+        3
+      ],
+      "reason": "Two trailing spaces are an intentional Markdown hard line break in the byte-preserved source."
+    }
+  ],
+  "git_diff_check_only_documented_frozen_markdown_breaks": true
+}

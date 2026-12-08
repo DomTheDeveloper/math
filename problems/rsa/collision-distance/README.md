@@ -8,6 +8,8 @@ This research note turns a horizontal ray through an indexed prime-pair sawtooth
 
 **Research status:** the written mathematical results and finite checks are complete. A general efficient N-only evaluator remains unresolved. This package reports no unknown 2048-bit factor recovery, no polynomial-time general factoring algorithm, and no improvement over the GNFS benchmark. No Lean kernel compilation is claimed.
 
+**Follow-up:** [Certifying the Moment](../moment-evaluation/) develops the finite integral estimator, records six complete-domain interval calculations on small known inputs, and proves explicit evaluation costs. [Paper](../moment-evaluation/paper.pdf) · [Evidence and scope](../moment-evaluation/verification.md).
+
 ## What is proved
 
 For a promised semiprime $N=pq$, with distinct primes $p>q$, every unordered prime pair gives one vertex. A horizontal line can cross an earlier connecting segment or vertical post before reaching its unique correct vertex. An exact vertex window detects equality; a full vertical line or a post detects a different condition.

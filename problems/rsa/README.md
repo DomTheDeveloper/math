@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## Certifying the Moment: Numerical Evidence and Evaluation Costs
+
+[Reading page](moment-evaluation/) · [Eight-page paper](moment-evaluation/paper.pdf) · [LaTeX](moment-evaluation/paper.tex) · [Complete package](moment-evaluation/source.zip) · [Verification scope](moment-evaluation/verification.md)
+
+Six fixed known inputs of 4–13 bits pass complete-domain interval integration, unique-integer sum checks and exact rational squared-distance containment. A grid counterexample proves that apparently converged ratios can miss the true moment. Explicit Fourier and sampling costs accompany an unimplemented Taylor construction with a conditional bit-cost bound. The numerical certificates trust experimental mpmath.iv; general polynomial-time evaluation remains unresolved, and no large-modulus recovery trial is reported.
+
 ## Collision Geometry of Semiprimes
 
 [Reading page](collision-distance/) · [Paper](collision-distance/paper.pdf) · [LaTeX](collision-distance/paper.tex) · [Interactive geometry](collision-distance/collision-demo.html) · [Exact checks](collision-distance/code/verify.py) · [Verification scope](collision-distance/verification.md)
