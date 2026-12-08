@@ -1,0 +1,80 @@
+{
+  "author": "Dom the Developer",
+  "scope": "All distinct prime pairs p>q with p<=101; exact rational crossings.",
+  "index": "i=(rank(p)-1)*(rank(p)-2)/2+rank(q), ranks start at 1",
+  "vertices": 325,
+  "distinct_product_heights": 325,
+  "targets_with_earlier_false_crossing": 268,
+  "total_earlier_false_crossings": 3153,
+  "target_65": {
+    "vertex": {
+      "i": 13,
+      "p": 13,
+      "q": 5,
+      "N": 65
+    },
+    "earlier_crossings": [
+      "104/11",
+      "174/17"
+    ],
+    "first_vertical_post": {
+      "i": 10,
+      "p": 11,
+      "q": 7,
+      "N": 77
+    }
+  },
+  "normalized_prime_row_distances_for_65": [
+    {
+      "p": 7,
+      "nearest_prime_q": 5,
+      "normalized_distance": "30/7",
+      "signed_product_residual": 30
+    },
+    {
+      "p": 11,
+      "nearest_prime_q": 5,
+      "normalized_distance": "10/11",
+      "signed_product_residual": 10
+    },
+    {
+      "p": 13,
+      "nearest_prime_q": 5,
+      "normalized_distance": "0",
+      "signed_product_residual": 0
+    },
+    {
+      "p": 17,
+      "nearest_prime_q": 3,
+      "normalized_distance": "14/17",
+      "signed_product_residual": 14
+    },
+    {
+      "p": 19,
+      "nearest_prime_q": 3,
+      "normalized_distance": "8/19",
+      "signed_product_residual": 8
+    },
+    {
+      "p": 23,
+      "nearest_prime_q": 3,
+      "normalized_distance": "4/23",
+      "signed_product_residual": -4
+    },
+    {
+      "p": 31,
+      "nearest_prime_q": 2,
+      "normalized_distance": "3/31",
+      "signed_product_residual": 3
+    }
+  ],
+  "scale_estimate": {
+    "assumption": "Illustrative p approximately 2^1024; leading prime-counting asymptotic only.",
+    "formula": "i approximately p^2 / (2*(ln p)^2)",
+    "log10_i": 610.5061502887996,
+    "log2_i": 2028.0575327458898,
+    "log2_one_billion": 29.897352853986263,
+    "log10_2_to_1024": 308.25471555991675
+  },
+  "limitation": "The toy audit establishes geometry properties only. It neither recovers unknown large factors nor measures a factoring algorithm."
+}

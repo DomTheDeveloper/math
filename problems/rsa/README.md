@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## Collision Geometry of Semiprimes
+
+[Reading page](collision-distance/) · [Paper](collision-distance/paper.pdf) · [LaTeX](collision-distance/paper.tex) · [Interactive geometry](collision-distance/collision-demo.html) · [Exact checks](collision-distance/code/verify.py) · [Verification scope](collision-distance/verification.md)
+
+The paper distinguishes segment crossings, vertical-post hits and exact product vertices. It proves a stable distance-to-sum reduction, a sufficient squared-distance uncertainty bound and many positive local minima in the N-only wave potential. The finite geometry check contains 325 unique products, with 268 targets crossed earlier by connecting segments. General fast N-only recovery, including arbitrary 2048-bit semiprimes, remains unresolved.
+
 ## Backward Folding and the Cost of Factor Selection
 
 [Reading page](backward-folding/) · [Paper](backward-folding/paper.pdf) · [LaTeX](backward-folding/paper.tex) · [Python and data](backward-folding/source.zip) · [Verification](backward-folding/verification.md)

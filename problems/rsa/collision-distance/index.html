@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Dom the Developer">
+<meta name="description" content="Exact collision geometry for semiprimes, certified distance accuracy, and rigorous limitations of local wave search.">
+<title>Collision Geometry of Semiprimes — Dom the Developer</title>
+<style>
+:root{color-scheme:light;--bg:#f5f7fa;--paper:#fff;--ink:#203346;--muted:#586a7b;--line:#d8e1e8;--accent:#245d7f;--soft:#eaf2f8;--warm:#fff5e5;--edge:#a96622}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent);text-underline-offset:.2em}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.wrap{width:min(100% - 3rem,1020px);margin:auto}nav{display:flex;flex-wrap:wrap;gap:.6rem 1.3rem}.top{padding:1.4rem 0;border-bottom:1px solid var(--line);justify-content:space-between;font-size:.9rem}header{padding:3.3rem 0 2rem}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}h1{font-size:clamp(2.2rem,5.5vw,4rem);margin:.5rem 0 1rem;max-width:900px}h2{font-size:clamp(1.6rem,3vw,2.25rem);margin:0 0 1rem}h3{font-size:1.1rem;margin:1.6rem 0 .6rem}p{margin:.7rem 0 1rem}.kicker{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:650}.lead{font-size:1.15rem;color:var(--muted);max-width:780px}.meta{font-size:.94rem;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.5rem}.button{display:inline-flex;align-items:center;min-height:44px;padding:.6rem 1rem;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);font-size:.92rem;text-decoration:none;font-weight:600}.button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.status{padding:1rem 1.2rem;background:var(--warm);border-left:3px solid var(--edge);margin-bottom:2.5rem}.status p{margin:.25rem 0}.toc{font-size:.9rem;padding-bottom:1.2rem;border-bottom:1px solid var(--line)}section{padding:2.7rem 0;border-bottom:1px solid var(--line);scroll-margin-top:1rem}.measure{max-width:800px}.equation{padding:.8rem 1rem;margin:1.2rem 0;background:var(--soft);border-radius:4px;overflow-x:auto}.equation mjx-container[display="true"]{margin:.5em 0!important}figure{margin:1.8rem 0 0}img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line)}figcaption{font-size:.9rem;color:var(--muted);margin-top:.65rem}.split{display:grid;grid-template-columns:1.12fr 1fr;gap:2rem;align-items:center}.split figure{margin:0}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.94rem}th,td{padding:.8rem .7rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:.78rem;text-transform:uppercase;color:var(--muted);letter-spacing:.03em}td:last-child{font-variant-numeric:tabular-nums}pre{background:var(--paper);padding:1rem;border:1px solid var(--line);border-radius:4px;overflow-x:auto}code{font: .88em ui-monospace,SFMono-Regular,Consolas,monospace}.files{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem 2rem}.files li{padding:.7rem 0;border-bottom:1px solid var(--line)}.files strong{display:block}.files span{font-size:.9rem}.paths{padding-left:1.3rem}.paths li{margin:.9rem 0;padding-left:.2rem}footer{padding:2rem 0 2.8rem;color:var(--muted);font-size:.88rem}.skip{position:absolute;top:-5rem;left:1rem;padding:.6rem 1rem;background:var(--paper)}.skip:focus{top:1rem}
+@media(max-width:760px){.wrap{width:min(100% - 2rem,1020px)}header{padding-top:2.4rem}.split,.files{grid-template-columns:1fr}.split{gap:1.2rem}section{padding:2.1rem 0}.equation{padding:.6rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121d27;--paper:#1b2b38;--ink:#e5eef5;--muted:#aabfcc;--line:#354d5e;--accent:#91cae7;--soft:#203746;--warm:#2c271f;--edge:#deb176}.button.primary{color:#153045}}
+@media print{body{background:#fff;color:#111}.wrap{width:100%}.top,.actions,.toc,.skip{display:none}header{padding-top:0}section{padding:1.3rem 0}figure{break-inside:avoid}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the research</a>
+<div class="wrap">
+<nav class="top" aria-label="Main navigation"><a href="../../../index.html">Mathematics work</a><a href="../index.html">RSA catalog</a><a href="https://domthedeveloper.com">Dom the Developer</a></nav>
+<header>
+<p class="kicker">Research note · Number theory and geometry</p>
+<h1>Collision Geometry of Semiprimes</h1>
+<p class="lead">Exact geometry, certified accuracy targets, and the limits of local wave search.</p>
+<p class="meta">By <a href="https://domthedeveloper.com">Dom the Developer</a> · <time datetime="2026-12-08">December 8, 2026</time></p>
+<div class="actions"><a class="button primary" href="paper.pdf">Read the paper</a><a class="button" href="collision-demo.html">Explore the collision demo</a><a class="button" href="paper.tex">TeX source</a><a class="button" href="source.zip">Source archive</a></div>
+</header>
+<aside class="status" aria-label="Research status"><strong>General fast factor selection remains unresolved.</strong><p>This note provides written proofs and exact finite checks. It reports no unknown 2048-bit factor recovery, no polynomial-time general factoring algorithm, and no improvement over the GNFS benchmark. No Lean kernel compilation is claimed.</p></aside>
+<nav class="toc" aria-label="On this page"><a href="#collisions">Collisions</a><a href="#distance">Distance</a><a href="#waves">Waves</a><a href="#evidence">Evidence</a><a href="#files">Files</a><a href="#paths">Paths forward</a></nav>
+<main id="main">
+<section id="collisions">
+<p class="kicker">01 · The geometric question</p>
+<h2>One correct vertex, several kinds of collision</h2>
+<div class="measure"><p>List prime pairs by increasing larger prime, then increasing smaller prime. The horizontal coordinate is the pair index, and the vertical coordinate is the product. For a promised semiprime \(N=pq\), with distinct primes \(p&gt;q\), unique factorization gives one vertex at height \(N\).</p>
+<p>The red horizontal ray can meet a connecting segment or a vertical post earlier. Exact vertex windows detect product equality; full vertical lines and posts detect different conditions.</p>
+<p>For \(N=65\), the first segment crossing is at \(104/11\), the first post is at \(10\), and the true vertex is at index \(13\), representing \(13\times5\).</p></div>
+<figure><a href="figures/collision-surfaces.png"><img width="1565" height="1367" src="figures/collision-surfaces.png" alt="Three N=65 plots show first contact at about 9.455 for connecting teeth, 10 for vertical posts, and 13 for exact vertex windows." loading="lazy"></a><figcaption>The blue guide marks the known answer in this finite example. <a href="figures/collision-surfaces.png">Open full-size figure</a>.</figcaption></figure>
+</section>
+<section id="distance">
+<p class="kicker">02 · A sufficient measurement</p>
+<h2>A distance that determines the factors</h2>
+<div class="split"><div><p>In factor coordinates, choose \(F=(p,q)\) and the reference point \(A_N=(\sqrt N,\sqrt N)\). The distance \(D=\lVert F-A_N\rVert_2\) determines the sum \(S=p+q\):</p>
+<div class="equation">\[S=\sqrt N+\sqrt{N+D^2}.\]</div>
+<p>The sum then determines the factors through the quadratic formula. A fast N-only distance estimate, with polynomial additive error in bit length, would suffice for efficient recovery. Constructing that estimator remains open in this work.</p></div>
+<figure><a href="figures/factor-distance.png"><img width="1044" height="993" src="figures/factor-distance.png" alt="The hyperbola pq=65, its square-root reference point, and distance D to the factor point 13,5." loading="lazy"></a><figcaption>An exact relation between a geometric distance and the unknown sum. <a href="figures/factor-distance.png">Full-size figure</a>.</figcaption></figure></div>
+<h3>A sharper target for squared distance</h3>
+<div class="measure"><p>Writing \(Q=D^2\), errors contract when converting to the sum:</p>
+<div class="equation">\[|\widehat S-S|\le\frac{|\widehat Q-Q|}{2\sqrt N}.\]</div>
+<p>A certified interval for \(Q\) of width \(\sqrt N\operatorname{poly}(b)\), where \(b\) is bit length, leaves polynomially many candidate sums. For odd factors, a width below \(4\sqrt N\) isolates at most one even sum in the exact interval. These are conditional recovery theorems; no N-only evaluator meeting the target has been obtained.</p></div>
+</section>
+<section id="waves">
+<p class="kicker">03 · A compact N-only shape</p>
+<h2>A unique zero can coexist with many false wells</h2>
+<div class="measure"><div class="equation">\[E_N(x)=\sin^2(\pi x)+\sin^2(\pi N/x),\qquad 2\le x\le\sqrt N.\]</div>
+<p>This function has its unique zero at the smaller prime factor. An exact reciprocal-cell argument also proves \(\Omega(N)\) positive local minima for distinct odd factors. Set \(L=\lceil\sqrt N+1/2\rceil\) and \(U=(N-1)/2\); the guaranteed count is at least \(\max\{0,U-L-2\}\).</p>
+<p>A narrow false well lies inside \((2,2N/(N-2))\), with minimum energy at most \(4\pi^2/(N-1)^2\). Tiny numerical energy therefore does not certify the true factor. These bounds describe this landscape and local descent; they are not lower bounds for every factoring algorithm.</p></div>
+<figure><a href="figures/wave-landscape.png"><img width="1565" height="685" src="figures/wave-landscape.png" alt="The N=65 wave landscape has a unique zero at x=5, while a zoom near x=3 shows a positive false minimum." loading="lazy"></a><figcaption>A globally unique zero does not guarantee convergence of local relaxation. <a href="figures/wave-landscape.png">Open full-size figure</a>.</figcaption></figure>
+</section>
+<section id="evidence">
+<p class="kicker">04 · Exact finite checks</p>
+<h2>Small examples, reproducible records</h2>
+<p class="measure">Both standard-library scripts construct inputs from known primes at most 101. Their complete parsed outputs were compared with the packaged JSON records. The largest product is 9,797, or 14 bits.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Check</th><th scope="col">Outcome</th></tr></thead><tbody>
+<tr><td>Prime-pair vertices and distinct products</td><td>325</td></tr>
+<tr><td>Targets with an earlier strict interior segment crossing</td><td>268</td></tr>
+<tr><td>Earlier strict interior crossings in total</td><td>3,153</td></tr>
+<tr><td>Odd pairs agreeing with both wave-cell formulas</td><td>300 / 300</td></tr>
+<tr><td>Rows agreeing with the record-height formula</td><td>25 / 25</td></tr>
+<tr><td>Record heights</td><td>57</td></tr>
+</tbody></table></div>
+<p class="measure">Wave counts certify lower bounds on local minima, not exact total minima. These are geometry checks using known factors. No unknown 2048-bit recovery experiment was run, and no recovery rate for that size is reported.</p>
+<pre><code>python code/verify.py
+python code/verify_extension.py</code></pre>
+<p>Read the <a href="verification.md">verification scope</a> and <a href="verification.json">machine-readable records and hashes</a>.</p>
+</section>
+<section id="files">
+<p class="kicker">05 · Research materials</p>
+<h2>Read, inspect, reproduce</h2>
+<ul class="files">
+<li><strong>Manuscript</strong><span><a href="paper.pdf">paper.pdf</a> · <a href="paper.tex">paper.tex</a></span></li>
+<li><strong>Interactive supplement</strong><span><a href="collision-demo.html">Collision demo</a> · <a href="figures.py">Figure-generation script</a></span></li>
+<li><strong>Original geometry audit</strong><span><a href="code/verify.py">Python source</a> · <a href="results/toy-checks.json">JSON results</a></span></li>
+<li><strong>Extended exact audit</strong><span><a href="code/verify_extension.py">Python source</a> · <a href="results/extension-checks.json">JSON results</a></span></li>
+<li><strong>Proofs and verification</strong><span><a href="proofs/extension.md">Extended proofs</a> · <a href="verification.md">Scope</a> · <a href="verification.json">Records</a></span></li>
+<li><strong>Reproduction package</strong><span><a href="source.zip">Source archive</a> · <a href="README.md">README</a></span></li>
+</ul>
+<p class="measure">Build the paper with <code>tectonic paper.tex</code>. A configured TeX installation can also use <code>latexmk -pdf paper.tex</code>. Figure regeneration uses <code>python figures.py</code> with NumPy and Matplotlib.</p>
+<p class="measure">The cost model covers build, setup, online evaluation, verification, index storage, and peak storage. No performance measurements are invented for an unimplemented general solver. The interactive supplement's arithmetic was checked; its final browser rendering was not visually inspected in this environment.</p>
+</section>
+<section id="paths">
+<p class="kicker">06 · Open proof obligations</p>
+<h2>Paths forward</h2>
+<ol class="paths measure">
+<li><strong>Certified distance estimation.</strong> Find an N-only squared-distance interval of width \(\sqrt N\operatorname{poly}(b)\), accounting for preprocessing and evaluation costs.</li>
+<li><strong>Exact hit order.</strong> Establish a fast factor-coordinate comparison or prefix equality evaluator, with explicit decoding costs.</li>
+<li><strong>Global wave search.</strong> Supply a method that escapes or excludes the proved false wells, with certified work and precision bounds.</li>
+</ol>
+</section>
+</main>
+<footer><p>Mathematics work — by Dom the Developer.</p><nav aria-label="Footer navigation"><a href="../index.html">RSA catalog</a><a href="../../../index.html">Mathematics catalog</a><a href="https://domthedeveloper.com">domthedeveloper.com</a></nav></footer>
+</div>
+</body>
+</html>

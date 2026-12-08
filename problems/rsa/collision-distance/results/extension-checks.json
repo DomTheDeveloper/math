@@ -1,0 +1,576 @@
+{
+  "author": "Dom the Developer",
+  "method": "Exact integer and rational verification on known toy prime pairs.",
+  "scope": {
+    "maximum_prime": 101,
+    "maximum_product": 9797,
+    "maximum_product_bit_length": 14
+  },
+  "wave_theorems": {
+    "odd_distinct_prime_pairs_checked": 300,
+    "direct_formula_agreements": 300,
+    "reciprocal_formula_agreements": 300,
+    "sum_of_reciprocal_lower_bounds": 303838,
+    "interpretation": "Lower bounds on distinct positive local minima, not exact total counts. The two bounds must not be added.",
+    "selected_examples": [
+      {
+        "N": 15,
+        "p": 5,
+        "q": 3,
+        "bit_length": 4,
+        "M": 3,
+        "direct_cell_bound": 0,
+        "direct_excluded_centers": [
+          {
+            "center": 3,
+            "reason": "divisor zero"
+          }
+        ],
+        "L": 5,
+        "U": 7,
+        "reciprocal_cell_bound": 1,
+        "reciprocal_excluded_centers": [
+          {
+            "center": 5,
+            "reason": "divisor zero"
+          },
+          {
+            "center": 6,
+            "reason": "center energy equals one"
+          }
+        ],
+        "explicit_false_well": {
+          "left_endpoint": "2",
+          "right_endpoint": "30/13",
+          "interior_test_point": "15/7",
+          "upper_energy_bound": "4*pi^2/(N-1)^2"
+        }
+      },
+      {
+        "N": 21,
+        "p": 7,
+        "q": 3,
+        "bit_length": 5,
+        "M": 4,
+        "direct_cell_bound": 1,
+        "direct_excluded_centers": [
+          {
+            "center": 3,
+            "reason": "divisor zero"
+          }
+        ],
+        "L": 6,
+        "U": 10,
+        "reciprocal_cell_bound": 3,
+        "reciprocal_excluded_centers": [
+          {
+            "center": 6,
+            "reason": "center energy equals one"
+          },
+          {
+            "center": 7,
+            "reason": "divisor zero"
+          }
+        ],
+        "explicit_false_well": {
+          "left_endpoint": "2",
+          "right_endpoint": "42/19",
+          "interior_test_point": "21/10",
+          "upper_energy_bound": "4*pi^2/(N-1)^2"
+        }
+      },
+      {
+        "N": 35,
+        "p": 7,
+        "q": 5,
+        "bit_length": 6,
+        "M": 5,
+        "direct_cell_bound": 2,
+        "direct_excluded_centers": [
+          {
+            "center": 5,
+            "reason": "divisor zero"
+          }
+        ],
+        "L": 7,
+        "U": 17,
+        "reciprocal_cell_bound": 8,
+        "reciprocal_excluded_centers": [
+          {
+            "center": 7,
+            "reason": "divisor zero"
+          },
+          {
+            "center": 10,
+            "reason": "center energy equals one"
+          },
+          {
+            "center": 14,
+            "reason": "center energy equals one"
+          }
+        ],
+        "explicit_false_well": {
+          "left_endpoint": "2",
+          "right_endpoint": "70/33",
+          "interior_test_point": "35/17",
+          "upper_energy_bound": "4*pi^2/(N-1)^2"
+        }
+      },
+      {
+        "N": 51,
+        "p": 17,
+        "q": 3,
+        "bit_length": 6,
+        "M": 6,
+        "direct_cell_bound": 2,
+        "direct_excluded_centers": [
+          {
+            "center": 3,
+            "reason": "divisor zero"
+          },
+          {
+            "center": 6,
+            "reason": "center energy equals one"
+          }
+        ],
+        "L": 8,
+        "U": 25,
+        "reciprocal_cell_bound": 17,
+        "reciprocal_excluded_centers": [
+          {
+            "center": 17,
+            "reason": "divisor zero"
+          }
+        ],
+        "explicit_false_well": {
+          "left_endpoint": "2",
+          "right_endpoint": "102/49",
+          "interior_test_point": "51/25",
+          "upper_energy_bound": "4*pi^2/(N-1)^2"
+        }
+      },
+      {
+        "N": 65,
+        "p": 13,
+        "q": 5,
+        "bit_length": 7,
+        "M": 7,
+        "direct_cell_bound": 4,
+        "direct_excluded_centers": [
+          {
+            "center": 5,
+            "reason": "divisor zero"
+          }
+        ],
+        "L": 9,
+        "U": 32,
+        "reciprocal_cell_bound": 21,
+        "reciprocal_excluded_centers": [
+          {
+            "center": 10,
+            "reason": "center energy equals one"
+          },
+          {
+            "center": 13,
+            "reason": "divisor zero"
+          },
+          {
+            "center": 26,
+            "reason": "center energy equals one"
+          }
+        ],
+        "explicit_false_well": {
+          "left_endpoint": "2",
+          "right_endpoint": "130/63",
+          "interior_test_point": "65/32",
+          "upper_energy_bound": "4*pi^2/(N-1)^2"
+        }
+      },
+      {
+        "N": 77,
+        "p": 11,
+        "q": 7,
+        "bit_length": 7,
+        "M": 8,
+        "direct_cell_bound": 5,
+        "direct_excluded_centers": [
+          {
+            "center": 7,
+            "reason": "divisor zero"
+          }
+        ],
+        "L": 10,
+        "U": 38,
+        "reciprocal_cell_bound": 26,
+        "reciprocal_excluded_centers": [
+          {
+            "center": 11,
+            "reason": "divisor zero"
+          },
+          {
+            "center": 14,
+            "reason": "center energy equals one"
+          },
+          {
+            "center": 22,
+            "reason": "center energy equals one"
+          }
+        ],
+        "explicit_false_well": {
+          "left_endpoint": "2",
+          "right_endpoint": "154/75",
+          "interior_test_point": "77/38",
+          "upper_energy_bound": "4*pi^2/(N-1)^2"
+        }
+      },
+      {
+        "N": 143,
+        "p": 13,
+        "q": 11,
+        "bit_length": 8,
+        "M": 11,
+        "direct_cell_bound": 8,
+        "direct_excluded_centers": [
+          {
+            "center": 11,
+            "reason": "divisor zero"
+          }
+        ],
+        "L": 13,
+        "U": 71,
+        "reciprocal_cell_bound": 56,
+        "reciprocal_excluded_centers": [
+          {
+            "center": 13,
+            "reason": "divisor zero"
+          },
+          {
+            "center": 22,
+            "reason": "center energy equals one"
+          },
+          {
+            "center": 26,
+            "reason": "center energy equals one"
+          }
+        ],
+        "explicit_false_well": {
+          "left_endpoint": "2",
+          "right_endpoint": "286/141",
+          "interior_test_point": "143/71",
+          "upper_energy_bound": "4*pi^2/(N-1)^2"
+        }
+      },
+      {
+        "N": 221,
+        "p": 17,
+        "q": 13,
+        "bit_length": 8,
+        "M": 14,
+        "direct_cell_bound": 11,
+        "direct_excluded_centers": [
+          {
+            "center": 13,
+            "reason": "divisor zero"
+          }
+        ],
+        "L": 16,
+        "U": 110,
+        "reciprocal_cell_bound": 92,
+        "reciprocal_excluded_centers": [
+          {
+            "center": 17,
+            "reason": "divisor zero"
+          },
+          {
+            "center": 26,
+            "reason": "center energy equals one"
+          },
+          {
+            "center": 34,
+            "reason": "center energy equals one"
+          }
+        ],
+        "explicit_false_well": {
+          "left_endpoint": "2",
+          "right_endpoint": "442/219",
+          "interior_test_point": "221/110",
+          "upper_energy_bound": "4*pi^2/(N-1)^2"
+        }
+      },
+      {
+        "N": 323,
+        "p": 19,
+        "q": 17,
+        "bit_length": 9,
+        "M": 17,
+        "direct_cell_bound": 14,
+        "direct_excluded_centers": [
+          {
+            "center": 17,
+            "reason": "divisor zero"
+          }
+        ],
+        "L": 19,
+        "U": 161,
+        "reciprocal_cell_bound": 140,
+        "reciprocal_excluded_centers": [
+          {
+            "center": 19,
+            "reason": "divisor zero"
+          },
+          {
+            "center": 34,
+            "reason": "center energy equals one"
+          },
+          {
+            "center": 38,
+            "reason": "center energy equals one"
+          }
+        ],
+        "explicit_false_well": {
+          "left_endpoint": "2",
+          "right_endpoint": "646/321",
+          "interior_test_point": "323/161",
+          "upper_energy_bound": "4*pi^2/(N-1)^2"
+        }
+      },
+      {
+        "N": 899,
+        "p": 31,
+        "q": 29,
+        "bit_length": 10,
+        "M": 29,
+        "direct_cell_bound": 26,
+        "direct_excluded_centers": [
+          {
+            "center": 29,
+            "reason": "divisor zero"
+          }
+        ],
+        "L": 31,
+        "U": 449,
+        "reciprocal_cell_bound": 416,
+        "reciprocal_excluded_centers": [
+          {
+            "center": 31,
+            "reason": "divisor zero"
+          },
+          {
+            "center": 58,
+            "reason": "center energy equals one"
+          },
+          {
+            "center": 62,
+            "reason": "center energy equals one"
+          }
+        ],
+        "explicit_false_well": {
+          "left_endpoint": "2",
+          "right_endpoint": "1798/897",
+          "interior_test_point": "899/449",
+          "upper_energy_bound": "4*pi^2/(N-1)^2"
+        }
+      },
+      {
+        "N": 9797,
+        "p": 101,
+        "q": 97,
+        "bit_length": 14,
+        "M": 98,
+        "direct_cell_bound": 95,
+        "direct_excluded_centers": [
+          {
+            "center": 97,
+            "reason": "divisor zero"
+          }
+        ],
+        "L": 100,
+        "U": 4898,
+        "reciprocal_cell_bound": 4796,
+        "reciprocal_excluded_centers": [
+          {
+            "center": 101,
+            "reason": "divisor zero"
+          },
+          {
+            "center": 194,
+            "reason": "center energy equals one"
+          },
+          {
+            "center": 202,
+            "reason": "center energy equals one"
+          }
+        ],
+        "explicit_false_well": {
+          "left_endpoint": "2",
+          "right_endpoint": "19594/9795",
+          "interior_test_point": "9797/4898",
+          "upper_energy_bound": "4*pi^2/(N-1)^2"
+        }
+      }
+    ]
+  },
+  "record_theorem": {
+    "vertices_checked": 325,
+    "record_heights": 57,
+    "rows_checked": 25,
+    "row_formula_agreements": 25,
+    "row_results": [
+      {
+        "p": 3,
+        "rank": 2,
+        "threshold_q": null,
+        "record_vertices": 1
+      },
+      {
+        "p": 5,
+        "rank": 3,
+        "threshold_q": "6/5",
+        "record_vertices": 2
+      },
+      {
+        "p": 7,
+        "rank": 4,
+        "threshold_q": "15/7",
+        "record_vertices": 2
+      },
+      {
+        "p": 11,
+        "rank": 5,
+        "threshold_q": "35/11",
+        "record_vertices": 2
+      },
+      {
+        "p": 13,
+        "rank": 6,
+        "threshold_q": "77/13",
+        "record_vertices": 2
+      },
+      {
+        "p": 17,
+        "rank": 7,
+        "threshold_q": "143/17",
+        "record_vertices": 2
+      },
+      {
+        "p": 19,
+        "rank": 8,
+        "threshold_q": "221/19",
+        "record_vertices": 2
+      },
+      {
+        "p": 23,
+        "rank": 9,
+        "threshold_q": "323/23",
+        "record_vertices": 2
+      },
+      {
+        "p": 29,
+        "rank": 10,
+        "threshold_q": "437/29",
+        "record_vertices": 3
+      },
+      {
+        "p": 31,
+        "rank": 11,
+        "threshold_q": "667/31",
+        "record_vertices": 2
+      },
+      {
+        "p": 37,
+        "rank": 12,
+        "threshold_q": "899/37",
+        "record_vertices": 2
+      },
+      {
+        "p": 41,
+        "rank": 13,
+        "threshold_q": "1147/41",
+        "record_vertices": 3
+      },
+      {
+        "p": 43,
+        "rank": 14,
+        "threshold_q": "1517/43",
+        "record_vertices": 2
+      },
+      {
+        "p": 47,
+        "rank": 15,
+        "threshold_q": "1763/47",
+        "record_vertices": 2
+      },
+      {
+        "p": 53,
+        "rank": 16,
+        "threshold_q": "2021/53",
+        "record_vertices": 3
+      },
+      {
+        "p": 59,
+        "rank": 17,
+        "threshold_q": "2491/59",
+        "record_vertices": 3
+      },
+      {
+        "p": 61,
+        "rank": 18,
+        "threshold_q": "3127/61",
+        "record_vertices": 2
+      },
+      {
+        "p": 67,
+        "rank": 19,
+        "threshold_q": "3599/67",
+        "record_vertices": 2
+      },
+      {
+        "p": 71,
+        "rank": 20,
+        "threshold_q": "4087/71",
+        "record_vertices": 3
+      },
+      {
+        "p": 73,
+        "rank": 21,
+        "threshold_q": "4757/73",
+        "record_vertices": 2
+      },
+      {
+        "p": 79,
+        "rank": 22,
+        "threshold_q": "5183/79",
+        "record_vertices": 3
+      },
+      {
+        "p": 83,
+        "rank": 23,
+        "threshold_q": "5767/83",
+        "record_vertices": 3
+      },
+      {
+        "p": 89,
+        "rank": 24,
+        "threshold_q": "6557/89",
+        "record_vertices": 2
+      },
+      {
+        "p": 97,
+        "rank": 25,
+        "threshold_q": "7387/97",
+        "record_vertices": 3
+      },
+      {
+        "p": 101,
+        "rank": 26,
+        "threshold_q": "8633/101",
+        "record_vertices": 2
+      }
+    ]
+  },
+  "limitations": [
+    "Known-factor toy geometry; no unknown large factors are recovered.",
+    "The wave results are not lower bounds for arbitrary factoring algorithms.",
+    "No timing or large-number recovery claims are made."
+  ]
+}
