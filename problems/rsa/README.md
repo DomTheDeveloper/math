@@ -2,9 +2,9 @@
 
 ## Universal Normalization of Hyperbola Moments
 
-[Reading page](moment-normalization/) · [Nine-page paper](moment-normalization/paper.pdf) · [LaTeX](moment-normalization/paper.tex) · [Complete package](moment-normalization/source.zip) · [Verification scope](moment-normalization/verification.md)
+[Reading page](moment-normalization/) · [Revised paper](moment-normalization/paper.pdf) · [LaTeX](moment-normalization/paper.tex) · [Complete package](moment-normalization/source.zip) · [Verification scope](moment-normalization/verification.md)
 
-For distinct odd balanced semiprimes, a uniform finite normalizer bound removes the integral denominator and yields an analytical squared-distance error below 1/32. One bounded N=15 integration meets the full numerical error budget below 1/16. Exact whole-block mass certificates and 89 rational grid checks accompany the proof, with Hiary's rational-tangent antecedent explicitly attributed. General efficient evaluation remains unresolved; no large-modulus trial is reported.
+Revision 2 specializes the uniform proof to a 2048-bit product of distinct 1024-bit odd primes: exact-integral squared-distance error is below 0.001385, and an explicit numerical error budget would yield total error below 0.027. Feasible integration and factor recovery at that size remain unproved. The largest centered-integral numerical test is unchanged at N=15; all earlier exact certificates and evidence are preserved.
 
 ## Certifying the Moment: Numerical Evidence and Evaluation Costs
 

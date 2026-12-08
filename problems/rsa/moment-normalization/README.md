@@ -2,6 +2,9 @@
 
 **Dom the Developer — December 8, 2026**
 
+**Revision 2: 2048-bit analytical specialization.** The original publication date
+and earlier scientific evidence are preserved. [Revision note](revision-2.md).
+
 [Reading page](index.html) · [Paper](paper.pdf) · [LaTeX](paper.tex) · [Complete package](source.zip)
 
 ## Result
@@ -10,6 +13,12 @@ The full normalizer of the balanced hyperbola moment has a uniform approximation
 that depends only on the product. This removes numerical integration of the
 denominator at the stated accuracy. A single centered integral then gives a
 squared-distance estimate with analytical error below **1/32**.
+
+For a **2048-bit product of distinct 1024-bit odd primes**, the same proof gives
+an exact-integral error below **0.001385**. A separately stated numerical
+accuracy condition would give total error below **0.027**. These are proved
+accuracy bounds for the specified family; feasible integration and factor
+recovery at that size remain unproved.
 
 The theorem does not provide an efficient general evaluator for the remaining
 integral. One bounded numerical illustration, **N = 15 only**, meets the complete
@@ -91,7 +100,65 @@ certified final-stage arithmetic allowance of $1/128$, is sufficient for total
 $Q$ error below $1/16$. The required precision has $O(b)$ bits. That statement
 is not an integration-time bound.
 
-## 3. The one new integration trial
+## 3. The 2048-bit specialization
+
+Assume $N$ has 2048 bits and is the product of distinct 1024-bit odd primes
+$p>q$. Then
+
+$$
+2^{1023}\le q<p<2^{1024}\le2q,
+\qquad B=20N(2048+2)=41000N.
+$$
+
+Thus the balance hypothesis follows from the two factor lengths. The universal
+proof applies without an experiment at that size, and yields
+
+$$
+\boxed{|Q_*-Q|<\frac{3/\sqrt2-1}{4\sqrt{41000}}
+<\frac{277}{200000}=0.001385.}
+$$
+
+The last inequality follows from the rational bounds
+$3/\sqrt2<212133/100000$ and $\sqrt{41000}>5062/25$, verified by
+integer squaring. If an implementation certifies
+$|\widehat S_0-S_0|\le1/(128\sqrt N)$ and separately bounds its final projection
+and quadratic arithmetic error by $1/128$, then
+
+$$
+\boxed{|\widehat Q-Q|<\frac{277}{200000}
++\frac{3/\sqrt2-1}{64}+\frac1{128}<\frac{27}{1000}.}
+$$
+
+The final-stage allowance is measured relative to
+$g_r(\Pi_N(\widehat S_0))$, with $g_r(s)=s(s-2r)$ and the exact
+$r=\sqrt N$. Numerical projection, root use, and quadratic rounding must all
+be covered by that separate certificate.
+
+Projection is nonexpansive; the quadratic's derivative on the known sum range
+is at most $2(c-1)\sqrt N$. These facts transfer the stipulated sum error to
+distance error at most $(c-1)/64$. The displayed total is below
+$277/200000+13/512=42841/1600000<27/1000$.
+
+The equal-length two-prime assumption corresponds to the RSA setting specified
+in [FIPS 186-5 §5.1](https://doi.org/10.6028/NIST.FIPS.186-5), which requires each
+prime to have half the modulus bit length. A 2048-bit integer by itself does not
+establish this promise; this corollary does not cover arbitrary unbalanced or
+multiprime constructions.
+
+| Claim | Status in this revision |
+|---|---|
+| Exact-integral accuracy for every input satisfying the 2048-bit hypotheses | Proved by specialization of the uniform theorem |
+| Full numerical error below 0.027 | Conditional on the stated certified evaluation and arithmetic budgets |
+| A completed 2048-bit integral, distance estimate, or factor recovery | None |
+| Largest centered-integral numerical test | Unchanged: **N = 15**, four bits |
+| General feasible evaluator and complete 2048-bit cost record | Unresolved; all six evaluation costs remain unmeasured |
+
+The new fixed exact checks audit constants and substitutions only. They do not
+generate primes, accept a target, or evaluate a large-input integral.
+
+[Corollary proof and audit](proofs/2048-corollary.md) · [Exact checks](code/bit2048_constants_check.py) · [Check results](data/bit2048_constants_results.json)
+
+## 4. The one centered-integral numerical trial
 
 The only predeclared input is $N=15$, with $B=1800$. The program directly encloses
 $Y_B$ on a complete dyadic partition. It evaluates no normalizer integral and
@@ -123,7 +190,7 @@ inference.
 
 [Fixture explanation](proofs/single-integral-fixture.md) · [Program](code/single_integral_fixture.py) · [Frozen result](data/single_integral_fixture_results.json) · [Replay receipt](audits/single-integral-replay-audit.json) · [Independent review](audits/single-integral-root-review.json)
 
-## 4. Whole-block certificates
+## 5. Whole-block certificates
 
 For integer coefficients $a,d$ not both zero, consider
 $L(x)=aN/x+dx$. If the entire image of a real block $J$ is enclosed in a rational
@@ -153,7 +220,7 @@ not a new factoring algorithm or exponent improvement.
 
 [Full block proof](proofs/blocks.md) · [Fixed program](code/block_fixture.py) · [Frozen evidence](data/block_fixture_results.json)
 
-## 5. The grid counterexample without a transcendental backend
+## 6. The grid counterexample without a transcendental backend
 
 For the fixed known input $N=2491$, the earlier five trapezoid grids differ from one another by less than $2\cdot10^{-10000}$ while missing the continuous
 moment by more than 2.7812. The new certificate re-establishes the required
@@ -170,7 +237,7 @@ assumptions; no proof-assistant verification is claimed.
 
 [Exact program](code/rational_counterexample.py) · [Frozen certificate](data/rational_counterexample_results.json) · [Independent audit](audits/rational-audit.json) · [484 supplemental checks](code/rational_audit_checks.py)
 
-## 6. Costs and reproducibility
+## 7. Costs and reproducibility
 
 | Cost | Single-integral N=15 run |
 |---|---|
@@ -184,19 +251,26 @@ assumptions; no proof-assistant verification is claimed.
 These times describe one observed run. Output serialization is excluded; RSS
 includes Python and libraries. The separate rational grid and block programs
 have their own phase records. Their times do not measure integration or provide
-an asymptotic performance comparison.
+an asymptotic performance comparison. Revision 2 adds no integration run.
+Build, setup, online integration, final verification, index storage, and peak
+storage for a complete 2048-bit evaluation have not been measured.
 
-To replay all four fixed programs without overwriting frozen evidence:
+To replay the four original fixtures and the revision constant check without
+overwriting frozen evidence:
 
 ```bash
 python -m pip install -r requirements.txt
 python reproduce.py
+python reproduce_revision.py
 ```
 
-The helper accepts no target input. It runs unchanged copies in a temporary
-directory and compares every non-timing/non-RSS field. The three rational
-programs use the Python standard library; only the single-integral fixture
-requires `mpmath`. Build the manuscript with `tectonic paper.tex`.
+The helpers accept no target input. The original helper runs unchanged copies in a temporary
+directory and compares every non-timing/non-RSS field. The three original
+rational programs and the revision checker use the Python standard library;
+only the single-integral fixture
+requires `mpmath`. The revision helper checks all 13 small exact comparisons
+and the saved JSON byte for byte, without evaluating an integral. Build the
+manuscript with `tectonic paper.tex`.
 
 [Normalizer proof](proofs/normalizer.md) · [19 exact constant checks](code/normalizer_constants_check.py) · [Constant results](data/normalizer_constants_results.json) · [Independent proof audit](audits/normalizer-independent-audit.md) · [Audit receipt](audits/normalizer-independent-audit.json)
 
@@ -211,7 +285,9 @@ error budget.
 
 The work reports no unknown-factor or large-modulus trial, no 2048-bit recovery,
 no universal lower bound, and no polynomial-time general classical factoring
-algorithm. The [preceding moment-evaluation note](https://domthedeveloper.com/math/problems/rsa/moment-evaluation/)
+algorithm. The new corollary proves the formula's accuracy for the specified
+2048-bit family; obtaining its value within the certified budget at that size
+remains unresolved. The [preceding moment-evaluation note](https://domthedeveloper.com/math/problems/rsa/moment-evaluation/)
 retains the earlier six-fixture results and distinct evaluation-cost analysis.
 
 [Verification scope](verification.md) · [Publication provenance](publication-manifest.json) · [PDF review](pdf-review.json) · [SHA-256 sums](SHA256SUMS)

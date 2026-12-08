@@ -6,7 +6,7 @@
 \usepackage{booktabs,tabularx,array,enumitem}
 \usepackage[dvipsnames]{xcolor}
 \usepackage{caption,fancyhdr,hyperref}
-\hypersetup{colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Universal Normalization of Hyperbola Moments},pdfauthor={Dom the Developer},pdfsubject={Uniform finite normalizer bounds, a single centered integral, and exact block certificates}}
+\hypersetup{colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Universal Normalization of Hyperbola Moments},pdfauthor={Dom the Developer},pdfsubject={Revision 2: uniform finite normalizer bounds and a conditional 2048-bit accuracy corollary}}
 \captionsetup{font=small,labelfont=bf,hypcap=false}
 \setlength{\headheight}{13pt}
 \pagestyle{fancy}\fancyhf{}
@@ -22,10 +22,10 @@
 \newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
 \newcommand{\dist}{\operatorname{dist}}\newcommand{\bits}{\operatorname{bitlength}}
 \title{\vspace{-0.8em}\textbf{Universal Normalization of Hyperbola Moments}}
-\author{Dom the Developer}\date{December 8, 2026}
+\author{Dom the Developer}\date{December 8, 2026\\[0.2em]\small Revision 2: 2048-bit analytical specialization}
 \begin{document}\maketitle
 \begin{abstract}
-A finite hyperbola moment can be normalized with an explicit expression in the product alone. For a product of distinct odd primes $N=pq$ with $q<p<2q$, put $b=\bits(N)$ and $B=20N(b+2)$. We prove the uniform enclosure $1-1/(1000B)<\sqrt{\pi B}\,Z_B<1+501/(1000B)$ for its full arclength normalizer. A centered formula with one integral and no integral denominator then approximates the factor sum within $1/(8\sqrt B)$. After projection to the known sum range, its squared-distance error is less than $1/32$. The proof supplies finite endpoint, curvature, Gaussian, and outer-well bounds; it is not an asymptotic claim with factor-dependent constants. Integer projections also give whole-block mass certificates, including a fixed interval with mass below $2^{-170}$. We identify the rational-tangent antecedent in Hiary's 2016 interval factorization method. Finally, 89 exact integer/rational checks re-establish the earlier fixed-grid false-convergence example without a numerical transcendental backend. A separate bounded integration of the centered formula succeeds on the predeclared known input $N=15$. These are accuracy theorems and small certificate checks; no efficient general evaluator, large-modulus recovery, or priority claim is supplied.
+A finite hyperbola moment can be normalized with an explicit expression in the product alone. For distinct odd primes $N=pq$ with $q<p<2q$, put $b=\bits(N)$ and $B=20N(b+2)$. We prove the uniform enclosure $1-1/(1000B)<\sqrt{\pi B}\,Z_B<1+501/(1000B)$ for its full arclength normalizer. A centered formula with one integral and no integral denominator approximates the factor sum within $1/(8\sqrt B)$ and, after projection, squared distance within $1/32$. Revision 2 specializes this all-size theorem to a 2048-bit product of distinct 1024-bit odd primes: $B=41000N$, exact-expression distance error is below $0.001385$, and a stated numerical accuracy budget would give total error below $0.027$. Feasible integration at that size is unproved. The full proof supplies finite endpoint, curvature, Gaussian, and outer-well bounds. Integer projections give whole-block mass certificates, with Hiary's 2016 rational-tangent antecedent explicitly credited. A fixed-grid false-convergence certificate uses 89 exact integer/rational checks. The sole and largest centered-integral numerical trial remains the known four-bit input $N=15$; its result records are unchanged. No large-modulus evaluation, factor recovery, efficient general evaluator, or priority claim is supplied.
 \end{abstract}
 
 \section{The product-only normalizer and the remaining integral}
@@ -38,7 +38,7 @@ Define
 r=\sqrt N,\quad S=p+q,\quad b=\bits(N),\quad
 B=20N(b+2),\quad c=\frac3{\sqrt2},\quad I=[r/\sqrt2,r].
 \end{equation}
-The balance condition is a promise, not a consequence of knowing $b$. On $I$ let
+The balance condition is a promise, not a consequence of knowing $b$ alone. The equal-factor-length corollary in Section~\ref{sec:2048} supplies it under an explicit RSA parameter assumption. On $I$ let
 \begin{equation}\label{eq:functions}
 E(x)=\sin^2(\pi x)+\sin^2(\pi N/x),\quad
 w(x)=\sqrt{1+(N/x^2)^2},\quad H(x)=x+N/x.
@@ -248,6 +248,41 @@ whenever $\varepsilon_Y\le1$. Expand $\widehat M\widehat Y-MY=M(\widehat Y-Y)+\w
 \end{equation}
 Each contribution in \eqref{eq:scalarbudget} is at most $\delta/4$. These tolerances have reciprocal logarithms $O(b)$. Scalar precision is polynomial in bit length, but this argument supplies no work bound for obtaining $\varepsilon_Y$.
 
+\subsection{Revision 2: a 2048-bit analytical corollary}\label{sec:2048}
+This revision adds a specialization of the preceding proof, not a new large-input experiment. It retains the original publication date and all earlier numerical records. The factor-size assumption is relevant to the two-prime RSA setting in FIPS 186-5, \S5.1, which requires equal prime bit lengths, each half the modulus bit length \cite{fips}. The theorem below does not infer those assumptions from a public integer's length alone.
+
+\begin{corollary}[2048-bit product with two 1024-bit primes]\label{cor:2048}
+Let $N$ have bit length 2048 and be the product of distinct 1024-bit odd primes $p>q$. Then $p<2q$, $B=41000N$, and Theorems~\ref{thm:normalizer} and~\ref{thm:single} apply. In particular,
+\begin{equation}\label{eq:2048exact}
+\boxed{|Q_*-Q|<\frac{3/\sqrt2-1}{4\sqrt{41000}}
+<\frac{277}{200000}=0.001385.}
+\end{equation}
+If a numerical evaluation additionally satisfies \eqref{eq:numericaltolerance}, and its output has a separately certified absolute error at most $1/128$ relative to $g_r(\Pi_N(\widehat S_0))$, where $g_r(s)=s(s-2r)$ uses the exact root $r$, then
+\begin{equation}\label{eq:2048numeric}
+\boxed{|\widehat Q-Q|<\frac{277}{200000}
++\frac{c-1}{64}+\frac1{128}<\frac{27}{1000}.}
+\end{equation}
+\end{corollary}
+\begin{proof}
+The prime lengths give $2^{1023}\le q<p<2^{1024}\le2q$. Thus the balance promise holds, and $20(b+2)=20\cdot2050=41000$. Substitute this value into Theorem~\ref{thm:single}. For the displayed rational bound, elementary squaring gives
+\[
+c<\frac{212133}{100000},\qquad \sqrt{41000}>\frac{5062}{25},\qquad
+\frac{112133}{80992000}<\frac{277}{200000}.
+\]
+Indeed, $2\cdot212133^2>9\cdot100000^2$, $5062^2<41000\cdot25^2$, and $112133\cdot200000<277\cdot80992000$. These are integer comparisons, so no decimal estimate is needed.
+
+Projection onto the exact sum range is nonexpansive. The derivative bound $|g'|\le2(c-1)r$ sends the sum tolerance $1/(128r)$ to distance error at most $(c-1)/64$. Add the exact-expression bound and the separate final-stage allowance. Since $c-1<9/8$,
+\[
+\frac{277}{200000}+\frac{c-1}{64}+\frac1{128}
+<\frac{277}{200000}+\frac{13}{512}
+=\frac{42841}{1600000}<\frac{27}{1000}.
+\]
+\end{proof}
+
+The first assertion is an analytical guarantee for every product satisfying the hypotheses, including those of 2048 bits. The second is conditional on obtaining a numerical enclosure to the stated accuracy. Neither assertion establishes that the required integration is feasible, or that any 2048-bit factor has been recovered. No 2048-bit integral, sum, or distance value has been computed here. The largest centered-integral numerical input remains $N=15$.
+
+The revision's thirteen fixed integer/rational checks audit the substitutions and constants only; they generate no primes and evaluate no large-input integral. The two prime lengths and the product length are separate hypotheses: two 1024-bit primes do not by themselves force a 2048-bit product. For a complete 2048-bit evaluation, build, setup, online integration, final verification, index storage, and peak storage remain unmeasured. The earlier small-fixture timings cannot fill those six gaps.
+
 \section{Whole-block mass certificates from integer projections}
 The next statement concerns arbitrary $N>0$ on $I=[\sqrt{N/2},\sqrt N]$; it needs no primality or factor information. It gives a quantitative integration use for an arithmetic projection certificate.
 
@@ -399,7 +434,7 @@ $S_{\rm peak}$ & Whole-process resident high-water mark: 9,472 KiB, including Py
 The block fixture records two certificates and zero numerical sine or exponential evaluations. Its construction and verification times remain in the JSON; they are not scaling measurements. A future general centered-integral evaluator must additionally count projection selection, global coverage, retained quadrature, scalar precision, final verification and memory. Replacing the normalizer does not make that global work disappear.
 
 \subsection{One bounded numerical illustration of the centered formula}
-The only new integration fixture is $N=15$, $b=4$, $B=1800$. It directly encloses $Y_B$, with no normalizer integral or ratio. A complete adaptive dyadic partition covers the entire spatial interval, using 327 final panels and 653 interval evaluations within limits of 20,000 panels and 30 seconds. Monotonicity of $H$ bounds the positive centered factor by endpoint values.
+The sole and largest centered-integral numerical fixture is $N=15$, $b=4$, $B=1800$; revision 2 adds no integration trial. It directly encloses $Y_B$, with no normalizer integral or ratio. A complete adaptive dyadic partition covers the entire spatial interval, using 327 final panels and 653 interval evaluations within limits of 20,000 panels and 30 seconds. Monotonicity of $H$ bounds the positive centered factor by endpoint values.
 
 The endpoints, $\pi$, roots, prefactor, projection and quadratic are intervals. A fresh sum of the retained panel endpoints independently checks incremental updates. Exact rational leaf endpoints verify full coverage without gaps or overlaps. The saved $S_0$ width is at most $1/(64\sqrt N)$, so its midpoint meets \eqref{eq:numericaltolerance}.
 Outward-rounded displays are
@@ -418,18 +453,19 @@ Only afterward does the program consult $(3,5)$ and verify containment of $Q=64-
 This run uses experimental \texttt{mpmath.iv} 1.3.0 at 50 digits. The arithmetic backend remains a trust assumption, unlike the exact rational grid certificate in Section 6. Independent fresh-process replays match every non-timing and non-RSS field. No formal verification is claimed. Import, setup, online and verification times are respectively $76.028$, $0.201$, $232.077$ and $3.881$ ms; there is no compilation or factor index. Peak whole-process RSS is 14,036 KiB. These costs describe one four-bit example and imply no runtime scaling law.
 
 
-The full derivations are \path{normalizer_derivation.md} and \path{block_derivation.md}. Fixed programs and result records are \path{normalizer_constants_check.py}, \path{block_fixture.py}, \path{rational_counterexample.py}, and \path{single_integral_fixture.py}, each with its corresponding JSON. Independent audit receipts state their own proof and execution scope. Reproduction should run copies of the fixed programs in a temporary directory so frozen timing records remain intact.
+The publication's full derivations are in \path{proofs/normalizer.md} and \path{proofs/blocks.md}. The four original fixed programs are under \path{code/}, with unchanged records under \path{data/}. Revision 2 adds its corollary proof and bounded exact checks separately. Independent audit receipts state their own proof and execution scope. Reproduction runs copies of the original programs in a temporary directory so frozen timing records remain intact.
 
 \section{Paths forward}
 The normalizer subproblem now has a uniform, factor-independent enclosure at the precision needed for the centered formula. The remaining integral still ranges over the full oscillatory arc. No step of the proof supplies its dominant location or a polynomial-time evaluation method.
 
 The block certificate gives a concrete way to exclude whole regions while accounting for their mass. The next useful result would reduce the total number or cost of those certificates, aggregate many projections at once, or collectively evaluate the remaining contributions. Such a result must include the construction cost of its exclusion certificates and the precision of every retained contribution. Hiary's established short-interval method remains the relevant antecedent for the rational-tangent component; the present local count is not a new factoring exponent.
 
-The universal bounds concern exact expressions, and the fixed diagnostics concern their stated inputs. There is no large-modulus or 2048-bit recovery trial, no universal complexity lower bound, and no claim of a fast general classical factoring algorithm. The error budget identifies a precise remaining computation to attempt and certify.
+The universal bounds concern exact expressions, and the fixed diagnostics concern their stated inputs. Corollary~\ref{cor:2048} proves analytical accuracy for the stated 2048-bit family and a conditional numerical guarantee; the cost of meeting its integration tolerance remains unresolved. There is no large-modulus or 2048-bit recovery trial, no universal complexity lower bound, and no claim of a fast general classical factoring algorithm. The error budget identifies the remaining computation and the certificate it would need.
 
 \begin{thebibliography}{9}
 \bibitem{dlmf} NIST, \emph{Digital Library of Mathematical Functions}, \S2.3(iii), ``Laplace's Method.'' \url{https://dlmf.nist.gov/2.3#iii}. Accessed December 8, 2026.
 \bibitem{hiary} G. A. Hiary, ``A deterministic algorithm for integer factorization,'' \emph{Mathematics of Computation} \textbf{85} (2016), no. 300, 2065--2069. Author manuscript, arXiv:1408.2608v3, \url{https://arxiv.org/abs/1408.2608}. Journal citation confirmed at \url{https://people.math.osu.edu/hiary.1/}.
 \bibitem{moment} Dom the Developer, \emph{Certifying the Moment: Numerical Evidence and Evaluation Costs}, December 8, 2026. \url{https://domthedeveloper.com/math/problems/rsa/moment-evaluation/}. Earlier six-fixture interval implementation and finite concentration proof; separate from the present normalization theorem.
+\bibitem{fips} NIST, \emph{Digital Signature Standard (DSS)}, FIPS 186-5 (2023), \S5.1, p.\ 16. \url{https://doi.org/10.6028/NIST.FIPS.186-5}. Equal prime bit lengths in the specified two-prime RSA setting; no claim of compliance by this research implementation.
 \end{thebibliography}
 \end{document}

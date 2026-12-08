@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "author": "Dom the Developer",
+  "scope": "Small exact constants for a mathematical 2048-bit specialization only.",
+  "arithmetic": "Python integer and Fraction arithmetic; no floating-point arithmetic.",
+  "assumptions": [
+    "N is stipulated to have bit length 2048.",
+    "N=pq for two distinct 1024-bit primes p>q.",
+    "The published uniform normalizer and first-moment theorems apply once p<2q is proved."
+  ],
+  "bit_length_balance_proof": "2^1023 <= q < p < 2^1024 = 2*2^1023 <= 2q.",
+  "B_over_N": 41000,
+  "one_thousand_B_over_N": 41000000,
+  "exact_checks": {
+    "B_multiplier": true,
+    "normalizer_denominator_multiplier": true,
+    "positive_c_upper_squared": true,
+    "positive_root_lower_squared": true,
+    "analytic_majorant_identity": true,
+    "analytic_majorant_below_target": true,
+    "analytic_comparison_margin": true,
+    "positive_coarse_c_upper_squared": true,
+    "sum_error_propagation_coefficient": true,
+    "conditional_numerical_majorant_identity": true,
+    "conditional_numerical_majorant_below_target": true,
+    "conditional_numerical_comparison_margin": true,
+    "conditional_target_below_one_over_32": true
+  },
+  "exact_check_count": 13,
+  "c_upper": {
+    "numerator": "212133",
+    "denominator": "100000"
+  },
+  "sqrt_41000_lower": {
+    "numerator": "5062",
+    "denominator": "25"
+  },
+  "analytic_error_rational_majorant": {
+    "numerator": "112133",
+    "denominator": "80992000"
+  },
+  "analytic_error_published_target": {
+    "numerator": "277",
+    "denominator": "200000"
+  },
+  "conditional_numerical_error_majorant": {
+    "numerator": "42841",
+    "denominator": "1600000"
+  },
+  "conditional_numerical_error_published_target": {
+    "numerator": "27",
+    "denominator": "1000"
+  },
+  "conditional_numerical_hypotheses": [
+    "Certified absolute error at most 1/(128*sqrt(N)) in S0.",
+    "Certified final error at most 1/128 relative to the exact projected quadratic applied to that approximate S0."
+  ],
+  "moduli_constructed_or_tested": 0,
+  "integral_evaluations": 0,
+  "factor_search_performed": false,
+  "large_modulus_trials": 0,
+  "efficient_evaluator_proved": false,
+  "formal_verification": false,
+  "deterministic_record": true,
+  "cost_scope": "Thirteen fixed small rational checks; no performance or scaling measurement."
+}

@@ -2,71 +2,59 @@
   "status": "PASS",
   "author": "Dom the Developer",
   "date": "2026-12-08",
-  "repository_base_commit": "3b809762b0905e442ea7d9c77c0281d6cffe0ba2",
-  "repository_base_tree": "dee095b97941d5330c598f1822dc4919d4ac67de",
-  "frozen_files_preserved": 22,
-  "local_references_checked": 100,
-  "local_reference_errors": [],
+  "revision": 2,
+  "repository_base_commit": "a4c398689c939c2ffc3d64f67c7fcee9a0a38575",
+  "repository_base_tree": "9753ab0a2b735ba4d3b7fde8edf6bd20e7065803",
+  "canonical_project_preserved": true,
+  "original_publication_date_preserved": true,
+  "sole_public_byline": "Dom the Developer",
   "root_homepage_unchanged": true,
-  "root_homepage_sha256": "8a231c54289d7786a9ea83ee2939a96ed1399ea79b256eb8e7b7aac016f1612a",
-  "preceding_moment_evaluation_project_unchanged": true,
-  "fixed_replays": {
-    "all_four_programs_pass": true,
-    "all_non_timing_non_RSS_fields_match": true,
-    "frozen_inputs_preserved": true,
-    "constant_checks": 19,
-    "block_certificates": 2,
-    "rational_grid_checks": 89,
-    "supplemental_arithmetic_checks": 484,
-    "single_integral_input": 15,
-    "single_integral_panels": 327,
-    "single_integral_evaluations": 653
-  },
+  "earlier_projects_unchanged": true,
+  "preserved_prior_evidence_files": 19,
+  "new_audit_files_match_source": 3,
+  "local_references_checked": 122,
+  "local_reference_errors": [],
   "page_review": {
     "MathJax_configuration_validated": true,
+    "inline_delimiter_character_codes": [
+      [
+        92,
+        40
+      ],
+      [
+        92,
+        41
+      ]
+    ],
     "responsive_static_structure_checked": true,
-    "HTML_tables_and_fragment_ids_checked": true,
+    "HTML_table_headers_and_fragment_ids_checked": true,
     "browser_rendering_completed": false,
-    "limitation": "The local Chromium launcher has no browser binary; MathJax CDN runtime loading and rendered desktop/mobile layouts were not tested."
+    "limitation": "The available local Chromium launcher has no browser binary; runtime MathJax loading and rendered desktop/mobile layouts were not tested."
   },
-  "git_diff_check": {
-    "clean": false,
-    "only_finding": "One intentional two-space Markdown line break in byte-preserved audits/normalizer-independent-audit.md line 3."
+  "replay": {
+    "original_four_fixtures_pass": true,
+    "original_non_timing_non_RSS_fields_match": true,
+    "new_fixed_exact_comparisons": 13,
+    "new_record_matches_byte_for_byte": true,
+    "all_frozen_inputs_preserved": true
   },
-  "collision_packaging_repair": {
-    "status": "PASS",
-    "scope": "Repair stale reading-page hashes and source snapshot after PR 400 added follow-up links.",
-    "checksum_entries_updated": [
-      {
-        "path": "README.md",
-        "old_sha256": "544a4fb415081beeaf59051df02ae3c50f488a46711667a6fd52daf6abd18707",
-        "new_sha256": "acfe9d36d3593e4273cc6f86a607383c9b939281e289daa97e6326bf930df109"
-      },
-      {
-        "path": "index.html",
-        "old_sha256": "c59b9de2a11e2c3863a81a60c92fecc0df886e0680d11bff8c8e84ef56f4ae74",
-        "new_sha256": "9966101d516fdc4cb0fba2028751dd3619cb93796a342a5a5dbd84790887e2b0"
-      }
-    ],
-    "archive_members_refreshed": [
-      "README.md",
-      "SHA256SUMS",
-      "index.html"
-    ],
-    "scientific_artifacts_modified": false
-  },
-  "large_modulus_trials": 0,
-  "formal_verification": false,
-  "archive_member_bytes_verified": true,
-  "all_project_SHA256SUMS_verified": true,
-  "MathJax_inline_delimiter_character_codes": [
-    [
-      92,
-      40
-    ],
-    [
-      92,
-      41
+  "independent_corollary_review": {
+    "mathematical_result": "PASS",
+    "public_descriptions_consistent": true,
+    "minor_wording_clarifications_incorporated": [
+      "Explicit exact-root projected-quadratic reference for the final-stage certificate.",
+      "Four original fixtures and the revision checker distinguished in reproduction instructions."
     ]
-  ]
+  },
+  "largest_centered_integral_numerical_input": 15,
+  "new_integral_trials": 0,
+  "new_moduli_constructed_or_tested": 0,
+  "large_modulus_trials": 0,
+  "factor_recovery_claimed": false,
+  "efficient_evaluator_claimed": false,
+  "formal_verification": false,
+  "six_costs_for_complete_2048_evaluation": "Unmeasured; existing fixed-input timings do not establish scaling.",
+  "checksum_manifest_verified": true,
+  "source_archive_member_bytes_verified": true,
+  "git_diff_whitespace_check": "Clean; prior unchanged hard line breaks are outside this revision diff."
 }
