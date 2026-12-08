@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "audit_date": "2026-12-08",
+  "scope": "Independent mathematical proof audit and fixed exact-arithmetic checks; no global integral evaluation.",
+  "source_sha256": {
+    "normalizer_derivation.md": "eeeea7b440ac52072d2bfb95b264449be02d4e00ee79f3c8d006c4bb8cf5ee29",
+    "normalizer_constants_check.py": "f73b2f315a70191fc5a4d1cbed3d621cb82dfea937f9614abee3a0395cb9b11e",
+    "normalizer_constants_results.json": "070396c64c03dfaddc68dc041517886378719542d236398042ba1293107a3a02"
+  },
+  "blocking_issues": [],
+  "reviewed_proof_components": [
+    "Semiprime uniqueness and nearest-integer ambiguity",
+    "Uniform endpoint clearance",
+    "Curvature and chord inequality",
+    "Global sine-square inequalities",
+    "Local Gaussian comparison and normalization",
+    "Wrong-cell and correct-cell outer energy gaps",
+    "Uniform exponential tail bounds",
+    "Centered first absolute moment",
+    "Clipping and squared-distance error propagation",
+    "Numerical precision budget"
+  ],
+  "constant_checks_replayed": 19,
+  "constant_record_exactly_reproduced": true,
+  "supplemental_checks": {
+    "15_left_arclength_clearance_from_horizontal": true,
+    "15_right_horizontal_clearance": true,
+    "15_swapped_pair_outside_rounding_range": true,
+    "35_left_arclength_clearance_from_horizontal": true,
+    "35_right_horizontal_clearance": true,
+    "35_swapped_pair_outside_rounding_range": true,
+    "143_left_arclength_clearance_from_horizontal": true,
+    "143_right_horizontal_clearance": true,
+    "143_swapped_pair_outside_rounding_range": true,
+    "2491_left_arclength_clearance_from_horizontal": true,
+    "2491_right_horizontal_clearance": true,
+    "2491_swapped_pair_outside_rounding_range": true,
+    "5183_left_arclength_clearance_from_horizontal": true,
+    "5183_right_horizontal_clearance": true,
+    "5183_swapped_pair_outside_rounding_range": true,
+    "5353_left_arclength_clearance_from_horizontal": true,
+    "5353_right_horizontal_clearance": true,
+    "5353_swapped_pair_outside_rounding_range": true,
+    "wrong_cell_product_error_below_one_for_N_ge_15": true,
+    "total_arclength_upper_bound_below_r": true,
+    "numerical_Q_budget_positive_margin": true
+  },
+  "supplemental_check_count": 21,
+  "nonblocking_clarifications": [
+    "For the nearest-integer factor-pair step, state that both rounded coordinates are greater than one and p-sqrt(N)>1; this excludes the trivial and swapped factor pairs.",
+    "For the total arclength bound, state sqrt(5)*(1-1/sqrt(2))<1."
+  ],
+  "formal_proof_assistant_verification": false,
+  "large_modulus_trials": 0,
+  "unknown_factor_searches": 0,
+  "integration_runtime_result": false,
+  "literature_novelty_assessment": false
+}
