@@ -119,7 +119,7 @@ by Dom the Developer
 
 ## RSA and integer factorization
 
-- [Backward Folding and the Cost of Factor Selection](problems/rsa/backward-folding/) · [PDF](problems/rsa/backward-folding/paper.pdf) · [LaTeX](problems/rsa/backward-folding/paper.tex) · [Code and exact data](problems/rsa/backward-folding/source.zip) — Complete fast inverse, exact first-gap theorem, an all-depth obstruction, and costed target-selection routes. Bounded small-product checks and inverse arithmetic through 8192 bits have separate scope.
+- [Backward Folding and the Cost of Factor Selection](problems/rsa/backward-folding/) · [PDF](problems/rsa/backward-folding/paper.pdf) · [LaTeX](problems/rsa/backward-folding/paper.tex) · [Code and exact data](problems/rsa/backward-folding/source.zip) — Exact inverses, global displacement, order and selector theorems, and a final fixed-depth audit: 0/10 generated disposable RSA-2048 moduli factored across 18 depths each; a 3.41× speedup concerns evaluation only. Generic inverse arithmetic through 8192 bits remains a separate benchmark. A fast N-only selector is unresolved.
 
 - [Exact Folding at Cryptographic Bit Lengths](problems/rsa/exact-folding/) · [PDF](problems/rsa/exact-folding/paper.pdf) · [LaTeX](problems/rsa/exact-folding/paper.tex) · [Code and exact data](problems/rsa/exact-folding/source.zip) — Uniform exact tent-fold evaluation in O(b²(1+ell)) bit operations, with 2048-, 4096-, and 8192-bit measurements. Fast unknown prime-pair index recovery remains open.
 

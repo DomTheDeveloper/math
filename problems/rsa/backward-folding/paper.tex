@@ -12,6 +12,9 @@ pdfsubject={Exact inverse folding, order separation, and complete complexity acc
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
 \DeclareMathOperator{\bits}{bits}
 \DeclareMathOperator{\ord}{ord}
 \newcommand{\abs}[1]{\left|#1\right|}
@@ -46,8 +49,14 @@ multiplier escape particular obstructions but still require a costed
 parameter-selection rule. Complete accounting separates target
 construction, first-answer cost, amortized queries, verification, and
 storage. Independent finite checks and inverse measurements through
-8192 bits support the implementation. The results do not establish
-uniformly fast recovery of unknown prime factors.
+8192 bits support the implementation. An exact displacement identity
+reduces a full-grid sum to two gcds. Complete-period and unit-mirror
+densities, moment identities, and a divisor-sum audit isolate the
+remaining selection task. A fixed experiment on ten generated RSA-2048
+moduli recovered zero factors. Shared exponentiation reduced a sum of
+per-modulus median evaluation times by a factor of $3.41$, with unchanged
+outputs. The results do not establish uniformly fast recovery of unknown
+prime factors.
 \end{abstract}
 
 \section{The backward question}
@@ -761,48 +770,8 @@ reproduced; elapsed times vary. No Lean kernel verification is claimed.
 No unknown cryptographic factor recovery is represented by these
 inverse benchmarks.
 
-\section{Paths forward}
-\noindent\textbf{Proved.}\enspace
-The fixed-grid inverse is complete and uniformly efficient. Its gcd
-invariant, parity classification, and same-depth collision structure
-hold for every valid input. Cross-depth comparisons have the exact
-order reduction and first-gap formula above. Equal orders obstruct
-that family at every depth. Multiplier inversion and affine shifts
-have precise identities describing how they change the task.
-
-\medskip\noindent\textbf{Measured.}\enspace
-Independent grid and route checks support the implementation.
-The bounded comparison experiment separates budget misses from
-proved structural failure. Large calculations verify supplied-target
-inversion through 8192 bits. These success criteria remain separate.
-
-\medskip\noindent\textbf{Open route 1: select useful information from $N$.}\enspace
-A rule must specify how a target, shift, base, gap, or interval is
-obtained without a hidden factor or order oracle. Direct gcd extraction
-requires $1<\gcd(A(N),N)<N$ on the promised inputs. Depth comparisons
-need a separating order condition or an extension handling equal orders.
-Existence of useful parameters does not bound the cost of finding them.
-
-\medskip\noindent\textbf{Open route 2: prove the complete bound.}\enspace
-A polynomial claim needs polynomial total cost in encoded input
-length, including construction, setup, first-answer search, verification,
-precision, and advice. Cheap cached queries cannot replace this
-accounting. The conditional interval theorem specifies a sufficient
-selection operation, but its efficient evaluator remains to be supplied.
-
-\medskip\noindent\textbf{Open route 3: validate selection itself.}\enspace
-Experiments should preserve the original budget, record misses, and
-distinguish supplied-label diagnostics from $N$-only selection.
-Independent implementations must check the predicate actually claimed.
-Round trips certify inversion; they do not certify factor discovery.
-Finite success rates, even perfect rates on a restricted family, do not
-replace an all-input correctness and complexity theorem.
-
-These results establish fast backward arithmetic and precise boundaries
-for proposed selectors. They supply no universal polynomial factorization
-algorithm or factorization complexity improvement over the general
-number field sieve. Either claim needs the missing selection theorem
-and its complete cost analysis.
+\clearpage
+\input{final_sections.tex}
 
 \begin{thebibliography}{9}
 \small
@@ -833,5 +802,23 @@ Dom the Developer.
 Uniform Forward Evaluation and the Unresolved Prime-Pair Inverse}.
 \newblock Project publication, December 7, 2026.
 \newblock \url{https://domthedeveloper.com/math/problems/rsa/exact-folding/}.
+
+\bibitem{toth2010}
+L. T\'oth.
+\newblock A survey of gcd-sum functions.
+\newblock \emph{Journal of Integer Sequences} 13, Article 10.8.1, 2010.
+\newblock \url{https://cs.uwaterloo.ca/journals/JIS/VOL13/Toth/toth10.pdf}.
+
+\bibitem{fips1865}
+National Institute of Standards and Technology.
+\newblock \emph{Digital Signature Standard (DSS)}, FIPS 186-5.
+\newblock February 3, 2023, Appendix A.1.1.
+\newblock \url{https://doi.org/10.6028/NIST.FIPS.186-5}.
+
+\bibitem{cryptography-rsa}
+Python Cryptographic Authority.
+\newblock RSA key generation, \texttt{cryptography} documentation.
+\newblock Accessed December 7, 2026; experiment version 50.0.0.
+\newblock \url{https://cryptography.io/en/latest/hazmat/primitives/asymmetric/rsa/}.
 \end{thebibliography}
 \end{document}

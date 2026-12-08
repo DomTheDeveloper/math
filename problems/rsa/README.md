@@ -4,7 +4,11 @@
 
 [Reading page](backward-folding/) · [Paper](backward-folding/paper.pdf) · [LaTeX](backward-folding/paper.tex) · [Python and data](backward-folding/source.zip) · [Verification](backward-folding/verification.md)
 
-The exact inverse has two grid preimages and a uniform polynomial bit bound. Cross-depth comparisons reduce to signed modular powers; the first-gap theorem explains both bounded misses and equal-order failure at every depth. Affine shifts and changed multipliers escape particular examples but still need a uniformly fast selector. All 276 small labeled prime pairs are retained, with large inverse timings kept separate from factor recovery.
+The exact inverse has two grid preimages and a uniform polynomial bit bound. The final audit adds exact global displacement, complete-period depth density, adaptive collision and aggregate identities. All 276 earlier small labeled prime pairs remain retained. The original inverse measurements through 8192 bits use generic odd denominators and are distinct from the actual 2048-bit diagnostic.
+
+The final fixed schedule recovered **0 factors from 10 generated disposable RSA-2048 moduli**, with 18 depths per modulus. Shared squaring produced identical outputs about **3.41× faster**: the sum of ten per-modulus median batch times fell from **0.867028788 s to 0.254038483 s**. This improves evaluation cost only. A fast N-only selector or certified factor-sensitive aggregate evaluator remains unresolved.
+
+[Final report](backward-folding/rsa2048_fold_report.md) · [Full 2048-bit records](backward-folding/experiments/rsa2048_fold_results.json) · [Selector proofs](backward-folding/fold_selection_theorems.md) · [Evaluator timing figure](backward-folding/figures/final-evaluation-timings.svg)
 
 ## Exact Folding at Cryptographic Bit Lengths
 

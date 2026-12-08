@@ -1,0 +1,153 @@
+{
+  "author": "Dom the Developer",
+  "scope": "Known small products only; no new cryptographic-size factor trials",
+  "checks": [
+    {
+      "N": 35,
+      "p": 5,
+      "q": 7,
+      "units": 24,
+      "unit_success_count": 14,
+      "unit_success_fraction": 0.5833333333333334,
+      "all_success_count": 24,
+      "orders": [
+        4,
+        3
+      ],
+      "depth_period": 12,
+      "depth_success_count": 7,
+      "depth_probability_formula": [
+        7,
+        12
+      ],
+      "all_checks_passed": true,
+      "aggregate": {
+        "global_displacement_sum": 13500,
+        "gcd_square_sum": 1595,
+        "unit_displacement_sum": 8800,
+        "unit_displacement_mean": 366.6666666666667,
+        "unit_fixed_count_square_sum": 3456,
+        "grid_points": 1260
+      }
+    },
+    {
+      "N": 77,
+      "p": 7,
+      "q": 11,
+      "units": 60,
+      "unit_success_count": 26,
+      "unit_success_fraction": 0.43333333333333335,
+      "all_success_count": 42,
+      "orders": [
+        3,
+        10
+      ],
+      "depth_period": 30,
+      "depth_success_count": 13,
+      "depth_probability_formula": [
+        13,
+        30
+      ],
+      "all_checks_passed": true,
+      "aggregate": {
+        "global_displacement_sum": 148588,
+        "gcd_square_sum": 7205,
+        "unit_displacement_sum": 113920,
+        "unit_displacement_mean": 1898.6666666666667,
+        "unit_fixed_count_square_sum": 15120,
+        "grid_points": 6006
+      }
+    },
+    {
+      "N": 143,
+      "p": 11,
+      "q": 13,
+      "units": 120,
+      "unit_success_count": 38,
+      "unit_success_fraction": 0.31666666666666665,
+      "all_success_count": 60,
+      "orders": [
+        10,
+        12
+      ],
+      "depth_period": 60,
+      "depth_success_count": 19,
+      "depth_probability_formula": [
+        19,
+        60
+      ],
+      "all_checks_passed": true,
+      "aggregate": {
+        "global_displacement_sum": 962904,
+        "gcd_square_sum": 23711,
+        "unit_displacement_sum": 802400,
+        "unit_displacement_mean": 6686.666666666667,
+        "unit_fixed_count_square_sum": 48960,
+        "grid_points": 20592
+      }
+    },
+    {
+      "N": 323,
+      "p": 17,
+      "q": 19,
+      "units": 288,
+      "unit_success_count": 62,
+      "unit_success_fraction": 0.2152777777777778,
+      "all_success_count": 96,
+      "orders": [
+        8,
+        18
+      ],
+      "depth_period": 72,
+      "depth_success_count": 23,
+      "depth_probability_formula": [
+        23,
+        72
+      ],
+      "all_checks_passed": true
+    },
+    {
+      "N": 2047,
+      "p": 23,
+      "q": 89,
+      "units": 1936,
+      "unit_success_count": 214,
+      "unit_success_fraction": 0.11053719008264463,
+      "all_success_count": 324,
+      "orders": [
+        11,
+        11
+      ],
+      "depth_period": 11,
+      "depth_success_count": 0,
+      "depth_probability_formula": [
+        0,
+        22
+      ],
+      "all_checks_passed": true
+    },
+    {
+      "N": 10403,
+      "p": 101,
+      "q": 103,
+      "units": 10200,
+      "unit_success_count": 398,
+      "unit_success_fraction": 0.03901960784313725,
+      "all_success_count": 600,
+      "orders": [
+        100,
+        51
+      ],
+      "depth_period": 5100,
+      "depth_success_count": 199,
+      "depth_probability_formula": [
+        199,
+        5100
+      ],
+      "all_checks_passed": true
+    }
+  ],
+  "grid_points": 27858,
+  "total_depth_residue_checks": 5285,
+  "total_residue_candidates": 13028
+}
