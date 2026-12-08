@@ -25,6 +25,8 @@ by Dom the Developer
 
 ## Number theory
 
+- [Collision Geometry of Semiprimes](problems/rsa/collision-distance/) · [PDF](problems/rsa/collision-distance/paper.pdf) · [LaTeX](problems/rsa/collision-distance/paper.tex) · [Interactive geometry](problems/rsa/collision-distance/collision-demo.html) — Exact collision and distance theorems, bounded reproducible checks, and a proof of many false minima in an N-only wave potential; efficient general factor selection remains unresolved.
+
 - [Locating the Sawtooth: The Polynomial-Time Question](problems/rsa/papers/sawtooth-polytime/) · [IEEE-style PDF](problems/rsa/papers/sawtooth-polytime/paper.pdf) · [LaTeX](problems/rsa/papers/sawtooth-polytime/paper.tex) · [Complete proofs](problems/rsa/papers/sawtooth-polytime/research.zip) — Smaller sufficient penalties, complex projection, exact quotient-block area evaluation, spectral compression, and explicit remaining polynomial-time obligations.
 
 - [Factor Recovery: Modular Sequences, Exact Selectors, and the Cost of Evaluation](problems/rsa/papers/factor-recovery/) · [PDF](problems/rsa/papers/factor-recovery/paper.pdf) · [LaTeX](problems/rsa/papers/factor-recovery/paper.tex) · [Lean](problems/rsa/lean/projects/factor-recovery/) — Exact factorial and binomial selectors, promised-family guarantees, 66 Lean theorems, and a bounded Python implementation with reproducible 2048-bit controls. The 1,501,715-check identity audit is preserved; twelve additional Lean theorems certify the limits of the bounded probes, and the general efficient evaluator remains open.

@@ -1,0 +1,64 @@
+{
+  "author": "Dom the Developer",
+  "verified_at_utc": "2026-12-08T07:22:09.481091+00:00",
+  "status": "Written mathematical proofs and exact finite checks; general fast factor selection unresolved.",
+  "replays": [
+    {
+      "script": "code/verify.py",
+      "expected_result": "results/toy-checks.json",
+      "exact_json_match": true,
+      "script_sha256": "75a5d244bcae8c528cbf8817961b6fd6133510351c88bef9a18ce97c18bdf7bb",
+      "result_sha256": "67ccc5aeb8867d2871bcda44287c054eeea26ca27c51b5d02395f6a818b6954b"
+    },
+    {
+      "script": "code/verify_extension.py",
+      "expected_result": "results/extension-checks.json",
+      "exact_json_match": true,
+      "script_sha256": "d5c2a9d10b83f28150aa3343041615e5ccdeae6e689150a29151921d00c5a3a7",
+      "result_sha256": "62d8fd11ab215cd38ff0388435a6aca589b64f8e2641d9582baacb3394572e6b"
+    }
+  ],
+  "geometry_audit": {
+    "prime_pair_vertices": 325,
+    "distinct_products": 325,
+    "targets_with_prior_false_crossings": 268,
+    "earlier_false_crossings": 3153
+  },
+  "extension_audit": {
+    "odd_prime_pairs": 300,
+    "max_prime": 101,
+    "max_product": 9797,
+    "max_product_bits": 14,
+    "record_rows": 25,
+    "record_vertices": 57,
+    "certified_reciprocal_cell_lower_bounds_total": 303838
+  },
+  "large_input_recovery": {
+    "2048_bit_trials_run_in_this_package": 0,
+    "2048_bit_recoveries": 0,
+    "success_rate": null,
+    "reason": "No general N-only distance, HILO, or global-wave solver has been established."
+  },
+  "formal_verification": {
+    "lean_run": false,
+    "status": "No Lean kernel verification is claimed."
+  },
+  "cost_accounting": {
+    "T_build": "Defined in manuscript; no general solver measured.",
+    "T_setup": "Defined in manuscript; no general solver measured.",
+    "T_online": "Defined in manuscript; no general solver measured.",
+    "T_verify": "Exact output checks included; no factoring runtime benchmark.",
+    "S_index": "No cryptographic-size product index constructed.",
+    "S_peak": "No general solver memory benchmark."
+  },
+  "publication_artifacts": {
+    "pdf_pages": 11,
+    "pdf_author": "Dom the Developer",
+    "compiler": "Tectonic",
+    "rendered_pages_reviewed": 11,
+    "paper_sha256": "88ec26a7c3a1e54ccfc2f47187cc423de11f0de499815559247a56178f8e0963",
+    "tex_sha256": "fdde035b801cf916c6520a20e24ab0197de1558c9a9d8c10d07e2caff080c107",
+    "interactive_arithmetic_states_checked": 24,
+    "interactive_browser_visual_inspection": false
+  }
+}

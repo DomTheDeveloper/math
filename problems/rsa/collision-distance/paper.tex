@@ -1,0 +1,315 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,tabularx,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem,caption,placeins,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Collision Geometry of Semiprimes: Exact Distances, Wave Alignments, and Search Obligations},pdfauthor={Dom the Developer},pdfsubject={Exact collision characterizations and bounded verification}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb{Z}}\newcommand{\R}{\mathbb{R}}
+\newcommand{\poly}{\operatorname{poly}}\newcommand{\ind}{\mathbf{1}}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.5em}
+\setlength{\parskip}{3pt}\setlength{\headheight}{14pt}
+\captionsetup{font=small,labelfont=bf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Collision Geometry of Semiprimes}
+\fancyhead[R]{\small Dom the Developer}\fancyfoot[C]{\thepage}
+\title{\LARGE\bfseries Collision Geometry of Semiprimes\\[4pt]\large Exact Distances, Wave Alignments, and Search Obligations}
+\author{Dom the Developer\\\small\href{https://domthedeveloper.com}{domthedeveloper.com}}
+\date{December 8, 2026}
+\begin{document}\maketitle\thispagestyle{empty}
+\begin{abstract}
+We study a geometric representation of squarefree semiprimes whose vertices are indexed prime pairs and whose heights are their products. A horizontal ray can intersect many connecting segments while meeting exactly one product vertex. We distinguish full vertical lines, height posts, and narrow equality windows, and characterize when the first continuous collision is the correct vertex. In factor coordinates, the distance from $(\sqrt N,\sqrt N)$ to $(p,q)$ determines $p+q$; an estimate with polynomial additive error in the input bit length suffices for efficient exact recovery. We give a compact $N$-only potential whose unique zero is the smaller factor, together with disjoint provably false local minima. A finite exact-arithmetic audit covers all 325 distinct prime pairs through larger factor 101. These results specify geometric targets and precision requirements. They do not establish a fast general factoring algorithm or a recovery of an unknown 2048-bit semiprime.
+\end{abstract}
+
+\section{Problem and computational scope}
+Let $N=pq$ with distinct primes $p>q$. Throughout, \emph{semiprime} carries this promise unless stated otherwise. Squares can be treated by an integer-square test; integers with more prime factors require a different uniqueness statement. Write
+\begin{equation}b=\lfloor\log_2N\rfloor+1,\qquad S=p+q,\qquad G=p-q.\end{equation}
+A uniform polynomial-time claim means polynomial in $b$, including input-dependent preprocessing. A short formula need not be quick to evaluate. A physical description also needs construction, precision, and readout models.
+
+Let $P_r$ be the $r$th prime. Order pairs by larger-prime rank $r$, then by smaller-prime rank $s<r$. This is the triangular ordering of OEIS A339116 \cite{oeis}, with horizontal numbering shifted to begin at one:
+\begin{equation}\label{eq:index}
+i(r,s)=\frac{(r-1)(r-2)}2+s,\qquad Y_{i(r,s)}=P_rP_s.
+\end{equation}
+The first rows are $6$; $10,15$; $14,21,35$; $22,33,55,77$; and $26,39,65,91,143$. Define vertices $V_i=(i,Y_i)$ and connect consecutive vertices by straight segments. Interior segment points are a visualization convention, not additional prime pairs.
+
+Unique factorization makes the vertex map injective. Each promised $N$ therefore has one target index $i_*$ satisfying $Y_{i_*}=N$. This is an exact characterization independent of the time needed to locate it. Our contributions are elementary derivations and reproducible diagnostics; no priority claim is made for the factor-sum identities or standard oracle-to-search reductions.
+
+\section{Collision surfaces and the first hit}
+Consider the ideal horizontal ray
+\begin{equation}R_N(t)=(vt,N),\qquad t\ge0,\quad v>0.\end{equation}
+It reaches $x=i$ at $t_i=i/v$, independently of $Y_i$. Product selectivity depends on the object at that position.
+\begin{table}[ht]\centering\small
+\begin{tabularx}{\textwidth}{@{}p{.29\textwidth}p{.26\textwidth}X@{}}
+\toprule Object at $x=i$ & Hit condition & Meaning\\\midrule
+Full vertical line & Every input height & Position only\\
+Post $\{i\}\times[0,Y_i]$ & $N\le Y_i$ & Height inequality\\
+Window $|y-Y_i|<\varepsilon$, $0<\varepsilon<1/2$ & $N=Y_i$ for integer $N$ & Exact equality\\
+Vertex $(i,Y_i)$ & $N=Y_i$ & Exact equality\\\bottomrule
+\end{tabularx}
+\caption{Different vertical objects implement different predicates.}
+\end{table}
+
+\begin{proposition}[Equality windows]
+For integer heights, a window of half-width $0<\varepsilon<1/2$ is hit if and only if $N=Y_i$. Exactly one window matches each represented semiprime.
+\end{proposition}
+\begin{proof}
+Distinct integers differ by at least one, so $|N-Y_i|<\varepsilon$ is equivalent to equality. Unique prime factorization and $p>q$ give uniqueness.
+\end{proof}
+An explicit collection of all windows is a product-to-position lookup table. A procedural scene might avoid storing that table, but still needs an efficient matching-window operation.
+
+A segment from $V_j$ to $V_{j+1}$ crosses height $N$ at
+\begin{equation}\label{eq:crossing}x=j+\frac{N-Y_j}{Y_{j+1}-Y_j},\end{equation}
+when $N$ lies between its endpoint heights. Product uniqueness ensures a nonzero denominator. A strict interior crossing generally has noninteger horizontal coordinate.
+
+\begin{theorem}[Record-height criterion]\label{thm:record}
+The first intersection of the continuous sawtooth with $y=Y_k$ occurs at $V_k$ if and only if $Y_k$ exceeds every preceding height.
+\end{theorem}
+\begin{proof}
+The first height, $6$, is the smallest product of distinct primes. If all preceding vertices are below $Y_k$, each preceding segment stays below it, and the segment ending at $V_k$ first reaches that height at its endpoint. Conversely, an earlier height above $Y_k$ is preceded by the starting height below $Y_k$. Continuity supplies an earlier crossing. No earlier vertex has the same product.
+\end{proof}
+
+For $N=65$, the true vertex is $(13,65)$, with factors $13$ and $5$. The nearby vertices are
+\[(9,55),\ (10,77),\ (11,26),\ (12,39),\ (13,65).\]
+Equation \eqref{eq:crossing} gives earlier strict crossings $104/11$ and $174/17$. The first baseline post hit is at $10$, with height $77$; the first equality window is at $13$.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\textwidth]{figures/collision-surfaces.pdf}
+\caption{For $N=65$, the red line first meets connected teeth at $104/11$, a baseline post at $10$, and an equality window at $13$. The light blue guide marks the known target in this finite table. Dots and windows use visible symbols. This diagnoses collision semantics; it does not locate an unknown large factor.}\label{fig:surfaces}
+\end{figure}\FloatBarrier
+
+\section{A sufficient distance and its precision}
+The original horizontal target distance is $i_*$ and its arrival time is $i_*/v$. To obtain an algebraic recovery theorem we explicitly change to \emph{factor coordinates}, avoiding any assumption that prime ranks are the primes themselves. Define
+\begin{equation}F=(p,q),\qquad A_N=(\sqrt N,\sqrt N),\qquad D=\|F-A_N\|_2.\label{eq:distance}\end{equation}
+The reference point is available from $N$; the factor point and its distance remain unknown.
+
+\begin{theorem}[Distance-to-sum identity]\label{thm:distance}
+For positive $p,q$ with $pq=N$,
+\begin{equation}\label{eq:distance-sum}D^2=S^2-2\sqrt N S,\qquad S=\sqrt N+\sqrt{N+D^2}.\end{equation}
+Knowledge of $S$ then gives
+\begin{equation}\label{eq:roots}p,q=\frac{S\pm\sqrt{S^2-4N}}2.\end{equation}
+\end{theorem}
+\begin{proof}
+Expansion gives $D^2=p^2+q^2-2\sqrt N(p+q)+2N=S^2-2\sqrt N S$. The roots in $S$ are $\sqrt N\pm\sqrt{N+D^2}$. Only the positive choice is compatible with $S>0$. Finally, $p,q$ are roots of $z^2-Sz+N$.
+\end{proof}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.72\textwidth]{figures/factor-distance.pdf}
+\caption{The factor-coordinate hyperbola for $N=65$. The orange distance $D$ from the known diagonal point $A_N$ to $F$ determines $S$ through Theorem~\ref{thm:distance}. The theorem specifies a sufficient distance; it does not compute that distance from $N$.}\label{fig:distance}
+\end{figure}
+
+\begin{theorem}[Polynomial additive error suffices]\label{thm:error}
+Suppose an algorithm given $N$ produces a rational $\widehat D\ge0$ with $|\widehat D-D|\le B(b)$, where $B$ is polynomial. If the estimator takes polynomial time, exact factor recovery also takes polynomial time.
+\end{theorem}
+\begin{proof}
+Let $f_N(d)=\sqrt N+\sqrt{N+d^2}$. For $d\ge0$,
+\[0\le f_N'(d)=\frac{d}{\sqrt{N+d^2}}<1.\]
+Hence $|f_N(\widehat D)-S|\le B(b)$. Evaluate the square roots with certified absolute error at most $1/4$. The estimate places $S$ in an interval containing $O(B(b)+1)$ integers. For each candidate $s$, test whether $s^2-4N$ is a nonnegative perfect square and the parity in \eqref{eq:roots} is valid. Verify nontrivial integer factors by multiplication. The true sum is included, and all arithmetic has polynomial bit cost.
+\end{proof}
+For odd primes $S$ is even, so strict sum error below one permits nearest-even rounding with an adequate numerical margin. This is a sufficient precision condition, not a necessary condition for every possible recovery method.
+
+\begin{proposition}[Squared-distance error budget]\label{prop:squared}
+For $Q=D^2$ and $\widehat Q\ge0$,
+\begin{equation}\label{eq:qerror}
+\left|\sqrt N+\sqrt{N+\widehat Q}-S\right|
+=\frac{|\widehat Q-Q|}{\sqrt{N+\widehat Q}+\sqrt{N+Q}}
+\le\frac{|\widehat Q-Q|}{2\sqrt N}.
+\end{equation}
+Thus additive error $2\sqrt N B(b)$ in $Q$ suffices for sum error $B(b)$, before a constant numerical allowance.
+\end{proposition}
+\begin{proof}
+Rationalize the difference of square roots. Nonnegativity of $Q$ and $\widehat Q$ bounds each denominator term below by $\sqrt N$.
+\end{proof}
+Requiring polynomial additive accuracy in $D^2$ would therefore be unnecessarily strong. This refinement enlarges the permitted error but does not supply an estimator meeting it.
+
+\begin{corollary}[A certified interval isolates the sum]\label{cor:interval}
+For odd prime factors, suppose $Q=D^2$ is certified to lie in $[Q_-,Q_+]\subset[0,\infty)$ and $Q_+-Q_-<4\sqrt N$. Then
+\begin{equation}
+S\in[\sqrt N+\sqrt{N+Q_-},\ \sqrt N+\sqrt{N+Q_+}]
+\end{equation}
+is an interval of width less than two and contains exactly one even integer, the true sum.
+\end{corollary}
+\begin{proof}
+The map is increasing, and rationalizing the endpoint difference bounds its width by $(Q_+-Q_-)/(2\sqrt N)<2$. Distinct even integers are separated by two, while the true even sum belongs to the interval. Numerical endpoints must be rounded outward; the final outward-rounded interval must still have width below two before unique-even-integer selection is certified.
+\end{proof}
+
+\subsection{The factor-gap pattern}
+Since $S^2-G^2=4N$,
+\begin{align}
+S-2\sqrt N&=\frac{G^2}{S+2\sqrt N},\\
+D^2&=\frac{SG^2}{S+2\sqrt N},\qquad \frac G{\sqrt2}\le D<G.\label{eq:dbounds}
+\end{align}
+The inequalities use $S\ge2\sqrt N$ and $N>0$. The midpoint displacement is
+\begin{equation}\label{eq:fermat}d_F=\frac S2-\sqrt N=\frac{G^2}{2(S+2\sqrt N)}.\end{equation}
+For small relative gap, $d_F\approx G^2/(8\sqrt N)$. For a fixed ratio $p/q=\rho>1$,
+\[\frac{d_F}{\sqrt N}=\frac{\sqrt\rho+1/\sqrt\rho}{2}-1>0,\]
+so $d_F=\Theta(\sqrt N)$. Comparable factor bit lengths need not give a short midpoint search.
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figures/distance-patterns.pdf}
+\caption{Exact normalized patterns as functions of factor ratio. They explain the advantage of specially close factors. They express unknown factor information and do not independently evaluate it from $N$.}\label{fig:patterns}
+\end{figure}\FloatBarrier
+
+\section{An exact potential from the product alone}
+On $[2,\sqrt N]$, define
+\begin{equation}\label{eq:energy}E_N(x)=\sin^2(\pi x)+\sin^2\!\left(\frac{\pi N}{x}\right).\end{equation}
+Neither unknown factor is an input to this expression.
+\begin{theorem}[Unique factor zero]\label{thm:zero}
+For distinct primes $p>q$, the unique zero of $E_N$ on $[2,\sqrt N]$ is $q$.
+\end{theorem}
+\begin{proof}
+Both summands are nonnegative. Their sum vanishes exactly when $x$ and $N/x$ are integers. Only the nontrivial divisor $q$ lies in this interval.
+\end{proof}
+The identity
+\begin{equation}\label{eq:interference}
+E_N(x)=1-\cos\!\left(\pi\left(x+\frac Nx\right)\right)\cos\!\left(\pi\left(x-\frac Nx\right)\right)
+\end{equation}
+describes simultaneous phase alignment. At the factor these combinations are $S$ and $-G$. Substitution $x=\sqrt N e^{-u}$ gives
+\[E_N(x)=1-\cos(2\pi\sqrt N\cosh u)\cos(2\pi\sqrt N\sinh u).\]
+The target is $u_*=(1/2)\log(p/q)$. A compact exact geometry exists; efficient global zero selection needs a separate argument.
+
+\begin{proposition}[A false local minimum]\label{prop:false}
+If $3\nmid N$ and $\sqrt N>3.5$, a positive local minimum exists inside $(2.5,3.5)$.
+\end{proposition}
+\begin{proof}
+At the center $E_N(3)=3/4$. At either half-integer endpoint the first summand is one, so energy is at least one. The compact interval has an interior minimizer. Its value is positive because the only integer in the interval is $3$, which does not divide $N$.
+\end{proof}
+
+\subsection{Many false minima in reciprocal coordinates}
+The reciprocal coordinate strengthens the single-cell obstruction. Here the factors are both odd.
+\begin{theorem}[Certified false-minimum count]\label{thm:many}
+For distinct odd primes $p>q$, put
+\[L=\left\lceil\sqrt N+\tfrac12\right\rceil,\qquad U=(N-1)/2.\]
+For each integer $m\in[L,U]\setminus\{p,2p,2q\}$, the open cell
+\begin{equation}\label{eq:cell}J_m=\left(\frac{N}{m+1/2},\frac{N}{m-1/2}\right)\end{equation}
+contains a positive local minimum. The cells are pairwise disjoint, and the certified count is
+\begin{equation}\label{eq:minima-count}
+B_N=U-L-\ind_{\{L\le2q\le U\}}-\ind_{\{L\le2p\le U\}}
+\ge U-L-2=\frac N2-O(\sqrt N).
+\end{equation}
+\end{theorem}
+\begin{proof}
+The bounds on $m$ place each closed cell in $[2,\sqrt N]$. At its endpoints $N/x=m\pm1/2$, so the second summand of \eqref{eq:energy} equals one. At $x=N/m$, energy is $\sin^2(\pi N/m)$. It equals one only if $2N=m(2k+1)$ for an integer $k$. The divisors of $2N$ show that only $m=2p,2q$ can satisfy this in the allowed range. Excluding them makes center energy strictly smaller than endpoint energy, so a minimum occurs in the interior.
+
+The unique true zero $x=q$ has reciprocal coordinate $p$ and lies only in $J_p$. The other cells have positive minima. Their interiors are disjoint under the strictly decreasing reciprocal map. Finally $p\in[L,U]$: $p-q\ge2$ gives $p-\sqrt N>1/2$, and $q\ge3$ gives $p\le(N-1)/2$. Excluding $p$ and any of $2p,2q$ from $U-L+1$ cells yields the count.
+\end{proof}
+Real analyticity and nonconstancy on each cell also make interior minimizers isolated, so strict local minima may be chosen. The $\Omega(N)$ certified count is exponential in $b$. This obstructs an argument based only on uniqueness and local descent. It is not a lower bound for all algorithms exploiting the function's global structure.
+
+\begin{corollary}[Energy-descent trapping]
+In any certified false cell $J_m$, a continuous trajectory beginning with $E_N(x)<1$ and having nonincreasing energy cannot leave the cell or reach the true factor. In particular this applies to gradient flow $\dot x=-E_N'(x)$ wherever the flow exists.
+\end{corollary}
+\begin{proof}
+Leaving the cell requires crossing an endpoint with energy at least one, contradicting continuity and the nonincrease assumption. For gradient flow, $\frac{d}{dt}E_N(x(t))=-E_N'(x(t))^2\le0$. The true factor is outside the false cell.
+\end{proof}
+
+\begin{proposition}[A false well with very small energy]\label{prop:nearzero}
+For distinct odd prime factors, the interval $(2,2N/(N-2))\subset(2,3)$ contains a positive local minimum of energy at most
+\begin{equation}\sin^2\!\left(\frac{2\pi}{N-1}\right)\le\frac{4\pi^2}{(N-1)^2}.\end{equation}
+\end{proposition}
+\begin{proof}
+Endpoint reciprocal coordinates are the half-integers $N/2$ and $(N-2)/2$, giving endpoint energy at least one. At $x_0=2N/(N-1)$ the reciprocal coordinate is integral and energy is the displayed sine square, below one for $N\ge15$. An interior minimum exists and is positive because the open interval contains no integer. The bound follows from $|\sin t|\le|t|$.
+\end{proof}
+Small numerical energy therefore does not certify an exact factor. The bound describes a particular false well, not a universal lower bound on false energies or a digital complexity lower bound.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figures/wave-landscape.pdf}
+\caption{The potential for $N=65$. Left: its unique zero at $5$. Right: a positive local minimum in $(2.5,3.5)$; the orange point is the exact center value $3/4$. Existence and positivity follow from Proposition~\ref{prop:false}, independently of sampling.}\label{fig:wave}
+\end{figure}\FloatBarrier
+
+\section{Local distances and exact hit order}
+For an integer candidate $a$, the multiplication curve meets height $N$ at $N/a$. Its distance to the nearest integer is
+\begin{equation}\label{eq:moddistance}\eta_N(a)=\left\|\frac Na\right\|_{\Z}=\frac{\min(r,a-r)}a,\qquad r=N\bmod a.\end{equation}
+This is an efficient candidate test: it vanishes exactly when $a\mid N$. A search also needs to choose candidates or exclude ranges.
+
+For a prime row, define $\delta_a(N)=\min_{r<a,\ r\text{ prime}}|N/a-r|$. Exact values for $N=65$ demonstrate a failure of a naive distance-descent rule.
+\begin{table}[ht]\centering\small
+\begin{tabular}{rrrr}
+\toprule Row $a$ & Nearest allowed prime $r$ & $\delta_a(65)$ & $65-ar$\\\midrule
+11&5&$10/11$&10\\13&5&0&0\\17&3&$14/17$&14\\19&3&$8/19$&8\\23&3&$4/23$&$-4$\\31&2&$3/31$&3\\\bottomrule
+\end{tabular}
+\caption{Distances decrease after passing the true row. Signs also change on the same side of the target. Nearest-prime access is not assumed free.}
+\end{table}
+The continuous row for $P_r$ spans $[2P_r,P_rP_{r-1}]$. Envelope tests exclude some rows but cannot select equality: the $11$, $13$, and $17$ rows all span $65$, and only $13$ contains its vertex.
+
+Define the exact prefix predicate
+\begin{equation}C_N(m)=\ind\{\exists i\le m:Y_i=N\}.\end{equation}
+It is zero before $i_*$ and one from $i_*$ onward. An efficient evaluator would support binary search in $O(\log M)$ calls across $M$ indices. Large distance alone does not require visiting every vertex.
+
+\begin{proposition}[Factor-coordinate HILO]
+Let $H_N(a)=\ind\{q\le a\}$ for integers $2\le a\le\lfloor\sqrt N\rfloor$. A polynomial-time exact evaluator gives polynomial-time factor recovery using $O(b)$ calls. Conversely, known factors evaluate it immediately.
+\end{proposition}
+\begin{proof}
+Binary search finds the first true entry, $q$, in $O(\log\sqrt N)=O(b)$ calls; then $p=N/q$. The converse is one comparison.
+\end{proof}
+An exact factor-free specification is
+\begin{equation}H_N(a)=\ind\{\gcd(N,a!)>1\},\qquad a\le\lfloor\sqrt N\rfloor.\end{equation}
+Since $p>a$, this gcd is $1$ before $q$ and $q$ after it. This expression is not a proved polynomial-time evaluator. Reducing modulo $N$ controls stored residue size without eliminating product-computation cost.
+
+\paragraph{Prime-rank decoding.}
+Triangular unranking of \eqref{eq:index} efficiently recovers ranks $r,s$ from $i$. It does not automatically evaluate $P_r,P_s$ in polynomial time in $b$. Conversely, known factors do not immediately provide exact prime-counting ranks. The unconditional polynomial equivalence above concerns factor coordinates, not ordinal indices without a decoder-cost assumption.
+
+\section{Scale, arrival time, and total cost}
+For the prime-row ordering, $i=r^2/2+O(r)$ uniformly over the smaller-prime rank. The prime number theorem \cite{dlmf} gives
+\begin{equation}i\sim\frac{p^2}{2(\ln p)^2}.\end{equation}
+At the illustrative scale $p\approx2^{1024}$, the leading estimate is $\log_{10}i\approx610.506$, or $i\approx3.2\times10^{610}$. It is not an exact index for a specific modulus. The index still has only about 2029 binary digits. Large coordinate magnitude alone is not a proof of exponential computational complexity.
+
+Compressing candidate coordinates $q\le B=\lfloor\sqrt N\rfloor$ into unit length by $X(q)=q/B$ gives adjacent spacing $1/B$. At $B\approx2^{1024}$ this is approximately $5.6\times10^{-309}$. Physical proposals must account for resolution and readout. Digital representation of this accuracy uses $O(b)$ bits, so the spacing observation alone is not a computational lower bound.
+
+\paragraph{Prescribing one arrival time.}
+For a known constant duration $T_0>0$, a constant velocity $v(N)=d(N)/T_0$ makes arrival occur at $T_0$ by definition. Computing this velocity and computing the distance are equivalent up to multiplication by a known scalar. If velocity varies with time, the endpoint is its time integral, whose construction and evaluation costs belong to the analysis. A change of time parameter does not establish an evaluator for an unknown distance.
+
+The required cost record is
+\begin{equation}(T_{\mathrm{build}},T_{\mathrm{setup}},T_{\mathrm{online}},T_{\mathrm{verify}},S_{\mathrm{index}},S_{\mathrm{peak}}).\end{equation}
+These quantities separately track reusable scene construction, input-specific setup, query work, output verification, retained indexing storage, and peak workspace. With preprocessing shared by $K$ inputs,
+\begin{align}
+T_{\mathrm{first}}&=T_{\mathrm{build}}+T_{\mathrm{setup}}+T_{\mathrm{online}}+T_{\mathrm{verify}},\\
+T_{\mathrm{amort}}&=\frac{T_{\mathrm{build}}}{K}+\frac1K\sum_{j=1}^K
+(T_{\mathrm{setup},j}+T_{\mathrm{online},j}+T_{\mathrm{verify},j}).
+\end{align}
+An explicit scene with $M$ separately recorded windows costs at least $M$ entries to build and store. The compact potential \eqref{eq:energy} avoids that table, but no efficient global root-selection bound has been established here.
+
+The standard heuristic general number field sieve benchmark is \cite{pomerance}
+\begin{equation}
+L_N\!\left[\frac13,\left(\frac{64}{9}\right)^{1/3}\right]
+=\exp\!\left[\left(\left(\frac{64}{9}\right)^{1/3}+o(1)\right)
+(\ln N)^{1/3}(\ln\ln N)^{2/3}\right].
+\end{equation}
+No recovery bound in this paper improves on that benchmark. Shor's quantum algorithm \cite{shor} demonstrates that a different computational model can change factoring complexity; it does not supply missing dynamics for this classical collision construction.
+
+\section{Reproducible verification}
+The audit in \texttt{code/verify.py}, with output \texttt{results/toy-checks.json}, uses Python's standard library and exact rational arithmetic. It generates all 26 primes through 101 and all $\binom{26}{2}=325$ distinct pairs. All 325 heights are distinct; 268 targets have at least one earlier strict interior crossing, with 3153 earlier crossings in total. The remaining 57 are record heights, as Theorem~\ref{thm:record} predicts. These are finite-dataset counts, not asymptotic probabilities.
+
+The extension check covers all 300 \emph{odd} distinct prime pairs with larger prime at most 101. The largest product is 9797, of bit length 14. Exact cell enumeration agrees with the analytic reciprocal-cell count for every pair. Representative certified lower bounds on positive minima are 21 for $N=65$, 56 for $N=143$, and 4796 for $N=9797$. They are counts of certified cells, not claims to count every local minimum. The accompanying extension report records the precise formulas, exclusions, and evidence.
+
+Figures are reproduced by \texttt{figures.py}. Sampled real curves illustrate identities and proved existence statements; plotting is not used as a proof. The interactive \texttt{collision-demo.html} uses a finite known prime-pair table to demonstrate collision types. No unknown 2048-bit factors were recovered in these checks. This paper reports no 2048-bit recovery rate or factoring runtime because no such benchmark was performed here. The proofs are written mathematical arguments; no Lean compilation is claimed.
+
+\begin{table}[ht]\centering\small
+\begin{tabularx}{\textwidth}{@{}p{.26\textwidth}X@{}}
+\toprule Status & Result\\\midrule
+Established analytically & Equality-window semantics; record criterion; distance and squared-distance precision reductions; unique wave zero; reciprocal-cell false minima and a near-zero false well.\\
+Finite verification & Exact 325-vertex geometry audit and 300 odd-pair cell-count audit.\\
+Unresolved & Uniform efficient $N$-only distance estimation, exact HILO evaluation, and global wave-zero selection.\\
+Not demonstrated & General polynomial-time factoring, a GNFS improvement, or recovery of an unknown secure 2048-bit modulus.\\\bottomrule
+\end{tabularx}
+\caption{Claim boundaries. A conditional reduction does not complete its missing evaluator.}
+\end{table}
+
+\section{Paths forward}
+The next proof obligations are concrete:
+\begin{enumerate}
+\item \textbf{Certified distance estimation.} Construct an $N$-only estimator with polynomial evaluation time and polynomial additive error in $D$, or the squared-distance allowance in Proposition~\ref{prop:squared}. Prove a uniform error bound; average percentage accuracy on generated examples is insufficient for this theorem.
+\item \textbf{Certified hit order.} Give an efficient exact evaluator for a factor-coordinate threshold. Include preprocessing, every query, and any ordinal decoder. The outer binary-search reduction is already justified.
+\item \textbf{Global wave selection.} Exploit global structure in \eqref{eq:energy} to exclude large regions or locate its zero without visiting all positive minima. Bound the number of regions, precision, and total work. Theorem~\ref{thm:many} identifies an obstacle for local descent while leaving global strategies open.
+\end{enumerate}
+The established geometry specifies sufficient information and exposes several misleading collision signals. It does not justify a numerical percentage of progress toward general fast factoring. A credible large-input milestone requires a reproducible $N$-only recovery with verified factors and complete costs, distinct from generating $p,q$ first and verifying their product.
+
+\begin{thebibliography}{9}
+\bibitem{oeis}G. Wiseman and contributors, ``A339116: Triangle of all squarefree semiprimes grouped by greater prime factor, read by rows,'' \emph{The On-Line Encyclopedia of Integer Sequences}, 2020; offset updated 2023. \url{https://oeis.org/A339116}. Accessed December 8, 2026.
+\bibitem{dlmf}NIST, ``\S27.12 Asymptotic Formulas: Primes,'' \emph{Digital Library of Mathematical Functions}. \url{https://dlmf.nist.gov/27.12}. Accessed December 8, 2026.
+\bibitem{pomerance}C. Pomerance, ``A Tale of Two Sieves,'' \emph{Notices of the American Mathematical Society}, vol. 43, no. 12, pp. 1473--1485, 1996. \url{https://www.ams.org/notices/199612/pomerance.pdf}.
+\bibitem{shor}P. W. Shor, ``Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer,'' \emph{SIAM Journal on Computing}, vol. 26, no. 5, pp. 1484--1509, 1997. \url{https://arxiv.org/abs/quant-ph/9508027}.
+\end{thebibliography}
+\end{document}
