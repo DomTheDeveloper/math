@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "fixed_cost_checks": 12,
+  "cost_checker_fresh_replay_byte_identical": true,
+  "symmetry_bound_cross_review": "No mathematical mismatch in communicated derivation",
+  "local_rational_majorant": "110356720/2227952111",
+  "local_margin": "20817711/44559042220",
+  "global_majorant": "793/12000",
+  "global_margin": "7/12000",
+  "bit2048_analytical_bound": "3/820000",
+  "moduli_tested": 0,
+  "integral_evaluations": 0,
+  "factor_search": false
+}

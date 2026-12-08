@@ -1,144 +1,206 @@
 # Verification scope
 
-**Dom the Developer · December 8, 2026**
+**Dom the Developer · December 8, 2026 · Revision 3**
 
-**Revision 2.** The publication date and all earlier numerical evidence are
-preserved. [Revision note](revision-2.md).
+This record distinguishes analytical statements, conditional cost specifications,
+finite arithmetic checks, and numerical observations.
+[Revision note](revision-3.md) · [Reading page](index.html) · [Paper](paper.pdf)
 
-## Analytical result
+## Analytical accuracy and its hypotheses
 
-The uniform normalizer and first-moment theorems assume N is the product of
-**distinct odd primes p > q >= 3 with p < 2q**. Their proofs cover endpoint
-clearance, curvature, the local quartic energy error, Gaussian tails, and all
-other rounding cells. The final statements are uniform finite inequalities,
-not asymptotic formulas with undisclosed factor-dependent remainder constants.
+The factor-sum and distance theorems assume
 
-The paper proves the normalizer enclosure, the single-centered-integral sum
-error below 1/(8 sqrt(B)), and projected squared-distance error below 1/32.
-It also gives a numerical scalar allocation and a separate allowance for final
-projection and quadratic arithmetic. These accuracy theorems do not bound the
-work needed to evaluate the remaining integral.
+$$
+N=pq,\qquad p>q\ge3\text{ distinct odd primes},\qquad p<2q,
+$$
 
-## The explicit 2048-bit specialization
+with $r=\sqrt N$, $b=\operatorname{bitlength}(N)$, $B=20N(b+2)$, and
+$c=3/\sqrt2$. The original uniform normalizer proof covers endpoint clearance,
+curvature, a local quartic energy comparison, Gaussian tails, and all other
+rounding cells.
 
-The additional hypotheses are that N has 2048 bits and is the product of two
-distinct 1024-bit odd primes. Equal factor lengths imply p < 2q; the separate
-modulus length gives B = 41000N. Specializing the all-size theorem proves
-exact-integral squared-distance error below 277/200000 = 0.001385.
+Revision 3 strengthens the original centered estimator without changing its
+definition:
 
-A numerical output has error below 27/1000 = 0.027 **if** two certificates hold:
-the complete computation of S0 has absolute error at most 1/(128 sqrt(N)),
-and the final projection and quadratic stage has error at most 1/128 relative
-to its exact value with the true sqrt(N). The paper proves this conditional
-implication; it does not supply an efficient evaluator meeting its hypotheses.
+$$
+|S_0-(p+q)|<\frac r{15B},\qquad
+|Q_*-Q|<\frac{c-1}{150(b+2)}<\frac3{400(b+2)}.
+$$
 
-The [independent corollary audit](proofs/2048-corollary.md) checks the hypothesis
-transition, constants and error propagation. [Thirteen fixed exact comparisons](code/bit2048_constants_check.py)
-reproduce the [saved record](data/bit2048_constants_results.json) byte for byte.
-These checks contain no constructed modulus, prime generation, integral
-evaluation or factor search. A 2048-bit integer's length alone is not enough to
-assert the equal-prime-length promise. The standard's relevance is confined to
-the two-prime setting of [FIPS 186-5 §5.1](https://doi.org/10.6028/NIST.FIPS.186-5).
+The proof subtracts an odd Gaussian term on a genuinely symmetric arclength
+interval before taking absolute values. It does not assume an arbitrary
+horizontal panel is symmetric.
 
-**No 2048-bit integral, numerical distance value, or factor recovery has been
-computed.** The largest and only centered-integral numerical input remains
-N = 15. Build, setup, online evaluation, final verification, index storage and
-peak storage have not been measured for a complete 2048-bit evaluation.
+The alternative weight $J_N=|E'|/(2\sqrt E)$ gives a separate exact expression,
+with $|\widetilde S_0-(p+q)|<1/(25rB)$ and
+$|\widetilde Q_*-Q|<9/(100B)$. Its proof establishes local monotonicity,
+Gaussian mass under a change of variable, paired-branch error, and uniform
+outside mass. It does not construct the branches efficiently. **The new
+Jacobian weight has no numerical implementation in this package.**
 
-## Review of the uniform theorem
+[Refinement proofs](proofs/global-moment-refinements.md) ·
+[Independent review](audits/global-refinements-independent-audit.md) ·
+[Separate cancellation review](audits/sharper-bound-cross-review.md) ·
+[Original normalizer review](audits/normalizer-independent-audit.md)
 
-An independent review found no blocking issue and added explicit explanations
-for the swapped-rounding-pair exclusion and total arclength bound. Both are in
-the final paper. [Review](audits/normalizer-independent-audit.md) ·
-[Receipt](audits/normalizer-independent-audit.json).
+## What the 2048-bit statements mean
 
-## Exact fixed checks
+For a product stipulated to have 2048 bits and two distinct 1024-bit odd prime
+factors, the factor lengths imply $p<2q$, while the product length gives
+$B=41000N$. The exact original estimator then has error below $3/820000$.
+The new Jacobian expression has error below $9/(4100000N)$.
 
-| Check | Supported scope |
+The stated equal-length two-prime assumption is the setting specified by
+[FIPS 186-5 §5.1](https://doi.org/10.6028/NIST.FIPS.186-5). A public integer's
+bit length alone does not establish it; the statement is not extended to
+arbitrary unbalanced or multiprime constructions.
+
+A numerical output for the original formula has error below 0.0254 **if**:
+
+1. The complete computation of $S_0$ has certified absolute error at most
+   $1/(128\sqrt N)$, including integration and scalar operations.
+2. The final output has separately certified error at most $1/128$ relative
+   to $g_r(\Pi_N(\widehat S_0))$, where $g_r(s)=s(s-2r)$ uses the exact
+   $r=\sqrt N$. Numerical projection, root use, and quadratic rounding belong
+   in this second allowance.
+
+The conditional bound is $3/820000+13/512<127/5000$; its exact margin is
+$3/524800$. Neither certificate has been supplied for a 2048-bit numerical
+evaluation. No 2048-bit integral, numerical distance, or factor recovery is
+reported. The older revision-2 audit remains preserved as historical evidence
+for its weaker, still valid bounds.
+
+## Cost theorem and restricted lower bound
+
+The cover theorem applies to the **original analytic** normalized integrand
+$f_N=(H/r-2)w e^{-BE}$. It requires a verified retained union with $m$ components,
+total length $L$, and omitted integral at most $\epsilon/4$.
+Construction and verification are charged. Endpoints need explicit rational
+or quadratic-algebraic descriptions of at most $P_c$ bits, and boundary errors
+must be included.
+
+The local panel bound is $m+128\lceil\sqrt B\rceil L$. Polynomial additional
+bit cost is conditional on validated polynomial-cost arithmetic and on a
+cover whose construction, verification, descriptions, and
+$m+\lceil\sqrt B\rceil L$ are polynomial in input length. No such global
+cover or implemented Taylor/DFT evaluator is supplied.
+
+The separate $K>\sqrt N/25$ bound concerns only independently summed
+sine-range panel upper certificates with the stated target. Its
+$K>2^{1018}$ consequence at 2048 bits is not a lower bound for arbitrary
+integrators, correlated certificates, or factorization.
+
+The Taylor/DFT criterion does not automatically extend to $J_N$: absolute-value
+cusps at positive-energy critical points and the limiting behavior near an
+energy zero require additional branch, regularity, and numerical analysis.
+
+[Cost proof and exact model](proofs/cost-certificate.md) ·
+[Independent cost review](audits/global-cost-cross-review.md) ·
+[Cost review receipt](audits/cost-review-receipt.json)
+
+## New finite checks, with separate scopes
+
+| Record | Scope |
 |---|---|
-| Normalizer constants | 19 exact rational comparisons, reproduced exactly |
-| Revision-2 constants | 13 fixed exact comparisons for the stated specialization; zero modulus trials and zero integral evaluations |
-| Independent proof diagnostics | 21 supplemental exact comparisons; the full theorem rests on the written proof |
-| Block certificates | Two fixed certificates for N=5353: exclude [57,63] and retain the factor-containing [52,54] |
-| Rational grid certificate | 89 exact checks for the known N=2491 example; all non-timing fields replay exactly |
-| Supplemental arithmetic audit | 484 exact endpoint and known-value comparisons; no correctness fault found for the fixed certificate |
+| [30 global constant checks](data/global_constants_results.json) | Exact integer/rational coefficients and margins in the written refinement proofs |
+| [12 cost constant checks](data/cost_constants_results.json) | Exact comparisons for the restricted panel model and conditional cover specification |
+| [17 independent refinement comparisons](data/global_refinements_audit_results.json) | Constants supplementing an independent written review of all three refinement theorems |
+| [48 profile comparisons](data/profile_exact_checks_results.json) | Parameters, complete accounting, error budgets, mass fractions, retained width, and omission-error inequalities on four fixed inputs |
+| [47 ablation comparisons](data/profile_forms_comparison.json) | Nested enclosures, unchanged partitions/counts, known-value post-checks, and replay on the same four inputs |
 
-The block and grid certificates use Python integer/Fraction arithmetic and
-integer square roots, with explicitly proved real-analysis inequalities. They
-use no numerical transcendental library. The grid program's Machin identity
-also needs a first-quadrant branch argument; the paper supplies it explicitly.
-The continuous-moment comparison invokes the written concentration theorem.
-These certificates do not formally verify Python, the mathematical lemmas, or
-an arbitrary input family.
+The first three programs construct no modulus and evaluate no integral.
+Their finite comparisons supplement written real/complex analysis; they do
+not formally verify the calculus or an arbitrary input family.
 
-[Block source](code/block_fixture.py) · [Grid source](code/rational_counterexample.py) ·
-[484-check source](code/rational_audit_checks.py) · [Audit](audits/rational-audit.json).
+The previous 19 normalizer checks, 21 independent diagnostics, two block
+certificates, 89 rational grid checks, 484 supplemental arithmetic checks,
+original N = 15 numerical record, and 13 revision-2 comparisons retain their
+original scopes. Their scientific source and result records are preserved.
 
-## One bounded single-integral illustration
+## Actual numerical input range and observations
 
-The sole and largest centered-integral numerical trial is **N=15**. Revision 2
-adds no integration trial and preserves the earlier result bytes. The program directly encloses the
-centered integral Y_B and computes no normalizer integral. It uses a complete
-dyadic partition, interval scalar propagation, a fresh endpoint accumulation,
-and exact rational coverage checks. The known factors appear only after the
-integration, when sign-aware rational inequalities verify the algebraic value
-64 - 16 sqrt(15).
+The new original-form input list is exactly **15, 35, 77, 143**. It repeats
+N = 15 and adds **three unique inputs**. The largest is **143, eight bits**.
+A separate **four-run** cancellation-free ablation uses the same list.
+Neither program accepts a general target or generates cryptographic inputs.
 
-The saved run uses 327 panels and 653 interval evaluations. The final interval
-contains Q and has midpoint radius below 0.047892. The exact decimal estimate
-2.03267 has a separately checked error below 0.047894 < 1/16. All non-timing
-and non-RSS fields reproduce in fresh processes.
+All four original-form calculations finish within the predeclared
+20,000-panel and 30-online-second caps per input. Panel counts are
+327, 325, 1,296, and 334; evaluation counts are 653, 649, 2,591, and 667.
+Every saved final Q-radius is below 1/16.
 
-This calculation uses **mpmath.iv 1.3.0 at 50 decimal digits**, an experimental
-arithmetic backend. Its interval and transcendental operations remain trust
-assumptions. Exact post-checks do not make the calculation formally verified.
-The fixed four-bit run supports no runtime scaling inference.
+The numerical records retain the older analytical allowance of **1/32**.
+They were not reprocessed under the stronger revision-3 theorem and are not
+numerical realizations of the 2048-bit 0.0254 bound.
 
-[Explanation](proofs/single-integral-fixture.md) · [Source](code/single_integral_fixture.py) ·
-[Result](data/single_integral_fixture_results.json) · [Replay](audits/single-integral-replay-audit.json) ·
-[Independent review](audits/single-integral-root-review.json).
+Each completed partition has one zero-retaining panel with width below
+$1/(100\sqrt B)$. The other panels have strictly positive interval energy
+lower bounds yet carry more than 96% of the total normalizer mass.
+Omitting them exceeds 100 sufficient sum-error tolerances in every fixture.
+These inequalities use recorded outward interval endpoints and the written
+normalizer theorem. They show a finite omission-rule failure, not a universal
+asymptotic lower bound.
 
-## Reproduction and publication review
+The cancellation-free forms define the same exact estimator. Every partition,
+panel count, and evaluation count remains unchanged. New intervals are nested,
+with positive Q-radius reductions below $10^{-40}$. No integration-work
+reduction or runtime-speedup claim follows.
 
-Run `python reproduce.py` after installing `requirements.txt`. It stages all
-four unchanged scientific programs in a temporary directory, compares every
-non-timing/non-RSS field, and verifies that frozen inputs remain unchanged.
-The separate command `python code/rational_audit_checks.py` repeats the 484
-bounded arithmetic checks. Neither helper accepts target arguments.
+[Diagnostic report](proofs/bounded_profiles_report.md) ·
+[Main record](data/bounded_centered_profiles_results.json) ·
+[Ablation record](data/cancellation_free_profiles_results.json) ·
+[Diagnostic inventory](audits/diagnostics-inventory.json) ·
+[Independent diagnostic receipt](audits/root-diagnostics-review.json)
 
-The revision's additional command `python reproduce_revision.py` copies its
-fixed small-constant program to a temporary directory, verifies the full JSON
-byte for byte, and checks that its frozen inputs are unchanged. It accepts no
-arguments. The original four-program helper and scientific evidence remain
-unchanged.
+## Arithmetic and resource trust boundaries
 
-Tectonic compiled the revised manuscript without warnings, errors, or
-box overflow alerts. Every revised page was reviewed visually. The original
-uniform proof and the new corollary received independent mathematical review. The
-[PDF review record](pdf-review.json) preserves the source-workspace paths of
-temporary render images; those images are not public package members.
+The interval calculations use **mpmath.iv 1.3.0 at 50 decimal digits**, an
+experimental backend. Its interval/transcendental operations and the analytic
+theorems remain trusted inputs. Exact endpoint and algebraic containment
+checks do not formally verify them.
 
-The [publication manifest](publication-manifest.json) maps the preserved
-source files to this organized layout and identifies the unchanged prior
-evidence. [Publication checks](publication-checks.json) record the local link,
-hash and archive checks. The root homepage and all earlier projects are
-preserved. The prior collision-distance packaging repair is already part of
-the base revision and receives no further change here.
+All six cost categories are documented in the diagnostic report. Timings are
+observations on fixed tiny inputs. Interpreter startup, standard-library
+imports, output serialization, and separate replay are excluded as stated.
+RSS is a process-wide high-water mark and may be inherited by later fixtures.
+No scaling inference is made. All six costs of a completed 2048-bit evaluation
+remain unmeasured.
 
-The reading page is responsive by construction. Browser rendering was not
-visually checked because the available Chromium launcher lacks its binary.
-MathJax uses a CDN; its runtime loading was not tested here.
+## Reproduction and publication records
 
-## Limits and attribution
+Run the new wrapper after installing the listed dependency:
 
-Laplace analysis is classical background. The rational-tangent short-interval
-method is explicitly attributed to Hiary (2016); no new N^(1/3) factoring
-algorithm or exponent is claimed. The local block results are not universal
-lower bounds on evaluators or factorization.
+    python -m pip install -r requirements.txt
+    python reproduce_revision3.py
 
-No large-modulus or 2048-bit recovery trial, formal-verification result,
-literature-priority result, or general efficient classical factoring algorithm
-is claimed. The all-size mathematical guarantee and its 2048-bit specialization
-do not establish feasible integration at cryptographic sizes.
+It stages unchanged scientific files in a temporary flat layout, checks the
+three constant programs and both profile replay helpers, compares their
+records, and verifies saved evidence is unchanged. It accepts no arguments.
+The historical [original helper](reproduce.py) and
+[revision-2 helper](reproduce_revision.py) remain available.
 
-[Reading page](index.html) · [Paper](paper.pdf) · [Detailed note](README.md) · [Complete archive](source.zip)
+Profile replays compare all non-timing/non-RSS numerical fields. The
+exact-check replay excludes only the source-record hash changed by newly
+measured times; the rational conclusions are identical. The saved main and
+ablation replay receipts describe their precise comparison scopes.
+
+The [publication manifest](publication-manifest.json) identifies preserved
+scientific files and new artifacts. [Publication checks](publication-checks.json)
+record final package/link/hash checks. The [PDF review record](pdf-review.json)
+records the final build and rendered-page review; this document does not
+substitute for that record.
+
+The reading page uses responsive structure and MathJax. No rendered-browser
+review or successful CDN loading is claimed. The curated homepage and earlier
+projects are outside this revision's scientific changes.
+
+## Attribution and limits
+
+Laplace analysis is classical background, and the reciprocal rational-tangent
+antecedent is attributed to Hiary (2016). No novel factoring exponent,
+literature-priority claim, universal factoring lower bound, proof-assistant
+verification, or general efficient classical factorization algorithm is
+asserted.
+
+[Paper](paper.pdf) · [Reading page](index.html) · [Detailed note](README.md) ·
+[Complete source package](source.zip)

@@ -4,7 +4,7 @@
 
 [Reading page](moment-normalization/) · [Revised paper](moment-normalization/paper.pdf) · [LaTeX](moment-normalization/paper.tex) · [Complete package](moment-normalization/source.zip) · [Verification scope](moment-normalization/verification.md)
 
-Revision 2 specializes the uniform proof to a 2048-bit product of distinct 1024-bit odd primes: exact-integral squared-distance error is below 0.001385, and an explicit numerical error budget would yield total error below 0.027. Feasible integration and factor recovery at that size remain unproved. The largest centered-integral numerical test is unchanged at N=15; all earlier exact certificates and evidence are preserved.
+Revision 3 sharpens the original estimator to analytical error below 3/820000 for the stated 2048-bit two-prime family. A separate Jacobian-weight theorem remains unimplemented, while a conditional cover theorem charges global construction, omitted mass, and retained work. Four fixed original-form inputs through N=143 (eight bits) pass the earlier numerical budget; a four-run cancellation-free ablation preserves every partition and evaluation count. Feasible 2048-bit evaluation and factor recovery remain unresolved.
 
 ## Certifying the Moment: Numerical Evidence and Evaluation Costs
 

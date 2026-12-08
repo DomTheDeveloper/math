@@ -2,183 +2,394 @@
   "title": "Universal Normalization of Hyperbola Moments",
   "author": "Dom the Developer",
   "date": "2026-12-08",
-  "revision": 2,
+  "revision": 3,
   "canonical_url": "https://domthedeveloper.com/math/problems/rsa/moment-normalization/",
-  "repository_base_commit": "a4c398689c939c2ffc3d64f67c7fcee9a0a38575",
-  "repository_base_tree": "9753ab0a2b735ba4d3b7fde8edf6bd20e7065803",
-  "previous_revision_pdf_sha256": "07b98b3b6d5f3f6420a7e927aa93bb9dbbfc2685520a55c7dced0361d3e50c0f",
+  "repository_base_commit": "19d5fceae16f0562d6b4f4fa34daad50370a94dc",
+  "repository_base_tree": "3b52121d58dc9d6169a94b9daad83c9bf6a9f756",
+  "previous_revision_pdf_sha256": "d49d88da971c4bacac5bd10626d7c6aa9f82c28e622ec3c9bdd2f98d1616c529",
   "preserved_prior_evidence": [
     {
-      "source_path": "reproduce.py",
-      "publication_path": "reproduce.py",
-      "sha256": "f67aa6c4ae6e9bef970fce6c699d7462bda1c37fe35e97e8c1ac91b02e083e51",
-      "bytes": 2762,
-      "preserved_exactly": true
-    },
-    {
-      "source_path": "requirements.txt",
-      "publication_path": "requirements.txt",
-      "sha256": "2af1cf6a453480d1871517b43bfb230ef01f7b5ff499fb54469b20bdba6f1ddb",
-      "bytes": 90,
-      "preserved_exactly": true
-    },
-    {
-      "source_path": "normalizer_derivation.md",
-      "publication_path": "proofs/normalizer.md",
-      "sha256": "eeeea7b440ac52072d2bfb95b264449be02d4e00ee79f3c8d006c4bb8cf5ee29",
-      "bytes": 16008,
-      "preserved_exactly": true
-    },
-    {
-      "source_path": "block_derivation.md",
-      "publication_path": "proofs/blocks.md",
-      "sha256": "2aaa59da3846358b125e41e971c9d37051f1b919523d95f32fa09624ec90d116",
-      "bytes": 14556,
-      "preserved_exactly": true
-    },
-    {
-      "source_path": "single_integral_fixture.md",
-      "publication_path": "proofs/single-integral-fixture.md",
-      "sha256": "7b41c3fe8399d72ca8cece5b0124c804eab88827ebc5c3add68d4333e6613d93",
-      "bytes": 5219,
-      "preserved_exactly": true
-    },
-    {
-      "source_path": "normalizer_constants_check.py",
-      "publication_path": "code/normalizer_constants_check.py",
-      "sha256": "f73b2f315a70191fc5a4d1cbed3d621cb82dfea937f9614abee3a0395cb9b11e",
-      "bytes": 2241,
-      "preserved_exactly": true
-    },
-    {
-      "source_path": "block_fixture.py",
-      "publication_path": "code/block_fixture.py",
-      "sha256": "4c09fcdb053e72a117a168d4379929c9049b75a10f06f97d8aeeecad451044c7",
-      "bytes": 5727,
-      "preserved_exactly": true
-    },
-    {
-      "source_path": "rational_counterexample.py",
-      "publication_path": "code/rational_counterexample.py",
-      "sha256": "88a06f3ce028e6b34e63015f8b90c15e8650268fb24625eeeb2d83e5b19eee43",
-      "bytes": 8793,
-      "preserved_exactly": true
-    },
-    {
-      "source_path": "single_integral_fixture.py",
-      "publication_path": "code/single_integral_fixture.py",
-      "sha256": "ce09fe1150725ec0db57b9ccbcdfcc6586f81df3647d9c99a728b6b0ed3554d5",
-      "bytes": 10551,
-      "preserved_exactly": true
-    },
-    {
-      "source_path": "rational_audit_checks.py",
-      "publication_path": "code/rational_audit_checks.py",
-      "sha256": "9c7e3a028f7e3dd39f37364402fcf882f1cc4537a954d812585bc658875c0470",
-      "bytes": 2918,
-      "preserved_exactly": true
-    },
-    {
-      "source_path": "normalizer_constants_results.json",
-      "publication_path": "data/normalizer_constants_results.json",
-      "sha256": "070396c64c03dfaddc68dc041517886378719542d236398042ba1293107a3a02",
-      "bytes": 1097,
-      "preserved_exactly": true
-    },
-    {
-      "source_path": "block_fixture_results.json",
-      "publication_path": "data/block_fixture_results.json",
-      "sha256": "f580a1ebfc0d69f9e6b5604af8e4dd039fef8938abedf580230ab62193513356",
-      "bytes": 3098,
-      "preserved_exactly": true
-    },
-    {
-      "source_path": "rational_counterexample_results.json",
-      "publication_path": "data/rational_counterexample_results.json",
-      "sha256": "3af56338f8f73541b8b5a8e2a08163fe6621e011192e2fc96d34236edff89fc5",
-      "bytes": 22111,
-      "preserved_exactly": true
-    },
-    {
-      "source_path": "single_integral_fixture_results.json",
-      "publication_path": "data/single_integral_fixture_results.json",
-      "sha256": "05517afa79592e24fde50dc358acd50e8e3652f4b46bfc9e6c045acfb51d4e9e",
-      "bytes": 19533,
-      "preserved_exactly": true
-    },
-    {
-      "source_path": "normalizer-independent-audit.md",
-      "publication_path": "audits/normalizer-independent-audit.md",
-      "sha256": "966f30c0f1641c4015b549f17d590fba6bd82584f2d579b2c0d123b24b2d1238",
-      "bytes": 5153,
-      "preserved_exactly": true
-    },
-    {
-      "source_path": "normalizer-independent-audit.json",
+      "source_commit": "19d5fceae16f0562d6b4f4fa34daad50370a94dc",
       "publication_path": "audits/normalizer-independent-audit.json",
-      "sha256": "c9addb5d1e1ceca533a76d514b881abb7a4c4000cea7319043bd45e9b96af937",
       "bytes": 2717,
+      "sha256": "c9addb5d1e1ceca533a76d514b881abb7a4c4000cea7319043bd45e9b96af937",
       "preserved_exactly": true
     },
     {
-      "source_path": "rational-audit.json",
+      "source_commit": "19d5fceae16f0562d6b4f4fa34daad50370a94dc",
+      "publication_path": "audits/normalizer-independent-audit.md",
+      "bytes": 5153,
+      "sha256": "966f30c0f1641c4015b549f17d590fba6bd82584f2d579b2c0d123b24b2d1238",
+      "preserved_exactly": true
+    },
+    {
+      "source_commit": "19d5fceae16f0562d6b4f4fa34daad50370a94dc",
       "publication_path": "audits/rational-audit.json",
-      "sha256": "d4d92ffdb033e186f7609bfa36db425dad5aa39da3745f8113289131539aa605",
       "bytes": 2099,
+      "sha256": "d4d92ffdb033e186f7609bfa36db425dad5aa39da3745f8113289131539aa605",
       "preserved_exactly": true
     },
     {
-      "source_path": "single-integral-replay-audit.json",
+      "source_commit": "19d5fceae16f0562d6b4f4fa34daad50370a94dc",
       "publication_path": "audits/single-integral-replay-audit.json",
-      "sha256": "54d0184ef850dcf181b87a57472c5074449cecb167f6e545a3befe1d07ffb573",
       "bytes": 811,
+      "sha256": "54d0184ef850dcf181b87a57472c5074449cecb167f6e545a3befe1d07ffb573",
       "preserved_exactly": true
     },
     {
-      "source_path": "single-integral-root-review.json",
+      "source_commit": "19d5fceae16f0562d6b4f4fa34daad50370a94dc",
       "publication_path": "audits/single-integral-root-review.json",
-      "sha256": "521fe16925f609f1d51a1ed4811082f96f55f04c44bd9b24c2b32da50eda3cf4",
       "bytes": 661,
-      "preserved_exactly": true
-    }
-  ],
-  "new_audit_artifacts": [
-    {
-      "source_path": "bit2048_corollary.md",
-      "publication_path": "proofs/2048-corollary.md",
-      "bytes": 6263,
-      "sha256": "f35fa5861403bd7e32bb2de501ba53cd93d08a89256fe08638d0a8aa2b4a7d21",
+      "sha256": "521fe16925f609f1d51a1ed4811082f96f55f04c44bd9b24c2b32da50eda3cf4",
       "preserved_exactly": true
     },
     {
-      "source_path": "bit2048_constants_check.py",
+      "source_commit": "19d5fceae16f0562d6b4f4fa34daad50370a94dc",
       "publication_path": "code/bit2048_constants_check.py",
       "bytes": 4562,
       "sha256": "c06cd9df5afcc55b3a8e1c6871ceaa117c51779ebddf293c508c0a4939c7d232",
       "preserved_exactly": true
     },
     {
-      "source_path": "bit2048_constants_results.json",
+      "source_commit": "19d5fceae16f0562d6b4f4fa34daad50370a94dc",
+      "publication_path": "code/block_fixture.py",
+      "bytes": 5727,
+      "sha256": "4c09fcdb053e72a117a168d4379929c9049b75a10f06f97d8aeeecad451044c7",
+      "preserved_exactly": true
+    },
+    {
+      "source_commit": "19d5fceae16f0562d6b4f4fa34daad50370a94dc",
+      "publication_path": "code/normalizer_constants_check.py",
+      "bytes": 2241,
+      "sha256": "f73b2f315a70191fc5a4d1cbed3d621cb82dfea937f9614abee3a0395cb9b11e",
+      "preserved_exactly": true
+    },
+    {
+      "source_commit": "19d5fceae16f0562d6b4f4fa34daad50370a94dc",
+      "publication_path": "code/rational_audit_checks.py",
+      "bytes": 2918,
+      "sha256": "9c7e3a028f7e3dd39f37364402fcf882f1cc4537a954d812585bc658875c0470",
+      "preserved_exactly": true
+    },
+    {
+      "source_commit": "19d5fceae16f0562d6b4f4fa34daad50370a94dc",
+      "publication_path": "code/rational_counterexample.py",
+      "bytes": 8793,
+      "sha256": "88a06f3ce028e6b34e63015f8b90c15e8650268fb24625eeeb2d83e5b19eee43",
+      "preserved_exactly": true
+    },
+    {
+      "source_commit": "19d5fceae16f0562d6b4f4fa34daad50370a94dc",
+      "publication_path": "code/single_integral_fixture.py",
+      "bytes": 10551,
+      "sha256": "ce09fe1150725ec0db57b9ccbcdfcc6586f81df3647d9c99a728b6b0ed3554d5",
+      "preserved_exactly": true
+    },
+    {
+      "source_commit": "19d5fceae16f0562d6b4f4fa34daad50370a94dc",
       "publication_path": "data/bit2048_constants_results.json",
       "bytes": 2325,
       "sha256": "8399668b29dc342f3df99451d361c360e4e25eced33bcabad3997392cbbdc98d",
+      "preserved_exactly": true
+    },
+    {
+      "source_commit": "19d5fceae16f0562d6b4f4fa34daad50370a94dc",
+      "publication_path": "data/block_fixture_results.json",
+      "bytes": 3098,
+      "sha256": "f580a1ebfc0d69f9e6b5604af8e4dd039fef8938abedf580230ab62193513356",
+      "preserved_exactly": true
+    },
+    {
+      "source_commit": "19d5fceae16f0562d6b4f4fa34daad50370a94dc",
+      "publication_path": "data/normalizer_constants_results.json",
+      "bytes": 1097,
+      "sha256": "070396c64c03dfaddc68dc041517886378719542d236398042ba1293107a3a02",
+      "preserved_exactly": true
+    },
+    {
+      "source_commit": "19d5fceae16f0562d6b4f4fa34daad50370a94dc",
+      "publication_path": "data/rational_counterexample_results.json",
+      "bytes": 22111,
+      "sha256": "3af56338f8f73541b8b5a8e2a08163fe6621e011192e2fc96d34236edff89fc5",
+      "preserved_exactly": true
+    },
+    {
+      "source_commit": "19d5fceae16f0562d6b4f4fa34daad50370a94dc",
+      "publication_path": "data/single_integral_fixture_results.json",
+      "bytes": 19533,
+      "sha256": "05517afa79592e24fde50dc358acd50e8e3652f4b46bfc9e6c045acfb51d4e9e",
+      "preserved_exactly": true
+    },
+    {
+      "source_commit": "19d5fceae16f0562d6b4f4fa34daad50370a94dc",
+      "publication_path": "proofs/2048-corollary.md",
+      "bytes": 6263,
+      "sha256": "f35fa5861403bd7e32bb2de501ba53cd93d08a89256fe08638d0a8aa2b4a7d21",
+      "preserved_exactly": true
+    },
+    {
+      "source_commit": "19d5fceae16f0562d6b4f4fa34daad50370a94dc",
+      "publication_path": "proofs/blocks.md",
+      "bytes": 14556,
+      "sha256": "2aaa59da3846358b125e41e971c9d37051f1b919523d95f32fa09624ec90d116",
+      "preserved_exactly": true
+    },
+    {
+      "source_commit": "19d5fceae16f0562d6b4f4fa34daad50370a94dc",
+      "publication_path": "proofs/normalizer.md",
+      "bytes": 16008,
+      "sha256": "eeeea7b440ac52072d2bfb95b264449be02d4e00ee79f3c8d006c4bb8cf5ee29",
+      "preserved_exactly": true
+    },
+    {
+      "source_commit": "19d5fceae16f0562d6b4f4fa34daad50370a94dc",
+      "publication_path": "proofs/single-integral-fixture.md",
+      "bytes": 5219,
+      "sha256": "7b41c3fe8399d72ca8cece5b0124c804eab88827ebc5c3add68d4333e6613d93",
+      "preserved_exactly": true
+    },
+    {
+      "source_commit": "19d5fceae16f0562d6b4f4fa34daad50370a94dc",
+      "publication_path": "reproduce.py",
+      "bytes": 2762,
+      "sha256": "f67aa6c4ae6e9bef970fce6c699d7462bda1c37fe35e97e8c1ac91b02e083e51",
+      "preserved_exactly": true
+    },
+    {
+      "source_commit": "19d5fceae16f0562d6b4f4fa34daad50370a94dc",
+      "publication_path": "reproduce_revision.py",
+      "bytes": 1644,
+      "sha256": "063bea75c027a25ec845260cb6f88e11e1d9e4b232a203b4d500d8fd450e8fad",
+      "preserved_exactly": true
+    },
+    {
+      "source_commit": "19d5fceae16f0562d6b4f4fa34daad50370a94dc",
+      "publication_path": "requirements.txt",
+      "bytes": 90,
+      "sha256": "2af1cf6a453480d1871517b43bfb230ef01f7b5ff499fb54469b20bdba6f1ddb",
+      "preserved_exactly": true
+    }
+  ],
+  "new_frozen_scientific_artifacts": [
+    {
+      "source_path": "global/global-moment-refinements.md",
+      "publication_path": "proofs/global-moment-refinements.md",
+      "bytes": 10305,
+      "sha256": "18a4c0ef8dfe8634bb7e4ca13fb57d9de77f8cd5ff2da34714e6170bac8798b9",
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "global/global_constants_check.py",
+      "publication_path": "code/global_constants_check.py",
+      "bytes": 3159,
+      "sha256": "7ccb5ed8ea3c90e252da91204b02e04aa5c8b3cab806b72b6a5bd748ec1b31ff",
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "global/global_constants_results.json",
+      "publication_path": "data/global_constants_results.json",
+      "bytes": 1856,
+      "sha256": "f4c618e75cdb1f6d54695df828af84111f5fc8dc4cc34ebc035e2f2f0f43c49b",
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "global/global_constants_replay.json",
+      "publication_path": "audits/global-constants-replay.json",
+      "bytes": 230,
+      "sha256": "a167dae92efb690688d1f09498c09737e60d8996a963da04f8cda6295ad296a5",
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "global/cost-cross-review.md",
+      "publication_path": "audits/global-cost-cross-review.md",
+      "bytes": 2772,
+      "sha256": "a87ff1d7d961b109f0db53f96fd40f84213a82e39f7048a7bc66af78faa1393a",
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "cost/cost_certificate.md",
+      "publication_path": "proofs/cost-certificate.md",
+      "bytes": 10667,
+      "sha256": "03650cf1e75c7ee3f47a6476add3a01d0c4d282b42a4f28811c5e3907556e9b5",
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "cost/cost_constants_check.py",
+      "publication_path": "code/cost_constants_check.py",
+      "bytes": 2369,
+      "sha256": "995a9da4be068641e761a9df1cf11066b4f93bc5c60e427a38392b9b3d78b68c",
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "cost/cost_constants_results.json",
+      "publication_path": "data/cost_constants_results.json",
+      "bytes": 1026,
+      "sha256": "28c7033bac0a80595bd5abada07028d862e930a1a5e0e9d3986b38481cc76404",
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "cost/sharper_bound_cross_review.md",
+      "publication_path": "audits/sharper-bound-cross-review.md",
+      "bytes": 3033,
+      "sha256": "47be51559a524a2010542458b748ad1fbcc879694c1469df3a4da3f8c19e9ca8",
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "cost/cost_review_receipt.json",
+      "publication_path": "audits/cost-review-receipt.json",
+      "bytes": 468,
+      "sha256": "89cc38f23aa618f59367e5d3e1fa2fc38c2b5b6172688f8e207f05a4b20e974d",
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "cost/global_refinements_independent_audit.md",
+      "publication_path": "audits/global-refinements-independent-audit.md",
+      "bytes": 6045,
+      "sha256": "f3cab47747c018730cb71e7c37eaa5a3b3fde9a931a7e972e449ff3d08d702f8",
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "cost/global_refinements_audit_check.py",
+      "publication_path": "code/global_refinements_audit_check.py",
+      "bytes": 3045,
+      "sha256": "d153dd364cbda276a74f2d39b954b7b1309bcf78dd9a5723ee6f0ce0a43504bf",
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "cost/global_refinements_audit_results.json",
+      "publication_path": "data/global_refinements_audit_results.json",
+      "bytes": 1519,
+      "sha256": "817b0d78db5d815d958281b07d928eff51146dff689c51a1834d693708bfcc2b",
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "diagnostics/diagnostics_inventory.json",
+      "publication_path": "audits/diagnostics-inventory.json",
+      "bytes": 2336,
+      "sha256": "ad5f6f50e3be040492cf83a9cd0cb7099a6ca834eaea98d584cd0ca5e3e9e695",
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "root-diagnostics-review.json",
+      "publication_path": "audits/root-diagnostics-review.json",
+      "bytes": 328,
+      "sha256": "7e051e63bd11511ba0856d19cb1d5dfc85fd590411a3c5e7c6ada5a6fbe44677",
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "diagnostics/bounded_centered_profiles.py",
+      "publication_path": "code/bounded_centered_profiles.py",
+      "bytes": 13991,
+      "sha256": "b191dfa7c6d06b86392ad33281ac1083346bf410ab4d2756b1ff72a88c2a3646",
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "diagnostics/bounded_centered_profiles_results.json",
+      "publication_path": "data/bounded_centered_profiles_results.json",
+      "bytes": 167209,
+      "sha256": "ae17dc76d42c2e7d6f22ae11705be1d692a069bf9e4650891b5f35337a25d825",
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "diagnostics/profile_exact_checks.py",
+      "publication_path": "code/profile_exact_checks.py",
+      "bytes": 5466,
+      "sha256": "1ff51fd9af3adfd88889297a4502b4c9afadc71ba0cc554b34012ecd224de68d",
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "diagnostics/profile_exact_checks_results.json",
+      "publication_path": "data/profile_exact_checks_results.json",
+      "bytes": 6096,
+      "sha256": "d2cecd1810bec9d14b062dbd05b70b93d2feb40a63a86e22183a32d17b520fa3",
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "diagnostics/replay_profiles.py",
+      "publication_path": "code/replay_profiles.py",
+      "bytes": 3504,
+      "sha256": "a58832ff31e6695638826cf8b566159efcf683e595672972a9d48eb82ce6f7b4",
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "diagnostics/bounded_centered_profiles_replay.json",
+      "publication_path": "audits/bounded_centered_profiles_replay.json",
+      "bytes": 1185,
+      "sha256": "e9f619214713da4fbe41f765f480828a0e5e00a1f66dec7520a21781d769edac",
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "diagnostics/cancellation_free_profiles.py",
+      "publication_path": "code/cancellation_free_profiles.py",
+      "bytes": 14120,
+      "sha256": "58fecdf8ad0e8ea714cbfe1be95b5b1fb13068120df8fc40e337ca1f6a4ad867",
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "diagnostics/cancellation_free_profiles_results.json",
+      "publication_path": "data/cancellation_free_profiles_results.json",
+      "bytes": 167272,
+      "sha256": "5bae68156197f6b7baf01b7c6cf5bc67aa190f8ca6d5b930c1f35a144f5b5afa",
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "diagnostics/compare_profile_forms.py",
+      "publication_path": "code/compare_profile_forms.py",
+      "bytes": 4862,
+      "sha256": "662f0864bf5a020662303b9be4e78937902ba42a26c74c1ebb5e296fc231f8c2",
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "diagnostics/profile_forms_comparison.json",
+      "publication_path": "data/profile_forms_comparison.json",
+      "bytes": 3551,
+      "sha256": "f94c4b3e05f69010aaabf43d61fe92237479c232b9cdf6387b6d61b0a5f6dd2d",
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "diagnostics/bounded_profiles_report.md",
+      "publication_path": "proofs/bounded_profiles_report.md",
+      "bytes": 8941,
+      "sha256": "b438ade5fb8979e40277f320d4712812b65a50c6d1d0cf4a94300b69f1e4c2d5",
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "figures/profiles.pdf",
+      "publication_path": "figures/profiles.pdf",
+      "bytes": 23233,
+      "sha256": "5d7d560fa7a2904a251a2af6e486dcf3e913e2e2d4933ab4a8097a4f2240bc2c",
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "figures/profiles.png",
+      "publication_path": "figures/profiles.png",
+      "bytes": 93789,
+      "sha256": "41882a4f34c68afc607be154255cf55e4c23af59f41fcb66256bd728e933b1f3",
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "figures/figures.py",
+      "publication_path": "figures/figures.py",
+      "bytes": 6088,
+      "sha256": "64b1e056a8f803835b1de635fc79a88dada101d867eda6827aaa1ff4e3268c59",
       "preserved_exactly": true
     }
   ],
   "revised_manuscript": {
     "paper.pdf": {
-      "bytes": 133845,
-      "sha256": "d49d88da971c4bacac5bd10626d7c6aa9f82c28e622ec3c9bdd2f98d1616c529"
+      "bytes": 195102,
+      "sha256": "7447845a09dfee27c1948c6442be608073a05616dbf740540c7e3ca0e1dad21d"
     },
     "paper.tex": {
-      "bytes": 35995,
-      "sha256": "110b375792d3790dd3432d6948d5db5472445213bb228e7b78a3b4fe1e5e953c"
+      "bytes": 54769,
+      "sha256": "4aedf72dd4ed26dfdc82835aa3c1e375a814805d6c4fd3ed500f1c58411c5702"
     }
   },
   "publication_files_revised": [
     "README.md",
     "index.html",
     "verification.md",
+    "revision-2.md",
     "pdf-review.json",
     "publication-manifest.json",
     "publication-checks.json",
@@ -186,11 +397,40 @@
     "source.zip"
   ],
   "publication_files_added": [
-    "revision-2.md",
-    "reproduce_revision.py"
+    "revision-3.md",
+    "reproduce_revision3.py",
+    "audits/publication-r3-replay.json"
   ],
-  "scope": "Same canonical project, original publication date and public byline. A proved analytical specialization and conditional numerical implication; no feasible 2048-bit integration or recovery result.",
-  "largest_centered_integral_numerical_test": 15,
-  "new_integral_trials": 0,
-  "new_moduli_constructed_or_tested": 0
+  "scope": "Same canonical project, original publication date and sole public byline. Sharper analytical bounds, a conditional cover theorem, a restricted-model lower bound and four tiny numerical diagnostics. No feasible 2048-bit evaluation or factor recovery result.",
+  "largest_centered_integral_numerical_test": 143,
+  "largest_centered_integral_numerical_test_bits": 8,
+  "fixed_original_form_inputs": [
+    15,
+    35,
+    77,
+    143
+  ],
+  "repeated_prior_input": 15,
+  "additional_unique_inputs": [
+    35,
+    77,
+    143
+  ],
+  "original_form_runs": 4,
+  "separate_cancellation_free_ablation_runs": 4,
+  "new_checks": {
+    "global_constants": 30,
+    "cost_constants": 12,
+    "independent_refinement_constants": 17,
+    "main_endpoint_checks": 48,
+    "ablation_comparison_checks": 47
+  },
+  "exact_expression_2048_Q_error_bound": "3/820000",
+  "conditional_numerical_2048_Q_error_bound": "127/5000",
+  "alternative_Jacobian_exact_expression_2048_Q_error_bound": "9/(4100000*N)",
+  "Jacobian_weight_implemented": false,
+  "general_target_interface": false,
+  "large_modulus_trials": 0,
+  "factor_recovery_claimed": false,
+  "formal_verification": false
 }

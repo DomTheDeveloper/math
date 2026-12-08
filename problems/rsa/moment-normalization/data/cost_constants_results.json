@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "author": "Dom the Developer",
+  "scope": "Fixed constants for a restricted integration model and a conditional cover theorem.",
+  "arithmetic": "Exact Python integer and Fraction arithmetic.",
+  "checks": {
+    "left_band_amplitude": true,
+    "c_upper_squared": true,
+    "sqrt5_upper_squared": true,
+    "global_amplitude_majorant": true,
+    "inverse_sqrt2_upper_squared": true,
+    "left_band_width_majorant": true,
+    "minimum_parameter_above_upper_target_threshold": true,
+    "complex_exponential_majorant": true,
+    "normalized_complex_amplitude_majorant": true,
+    "retained_panel_multiplier": true,
+    "combined_truncation_aliasing_majorant": true,
+    "bit2048_model_count_comparison": true
+  },
+  "check_count": 12,
+  "moduli_constructed_or_tested": 0,
+  "integral_evaluations": 0,
+  "factor_search_performed": false,
+  "universal_factoring_lower_bound_claimed": false,
+  "efficient_cover_constructed": false,
+  "formal_verification": false,
+  "timing_or_scaling_measurement": false
+}

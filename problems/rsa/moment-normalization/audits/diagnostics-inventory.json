@@ -1,0 +1,78 @@
+{
+  "status": "FROZEN_READY_FOR_REVIEW",
+  "author": "Dom the Developer",
+  "fixed_inputs": [
+    15,
+    35,
+    77,
+    143
+  ],
+  "largest_bitlength": 8,
+  "large_modulus_trials": 0,
+  "factor_search": false,
+  "main_exact_checks": 48,
+  "ablation_comparison_checks": 47,
+  "main_and_ablation_replays": "PASS",
+  "report": "bounded_profiles_report.md",
+  "files": [
+    {
+      "name": "bounded_centered_profiles.py",
+      "bytes": 13991,
+      "sha256": "b191dfa7c6d06b86392ad33281ac1083346bf410ab4d2756b1ff72a88c2a3646"
+    },
+    {
+      "name": "bounded_centered_profiles_results.json",
+      "bytes": 167209,
+      "sha256": "ae17dc76d42c2e7d6f22ae11705be1d692a069bf9e4650891b5f35337a25d825"
+    },
+    {
+      "name": "profile_exact_checks.py",
+      "bytes": 5466,
+      "sha256": "1ff51fd9af3adfd88889297a4502b4c9afadc71ba0cc554b34012ecd224de68d"
+    },
+    {
+      "name": "profile_exact_checks_results.json",
+      "bytes": 6096,
+      "sha256": "d2cecd1810bec9d14b062dbd05b70b93d2feb40a63a86e22183a32d17b520fa3"
+    },
+    {
+      "name": "replay_profiles.py",
+      "bytes": 3504,
+      "sha256": "a58832ff31e6695638826cf8b566159efcf683e595672972a9d48eb82ce6f7b4"
+    },
+    {
+      "name": "bounded_centered_profiles_replay.json",
+      "bytes": 1185,
+      "sha256": "e9f619214713da4fbe41f765f480828a0e5e00a1f66dec7520a21781d769edac"
+    },
+    {
+      "name": "cancellation_free_profiles.py",
+      "bytes": 14120,
+      "sha256": "58fecdf8ad0e8ea714cbfe1be95b5b1fb13068120df8fc40e337ca1f6a4ad867"
+    },
+    {
+      "name": "cancellation_free_profiles_results.json",
+      "bytes": 167272,
+      "sha256": "5bae68156197f6b7baf01b7c6cf5bc67aa190f8ca6d5b930c1f35a144f5b5afa"
+    },
+    {
+      "name": "compare_profile_forms.py",
+      "bytes": 4862,
+      "sha256": "662f0864bf5a020662303b9be4e78937902ba42a26c74c1ebb5e296fc231f8c2"
+    },
+    {
+      "name": "profile_forms_comparison.json",
+      "bytes": 3551,
+      "sha256": "f94c4b3e05f69010aaabf43d61fe92237479c232b9cdf6387b6d61b0a5f6dd2d"
+    },
+    {
+      "name": "bounded_profiles_report.md",
+      "bytes": 8941,
+      "sha256": "b438ade5fb8979e40277f320d4712812b65a50c6d1d0cf4a94300b69f1e4c2d5"
+    }
+  ],
+  "excluded_downloaded_provenance_copies": [
+    "published_single_integral_fixture.py",
+    "published_single_integral_fixture_results.json"
+  ]
+}

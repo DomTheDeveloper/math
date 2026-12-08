@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "exact_checks": 30,
+  "fresh_process_record_byte_identical": true,
+  "record_sha256": "f4c618e75cdb1f6d54695df828af84111f5fc8dc4cc34ebc035e2f2f0f43c49b",
+  "moduli_tested": 0,
+  "integral_evaluations": 0
+}

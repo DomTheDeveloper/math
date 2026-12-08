@@ -25,7 +25,7 @@ by Dom the Developer
 
 ## Number theory
 
-- [Universal Normalization of Hyperbola Moments](problems/rsa/moment-normalization/) · [PDF](problems/rsa/moment-normalization/paper.pdf) · [LaTeX](problems/rsa/moment-normalization/paper.tex) · [Verification scope](problems/rsa/moment-normalization/verification.md) — Revision 2 adds a proved 2048-bit accuracy specialization under explicit two-1024-bit-prime hypotheses. Numerical evaluation at that size remains conditional; the largest centered-integral test is unchanged at N=15.
+- [Universal Normalization of Hyperbola Moments](problems/rsa/moment-normalization/) · [PDF](problems/rsa/moment-normalization/paper.pdf) · [LaTeX](problems/rsa/moment-normalization/paper.tex) · [Verification scope](problems/rsa/moment-normalization/verification.md) — Revision 3 sharpens the original formula, adds a separate unimplemented Jacobian-weight theorem and a conditional global-cover cost criterion, and reports four fixed inputs through N=143. Feasible 2048-bit evaluation and recovery remain unresolved.
 
 - [Certifying the Moment: Numerical Evidence and Evaluation Costs](problems/rsa/moment-evaluation/) · [PDF](problems/rsa/moment-evaluation/paper.pdf) · [LaTeX](problems/rsa/moment-evaluation/paper.tex) · [Verification scope](problems/rsa/moment-evaluation/verification.md) — Six fixed small-input interval certificates, an exact grid false-convergence example, and explicit Fourier, sampling and Taylor evaluation costs. General efficient evaluation remains unresolved.
 
