@@ -2,30 +2,12 @@
   "title": "Universal Normalization of Hyperbola Moments",
   "author": "Dom the Developer",
   "date": "2026-12-08",
-  "repository_base_commit": "3b809762b0905e442ea7d9c77c0281d6cffe0ba2",
-  "repository_base_tree": "dee095b97941d5330c598f1822dc4919d4ac67de",
-  "frozen_files": [
-    {
-      "source_path": "paper.pdf",
-      "publication_path": "paper.pdf",
-      "sha256": "07b98b3b6d5f3f6420a7e927aa93bb9dbbfc2685520a55c7dced0361d3e50c0f",
-      "bytes": 126440,
-      "preserved_exactly": true
-    },
-    {
-      "source_path": "paper.tex",
-      "publication_path": "paper.tex",
-      "sha256": "8113d457518d783dbf01d4d4ce83e22c30ac497b3da9153053fa3d3b8edc3f42",
-      "bytes": 32105,
-      "preserved_exactly": true
-    },
-    {
-      "source_path": "pdf-review.json",
-      "publication_path": "pdf-review.json",
-      "sha256": "2c94ff5ff640dc6965854ebba231dbd83ebf9e8ca4668066f0c4ae3c64dc7af3",
-      "bytes": 1906,
-      "preserved_exactly": true
-    },
+  "revision": 2,
+  "canonical_url": "https://domthedeveloper.com/math/problems/rsa/moment-normalization/",
+  "repository_base_commit": "a4c398689c939c2ffc3d64f67c7fcee9a0a38575",
+  "repository_base_tree": "9753ab0a2b735ba4d3b7fde8edf6bd20e7065803",
+  "previous_revision_pdf_sha256": "07b98b3b6d5f3f6420a7e927aa93bb9dbbfc2685520a55c7dced0361d3e50c0f",
+  "preserved_prior_evidence": [
     {
       "source_path": "reproduce.py",
       "publication_path": "reproduce.py",
@@ -160,18 +142,55 @@
       "preserved_exactly": true
     }
   ],
-  "derived_files": [
+  "new_audit_artifacts": [
     {
-      "path": "README.md",
-      "source_sha256": "3c4b44a94f7803607f52d9d1370c43d639ffca6fd16c4a410769447dd59302e7",
-      "changes": "Relative links adjusted to the organized publication layout; publication-verification links added."
+      "source_path": "bit2048_corollary.md",
+      "publication_path": "proofs/2048-corollary.md",
+      "bytes": 6263,
+      "sha256": "f35fa5861403bd7e32bb2de501ba53cd93d08a89256fe08638d0a8aa2b4a7d21",
+      "preserved_exactly": true
     },
     {
-      "path": "index.html",
-      "source_sha256": "421cc00464e9636c61cd8c5f610de6715402212f823fffd6536a96a6e7fcbc66",
-      "changes": "Relative links adjusted to the organized publication layout; publication-verification links added."
+      "source_path": "bit2048_constants_check.py",
+      "publication_path": "code/bit2048_constants_check.py",
+      "bytes": 4562,
+      "sha256": "c06cd9df5afcc55b3a8e1c6871ceaa117c51779ebddf293c508c0a4939c7d232",
+      "preserved_exactly": true
+    },
+    {
+      "source_path": "bit2048_constants_results.json",
+      "publication_path": "data/bit2048_constants_results.json",
+      "bytes": 2325,
+      "sha256": "8399668b29dc342f3df99451d361c360e4e25eced33bcabad3997392cbbdc98d",
+      "preserved_exactly": true
     }
   ],
-  "scope": "Preserve the reviewed scientific artifacts. No external write, formal verification or general efficient-evaluator claim is implied.",
-  "packaging_repair": "The same publication change repairs stale README/index hashes and the source snapshot in the earlier collision-distance project, without changing its scientific files."
+  "revised_manuscript": {
+    "paper.pdf": {
+      "bytes": 133845,
+      "sha256": "d49d88da971c4bacac5bd10626d7c6aa9f82c28e622ec3c9bdd2f98d1616c529"
+    },
+    "paper.tex": {
+      "bytes": 35995,
+      "sha256": "110b375792d3790dd3432d6948d5db5472445213bb228e7b78a3b4fe1e5e953c"
+    }
+  },
+  "publication_files_revised": [
+    "README.md",
+    "index.html",
+    "verification.md",
+    "pdf-review.json",
+    "publication-manifest.json",
+    "publication-checks.json",
+    "SHA256SUMS",
+    "source.zip"
+  ],
+  "publication_files_added": [
+    "revision-2.md",
+    "reproduce_revision.py"
+  ],
+  "scope": "Same canonical project, original publication date and public byline. A proved analytical specialization and conditional numerical implication; no feasible 2048-bit integration or recovery result.",
+  "largest_centered_integral_numerical_test": 15,
+  "new_integral_trials": 0,
+  "new_moduli_constructed_or_tested": 0
 }

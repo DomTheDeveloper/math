@@ -2,50 +2,55 @@
   "title": "Universal Normalization of Hyperbola Moments",
   "author": "Dom the Developer",
   "date": "2026-12-08",
-  "status": "Compiled, mathematically reviewed and visually inspected",
-  "page_count": 9,
+  "revision": 2,
+  "status": "Compiled, mathematically audited and visually inspected",
+  "page_count": 10,
   "build": {
     "engine": "Tectonic",
-    "command": "tectonic paper.tex --outdir tmp/pdfs --keep-logs",
+    "command": "tectonic paper.tex --outdir /workspace/scratch/adccd543d819/moment-normalization-r2-review/tmp/pdfs --keep-logs",
     "exit_code": 0,
     "warnings_errors_or_box_alerts": []
   },
   "files": {
     "paper.pdf": {
-      "bytes": 126440,
-      "sha256": "07b98b3b6d5f3f6420a7e927aa93bb9dbbfc2685520a55c7dced0361d3e50c0f"
+      "bytes": 133845,
+      "sha256": "d49d88da971c4bacac5bd10626d7c6aa9f82c28e622ec3c9bdd2f98d1616c529"
     },
     "paper.tex": {
-      "bytes": 32105,
-      "sha256": "8113d457518d783dbf01d4d4ce83e22c30ac497b3da9153053fa3d3b8edc3f42"
+      "bytes": 35995,
+      "sha256": "110b375792d3790dd3432d6948d5db5472445213bb228e7b78a3b4fe1e5e953c"
     }
   },
   "review": {
-    "all_nine_pages_reviewed": true,
-    "individual_evidence_page": "tmp/pdfs/review-08.png",
+    "all_ten_pages_reviewed": true,
+    "individual_corollary_page": "/workspace/scratch/adccd543d819/moment-normalization-r2-review/tmp/pdfs/review-05.png",
     "page_images": [
-      "tmp/pdfs/review-01.png",
-      "tmp/pdfs/review-02.png",
-      "tmp/pdfs/review-03.png",
-      "tmp/pdfs/review-04.png",
-      "tmp/pdfs/review-05.png",
-      "tmp/pdfs/review-06.png",
-      "tmp/pdfs/review-07.png",
-      "tmp/pdfs/review-08.png",
-      "tmp/pdfs/review-09.png"
+      "/workspace/scratch/adccd543d819/moment-normalization-r2-review/tmp/pdfs/review-01.png",
+      "/workspace/scratch/adccd543d819/moment-normalization-r2-review/tmp/pdfs/review-02.png",
+      "/workspace/scratch/adccd543d819/moment-normalization-r2-review/tmp/pdfs/review-03.png",
+      "/workspace/scratch/adccd543d819/moment-normalization-r2-review/tmp/pdfs/review-04.png",
+      "/workspace/scratch/adccd543d819/moment-normalization-r2-review/tmp/pdfs/review-05.png",
+      "/workspace/scratch/adccd543d819/moment-normalization-r2-review/tmp/pdfs/review-06.png",
+      "/workspace/scratch/adccd543d819/moment-normalization-r2-review/tmp/pdfs/review-07.png",
+      "/workspace/scratch/adccd543d819/moment-normalization-r2-review/tmp/pdfs/review-08.png",
+      "/workspace/scratch/adccd543d819/moment-normalization-r2-review/tmp/pdfs/review-09.png",
+      "/workspace/scratch/adccd543d819/moment-normalization-r2-review/tmp/pdfs/review-10.png"
     ],
     "contacts": [
-      "tmp/pdfs/contact-1.png",
-      "tmp/pdfs/contact-2.png",
-      "tmp/pdfs/contact-3.png"
+      "/workspace/scratch/adccd543d819/moment-normalization-r2-review/tmp/pdfs/contact-1.png",
+      "/workspace/scratch/adccd543d819/moment-normalization-r2-review/tmp/pdfs/contact-2.png",
+      "/workspace/scratch/adccd543d819/moment-normalization-r2-review/tmp/pdfs/contact-3.png"
     ],
-    "findings": "No clipping, overlap, unreadable tables, or broken formulas observed. Final page has substantive scope and references; no forced page padding.",
-    "root_review": "Full source and all nine pages reviewed; scalar allocations and separate final-stage arithmetic allowance checked. No blocking issue."
+    "findings": "No clipping, overlap, unreadable tables or broken formulas observed. The new corollary and its proof fit on page 5; interpretation follows on page 6. The final page contains paths forward and references.",
+    "mathematical_review": "The original uniform theorem and the new corollary received independent review. A separate read-only check found no mathematical mismatch across the public descriptions; its two wording clarifications were incorporated."
   },
+  "previous_revision_pdf_sha256": "07b98b3b6d5f3f6420a7e927aa93bb9dbbfc2685520a55c7dced0361d3e50c0f",
   "scope": [
-    "Uniform analytical bounds under distinct odd balanced-semiprime promise.",
-    "One bounded N=15 centered-integral run with experimental mpmath.iv.",
-    "Exact rational constants, fixed block and grid certificates have separate arithmetic scope.",
-    "No formal verification, large-modulus trial, general efficient evaluator, or novelty priority claim."
+    "All-size analytical theorem under its balanced distinct-prime promise.",
+    "2048-bit corollary additionally assumes two distinct 1024-bit odd primes.",
+    "Conditional numerical guarantee does not establish feasible integration.",
+    "No new numerical integration trial; largest centered-integral test remains N=15.",
+    "Original numerical and arithmetic evidence preserved byte for byte.",
+    "No large-modulus evaluation, factor recovery, formal verification or efficient-evaluator claim."
   ]
 }
