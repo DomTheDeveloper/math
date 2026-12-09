@@ -25,6 +25,8 @@ by Dom the Developer
 
 ## Number theory
 
+- [The Sawtooth Index as a Geometric Boundary Difference](problems/rsa/geometric-index/) · [PDF](problems/rsa/geometric-index/paper.pdf) · [Source and data](problems/rsa/geometric-index/source.zip) — Exact weighted boundary and column identities, cancellation before prime counting, a proved cumulative asymptotic, and limits of smooth differencing. All 65,536 bounded cutoff checks pass; fast arbitrary-size evaluation remains unresolved.
+
 - [Universal Normalization of Hyperbola Moments](problems/rsa/moment-normalization/) · [PDF](problems/rsa/moment-normalization/paper.pdf) · [LaTeX](problems/rsa/moment-normalization/paper.tex) · [Verification scope](problems/rsa/moment-normalization/verification.md) — Revision 3 sharpens the original formula, adds a separate unimplemented Jacobian-weight theorem and a conditional global-cover cost criterion, and reports four fixed inputs through N=143. Feasible 2048-bit evaluation and recovery remain unresolved.
 
 - [Certifying the Moment: Numerical Evidence and Evaluation Costs](problems/rsa/moment-evaluation/) · [PDF](problems/rsa/moment-evaluation/paper.pdf) · [LaTeX](problems/rsa/moment-evaluation/paper.tex) · [Verification scope](problems/rsa/moment-evaluation/verification.md) — Six fixed small-input interval certificates, an exact grid false-convergence example, and explicit Fourier, sampling and Taylor evaluation costs. General efficient evaluation remains unresolved.

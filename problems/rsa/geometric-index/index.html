@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Sawtooth Index as a Geometric Boundary Difference — Dom the Developer</title>
+  <meta name="author" content="Dom the Developer">
+  <meta name="description" content="An exact N-only identity for the prime-pair sawtooth index, with column aggregation, proofs, bounded verification, and an explicit account of the remaining evaluation cost.">
+  <link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/geometric-index/">
+  <style>
+    :root{color-scheme:light;--ink:#18364d;--muted:#566d7d;--blue:#087a8b;--line:#dbe5ec;--paper:#fff;--back:#f4f8fb;--warm:#fff5e8;--warmline:#e7c899}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--back);color:var(--ink);font:17px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:#006f84;text-underline-offset:.17em}a:hover{color:#004e61}a:focus-visible{outline:3px solid #db8d30;outline-offset:4px}
+    header,main,footer{width:min(1120px,calc(100% - 40px));margin:auto}header{padding:34px 0 25px}.crumbs{display:flex;gap:18px;flex-wrap:wrap;font-size:.92rem}.eyebrow{margin:38px 0 10px;font-size:.82rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+    h1{font-size:clamp(2rem,5.2vw,3.55rem);line-height:1.12;letter-spacing:-.035em;max-width:1000px;margin:0 0 18px}h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.25;margin:0 0 18px;letter-spacing:-.02em}h3{font-size:1.12rem;margin:0 0 8px}p{margin:0 0 17px}.byline{color:var(--muted);font-size:.95rem}.lead{font-size:1.18rem;max-width:920px}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 0}.button{display:inline-block;padding:10px 17px;border:1px solid #abc7d0;border-radius:9px;background:white;font-weight:650;text-decoration:none}.button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+    section{padding:30px 0;border-top:1px solid var(--line)}.formula{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.5rem,4.6vw,2.45rem);text-align:center;margin:23px 0;padding:20px;background:#e8f3f5;border-radius:12px;line-height:1.4}.small-formula{font:1.08rem/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:auto;white-space:nowrap;background:#edf3f7;border-radius:8px;padding:14px 17px}
+    .status{border:1px solid var(--warmline);border-left:5px solid #c68728;border-radius:10px;background:var(--warm);padding:20px 23px;margin:27px 0 4px}.status p:last-child{margin-bottom:0}.status strong{color:#6a4718}
+    figure{margin:26px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}figure img{display:block;width:100%;height:auto}figcaption{padding:15px 20px;color:var(--muted);font-size:.91rem;border-top:1px solid var(--line)}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.card{padding:23px;background:var(--paper);border:1px solid var(--line);border-radius:11px}.card p:last-child{margin-bottom:0}.tag{font-size:.75rem;font-weight:750;text-transform:uppercase;letter-spacing:.07em;color:var(--blue);margin-bottom:10px}.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px;margin:18px 0}table{border-collapse:collapse;width:100%;font-size:.94rem}th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eaf1f6;font-weight:700}tbody tr:last-child td{border-bottom:0}.number{text-align:right;white-space:nowrap}.note{color:var(--muted);font-size:.93rem}ul,ol{padding-left:1.35rem}li{margin:9px 0}code{font-size:.92em;background:#eaf0f4;padding:.1em .3em;border-radius:4px}.downloads{display:flex;gap:9px 22px;flex-wrap:wrap}.paths p{margin:0 0 12px}footer{padding:27px 0 42px;color:var(--muted);font-size:.9rem}footer p{margin:0}
+    @media(max-width:680px){header,main,footer{width:calc(100% - 28px)}header{padding-top:22px}.grid{grid-template-columns:1fr}.eyebrow{margin-top:27px}.card{padding:19px}.actions .button{flex:1 1 140px;text-align:center}section{padding:26px 0}th,td{padding:11px 12px}.formula{padding:16px 10px}.status{padding:17px 18px}}
+    @media print{body{background:white;color:#111}header,main,footer{width:100%}.actions,.crumbs{display:none}section{break-inside:avoid}.card,.status{background:white}a{color:inherit}figure{break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../">RSA and factorization</a><a href="../../../">Mathematics work</a><a href="https://domthedeveloper.com/">Dom the Developer</a></nav>
+    <p class="eyebrow">Exact identities · discrete geometry · bounded evidence</p>
+    <h1>The Sawtooth Index as a Geometric Boundary Difference</h1>
+    <p class="byline">By Dom the Developer · 9 December 2026</p>
+    <p class="lead">The exact sawtooth index is the change in a weighted count when a prime-product boundary moves by one. Whole columns can be summed algebraically. The remaining challenge is to evaluate that change efficiently for arbitrary-size inputs.</p>
+    <div class="actions"><a class="button primary" href="paper.pdf">Read the paper</a><a class="button" href="source.zip">Download source</a><a class="button" href="verification.md">Verification record</a><a class="button" href="code/README.md">Code guide</a></div>
+    <aside class="status" aria-label="Research status"><p><strong>Proved identities and bounded checks; general speed remains open.</strong> This publication gives mathematical proofs, exact finite comparisons, and a separate bounded lookup benchmark. It does not establish fast arbitrary-size or RSA-size factor recovery. No new Lean kernel verification is claimed.</p></aside>
+  </header>
+  <main>
+    <section aria-labelledby="identity">
+      <h2 id="identity">The geometric identity</h2>
+      <p>Let <var>P</var><sub>j</sub> be the <var>j</var>-th prime. A pair with smaller rank <var>s</var> and larger rank <var>r</var> carries the original one-based sawtooth label <strong>w(r,s) = (r−1)(r−2)/2 + s</strong>. The first product, 6, has index 1.</p>
+      <p>Attach those labels to the prime-coordinate points (P<sub>s</sub>, P<sub>r</sub>), with s &lt; r. Let W(X) be their total weight below the hyperbola uv = X. Moving the boundary from N−1 to N adds exactly the point with product N, when one exists.</p>
+      <div class="formula" aria-label="I of N equals W of N minus W of N minus one">I(N) = W(N) − W(N − 1)</div>
+      <p>For a product of two distinct primes, I(N) is its original sawtooth index. For other positive integers it is zero, meaning that the graph has no such point. The diagonal is excluded, so prime squares are handled correctly.</p>
+      <figure><a href="figures/geometric_identity_119.svg"><img src="figures/geometric_identity_119.svg" width="2880" height="1620" alt="Prime-coordinate points under product cutoffs 118 and 119. The new point is (7,17). The cumulative weight changes from 1061 to 1080, revealing sawtooth index 19."></a><figcaption>The auxiliary prime-coordinate plane preserves the original sawtooth labels. At N = 119, the only new point is (7,17), and 1080 − 1061 = 19. <a href="figures/geometric_identity_119.svg">Open the vector figure.</a></figcaption></figure>
+    </section>
+    <section aria-labelledby="columns">
+      <h2 id="columns">Sum a complete column at once</h2>
+      <p>For a fixed smaller-prime rank s, put R<sub>s</sub>(X) = π(⌊X/P<sub>s</sub>⌋). Summing its index labels from r = s+1 through R<sub>s</sub>(X) gives one closed expression:</p>
+      <div class="small-formula">C(R<sub>s</sub>(X), 3) − C(s, 3) + s(R<sub>s</sub>(X) − s)</div>
+      <p>Add these expressions for s from 1 through π(⌊√X⌋) to obtain W(X). This avoids constructing every point in each column. The explicit sum still contains a growing number of columns and exact prime-counting operations.</p>
+      <div class="table-wrap"><table><caption class="note">Exact column contributions for the seven-bit example</caption><thead><tr><th scope="col">Smaller prime</th><th scope="col" class="number">At X = 118</th><th scope="col" class="number">At X = 119</th><th scope="col" class="number">Change</th></tr></thead><tbody><tr><td>2</td><td class="number">696</td><td class="number">696</td><td class="number">0</td></tr><tr><td>3</td><td class="number">240</td><td class="number">240</td><td class="number">0</td></tr><tr><td>5</td><td class="number">101</td><td class="number">101</td><td class="number">0</td></tr><tr><td>7</td><td class="number">24</td><td class="number">43</td><td class="number">19</td></tr><tr><td><strong>Total</strong></td><td class="number"><strong>1061</strong></td><td class="number"><strong>1080</strong></td><td class="number"><strong>19</strong></td></tr></tbody></table></div>
+      <p>In the original sawtooth plane, an equally scaled 45° mirror patch lies on <strong>x + y = N + I(N)</strong>. For 119 this is x + y = 138: a ray at y = 119 reaches x = 19 and reflects downward. Computing the mirror position still requires the exact boundary difference.</p>
+    </section>
+    <section aria-labelledby="laser">
+      <h2 id="laser">The original sawtooth and the placed mirror</h2>
+      <figure><a href="figures/sawtooth_laser_119.svg"><img src="figures/sawtooth_laser_119.svg" width="2880" height="1620" alt="Original prime-pair sawtooth with N on the vertical axis and index on the horizontal axis. A supplied mirror at (19,119) reflects the horizontal beam down to index 19."></a><figcaption>The original seven-bit illustration. The silver patch is placed at the selected point; the blue polyline is a reference graph. The new boundary identity determines the placement equation, while efficient arbitrary-size evaluation remains unresolved.</figcaption></figure>
+    </section>
+    <section aria-labelledby="analysis">
+      <h2 id="analysis">What the further analysis resolves</h2>
+      <div class="grid">
+        <article class="card"><p class="tag">Cancellation</p><h3>Remove redundant prime counts</h3><p>The paired sums cancel to a divisor-column selector. The bounded implementation can avoid repeated prime-count requests, then make one final rank request for a valid pair. Finding the surviving column remains part of the work.</p></article>
+        <article class="card"><p class="tag">Grouping</p><h3>Aggregate supplied equal-rank blocks</h3><p>Raw floor quotients are distinct through the square-root range. Prime counts of those quotients can repeat, and a complete repeated-rank block has a closed sum. The block endpoints must still be found and their cost accounted for.</p></article>
+        <article class="card"><p class="tag">Asymptotic proof</p><h3>Identify the smooth envelope</h3><p>With 𝒫<sub>3</sub> = Σ<sub>p prime</sub> p<sup>−3</sup>, the paper proves W(X) ∼ 𝒫<sub>3</sub>X<sup>3</sup>/(6 log<sup>3</sup>X). It also proves that differencing this leading envelope fails to recover the exact index along the consecutive-prime product family.</p></article>
+        <article class="card"><p class="tag">Precision</p><h3>Control the difference of the errors</h3><p>If A(X) = W(X) + E(X), rounding the approximate boundary difference is guaranteed correct when |E(N) − E(N−1)| &lt; ½. A relative asymptotic approximation to W alone does not provide that local guarantee.</p></article>
+      </div>
+      <p class="note" style="margin-top:18px">These conclusions concern the stated formulas and evaluation strategies. They do not prove that every possible geometric inverse must be slow.</p>
+    </section>
+    <section aria-labelledby="evidence">
+      <h2 id="evidence">Exact bounded evidence</h2>
+      <p>The follow-up audit compares the algebraic formulas with original sawtooth labels from a separately constructed table. A smallest-prime-factor sieve independently classifies all 16-bit reference inputs.</p>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Check</th><th scope="col" class="number">Cases</th><th scope="col" class="number">Mismatches</th></tr></thead><tbody><tr><td>Weighted counts, cutoffs 0–65,535</td><td class="number">65,536</td><td class="number">0</td></tr><tr><td>Positive boundary differences</td><td class="number">65,535</td><td class="number">0</td></tr><tr><td>Cancelled-index evaluations</td><td class="number">65,535</td><td class="number">0</td></tr><tr><td>Grouped weighted counts</td><td class="number">65,536</td><td class="number">0</td></tr><tr><td>Supplied equal-rank block identities</td><td class="number">4,960</td><td class="number">0</td></tr></tbody></table></div>
+      <p class="note">The checks overlap. They are separate comparisons, not a total of distinct inputs. Operation counts use bounded precomputed prime data; they do not turn arbitrary prime counting into a unit-cost operation. Finite smooth-envelope examples use ordinary floating-point arithmetic and are separate from the paper proof.</p>
+      <p><a href="experiments/boundary_audit.json">Read the raw boundary audit</a> · <a href="verification.md">Read the complete verification record</a> · <a href="lean/README.md">Read the formalization status</a></p>
+    </section>
+    <section aria-labelledby="lookup">
+      <h2 id="lookup">A separate fast lookup for a bounded range</h2>
+      <p>The preserved 20-bit inverse table covers every integer from 0 through 1,048,575 and passed independent checks of all 1,048,576 entries. Its index array uses 4 MiB; a retained prime array adds 173,560 bytes.</p>
+      <div class="grid"><article class="card"><p class="tag">Recorded setup</p><h3>58.125246 ms</h3><p>Median complete construction time across three builds of the 20-bit table.</p></article><article class="card"><p class="tag">Recorded query</p><h3>0.24128707 μs per input</h3><p>Average checked-query cost in the median of five timed batches, after table setup and warm-up.</p></article></div>
+      <p class="note" style="margin-top:18px">These are measurements of a precomputed table on the recorded runtime. They are not timings for the geometric evaluator and do not establish efficient arbitrary-size indexing. Table storage and preprocessing grow exponentially with the supported input bit width. <a href="experiments/benchmark_results.json">Original timing samples and methodology.</a></p>
+    </section>
+    <section aria-labelledby="resources">
+      <h2 id="resources">Paper, source, and records</h2>
+      <div class="downloads"><a href="paper.pdf">Paper PDF</a><a href="paper.tex">TeX source</a><a href="source.zip">Complete source archive</a><a href="README.md">Research README</a><a href="code/README.md">Code and reproduction</a><a href="experiments/boundary_audit.json">Boundary audit JSON</a><a href="figures/geometric_identity_119.svg">Vector figure</a></div>
+    </section>
+    <section class="paths" aria-labelledby="paths">
+      <h2 id="paths">Paths forward</h2>
+      <p><strong>Proved:</strong> the weighted-boundary identity, complete-column and supplied-block sums, cancellation, the cumulative asymptotic and its stated failure family, and the local error condition.</p>
+      <p><strong>Verified and measured:</strong> bounded exact comparisons, logical operation counts, and a separately preserved inverse-table benchmark.</p>
+      <p><strong>Open:</strong> evaluate the exact boundary difference with a total cost that remains manageable as input bit length grows. Any claimed improvement must include locating useful columns or blocks, prime counting, preparation, storage, and precision.</p>
+    </section>
+  </main>
+  <footer><p>Mathematics work by <a href="https://domthedeveloper.com/">Dom the Developer</a>. <a href="../">Return to the RSA and factorization catalogue.</a></p></footer>
+</body>
+</html>

@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## The Sawtooth Index as a Geometric Boundary Difference
+
+[Reading page](geometric-index/) · [Paper](geometric-index/paper.pdf) · [LaTeX](geometric-index/paper.tex) · [Complete source](geometric-index/source.zip) · [Verification](geometric-index/verification.md)
+
+The exact N-only identity I(N)=W(N)−W(N−1) returns the original prime-pair index. The paper proves complete-column and block sums, cancellation before prime counting, a smooth cumulative asymptotic, and failure of differencing that main term on two infinite semiprime families. All 65,536 cutoff comparisons and 65,535 cancelled-index checks pass; the separately measured 20-bit inverse table is retained. A fast general boundary evaluator remains unresolved, and no new Lean kernel verification or RSA-size recovery is claimed.
+
 ## Exact Semiprime Coordinates
 
 [Reading page](semiprime-coordinates/) · [Paper](semiprime-coordinates/paper.pdf) · [LaTeX](semiprime-coordinates/paper.tex) · [Complete package](semiprime-coordinates/source.zip) · [Verification scope](semiprime-coordinates/verification.md)

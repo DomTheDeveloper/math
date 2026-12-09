@@ -1,0 +1,94 @@
+{
+  "byline": "Dom the Developer",
+  "identity": "I(N)=W(N)-W(N-1); W is the sum of global sawtooth labels under the prime-product boundary",
+  "range": [
+    0,
+    4095
+  ],
+  "weighted_counts_checked": 4096,
+  "positive_integer_differences_checked": 4095,
+  "valid_squarefree_semiprimes": 1106,
+  "mismatches": 0,
+  "reference": "Independent prime-pair enumeration and cumulative sum from the bounded inverse table",
+  "claim_scope": "Exact identity and finite verification; no large-input speed claim",
+  "example": {
+    "N": 119,
+    "W_previous": 1061,
+    "W_current": 1080,
+    "index": 19,
+    "columns_previous": [
+      {
+        "smaller_prime": 2,
+        "smaller_rank": 1,
+        "maximum_larger_rank": 17,
+        "weight": 696
+      },
+      {
+        "smaller_prime": 3,
+        "smaller_rank": 2,
+        "maximum_larger_rank": 12,
+        "weight": 240
+      },
+      {
+        "smaller_prime": 5,
+        "smaller_rank": 3,
+        "maximum_larger_rank": 9,
+        "weight": 101
+      },
+      {
+        "smaller_prime": 7,
+        "smaller_rank": 4,
+        "maximum_larger_rank": 6,
+        "weight": 24
+      }
+    ],
+    "columns_current": [
+      {
+        "smaller_prime": 2,
+        "smaller_rank": 1,
+        "maximum_larger_rank": 17,
+        "weight": 696
+      },
+      {
+        "smaller_prime": 3,
+        "smaller_rank": 2,
+        "maximum_larger_rank": 12,
+        "weight": 240
+      },
+      {
+        "smaller_prime": 5,
+        "smaller_rank": 3,
+        "maximum_larger_rank": 9,
+        "weight": 101
+      },
+      {
+        "smaller_prime": 7,
+        "smaller_rank": 4,
+        "maximum_larger_rank": 7,
+        "weight": 43
+      }
+    ],
+    "divisor_indicator_columns": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "divisor_indicator_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  }
+}
