@@ -10,6 +10,8 @@ This research note turns a horizontal ray through an indexed prime-pair sawtooth
 
 **Follow-up:** [Certifying the Moment](../moment-evaluation/) develops the finite integral estimator, records six complete-domain interval calculations on small known inputs, and proves explicit evaluation costs. [Paper](../moment-evaluation/paper.pdf) · [Evidence and scope](../moment-evaluation/verification.md).
 
+**Coordinate and physics follow-up:** [Exact Semiprime Coordinates](../semiprime-coordinates/) makes the N-only indices explicit, supplies a replacement coordinate decoder, and develops prescribed-time trajectories and optical contrast bounds. Its 300-pair coordinate audit is separate from the 325-pair collision census here.
+
 ## What is proved
 
 For a promised semiprime $N=pq$, with distinct primes $p>q$, every unordered prime pair gives one vertex. A horizontal line can cross an earlier connecting segment or vertical post before reaching its unique correct vertex. An exact vertex window detects equality; a full vertical line or a post detects a different condition.

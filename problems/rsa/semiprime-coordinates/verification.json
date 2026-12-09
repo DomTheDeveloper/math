@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "publication_date": "2026-12-08",
+  "author": "Dom the Developer",
+  "exact_reproduction": {
+    "status": "passed",
+    "fixed_pairs": 300,
+    "divisor_terms": 10300,
+    "largest_N": 8633,
+    "largest_bit_length": 14,
+    "unknown_2048_bit_recovery_performed": false
+  },
+  "coordinate_audit": {
+    "pairs": 300,
+    "bits_min": 3,
+    "bits_max": 14,
+    "maximum_N": 8633,
+    "literal_divisor_terms": 10300
+  },
+  "floating_evidence": {
+    "rigorous_intervals": false,
+    "method": "binary64 trigonometry after exact phase reduction",
+    "maximum_fixture_N": 26671,
+    "maximum_fixture_bits": 15,
+    "saved_observation_absolute_tolerance": 1e-10
+  },
+  "paper": {
+    "pages": 11,
+    "author_metadata": "Dom the Developer",
+    "compiler": "Tectonic",
+    "tex_warnings": 0,
+    "overfull_boxes": 0,
+    "underfull_boxes": 0,
+    "all_pages_visually_reviewed": true
+  },
+  "figures": {
+    "count": 4,
+    "formats": [
+      "PDF vector",
+      "PNG"
+    ],
+    "visually_reviewed": true
+  },
+  "reading_page": {
+    "local_file_links_checked": 17,
+    "broken_local_links": [],
+    "live_browser_visual_review": false
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "matplotlib": "3.10.8"
+  },
+  "scope": {
+    "written_proofs": true,
+    "lean_kernel_check": false,
+    "hardware_experiment": false,
+    "unknown_2048_bit_recovery": false,
+    "polynomial_time_selected_coordinate_evaluator": false,
+    "complete_sixth_root_factoring_algorithm": false
+  },
+  "sha256": {
+    "README.md": "711a1be5e2af28b282285efc716d67c30555a9c30f7cf63ae471f9e707fcdbdc",
+    "code/README.md": "fa8fe9094ae782d195d1c993440bc5738a1e3f250496767da6ce320aad5c95aa",
+    "code/verify.py": "7c28ed36bf16faa3d1c6485e43f03fda37ccc30553fe1b1813acd2002555400f",
+    "data/coordinate-checks.csv": "dc0863ee9994339a1f0fe6318518cbb876e122c19e5c6761ec80eaa8873fe1c3",
+    "data/exact-checks.json": "1075bb058954f84fb1dedff7e1ee4168f12d59f30ef4bc97ba6a068a1a2d7030",
+    "data/physics-observations.json": "a4898aa979e49d7d0eb3b9ee0885580987aefdfe3ac75b017d167f79b3a362d7",
+    "figures/n-only-force.pdf": "9f1d08be171fa0219d2a5567bc9f76060d6d753c9b25216892621caa3c6afde9",
+    "figures/n-only-force.png": "f7ac30d4c2cc2b887b8a0a62000fe1bf3296ac7b6f784345887e30761a1e3f5e",
+    "figures/one-second-velocities.pdf": "f7d56f6aa496debb2dd03bf6c60de661767b582a8a823f1338e17def8fc8e664",
+    "figures/one-second-velocities.png": "fb68fed04da6981db807c2b6c9c8116abc8b9b66694cebb617761e1e1fe24669",
+    "figures/optical-phase.pdf": "d0476be43c73ffa5dce4019c83d2de2d084b7f3728c95f87e6d624372b444104",
+    "figures/optical-phase.png": "cb1698e1e0118b5a0c3d7ffe55fb1efd4ec851e3aea46c0e443f5179645896ad",
+    "figures/sawtooth-collisions.pdf": "f6eff23874df60590c4ce14b1289c4a7c3605a265e71e9eeeb7c26d18ba93b65",
+    "figures/sawtooth-collisions.png": "737a9f39420b9f0ae06d4eb880dec75fd6c56363ead10e06cd058dbdf55f48ba",
+    "figures.py": "33b580e7a41d274e558b3fd167f711befe823b7b6b051d213e7fa06aed421cd9",
+    "index.html": "daa0fa72bf694dd02559dcf0f38134fb00c626480ee3e1c96d0eeb56018f96ae",
+    "paper.pdf": "7195c753d62bf870e37b1e595307228800ee428178b157bb86c1a3d20f7e7906",
+    "paper.tex": "2d609a66e0bad9ac64d87fdcf2e06c18b7bd7977b3355838b0a9fabddd6787c5",
+    "verification.md": "1dfee1467920e7694df3d3ff3b8bfc71051bbba0b7d1a2ef941f110940ff434f"
+  }
+}
