@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Dom the Developer">
+<meta name="description" content="Exact input-only recovery for a specified shared-base family through 4096 bits, controlled root dynamics, and a binary multiplier formation with a proved acceptance certificate. General fast state preparation remains unresolved.">
+<link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/certificate-construction/">
+<title>From Coordinates to Certificates | Dom the Developer</title>
+<style>
+:root{color-scheme:light;--ink:#243247;--blue:#245780;--wine:#783c4c;--line:#d3dbe3}
+*{box-sizing:border-box}body{margin:0 auto;max-width:64rem;padding:1.4rem clamp(1rem,4vw,3rem) 3rem;background:#fff;color:var(--ink);font:1.08rem/1.62 Georgia,"Times New Roman",serif}
+a{color:var(--blue);text-underline-offset:.17em}a:hover{color:var(--wine)}a:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+nav,footer,.files,.status,.eyebrow{font-family:Arial,sans-serif}nav,footer,.eyebrow{font-size:.9rem}
+header{border-bottom:3px double var(--wine);padding:1.2rem 0 1.4rem}.eyebrow{letter-spacing:.08em;text-transform:uppercase;color:#566779}
+h1{font-size:clamp(2.2rem,5.2vw,3.7rem);line-height:1.08;letter-spacing:-.035em;margin:.45rem 0 .7rem}
+.subtitle{font-size:1.3rem;margin:.4rem 0}.byline{font-style:italic;color:#536171}h2{font-size:1.7rem;line-height:1.2;color:var(--wine);margin:2rem 0 .65rem}h3{font-size:1.15rem;margin:1.3rem 0 .45rem}
+.files{display:flex;flex-wrap:wrap;gap:.55rem 1.2rem;margin:1rem 0;font-size:.95rem}
+.status{border-left:4px solid var(--blue);padding:.85rem 1rem;background:#f0f5f9;font-size:.96rem;margin:1.4rem 0}
+p{margin:.65rem 0}figure{margin:1.7rem 0}figure img{width:100%;height:auto;display:block}figcaption{font-size:.95rem;color:#526173;margin-top:.5rem}
+.equation{font:1.05rem/1.8 Georgia,serif;text-align:center;padding:.7rem 1rem;background:#f7f9fb;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:1rem}th,td{text-align:left;border-bottom:1px solid var(--line);padding:.5rem .6rem}th{border-bottom:2px solid var(--line)}
+pre{overflow:auto;background:#f2f5f8;padding:1rem;font-size:.92rem}code{font-family:ui-monospace,Consolas,monospace}li{margin:.35rem 0}.references{font-size:.95rem}footer{margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem}
+@media(max-width:35rem){body{font-size:1rem}th,td{padding:.4rem .25rem}.equation{padding:.6rem .25rem}.table-wrap{overflow-x:auto}}
+@media print{body{max-width:none;font-size:11pt}.files,nav{display:none}figure{break-inside:avoid}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<nav aria-label="Breadcrumb"><a href="../../../">Mathematics work</a> / <a href="../">RSA and factorization</a></nav>
+<header>
+<p class="eyebrow">Research note · December 9, 2026</p>
+<h1>From Coordinates to Certificates</h1>
+<p class="subtitle">Shared-Base Inputs, Controlled Flows, and Binary Multiplier Energies</p>
+<p class="byline">Dom the Developer · <a href="https://domthedeveloper.com">domthedeveloper.com</a></p>
+<div class="files"><a href="paper.pdf">Read the PDF</a><a href="paper.tex">LaTeX source</a><a href="source.zip">Complete package</a><a href="verification.md">Verification scope</a></div>
+</header>
+<main>
+<p class="status"><strong>Proved and checked:</strong> input-only reconstruction for an explicitly defined shared-base family, including the two existing 4096-bit examples; a robust controlled root flow; and a general binary multiplication formation with exact acceptance. <strong>Open:</strong> a fast certificate constructor or fast physical state-preparation guarantee for general balanced semiprimes.</p>
+<p>The previous <a href="../semiprime-coordinates/">coordinate paper</a> showed that a sufficiently narrow certified interval locates the selected factor pair. This note addresses the construction of that certificate and the dynamics needed to produce it. It supplies a complete route for a restricted input family and identifies the remaining step in a general formation.</p>
+<figure><img src="figures/construction-overview.png" alt="The shared-base route extracts coefficient data, recovers a root and returns exact factors. The general multiplier route constructs arithmetic constraints, but fast preparation of an accepted state remains open."><figcaption>Both routes have an exact acceptance certificate. The shared-base route also has a polynomial-time constructor; the general multiplier route has no proved fast preparation method.</figcaption></figure>
+
+<h2>1. Construct a certificate from N alone</h2>
+<p>The large examples already published with the coordinate paper have the form</p>
+<div class="equation">N = (aB + 1)(bB + 1), &nbsp; 0 &lt; a,b &lt; B.</div>
+<p>The shared base B is specified by the public family. For the fixed cohort, n = bitlength(N) and B = 2<sup>n/2 − 32</sup>; the coefficients are odd 32-bit integers in the upper quarter of that range. The recovery routine receives only N. Reference factors and primality certificates are consulted after recovery returns.</p>
+<p>Define the exact integers</p>
+<div class="equation">T = (N − 1)/B, &nbsp; R = T mod B, &nbsp; H = floor(T/B).</div>
+<p>The sum a + b can carry into the next base digit. The carry c is nevertheless determined by one comparison:</p>
+<div class="equation">c = 1 if H &gt; BR; &nbsp; c = 0 if H &lt; BR.<br>S = R + cB = a + b, &nbsp; P = H − c = ab.</div>
+<p>If there is no carry, H = ab &lt; B(a + b) = BR. If there is a carry, H − BR = (B − a)(B − b) + 1 &gt; 0. Equality is impossible under the positive-coefficient promise. Thus</p>
+<div class="equation">D = S² − 4P = (a − b)²,<br>a,b = (S ± isqrt(D))/2.</div>
+<p>Multiplying the reconstructed coefficients by B and adding one gives the factors. Sorting them as p &gt; q gives the selected integer-pair coordinate</p>
+<div class="equation">J = (p − 2)(p − 3)/2 + q − 1.</div>
+<p>The returned interval [J,J] has width zero. All operations use polynomially many bit operations. This conclusion depends on the public family promise; the same digit extraction is not established for general balanced factors.</p>
+<h3>What the 4096-bit examples establish</h3>
+<div class="table-wrap"><table><thead><tr><th>Property</th><th>Case 1</th><th>Case 2</th></tr></thead><tbody>
+<tr><td>Product width</td><td>4096 bits</td><td>4096 bits</td></tr>
+<tr><td>Factor widths</td><td>2048 + 2048 bits</td><td>2048 + 2048 bits</td></tr>
+<tr><td>Extracted discriminant D</td><td>55 bits</td><td>57 bits</td></tr>
+<tr><td>Coefficient difference d</td><td>28 bits</td><td>29 bits</td></tr>
+<tr><td>Selected J</td><td>4095 bits</td><td>4095 bits</td></tr>
+<tr><td>Certified interval width</td><td>0</td><td>0</td></tr>
+</tbody></table></div>
+<p>All twelve existing products, from 128 through 4096 bits, are recovered exactly. Both 128-bit cases use carry one; the other ten use carry zero. This audit explains why these large fixtures are easy under their public structure. The earlier conditional decoder results remain valid, but this cohort cannot establish generic unknown-factor difficulty.</p>
+
+<h2>2. A controlled flow that returns the missing root</h2>
+<p>After the input-only digit stage has supplied D = d² with integer d ≥ 1, initialize a nonnegative state at zero and apply</p>
+<div class="equation">z′(τ) = D − z(τ)², &nbsp; z(0) = 0.</div>
+<p>The exact solution is z(τ) = d tanh(dτ). At the normalized deadline τ = 1, its deficit from d is 2d/(e<sup>2d</sup> + 1), which is strictly below 1/4. The value d is used to analyze the solution, not to program the flow.</p>
+<p>The result survives bounded initialization, forcing and measurement errors. For z′ = D − z² + ξ, assume 0 ≤ z(0) ≤ ε<sub>0</sub>, |ξ| ≤ η &lt; D, and endpoint measurement error at most ρ. The condition</p>
+<div class="equation">ε<sub>0</sub> + η + ρ ≤ 1/4</div>
+<p>guarantees that nearest-integer rounding returns d exactly. One explicit budget is ε<sub>0</sub> = η = 1/16 and ρ = 1/8. The proof compares the perturbed and ideal trajectories; their discrepancy is at most ε<sub>0</sub> + ητ. It does not rely on the plotted curves.</p>
+<figure><img src="figures/controlled-flow.png" alt="Three ideal Riccati curves approach integer roots. A second panel encloses the perturbed D=1 trajectory and endpoint readout, entirely within the rounding bin for one at the deadline."><figcaption>Fixed toy curves evaluated from closed forms. The shaded band encloses allowed disturbances for D = 1; the endpoint bar includes readout error. These are mathematical illustrations, with no apparatus measurement.</figcaption></figure>
+<h3>Physical units and the deadline</h3>
+<div class="equation">X(t) = ℓ z(t/T<sub>0</sub>),<br>dX/dt = (ℓ/T<sub>0</sub>)[D − (X/ℓ)² + ξ(t/T<sub>0</sub>)].</div>
+<p>This is a first-order relaxation or velocity-feedback law. Its ideal displacement scale is ℓd and initial speed is ℓD/T<sub>0</sub>. A mechanical model with inertia requires a separate transient analysis. Choosing T<sub>0</sub> = one second sets the duration of this stage; input preparation, controller calibration, measurement and exact verification retain their own costs.</p>
+<p>A bounded-state version uses only D to choose s = ceil(bitlength(D)/2), U = 2<sup>s</sup>, K = s + 4 and R = D/U². The flow w′ = K(R − w²) starts at zero and stays below one. Rounding Uw(1) gives d with ideal error below 1/8. Its gain is O(log D), while initialization, forcing and readout tolerances scale as 1/U. The manuscript gives a robust version and separates the number of precision bits from the physical cost of obtaining them.</p>
+<p>The structured arithmetic has already exposed the sum and product. A digital integer square root also completes this step in polynomial time. The flow establishes a concrete conditional readout law, without a measured advantage over digital arithmetic.</p>
+
+<h2>3. Form multiplication as a binary energy network</h2>
+<p>For a general product promised to have two odd m-bit factors, m follows from its bit length. A network of AND cells and full adders computes a 2m-bit product. The output bits are pinned to N; the least and most significant input bits are pinned to one.</p>
+<div class="equation">P<sub>AND</sub>(a,b,z) = ab − 2az − 2bz + 3z,<br>P<sub>FA</sub>(a,b,c,t,u) = (a + b + c − t − 2u)².</div>
+<p>For binary variables, each penalty is a nonnegative integer and vanishes exactly when the corresponding gate is correct. Summing the local penalties and the pins gives h<sub>N</sub>. The manuscript defines every wire in a literal m-stage layout and proves</p>
+<div class="equation">h<sub>N</sub> = 0 &nbsp; if and only if &nbsp; the input registers encode valid odd m-bit factors of N.</div>
+<p>Every invalid assignment has energy at least one. Consequently h<sub>N</sub> &lt; 1 certifies exact factors and yields [J,J]. The statement concerns an actual binary assignment, or a measured eigenstate of the diagonal penalty Hamiltonian; an average energy below one does not certify every outcome. This is a static arithmetic gap. It does not bound the minimum spectral gap during a quantum anneal or the time a physical system needs to reach an accepted state.</p>
+<div class="table-wrap"><table><thead><tr><th>Literal logical layout</th><th>Formula</th><th>m = 2048</th></tr></thead><tbody>
+<tr><td>AND cells</td><td>m²</td><td>4,194,304</td></tr>
+<tr><td>Full adders</td><td>2m²</td><td>8,388,608</td></tr>
+<tr><td>Binary variables</td><td>5m² + 2m</td><td>20,975,616</td></tr>
+<tr><td>Local penalties, including pins</td><td>3m² + 2m + 4</td><td>12,587,012</td></tr>
+</tbody></table></div>
+<p>These are counts for one redundant logical design. They are not minimal hardware or qubit estimates. Wiring, copies, embedding, control and readout must be added for a specified device. The large counts are evaluated algebraically; the large circuit was not constructed or simulated.</p>
+<h3>What a physical acceptance certificate needs</h3>
+<p>At physical scale H<sub>N</sub> = E<sub>0</sub>h<sub>N</sub>, a uniform programming-error bound Δ &lt; E<sub>0</sub>/2 preserves the validity of every global ground state of the perturbed classical or diagonal model. With readout error η for a binary state's energy, the acceptance threshold E<sub>0</sub>/2 is sound if Δ + η &lt; E<sub>0</sub>/2. General off-diagonal errors require a separate analysis. Exact multiplication of the read input registers provides a digital check.</p>
+<p>At ideal Gibbs equilibrium, the invalid-state probability is at most 2<sup>M</sup>e<sup>−βE<sub>0</sub></sup>. Thus βE<sub>0</sub> ≥ M ln 2 + ln(1/δ) is a sufficient equilibrium concentration condition. It says nothing by itself about mixing or preparation time. A proven fast preparation mechanism remains the missing result for general inputs.</p>
+
+<h2>4. A stopping certificate for the continuous potential</h2>
+<p>The earlier potential V<sub>N</sub>(x) = sin²(πx) + sin²(πN/x) can have false local minima. There is nevertheless an exact low-energy acceptance rule. Put y = N/x, let a,b be the nearest integers to x,y, and suppose E is a certified upper bound for V<sub>N</sub>(x). Then</p>
+<div class="equation">|N − ab| ≤ ½√(x² + y²)√E + E/8.</div>
+<p>If x,y ≥ 2, x lies between √N/2 and 2√N, and E ≤ 1/(2N), this bound is below one. The integer residual must then be zero. The readout also has to certify the same nearest integers a,b. This certifies a supplied low-energy point; it does not locate one or remove the earlier nonfactor equilibria.</p>
+
+<h2>Reproducible evidence</h2>
+<table><thead><tr><th>Exact check</th><th>Result</th></tr></thead><tbody>
+<tr><td>Existing public structured products</td><td>12 / 12 recovered</td></tr>
+<tr><td>Reference Proth certificates, checked after recovery</td><td>24 / 24</td></tr>
+<tr><td>Shared-base toy coefficient pairs, B = 2,…,32</td><td>10,416 / 10,416</td></tr>
+<tr><td>AND and full-adder truth-table rows</td><td>8 + 32</td></tr>
+<tr><td>Canonical toy input assignments</td><td>5,440 / 5,440</td></tr>
+<tr><td>Ordered zero states</td><td>8</td></tr>
+<tr><td>Single-variable flips of zero states</td><td>932, all positive energy</td></tr>
+<tr><td>Terminal-carry checks</td><td>30,912, all zero</td></tr>
+</tbody></table>
+<p>The binary examples are N = 35, 143, 899 and 3599. The audit computes canonical gate outputs for every input bitstring pair in their fixed registers; it does not enumerate every internal state. Unique zero-energy local outputs and the feed-forward wiring prove completeness. Single-flip checks do not prove convergence.</p>
+<pre><code>python3 code/verify_structure.py --check
+python3 code/verify_binary_formation.py --check
+python3 figures.py
+tectonic paper.tex</code></pre>
+<div class="files"><a href="data/public-proth-fixtures.json">Public inputs and certificates</a><a href="data/structure-checks.json">Structured recovery evidence</a><a href="data/binary-formation-checks.json">Binary formation evidence</a><a href="code/README.md">Code instructions</a><a href="verification.json">Publication receipt</a></div>
+
+<h2>Primary sources and related work</h2>
+<p>Gate-energy multiplication encodings are established research. This note gives its own explicit layout and proofs, and makes no priority claim for that general approach. The distinction between specifying a formation and preparing its useful state is central to the cited work.</p>
+<ul class="references">
+<li><a href="../semiprime-coordinates/">Exact Semiprime Coordinates</a>, Dom the Developer (2026), the coordinate and conditional decoder used here.</li>
+<li>Jiang et al., <a href="https://doi.org/10.1038/s41598-018-36058-z">Quantum Annealing for Prime Factorization</a>, Scientific Reports (2018).</li>
+<li>Saida et al., <a href="https://doi.org/10.1038/s41598-022-17867-9">Factorization by quantum annealing using superconducting flux qubits implementing a multiplier Hamiltonian</a>, Scientific Reports 12, 13669 (2022).</li>
+<li>Lanthaler, Niehoff and Lechner, <a href="https://doi.org/10.1038/s42005-023-01191-3">Scalable set of reversible parity gates for integer factorization</a>, Communications Physics 6, 73 (2023).</li>
+<li>Tamma, <a href="https://doi.org/10.1007/s11128-015-1189-4">Analogue algorithm for parallel factorization of an exponential number of large integers: II. Optical implementation</a>, Quantum Information Processing 15, 5243–5257 (2016).</li>
+<li>Bournez, Graça and Pouly, <a href="https://doi.org/10.1145/3127496">Polynomial Time Corresponds to Solutions of Polynomial Ordinary Differential Equations of Polynomial Length</a>, Journal of the ACM 64(6), Article 38 (2017).</li>
+</ul>
+
+<h2>Paths forward</h2>
+<ol>
+<li>Find an input-only certificate constructor for a broader, explicitly specified family and prove its complete bit cost.</li>
+<li>Specify dynamics for the general binary formation and establish initialization, hitting or mixing time, programming precision and readout bounds.</li>
+<li>For a controlled-flow prototype, choose physical scales and test the theorem's error budget. Keep calibration, conversion and verification costs in the total.</li>
+</ol>
+</main>
+<footer><a href="../">RSA catalogue</a> · <a href="../../../">Mathematics catalogue</a> · <a href="https://domthedeveloper.com">domthedeveloper.com</a></footer>
+</body>
+</html>

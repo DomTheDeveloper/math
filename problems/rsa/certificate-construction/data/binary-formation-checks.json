@@ -1,0 +1,1359 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "Exact static logical checks of a fixed toy binary multiplication formation",
+  "local_truth_tables": {
+    "AND_cases": [
+      {
+        "a": 0,
+        "b": 0,
+        "z": 0,
+        "energy": 0
+      },
+      {
+        "a": 0,
+        "b": 0,
+        "z": 1,
+        "energy": 3
+      },
+      {
+        "a": 0,
+        "b": 1,
+        "z": 0,
+        "energy": 0
+      },
+      {
+        "a": 0,
+        "b": 1,
+        "z": 1,
+        "energy": 1
+      },
+      {
+        "a": 1,
+        "b": 0,
+        "z": 0,
+        "energy": 0
+      },
+      {
+        "a": 1,
+        "b": 0,
+        "z": 1,
+        "energy": 1
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "z": 0,
+        "energy": 1
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "z": 1,
+        "energy": 0
+      }
+    ],
+    "full_adder_cases": [
+      {
+        "a": 0,
+        "b": 0,
+        "c": 0,
+        "t": 0,
+        "u": 0,
+        "energy": 0
+      },
+      {
+        "a": 0,
+        "b": 0,
+        "c": 0,
+        "t": 0,
+        "u": 1,
+        "energy": 4
+      },
+      {
+        "a": 0,
+        "b": 0,
+        "c": 0,
+        "t": 1,
+        "u": 0,
+        "energy": 1
+      },
+      {
+        "a": 0,
+        "b": 0,
+        "c": 0,
+        "t": 1,
+        "u": 1,
+        "energy": 9
+      },
+      {
+        "a": 0,
+        "b": 0,
+        "c": 1,
+        "t": 0,
+        "u": 0,
+        "energy": 1
+      },
+      {
+        "a": 0,
+        "b": 0,
+        "c": 1,
+        "t": 0,
+        "u": 1,
+        "energy": 1
+      },
+      {
+        "a": 0,
+        "b": 0,
+        "c": 1,
+        "t": 1,
+        "u": 0,
+        "energy": 0
+      },
+      {
+        "a": 0,
+        "b": 0,
+        "c": 1,
+        "t": 1,
+        "u": 1,
+        "energy": 4
+      },
+      {
+        "a": 0,
+        "b": 1,
+        "c": 0,
+        "t": 0,
+        "u": 0,
+        "energy": 1
+      },
+      {
+        "a": 0,
+        "b": 1,
+        "c": 0,
+        "t": 0,
+        "u": 1,
+        "energy": 1
+      },
+      {
+        "a": 0,
+        "b": 1,
+        "c": 0,
+        "t": 1,
+        "u": 0,
+        "energy": 0
+      },
+      {
+        "a": 0,
+        "b": 1,
+        "c": 0,
+        "t": 1,
+        "u": 1,
+        "energy": 4
+      },
+      {
+        "a": 0,
+        "b": 1,
+        "c": 1,
+        "t": 0,
+        "u": 0,
+        "energy": 4
+      },
+      {
+        "a": 0,
+        "b": 1,
+        "c": 1,
+        "t": 0,
+        "u": 1,
+        "energy": 0
+      },
+      {
+        "a": 0,
+        "b": 1,
+        "c": 1,
+        "t": 1,
+        "u": 0,
+        "energy": 1
+      },
+      {
+        "a": 0,
+        "b": 1,
+        "c": 1,
+        "t": 1,
+        "u": 1,
+        "energy": 1
+      },
+      {
+        "a": 1,
+        "b": 0,
+        "c": 0,
+        "t": 0,
+        "u": 0,
+        "energy": 1
+      },
+      {
+        "a": 1,
+        "b": 0,
+        "c": 0,
+        "t": 0,
+        "u": 1,
+        "energy": 1
+      },
+      {
+        "a": 1,
+        "b": 0,
+        "c": 0,
+        "t": 1,
+        "u": 0,
+        "energy": 0
+      },
+      {
+        "a": 1,
+        "b": 0,
+        "c": 0,
+        "t": 1,
+        "u": 1,
+        "energy": 4
+      },
+      {
+        "a": 1,
+        "b": 0,
+        "c": 1,
+        "t": 0,
+        "u": 0,
+        "energy": 4
+      },
+      {
+        "a": 1,
+        "b": 0,
+        "c": 1,
+        "t": 0,
+        "u": 1,
+        "energy": 0
+      },
+      {
+        "a": 1,
+        "b": 0,
+        "c": 1,
+        "t": 1,
+        "u": 0,
+        "energy": 1
+      },
+      {
+        "a": 1,
+        "b": 0,
+        "c": 1,
+        "t": 1,
+        "u": 1,
+        "energy": 1
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "c": 0,
+        "t": 0,
+        "u": 0,
+        "energy": 4
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "c": 0,
+        "t": 0,
+        "u": 1,
+        "energy": 0
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "c": 0,
+        "t": 1,
+        "u": 0,
+        "energy": 1
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "c": 0,
+        "t": 1,
+        "u": 1,
+        "energy": 1
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "c": 1,
+        "t": 0,
+        "u": 0,
+        "energy": 9
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "c": 1,
+        "t": 0,
+        "u": 1,
+        "energy": 1
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "c": 1,
+        "t": 1,
+        "u": 0,
+        "energy": 4
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "c": 1,
+        "t": 1,
+        "u": 1,
+        "energy": 0
+      }
+    ],
+    "AND_case_count": 8,
+    "full_adder_case_count": 32,
+    "zero_energy_outputs_unique_for_each_gate_input": true
+  },
+  "cases": [
+    {
+      "N": 35,
+      "factor_bits_m": 3,
+      "N_bits": 6,
+      "constructed_from": [
+        "N",
+        "m"
+      ],
+      "variable_count": 51,
+      "penalty_count": 37,
+      "variable_groups": {
+        "input_bits": 6,
+        "AND_partials": 9,
+        "accumulator_bits": 18,
+        "carry_bits": 18
+      },
+      "penalty_groups": {
+        "AND": 9,
+        "full_adder": 18,
+        "output_pins": 6,
+        "input_pins": 4
+      },
+      "variable_order": [
+        "p[0]",
+        "p[1]",
+        "p[2]",
+        "q[0]",
+        "q[1]",
+        "q[2]",
+        "z[0,0]",
+        "z[0,1]",
+        "z[0,2]",
+        "z[1,0]",
+        "z[1,1]",
+        "z[1,2]",
+        "z[2,0]",
+        "z[2,1]",
+        "z[2,2]",
+        "A[1,0]",
+        "A[1,1]",
+        "A[1,2]",
+        "A[1,3]",
+        "A[1,4]",
+        "A[1,5]",
+        "A[2,0]",
+        "A[2,1]",
+        "A[2,2]",
+        "A[2,3]",
+        "A[2,4]",
+        "A[2,5]",
+        "A[3,0]",
+        "A[3,1]",
+        "A[3,2]",
+        "A[3,3]",
+        "A[3,4]",
+        "A[3,5]",
+        "C[1,1]",
+        "C[1,2]",
+        "C[1,3]",
+        "C[1,4]",
+        "C[1,5]",
+        "C[1,6]",
+        "C[2,1]",
+        "C[2,2]",
+        "C[2,3]",
+        "C[2,4]",
+        "C[2,5]",
+        "C[2,6]",
+        "C[3,1]",
+        "C[3,2]",
+        "C[3,3]",
+        "C[3,4]",
+        "C[3,5]",
+        "C[3,6]"
+      ],
+      "canonical_input_assignments_checked": 64,
+      "canonical_inputs_include_leading_zero_and_even_values": true,
+      "canonical_energy_histogram": {
+        "0": 2,
+        "2": 1,
+        "3": 6,
+        "4": 6,
+        "5": 16,
+        "6": 19,
+        "7": 11,
+        "8": 3
+      },
+      "terminal_carry_zeros_checked": 192,
+      "all_zero_states_via_functional_gate_characterization": [
+        {
+          "input_p": 5,
+          "input_q": 7,
+          "full_state_bits_in_variable_order": "101111111000111101000111100110001000000000000001110",
+          "energy": 0,
+          "readout": {
+            "larger_factor": 7,
+            "smaller_factor": 5,
+            "exact_product": 35,
+            "J": 14,
+            "interval_A": 14,
+            "interval_B": 14,
+            "interval_width": 0,
+            "isqrt_N": 5
+          },
+          "single_variable_flips_checked": 51,
+          "single_flip_energy_histogram": {
+            "2": 28,
+            "3": 3,
+            "4": 5,
+            "5": 15
+          }
+        },
+        {
+          "input_p": 7,
+          "input_q": 5,
+          "full_state_bits_in_variable_order": "111101101101101111000111000110001000000000000001110",
+          "energy": 0,
+          "readout": {
+            "larger_factor": 7,
+            "smaller_factor": 5,
+            "exact_product": 35,
+            "J": 14,
+            "interval_A": 14,
+            "interval_B": 14,
+            "interval_width": 0,
+            "isqrt_N": 5
+          },
+          "single_variable_flips_checked": 51,
+          "single_flip_energy_histogram": {
+            "2": 28,
+            "3": 3,
+            "4": 5,
+            "5": 15
+          }
+        }
+      ],
+      "representative_wrong_inputs": [
+        {
+          "p": 0,
+          "q": 0,
+          "energy_components": {
+            "AND": 0,
+            "full_adder": 0,
+            "input_pins": 4,
+            "output_pins": 3
+          },
+          "total_energy": 7
+        },
+        {
+          "p": 7,
+          "q": 7,
+          "energy_components": {
+            "AND": 0,
+            "full_adder": 0,
+            "input_pins": 0,
+            "output_pins": 2
+          },
+          "total_energy": 2
+        },
+        {
+          "p": 4,
+          "q": 4,
+          "energy_components": {
+            "AND": 0,
+            "full_adder": 0,
+            "input_pins": 2,
+            "output_pins": 4
+          },
+          "total_energy": 6
+        },
+        {
+          "p": 5,
+          "q": 5,
+          "energy_components": {
+            "AND": 0,
+            "full_adder": 0,
+            "input_pins": 0,
+            "output_pins": 4
+          },
+          "total_energy": 4
+        }
+      ]
+    },
+    {
+      "N": 143,
+      "factor_bits_m": 4,
+      "N_bits": 8,
+      "constructed_from": [
+        "N",
+        "m"
+      ],
+      "variable_count": 88,
+      "penalty_count": 60,
+      "variable_groups": {
+        "input_bits": 8,
+        "AND_partials": 16,
+        "accumulator_bits": 32,
+        "carry_bits": 32
+      },
+      "penalty_groups": {
+        "AND": 16,
+        "full_adder": 32,
+        "output_pins": 8,
+        "input_pins": 4
+      },
+      "variable_order": [
+        "p[0]",
+        "p[1]",
+        "p[2]",
+        "p[3]",
+        "q[0]",
+        "q[1]",
+        "q[2]",
+        "q[3]",
+        "z[0,0]",
+        "z[0,1]",
+        "z[0,2]",
+        "z[0,3]",
+        "z[1,0]",
+        "z[1,1]",
+        "z[1,2]",
+        "z[1,3]",
+        "z[2,0]",
+        "z[2,1]",
+        "z[2,2]",
+        "z[2,3]",
+        "z[3,0]",
+        "z[3,1]",
+        "z[3,2]",
+        "z[3,3]",
+        "A[1,0]",
+        "A[1,1]",
+        "A[1,2]",
+        "A[1,3]",
+        "A[1,4]",
+        "A[1,5]",
+        "A[1,6]",
+        "A[1,7]",
+        "A[2,0]",
+        "A[2,1]",
+        "A[2,2]",
+        "A[2,3]",
+        "A[2,4]",
+        "A[2,5]",
+        "A[2,6]",
+        "A[2,7]",
+        "A[3,0]",
+        "A[3,1]",
+        "A[3,2]",
+        "A[3,3]",
+        "A[3,4]",
+        "A[3,5]",
+        "A[3,6]",
+        "A[3,7]",
+        "A[4,0]",
+        "A[4,1]",
+        "A[4,2]",
+        "A[4,3]",
+        "A[4,4]",
+        "A[4,5]",
+        "A[4,6]",
+        "A[4,7]",
+        "C[1,1]",
+        "C[1,2]",
+        "C[1,3]",
+        "C[1,4]",
+        "C[1,5]",
+        "C[1,6]",
+        "C[1,7]",
+        "C[1,8]",
+        "C[2,1]",
+        "C[2,2]",
+        "C[2,3]",
+        "C[2,4]",
+        "C[2,5]",
+        "C[2,6]",
+        "C[2,7]",
+        "C[2,8]",
+        "C[3,1]",
+        "C[3,2]",
+        "C[3,3]",
+        "C[3,4]",
+        "C[3,5]",
+        "C[3,6]",
+        "C[3,7]",
+        "C[3,8]",
+        "C[4,1]",
+        "C[4,2]",
+        "C[4,3]",
+        "C[4,4]",
+        "C[4,5]",
+        "C[4,6]",
+        "C[4,7]",
+        "C[4,8]"
+      ],
+      "canonical_input_assignments_checked": 256,
+      "canonical_inputs_include_leading_zero_and_even_values": true,
+      "canonical_energy_histogram": {
+        "0": 2,
+        "1": 2,
+        "2": 2,
+        "3": 11,
+        "4": 32,
+        "5": 28,
+        "6": 55,
+        "7": 45,
+        "8": 48,
+        "9": 24,
+        "10": 7
+      },
+      "terminal_carry_zeros_checked": 1024,
+      "all_zero_states_via_functional_gate_characterization": [
+        {
+          "input_p": 11,
+          "input_q": 13,
+          "full_state_bits_in_variable_order": "1101101110111011000010111101000011010000111011001111000100000000000000000001000000001110",
+          "energy": 0,
+          "readout": {
+            "larger_factor": 13,
+            "smaller_factor": 11,
+            "exact_product": 143,
+            "J": 65,
+            "interval_A": 65,
+            "interval_B": 65,
+            "interval_width": 0,
+            "isqrt_N": 11
+          },
+          "single_variable_flips_checked": 88,
+          "single_flip_energy_histogram": {
+            "2": 47,
+            "3": 4,
+            "4": 9,
+            "5": 28
+          }
+        },
+        {
+          "input_p": 13,
+          "input_q": 11,
+          "full_state_bits_in_variable_order": "1011110111010000110111011011000011100100111001001111000100000000000110000000000000000110",
+          "energy": 0,
+          "readout": {
+            "larger_factor": 13,
+            "smaller_factor": 11,
+            "exact_product": 143,
+            "J": 65,
+            "interval_A": 65,
+            "interval_B": 65,
+            "interval_width": 0,
+            "isqrt_N": 11
+          },
+          "single_variable_flips_checked": 88,
+          "single_flip_energy_histogram": {
+            "2": 47,
+            "3": 4,
+            "4": 9,
+            "5": 28
+          }
+        }
+      ],
+      "representative_wrong_inputs": [
+        {
+          "p": 0,
+          "q": 0,
+          "energy_components": {
+            "AND": 0,
+            "full_adder": 0,
+            "input_pins": 4,
+            "output_pins": 5
+          },
+          "total_energy": 9
+        },
+        {
+          "p": 15,
+          "q": 15,
+          "energy_components": {
+            "AND": 0,
+            "full_adder": 0,
+            "input_pins": 0,
+            "output_pins": 5
+          },
+          "total_energy": 5
+        },
+        {
+          "p": 8,
+          "q": 8,
+          "energy_components": {
+            "AND": 0,
+            "full_adder": 0,
+            "input_pins": 2,
+            "output_pins": 6
+          },
+          "total_energy": 8
+        },
+        {
+          "p": 9,
+          "q": 9,
+          "energy_components": {
+            "AND": 0,
+            "full_adder": 0,
+            "input_pins": 0,
+            "output_pins": 6
+          },
+          "total_energy": 6
+        }
+      ]
+    },
+    {
+      "N": 899,
+      "factor_bits_m": 5,
+      "N_bits": 10,
+      "constructed_from": [
+        "N",
+        "m"
+      ],
+      "variable_count": 135,
+      "penalty_count": 89,
+      "variable_groups": {
+        "input_bits": 10,
+        "AND_partials": 25,
+        "accumulator_bits": 50,
+        "carry_bits": 50
+      },
+      "penalty_groups": {
+        "AND": 25,
+        "full_adder": 50,
+        "output_pins": 10,
+        "input_pins": 4
+      },
+      "variable_order": [
+        "p[0]",
+        "p[1]",
+        "p[2]",
+        "p[3]",
+        "p[4]",
+        "q[0]",
+        "q[1]",
+        "q[2]",
+        "q[3]",
+        "q[4]",
+        "z[0,0]",
+        "z[0,1]",
+        "z[0,2]",
+        "z[0,3]",
+        "z[0,4]",
+        "z[1,0]",
+        "z[1,1]",
+        "z[1,2]",
+        "z[1,3]",
+        "z[1,4]",
+        "z[2,0]",
+        "z[2,1]",
+        "z[2,2]",
+        "z[2,3]",
+        "z[2,4]",
+        "z[3,0]",
+        "z[3,1]",
+        "z[3,2]",
+        "z[3,3]",
+        "z[3,4]",
+        "z[4,0]",
+        "z[4,1]",
+        "z[4,2]",
+        "z[4,3]",
+        "z[4,4]",
+        "A[1,0]",
+        "A[1,1]",
+        "A[1,2]",
+        "A[1,3]",
+        "A[1,4]",
+        "A[1,5]",
+        "A[1,6]",
+        "A[1,7]",
+        "A[1,8]",
+        "A[1,9]",
+        "A[2,0]",
+        "A[2,1]",
+        "A[2,2]",
+        "A[2,3]",
+        "A[2,4]",
+        "A[2,5]",
+        "A[2,6]",
+        "A[2,7]",
+        "A[2,8]",
+        "A[2,9]",
+        "A[3,0]",
+        "A[3,1]",
+        "A[3,2]",
+        "A[3,3]",
+        "A[3,4]",
+        "A[3,5]",
+        "A[3,6]",
+        "A[3,7]",
+        "A[3,8]",
+        "A[3,9]",
+        "A[4,0]",
+        "A[4,1]",
+        "A[4,2]",
+        "A[4,3]",
+        "A[4,4]",
+        "A[4,5]",
+        "A[4,6]",
+        "A[4,7]",
+        "A[4,8]",
+        "A[4,9]",
+        "A[5,0]",
+        "A[5,1]",
+        "A[5,2]",
+        "A[5,3]",
+        "A[5,4]",
+        "A[5,5]",
+        "A[5,6]",
+        "A[5,7]",
+        "A[5,8]",
+        "A[5,9]",
+        "C[1,1]",
+        "C[1,2]",
+        "C[1,3]",
+        "C[1,4]",
+        "C[1,5]",
+        "C[1,6]",
+        "C[1,7]",
+        "C[1,8]",
+        "C[1,9]",
+        "C[1,10]",
+        "C[2,1]",
+        "C[2,2]",
+        "C[2,3]",
+        "C[2,4]",
+        "C[2,5]",
+        "C[2,6]",
+        "C[2,7]",
+        "C[2,8]",
+        "C[2,9]",
+        "C[2,10]",
+        "C[3,1]",
+        "C[3,2]",
+        "C[3,3]",
+        "C[3,4]",
+        "C[3,5]",
+        "C[3,6]",
+        "C[3,7]",
+        "C[3,8]",
+        "C[3,9]",
+        "C[3,10]",
+        "C[4,1]",
+        "C[4,2]",
+        "C[4,3]",
+        "C[4,4]",
+        "C[4,5]",
+        "C[4,6]",
+        "C[4,7]",
+        "C[4,8]",
+        "C[4,9]",
+        "C[4,10]",
+        "C[5,1]",
+        "C[5,2]",
+        "C[5,3]",
+        "C[5,4]",
+        "C[5,5]",
+        "C[5,6]",
+        "C[5,7]",
+        "C[5,8]",
+        "C[5,9]",
+        "C[5,10]"
+      ],
+      "canonical_input_assignments_checked": 1024,
+      "canonical_inputs_include_leading_zero_and_even_values": true,
+      "canonical_energy_histogram": {
+        "0": 2,
+        "2": 9,
+        "3": 18,
+        "4": 29,
+        "5": 73,
+        "6": 108,
+        "7": 189,
+        "8": 205,
+        "9": 164,
+        "10": 121,
+        "11": 71,
+        "12": 31,
+        "13": 4
+      },
+      "terminal_carry_zeros_checked": 5120,
+      "all_zero_states_via_functional_gate_characterization": [
+        {
+          "input_p": 29,
+          "input_q": 31,
+          "full_state_bits_in_variable_order": "101111111111111000001111111111111111011100000111010100011010011001100110110110000011100000000000001110000001011100000010011000000111110",
+          "energy": 0,
+          "readout": {
+            "larger_factor": 31,
+            "smaller_factor": 29,
+            "exact_product": 899,
+            "J": 434,
+            "interval_A": 434,
+            "interval_B": 434,
+            "interval_width": 0,
+            "isqrt_N": 29
+          },
+          "single_variable_flips_checked": 135,
+          "single_flip_energy_histogram": {
+            "2": 75,
+            "4": 8,
+            "5": 50,
+            "6": 2
+          }
+        },
+        {
+          "input_p": 31,
+          "input_q": 29,
+          "full_state_bits_in_variable_order": "111111011110111101111011110111101111111100000111110000011011001001100100110110000011100000000000000000000001111100000011111000000111110",
+          "energy": 0,
+          "readout": {
+            "larger_factor": 31,
+            "smaller_factor": 29,
+            "exact_product": 899,
+            "J": 434,
+            "interval_A": 434,
+            "interval_B": 434,
+            "interval_width": 0,
+            "isqrt_N": 29
+          },
+          "single_variable_flips_checked": 135,
+          "single_flip_energy_histogram": {
+            "2": 75,
+            "4": 8,
+            "5": 50,
+            "6": 2
+          }
+        }
+      ],
+      "representative_wrong_inputs": [
+        {
+          "p": 0,
+          "q": 0,
+          "energy_components": {
+            "AND": 0,
+            "full_adder": 0,
+            "input_pins": 4,
+            "output_pins": 5
+          },
+          "total_energy": 9
+        },
+        {
+          "p": 31,
+          "q": 31,
+          "energy_components": {
+            "AND": 0,
+            "full_adder": 0,
+            "input_pins": 0,
+            "output_pins": 2
+          },
+          "total_energy": 2
+        },
+        {
+          "p": 16,
+          "q": 16,
+          "energy_components": {
+            "AND": 0,
+            "full_adder": 0,
+            "input_pins": 2,
+            "output_pins": 4
+          },
+          "total_energy": 6
+        },
+        {
+          "p": 17,
+          "q": 17,
+          "energy_components": {
+            "AND": 0,
+            "full_adder": 0,
+            "input_pins": 0,
+            "output_pins": 4
+          },
+          "total_energy": 4
+        }
+      ]
+    },
+    {
+      "N": 3599,
+      "factor_bits_m": 6,
+      "N_bits": 12,
+      "constructed_from": [
+        "N",
+        "m"
+      ],
+      "variable_count": 192,
+      "penalty_count": 124,
+      "variable_groups": {
+        "input_bits": 12,
+        "AND_partials": 36,
+        "accumulator_bits": 72,
+        "carry_bits": 72
+      },
+      "penalty_groups": {
+        "AND": 36,
+        "full_adder": 72,
+        "output_pins": 12,
+        "input_pins": 4
+      },
+      "variable_order": [
+        "p[0]",
+        "p[1]",
+        "p[2]",
+        "p[3]",
+        "p[4]",
+        "p[5]",
+        "q[0]",
+        "q[1]",
+        "q[2]",
+        "q[3]",
+        "q[4]",
+        "q[5]",
+        "z[0,0]",
+        "z[0,1]",
+        "z[0,2]",
+        "z[0,3]",
+        "z[0,4]",
+        "z[0,5]",
+        "z[1,0]",
+        "z[1,1]",
+        "z[1,2]",
+        "z[1,3]",
+        "z[1,4]",
+        "z[1,5]",
+        "z[2,0]",
+        "z[2,1]",
+        "z[2,2]",
+        "z[2,3]",
+        "z[2,4]",
+        "z[2,5]",
+        "z[3,0]",
+        "z[3,1]",
+        "z[3,2]",
+        "z[3,3]",
+        "z[3,4]",
+        "z[3,5]",
+        "z[4,0]",
+        "z[4,1]",
+        "z[4,2]",
+        "z[4,3]",
+        "z[4,4]",
+        "z[4,5]",
+        "z[5,0]",
+        "z[5,1]",
+        "z[5,2]",
+        "z[5,3]",
+        "z[5,4]",
+        "z[5,5]",
+        "A[1,0]",
+        "A[1,1]",
+        "A[1,2]",
+        "A[1,3]",
+        "A[1,4]",
+        "A[1,5]",
+        "A[1,6]",
+        "A[1,7]",
+        "A[1,8]",
+        "A[1,9]",
+        "A[1,10]",
+        "A[1,11]",
+        "A[2,0]",
+        "A[2,1]",
+        "A[2,2]",
+        "A[2,3]",
+        "A[2,4]",
+        "A[2,5]",
+        "A[2,6]",
+        "A[2,7]",
+        "A[2,8]",
+        "A[2,9]",
+        "A[2,10]",
+        "A[2,11]",
+        "A[3,0]",
+        "A[3,1]",
+        "A[3,2]",
+        "A[3,3]",
+        "A[3,4]",
+        "A[3,5]",
+        "A[3,6]",
+        "A[3,7]",
+        "A[3,8]",
+        "A[3,9]",
+        "A[3,10]",
+        "A[3,11]",
+        "A[4,0]",
+        "A[4,1]",
+        "A[4,2]",
+        "A[4,3]",
+        "A[4,4]",
+        "A[4,5]",
+        "A[4,6]",
+        "A[4,7]",
+        "A[4,8]",
+        "A[4,9]",
+        "A[4,10]",
+        "A[4,11]",
+        "A[5,0]",
+        "A[5,1]",
+        "A[5,2]",
+        "A[5,3]",
+        "A[5,4]",
+        "A[5,5]",
+        "A[5,6]",
+        "A[5,7]",
+        "A[5,8]",
+        "A[5,9]",
+        "A[5,10]",
+        "A[5,11]",
+        "A[6,0]",
+        "A[6,1]",
+        "A[6,2]",
+        "A[6,3]",
+        "A[6,4]",
+        "A[6,5]",
+        "A[6,6]",
+        "A[6,7]",
+        "A[6,8]",
+        "A[6,9]",
+        "A[6,10]",
+        "A[6,11]",
+        "C[1,1]",
+        "C[1,2]",
+        "C[1,3]",
+        "C[1,4]",
+        "C[1,5]",
+        "C[1,6]",
+        "C[1,7]",
+        "C[1,8]",
+        "C[1,9]",
+        "C[1,10]",
+        "C[1,11]",
+        "C[1,12]",
+        "C[2,1]",
+        "C[2,2]",
+        "C[2,3]",
+        "C[2,4]",
+        "C[2,5]",
+        "C[2,6]",
+        "C[2,7]",
+        "C[2,8]",
+        "C[2,9]",
+        "C[2,10]",
+        "C[2,11]",
+        "C[2,12]",
+        "C[3,1]",
+        "C[3,2]",
+        "C[3,3]",
+        "C[3,4]",
+        "C[3,5]",
+        "C[3,6]",
+        "C[3,7]",
+        "C[3,8]",
+        "C[3,9]",
+        "C[3,10]",
+        "C[3,11]",
+        "C[3,12]",
+        "C[4,1]",
+        "C[4,2]",
+        "C[4,3]",
+        "C[4,4]",
+        "C[4,5]",
+        "C[4,6]",
+        "C[4,7]",
+        "C[4,8]",
+        "C[4,9]",
+        "C[4,10]",
+        "C[4,11]",
+        "C[4,12]",
+        "C[5,1]",
+        "C[5,2]",
+        "C[5,3]",
+        "C[5,4]",
+        "C[5,5]",
+        "C[5,6]",
+        "C[5,7]",
+        "C[5,8]",
+        "C[5,9]",
+        "C[5,10]",
+        "C[5,11]",
+        "C[5,12]",
+        "C[6,1]",
+        "C[6,2]",
+        "C[6,3]",
+        "C[6,4]",
+        "C[6,5]",
+        "C[6,6]",
+        "C[6,7]",
+        "C[6,8]",
+        "C[6,9]",
+        "C[6,10]",
+        "C[6,11]",
+        "C[6,12]"
+      ],
+      "canonical_input_assignments_checked": 4096,
+      "canonical_inputs_include_leading_zero_and_even_values": true,
+      "canonical_energy_histogram": {
+        "0": 2,
+        "1": 6,
+        "2": 2,
+        "3": 35,
+        "4": 81,
+        "5": 133,
+        "6": 352,
+        "7": 417,
+        "8": 644,
+        "9": 684,
+        "10": 657,
+        "11": 517,
+        "12": 327,
+        "13": 151,
+        "14": 70,
+        "15": 18
+      },
+      "terminal_carry_zeros_checked": 24576,
+      "all_zero_states_via_functional_gate_characterization": [
+        {
+          "input_p": 59,
+          "input_q": 61,
+          "full_state_bits_in_variable_order": "110111101111101111101111000000101111101111101111110111000000110111000000111001001000111111110100111101010110111100000111000000000000000000000000000111110000000000001000000011111100000001111110",
+          "energy": 0,
+          "readout": {
+            "larger_factor": 61,
+            "smaller_factor": 59,
+            "exact_product": 3599,
+            "J": 1769,
+            "interval_A": 1769,
+            "interval_B": 1769,
+            "interval_width": 0,
+            "isqrt_N": 59
+          },
+          "single_variable_flips_checked": 192,
+          "single_flip_energy_histogram": {
+            "2": 107,
+            "4": 7,
+            "5": 74,
+            "6": 4
+          }
+        },
+        {
+          "input_p": 61,
+          "input_q": 59,
+          "full_state_bits_in_variable_order": "101111110111110111000000110111110111110111110111101111000000111011010000111011010000111110010100111101100110111100000111000000000000000111100000000000000000000001111000000010011100000001111110",
+          "energy": 0,
+          "readout": {
+            "larger_factor": 61,
+            "smaller_factor": 59,
+            "exact_product": 3599,
+            "J": 1769,
+            "interval_A": 1769,
+            "interval_B": 1769,
+            "interval_width": 0,
+            "isqrt_N": 59
+          },
+          "single_variable_flips_checked": 192,
+          "single_flip_energy_histogram": {
+            "2": 107,
+            "4": 7,
+            "5": 74,
+            "6": 4
+          }
+        }
+      ],
+      "representative_wrong_inputs": [
+        {
+          "p": 0,
+          "q": 0,
+          "energy_components": {
+            "AND": 0,
+            "full_adder": 0,
+            "input_pins": 4,
+            "output_pins": 7
+          },
+          "total_energy": 11
+        },
+        {
+          "p": 63,
+          "q": 63,
+          "energy_components": {
+            "AND": 0,
+            "full_adder": 0,
+            "input_pins": 0,
+            "output_pins": 5
+          },
+          "total_energy": 5
+        },
+        {
+          "p": 32,
+          "q": 32,
+          "energy_components": {
+            "AND": 0,
+            "full_adder": 0,
+            "input_pins": 2,
+            "output_pins": 6
+          },
+          "total_energy": 8
+        },
+        {
+          "p": 33,
+          "q": 33,
+          "energy_components": {
+            "AND": 0,
+            "full_adder": 0,
+            "input_pins": 0,
+            "output_pins": 6
+          },
+          "total_energy": 6
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "toy_formations": 4,
+    "canonical_input_assignments_checked": 5440,
+    "zero_states": 8,
+    "single_variable_flips_checked": 932,
+    "terminal_carry_zeros_checked": 30912
+  },
+  "count_only_large_width": {
+    "factor_bits_m": 2048,
+    "maximum_product_bits": 4096,
+    "variable_formula": "5*m^2 + 2*m",
+    "variables": 20975616,
+    "penalty_formula": "3*m^2 + 2*m + 4",
+    "penalties": 12587012,
+    "circuit_constructed": false,
+    "state_enumeration_performed": false
+  },
+  "scope": {
+    "construction_uses_only_N_and_m": true,
+    "canonical_internal_states_computed_forward_for_audit": true,
+    "all_input_bitstrings_enumerated_for_toy_cases": true,
+    "all_internal_bitstrings_exhaustively_enumerated": false,
+    "zero_state_completeness_uses_unique_local_gate_outputs_and_feed_forward_order": true,
+    "single_flip_tests_prove_global_convergence": false,
+    "annealing_or_physical_dynamics_simulated": false,
+    "hardware_built": false,
+    "unknown_large_factor_retrieval_performed": false,
+    "performance_or_polynomial_convergence_claimed": false,
+    "formal_kernel_check_claimed": false
+  }
+}

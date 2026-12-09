@@ -1,0 +1,467 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,tabularx,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem,caption,placeins,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={From Coordinates to Certificates},pdfauthor={Dom the Developer},pdfsubject={Shared-base inputs, controlled flows, and binary multiplier energies}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\isqrt}{\operatorname{isqrt}}
+\newcommand{\bits}{\operatorname{bits}}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.45em}
+\setlength{\parskip}{3pt}\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{1em}
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.8}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.8}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small From Coordinates to Certificates}
+\fancyhead[R]{\small Dom the Developer}\fancyfoot[C]{\thepage}
+\title{\LARGE\bfseries From Coordinates to Certificates\\[4pt]\large Shared-Base Inputs, Controlled Flows, and Binary Multiplier Energies}
+\author{Dom the Developer\\\small\href{https://domthedeveloper.com}{domthedeveloper.com}}
+\date{December 9, 2026}
+\begin{document}
+\maketitle\thispagestyle{empty}
+\begin{abstract}
+We construct certificates connecting a semiprime's geometric coordinate with exact arithmetic and controlled dynamics. For the promised family \(N=(aB+1)(bB+1)\), \(0<a,b<B\), a single comparison resolves the base-\(B\) carry and exposes \(a+b\) and \(ab\) from \(N\). An integer square root then recovers the factors and a singleton coordinate interval. The rule succeeds on the twelve existing public examples through 4096 bits. For the reduced discriminant, a Riccati flow has a finite-time rounding guarantee with explicit initialization, disturbance, and readout tolerances; a normalized variant trades amplitude for precision. Separately, a binary multiplier energy can be constructed from general input bits. We prove its exact zero-state correspondence, coefficient-error certificate, and equilibrium probability bound. A continuous sinusoidal potential receives a finite-energy rounding certificate. These results establish recovery for a structured family and sound certificates for more general formations. They do not establish fast preparation of a general factor state or a practical one-second apparatus.
+\end{abstract}
+
+\section{The certificate being constructed}
+Let \(N=pq\), with distinct primes \(p>q\ge2\), and put \(s=\isqrt(N)\). The preceding coordinate paper \cite{coordinates} introduced
+\begin{equation}\label{eq:J}
+J(p,q)=\frac{(p-2)(p-3)}2+q-1.
+\end{equation}
+Its row of label \(p\) contains the integer pairs \(2\le q<p\), including composite entries. This replacement for a prime-rank enumeration makes exact decoding elementary. A \emph{coordinate certificate} is an integer interval known to contain \(J(p,q)\). Constructing it from \(N\) is separate from decoding an interval supplied with the answer.
+
+\begin{proposition}[Short intervals suffice]\label{prop:interval}
+An integer interval \([L,U]\) containing \(J(p,q)\), with \(U-L\le s\), intersects at most two consecutive admissible larger-factor rows. For odd \(N\), at most one odd row remains. Exact division and verification then recover the factors.
+\end{proposition}
+\begin{proof}
+Put \(T_r=r(r+1)/2\). Row \(p\) occupies \(T_{p-3}+1\le J\le T_{p-2}\). Since \(p>\sqrt N\), admissible labels satisfy \(p\ge s+1\). To intersect rows \(u,u+1,u+2\), an interval must extend from at most \(T_{u-2}\) to at least \(T_{u-1}+1\), requiring width at least \(u\ge s+1\). Row labels of an interval are consecutive. Only odd labels divide odd \(N\), leaving at most one of two consecutive labels. Test candidates by division, the product identity, and the coordinate interval. The row of any \(j\ge1\) is computed directly as
+\[
+2+\left\lfloor\frac{1+\isqrt(8j-7)}2\right\rfloor.
+\]
+\end{proof}
+
+A public input-format promise will make \([J,J]\) computable from \(N\). A general binary multiplier formation will make low measured energy a certificate, conditional on preparing that state. A controlled flow supplies a complete convergence and readout theorem for the first construction.
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=\linewidth]{figures/construction-overview.pdf}
+\caption{The arithmetic route exploits a specified input family. Its extracted discriminant drives the controlled flow. The general constraint route specifies valid low-energy states; its state-preparation time is an additional question.}
+\label{fig:overview}
+\end{figure}
+
+Multiplier Hamiltonians and local arithmetic penalties are established constructions \cite{jiang,saida,lanthaler}. Here we specify one layout and its finite-error obligations alongside an input-family calculation. The elementary ingredients are not claimed as novel general factorization algorithms. The proofs are written mathematical arguments; the accompanying checks are not a new proof-assistant verification.
+
+\section{A shared base exposes the certificate}
+\subsection{The carry can be selected without searching}
+Assume a public format specifies an integer \(B\ge2\) and positive integers \(a,b\) such that
+\begin{equation}\label{eq:family}
+N=(aB+1)(bB+1),\qquad 0<a,b<B.
+\end{equation}
+Primality is unnecessary for the following identity. The base must be supplied by the format or computed from \(N\); its existence alone does not give a procedure for finding it.
+
+\begin{theorem}[Exact carry selection]\label{thm:carry}
+For an input satisfying \eqref{eq:family}, compute
+\begin{equation}\label{eq:digits}
+T=\frac{N-1}{B},\quad R=T\bmod B,\quad H=\left\lfloor T/B\right\rfloor,
+\quad c=\begin{cases}1,&H>BR,\\0,&H<BR.\end{cases}
+\end{equation}
+Equality \(H=BR\) cannot occur. Then
+\begin{equation}\label{eq:SP}
+S=R+cB=a+b,\qquad P=H-c=ab,\qquad D=S^2-4P=(a-b)^2.
+\end{equation}
+With \(d=\isqrt(D)\), the coefficients are \((S+d)/2\) and \((S-d)/2\).
+\end{theorem}
+\begin{proof}
+Expansion gives \(T=abB+a+b\). Since \(2\le a+b\le2B-2\), the carry \(c_0=\lfloor(a+b)/B\rfloor\) is zero or one. Thus \(R=a+b-c_0B\) and \(H=ab+c_0\). If \(c_0=0\), then \(H-BR=ab-B(a+b)<0\), because \(ab<Ba\). If \(c_0=1\), then
+\begin{equation}\label{eq:carryidentity}
+H-BR=ab+1-B(a+b-B)=(B-a)(B-b)+1>0.
+\end{equation}
+The comparison selects \(c=c_0\). Substitution yields \(S,P,D\); the quadratic formula yields the coefficients, with matching sum and difference parity.
+\end{proof}
+
+For a promised distinct-factor semiprime, set \(p=B(S+d)/2+1\), \(q=B(S-d)/2+1\); equation~\eqref{eq:J} produces \([J,J]\). Verify integrality, \(D=d^2\), parity, coefficient bounds, and the product. Equal coefficients give \(D=0\) and a square; they satisfy the carry theorem but lie outside the distinct-factor coordinate promise.
+
+\begin{center}
+\begin{tabular}{rrrrrrrr}
+\toprule
+\(N\)&\(B\)&\(R\)&\(H\)&\(c\)&\(S\)&\(P\)&Factors\\
+\midrule
+341&10&4&3&0&4&3&\(31\cdot11\)\\
+2201&10&0&22&1&10&21&\(71\cdot31\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the second example, the entire sum has carried out of the low digit. The comparison restores it without enumerating alternative carries or trial divisors.
+
+\subsection{What the public 4096-bit checks establish}
+The existing public cohort has twelve constructed inputs of 128, 256, 512, 1024, 2048, and 4096 bits, two per size. Its declared format is
+\begin{equation}\label{eq:publicformat}
+n=\bits(N),\qquad B=2^{n/2-32},\qquad
+3\cdot2^{30}\le b<a<2^{32},
+\end{equation}
+with odd coefficients and certified prime factors. Here \(n\) is even. These bounds imply that each factor has \(n/2\) bits and the product has \(n\) bits, so the base rule agrees with the actual input length.
+
+Both 128-bit cases have carry one: \(B=2^{32}\) and \(a+b\ge6\cdot2^{30}>B\). The other ten cases have carry zero because their bases exceed the possible sum. The recovery function receives \(N\), computes \(B\) by \eqref{eq:publicformat}, and applies Theorem~\ref{thm:carry}. Reference factors and primality certificates are checked after recovery. This is an \(N\)-only calculation under an explicit family promise.
+
+\begin{table}[!htb]\centering\small
+\begin{tabular}{lrr}
+\toprule
+Quantity&4096-bit case 1&4096-bit case 2\\
+\midrule
+\(\log_2 B\)&2016&2016\\
+\(S\)&7,165,820,342&7,975,043,762\\
+\(P\)&12,832,052,438,861,425,945&15,864,408,947,088,503,905\\
+\(D\)&20,771,418,375,293,184&143,687,217,461,097,024\\
+\(d\)&144,122,928&379,060,968\\
+\(\bits(D),\bits(d)\)&\(55,\ 28\)&\(57,\ 29\)\\
+\(\bits(p),\bits(q),\bits(J)\)&\(2048,\ 2048,\ 4095\)&\(2048,\ 2048,\ 4095\)\\
+\bottomrule
+\end{tabular}
+\caption{Exact reduced quantities for the two fixed public 4096-bit inputs. Full integers and certificates accompany the paper.}
+\label{tab:large}
+\end{table}
+
+The recovery uses division with remainder, one carry comparison, one integer square root, and arithmetic on \(O(n)\)-bit integers, all with polynomial bit complexity. The cohort's discriminants are especially small (Table~\ref{tab:large}). General semiprimes need not admit \eqref{eq:publicformat}; the result gives no corresponding recovery bound for them.
+
+\section{A controlled flow with a rounding guarantee}
+Once \(D=d^2\) is extracted, consider dimensionless time \(\tau\):
+\begin{equation}\label{eq:idealflow}
+u'=D-u^2,\qquad u(0)=0,\qquad u(\tau)=d\tanh(d\tau)\quad(d>0).
+\end{equation}
+The solution follows by differentiation. It enters a rounding cell in finite time, although it reaches equilibrium only asymptotically.
+
+\begin{theorem}[Robust unit-time readout]\label{thm:riccati}
+Let \(D=d^2\) with integer \(d\ge1\). Suppose
+\begin{equation}\label{eq:perturbedflow}
+z'=D-z^2+\xi(\tau),\qquad
+0\le z(0)\le\epsilon_0,\qquad |\xi(\tau)|\le\eta<D,
+\end{equation}
+with bounded measurable \(\xi\). If \(\lvert\widehat z-z(1)\rvert\le\rho\) and
+\begin{equation}\label{eq:flowbudget}
+\epsilon_0+\eta+\rho\le\frac14,
+\end{equation}
+rounding \(\widehat z\) to the nearest integer returns \(d\) uniquely.
+\end{theorem}
+\begin{proof}
+Comparison with \(w'=D-\eta-w^2\), \(w(0)=0\), gives \(z(\tau)\ge w(\tau)\ge0\). The upper barrier \(\max\{\epsilon_0,\sqrt{D+\eta}\}\) prevents upward escape, proving global existence. These statements apply to absolutely continuous solutions for measurable disturbances.
+
+Let \(\delta=z-u\). Then \(\delta'=-(z+u)\delta+\xi\). Variation of constants, using \(z+u\ge0\), gives
+\[
+|\delta(\tau)|\le|\delta(0)|e^{-\int_0^\tau(z+u)\,dr}
+ +\int_0^\tau|\xi(v)|e^{-\int_v^\tau(z+u)\,dr}\,dv
+\le\epsilon_0+\eta\tau.
+\]
+At unit time,
+\begin{equation}\label{eq:deficit}
+d-u(1)=\frac{2d}{e^{2d}+1}<\frac14.
+\end{equation}
+The expression decreases for \(d\ge1\): its derivative has numerator \(2[1+(1-2d)e^{2d}]<0\). At \(d=1\), the exponential series gives \(e^2>7\). Hence
+\[
+|\widehat z-d|\le\rho+\epsilon_0+\eta+\frac{2d}{e^{2d}+1}<\frac12.
+\]
+\end{proof}
+
+The choices \(\epsilon_0=1/16,\eta=1/16,\rho=1/8\) satisfy the theorem. One-sided initialization \(z(0)\ge0\) is a hypothesis. When \(D=0\), coefficient reconstruction gives \(a=b\) directly. A measured integer can be verified by \(d^2=D\) before constructing factors.
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=\linewidth]{figures/controlled-flow.pdf}
+\caption{Illustrative closed-form trajectories. Left: ideal drives \(D=1,4,16\). Right: for \(D=1\), constant extremal forcing and initialization enclose trajectories with \(|\xi|\le1/16\), \(0\le z(0)\le1/16\); the endpoint readout allowance is \(1/8\). Plotting uses floating-point arithmetic; the guarantee is Theorem~\ref{thm:riccati}.}
+\label{fig:flow}
+\end{figure}
+
+\subsection{Units, mechanism, and resources}
+For \(X(t)=\ell z(t/T)\), length scale \(\ell>0\), and deadline \(T>0\),
+\begin{equation}\label{eq:physicalflow}
+\dot X=\frac{\ell}{T}\left[D-(X/\ell)^2+\xi(t/T)\right].
+\end{equation}
+This is first-order velocity feedback. An overdamped interpretation uses
+\[
+\gamma\dot X=F(X),\qquad F(X)=\frac{\gamma\ell}{T}\left[D-(X/\ell)^2\right].
+\]
+Inertial motion requires a separate tracking proof. No actuator or laboratory realization is specified.
+
+Initial position lies in \([0,\ell\epsilon_0]\), additive velocity disturbance is at most \(\ell\eta/T\), and readout error is at most \(\ell\rho\). The ideal resource scales are
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Quantity&Value\\
+\midrule
+Equilibrium position&\(\ell d\)\\
+Distance traveled by time \(T\)&\(\ell d\tanh d\)\\
+Maximum and initial speed&\(\ell d^2/T\)\\
+Relaxation time scale&\(T/d\)\\
+Maximum acceleration magnitude&\(4\ell d^3/(3\sqrt3\,T^2)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For acceleration, put \(v=\tanh(dt/T)\): its magnitude is \(2\ell d^3v(1-v^2)/T^2\), maximized at \(v=1/\sqrt3\), reached before \(T\) for \(d\ge1\). Bounded measurable disturbances alone do not bound acceleration or bandwidth.
+
+If drive error is \(\delta_D\), quadratic-gain error is \(\alpha\), and additional disturbance is \(w\), then on a certified range \(0\le z\le R_*\),
+\[
+\xi=\delta_D-\alpha z^2+w,\qquad
+|\xi|\le|\delta_D|+|\alpha|R_*^2+\|w\|_\infty.
+\]
+The range and error bounds must hold together. Fixed absolute drive tolerance requires tighter relative calibration as \(D\) grows. Reducing \(\ell\) compresses position but tightens readout tolerance; reducing \(T\) increases speed and acceleration.
+
+\subsection{Bounded amplitude trades range for precision}
+\begin{proposition}[A normalized controlled flow]\label{prop:normalized}
+For \(D=d^2\ge1\), compute from \(D\) alone
+\[
+L_D=\bits(D),\quad s_D=\lceil L_D/2\rceil,\quad
+U_D=2^{s_D},\quad K_D=s_D+4,\quad R_D=D/U_D^2.
+\]
+The flow \(w'=K_D(R_D-w^2)\), \(w(0)=0\), satisfies
+\[
+0\le w(\tau)<1,\qquad 0<d-U_Dw(1)<\frac18.
+\]
+If instead \(v'=K_D(R_D-v^2)+\zeta\), with
+\[
+0\le v(0)\le\epsilon_0/U_D,\quad
+|\zeta|\le\eta/U_D,\quad
+|\widehat v-v(1)|\le\rho/U_D,\quad
+\epsilon_0+\eta+\rho\le\frac14,
+\]
+then rounding \(U_D\widehat v\) returns \(d\).
+\end{proposition}
+\begin{proof}
+Put \(r=d/U_D\). Bit-length bounds give \(1/2\le r<1\); the ideal solution is \(w=r\tanh(K_Dr\tau)\). Thus
+\[
+d-U_Dw(1)=\frac{2d}{e^{2K_Dr}+1}<2U_De^{-K_D}<\frac18,
+\]
+using \(e>2\) and \(K_D=s_D+4\). For the perturbation, \(K_DR_D-\eta/U_D>0\), since \(K_D\ge5\), \(R_D\ge1/4\), and \(\eta/U_D\le1/8\). Comparison gives nonnegativity and a finite upper barrier. The difference obeys
+\[
+(v-w)'=-K_D(v+w)(v-w)+\zeta,
+\]
+so variation of constants gives
+\(|v(\tau)-w(\tau)|\le(\epsilon_0+\eta\tau)/U_D\).
+Hence \(|U_D\widehat v-d|<1/8+1/4=3/8<1/2\).
+\end{proof}
+
+The normalized ideal path has length below one, speed below \(K_D\), and acceleration magnitude below \(2K_D^2\), by differentiating the equation. Its coefficient \(R_D\) is rational and programmed without knowing \(d\). Absolute state, disturbance, and readout errors must scale as \(1/U_D\); specifying that tolerance requires \(O(\log D)\) precision bits. A programmed error \(\delta_R\) contributes forcing \(K_D\delta_R\) and must fit the budget. Finite bit length does not establish inexpensive physical acquisition of that precision.
+
+Assigning \(T=1\) second normalizes the clock while leaving preparation, control, and readout costs. Length-sensitive complexity for polynomial differential equations illustrates why time rescaling alone is insufficient \cite{bournez}; optical interference proposals likewise require range and resolution accounting \cite{tamma}. Here the discriminant is already extracted by polynomial-time arithmetic, and digital \(\isqrt(D)\) is an available alternative. The flows realize that reduced square root rather than discovering the structure of a general semiprime.
+
+\section{A binary multiplier formation from input bits}
+\subsection{The exact layout}
+Let \(N=\sum_{k=0}^{2m-1}n_k2^k\) be odd, with a promised factorization into two \(m\)-bit integers, \(m\ge2\). Under this equal-width promise, \(m=\lceil\bits(N)/2\rceil\), so the construction uses \(N\) alone. It does not assume the shared-base format. All variables are binary:
+\[
+\begin{array}{ll}
+x_i,y_j,\ z_{ij},&0\le i,j<m,\\
+A_{r,k},&1\le r\le m,\quad 0\le k<2m,\\
+C_{r,k},&1\le r\le m,\quad 1\le k\le2m.
+\end{array}
+\]
+Set \(A_{0,k}=C_{r,0}=0\) as constants, and define the shifted row
+\[
+Z_{r,k}=
+\begin{cases}
+z_{k-r+1,r-1},&0\le k-r+1<m,\\
+0,&\text{otherwise}.
+\end{cases}
+\]
+We retain all \(m\) accumulator stages, including addition to the initial zero row, to fix the literal layout and counts.
+
+For binary arguments the AND penalty
+\[
+P_\land(a,b,z)=ab-2az-2bz+3z
+\]
+is zero exactly when \(z=ab\); its other values are \(1\) or \(3\). The full-adder penalty \((a+b+c-t-2u)^2\) is zero exactly when \(t,u\) are the sum and carry of \(a+b+c\). Both are quadratic on binary variables, using \(v^2=v\).
+
+Define the dimensionless energy
+\begin{align}
+h_N={}&\sum_{i,j=0}^{m-1}P_\land(x_i,y_j,z_{ij})\notag\\
+&+\sum_{r=1}^{m}\sum_{k=0}^{2m-1}
+\left(A_{r-1,k}+Z_{r,k}+C_{r,k}-A_{r,k}-2C_{r,k+1}\right)^2\notag\\
+&+\sum_{k=0}^{2m-1}(A_{m,k}-n_k)^2\label{eq:energy}\\
+&+(x_0-1)^2+(y_0-1)^2+(x_{m-1}-1)^2+(y_{m-1}-1)^2.\notag
+\end{align}
+The output pins fix the product. The four input pins enforce odd factors of exactly \(m\) bits. Local multiplier units have been studied in superconducting-flux-qubit hardware \cite{saida}; reversible parity gates give a different modular route \cite{lanthaler}. Their physical layouts and counts are not those of \eqref{eq:energy}.
+
+\begin{theorem}[Exact zero-state correspondence]\label{thm:binary}
+The energy \(h_N\) is a nonnegative integer. It is zero exactly for assignments encoding odd \(m\)-bit factors \(p,q\) with \(pq=N\), with their uniquely determined partial products, accumulators, and carries. No extra terminal-carry pins are needed. Every invalid assignment has \(h_N\ge1\).
+\end{theorem}
+\begin{proof}
+Each summand is a nonnegative integer, so zero energy makes every constraint zero. AND constraints give \(z_{ij}=x_iy_j\). For three input bits, \(a+b+c=t+2u\) uniquely determines binary outputs \(t,u\). Starting at \(C_{r,0}=0\), the outputs in each row are uniquely determined from low to high bit; starting at \(A_{0,k}=0\), rows are determined in increasing \(r\).
+
+Put \(p=\sum_i x_i2^i\), \(q=\sum_j y_j2^j\), and \(\mathcal A_r=\sum_k A_{r,k}2^k\). Multiply a row's adder equations by \(2^k\) and sum. Internal carries cancel, leaving
+\begin{equation}\label{eq:overflow}
+\mathcal A_{r-1}+p\,y_{r-1}2^{r-1}
+=\mathcal A_r+2^{2m}C_{r,2m}.
+\end{equation}
+Inductively the left side is \(p\sum_{j=0}^{r-1}y_j2^j\le pq<2^{2m}\). Since \(\mathcal A_r\ge0\), equation~\eqref{eq:overflow} forces \(C_{r,2m}=0\) and identifies \(\mathcal A_r\) with that partial sum. Terminal overflow therefore vanishes automatically. Finally \(\mathcal A_m=pq\); output pins give \(pq=N\), and input pins give odd \(m\)-bit factors.
+
+Conversely such factors determine the products and ripple-carry additions, whose partial sums stay below \(2^{2m}\); all constraints vanish. Uniqueness follows from the gate-order argument. An invalid assignment has at least one positive integer summand, proving the unit separation.
+\end{proof}
+
+For distinct prime factors of width \(m\), precisely two zero assignments occur, one for each input order. Either yields \([J,J]\) after ordering its factors. The theorem certifies a binary state; it does not prescribe fast dynamics that reaches it.
+
+\subsection{Logical size and finite-error certificates}
+The literal variable count and local-penalty count are
+\begin{equation}\label{eq:counts}
+M=2m+m^2+2m^2+2m^2=5m^2+2m,\qquad
+K=m^2+2m^2+2m+4=3m^2+2m+4.
+\end{equation}
+For \(m=2048\), allowing a 4096-bit product,
+\[
+M=20{,}975{,}616,\qquad K=12{,}587{,}012.
+\]
+These include \(4{,}194{,}304\) AND and \(8{,}388{,}608\) full-adder penalties. They are formula counts; no formation of this size was built or simulated. Connectivity, input-bit fanout, coefficient implementation, embedding or copy constraints, and readout require separate accounting. Logical size is not a hardware estimate.
+
+Let \(H_N=E_0h_N\), with physical energy scale \(E_0>0\), and expand
+\[
+H_N(\mathbf v)=\sum_{\ell=1}^{L}c_\ell\phi_\ell(\mathbf v),
+\qquad |\phi_\ell(\mathbf v)|\le1.
+\]
+Here \(L\) counts implemented classical or diagonal monomial coefficients, including any relevant offset; it is not the local-penalty count \(K\). Coefficient errors of magnitude at most \(\varepsilon\) imply
+\begin{equation}\label{eq:uniformperturbation}
+|\widetilde H_N(\mathbf v)-H_N(\mathbf v)|\le\Delta,\qquad
+\Delta=L\varepsilon.
+\end{equation}
+
+\begin{proposition}[Perturbed ground states and readout]\label{prop:error}
+Assume a valid factor assignment exists. If \(\Delta<E_0/2\), every global minimizer of \(\widetilde H_N\) is valid. If
+\[
+|\widehat H-\widetilde H_N(\mathbf v)|\le\eta_{\rm read},
+\qquad \Delta+\eta_{\rm read}<E_0/2,
+\]
+the threshold \(\widehat H\le E_0/2\) accepts every ideal zero assignment and rejects every invalid assignment.
+\end{proposition}
+\begin{proof}
+Valid states have \(\widetilde H_N\le\Delta\). Invalid states have \(\widetilde H_N\ge E_0-\Delta>\Delta\), proving the first claim. With readout error, valid states have \(\widehat H\le\Delta+\eta_{\rm read}<E_0/2\), whereas invalid states have \(\widehat H\ge E_0-\Delta-\eta_{\rm read}>E_0/2\).
+\end{proof}
+
+This concerns actual binary assignments, or a projectively measured eigenstate of the diagonal Hamiltonian. It is not a statement about arbitrary off-diagonal errors. A small mean energy of a superposition or distribution does not identify a particular valid bit string. Bit readout must also be reliable; exact multiplication verifies the returned factors.
+
+\subsection{Equilibrium concentration and preparation time}
+\begin{proposition}[Ideal Gibbs bound]\label{prop:gibbs}
+If a valid state exists, the Gibbs distribution at inverse temperature \(\beta\) obeys
+\begin{equation}\label{eq:gibbs}
+\Pr(\text{invalid})\le\min\{1,\,2^M e^{-\beta E_0}\}.
+\end{equation}
+Thus \(\beta E_0\ge M\log2+\log(1/\delta)\) suffices for error at most \(\delta\).
+\end{proposition}
+\begin{proof}
+The partition function is at least one because a valid state has zero energy. Every invalid state's weight is at most \(e^{-\beta E_0}\), and there are at most \(2^M\) states. Sum those weights and divide by the partition function.
+\end{proof}
+With \eqref{eq:uniformperturbation}, the corresponding bound is \(2^M e^{-\beta(E_0-2\Delta)}\): a valid state's weight is at least \(e^{-\beta\Delta}\), whereas an invalid state's weight is at most \(e^{-\beta(E_0-\Delta)}\).
+
+These estimates assume equilibrium has been reached. They do not bound mixing, first-passage time, cooling time, or success after an annealing schedule. The classical endpoint separation is also not the minimum spectral gap along a quantum interpolation; the two factor orders already give endpoint ground-state degeneracy. Logical size, equilibrium concentration, and efficient preparation are separate claims.
+
+\section{A finite-energy certificate for a continuous formation}
+Consider the preceding paper's input-dependent potential
+\begin{equation}\label{eq:potential}
+V_N(x)=\sin^2(\pi x)+\sin^2(\pi N/x),\qquad x>0.
+\end{equation}
+Its exact zeroes identify integer factor pairs. A finite readout needs a quantitative replacement for exact zero.
+
+\begin{theorem}[Energy-to-product bound]\label{thm:continuous}
+Let \(y=N/x\), with nearest integers \(a,b\) to \(x,y\). A certified bound \(V_N(x)\le E\) implies
+\begin{equation}\label{eq:continuousbound}
+|N-ab|\le\frac12\sqrt{x^2+y^2}\sqrt E+\frac E8.
+\end{equation}
+For integer \(N\), a right side below one forces \(ab=N\). In particular,
+\begin{equation}\label{eq:continuouscertificate}
+x,y\ge2,\qquad \frac{\sqrt N}{2}\le x\le2\sqrt N,\qquad E\le\frac1{2N}
+\end{equation}
+suffice for nontrivial factors by rounding.
+\end{theorem}
+\begin{proof}
+Put \(\alpha=x-a,\ \beta=y-b\). Concavity of sine on a nearest-integer cell gives \(\sin(\pi|\alpha|)\ge2|\alpha|\), likewise for \(\beta\), hence \(\alpha^2+\beta^2\le E/4\). Since
+\[
+N-ab=x\beta+y\alpha-\alpha\beta,
+\]
+Cauchy--Schwarz bounds the first two terms by
+\(\sqrt{x^2+y^2}\sqrt{\alpha^2+\beta^2}\), while
+\(|\alpha\beta|\le(\alpha^2+\beta^2)/2\). This proves \eqref{eq:continuousbound}. An integer product difference of absolute value below one is zero.
+
+On the interval in \eqref{eq:continuouscertificate}, \(x^2+(N/x)^2\le17N/4\), with the maximum at an endpoint. The right side is consequently at most \(\sqrt{17/32}+1/(16N)<1\). Finally \(x,y\ge2\) ensures \(a,b\ge2\).
+\end{proof}
+
+Location readout is also necessary. The proof gives \(|x-a|\le\sqrt E/2\). A measured position of error at most \(\rho_x\) therefore rounds to \(a\) if \(\rho_x+\sqrt E/2<1/2\); exact division and multiplication verify the complementary factor. Energy without a position or bit label does not reveal the factor. An uncertified floating-point estimate cannot replace the upper bound \(E\).
+
+For a toy illustration, \(N=221\), \(x=13001/1000\), and \(y=221000/13001\) have nearest integers \(13,17\). Using \(\sin^2t\le t^2\) and \(\pi^2<10\),
+\[
+V_{221}(x)\le10\left[\left(\frac1{1000}\right)^2+
+\left(\frac{17}{13001}\right)^2\right]
+=\frac{458026001}{16902600100000}<\frac1{442}.
+\]
+The theorem certifies this supplied location; it does not locate it from \(N\). Moreover \(x=\sqrt N\) is always stationary for \eqref{eq:potential}, by cancellation on differentiation. For nonsquare integer \(N\), its energy is positive. The preceding work analyzes when this symmetry point is a local minimum \cite{coordinates}. A local relaxation rule therefore needs a global convergence argument before the certificate becomes an end-to-end recovery theorem.
+
+\section{Verification and scope}
+The accompanying checks use exact integer arithmetic for the algebraic identities:
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l r X@{}}
+\toprule
+Check&Count&What was checked\\
+\midrule
+Public structured inputs&12&Carry selection, recovered factors, reference prime certificates, singleton coordinates; maximum 4096 bits.\\
+Toy coefficient pairs&10,416&All ordered \(0<a,b<B\) for \(2\le B\le32\): 496 equal pairs, 4,960 carry-zero cases, and 5,456 carry-one cases.\\
+Local gate truth tables&\(8+32\)&All AND and full-adder assignments, including uniqueness of valid outputs.\\
+Canonical multiplier inputs&5,440&All input pairs at widths \(m=3,4,5,6\), with propagated internal bits.\\
+Valid zero assignments&8&Two factor orders each for \(35,143,899,3599\).\\
+Single-variable changes&932&Every one-bit change from those eight states has positive energy.\\
+Terminal carry checks&30,912&Every canonical toy input has zero terminal carry in every stage.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The exact records are \path{data/structure-checks.json} and \path{data/binary-formation-checks.json}. The unchanged public cohort is \path{data/public-proth-fixtures.json}. Reproduction uses \path{code/verify_structure.py} and \path{code/verify_binary_formation.py}. Recovery records one carry comparison and one coefficient square root per case, with no candidate-divisor scan; primality and coordinate checks are subsequent verification.
+
+Canonical input enumeration does not enumerate all \(2^M\) internal states. Completeness follows from Theorem~\ref{thm:binary}. Single-bit checks do not establish absence of other local minima. Large counts evaluate \eqref{eq:counts}; the evidence is not a hardware measurement or elapsed-time benchmark.
+
+The end-to-end result is \(N\)-only recovery for the declared shared-base family. The flow adds convergence and finite-readout guarantees after discriminant extraction. For general binary and continuous formations, the results establish sound terminal-state conditions; reaching them with bounded total resources remains unproved.
+
+\section{Paths forward}
+\begin{enumerate}
+\item \textbf{Extend the input promise explicitly.} Carry selection works throughout \(0<a,b<B\). Further families should state how their base or other usable structure is obtained from \(N\), with both carry branches and boundary cases tested.
+\item \textbf{Give the controlled flow a measured implementation.} Specify \(\ell,T\), the actuator equation, calibration, operating range, disturbance bounds, and readout. Inertia, finite bandwidth, and quantization must enter the model before applying its theorem to a device.
+\item \textbf{Analyze preparation separately.} For a chosen formation, specify initialization and evolution, then bound success probability and the total resources needed to enter its certified region. Equilibrium concentration and correct energy minima do not supply that bound. Controlled small experiments can test a dynamics without treating gate count as performance.
+\end{enumerate}
+Input bits can specify a formation, dynamics can change its state, and a finite certificate can connect the measured state to exact factors. For general inputs, an efficient route into that certified state remains the missing step.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{coordinates}
+Dom the Developer.
+\emph{Exact Semiprime Coordinates: Distance, Prescribed Motion, and Physical Retrieval}.
+December 8, 2026; revised December 9, 2026.
+\url{https://domthedeveloper.com/math/problems/rsa/semiprime-coordinates/}.
+
+\bibitem{jiang}
+S.~Jiang, K.~A.~Britt, A.~J.~McCaskey, T.~S.~Humble, and S.~Kais.
+Quantum annealing for prime factorization.
+\emph{Scientific Reports} \textbf{8}, 17667 (2018).
+\href{https://doi.org/10.1038/s41598-018-36058-z}{doi:10.1038/s41598-018-36058-z}.
+
+\bibitem{saida}
+D.~Saida, M.~Hidaka, K.~Imafuku, and Y.~Yamanashi.
+Factorization by quantum annealing using superconducting flux qubits implementing a multiplier Hamiltonian.
+\emph{Scientific Reports} \textbf{12}, 13669 (2022).
+\href{https://doi.org/10.1038/s41598-022-17867-9}{doi:10.1038/s41598-022-17867-9}.
+
+\bibitem{lanthaler}
+M.~Lanthaler, B.~E.~Niehoff, and W.~Lechner.
+Scalable set of reversible parity gates for integer factorization.
+\emph{Communications Physics} \textbf{6}, 73 (2023).
+\href{https://doi.org/10.1038/s42005-023-01191-3}{doi:10.1038/s42005-023-01191-3}.
+
+\bibitem{tamma}
+V.~Tamma.
+Analogue algorithm for parallel factorization of an exponential number of large integers: II---optical implementation.
+\emph{Quantum Information Processing} \textbf{15}, 5243--5257 (2016).
+\href{https://doi.org/10.1007/s11128-015-1189-4}{doi:10.1007/s11128-015-1189-4}.
+
+\bibitem{bournez}
+O.~Bournez, D.~S.~Gra\c{c}a, and A.~Pouly.
+Polynomial time corresponds to solutions of polynomial ordinary differential equations of polynomial length.
+\emph{Journal of the ACM} \textbf{64}(6), Article 38, 1--76 (2017).
+\href{https://doi.org/10.1145/3127496}{doi:10.1145/3127496}.
+\end{thebibliography}
+\end{document}
