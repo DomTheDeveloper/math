@@ -1,0 +1,415 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,graphicx,xcolor,microtype,enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={The Sawtooth Index as a Geometric Boundary Difference},pdfauthor={Dom the Developer},pdfsubject={Exact prime-pair indexing and evaluation costs}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\bits}{\operatorname{bitlength}}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=3pt,topsep=5pt}
+\title{The Sawtooth Index as a\newline Geometric Boundary Difference}
+\author{Dom the Developer}
+\date{December 9, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The prime-pair sawtooth orders products of two distinct primes by their larger
+factor and then their smaller factor. We express its exact inverse index as
+the finite difference of a weighted lattice-point count beneath a product
+hyperbola. Summing whole columns gives a formula using prime counting. A
+further cancellation removes prime-counting calls from nondivisor columns,
+but locating the surviving column by this implementation remains a
+trial-division search. We prove an exact block formula, a limitation of
+ordinary equal-quotient grouping, and the cumulative asymptotic
+\(W(X)\sim\mathcal P_3X^3/(6\log^3X)\), where
+\(\mathcal P_3=\sum_{p\text{ prime}}p^{-3}\).
+Differencing this correct smooth asymptotic fails on two infinite semiprime
+families, including products of consecutive primes. We state the local
+error-difference condition required by a rounding approach. Bounded code,
+exact checks through 16 bits, and a separate inverse table verified through
+20 bits accompany the proofs. These results do not establish efficient
+arbitrary-size indexing or RSA-size factor recovery.
+\end{abstract}
+
+\section{The question and the scope of the result}
+
+Can a horizontal ray launched from product height \(N\) reach its original
+prime-pair index without enumerating many intersections? A prescribed mirror
+can display a selected index immediately. An algorithm must also compute
+where that mirror belongs. This note gives an exact equation for the
+placement and investigates its evaluation cost.
+
+The distinction between an identity and an efficient evaluator is central.
+Our identity uses only \(N\), and its arithmetic is exact. Literal evaluation
+still visits a large family of prime columns. The subsequent results simplify
+that evaluator and resolve specific proposed shortcuts; the general fast
+evaluation problem remains open in this work. No priority claim over all
+earlier number-theoretic identities is made.
+
+The graph contains products of two \emph{distinct} primes. We define an
+extended function \(I(N)\) on all positive integers: its value is the graph
+index when a matching sample exists and zero otherwise. Zero is a no-match
+marker, not another point of the graph.
+
+\section{The original index and its rank coordinates}
+
+Let \(P_j\) be the \(j\)-th prime, with \(P_1=2\), and let \(\pi(x)\) count
+primes at most \(x\). A sample is \(N=P_sP_r\), with \(1\le s<r\).
+Rows increase in \(r\), and columns within a row increase in \(s\). This is
+the ordering of OEIS A339116~\cite{oeis}, reindexed so the first product,
+\(6\), has index \(1\); OEIS uses offset \(2\). The order is not numerical
+order of the products.
+
+\begin{proposition}[Triangular label]
+The original sawtooth index is
+\begin{equation}
+w(r,s)=\binom{r-1}{2}+s.
+\label{eq:label}
+\end{equation}
+Equivalently, \(8w(r,s)+1=(2r-3)^2+8s\).
+\end{proposition}
+\begin{proof}
+The preceding rows have lengths \(1,2,\ldots,r-2\), whose sum is
+\(\binom{r-1}{2}\). Add the position \(s\) in the current row. Expanding
+this formula gives the second identity.
+\end{proof}
+
+For \(119=7\cdot17=P_4P_7\), the index is \(15+4=19\). Nearby inputs need
+not have nearby indices: \(I(118)=121\), \(I(218)=379\), \(I(219)=192\),
+and \(I(221)=21\).
+
+\begin{proposition}[Rank decoding]
+An integer index \(i\ge1\) has the unique ranks
+\begin{equation}
+r=\left\lfloor\frac{3+\sqrt{8i-7}}2\right\rfloor,
+\qquad s=i-\binom{r-1}{2},\qquad 1\le s<r.
+\label{eq:decode}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Row \(r\) consists of the integers satisfying
+\(\binom{r-1}{2}<i\le\binom r2\). Solving these consecutive triangular
+inequalities gives the stated row; subtraction gives its column.
+\end{proof}
+
+Integer square root makes this rank arithmetic exact with polynomial bit
+work. Recovering numerical primes from ranks is a separate prime-unranking
+operation. Likewise, known numerical factors still require exact prime ranks
+for this particular index. These operations are not free on arbitrarily
+large inputs; see~\cite{primecount}. The formulas alone do not establish an
+unconditional polynomial-time equivalence between indexing and factoring.
+
+\section{An exact geometric boundary identity}
+
+Use an auxiliary plane with prime coordinates \((u,v)=(P_s,P_r)\), retaining
+the original index label \(w(r,s)\) on every point. For integer \(X\ge0\), set
+\begin{equation}
+W(X)=\sum_{\substack{1\le s<r\\P_sP_r\le X}}w(r,s).
+\label{eq:W}
+\end{equation}
+This is a finite weighted discrete count. The product hyperbola \(uv=X\)
+is its boundary; \(W\) is not ordinary continuous area.
+
+\begin{theorem}[Exact inverse as a boundary difference]
+For every positive integer \(N\),
+\begin{equation}
+\boxed{I(N)=W(N)-W(N-1).}
+\label{eq:boundary}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Terms with product at most \(N-1\) cancel. A remaining term satisfies
+\(N-1<P_sP_r\le N\), hence \(P_sP_r=N\) because it is an integer.
+Unique prime factorization gives exactly one pair with \(s<r\) when \(N\)
+is the product of two distinct primes. Its weight is the desired index. Otherwise
+there is no permitted pair, giving zero. Prime squares are excluded by
+\(s<r\).
+\end{proof}
+
+For \(X\ge1\), the count satisfies \(0\le W(X)<X^3\). Indeed, distinct
+permitted pairs have distinct integer products, so there are at most \(X\)
+points. Each row rank obeys \(r\le P_r\le X/2\), and its label is at most
+\(\binom r2<X^2\). Thus the cumulative value uses only \(O(\log X)\) bits;
+the size of the output is not the source of the evaluation difficulty.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.91\linewidth]{figures/prime-boundary.pdf}
+\caption{Moving the product boundary from 118 to 119 adds the point
+\((7,17)\), carrying original sawtooth label 19. The auxiliary coordinates
+preserve the labels; they do not redefine the original index.}
+\end{figure}
+
+\section{Collapsing a complete prime column}
+
+For the smaller-prime rank \(s\), define
+\begin{equation}
+R_s(X)=\pi\!\left(\floor{X/P_s}\right).
+\label{eq:R}
+\end{equation}
+When \(P_s\le\sqrt X\), possible larger ranks are \(s+1\) through
+\(R_s(X)\), an empty interval if \(R_s(X)=s\).
+
+\begin{theorem}[Column sum]
+For \(R\ge s\), put
+\begin{equation}
+F_s(R)=\binom R3-\binom s3+s(R-s).
+\label{eq:F}
+\end{equation}
+Then
+\begin{equation}
+W(X)=\sum_{s=1}^{\pi(\floor{\sqrt X})}F_s\bigl(R_s(X)\bigr).
+\label{eq:columns}
+\end{equation}
+Binomial coefficients with nonnegative top argument smaller than the bottom
+argument are interpreted as zero.
+\end{theorem}
+\begin{proof}
+Summing one column gives
+\[
+\sum_{r=s+1}^R\left[\binom{r-1}{2}+s\right]
+=\binom R3-\binom s3+s(R-s),
+\]
+by the consecutive-binomial sum identity. All eligible pairs have their
+smaller prime at most \(\sqrt X\). At \(X=P_s^2\), the last column has
+\(R_s(X)=s\), so contributes zero and does not add a diagonal point.
+\end{proof}
+
+This removes explicit enumeration inside each column. It still leaves
+\(\pi(\sqrt X)\) columns and the cost of their exact prime counts.
+For \(X=118,119\), their exact contributions are:
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+\(P_s\)&\(s\)&\(R_s(118)\)&Weight at 118&\(R_s(119)\)&Weight at 119\\
+\midrule
+2&1&17&696&17&696\\
+3&2&12&240&12&240\\
+5&3&9&101&9&101\\
+7&4&6&24&7&43\\
+\midrule
+Total&&&1061&&1080\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus \(I(119)=1080-1061=19\).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.91\linewidth]{figures/weighted-step.pdf}
+\caption{The cumulative weighted count is monotone. Its jump size gives
+the nonmonotone original index, here exactly 19 at input 119.}
+\end{figure}
+
+\section{The mirror and the integer alignment}
+
+Return to the original plane, with horizontal coordinate \(x=i\) and vertical
+coordinate \(y=N\). With equal physical axis units, a mirror patch on
+\begin{equation}
+x+y=N+I(N)=N+W(N)-W(N-1)
+\label{eq:mirror}
+\end{equation}
+intersects the horizontal ray \(y=N\) at \((I(N),N)\). Its unit normal is
+\(n=(1,1)/\sqrt2\). Reflecting \(v=(1,0)\) gives
+\(v-2(v\cdot n)n=(0,-1)\), directing the ray down to \((I(N),0)\).
+For 119 the mirror line is \(x+y=138\). With physical scales \(a,b>0\), use
+\(ax+by=aI(N)+bN\). Computing this placement constant remains part of the
+algorithm; the optical reflection does not supply it for free.
+
+A single fixed straight mirror of this orientation implements an affine map.
+Separate patches can encode more general discrete maps, but their positions
+then store the answers. This observation does not rule out every curved or
+multiple-reflection arrangement. The blue sawtooth is a reference curve in
+the supplied-patch construction, rather than an earlier reflecting surface.
+
+The rightmost crossing is not a valid selector. At height 119, the full
+relevant graph has its rightmost crossing in the \(q=59\) row between
+\((121,118)\) and \((122,177)\), at \(x=121+1/59\). Later rows begin at
+\(2q\ge122\), so none can cross height 119. The correct integer sample is
+still at index 19. A fixed finite height does not meet an infinite limiting
+tooth.
+
+\subsection{An unweighted count with one monotone jump}
+
+For any positive integer \(d\), exact division gives
+\begin{equation}
+\delta_N(d)=\floor{N/d}-\floor{(N-1)/d}=\ind_{d\mid N}.
+\label{eq:floor}
+\end{equation}
+When \(N=pq\) with distinct primes \(p<q\), define
+\[
+C_N(t)=\sum_{d=2}^t\delta_N(d),\qquad 1\le t\le\floor{\sqrt N}.
+\]
+Only the divisor \(p\) can occur in that interval. Consequently \(C_N(t)=0\)
+before \(p\), and \(C_N(t)=1\) at and after \(p\). An efficient evaluator
+would support logarithmic bisection; direct summation does not supply that
+evaluator.
+
+Ordinary area removes this arithmetic alignment. The continuous area of
+\(N-1<uv\le N\) over \(1\le u\le t\) is
+\[
+\int_1^t\left(\frac Nu-\frac{N-1}{u}\right)du=\log t,
+\]
+independent of \(N\). Replacing the discrete count by this area loses the
+divisor-specific information. This is a limitation of this particular
+smoothing operation, not a universal impossibility statement.
+
+\input{research_extensions.tex}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.93\linewidth]{figures/smooth-envelope-failure.pdf}
+\caption{Fixed small consecutive-prime products illustrate the proved
+failure of differencing the leading cumulative asymptotic. The smooth
+values are numerical approximations, whereas the exact indices are
+integers checked against the original enumeration.}
+\end{figure}
+
+\section{Verification, implementation, and measured costs}
+
+\subsection{Exact bounded checks}
+
+The original geometric demonstration checked all 4,096 cutoffs through
+4,095. The publication audit extends the comparison to every cutoff from
+0 through 65,535. The column and grouped expressions agree with a separately
+enumerated cumulative sum of original labels. Every positive boundary
+difference and every cancelled evaluation agrees with its inverse entry.
+
+A separate smallest-prime-factor sieve independently classifies the complete
+16-bit range, including its 15,604 valid products. The audit also checks all
+4,960 supplied blocks with \(1\le L\le U\le R\le30\). These computations
+supplement the general proofs; they do not prove an unbounded speed claim.
+
+\begin{table}[htbp]
+\centering
+\caption{Fresh exact comparisons in the publication audit.}
+\begin{tabular}{lr}
+\toprule
+Comparison&Number checked\\
+\midrule
+Weighted cumulative counts&65,536\\
+Positive boundary differences&65,535\\
+Cancelled index evaluations&65,535\\
+Grouped cumulative counts&65,536\\
+Supplied equal-rank block sums&4,960\\
+Mismatches&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The code's fixed ceiling is 20 bits. The audit has no interface for external
+cryptographic moduli. Its small prime tables are explicit preprocessing,
+not evidence that unrestricted prime operations are free. Recorded logical
+operation counts distinguish removed calls from remaining candidate tests;
+they are not runtime speedups for cryptographic inputs.
+
+\subsection{A separate precomputed inverse baseline}
+
+Fix \(B\). Sieve primes through \(B/2\) and store
+\(R[P_sP_r]=w(r,s)\) for every pair with product at most \(B\), leaving all
+other entries zero. Every eligible larger prime is at most \(B/2\), because
+the smaller factor is at least 2. Unique factorization prevents conflicting
+writes. This proves the bounded inverse construction exact.
+
+The build uses \(O(B\log\log B)\) standard RAM operations and \(O(B)\)
+words. Each later query uses a bounds check, one array access, and sentinel
+interpretation. This is constant word-RAM work within a fixed supported
+range. Taking \(B\) on the scale of \(2^b\) requires exponentially many
+entries in the input bit length \(b\).
+
+The retained original experiment independently checked all 1,048,576
+integers through 1,048,575, containing 219,587 valid products, with zero
+mismatches. Its exact source hash remains in the benchmark JSON.
+
+\begin{table}[htbp]
+\centering
+\caption{Retained inverse-table measurements, separate from evaluation of
+the geometric weighted count.}
+\begin{tabular}{rrrrr}
+\toprule
+Bits&Maximum \(N\)&Build (ms)&Query (\(\mu\)s)&Index payload\\
+\midrule
+12&4095&0.235315&0.14612813&16 KiB\\
+16&65535&3.913754&0.14998203&256 KiB\\
+20&1048575&58.125246&0.24128707&4 MiB\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Construction is the median of three complete builds. Query time is the
+per-input average in the median of five batches of 100,000 seeded uniform
+inputs, including nonmatches. Timed work includes the Python loop, public
+method checks, array access, sentinel interpretation, and checksum. It
+excludes construction, validation, input generation, one complete warm-up,
+and file I/O. The environment was Python 3.12.16 on x86-64 Linux. At 20 bits,
+the retained prime array adds 173,560 bytes. Payloads exclude Python object
+overhead and temporary arrays. Other machines can have different timings.
+
+\subsection{Proof and reproduction status}
+
+The theorems have mathematical proofs in this manuscript, supported by
+bounded implementation checks. No new Lean kernel verification is claimed:
+the publication environment lacked Lean and Lake compilers. The
+\texttt{lean/README.md} file specifies the abstract finite weighted-prefix
+theorem and the prime-product instantiation needed for a formal companion.
+
+Original code and measurements are retained. The new record is
+\path{experiments/boundary_audit.json}; the source and artifacts have a
+SHA-256 manifest. The code guide gives reproduction commands, fixed bounds,
+and dependencies. Finite numerical envelope values are labelled as
+illustrations, separately from the analytic failure proofs.
+
+\section{Paths forward}
+
+The weighted boundary identity, exact column and block sums, cancellation,
+cumulative asymptotic, and limitations of the specified smoothing and
+quotient-grouping rules are proved. Bounded implementations are checked,
+and the reverse-table baseline has measured setup and query costs.
+
+The unresolved objective is an evaluator for \(I(N)\), or an approximation
+whose adjacent error difference is certified below \(1/2\), with a small
+total bit-complexity bound. The bound must include construction, prime
+operations, memory, and precision. Knowing that one column contributes
+does not by itself locate that column efficiently.
+
+Useful concrete obligations are to construct prime-count blocks without
+visiting every column, with a bound on total construction cost; to control
+local error differences for a richer approximation; or to supply an
+efficient exact prefix selector. None is solved in general by the present
+paper. The exact identities and reproducible controls identify what a
+future successful evaluator must provide.
+
+No arbitrary 2048-, 4096-, or 8192-bit recovery result follows from this
+release. Failure of the evaluated routes is not a lower bound against
+every geometric or arithmetic algorithm.
+
+\begin{thebibliography}{9}
+\bibitem{oeis}
+G. Wiseman, ``A339116: Triangle of all squarefree semiprimes grouped by
+greater prime factor, read by rows,'' The On-Line Encyclopedia of Integer
+Sequences, 2020, with subsequent corrections.
+\url{https://oeis.org/A339116}.
+\bibitem{dlmf}
+NIST Digital Library of Mathematical Functions, Chapter 27, Sections 27.2
+and 27.12, definitions and prime-number asymptotics.
+\url{https://dlmf.nist.gov/27.2}; \url{https://dlmf.nist.gov/27.12}.
+\bibitem{primecount}
+K. Walisch and contributors, \emph{primecount}, documentation of exact
+prime-counting and nth-prime computations.
+\url{https://github.com/kimwalisch/primecount}.
+\end{thebibliography}
+\end{document}
