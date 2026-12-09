@@ -1,10 +1,16 @@
 # RSA, factorization and cryptography
 
+## From Coordinates to Certificates
+
+[Reading page](certificate-construction/) · [Paper](certificate-construction/paper.pdf) · [LaTeX](certificate-construction/paper.tex) · [Complete package](certificate-construction/source.zip) · [Verification scope](certificate-construction/verification.md)
+
+An exact carry rule recovers all 12 existing shared-base public products from N alone, including both 4096-bit examples. The result depends on their explicit algebraic format. A controlled Riccati flow has a finite-time rounding theorem and a bounded-state normalization with stated precision costs. A separate binary multiplier formation has zero energy exactly at valid factor assignments; its polynomial logical size does not establish fast state preparation. The evidence includes 10,416 coefficient cases and 5,440 canonical toy multiplier inputs. General fast factor retrieval remains unresolved.
+
 ## Exact Semiprime Coordinates
 
 [Reading page](semiprime-coordinates/) · [Paper](semiprime-coordinates/paper.pdf) · [LaTeX](semiprime-coordinates/paper.tex) · [Complete package](semiprime-coordinates/source.zip) · [Verification scope](semiprime-coordinates/verification.md)
 
-The December 9 revision proves that a coarse coordinate prefix suffices for exact conditional decoding, and classifies the symmetry equilibrium with integer arithmetic at every input size. All 300 small cases and 12 certified constructed products through 4096 bits pass. Both 4096-bit fixtures decode from supplied 2048-bit prefixes; computing those prefixes quickly from N alone and unknown-factor recovery remain unresolved.
+The December 9 revision proves that a coarse coordinate prefix suffices for exact conditional decoding, and classifies the symmetry equilibrium with integer arithmetic at every input size. All 300 small cases and 12 certified constructed products through 4096 bits pass. Both 4096-bit fixtures decode from supplied 2048-bit prefixes; general fast prefix construction and unknown-factor recovery remain unresolved.
 
 ## Universal Normalization of Hyperbola Moments
 

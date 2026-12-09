@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "publication_date": "2026-12-09",
+  "author": "Dom the Developer",
+  "written_proofs": [
+    "short coordinate certificate",
+    "shared-base carry correction and N-only recovery on the declared family",
+    "robust Riccati readout",
+    "normalized Riccati readout with explicit precision",
+    "binary zero-state correspondence and automatic terminal carries",
+    "coefficient and energy-readout perturbation bounds",
+    "Gibbs equilibrium concentration",
+    "continuous energy-to-product bound"
+  ],
+  "exact_reproduction": {
+    "normal_python": "passed",
+    "optimized_python": "passed",
+    "structured_products": 12,
+    "prime_certificates_checked_after_recovery": 24,
+    "maximum_product_bits": 4096,
+    "singleton_certificates": 12,
+    "toy_coefficient_pairs": 10416,
+    "binary_totals": {
+      "toy_formations": 4,
+      "canonical_input_assignments_checked": 5440,
+      "zero_states": 8,
+      "single_variable_flips_checked": 932,
+      "terminal_carry_zeros_checked": 30912
+    }
+  },
+  "input_scope": {
+    "existing_public_fixture_cohort_reused": true,
+    "new_large_cohort_generated": false,
+    "format": "N=(aB+1)(bB+1), B=2^(bitlength(N)/2-32), odd coefficients 3*2^30<=b<a<2^32",
+    "recovery_function_arguments": [
+      "N"
+    ],
+    "references_consulted_after_recovery": true,
+    "source_fixture_sha256": "19521c1c9f310877da687b510fa38ea8f9c8be9fc9f6219defda3fc5423db143",
+    "general_balanced_semiprime_recovery_established": false
+  },
+  "paper": {
+    "pages": 11,
+    "author_metadata": "Dom the Developer",
+    "compiler": "Tectonic",
+    "latex_warnings": 0,
+    "overfull_boxes": 0,
+    "underfull_boxes": 0,
+    "render_engine": "Poppler pdftoppm",
+    "all_pages_visually_reviewed": true,
+    "full_size_detail_pages": [
+      4,
+      5,
+      6,
+      10
+    ]
+  },
+  "figures": {
+    "count": 2,
+    "formats": [
+      "PDF vector",
+      "PNG"
+    ],
+    "visually_reviewed": true,
+    "method": "Fixed toy analytic trajectories and exact construction schematic",
+    "floating_curves_are_certified_numeric_intervals": false,
+    "hardware_measurements": false
+  },
+  "reading_page": {
+    "local_file_links_checked": 17,
+    "broken_local_links": [],
+    "live_browser_visual_review": false
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "matplotlib": "3.10.8"
+  },
+  "scope": {
+    "general_fast_state_preparation_proved": false,
+    "hardware_built": false,
+    "large_multiplier_constructed": false,
+    "runtime_benchmark_performed": false,
+    "lean_kernel_check": false,
+    "physical_one_second_end_to_end_retrieval_established": false,
+    "binary_low_energy_certificate_is_for_actual_assignments_not_means": true,
+    "first_answer_and_amortized_general_retrieval_costs_established": false
+  },
+  "archive": {
+    "file": "source.zip",
+    "contents": "All project deliverables, excluding the archive itself and temporary build/cache files",
+    "entry_timestamp": "2026-12-09 12:00:00",
+    "bytewise_entry_validation": "passed"
+  },
+  "sha256": {
+    "README.md": "cb0c802dc7eb88d64ecbb3ea4e69514d8931fd50247d85df96fa2435600026e1",
+    "code/README.md": "b21db21d15772bddf2081b783446a42df4218a6b15c085e467a12ea36f026797",
+    "code/verify_binary_formation.py": "88748b65f6ec4b404c83308cd800cba80b2505c51d9867190526165fe790c666",
+    "code/verify_structure.py": "8d5d0f0c95c760487c6b872b531f71bafb4a00d0f6cb9c1599dafc1bfd9b8fda",
+    "data/binary-formation-checks.json": "5e3e97a29cd3aeec5e2d853524f3e4f3fbf6e09f44f31dd504a89d96c5b08327",
+    "data/public-proth-fixtures.json": "19521c1c9f310877da687b510fa38ea8f9c8be9fc9f6219defda3fc5423db143",
+    "data/structure-checks.json": "7422e57bdd087a0dd7b3bfd687b41b394899c894eaf50d5092e0f08e925e6708",
+    "figures/construction-overview.pdf": "14b68698a19e1fdbbbe4adb0066164362218d044fa887bc973be8b0dddc98c60",
+    "figures/construction-overview.png": "602ecaa7aaef575be3f6f92138f13df88b1e0d92fed616f6d0eb1fef218d7486",
+    "figures/controlled-flow.pdf": "1ea10bdb7a738c6e5a0d7e42146d1c089b0de9984dfd1ff6b62af2b8b706d1fb",
+    "figures/controlled-flow.png": "10a218a4b3baff8ab5318f213a1b7e4be5a4ce2194d2e29671739affab869711",
+    "figures.py": "23e2e651965ff19bf3f16807ca136d2d484f30537aede9411076c9a0689cc793",
+    "index.html": "6bf0ba4d931aa4978cb3da707f193bcefa498986ea40b844b03c39fc278cdac6",
+    "paper.pdf": "99491f9f1aea38116b11eabc895af3a8c66a5d04cda111ee1f6dac77ccd5d3ec",
+    "paper.tex": "d3a8a0b6816886ec824ba85c2f51f2912f34021b7ce14aea9a62e0cc2a30aa0c",
+    "verification.md": "a75b3cab4bc75b70e500c7f61ae5ab8542a8efa05d3218dacb738e37ab7c799a"
+  }
+}
