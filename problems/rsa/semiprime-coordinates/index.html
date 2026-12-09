@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Dom the Developer">
+<meta name="description" content="Exact semiprime coordinates, an elementary factor decoder, prescribed-time trajectories, and physical resource bounds. Fast selected-coordinate evaluation remains unresolved.">
+<link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/semiprime-coordinates/">
+<title>Exact Semiprime Coordinates | Dom the Developer</title>
+<style>
+:root{color-scheme:light;--ink:#202b39;--blue:#1d507b;--wine:#783c4c;--line:#d3dbe3}
+*{box-sizing:border-box}body{margin:0 auto;max-width:63rem;padding:1.4rem clamp(1rem,4vw,3rem) 3rem;background:#fff;color:var(--ink);font:1.08rem/1.62 Georgia,"Times New Roman",serif}
+a{color:var(--blue);text-underline-offset:.17em}a:hover{color:var(--wine)}a:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+nav,footer,.files,.status,.eyebrow{font-family:Arial,sans-serif}nav,footer,.eyebrow{font-size:.9rem}
+header{border-bottom:3px double var(--wine);padding:1.2rem 0 1.4rem}.eyebrow{letter-spacing:.08em;text-transform:uppercase;color:#566779}
+h1{font-size:clamp(2.2rem,5.2vw,3.8rem);line-height:1.07;letter-spacing:-.035em;margin:.45rem 0 .65rem}
+.subtitle{font-size:1.35rem;margin:.4rem 0}.byline{font-style:italic;color:#536171}h2{font-size:1.7rem;line-height:1.2;color:var(--wine);margin:2rem 0 .65rem}
+.files{display:flex;flex-wrap:wrap;gap:.55rem 1.2rem;margin:1rem 0;font-size:.95rem}
+.status{border-left:4px solid var(--blue);padding:.75rem 1rem;background:#f0f5f9;font-size:.96rem;margin:1.4rem 0}
+p{margin:.65rem 0}figure{margin:1.7rem 0}figure img{width:100%;height:auto;display:block}figcaption{font-size:.95rem;color:#526173;margin-top:.5rem}
+.equation{font:1.05rem/1.8 Georgia,serif;text-align:center;padding:.7rem 1rem;background:#f7f9fb;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:1rem}th,td{text-align:left;border-bottom:1px solid var(--line);padding:.5rem .6rem}th{border-bottom:2px solid var(--line)}
+pre{overflow:auto;background:#f2f5f8;padding:1rem;font-size:.92rem}code{font-family:ui-monospace,Consolas,monospace}li{margin:.35rem 0}.references{font-size:.95rem}footer{margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem}
+@media(max-width:35rem){body{font-size:1rem}th,td{padding:.4rem .25rem}figure{margin:1.2rem -.15rem}.equation{padding:.6rem .25rem}}
+@media print{body{max-width:none;font-size:11pt}.files,nav{display:none}figure{break-inside:avoid}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<nav aria-label="Breadcrumb"><a href="../../../">Mathematics work</a> / <a href="../">RSA and factorization</a></nav>
+<header>
+<p class="eyebrow">Research note · December 8, 2026</p>
+<h1>Exact Semiprime Coordinates</h1>
+<p class="subtitle">Distance, Prescribed Motion, and Physical Retrieval</p>
+<p class="byline">Dom the Developer · <a href="https://domthedeveloper.com">domthedeveloper.com</a></p>
+<div class="files"><a href="paper.pdf">Read the PDF</a><a href="paper.tex">LaTeX source</a><a href="source.zip">Complete package</a><a href="verification.md">Verification scope</a></div>
+</header>
+<main>
+<p class="status"><strong>Established:</strong> identities, a complete integer-coordinate decoder, conditional reductions, and counterexamples for specified physical models. <strong>Unresolved:</strong> a general fast evaluator of the selected coordinate. No unknown 2048-bit factor recovery is reported.</p>
+<p>Can a horizontal ray through a prime-product sawtooth retrieve its matching pair by choosing the right distance, velocity, or acceleration? This follow-up gives the exact coordinate equations, then identifies what their computation and physical realization require.</p>
+<h2>Two coordinates, one selected pair</h2>
+<p>Assume N = pq with distinct primes p &gt; q. In the original sawtooth, pairs are grouped by the larger prime and then the smaller prime. If their prime ranks are a and b, the plotting coordinate is i = (a − 1)(a − 2)/2 + b. This is the row order of <a href="https://oeis.org/A339116">OEIS A339116</a>, shifted to begin at one.</p>
+<p>The alternative coordinate J enumerates all integer pairs p &gt; q ≥ 2 and has an elementary inverse:</p>
+<div class="equation" aria-label="Integer-pair coordinate and decoder">
+J = (p − 2)(p − 3)/2 + q − 1<br>
+r = floor((1 + isqrt(8J − 7))/2)<br>
+p = r + 2, &nbsp; q = J − r(r − 1)/2 + 1
+</div>
+<p>Here isqrt is the exact integer square root. Given the selected J, the factors follow in polynomial time; conversely, the factors give J in polynomial time. The paper proves this equivalence and gives exact N-only divisor-indicator formulas. Literal evaluation still scans candidates through sqrt(N).</p>
+<table><thead><tr><th>N</th><th>Original i</th><th>Alternative J</th><th>Factors</th></tr></thead><tbody><tr><td>221</td><td>21</td><td>117</td><td>17 and 13</td></tr></tbody></table>
+<p>The original i decoder returns prime ranks, whose conversion to prime values has a separate cost. The J decoder returns integer factors directly.</p>
+<h2>A one-second endpoint still needs its coordinate</h2>
+<div class="equation">D = h i(N), &nbsp; v = h i(N)/T, &nbsp; a = 2h i(N)/T²</div>
+<p>With known spacing h and deadline T, these are displacement, constant speed, and constant acceleration from rest. Each converts back to the same index. Prescribing an arrival time specifies a trajectory once its target is known.</p>
+<figure><img src="figures/one-second-velocities.png" alt="Three trajectories with supplied indices four, six, and eight arrive at one second."><figcaption>The example assigns speeds from known target coordinates.</figcaption></figure>
+<figure><img src="figures/sawtooth-collisions.png" alt="The line at N=33 meets connecting edges and its correct vertex at index eight."><figcaption>The earlier edge crossing at 41/7 comes before target index 8. An endpoint condition needs a separate first-collision argument.</figcaption></figure>
+<h2>An N-only force can stop at a nonfactor</h2>
+<div class="equation">V<sub>N</sub>(x) = sin²(πx) + sin²(πN/x)</div>
+<p>In dimensionless coordinates, this potential has its zeros at the factors. But sqrt(N) is stationary. For N = 221, the paper proves positive curvature there, making it stable under positive damping. This rejects guaranteed convergence for this law without making a universal claim about physics-based computation.</p>
+<figure><img src="figures/n-only-force.png" alt="True zeros at 13 and 17 and a positive local minimum at the square root of 221."><figcaption>The false minimum has energy approximately 0.333666 and curvature 25.990660. Its stability is proved analytically.</figcaption></figure>
+<h2>What the sixth-root optical scale measures</h2>
+<p>Equal-amplitude paths with phases 2π m<sup>j</sup>N/d give ideal unit intensity exactly at integer divisors. A contrast bound for nonfactors with N = kd ± 1 gives a sixth-root necessary term-count scale for cubic phases and candidates near sqrt(N).</p>
+<p>This is a component-count statement. Path range and wavelength spacing remain in the calculation. Complete retrieval also requires preparation, discrimination across all candidates, and readout.</p>
+<figure><img src="figures/optical-phase.png" alt="Quadratic four-path, cubic four-path, and cubic eight-path intensity simulations for N=11111."><figcaption>The nonfactor 101 dims in these selected configurations while factor 41 stays at unit intensity. These are mathematical simulations, not hardware measurements.</figcaption></figure>
+<h2>Reproducible evidence</h2>
+<table><thead><tr><th>Audit</th><th>Result</th></tr></thead><tbody>
+<tr><td>Distinct first-25-prime pairs</td><td>300 / 300 passed</td></tr>
+<tr><td>Coordinate-audit input lengths</td><td>3–14 bits</td></tr>
+<tr><td>Largest coordinate-audit input</td><td>8633 = 97 × 89</td></tr>
+<tr><td>Divisor-indicator terms</td><td>10,300</td></tr>
+<tr><td>Fixed optical inputs</td><td>11111 and 26671</td></tr>
+</tbody></table>
+<p>Known small prime pairs supply reference answers. Exact arithmetic and floating illustrations are separate. No large-modulus recovery benchmark or new Lean kernel check is claimed.</p>
+<pre><code>python3 code/verify.py --check
+python3 figures.py
+tectonic paper.tex</code></pre>
+<div class="files"><a href="data/coordinate-checks.csv">300-row CSV</a><a href="data/exact-checks.json">Exact results</a><a href="data/physics-observations.json">Floating observations</a><a href="code/README.md">Instructions</a></div>
+<h2>Sources and related work</h2>
+<p>The manuscript supplies complete proofs and references. The optical formation builds on primary research:</p>
+<ul class="references">
+<li>Bigourd et al., <a href="https://doi.org/10.1103/PhysRevLett.100.030202">temporal Talbot effect and shaped pulses</a> (2008).</li>
+<li>Rangelov, <a href="https://doi.org/10.1088/0953-4075/42/2/021002">classical interference implementations</a> (2009).</li>
+<li>Tamma et al., <a href="https://doi.org/10.1080/09500340903254700">continuous truncated Gauss sums</a> (2009) and <a href="https://doi.org/10.1103/PhysRevA.83.020304">a single-interferogram experiment</a> (2011).</li>
+</ul>
+<p><a href="../collision-distance/">Collision Geometry of Semiprimes</a> retains its earlier distance reductions and separate 325-pair audit.</p>
+<h2>Paths forward</h2>
+<ol><li>Evaluate J(N), or certify an estimate within 1/2, with complete polynomial costs.</li><li>Prove global hitting or convergence for specified dynamics and readout.</li><li>Establish uniform optical discrimination and full physical resource bounds.</li></ol>
+</main>
+<footer><a href="../">RSA catalogue</a> · <a href="../../../">Mathematics work</a> · <a href="https://github.com/DomTheDeveloper/math/tree/main/problems/rsa/semiprime-coordinates">Repository</a> · <a href="https://domthedeveloper.com">Dom the Developer</a></footer>
+</body>
+</html>

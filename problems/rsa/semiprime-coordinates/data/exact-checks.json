@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "exact integer arithmetic on a fixed known-factor cohort",
+  "cohort": {
+    "first_primes": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43,
+      47,
+      53,
+      59,
+      61,
+      67,
+      71,
+      73,
+      79,
+      83,
+      89,
+      97
+    ],
+    "distinct_pairs": 300,
+    "minimum_N": 6,
+    "maximum_N": 8633,
+    "minimum_bit_length": 3,
+    "maximum_bit_length": 14
+  },
+  "checks": {
+    "divisor_indicator_terms": 10300,
+    "unique_smaller_factor_selectors": 300,
+    "original_index_formulas": 300,
+    "prime_rank_decoders": 300,
+    "integer_pair_coordinate_formulas": 300,
+    "integer_pair_decoders": 300,
+    "decoded_product_checks": 300,
+    "J_less_than_N_squared_over_8": 300
+  },
+  "resources": {
+    "literal_divisor_terms_total": 10300,
+    "maximum_literal_divisor_terms_per_input": 91,
+    "prime_count_table_maximum_argument": 4316,
+    "prime_count_table_entries": 4317,
+    "time_and_memory_benchmark": "not performed"
+  },
+  "worked_example_N221": {
+    "N": 221,
+    "p": 17,
+    "q": 13,
+    "bit_length": 8,
+    "larger_prime_rank": 7,
+    "smaller_prime_rank": 6,
+    "literal_divisor_terms": 13,
+    "q_from_N": 13,
+    "i_expected": 21,
+    "i_from_N": 21,
+    "decoded_larger_rank": 7,
+    "decoded_smaller_rank": 6,
+    "J_expected": 117,
+    "J_from_N": 117,
+    "decoded_p": 17,
+    "decoded_q": 13
+  },
+  "scope": {
+    "inputs_generated_from_known_small_primes": true,
+    "unknown_2048_bit_recovery_performed": false,
+    "polynomial_time_evaluator_established": false,
+    "formal_kernel_check_claimed": false
+  }
+}

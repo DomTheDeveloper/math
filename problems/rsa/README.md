@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## Exact Semiprime Coordinates
+
+[Reading page](semiprime-coordinates/) · [Paper](semiprime-coordinates/paper.pdf) · [LaTeX](semiprime-coordinates/paper.tex) · [Complete package](semiprime-coordinates/source.zip) · [Verification scope](semiprime-coordinates/verification.md)
+
+A follow-up to Collision Geometry gives exact N-only index expressions, a replacement integer-pair coordinate with a polynomial-time decoder, prescribed-time trajectories, a stable nonfactor equilibrium, and a scoped optical contrast bound. All 300 known small prime pairs pass the coordinate checks. Efficient selected-coordinate evaluation and unknown 2048-bit recovery remain unresolved.
+
 ## Universal Normalization of Hyperbola Moments
 
 [Reading page](moment-normalization/) · [Revised paper](moment-normalization/paper.pdf) · [LaTeX](moment-normalization/paper.tex) · [Complete package](moment-normalization/source.zip) · [Verification scope](moment-normalization/verification.md)

@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "fixed floating-point illustrations with exact integer phase residues",
+  "numeric_method": "Python binary64 math functions; observations rounded to 12 decimal places",
+  "rigorous_interval_certification": false,
+  "potential_N221": {
+    "dimensionless_coordinate": "14.866068747319",
+    "energy_at_sqrt_N": "0.333665983834",
+    "curvature_at_sqrt_N": "25.990660074577",
+    "floating_force_residual": "0.000000000000",
+    "true_zero_coordinates": [
+      13,
+      17
+    ],
+    "exact_rational_bracket": "89/6 < sqrt(221) < 15",
+    "analytic_stationarity_and_positive_curvature": "proved in the manuscript"
+  },
+  "optical_N11111": [
+    {
+      "N": 11111,
+      "candidate_d": 41,
+      "paths_M": 4,
+      "exponent_j": 2,
+      "phase_residue_numerators": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "phase_denominator": 41,
+      "is_exact_divisor": true,
+      "intensity": "1.000000000000",
+      "largest_path_offset_in_units_of_base_x": 9
+    },
+    {
+      "N": 11111,
+      "candidate_d": 101,
+      "paths_M": 4,
+      "exponent_j": 2,
+      "phase_residue_numerators": [
+        0,
+        1,
+        4,
+        9
+      ],
+      "phase_denominator": 101,
+      "is_exact_divisor": false,
+      "intensity": "0.953490132143",
+      "largest_path_offset_in_units_of_base_x": 9
+    },
+    {
+      "N": 11111,
+      "candidate_d": 41,
+      "paths_M": 4,
+      "exponent_j": 3,
+      "phase_residue_numerators": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "phase_denominator": 41,
+      "is_exact_divisor": true,
+      "intensity": "1.000000000000",
+      "largest_path_offset_in_units_of_base_x": 27
+    },
+    {
+      "N": 11111,
+      "candidate_d": 101,
+      "paths_M": 4,
+      "exponent_j": 3,
+      "phase_residue_numerators": [
+        0,
+        1,
+        8,
+        27
+      ],
+      "phase_denominator": 101,
+      "is_exact_divisor": false,
+      "intensity": "0.625903432722",
+      "largest_path_offset_in_units_of_base_x": 27
+    },
+    {
+      "N": 11111,
+      "candidate_d": 41,
+      "paths_M": 8,
+      "exponent_j": 3,
+      "phase_residue_numerators": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "phase_denominator": 41,
+      "is_exact_divisor": true,
+      "intensity": "1.000000000000",
+      "largest_path_offset_in_units_of_base_x": 343
+    },
+    {
+      "N": 11111,
+      "candidate_d": 101,
+      "paths_M": 8,
+      "exponent_j": 3,
+      "phase_residue_numerators": [
+        0,
+        1,
+        8,
+        27,
+        64,
+        24,
+        14,
+        40
+      ],
+      "phase_denominator": 101,
+      "is_exact_divisor": false,
+      "intensity": "0.220174547550",
+      "largest_path_offset_in_units_of_base_x": 343
+    }
+  ],
+  "high_power_resonance": {
+    "N": 26671,
+    "candidate_d": 127,
+    "paths_M": 3,
+    "exponent_j": 7,
+    "phase_residue_numerators": [
+      0,
+      1,
+      1
+    ],
+    "phase_denominator": 127,
+    "is_exact_divisor": false,
+    "intensity": "0.999456184984",
+    "largest_path_offset_in_units_of_base_x": 128,
+    "closed_form_intensity": "1 - (8/9) sin^2(pi/127)"
+  },
+  "scope": {
+    "hardware_constructed": false,
+    "factor_recovery_benchmark": false,
+    "unknown_2048_bit_recovery_performed": false
+  }
+}

@@ -1,0 +1,383 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,tabularx,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem,caption,placeins,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Exact Semiprime Coordinates and Physical Retrieval},pdfauthor={Dom the Developer},pdfsubject={Exact indices, prescribed motion, and physical resource bounds}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PC}{\Pi}
+\newcommand{\isqrt}{\operatorname{isqrt}}
+\newcommand{\Var}{\operatorname{Var}}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.45em}
+\setlength{\parskip}{3pt}\setlength{\headheight}{14pt}
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.8}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.8}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Exact Semiprime Coordinates}
+\fancyhead[R]{\small Dom the Developer}\fancyfoot[C]{\thepage}
+\title{\LARGE\bfseries Exact Semiprime Coordinates\\[4pt]\large Distance, Prescribed Motion, and Physical Retrieval}
+\author{Dom the Developer\\\small\href{https://domthedeveloper.com}{domthedeveloper.com}}
+\date{December 8, 2026}
+\begin{document}
+\maketitle\thispagestyle{empty}
+\begin{abstract}
+We formulate the inverse-coordinate problem for a prime-product sawtooth and separate exact specification from efficient evaluation. A floor-difference indicator gives an expression depending only on the input integer for its prime-pair row index. An alternative index of all integer pairs admits an elementary integer-square-root decoder; evaluating that selected index is polynomial-time equivalent to factor retrieval on distinct-prime semiprimes. Distance, constant velocity, and constant acceleration for a prescribed arrival time are reversible transformations of the selected coordinate. A compact input-dependent force has the correct factor zeros but also a rigorously stable nonfactor equilibrium at the square root of 221. For a classical interference model, we prove a contrast bound that explains a sixth-root component-count scale for cubic phases while retaining path-length, precision, and readout costs. Exact checks cover 300 known prime pairs through 14 product bits. The results are identities, reductions, and specific obstructions, not a general fast factoring algorithm or an unknown 2048-bit factor recovery.
+\end{abstract}
+
+\section{Problem, promise, and relation to earlier work}
+Let \(N=pq\), where \(p>q\ge2\) are distinct primes, and let
+\[
+n=\lfloor\log_2N\rfloor+1.
+\]
+The computational input is \(N\); the factors state the target and are not supplied to a hypothetical retrieval procedure. A uniform polynomial-time bound means polynomial in \(n\), including input-dependent preparation. Prime squares and general composites are outside the indexing promise. An integer-square test can handle the former separately.
+
+The motivating construction places one prime pair at each integer horizontal coordinate and its product at the corresponding height. A horizontal ray at height \(N\) should identify the correct vertex. The related note \emph{Collision Geometry of Semiprimes} \cite{collision} treats collision surfaces, distance-to-sum recovery, and families of false minima. This follow-up makes the original index explicit, introduces a readily decoded replacement coordinate, and analyzes prescribed-time motion and optical contrast. The earlier note and its larger geometric census are preserved.
+
+Divisibility indicators, triangular enumeration, and interference sums are elementary or established. The contribution here is their explicit assembly with proofs, counterexamples, and resource obligations. No claim of priority for those ingredients is made. All proofs are written mathematical arguments; no new Lean kernel check is claimed.
+
+\section{The original sawtooth coordinate}
+Let \(P_a\) be the \(a\)-th prime, with \(P_1=2\), and let \(\PC(z)\) count primes at most \(z\). Enumerate pairs by increasing larger-prime rank \(a\), then smaller-prime rank \(b<a\):
+\[
+6;\quad 10,15;\quad 14,21,35;\quad 22,33,55,77;\quad 26,39,65,91,143;\ldots .
+\]
+This is OEIS A339116 \cite{oeis}. Plotting positions begin at \(1\), so the OEIS subscript is one greater than our index. Numerical sorting gives the different sequence A006881 \cite{sorted}. For example, \(221\) has plotting index \(21\), whereas its numerically sorted rank is \(69\).
+
+\begin{proposition}[Row index]\label{prop:row}
+For \(N=P_aP_b\), \(a>b\), the plotting index is
+\begin{equation}\label{eq:i}
+i(N)=\frac{(a-1)(a-2)}2+b=\binom{\PC(p)-1}{2}+\PC(q).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The preceding rows have lengths \(1,\ldots,a-2\), whose sum is \((a-1)(a-2)/2\). The desired entry is at position \(b\) in row \(a\).
+\end{proof}
+Connecting successive vertices by straight segments is a visualization choice. Those segments are not additional prime pairs. For \(N=33\), the target is index \(8\), but the horizontal line first meets a connecting segment at \(41/7\). At \(8\) index units per second this earlier crossing occurs at \(41/56\) seconds, before the correct vertex at one second.
+\begin{figure}[!htb]\centering
+\includegraphics[width=.91\linewidth]{figures/sawtooth-collisions.pdf}
+\caption{A unique matching product vertex does not imply a unique continuous intersection. The finite geometry uses known small pairs.}
+\label{fig:collision}
+\end{figure}
+
+\subsection{An exact expression using N alone}
+For positive integers \(N,d\), define
+\begin{equation}\label{eq:delta}
+\delta_d(N)=\left\lfloor\frac Nd\right\rfloor-\left\lfloor\frac{N-1}{d}\right\rfloor.
+\end{equation}
+\begin{proposition}[Divisor selector]\label{prop:selector}
+One has \(\delta_d(N)=1\) if \(d\mid N\), and \(0\) otherwise. Under the distinct-prime-semiprime promise,
+\begin{equation}\label{eq:q}
+q=\sum_{d=2}^{\lfloor\sqrt N\rfloor}d\,\delta_d(N),\qquad p=N/q.
+\end{equation}
+Consequently the original coordinate equals
+\begin{equation}\label{eq:ionly}
+\mathcal I(N)=\sum_{d=2}^{\lfloor\sqrt N\rfloor}\delta_d(N)
+\left[\binom{\PC(\lfloor N/d\rfloor)-1}{2}+\PC(d)\right].
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write \(N=kd+s\), \(0\le s<d\). The floors differ precisely when \(s=0\). The only divisor of \(pq\) in the displayed interval is \(q\). Each sum has exactly one nonzero summand, and \eqref{eq:ionly} reduces to Proposition~\ref{prop:row}.
+\end{proof}
+For \(221\), the surviving term is \(d=13\): \(\delta_{13}(221)=17-16=1\). Since \(\PC(17)=7\) and \(\PC(13)=6\), the index is \(15+6=21\).
+
+The literal sum contains \(\lfloor\sqrt N\rfloor-1=\Theta(2^{n/2})\) candidate terms. Prime counting is additional work. Skipping the coefficient when the indicator vanishes still leaves the divisor scan. Equation \eqref{eq:ionly} specifies exact dependence on \(N\); its displayed evaluation does not supply fast retrieval.
+
+\subsection{Decoding ranks is a separate operation}
+For any plotting index \(i\ge1\), exact integer arithmetic gives
+\begin{equation}\label{eq:rankdecode}
+r=\left\lfloor\frac{1+\isqrt(8i-7)}2\right\rfloor,\qquad
+a=r+1,\qquad b=i-\frac{r(r-1)}2,
+\end{equation}
+where \(\isqrt(m)=\lfloor\sqrt m\rfloor\). Row \(r\) occupies \(r(r-1)/2+1\le i\le r(r+1)/2\), proving the decoder. It returns the \emph{prime ranks} \(a,b\), not directly \(p,q\). Obtaining \(P_a,P_b\) has its own cost.
+
+For a supplied prime \(P>2\),
+\[
+i(2P)=\binom{\PC(P)-1}{2}+1,\qquad
+\PC(P)=\frac{3+\sqrt{8i(2P)-7}}2.
+\]
+An evaluator covering every promised semiprime would supply this prime count. This observation is not a lower bound and does not apply unchanged to an evaluator promised only balanced factors.
+
+\section{A coordinate with an elementary factor decoder}
+Replace the prime-pair enumeration by \emph{all integer pairs} \(p>q\ge2\), ordered by \(p\), then \(q\):
+\[
+(3,2);\quad(4,2),(4,3);\quad(5,2),(5,3),(5,4);\ldots .
+\]
+Denote this replacement coordinate by \(J\), not \(i\). Composite products can appear more than once in the larger table; the distinct-prime promise specifies the selected pair uniquely.
+
+\begin{theorem}[Integer-pair coordinate and inverse]\label{thm:j}
+For \(p>q\ge2\), set
+\begin{equation}\label{eq:j}
+J(p,q)=\frac{(p-2)(p-3)}2+q-1.
+\end{equation}
+For every \(J\ge1\), its unique inverse is
+\begin{equation}\label{eq:jdecode}
+r=\left\lfloor\frac{1+\isqrt(8J-7)}2\right\rfloor,\qquad
+p=r+2,\qquad q=J-\frac{r(r-1)}2+1.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Row \(p=r+2\) has \(r\) entries, with indices from \(r(r-1)/2+1\) to \(r(r+1)/2\). Hence
+\[
+(2r-1)^2\le8J-7<(2r+1)^2.
+\]
+The integer-square-root expression returns \(r\). Subtracting the preceding rows gives within-row position \(q-1\), proving existence and uniqueness.
+\end{proof}
+The same divisor-selector argument gives
+\begin{equation}\label{eq:jonly}
+J(N)=\sum_{d=2}^{\lfloor\sqrt N\rfloor}\delta_d(N)
+\left[\frac{(\lfloor N/d\rfloor-2)(\lfloor N/d\rfloor-3)}2+d-1\right].
+\end{equation}
+For \(221\), \(J=117\), \(r=15\), and the inverse gives \(p=17,q=13\). Thus \(21\) and \(117\) encode the same factors in different orderings.
+
+\begin{corollary}[Polynomial equivalence]\label{cor:equiv}
+On inputs \(N=pq\) with distinct primes, exact evaluation of \(J(N)\) and retrieval of \(p,q\) are polynomial-time equivalent.
+\end{corollary}
+\begin{proof}
+Given \(p,q\), equation \eqref{eq:j} uses polynomial-time integer arithmetic. Conversely, \eqref{eq:jdecode} recovers the factors using integer arithmetic and an integer square root. Moreover,
+\[
+J\le\frac{(p-1)(p-2)}2<\frac{p^2}2\le\frac{N^2}8,
+\]
+so \(J\) has \(O(n)\) bits. Binary search computes its integer square root with \(O(n)\) comparisons and squarings of \(O(n)\)-bit integers, already a polynomial bound.
+\end{proof}
+A certified estimate of \(J\) within absolute error strictly below \(1/2\) also suffices, by nearest-integer rounding. The proof constructs the decoder, not a fast evaluator of \eqref{eq:jonly}; literal summation retains \(\Theta(\sqrt N)\) candidates.
+
+\section{Distance, velocity, and acceleration}
+Let \(X\) denote physical horizontal position, with vertex spacing \(h>0\), initial position zero, and deadline \(T>0\). For computational statements, take \(h,T\) as fixed known positive rational constants; otherwise charge their representations and arithmetic.
+
+\begin{proposition}[Prescribed-time transformations]\label{prop:motion}
+Displacement, constant velocity, and constant acceleration from rest that reach the selected original coordinate at \(T\) are
+\begin{equation}\label{eq:motion}
+D(N)=h\mathcal I(N),\qquad v(N)=\frac{h\mathcal I(N)}T,\qquad
+a(N)=\frac{2h\mathcal I(N)}{T^2}.
+\end{equation}
+Each determines the same index:
+\[
+\mathcal I(N)=D/h=Tv/h=T^2a/(2h).
+\]
+\end{proposition}
+\begin{proof}
+Substitute into \(X(t)=vt\) and \(X(t)=at^2/2\), respectively, then evaluate at \(t=T\). The inverse formulas follow by algebra.
+\end{proof}
+For \(N=221\), \(h=1\) length unit and \(T=1\) second, these are \(D=21\), \(v=21\), and \(a=42\) in corresponding units. The accelerating trajectory finishes with velocity \(42\), not \(21\). Replacing \(\mathcal I\) by \(J\) gives the same statements on the replacement lattice.
+\begin{figure}[!htb]\centering
+\includegraphics[width=.91\linewidth]{figures/one-second-velocities.pdf}
+\caption{Different supplied target coordinates share one arrival time. Assigning these slopes already uses the target positions.}
+\end{figure}
+For fixed integer \(k\ge1\), \(X(t)=h\mathcal I(N)(t/T)^k\) has constant \(k\)-th derivative \(k!h\mathcal I(N)/T^k\). More general dynamics satisfy
+\begin{equation}\label{eq:integral}
+D=v_0T+\int_0^T(T-t)a_N(t)\,dt.
+\end{equation}
+Fast pointwise evaluation of acceleration does not prove fast integration or bound the physical resources of the trajectory. These statements concern the specified models, not all physical computing.
+
+\paragraph{Readout precision.}
+Sufficient error bounds for recovering the nearest lattice site are
+\[
+|\widehat D-D|<h/2,\qquad
+|\widehat v-v|<h/(2T),\qquad
+|\widehat a-a|<h/T^2.
+\]
+For normalized \(J/J_{\max}\), an absolute error strictly below \(1/(2J_{\max})\) is sufficient. This tolerance requires \(O(\log J_{\max})\) binary fractional places to describe, not exponentially many bits. Acquiring such a physical estimate has a separate cost.
+
+\paragraph{Endpoint versus first collision.}
+Equation \eqref{eq:motion} guarantees a selected endpoint, not removal of earlier segment collisions in Figure~\ref{fig:collision}. A physical implementation must specify whether a hit means a product-equality window, a vertex, or an edge, and establish access to the intended target.
+
+\section{An input-dependent force and a false equilibrium}
+Use a dimensionless candidate coordinate \(x\) and normalized mass and energy units:
+\begin{equation}\label{eq:potential}
+V_N(x)=\sin^2(\pi x)+\sin^2(\pi N/x),\qquad 2\le x\le N/2.
+\end{equation}
+Its zeros are exactly the nontrivial integer divisor coordinates: both nonnegative terms vanish precisely when \(x\) and \(N/x\) are integers. On the promised family, the zeros are \(q,p\).
+
+The force and damped equation are
+\begin{align}
+F_N(x)&=-\pi\sin(2\pi x)+\frac{\pi N}{x^2}\sin(2\pi N/x),\label{eq:force}\\
+\ddot x+\gamma\dot x&=F_N(x),\qquad \gamma>0.\label{eq:dynamics}
+\end{align}
+The law needs no supplied factors. Nevertheless it does not guarantee global factor retrieval.
+
+\begin{theorem}[Stable nonfactor equilibrium]\label{thm:false}
+For every admissible \(N\), \(x=\sqrt N\) is an equilibrium of \eqref{eq:dynamics}. For \(N=221\), it is a strict positive-energy local minimum and a locally asymptotically stable equilibrium.
+\end{theorem}
+\begin{proof}
+At \(s=\sqrt N\), the two terms in \eqref{eq:force} cancel. Differentiating twice gives
+\begin{equation}\label{eq:curvature}
+V_N''(s)=4\pi^2\cos(2\pi s)+\frac{2\pi}{s}\sin(2\pi s).
+\end{equation}
+Since \(14+5/6<\sqrt{221}<15\), the cosine exceeds \(1/2\). Also \(s>14\), so
+\[
+V_{221}''(s)>2\pi^2-\frac{2\pi}{14}>0.
+\]
+The point \(s\) is nonintegral, hence \(V_{221}(s)>0\). Linearization at \((x,\dot x)=(s,0)\) has characteristic polynomial \(\lambda^2+\gamma\lambda+V_{221}''(s)\). Its roots have negative real parts, proving local asymptotic stability for this smooth system.
+\end{proof}
+Starting at \(x(0)=\sqrt{221}\), \(\dot x(0)=0\), stays there by uniqueness of solutions. Numerically,
+\[
+V_{221}(\sqrt{221})\approx0.3336659838,\qquad
+V_{221}''(\sqrt{221})\approx25.9906600746.
+\]
+The derivative sign and stability are proved analytically; the decimals are floating-point illustrations. This result rejects the guaranteed-convergence claim for this force law. It is not a lower bound on arbitrary dynamics or algorithms.
+\begin{figure}[!htb]\centering
+\includegraphics[width=.98\linewidth]{figures/n-only-force.pdf}
+\caption{The true factor zeros and positive local minimum at \(\sqrt{221}\). A compact formula with the right zeros need not lead local relaxation to one of them.}
+\end{figure}
+
+\section{What classical interference contributes}
+Classical optical implementations of truncated exponential sums are established \cite{bigourd,rangelov,tamma2009,tamma2011}. They supply a concrete physical formation: multiple paths encode a phase relationship, and their superposition is read at one detector. We analyze an ideal equal-amplitude model. No apparatus was built for this note.
+
+Let \(j\ge1\) be an integer, \(M\ge2\), and \(\ell>0\) a path-length unit. Set
+\begin{equation}\label{eq:optical}
+L_m=L_0+\ell m^j,\quad
+\lambda_d=\frac{\ell d}{N},\quad
+I_{N,M,j}(d)=\left|\frac1M\sum_{m=0}^{M-1}e^{2\pi i m^jN/d}\right|^2.
+\end{equation}
+Here \(d\) is an integer trial coordinate. The common phase from \(L_0\) cancels in intensity.
+
+\begin{proposition}[Exact ideal selectivity]\label{prop:optical}
+For integer \(d>0\), \(I_{N,M,j}(d)=1\) if and only if \(d\mid N\).
+\end{proposition}
+\begin{proof}
+An average of unit complex numbers has modulus one precisely when every term has the same phase. The \(m=0\) term is \(1\); the \(m=1\) term forces \(e^{2\pi iN/d}=1\). Conversely, integer \(N/d\) makes every term equal to \(1\).
+\end{proof}
+This is exact equality in an ideal model. Nonfactors can have intensity arbitrarily close to one, and continuous noninteger trial coordinates can give complete constructive interference. A detector needs a justified contrast or peak-location criterion and alignment with the integer trial grid.
+
+\begin{theorem}[Near-factor contrast bound]\label{thm:contrast}
+If \(d\ge2\) and \(N=kd\pm1\), put \(A_m=m^j\) and take variance over the \(M\) equally weighted values \(A_0,\ldots,A_{M-1}\). Then
+\begin{equation}\label{eq:contrast}
+1-I_{N,M,j}(d)\le\frac{4\pi^2}{d^2}\Var(A_m)
+\le\frac{\pi^2(M-1)^{2j}}{d^2}.
+\end{equation}
+Achieving a fixed intensity gap \(1-I\ge\eta>0\) at this nonfactor therefore requires
+\begin{equation}\label{eq:necessary}
+(M-1)^j\ge\frac{\sqrt\eta}{\pi}\,d.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Remove integer phase \(kA_m\) and put \(\theta=2\pi/d\). Expanding the squared modulus,
+\begin{align*}
+1-I&=\frac1{M^2}\sum_{m,l}\bigl[1-\cos(\theta(A_m-A_l))\bigr]\\
+&\le\frac{\theta^2}{2M^2}\sum_{m,l}(A_m-A_l)^2
+=\theta^2\Var(A_m).
+\end{align*}
+The \(A_m\) lie in an interval of length \((M-1)^j\), so their variance is at most one quarter of its squared length. Rearrangement gives \eqref{eq:necessary}.
+\end{proof}
+For fixed \(j=3\) and instances with \(d\) of order \(\sqrt N\) satisfying the residue condition, this necessary component scale is \(M=\Omega(N^{1/6})\). It is a constraint on this contrast test, not an \(O(N^{1/6})\) complete factoring algorithm or a sufficient bound to reject every nonfactor. For \(n\)-bit inputs, \(N^{1/6}\) remains exponential in \(n\); at 2048 bits its scale is about \(2^{341}\).
+
+\subsection{Path range, wavelength grid, and clock time}
+The largest path offset in \eqref{eq:optical} is \(\ell(M-1)^j\). Under \eqref{eq:necessary}, it is at least \(\ell\sqrt\eta\,d/\pi\). At fixed \(\ell\), reducing component count by increasing \(j\) does not remove this required path range. Adjacent trial wavelengths differ by \(\ell/N\). Reducing \(\ell\) compresses the apparatus and the wavelength grid. These are tradeoffs for the stated realization, not universal physical lower bounds.
+
+If the same phases are produced literally by oscillators over a fixed duration \(T\), with
+\[
+f_m=\frac{m^jN}{dT},
+\]
+the contrast condition implies
+\[
+f_{\max}\ge\frac{\sqrt\eta}{\pi}\frac{N}{T}.
+\]
+This assumes the displayed unwrapped frequency assignment. Alternative encodings require their own preparation, bandwidth, and readout analysis; this bound does not apply to every physical computer.
+
+\subsection{Bounded phase diagnostics}
+Take \(N=11111=41\cdot271\). The prime candidate \(101\) is a nonfactor with \(11111=110\cdot101+1\). Fixed simulations give:
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule Phase order \(j\)&Terms \(M\)&\(I(101)\)&Largest offset/\(\ell\)\\\midrule
+2&4&0.9534901321&9\\
+3&4&0.6259034327&27\\
+3&8&0.2201745476&343\\\bottomrule
+\end{tabular}
+\end{center}
+The true factor \(41\) has exact ideal intensity one in each case. Brighter nonfactors elsewhere in the third trace show why improving one candidate does not establish a uniform threshold.
+\begin{figure}[!htb]\centering
+\includegraphics[width=.92\linewidth]{figures/optical-phase.pdf}
+\caption{Fixed simulations on prime trial coordinates through \(105\). Increasing phase order or path count separates a selected near-factor while changing physical range and other peaks.}
+\end{figure}
+Higher phase order also has modular resonances. For \(N=26671=149\cdot179\), \(d=127\), \(j=7\), and \(M=3\), the phase indices \(0,1,128\) are \(0,1,1\) modulo \(127\), giving
+\[
+I=1-\frac89\sin^2(\pi/127)\approx0.9994561850.
+\]
+This in-range prime nonfactor disproves any assumption that increasing the exponent alone always removes false bright candidates.
+
+\paragraph{Relation to the papers.}
+Bigourd et al.\ implement shaped-pulse Gauss sums \cite{bigourd}; Rangelov describes several classical interference implementations \cite{rangelov}. Tamma et al.\ analyze continuous peak structure and the tradeoff between sharper main peaks and secondary maxima \cite{tamma2009}, then report a three-path interferogram experiment and discuss resource limitations \cite{tamma2011}. These motivate \eqref{eq:optical}; they do not establish a new classical polynomial-time evaluator here. Shor's polynomial-time quantum algorithm \cite{shor} is a separate construction. Its existence does not furnish the missing dynamics or readout proof for this classical model.
+\FloatBarrier
+
+\section{Verification and complete cost accounting}
+The supplied standard-library verifier constructs all \(300=\binom{25}{2}\) distinct pairs among the first 25 primes, from \(2\) through \(97\). The original and replacement coordinate formulas and both integer decoders agree on every pair. Products span 3--14 bits, with maximum \(8633=97\cdot89\). Across the cohort the literal indicator sums visit 10,300 candidate divisors. Known pairs supply reference answers; this is a finite identity audit, not an unknown cryptographic-input trial.
+
+Floating-point diagnostics are separately labeled: potential value, curvature illustration, and phase intensities are numerical checks of specified formulas. True-zero and stability statements rely on the proofs, not plots or numerical zero tolerance. No hardware experiment or physical timing measurement is reported.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}X@{}}
+\toprule Status&Content\\\midrule
+Proved&Row and divisor identities; integer-pair inverse; polynomial equivalence; motion transformations; stable false equilibrium; ideal optical selectivity and the scoped contrast bound.\\
+Finite exact check&300 known distinct-prime pairs, both coordinate formulas and decoders, and literal candidate counts.\\
+Numerical illustration&Fixed potential and phase evaluations; sampled curves in four figures.\\
+Unresolved&Efficient selected-index evaluation, global factor-sensitive dynamics, complete optical acquisition and readout bounds.\\
+Not demonstrated&Unknown 2048-bit factor recovery, a new general polynomial-time classical factorizer, or a complete sixth-root algorithm.\\\bottomrule
+\end{tabularx}
+\end{center}
+For a proposed implementation record
+\[
+(T_{\rm build},T_{\rm setup},T_{\rm online},T_{\rm verify},S_{\rm index},S_{\rm peak}),
+\]
+meaning reusable construction, input-specific preparation, query work, output verification, retained index storage, and peak workspace. If construction is shared across \(K\) inputs,
+\begin{align*}
+T_{\rm first}&=T_{\rm build}+T_{\rm setup}+T_{\rm online}+T_{\rm verify},\\
+T_{\rm amort}&=\frac{T_{\rm build}}K+\frac1K\sum_{u=1}^K
+(T_{{\rm setup},u}+T_{{\rm online},u}+T_{{\rm verify},u}).
+\end{align*}
+A physical realization also needs path range, bandwidth, energy, noise, precision, detector count, and readout time. Having every candidate respond in one second can spend work in construction or simultaneous channels. A compact equation can avoid an explicit table while leaving the extraction cost unresolved. Neither observation is a general impossibility theorem.
+
+\section{Paths forward}
+\begin{enumerate}
+\item \textbf{Evaluate the selected coordinate.} Construct an \(N\)-only evaluator of \(J(N)\), or a certified estimate within \(1/2\), with all preprocessing and arithmetic polynomial in input length. Theorem~\ref{thm:j} already supplies the decoder for this conditional reduction.
+\item \textbf{Specify global dynamics.} Supply initialization, a uniform convergence or hitting theorem, and precision and readout bounds. Address the demonstrated nonfactor equilibrium rather than infer convergence from the locations of zeros.
+\item \textbf{Account for optical resources.} Establish a contrast or peak-location guarantee for every admissible nonfactor, then charge components, path range, wavelength-grid calibration, and acquisition. The cubic component exponent alone does not provide that guarantee.
+\item \textbf{Keep evidence comparable.} Separate constructed known-input checks from unknown-factor retrieval, and report failures and complete costs. This 300-pair audit is a reproducible baseline, not evidence of cryptographic-scale performance.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{oeis}
+G. Wiseman and contributors, \emph{A339116: Triangle of all squarefree semiprimes grouped by greater prime factor, read by rows}, The On-Line Encyclopedia of Integer Sequences, 2020; offset corrected 2023.
+\url{https://oeis.org/A339116}. Accessed December 8, 2026.
+\bibitem{sorted}
+OEIS Foundation, \emph{A006881: Squarefree semiprimes}, The On-Line Encyclopedia of Integer Sequences.
+\url{https://oeis.org/A006881}. Accessed December 8, 2026.
+\bibitem{collision}
+Dom the Developer, \emph{Collision Geometry of Semiprimes: Exact Distances, Wave Alignments, and Search Obligations}, research note, December 8, 2026.
+\url{https://domthedeveloper.com/math/problems/rsa/collision-distance/}.
+\bibitem{bigourd}
+D. Bigourd, B. Chatel, W. P. Schleich, and B. Girard,
+\emph{Factorization of Numbers with the Temporal Talbot Effect: Optical Implementation by a Sequence of Shaped Ultrashort Pulses},
+Physical Review Letters \textbf{100}, 030202 (2008).
+\href{https://doi.org/10.1103/PhysRevLett.100.030202}{doi:10.1103/PhysRevLett.100.030202}.
+\url{https://arxiv.org/abs/0709.1906}.
+\bibitem{rangelov}
+A. A. Rangelov, \emph{Factorizing numbers with classical interference: several implementations in optics}, Journal of Physics B \textbf{42}, 021002 (2009).
+\href{https://doi.org/10.1088/0953-4075/42/2/021002}{doi:10.1088/0953-4075/42/2/021002}.
+\url{https://arxiv.org/abs/0811.2070}.
+\bibitem{tamma2009}
+V. Tamma, H. Zhang, X. He, A. Garuccio, and Y. Shih,
+\emph{New factorization algorithm based on a continuous representation of truncated Gauss sums},
+Journal of Modern Optics \textbf{56}, 2125--2132 (2009).
+\href{https://doi.org/10.1080/09500340903254700}{doi:10.1080/09500340903254700}.
+\url{https://arxiv.org/abs/0811.1595}.
+\bibitem{tamma2011}
+V. Tamma, H. Zhang, X. He, A. Garuccio, W. P. Schleich, and Y. Shih,
+\emph{Factoring numbers with a single interferogram},
+Physical Review A \textbf{83}, 020304(R) (2011).
+\href{https://doi.org/10.1103/PhysRevA.83.020304}{doi:10.1103/PhysRevA.83.020304}.
+\url{https://arxiv.org/abs/1506.02907}.
+\bibitem{shor}
+P. W. Shor, \emph{Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer},
+SIAM Journal on Computing \textbf{26}, 1484--1509 (1997).
+\href{https://doi.org/10.1137/S0097539795293172}{doi:10.1137/S0097539795293172}.
+\url{https://arxiv.org/abs/quant-ph/9508027}.
+\end{thebibliography}
+\end{document}
