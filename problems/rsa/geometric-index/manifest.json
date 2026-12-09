@@ -1,0 +1,179 @@
+{
+  "title": "The Sawtooth Index as a Geometric Boundary Difference",
+  "author": "Dom the Developer",
+  "publication_date": "2026-12-09",
+  "hash_algorithm": "SHA-256",
+  "scope": "Publication contents; the manifest and source.zip exclude themselves from this list.",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 61,
+      "sha256": "74dbb6b06ac665e1f45f165c9a7419e0df50de227b93aa5e4992c2b50d62a423"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5453,
+      "sha256": "5f32c2c77848559a4085008b41d69eb2c696efe314b3d8002a5e2140a22ca1a4"
+    },
+    {
+      "path": "code/README.md",
+      "bytes": 4749,
+      "sha256": "d767d51efe33ccee92ab8710075298d52df4021cce4e2c2eff9aa8a2bba17151"
+    },
+    {
+      "path": "code/boundary_audit.py",
+      "bytes": 9014,
+      "sha256": "53906bef48313ec4786fbe8a120f4c550b89a4433563c0ae7f321a6b106eca67"
+    },
+    {
+      "path": "code/bounded_sawtooth_index.py",
+      "bytes": 10623,
+      "sha256": "9b2c96a0fc17191b4eac28001c7aa29ec85939a26e423b3a648b239473b4b4fe"
+    },
+    {
+      "path": "code/draw_sawtooth_laser.py",
+      "bytes": 8722,
+      "sha256": "4aa3fac5a70da1b1cdc34b8b0eeed64b0ba8b631a38d328c9155259292310f02"
+    },
+    {
+      "path": "code/geometric_identity_demo.py",
+      "bytes": 8265,
+      "sha256": "787fc8b5eb10d8d9b233cee5c0d65d851427f7a64d7f0ebce2daa3e2104cae07"
+    },
+    {
+      "path": "experiments/benchmark_results.json",
+      "bytes": 8883,
+      "sha256": "54ee6102d9e01f5f7b81d5a54f6cdbe157fc938620a8bd6ac76bbd5247cd8d35"
+    },
+    {
+      "path": "experiments/boundary_audit.json",
+      "bytes": 5415,
+      "sha256": "0b431a1cb55267e5a51cf1a469de3450abc92d73706d34a26ac038afc421dec2"
+    },
+    {
+      "path": "experiments/geometric_identity_checks.json",
+      "bytes": 1938,
+      "sha256": "7b5a0216158ae05ddffe1b6da3569bbbfacbc59bf01e63274ed948135b9c666c"
+    },
+    {
+      "path": "figures/geometric_identity_119.png",
+      "bytes": 295520,
+      "sha256": "2c683fc0d86353b16cf0bbe4f4e82e6b22fd4caf6181c24365765a76feae1632"
+    },
+    {
+      "path": "figures/geometric_identity_119.svg",
+      "bytes": 91167,
+      "sha256": "2e8a67f86a82910ae4767038b15120dabdc036cf323d9460a9161130e2d756c8"
+    },
+    {
+      "path": "figures/prime-boundary.pdf",
+      "bytes": 38227,
+      "sha256": "7d9b2e726879a1ba9712ba9a99bb2d28ea06d8a175c3e09b8a0dd77d86cfb9d8"
+    },
+    {
+      "path": "figures/prime-boundary.png",
+      "bytes": 94358,
+      "sha256": "8d8665e38f506b84842545d1b2efddc9d67e3c2819a29c3ffdabc1d669de6aa9"
+    },
+    {
+      "path": "figures/prime-boundary.svg",
+      "bytes": 57121,
+      "sha256": "e25314358a1c4fccf4a21a57c45c41b462a8de79ab4fd15823b3095c977a2437"
+    },
+    {
+      "path": "figures/sawtooth_laser_119.png",
+      "bytes": 311718,
+      "sha256": "f49ba72ba7da5c01185247b81270366c5bcd4a205f9fe0f0683229d602191e4b"
+    },
+    {
+      "path": "figures/sawtooth_laser_119.svg",
+      "bytes": 56188,
+      "sha256": "cf693fb86c93bccd0b8a6ae007a5569a74a58b624994d1bbf435aa899f2f532f"
+    },
+    {
+      "path": "figures/smooth-envelope-failure.pdf",
+      "bytes": 18633,
+      "sha256": "07f0b71e7ba23f28e7f42e122f2a12713ce93c40f85d78bcd10a12878895404e"
+    },
+    {
+      "path": "figures/smooth-envelope-failure.png",
+      "bytes": 110203,
+      "sha256": "ea8f6dfb151ee7db30d8b5f883652e5ad7ac0b7dd63bc0f01538695856ca65fb"
+    },
+    {
+      "path": "figures/smooth-envelope-failure.svg",
+      "bytes": 60152,
+      "sha256": "0a6adee1e374b6f3d51bbd86be53a9ea9eedbdf0f11d26e3189b6c50dd84eb40"
+    },
+    {
+      "path": "figures/weighted-step.pdf",
+      "bytes": 14984,
+      "sha256": "c74cab807a9c07ca60015758728d32b732aa590bb735efa939a9ba4a6f481192"
+    },
+    {
+      "path": "figures/weighted-step.png",
+      "bytes": 69294,
+      "sha256": "f38f5925984a26fd72a05cad95f0ec574fb59aeb9f6721e38e07db49083d3f11"
+    },
+    {
+      "path": "figures/weighted-step.svg",
+      "bytes": 16287,
+      "sha256": "605f52cbf32394deb454909eb3aafce73c0b8bb9eedc363332d77c50ff492460"
+    },
+    {
+      "path": "geometric_identity_note.md",
+      "bytes": 11372,
+      "sha256": "332d82b94120e21a893dc584f922c3d7df99cf2aff8de6ef217b781a4c564cf9"
+    },
+    {
+      "path": "index.html",
+      "bytes": 15855,
+      "sha256": "c135be4a8fbb02e7e58ad5ffd128b1bb91fa0eab040b80e0d27b5d5246204bcf"
+    },
+    {
+      "path": "lean/README.md",
+      "bytes": 2811,
+      "sha256": "20b38165afbf39b123eb79c9e705fe736fa36a34a789b09ec267abc711fd2f79"
+    },
+    {
+      "path": "package_source.py",
+      "bytes": 2608,
+      "sha256": "81d47f935eeb65808956072460abb756c3b61c944b82e4c518e9d60c6c1bfe17"
+    },
+    {
+      "path": "paper.pdf",
+      "bytes": 165166,
+      "sha256": "bff96a5e7bf90d127234492818048a45e7272106009543fccf217089b6142ea5"
+    },
+    {
+      "path": "paper.tex",
+      "bytes": 17699,
+      "sha256": "30459c5d03bf13d448b5cdd4e5e03303cbae2dac9cab637b1c9a0eee14d94b58"
+    },
+    {
+      "path": "render_publication_figures.py",
+      "bytes": 3983,
+      "sha256": "94507846b278b683fd15ea55d3f03ffcf23c692c5cbb5400cfff2ce920ef703f"
+    },
+    {
+      "path": "research_extensions.tex",
+      "bytes": 13791,
+      "sha256": "f7e7a741411ee18685ac30e04bbea7f3e926b8bc3e7eb8f1cb875aca8a4fa33e"
+    },
+    {
+      "path": "sawtooth_inverse_findings.md",
+      "bytes": 10420,
+      "sha256": "e9ac6c93c5ba0087ca2a965857dc334059bf4288892a4a7e4c0e0dd0c5afd3c1"
+    },
+    {
+      "path": "verification.md",
+      "bytes": 6680,
+      "sha256": "d6fc6e033bf0615e4b0ba940fddd1d8e35c6ae70b9f7a40644f44b42f9d32a0f"
+    },
+    {
+      "path": "verify_publication.py",
+      "bytes": 5220,
+      "sha256": "29f59c96230c1b1e9773fe3782669cb2faa35d26c9f6d3f10d515fd1e0e36599"
+    }
+  ]
+}

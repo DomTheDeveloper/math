@@ -1,0 +1,392 @@
+% Publication byline is supplied by the main paper: Dom the Developer.
+% This file contains mathematical extensions and bounded audit observations.
+
+\section{Cancelling the boundary before prime counting}
+\label{sec:gi-cancellation}
+
+The two cumulative counts need not be evaluated independently.  Their
+unchanged columns can be cancelled symbolically before any numerical
+prime-counting call.  This removes unnecessary work, although it does not
+locate the changed column without a search.
+
+\begin{theorem}[Sparse boundary identity]
+\label{thm:gi-sparse-boundary}
+For a positive integer $N$, put
+\[
+ M=\pi\bigl(\lfloor\sqrt{N-1}\rfloor\bigr),\qquad
+ q_s=\left\lfloor\frac{N}{P_s}\right\rfloor
+ \quad(1\le s\le M),
+\]
+and define
+\[
+ \eta_s(N)=
+ \left(\left\lfloor\frac{N}{P_s}\right\rfloor
+       -\left\lfloor\frac{N-1}{P_s}\right\rfloor\right)
+ \mathbf{1}_{\{q_s\text{ is prime}\}}.
+\]
+Then the extended index function, with value zero outside the
+distinct-prime-product domain, satisfies
+\begin{equation}
+\boxed{
+ I(N)=\sum_{s=1}^{M}\eta_s(N)
+       \left[\binom{\pi(q_s)-1}{2}+s\right].
+}
+\label{eq:gi-sparse-boundary}
+\end{equation}
+The empty sum is zero, including at $N=1$.
+\end{theorem}
+
+\begin{proof}
+The range $s\le M$ is equivalent to $P_s^2<N$.  The only possible
+additional column at cutoff $N$, compared with cutoff $N-1$, has
+$P_s^2=N$; its contribution is $F_s(s)=0$.  We may therefore use the
+common range in the theorem when subtracting the two column sums.
+
+Fix a column in this common range and write
+\[
+ R=\pi\!\left(\left\lfloor N/P_s\right\rfloor\right),\qquad
+ R^-=\pi\!\left(\left\lfloor (N-1)/P_s\right\rfloor\right).
+\]
+Both ranks are at least $s$.  The two integer quotients differ by
+either zero or one.  They differ by one exactly when $P_s$ divides
+$N$, and the prime counts then differ by one exactly when the new
+quotient $q_s$ is prime.  Consequently $R-R^-=\eta_s(N)$.
+
+If $\eta_s(N)=0$, the column cancels.  If $\eta_s(N)=1$, Pascal's
+identity gives
+\[
+ F_s(R)-F_s(R-1)
+ =\binom{R}{3}-\binom{R-1}{3}+s
+ =\binom{R-1}{2}+s.
+\]
+Summing these column differences proves
+\eqref{eq:gi-sparse-boundary}.  The strict endpoint $P_s^2<N$ excludes
+the diagonal of prime squares, so the argument applies to every
+positive input, including inputs absent from the graph.
+\end{proof}
+
+\begin{remark}[What the cancellation saves]
+An evaluator can test divisibility before evaluating the prime-counting
+weight.  On a promised input $N=pq$ with distinct primes $p<q$, only
+the column $P_s=p$ survives.  Once that column is located, its rank
+$s$ is known from enumeration, and only one final count $\pi(q)$ is
+needed.  For an unrestricted input, cofactor primality must also be
+checked.  Finding the first prime divisor and rejecting a composite
+cofactor is sufficient to reject a non-semiprime.
+
+The cancellation replaces many prime-counting calls by a search over
+prime divisibility candidates.  With direct enumeration it still takes
+up to $\pi(\lfloor\sqrt{N-1}\rfloor)$ candidate tests.  It therefore
+does not establish a fast algorithm in the input bit length.
+Exact prime counting has its own cost and cannot be treated as a free
+primitive~\cite{primecount}.
+\end{remark}
+
+The bounded audit records the logical operation counts in
+Table~\ref{tab:gi-cancellation}.  The paired-sum column counts every
+prime-count request in separately evaluating the two displayed sums
+for $W$; it is not a lower bound on all implementations.  The toy
+program uses precomputed prime tables, so the counts are not timing
+claims for unrestricted arguments.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{r|r|r|r|r}
+$N$ & $I(N)$ & Paired-sum & Candidate & Final prime\\
+    &        & count calls & tests & count calls\\ \hline
+$119$   & $19$      & $8$   & $4$  & $1$\\
+$64507$ & $1485$    & $108$ & $54$ & $1$\\
+$65498$ & $6161806$ & $108$ & $1$  & $1$\\
+$65521$ & $0$      & $108$ & $54$ & $0$
+\end{tabular}
+\caption{Recorded bounded operation counts.  Each successful example
+also uses one cofactor-primality test.  Prime tables and their
+construction are not free resources in a growing-input model.}
+\label{tab:gi-cancellation}
+\end{table}
+
+\section{What quotient grouping can and cannot remove}
+\label{sec:gi-grouping}
+
+\begin{proposition}[Distinct quotients below the square root]
+\label{prop:gi-injective-quotients}
+Let $X\ge4$ and $L=\lfloor\sqrt X\rfloor$.  The map
+$d\mapsto\lfloor X/d\rfloor$ is strictly decreasing on the
+integers $1\le d\le L$.  In particular, the quotients belonging to
+distinct smaller primes $P_s\le\sqrt X$ are all distinct.
+\end{proposition}
+
+\begin{proof}
+For $1\le d<e\le L$ we have $de\le L(L-1)<X$, and hence
+\[
+ \frac Xd-\frac Xe
+ =\frac{X(e-d)}{de}
+ \ge\frac{X}{L(L-1)}>1.
+\]
+The corresponding floors are therefore strictly ordered.
+\end{proof}
+
+Thus standard grouping of equal raw floor quotients gives no
+compression in this candidate range.  This is a statement about that
+specific grouping rule, not a lower bound for every possible evaluator.
+The prime counts $R_s(X)=\pi(\lfloor X/P_s\rfloor)$ can nevertheless
+repeat, and their repeated values admit an exact aggregation.
+
+\begin{proposition}[Aggregation of an equal-rank block]
+\label{prop:gi-rank-block}
+Suppose $1\le L\le U\le\pi(\lfloor\sqrt X\rfloor)$ and
+$R_s(X)=R$ for $L\le s\le U$.  These are active columns, so $R\ge U$.
+Write
+\[
+ m=U-L+1,\qquad T_j=\frac{j(j+1)}2,\qquad
+ Q_j=\frac{j(j+1)(2j+1)}6.
+\]
+The total contribution of the block is
+\begin{align}
+ \sum_{s=L}^{U}F_s(R)
+ ={}&m\binom R3-
+       \left[\binom{U+1}{4}-\binom L4\right]\notag\\
+   &+R(T_U-T_{L-1})-(Q_U-Q_{L-1}).
+\label{eq:gi-rank-block}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Expand $F_s(R)=\binom R3-\binom s3+Rs-s^2$ and sum.
+The binomial contribution uses
+$\sum_{s=L}^{U}\binom s3=\binom{U+1}{4}-\binom L4$;
+the other terms are the elementary sums of integers and squares.
+\end{proof}
+
+Finding the block endpoints must still be charged.  In particular,
+\eqref{eq:gi-rank-block} does not imply that the number of blocks or
+the cost of locating them is polynomial in $\log X$.
+The recorded bounded counts are:
+\begin{center}
+\small
+\begin{tabular}{r|r|r|r}
+$X$ & Prime columns & Distinct raw quotients & Equal-rank blocks\\ \hline
+$255$     & $6$   & $6$   & $6$\\
+$4095$    & $18$  & $18$  & $17$\\
+$65535$   & $54$  & $54$  & $49$\\
+$1048575$ & $172$ & $172$ & $157$
+\end{tabular}
+\end{center}
+The audit also checks $4960$ supplied equal-rank blocks against direct
+summation.  These results establish bounded implementation agreement,
+not an asymptotic speed guarantee.
+
+\section{A smooth asymptotic for the weighted count}
+\label{sec:gi-asymptotic}
+
+The weighted lattice count has a smooth leading term.  The result
+below explains what a large-scale geometric approximation can capture,
+while the following section shows why that leading term cannot be
+differenced to recover the exact index.
+
+\begin{theorem}[Asymptotic weighted count]
+\label{thm:gi-envelope}
+Define the convergent prime sum
+\[
+ \mathcal P_3=\sum_{p\text{ prime}}p^{-3}.
+\]
+Then
+\begin{equation}
+ \boxed{
+ W(X)\sim\frac{\mathcal P_3}{6}
+              \frac{X^3}{(\log X)^3}
+ }
+ \qquad(X\longrightarrow\infty).
+\label{eq:gi-envelope}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix a prime $p=P_s$.  The prime number theorem~\cite{dlmf} gives
+\[
+ R_s(X)=\pi(X/p)\sim\frac{X}{p\log X}.
+\]
+Since $s$ is fixed,
+$F_s(R)=R^3/6+O_s(R^2)$.  It follows that
+\[
+ \frac{(\log X)^3}{X^3}F_s(R_s(X))
+ \longrightarrow\frac1{6p^3}.
+\]
+
+We justify summing these limits.  For $1\le s\le R$, the index
+label in row $r$ satisfies
+\[
+ \binom{r-1}{2}+s\le\binom r2
+ \qquad(r\ge s+1).
+\]
+Consequently the column has the uniform bound
+\begin{equation}
+ 0\le F_s(R)
+ \le\sum_{r=1}^{R}\binom r2
+ =\binom{R+1}{3}
+ =\frac{R^3-R}{6}\le\frac{R^3}{6}.
+\label{eq:gi-column-domination}
+\end{equation}
+There is an absolute constant $C$ with
+$\pi(y)\le Cy/\log y$ for all $y\ge2$, by the prime number theorem
+and an adjustment over a bounded interval.  For $p\le\sqrt X$,
+\[
+ R_s(X)\le\frac{CX}{p\log(X/p)}
+          \le\frac{2CX}{p\log X}.
+\]
+Extend the column contribution by zero when $p>\sqrt X$.
+Equation~\eqref{eq:gi-column-domination} then yields
+\[
+ 0\le\frac{(\log X)^3}{X^3}F_s(R_s(X))
+ \mathbf{1}_{\{p\le\sqrt X\}}
+ \le\frac{4C^3}{3p^3}.
+\]
+The right-hand side is summable over the primes.  Dominated
+convergence therefore interchanges the limit and the sum, proving
+\eqref{eq:gi-envelope}.
+\end{proof}
+
+The bounded audit supplies a directed-arithmetic enclosure of
+$\mathcal P_3$ using primes through $B=524287$ and
+\[
+ \sum_{p>B}p^{-3}\le\sum_{n>B}n^{-3}
+ <\int_B^\infty t^{-3}\,dt=\frac1{2B^2}.
+\]
+In particular, $\mathcal P_3\approx0.1747626393$, and the coefficient
+in \eqref{eq:gi-envelope} is approximately $0.02912710655$.
+The theorem itself does not depend on these numerical approximations.
+
+\section{Why differencing the smooth envelope fails}
+\label{sec:gi-envelope-failure}
+
+Put
+\[
+ A(X)=\frac{\mathcal P_3}{6}\frac{X^3}{(\log X)^3}
+ \qquad(X>1),
+ \qquad \Delta A(N)=A(N)-A(N-1)\quad(N\ge3).
+\]
+Differentiation and the mean value theorem give
+\begin{equation}
+ \Delta A(N)\sim\frac{\mathcal P_3}{2}
+                      \frac{N^2}{(\log N)^3}.
+\label{eq:gi-envelope-difference}
+\end{equation}
+Although $W(X)\sim A(X)$, the exact index $I(N)=\Delta W(N)$ is
+not asymptotic to \eqref{eq:gi-envelope-difference}.  Failure occurs
+in opposite directions on two infinite families within the valid
+semiprime domain.
+
+\begin{proposition}[Fixed smaller prime]
+\label{prop:gi-fixed-prime-failure}
+Fix a prime $p$, and let $N=pq$ with prime $q\to\infty$ and $q>p$.
+Then
+\[
+ I(N)\sim\frac{N^2}{2p^2(\log N)^2},\qquad
+ \frac{I(N)}{\Delta A(N)}
+ \sim\frac{\log N}{p^2\mathcal P_3}
+ \longrightarrow\infty.
+\]
+\end{proposition}
+
+\begin{proof}
+The smaller rank $s=\pi(p)$ is fixed.  If $r=\pi(q)$, then
+$I(N)=\binom{r-1}{2}+s\sim r^2/2$.  The prime number theorem and
+$q=N/p$ give the first asymptotic.  Dividing by
+\eqref{eq:gi-envelope-difference} gives the ratio.
+\end{proof}
+
+\begin{proposition}[Consecutive-prime semiprimes]
+\label{prop:gi-balanced-failure}
+Let $N_m=P_mP_{m+1}$.  Then
+\[
+ I(N_m)=\frac{m(m+1)}2
+ \sim\frac{2N_m}{(\log N_m)^2},
+\]
+and
+\[
+ \frac{I(N_m)}{\Delta A(N_m)}
+ \sim\frac{4\log N_m}{\mathcal P_3N_m}
+ \longrightarrow0.
+\]
+\end{proposition}
+
+\begin{proof}
+The pair has ranks $s=m$ and $r=m+1$, so its index is
+$\binom m2+m=m(m+1)/2$.  The prime number theorem gives
+$P_m\sim m\log m$ and $P_{m+1}\sim m\log m$.  Therefore
+$N_m\sim m^2(\log m)^2$ and $\log N_m\sim2\log m$.
+These relations establish the stated index asymptotic; division by
+\eqref{eq:gi-envelope-difference} proves the final limit.
+\end{proof}
+
+The factors in the second family satisfy $P_{m+1}/P_m\to1$.
+Thus the failure is present even for balanced products, not merely
+for integers outside the graph or products with a fixed small factor.
+For illustration, the bounded audit records:
+\begin{center}
+\small
+\begin{tabular}{r|r|r|r}
+$N$ & Factors & Exact $I(N)$ & Approximate $\Delta A(N)$\\ \hline
+$2021$   & $43\cdot47$   & $105$   & $702.781$\\
+$64507$  & $251\cdot257$ & $1485$  & $243528.687$\\
+$295927$ & $541\cdot547$ & $5050$  & $3523517.425$\\
+$891127$ & $941\cdot947$ & $12880$ & $25014762.810$
+\end{tabular}
+\end{center}
+The last column consists of ordinary floating-point illustrations;
+the two propositions have separate mathematical proofs.  These
+results rule out differencing this particular smooth main term as
+an exact selector.  They do not rule out all geometric algorithms
+or all approximations with stronger local error control.
+
+\section{The local accuracy needed for exact recovery}
+\label{sec:gi-local-error}
+
+\begin{proposition}[Rounding a certified boundary difference]
+\label{prop:gi-rounding}
+Suppose approximations at two consecutive cutoffs satisfy
+$\widehat W(k)=W(k)+e(k)$ for $k=N-1,N$.  Rounding
+$\widehat W(N)-\widehat W(N-1)$ to the nearest integer recovers
+$I(N)$ whenever
+\begin{equation}
+ |e(N)-e(N-1)|<\frac12.
+\label{eq:gi-local-error}
+\end{equation}
+In particular, certified absolute error less than $1/4$ at each
+cutoff is sufficient.
+\end{proposition}
+
+\begin{proof}
+The approximated difference equals the integer $I(N)$ plus
+$e(N)-e(N-1)$.  Under \eqref{eq:gi-local-error}, that integer is its
+unique nearest integer.  The individual-error condition follows
+from the triangle inequality.
+\end{proof}
+
+The relevant error is the difference of the errors.  Large but
+strongly correlated cumulative errors could in principle cancel;
+the individual $1/4$ bounds are sufficient, not necessary.
+Conversely, $W(X)=A(X)+o(A(X))$ gives no useful bound of the form
+\eqref{eq:gi-local-error}.  The preceding families demonstrate the
+failure when only the main term $A$ is retained.
+
+For $b$-bit $N$, the magnitude bound $W(N)<N^3$ means that an
+absolute accuracy below $1/4$ can be represented with $O(b)$
+significant binary digits.  The precision requirement alone is
+therefore not exponential in the input bit length.  The missing
+result is an efficient evaluation with a certified local error
+bound, including arithmetic and approximation costs.
+
+\begin{remark}[Scope of the extensions]
+The recorded audit checks $65536$ cutoffs, $65535$ positive boundary
+differences and cancelled indices, and the equal-rank block formula,
+with zero mismatches.  Its complete record is
+\texttt{experiments/boundary\_audit.json}.  These finite checks
+support the implementations; the asymptotic and exact statements
+above are proved analytically.  No claim of novelty relative to all
+prior work, no general lower bound for indexing, and no fast
+arbitrary-size factor-recovery algorithm follows from these
+extensions.  Cancellation reduces unnecessary prime counting;
+selection of the surviving column remains unresolved.
+\end{remark}

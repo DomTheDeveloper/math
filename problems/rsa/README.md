@@ -6,6 +6,12 @@
 
 An exact carry rule recovers all 12 existing shared-base public products from N alone, including both 4096-bit examples. The result depends on their explicit algebraic format. A controlled Riccati flow has a finite-time rounding theorem and a bounded-state normalization with stated precision costs. A separate binary multiplier formation has zero energy exactly at valid factor assignments; its polynomial logical size does not establish fast state preparation. The evidence includes 10,416 coefficient cases and 5,440 canonical toy multiplier inputs. General fast factor retrieval remains unresolved.
 
+## The Sawtooth Index as a Geometric Boundary Difference
+
+[Reading page](geometric-index/) · [Paper](geometric-index/paper.pdf) · [LaTeX](geometric-index/paper.tex) · [Complete source](geometric-index/source.zip) · [Verification](geometric-index/verification.md)
+
+The exact N-only identity I(N)=W(N)−W(N−1) returns the original prime-pair index. The paper proves complete-column and block sums, cancellation before prime counting, a smooth cumulative asymptotic, and failure of differencing that main term on two infinite semiprime families. All 65,536 cutoff comparisons and 65,535 cancelled-index checks pass; the separately measured 20-bit inverse table is retained. A fast general boundary evaluator remains unresolved, and no new Lean kernel verification or RSA-size recovery is claimed.
+
 ## Exact Semiprime Coordinates
 
 [Reading page](semiprime-coordinates/) · [Paper](semiprime-coordinates/paper.pdf) · [LaTeX](semiprime-coordinates/paper.tex) · [Complete package](semiprime-coordinates/source.zip) · [Verification scope](semiprime-coordinates/verification.md)

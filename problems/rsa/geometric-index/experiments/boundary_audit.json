@@ -1,0 +1,174 @@
+{
+  "author": "Dom the Developer",
+  "scope": "Fixed bounded mathematical audit; no external target input and no large-factor recovery claim",
+  "weighted_count_cutoffs_checked": 65536,
+  "positive_boundary_differences_checked": 65535,
+  "cancelled_indices_checked": 65535,
+  "grouped_counts_checked": 65536,
+  "supplied_equal_rank_blocks_checked": 4960,
+  "mismatches": 0,
+  "independent_16_bit_classification": {
+    "all_inputs_checked": 65536,
+    "valid_products_checked": 15604,
+    "incorrect_entries": 0,
+    "validation_seconds": 0.028827266
+  },
+  "operation_accounting": {
+    "cancelled_candidate_tests_total": 438513,
+    "cancelled_final_prime_count_calls_total": 15604,
+    "warning": "The toy audit uses precomputed prime tables. Counts describe logical operations, not unbounded prime-count complexity or timing speedups."
+  },
+  "grouping": [
+    {
+      "bits": 8,
+      "N": 255,
+      "prime_columns": 6,
+      "distinct_floor_quotients": 6,
+      "equal_prime_count_blocks": 6,
+      "W": 7159
+    },
+    {
+      "bits": 12,
+      "N": 4095,
+      "prime_columns": 18,
+      "distinct_floor_quotients": 18,
+      "equal_prime_count_blocks": 17,
+      "W": 7401421
+    },
+    {
+      "bits": 16,
+      "N": 65535,
+      "prime_columns": 54,
+      "distinct_floor_quotients": 54,
+      "equal_prime_count_blocks": 49,
+      "W": 10766669685
+    },
+    {
+      "bits": 20,
+      "N": 1048575,
+      "prime_columns": 172,
+      "distinct_floor_quotients": 172,
+      "equal_prime_count_blocks": 157,
+      "W": 19974222647332
+    }
+  ],
+  "fixed_query_operation_counts": [
+    {
+      "N": 119,
+      "index": 19,
+      "paired_sum_prime_count_calls": 8,
+      "cancelled_prime_candidate_tests": 4,
+      "cancelled_cofactor_primality_tests": 1,
+      "cancelled_final_prime_count_calls": 1
+    },
+    {
+      "N": 221,
+      "index": 21,
+      "paired_sum_prime_count_calls": 12,
+      "cancelled_prime_candidate_tests": 6,
+      "cancelled_cofactor_primality_tests": 1,
+      "cancelled_final_prime_count_calls": 1
+    },
+    {
+      "N": 2021,
+      "index": 105,
+      "paired_sum_prime_count_calls": 28,
+      "cancelled_prime_candidate_tests": 14,
+      "cancelled_cofactor_primality_tests": 1,
+      "cancelled_final_prime_count_calls": 1
+    },
+    {
+      "N": 64507,
+      "index": 1485,
+      "paired_sum_prime_count_calls": 108,
+      "cancelled_prime_candidate_tests": 54,
+      "cancelled_cofactor_primality_tests": 1,
+      "cancelled_final_prime_count_calls": 1
+    },
+    {
+      "N": 65498,
+      "index": 6161806,
+      "paired_sum_prime_count_calls": 108,
+      "cancelled_prime_candidate_tests": 1,
+      "cancelled_cofactor_primality_tests": 1,
+      "cancelled_final_prime_count_calls": 1
+    },
+    {
+      "N": 65521,
+      "index": 0,
+      "paired_sum_prime_count_calls": 108,
+      "cancelled_prime_candidate_tests": 54,
+      "cancelled_cofactor_primality_tests": 0,
+      "cancelled_final_prime_count_calls": 0
+    },
+    {
+      "N": 65535,
+      "index": 0,
+      "paired_sum_prime_count_calls": 108,
+      "cancelled_prime_candidate_tests": 2,
+      "cancelled_cofactor_primality_tests": 1,
+      "cancelled_final_prime_count_calls": 0
+    }
+  ],
+  "prime_zeta_three": {
+    "lower": "0.17476263929931047540742019845849024464834130618522",
+    "upper": "0.17476263930112947174987981122673719139027793284548",
+    "prime_cutoff": 524287,
+    "tail_upper_bound": "1.8189963424596127682469467419366262263714645722156E-12",
+    "method": "50-digit directed Decimal arithmetic; prime tail <= sum_{n>B}n^-3 < 1/(2B^2)"
+  },
+  "smooth_envelope_failures": [
+    {
+      "smaller_rank": 4,
+      "p": 7,
+      "q": 11,
+      "N": 77,
+      "exact_index": 10,
+      "smooth_envelope_difference_approx": 4.82240143500303,
+      "approximate_ratio_to_exact": 0.48224014350030303
+    },
+    {
+      "smaller_rank": 14,
+      "p": 43,
+      "q": 47,
+      "N": 2021,
+      "exact_index": 105,
+      "smooth_envelope_difference_approx": 702.7814366086386,
+      "approximate_ratio_to_exact": 6.693156539129892
+    },
+    {
+      "smaller_rank": 54,
+      "p": 251,
+      "q": 257,
+      "N": 64507,
+      "exact_index": 1485,
+      "smooth_envelope_difference_approx": 243528.68726539612,
+      "approximate_ratio_to_exact": 163.99238199689975
+    },
+    {
+      "smaller_rank": 100,
+      "p": 541,
+      "q": 547,
+      "N": 295927,
+      "exact_index": 5050,
+      "smooth_envelope_difference_approx": 3523517.4251098633,
+      "approximate_ratio_to_exact": 697.7262227940323
+    },
+    {
+      "smaller_rank": 160,
+      "p": 941,
+      "q": 947,
+      "N": 891127,
+      "exact_index": 12880,
+      "smooth_envelope_difference_approx": 25014762.809570312,
+      "approximate_ratio_to_exact": 1942.139969687136
+    }
+  ],
+  "envelope_numerical_scope": "Displayed finite envelope differences are ordinary floating-point illustrations; the asymptotic failure theorem has a separate mathematical proof.",
+  "source_sha256": {
+    "code/bounded_sawtooth_index.py": "9b2c96a0fc17191b4eac28001c7aa29ec85939a26e423b3a648b239473b4b4fe",
+    "code/geometric_identity_demo.py": "787fc8b5eb10d8d9b233cee5c0d65d851427f7a64d7f0ebce2daa3e2104cae07",
+    "code/boundary_audit.py": "53906bef48313ec4786fbe8a120f4c550b89a4433563c0ae7f321a6b106eca67"
+  },
+  "formal_verification": "Paper proofs and finite checks. No new Lean kernel verification; no local Lean/Lake compiler was available."
+}
