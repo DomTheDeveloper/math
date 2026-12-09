@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "publication_date": "2026-12-08",
   "author": "Dom the Developer",
   "exact_reproduction": {
@@ -25,7 +25,7 @@
     "saved_observation_absolute_tolerance": 1e-10
   },
   "paper": {
-    "pages": 11,
+    "pages": 15,
     "author_metadata": "Dom the Developer",
     "compiler": "Tectonic",
     "tex_warnings": 0,
@@ -34,15 +34,16 @@
     "all_pages_visually_reviewed": true
   },
   "figures": {
-    "count": 4,
+    "count": 5,
     "formats": [
       "PDF vector",
       "PNG"
     ],
-    "visually_reviewed": true
+    "visually_reviewed": true,
+    "new_figure": "coarse-coordinate; exact discrete geometry and bit budget"
   },
   "reading_page": {
-    "local_file_links_checked": 17,
+    "local_file_links_checked": 22,
     "broken_local_links": [],
     "live_browser_visual_review": false
   },
@@ -57,15 +58,26 @@
     "hardware_experiment": false,
     "unknown_2048_bit_recovery": false,
     "polynomial_time_selected_coordinate_evaluator": false,
-    "complete_sixth_root_factoring_algorithm": false
+    "complete_sixth_root_factoring_algorithm": false,
+    "unknown_4096_bit_recovery": false,
+    "polynomial_time_selected_prefix_evaluator": false,
+    "conditional_decoding_on_constructed_4096_bit_products": true,
+    "exact_integer_symmetry_curvature_rule": true
   },
   "sha256": {
-    "README.md": "711a1be5e2af28b282285efc716d67c30555a9c30f7cf63ae471f9e707fcdbdc",
-    "code/README.md": "fa8fe9094ae782d195d1c993440bc5738a1e3f250496767da6ce320aad5c95aa",
+    "README.md": "c8c5fe1ad024e74353440ed6ae1f3c1a2839934d4121bc52327df3cdd96b7a8e",
+    "code/README.md": "353e15cd145eba2d165517cea0bea23c06cb9915c4f2246873276e57e8ae00fb",
     "code/verify.py": "7c28ed36bf16faa3d1c6485e43f03fda37ccc30553fe1b1813acd2002555400f",
+    "code/verify_large.py": "43a2496aabf814730b5df1a5897b6e1af283bdfb459ff713f5563f3c0ac8958f",
     "data/coordinate-checks.csv": "dc0863ee9994339a1f0fe6318518cbb876e122c19e5c6761ec80eaa8873fe1c3",
     "data/exact-checks.json": "1075bb058954f84fb1dedff7e1ee4168f12d59f30ef4bc97ba6a068a1a2d7030",
+    "data/large-benchmark-observations.json": "81584c189e104ec649831a0e0892449a81c853cac1c2bf507a44eed2be93c7a4",
+    "data/large-exact-checks.json": "266bde1bad1fef705b4794f1d562789a7ce9732f5a1f07419e925760fe89a171",
+    "data/large-fixtures.json": "19521c1c9f310877da687b510fa38ea8f9c8be9fc9f6219defda3fc5423db143",
+    "data/large-generation-observations.json": "9dd21bc257b2380b6e73a4cf002a736fbb17c672c042bff4064aab8d1aeb6b82",
     "data/physics-observations.json": "a4898aa979e49d7d0eb3b9ee0885580987aefdfe3ac75b017d167f79b3a362d7",
+    "figures/coarse-coordinate.pdf": "2d2b011c9893a825a038ec19fee58e8914b495d8849b3894389a255f20ccf8be",
+    "figures/coarse-coordinate.png": "8f987e1b6c87149966c4380193f999bfe8c860d9d346978ed04487f43dd2efbd",
     "figures/n-only-force.pdf": "9f1d08be171fa0219d2a5567bc9f76060d6d753c9b25216892621caa3c6afde9",
     "figures/n-only-force.png": "f7ac30d4c2cc2b887b8a0a62000fe1bf3296ac7b6f784345887e30761a1e3f5e",
     "figures/one-second-velocities.pdf": "f7d56f6aa496debb2dd03bf6c60de661767b582a8a823f1338e17def8fc8e664",
@@ -75,9 +87,80 @@
     "figures/sawtooth-collisions.pdf": "f6eff23874df60590c4ce14b1289c4a7c3605a265e71e9eeeb7c26d18ba93b65",
     "figures/sawtooth-collisions.png": "737a9f39420b9f0ae06d4eb880dec75fd6c56363ead10e06cd058dbdf55f48ba",
     "figures.py": "33b580e7a41d274e558b3fd167f711befe823b7b6b051d213e7fa06aed421cd9",
-    "index.html": "daa0fa72bf694dd02559dcf0f38134fb00c626480ee3e1c96d0eeb56018f96ae",
-    "paper.pdf": "7195c753d62bf870e37b1e595307228800ee428178b157bb86c1a3d20f7e7906",
-    "paper.tex": "2d609a66e0bad9ac64d87fdcf2e06c18b7bd7977b3355838b0a9fabddd6787c5",
-    "verification.md": "1dfee1467920e7694df3d3ff3b8bfc71051bbba0b7d1a2ef941f110940ff434f"
+    "index.html": "aa816d826f37e463d53525ae472d52463179334ea10b7b6edf8b17c10adabe03",
+    "large_figures.py": "02b2ba402004aca817ea6a43eb7328ce8d5ecdcdd8f396a8406a63ad13d5a21b",
+    "paper.pdf": "7495f9686546ecf0b6daf3d13b85800bc5a0f055ac7f731ce50ef3656379ca6b",
+    "paper.tex": "3b89d39f1d282baf8f81c820b8bebc0b05b67fa982336745a98dec0c645ec755",
+    "verification.md": "3a6f8110fba8e44bdc695768dd140e3fa1aa6032ce8be835d0b03dff4d42fbed"
+  },
+  "revision_date": "2026-12-09",
+  "large_exact_reproduction": {
+    "status": "passed",
+    "products": 12,
+    "certified_prime_factors": 24,
+    "product_bit_widths": [
+      128,
+      256,
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "pairs_per_width": 2,
+    "maximum_N_bits": 4096,
+    "small_boundary_checks": {
+      "integer_pair_round_trips": 4851,
+      "small_pair_maximum_p": 100,
+      "row_boundary_values_of_p": 510,
+      "maximum_boundary_p": 512,
+      "certified_intervals_checked": 33957,
+      "odd_product_prefix_decodes": 1176,
+      "width_s_plus_one_three_row_example": {
+        "N": 15,
+        "s": 3,
+        "A": 3,
+        "B": 7,
+        "first_p_row": 4,
+        "last_p_row": 6,
+        "selected_J": 5,
+        "contains_selected_J_claimed": true
+      },
+      "two_row_odd_semiprime_regression": {
+        "N": 323,
+        "p": 19,
+        "q": 17,
+        "J": 152,
+        "s": 17,
+        "k": 4,
+        "C": 9,
+        "A": 144,
+        "B": 159,
+        "raw_rows": [
+          19,
+          20
+        ],
+        "parity_selected_p": 19
+      }
+    },
+    "prefix_prepared_from_known_factors": true,
+    "N_only_curvature_classification": true,
+    "unknown_factor_retrieval_performed": false,
+    "optimized_python_checks": "passed"
+  },
+  "software_measurements": {
+    "source": "data/large-benchmark-observations.json",
+    "generation_source": "data/large-generation-observations.json",
+    "timing_method": {
+      "clock": "time.perf_counter_ns",
+      "certificate_repetitions": 3,
+      "other_repetitions": 101,
+      "statistic": "median",
+      "clock_overhead_subtracted": false,
+      "memory_run_separate_from_timing": true
+    },
+    "memory_method": "tracemalloc peak new Python allocations during one operation; excludes preallocated inputs, interpreter RSS and shared libraries",
+    "N_only_prefix_constructor_included": false,
+    "first_answer_unknown_factor_runtime_established": false,
+    "amortized_unknown_factor_runtime_established": false
   }
 }

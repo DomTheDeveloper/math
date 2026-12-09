@@ -26,11 +26,11 @@
 \fancyhead[R]{\small Dom the Developer}\fancyfoot[C]{\thepage}
 \title{\LARGE\bfseries Exact Semiprime Coordinates\\[4pt]\large Distance, Prescribed Motion, and Physical Retrieval}
 \author{Dom the Developer\\\small\href{https://domthedeveloper.com}{domthedeveloper.com}}
-\date{December 8, 2026}
+\date{December 8, 2026\\\small Revised December 9, 2026: certified coordinates through 4096 bits}
 \begin{document}
 \maketitle\thispagestyle{empty}
 \begin{abstract}
-We formulate the inverse-coordinate problem for a prime-product sawtooth and separate exact specification from efficient evaluation. A floor-difference indicator gives an expression depending only on the input integer for its prime-pair row index. An alternative index of all integer pairs admits an elementary integer-square-root decoder; evaluating that selected index is polynomial-time equivalent to factor retrieval on distinct-prime semiprimes. Distance, constant velocity, and constant acceleration for a prescribed arrival time are reversible transformations of the selected coordinate. A compact input-dependent force has the correct factor zeros but also a rigorously stable nonfactor equilibrium at the square root of 221. For a classical interference model, we prove a contrast bound that explains a sixth-root component-count scale for cubic phases while retaining path-length, precision, and readout costs. Exact checks cover 300 known prime pairs through 14 product bits. The results are identities, reductions, and specific obstructions, not a general fast factoring algorithm or an unknown 2048-bit factor recovery.
+We formulate the inverse-coordinate problem for a prime-product sawtooth. A floor-difference indicator specifies the selected coordinate from the input integer. An alternative integer-pair coordinate admits an elementary inverse. We strengthen this inverse: a certified interval of width at most the integer square root of the input leaves at most two consecutive larger-factor candidates, and at most one odd candidate. For a 4096-bit product of two 2048-bit primes, at most 2048 coordinate-prefix bits therefore suffice; obtaining that prefix efficiently remains unresolved. Distance, velocity, and acceleration transfer the same certificate. For an input-dependent potential, we classify the symmetry equilibrium's curvature exactly at every integer input using only integer arithmetic. A classical interference contrast bound retains path, precision, and readout costs. Evidence includes 300 small prime pairs and certified constructed products through 4096 bits. The large checks validate supplied-coordinate decoding, not unknown-factor recovery.
 \end{abstract}
 
 \section{Problem, promise, and relation to earlier work}
@@ -149,6 +149,86 @@ so \(J\) has \(O(n)\) bits. Binary search computes its integer square root with 
 \end{proof}
 A certified estimate of \(J\) within absolute error strictly below \(1/2\) also suffices, by nearest-integer rounding. The proof constructs the decoder, not a fast evaluator of \eqref{eq:jonly}; literal summation retains \(\Theta(\sqrt N)\) candidates.
 
+\section{Coarse certificates and 4096-bit coordinates}\label{sec:coarse}
+The input \(N\) supplies additional information that the stand-alone inverse in Theorem~\ref{thm:j} does not use. This substantially relaxes the required coordinate accuracy. Throughout this section, put \(s=\isqrt(N)\); the larger factor satisfies \(p\ge s+1\).
+
+\begin{theorem}[Coarse coordinate certificate]\label{thm:coarse}
+Let \(N=pq\) have distinct prime factors \(p>q\ge2\). Suppose an integer interval \([A,B]\) contains \(J(p,q)\), and \(B-A\le s\). Intersect the integer-pair rows met by this interval with
+\[
+s+1\le p\le\lfloor N/2\rfloor.
+\]
+At most two consecutive row labels remain. Testing these labels by exact division recovers the factors. If \(N\) is odd, at most one label is odd, so one division suffices after parity filtering. The decoder has polynomial bit cost when the interval endpoints have \(O(n)\) bits.
+\end{theorem}
+\begin{proof}
+Write \(T_u=u(u+1)/2\). Row \(p\) occupies
+\[
+L_p=T_{p-3}+1\le J\le U_p=T_{p-2}.
+\]
+The row label of \(j\ge1\) is
+\[
+R(j)=2+\left\lfloor\frac{1+\isqrt(8j-7)}2\right\rfloor.
+\]
+Thus the candidate labels form a consecutive integer interval obtained from \(R(\max\{1,A\})\) and \(R(B)\), then clipped to the displayed admissible range. The true \(p\) remains. If three labels \(p_0,p_0+1,p_0+2\) remained, the coordinate interval would have width at least
+\[
+L_{p_0+2}-U_{p_0}
+=T_{p_0-1}+1-T_{p_0-2}
+=p_0\ge s+1,
+\]
+a contradiction. For odd \(N\), its factors are odd. Exact division and multiplication identify the promised factor pair among the remaining labels. All arithmetic has polynomial bit cost.
+\end{proof}
+For rational certified bounds \([L,U]\), use \(A=\lceil L\rceil\), \(B=\lfloor U\rfloor\) and check that the interval is nonempty. In particular, a certified estimate satisfying
+\begin{equation}\label{eq:coarse-error}
+|\widehat J-J|\le s/2
+\end{equation}
+suffices. Endpoint rounding must be exact or outward certified. Charge the bit lengths of rational representations. A numerical error estimate without a justified containment claim is insufficient.
+
+\begin{corollary}[Discarding low coordinate bits]\label{cor:prefix}
+Let
+\begin{equation}\label{eq:prefix}
+k=\lfloor\log_2s\rfloor,\qquad C(N)=\left\lfloor J(N)/2^k\right\rfloor.
+\end{equation}
+Given \(N\) and \(C(N)\), the factors follow by Theorem~\ref{thm:coarse}. Exact evaluation of \(C(N)\) and promised factor retrieval are polynomial-time equivalent.
+\end{corollary}
+\begin{proof}
+The prefix supplies the integer bin
+\[
+C2^k\le J\le(C+1)2^k-1,
+\]
+whose width \(2^k-1\) is at most \(s\). Conversely, the factors give \(J\), \(s\), \(k\), and \(C\) in polynomial time. Their representations have \(O(n)\) bits.
+\end{proof}
+For \(N=323=19\cdot17\), one has \(J=152\), \(s=17\), \(k=4\), and \(C=9\). The bin \([144,159]\) meets rows 19 and 20; parity leaves 19, and \(323/19=17\). The low four bits of \(J\) are unnecessary when \(N\) is supplied.
+
+\begin{proposition}[A wider certificate trades precision for candidates]\label{prop:wider}
+For an integer interval of width \(W\ge0\), the admissible row count is at most \(1+\lceil W/s\rceil\). Consequently a prefix that discards \(k+b\) low bits, for integer \(b\ge0\), leaves at most \(2^b+1\) raw candidates. Taking \(b=O(\log n)\) preserves polynomial decoding cost.
+\end{proposition}
+\begin{proof}
+If the interval meets \(K\ge2\) admissible rows, it spans the gap between the last coordinate of the first row and the first coordinate of the last row. The \(K-2\) complete intermediate rows each contain at least \(s\) coordinates. Hence
+\[
+W\ge1+(K-2)s,\qquad K\le2+\left\lfloor(W-1)/s\right\rfloor
+=1+\lceil W/s\rceil.
+\]
+For \(W=0\), at most one row is met. A bin of length \(2^{k+b}\) has width \(2^{k+b}-1<2^b s\), giving the claimed bound. At most \(\lceil K/2\rceil\) consecutive labels are odd.
+\end{proof}
+
+\paragraph{Explicit 4096-bit budget.}
+Here 4096 bits means the product \(N\), with both factors assumed to have 2048 bits. Then \(s\) has 2048 bits, \(k=2047\), and
+\[
+J<p^2/2<2^{4095}.
+\]
+The prefix \(C\) therefore has at most 2048 bits. The theorem does not require the other 2047 low bits of \(J\). Discarding another 12 bits gives a prefix of at most 2036 bits and at most 4097 raw candidates, of which at most 2049 are odd. These are sufficient budgets, not optimality claims.
+
+For the explicit normalized coordinate \(Z=J/2^{4095}\), the certified error
+\begin{equation}\label{eq:normalized4096}
+|\widehat Z-Z|\le2^{-2049}
+\end{equation}
+implies \(|\widehat J-J|\le2^{2046}\le s/2\). Nearest rounding to 2048 binary fractional places would attain this error if the true value were available. The budget describes precision; it does not construct that value or bound its acquisition cost. These bit counts assume balanced factor lengths. The interval theorem itself holds without that assumption and at every input length.
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=.94\linewidth]{figures/coarse-coordinate.pdf}
+\caption{A supplied coarse coordinate bin can determine a factor after using the input's parity. At 4096 product bits with 2048-bit factors, the prefix needs at most 2048 bits. The example and bit budget do not compute the prefix from an unknown-factor input.}
+\label{fig:coarse}
+\end{figure}
+
 \section{Distance, velocity, and acceleration}
 Let \(X\) denote physical horizontal position, with vertex spacing \(h>0\), initial position zero, and deadline \(T>0\). For computational statements, take \(h,T\) as fixed known positive rational constants; otherwise charge their representations and arithmetic.
 
@@ -186,6 +266,14 @@ Sufficient error bounds for recovering the nearest lattice site are
 \]
 For normalized \(J/J_{\max}\), an absolute error strictly below \(1/(2J_{\max})\) is sufficient. This tolerance requires \(O(\log J_{\max})\) binary fractional places to describe, not exponentially many bits. Acquiring such a physical estimate has a separate cost.
 
+When \(N\) is also supplied and motion uses the replacement coordinate \(J\), Theorem~\ref{thm:coarse} permits the weaker closed error bounds
+\begin{equation}\label{eq:coarse-motion}
+|\widehat D-D|\le hs/2,\qquad
+|\widehat v-v|\le hs/(2T),\qquad
+|\widehat a-a|\le hs/T^2,\qquad s=\isqrt(N).
+\end{equation}
+Indeed, dividing by \(h\), multiplying by \(T/h\), or multiplying by \(T^2/(2h)\), respectively, gives \eqref{eq:coarse-error}. This recovers factors from a certified motion readout; it need not locate the exact original lattice vertex. It supplies no new force law or fast procedure for preparing the needed displacement.
+
 \paragraph{Endpoint versus first collision.}
 Equation \eqref{eq:motion} guarantees a selected endpoint, not removal of earlier segment collisions in Figure~\ref{fig:collision}. A physical implementation must specify whether a hit means a product-equality window, a vertex, or an edge, and establish access to the intended target.
 
@@ -207,15 +295,15 @@ The law needs no supplied factors. Nevertheless it does not guarantee global fac
 For every admissible \(N\), \(x=\sqrt N\) is an equilibrium of \eqref{eq:dynamics}. For \(N=221\), it is a strict positive-energy local minimum and a locally asymptotically stable equilibrium.
 \end{theorem}
 \begin{proof}
-At \(s=\sqrt N\), the two terms in \eqref{eq:force} cancel. Differentiating twice gives
+At \(u=\sqrt N\), the two terms in \eqref{eq:force} cancel. Differentiating twice gives
 \begin{equation}\label{eq:curvature}
-V_N''(s)=4\pi^2\cos(2\pi s)+\frac{2\pi}{s}\sin(2\pi s).
+V_N''(u)=4\pi^2\cos(2\pi u)+\frac{2\pi}{u}\sin(2\pi u).
 \end{equation}
-Since \(14+5/6<\sqrt{221}<15\), the cosine exceeds \(1/2\). Also \(s>14\), so
+Since \(14+5/6<\sqrt{221}<15\), the cosine exceeds \(1/2\). Also \(u>14\), so
 \[
-V_{221}''(s)>2\pi^2-\frac{2\pi}{14}>0.
+V_{221}''(u)>2\pi^2-\frac{2\pi}{14}>0.
 \]
-The point \(s\) is nonintegral, hence \(V_{221}(s)>0\). Linearization at \((x,\dot x)=(s,0)\) has characteristic polynomial \(\lambda^2+\gamma\lambda+V_{221}''(s)\). Its roots have negative real parts, proving local asymptotic stability for this smooth system.
+The point \(u\) is nonintegral, hence \(V_{221}(u)>0\). Linearization at \((x,\dot x)=(u,0)\) has characteristic polynomial \(\lambda^2+\gamma\lambda+V_{221}''(u)\). Its roots have negative real parts, proving local asymptotic stability for this smooth system.
 \end{proof}
 Starting at \(x(0)=\sqrt{221}\), \(\dot x(0)=0\), stays there by uniqueness of solutions. Numerically,
 \[
@@ -227,6 +315,43 @@ The derivative sign and stability are proved analytically; the decimals are floa
 \includegraphics[width=.98\linewidth]{figures/n-only-force.pdf}
 \caption{The true factor zeros and positive local minimum at \(\sqrt{221}\). A compact formula with the right zeros need not lead local relaxation to one of them.}
 \end{figure}
+
+\subsection{Exact curvature classification at every integer input}
+The previous counterexample extends to a complete decision rule for the symmetry point. This is an efficiently computable observable depending on \(N\) alone.
+
+\begin{theorem}[Integer classification of the symmetry equilibrium]\label{thm:sign}
+For every integer \(N\ge1\), extend \eqref{eq:potential} to \(x>0\). Put \(u=\sqrt N\), \(s=\isqrt(N)\), and \(r=N-s^2\). Then \(V_N''(u)\) is never zero, and
+\begin{equation}\label{eq:sign}
+V_N''(u)>0
+\quad\Longleftrightarrow\quad
+16r<8s+1\ \ \text{or}\ \ 16r>24s+9.
+\end{equation}
+In all other cases \(V_N''(u)<0\). Thus the integer comparisons decide whether the stationary point is a strict local minimum or maximum.
+\end{theorem}
+\begin{proof}
+Stationarity and \eqref{eq:curvature} hold for every \(N>0\). Set \(t=u-s\in[0,1)\). The sign of the curvature is the sign of
+\[
+G=2\pi u\cos(2\pi t)+\sin(2\pi t).
+\]
+For \(t=0\), the curvature is \(4\pi^2>0\). In the first quarter \(0<t<1/4\), both terms in \(G\) are positive. In the third quarter \(1/2\le t<3/4\), their sum is negative.
+
+The other quarters require an arithmetic separation argument. Let \(c\) be \(1/4\) or \(3/4\), with \(c<t<c+1/4\), and put \(a=s+c\), \(\delta=u-a\). Since \(N-a^2\) is a positive rational with denominator 16,
+\[
+\delta=\frac{N-a^2}{u+a}\ge\frac1{16(u+a)}>\frac1{32u}.
+\]
+Because \(0<2\pi\delta<\pi/2\) and \(\pi^2>8\),
+\[
+\tan(2\pi\delta)>2\pi\delta>\frac{\pi}{16u}>\frac1{2\pi u}.
+\]
+For \(1/4<t<1/2\), this gives
+\[
+G=\cos(2\pi\delta)\bigl[1-2\pi u\tan(2\pi\delta)\bigr]<0.
+\]
+For \(3/4<t<1\), it gives the opposite expression and \(G>0\). The endpoints \(t=1/4,3/4\) are impossible: they would equate \(16N\) with the odd squares \((4s+1)^2,(4s+3)^2\). Therefore positive curvature occurs exactly for \(t<1/4\) or \(t>3/4\). Squaring the corresponding positive bounds on \(u\) yields \eqref{eq:sign}. Equality in either integer comparison is impossible because each threshold is odd and \(16r\) is even.
+\end{proof}
+Under positive damping, the linearized characteristic equation remains \(\lambda^2+\gamma\lambda+V_N''(u)=0\). A positive sign gives a locally exponentially attracting equilibrium; a negative sign gives an unstable saddle in \((x,\dot x)\). For nonsquare \(N\), the equilibrium has positive energy \(2\sin^2(\pi\sqrt N)\). Exact initialization at \(u\) with zero velocity stays there even when it is unstable. The theorem classifies this one-dimensional restricted potential, not an unconstrained two-dimensional force.
+
+Computing \eqref{eq:sign} requires one integer square root, a square, subtractions, and comparisons on \(O(n)\)-bit integers. It needs no large-argument floating trigonometry and has polynomial bit cost. This classification works at 4096 bits and beyond, but its output is a curvature sign, not a factor coordinate. Classifying or perturbing a false equilibrium does not establish global convergence to \(p\) or \(q\).
 
 \section{What classical interference contributes}
 Classical optical implementations of truncated exponential sums are established \cite{bigourd,rangelov,tamma2009,tamma2011}. They supply a concrete physical formation: multiple paths encode a phase relationship, and their superposition is read at one detector. We analyze an ideal equal-amplitude model. No apparatus was built for this note.
@@ -267,7 +392,7 @@ Remove integer phase \(kA_m\) and put \(\theta=2\pi/d\). Expanding the squared m
 \end{align*}
 The \(A_m\) lie in an interval of length \((M-1)^j\), so their variance is at most one quarter of its squared length. Rearrangement gives \eqref{eq:necessary}.
 \end{proof}
-For fixed \(j=3\) and instances with \(d\) of order \(\sqrt N\) satisfying the residue condition, this necessary component scale is \(M=\Omega(N^{1/6})\). It is a constraint on this contrast test, not an \(O(N^{1/6})\) complete factoring algorithm or a sufficient bound to reject every nonfactor. For \(n\)-bit inputs, \(N^{1/6}\) remains exponential in \(n\); at 2048 bits its scale is about \(2^{341}\).
+For fixed \(j=3\) and instances with \(d\) of order \(\sqrt N\) satisfying the residue condition, this necessary component scale is \(M=\Omega(N^{1/6})\). It is a constraint on this contrast test, not an \(O(N^{1/6})\) complete factoring algorithm or a sufficient bound to reject every nonfactor. For \(n\)-bit inputs, \(N^{1/6}\) remains exponential in \(n\); its scale is about \(2^{341}\) at 2048 bits and \(2^{683}\) at 4096 bits.
 
 \subsection{Path range, wavelength grid, and clock time}
 The largest path offset in \eqref{eq:optical} is \(\ell(M-1)^j\). Under \eqref{eq:necessary}, it is at least \(\ell\sqrt\eta\,d/\pi\). At fixed \(\ell\), reducing component count by increasing \(j\) does not remove this required path range. Adjacent trial wavelengths differ by \(\ell/N\). Reducing \(\ell\) compresses the apparatus and the wavelength grid. These are tradeoffs for the stated realization, not universal physical lower bounds.
@@ -308,17 +433,35 @@ Bigourd et al.\ implement shaped-pulse Gauss sums \cite{bigourd}; Rangelov descr
 \FloatBarrier
 
 \section{Verification and complete cost accounting}
+\subsection{Small coordinate identities}
 The supplied standard-library verifier constructs all \(300=\binom{25}{2}\) distinct pairs among the first 25 primes, from \(2\) through \(97\). The original and replacement coordinate formulas and both integer decoders agree on every pair. Products span 3--14 bits, with maximum \(8633=97\cdot89\). Across the cohort the literal indicator sums visit 10,300 candidate divisors. Known pairs supply reference answers; this is a finite identity audit, not an unknown cryptographic-input trial.
 
 Floating-point diagnostics are separately labeled: potential value, curvature illustration, and phase intensities are numerical checks of specified formulas. True-zero and stability statements rely on the proofs, not plots or numerical zero tolerance. No hardware experiment or physical timing measurement is reported.
+
+\subsection{Constructed prime products through 4096 bits}
+A separate fixed cohort supplies two products at each of 128, 256, 512, 1024, 2048, and 4096 product bits. Both factors have half the specified product length; the product bit length is checked explicitly. Each factor is a public Proth fixture
+\[
+P=k_0 2^e+1,\qquad k_0\ \text{odd},\qquad 0<k_0<2^e,
+\]
+with a recorded witness \(a\) satisfying
+\begin{equation}\label{eq:proth}
+a^{(P-1)/2}\equiv-1\pmod P.
+\end{equation}
+These certificates prove primality rather than report probable-prime status. To see this directly, for any prime divisor \(\ell\mid P\), the order of \(a\) modulo \(\ell\) divides \(k_0 2^e\) but not \(k_0 2^{e-1}\). Its power-of-two part is therefore \(2^e\), so \(\ell\ge2^e+1>\sqrt P\). A composite \(P\) would have a prime divisor at most \(\sqrt P\), a contradiction. The fixtures are structured, public mathematical inputs, with their generating factors retained.
+
+The large verifier checks every certificate, full-coordinate inverse, compressed-prefix bin, candidate count, parity decision, decoded product, and integer curvature classification. Prefixes are computed from the retained factors for these tests. No literal divisor scan at large \(N\) or unknown-factor recovery is performed. Small boundary checks exercise rows, closed interval endpoints, and cases crossing a row boundary; their exact counts are recorded in the companion JSON.
+
+The timing record separates fixture construction, certificate verification, prefix preparation from known factors, conditional decoding of a supplied prefix, product verification, and the \(N\)-only curvature classifier. Reported software timings describe these operations in one environment; they are not physical timings or factoring runtimes. Peak traced Python allocation is measured separately from timing and is not whole-process resident memory. The prefix is input-specific side information. Producing it from \(N\) alone remains an unimplemented stage, so neither a first-answer nor an amortized unknown-factor recovery time can be inferred from these measurements.
+
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}p{.23\linewidth}X@{}}
 \toprule Status&Content\\\midrule
-Proved&Row and divisor identities; integer-pair inverse; polynomial equivalence; motion transformations; stable false equilibrium; ideal optical selectivity and the scoped contrast bound.\\
-Finite exact check&300 known distinct-prime pairs, both coordinate formulas and decoders, and literal candidate counts.\\
+Proved&Coordinate identities and inverse; coarse interval and prefix reductions; motion certificates; exact all-integer symmetry-curvature classification; ideal optical selectivity and the scoped contrast bound.\\
+Finite exact check&300 small known prime pairs and 12 constructed certified products through 4096 bits; supplied-coordinate decoding and boundary checks.\\
 Numerical illustration&Fixed potential and phase evaluations; sampled curves in four figures.\\
+Measured&Software operation times on the fixed constructed cohort, with fixture and supplied-prefix preparation reported separately.\\
 Unresolved&Efficient selected-index evaluation, global factor-sensitive dynamics, complete optical acquisition and readout bounds.\\
-Not demonstrated&Unknown 2048-bit factor recovery, a new general polynomial-time classical factorizer, or a complete sixth-root algorithm.\\\bottomrule
+Not demonstrated&Unknown 2048- or 4096-bit factor recovery, a new general polynomial-time classical factorizer, or a complete sixth-root algorithm.\\\bottomrule
 \end{tabularx}
 \end{center}
 For a proposed implementation record
@@ -335,10 +478,10 @@ A physical realization also needs path range, bandwidth, energy, noise, precisio
 
 \section{Paths forward}
 \begin{enumerate}
-\item \textbf{Evaluate the selected coordinate.} Construct an \(N\)-only evaluator of \(J(N)\), or a certified estimate within \(1/2\), with all preprocessing and arithmetic polynomial in input length. Theorem~\ref{thm:j} already supplies the decoder for this conditional reduction.
-\item \textbf{Specify global dynamics.} Supply initialization, a uniform convergence or hitting theorem, and precision and readout bounds. Address the demonstrated nonfactor equilibrium rather than infer convergence from the locations of zeros.
+\item \textbf{Construct the coarse certificate.} Produce \(C(N)\), or an interval containing \(J(N)\) of width at most \(\isqrt(N)\), with all preprocessing and arithmetic polynomial in input length. Theorem~\ref{thm:coarse} supplies the decoder; this revised target is weaker than exact lattice-site retrieval.
+\item \textbf{Specify global dynamics.} Supply initialization, a uniform convergence or hitting theorem, and precision and readout bounds. Theorem~\ref{thm:sign} now classifies the symmetry trap exactly; a global argument must address other trajectories and stationary points as well.
 \item \textbf{Account for optical resources.} Establish a contrast or peak-location guarantee for every admissible nonfactor, then charge components, path range, wavelength-grid calibration, and acquisition. The cubic component exponent alone does not provide that guarantee.
-\item \textbf{Keep evidence comparable.} Separate constructed known-input checks from unknown-factor retrieval, and report failures and complete costs. This 300-pair audit is a reproducible baseline, not evidence of cryptographic-scale performance.
+\item \textbf{Keep evidence comparable.} Separate supplied-coordinate decoding on constructed inputs from unknown-factor retrieval, and report failures and complete costs. The 4096-bit checks establish exact large-integer behavior of the decoder, not an efficient source of its input certificate.
 \end{enumerate}
 
 \begin{thebibliography}{9}
