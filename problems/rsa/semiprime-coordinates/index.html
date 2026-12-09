@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Dom the Developer">
-<meta name="description" content="Exact semiprime coordinates, an elementary factor decoder, prescribed-time trajectories, and physical resource bounds. Fast selected-coordinate evaluation remains unresolved.">
+<meta name="description" content="Coarse semiprime coordinate certificates, exact symmetry-curvature classification, and certified constructed checks through 4096 bits. N-only prefix retrieval remains unresolved.">
 <link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/semiprime-coordinates/">
 <title>Exact Semiprime Coordinates | Dom the Developer</title>
 <style>
@@ -28,14 +28,14 @@ pre{overflow:auto;background:#f2f5f8;padding:1rem;font-size:.92rem}code{font-fam
 <body>
 <nav aria-label="Breadcrumb"><a href="../../../">Mathematics work</a> / <a href="../">RSA and factorization</a></nav>
 <header>
-<p class="eyebrow">Research note · December 8, 2026</p>
+<p class="eyebrow">Research note · December 8, 2026 · Revised December 9</p>
 <h1>Exact Semiprime Coordinates</h1>
 <p class="subtitle">Distance, Prescribed Motion, and Physical Retrieval</p>
 <p class="byline">Dom the Developer · <a href="https://domthedeveloper.com">domthedeveloper.com</a></p>
 <div class="files"><a href="paper.pdf">Read the PDF</a><a href="paper.tex">LaTeX source</a><a href="source.zip">Complete package</a><a href="verification.md">Verification scope</a></div>
 </header>
 <main>
-<p class="status"><strong>Established:</strong> identities, a complete integer-coordinate decoder, conditional reductions, and counterexamples for specified physical models. <strong>Unresolved:</strong> a general fast evaluator of the selected coordinate. No unknown 2048-bit factor recovery is reported.</p>
+<p class="status"><strong>4096-bit revision:</strong> a coarse coordinate prefix suffices for conditional decoding, and an integer-only rule classifies the symmetry equilibrium. All 12 constructed large products pass, with 24 verified prime certificates. <strong>Unresolved:</strong> computing the required prefix quickly from N alone. No unknown 2048- or 4096-bit factor recovery is reported.</p>
 <p>Can a horizontal ray through a prime-product sawtooth retrieve its matching pair by choosing the right distance, velocity, or acceleration? This follow-up gives the exact coordinate equations, then identifies what their computation and physical realization require.</p>
 <h2>Two coordinates, one selected pair</h2>
 <p>Assume N = pq with distinct primes p &gt; q. In the original sawtooth, pairs are grouped by the larger prime and then the smaller prime. If their prime ranks are a and b, the plotting coordinate is i = (a − 1)(a − 2)/2 + b. This is the row order of <a href="https://oeis.org/A339116">OEIS A339116</a>, shifted to begin at one.</p>
@@ -48,14 +48,31 @@ p = r + 2, &nbsp; q = J − r(r − 1)/2 + 1
 <p>Here isqrt is the exact integer square root. Given the selected J, the factors follow in polynomial time; conversely, the factors give J in polynomial time. The paper proves this equivalence and gives exact N-only divisor-indicator formulas. Literal evaluation still scans candidates through sqrt(N).</p>
 <table><thead><tr><th>N</th><th>Original i</th><th>Alternative J</th><th>Factors</th></tr></thead><tbody><tr><td>221</td><td>21</td><td>117</td><td>17 and 13</td></tr></tbody></table>
 <p>The original i decoder returns prime ranks, whose conversion to prime values has a separate cost. The J decoder returns integer factors directly.</p>
+<h2>A smaller certificate at 4096 bits</h2>
+<p>Knowing N lets the decoder use a coarser coordinate. Put s = isqrt(N). A certified integer interval containing J with width at most s meets at most two consecutive admissible larger-factor rows. For odd N, at most one is odd; exact division gives the other factor.</p>
+<div class="equation">k = floor(log<sub>2</sub> s), &nbsp; C = floor(J / 2<sup>k</sup>)<br>C × 2<sup>k</sup> ≤ J ≤ (C + 1) × 2<sup>k</sup> − 1</div>
+<p>This bin has width at most s. Three admissible rows would require width at least s + 1, which proves the candidate bound. For N = 323, J = 152 and C = 9 identify the bin [144,159]. It meets rows 19 and 20; parity selects 19, and 323/19 = 17.</p>
+<table><thead><tr><th>4096-bit product, two 2048-bit factors</th><th>Sufficient budget</th></tr></thead><tbody>
+<tr><td>Full coordinate J</td><td>At most 4095 bits</td></tr>
+<tr><td>Discarded lower bits</td><td>2047</td></tr>
+<tr><td>Retained prefix C</td><td>At most 2048 bits</td></tr>
+<tr><td>Candidate larger factors</td><td>At most 2; at most 1 odd</td></tr>
+</tbody></table>
+<p>A certified estimate with absolute coordinate error at most s/2 also suffices. For Z = J/2<sup>4095</sup>, certified error at most 2<sup>−2049</sup> meets that bound. Discarding an additional b bits leaves at most 2<sup>b</sup> + 1 raw candidates; b = 12 permits a prefix of at most 2036 bits and at most 4097 candidates.</p>
+<figure><img src="figures/coarse-coordinate.png" alt="The bin from 144 to 159 crosses rows 19 and 20 for N=323; parity selects 19. A second panel shows 2048 retained bits and 2047 discarded bits for the balanced 4096-bit case."><figcaption>The supplied prefix is additional information. Computing it quickly from N alone remains the missing step.</figcaption></figure>
+<p>The paper proves that evaluating C(N) and promised factor retrieval are polynomial-time equivalent. The new result reduces the required certificate precision. The large tests construct that certificate from known factors.</p>
 <h2>A one-second endpoint still needs its coordinate</h2>
 <div class="equation">D = h i(N), &nbsp; v = h i(N)/T, &nbsp; a = 2h i(N)/T²</div>
 <p>With known spacing h and deadline T, these are displacement, constant speed, and constant acceleration from rest. Each converts back to the same index. Prescribing an arrival time specifies a trajectory once its target is known.</p>
+<p>For motion on the replacement J lattice, certified readout errors up to hs/2 in displacement, hs/(2T) in velocity, or hs/T² in acceleration suffice when N is supplied. Each converts to a coordinate interval covered by the new theorem. Producing and certifying that readout still needs an evaluator.</p>
 <figure><img src="figures/one-second-velocities.png" alt="Three trajectories with supplied indices four, six, and eight arrive at one second."><figcaption>The example assigns speeds from known target coordinates.</figcaption></figure>
 <figure><img src="figures/sawtooth-collisions.png" alt="The line at N=33 meets connecting edges and its correct vertex at index eight."><figcaption>The earlier edge crossing at 41/7 comes before target index 8. An endpoint condition needs a separate first-collision argument.</figcaption></figure>
 <h2>An N-only force can stop at a nonfactor</h2>
 <div class="equation">V<sub>N</sub>(x) = sin²(πx) + sin²(πN/x)</div>
 <p>In dimensionless coordinates, this potential has its zeros at the factors. But sqrt(N) is stationary. For N = 221, the paper proves positive curvature there, making it stable under positive damping. This rejects guaranteed convergence for this law without making a universal claim about physics-based computation.</p>
+<p>The revision gives an exact decision for every integer N ≥ 1. Set s = isqrt(N), r = N − s². The curvature at sqrt(N) is positive exactly when</p>
+<div class="equation">16r &lt; 8s + 1 &nbsp; or &nbsp; 16r &gt; 24s + 9.</div>
+<p>Otherwise it is negative, and it is never zero. Positive curvature gives a locally attracting equilibrium with positive damping; negative curvature gives an unstable saddle. For a nonsquare, exact initialization there at rest stays at a nonfactor. This classifier uses only integer arithmetic at 4096 bits and beyond. Its output is a curvature sign, which does not select a factor.</p>
 <figure><img src="figures/n-only-force.png" alt="True zeros at 13 and 17 and a positive local minimum at the square root of 221."><figcaption>The false minimum has energy approximately 0.333666 and curvature 25.990660. Its stability is proved analytically.</figcaption></figure>
 <h2>What the sixth-root optical scale measures</h2>
 <p>Equal-amplitude paths with phases 2π m<sup>j</sup>N/d give ideal unit intensity exactly at integer divisors. A contrast bound for nonfactors with N = kd ± 1 gives a sixth-root necessary term-count scale for cubic phases and candidates near sqrt(N).</p>
@@ -68,12 +85,24 @@ p = r + 2, &nbsp; q = J − r(r − 1)/2 + 1
 <tr><td>Largest coordinate-audit input</td><td>8633 = 97 × 89</td></tr>
 <tr><td>Divisor-indicator terms</td><td>10,300</td></tr>
 <tr><td>Fixed optical inputs</td><td>11111 and 26671</td></tr>
+<tr><td>Constructed large products</td><td>12 / 12 passed, from 128 to 4096 bits</td></tr>
+<tr><td>Verified Proth prime certificates</td><td>24 / 24</td></tr>
+<tr><td>Small interval checks</td><td>33,957 passed</td></tr>
 </tbody></table>
-<p>Known small prime pairs supply reference answers. Exact arithmetic and floating illustrations are separate. No large-modulus recovery benchmark or new Lean kernel check is claimed.</p>
+<p>The large cohort contains two products at each of 128, 256, 512, 1024, 2048, and 4096 bits. Their public generating factors supply reference answers and coordinate prefixes. Exact arithmetic, floating illustrations, and measured software operations are separate. No unknown-factor recovery benchmark or new Lean kernel check is claimed.</p>
+<table><thead><tr><th>Operation, 4096-bit fixtures</th><th>Case 1</th><th>Case 2</th></tr></thead><tbody>
+<tr><td>Decode supplied prefix</td><td>38.638 µs</td><td>39.500 µs</td></tr>
+<tr><td>N-only curvature sign</td><td>9.594 µs</td><td>9.354 µs</td></tr>
+<tr><td>Exact product verification</td><td>3.686 µs</td><td>3.696 µs</td></tr>
+</tbody></table>
+<p>These are 101-repetition medians in one software environment, with clock overhead retained. Prefix encoding from known factors and prime-certificate verification are reported separately in the data. Each 4096-bit fixture prefix occupies 256 payload bytes; conditional decoding peaked at 3,564 additional traced Python bytes, excluding preallocated inputs and process memory. No first-answer or amortized recovery time from N alone is established.</p>
 <pre><code>python3 code/verify.py --check
+python3 code/verify_large.py --check
 python3 figures.py
+python3 large_figures.py
 tectonic paper.tex</code></pre>
 <div class="files"><a href="data/coordinate-checks.csv">300-row CSV</a><a href="data/exact-checks.json">Exact results</a><a href="data/physics-observations.json">Floating observations</a><a href="code/README.md">Instructions</a></div>
+<div class="files"><a href="data/large-fixtures.json">Large fixtures and certificates</a><a href="data/large-exact-checks.json">Large exact checks</a><a href="data/large-benchmark-observations.json">Operation measurements</a><a href="data/large-generation-observations.json">Construction observations</a></div>
 <h2>Sources and related work</h2>
 <p>The manuscript supplies complete proofs and references. The optical formation builds on primary research:</p>
 <ul class="references">
@@ -83,7 +112,7 @@ tectonic paper.tex</code></pre>
 </ul>
 <p><a href="../collision-distance/">Collision Geometry of Semiprimes</a> retains its earlier distance reductions and separate 325-pair audit.</p>
 <h2>Paths forward</h2>
-<ol><li>Evaluate J(N), or certify an estimate within 1/2, with complete polynomial costs.</li><li>Prove global hitting or convergence for specified dynamics and readout.</li><li>Establish uniform optical discrimination and full physical resource bounds.</li></ol>
+<ol><li>Construct C(N), or a certified interval containing J of width at most isqrt(N), with complete polynomial costs.</li><li>Use the exact symmetry classifier as a diagnostic while proving global hitting or convergence for specified dynamics and readout.</li><li>Establish uniform optical discrimination and full physical resource bounds.</li></ol>
 </main>
 <footer><a href="../">RSA catalogue</a> · <a href="../../../">Mathematics work</a> · <a href="https://github.com/DomTheDeveloper/math/tree/main/problems/rsa/semiprime-coordinates">Repository</a> · <a href="https://domthedeveloper.com">Dom the Developer</a></footer>
 </body>

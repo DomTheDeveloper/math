@@ -4,7 +4,7 @@
 
 [Reading page](semiprime-coordinates/) · [Paper](semiprime-coordinates/paper.pdf) · [LaTeX](semiprime-coordinates/paper.tex) · [Complete package](semiprime-coordinates/source.zip) · [Verification scope](semiprime-coordinates/verification.md)
 
-A follow-up to Collision Geometry gives exact N-only index expressions, a replacement integer-pair coordinate with a polynomial-time decoder, prescribed-time trajectories, a stable nonfactor equilibrium, and a scoped optical contrast bound. All 300 known small prime pairs pass the coordinate checks. Efficient selected-coordinate evaluation and unknown 2048-bit recovery remain unresolved.
+The December 9 revision proves that a coarse coordinate prefix suffices for exact conditional decoding, and classifies the symmetry equilibrium with integer arithmetic at every input size. All 300 small cases and 12 certified constructed products through 4096 bits pass. Both 4096-bit fixtures decode from supplied 2048-bit prefixes; computing those prefixes quickly from N alone and unknown-factor recovery remain unresolved.
 
 ## Universal Normalization of Hyperbola Moments
 

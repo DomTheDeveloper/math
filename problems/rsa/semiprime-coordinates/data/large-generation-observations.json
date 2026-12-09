@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "Measured fixture construction, separate from factor retrieval",
+  "created_utc": "2026-12-09T15:05:04.987338+00:00",
+  "environment": {
+    "python": "3.12.16",
+    "implementation": "CPython",
+    "system": "Linux",
+    "machine": "x86_64",
+    "timing_clock": "time.perf_counter_ns"
+  },
+  "observations": [
+    {
+      "label": "proth-128-1",
+      "prime_discovery": [
+        {
+          "seed": "semiprime-coordinate-large-fixtures/v1/128/0/a",
+          "T_build_seconds": 0.000383489
+        },
+        {
+          "seed": "semiprime-coordinate-large-fixtures/v1/128/0/b",
+          "T_build_seconds": 0.000385862
+        }
+      ],
+      "T_build_seconds": 0.0007693509999999999
+    },
+    {
+      "label": "proth-128-2",
+      "prime_discovery": [
+        {
+          "seed": "semiprime-coordinate-large-fixtures/v1/128/1/a",
+          "T_build_seconds": 0.000149486
+        },
+        {
+          "seed": "semiprime-coordinate-large-fixtures/v1/128/1/b",
+          "T_build_seconds": 0.000116286
+        }
+      ],
+      "T_build_seconds": 0.000265772
+    },
+    {
+      "label": "proth-256-1",
+      "prime_discovery": [
+        {
+          "seed": "semiprime-coordinate-large-fixtures/v1/256/0/a",
+          "T_build_seconds": 0.000817393
+        },
+        {
+          "seed": "semiprime-coordinate-large-fixtures/v1/256/0/b",
+          "T_build_seconds": 0.000444651
+        }
+      ],
+      "T_build_seconds": 0.001262044
+    },
+    {
+      "label": "proth-256-2",
+      "prime_discovery": [
+        {
+          "seed": "semiprime-coordinate-large-fixtures/v1/256/1/a",
+          "T_build_seconds": 0.000459212
+        },
+        {
+          "seed": "semiprime-coordinate-large-fixtures/v1/256/1/b",
+          "T_build_seconds": 0.000382436
+        }
+      ],
+      "T_build_seconds": 0.000841648
+    },
+    {
+      "label": "proth-512-1",
+      "prime_discovery": [
+        {
+          "seed": "semiprime-coordinate-large-fixtures/v1/512/0/a",
+          "T_build_seconds": 0.001299831
+        },
+        {
+          "seed": "semiprime-coordinate-large-fixtures/v1/512/0/b",
+          "T_build_seconds": 0.002201861
+        }
+      ],
+      "T_build_seconds": 0.003501692
+    },
+    {
+      "label": "proth-512-2",
+      "prime_discovery": [
+        {
+          "seed": "semiprime-coordinate-large-fixtures/v1/512/1/a",
+          "T_build_seconds": 0.005987402
+        },
+        {
+          "seed": "semiprime-coordinate-large-fixtures/v1/512/1/b",
+          "T_build_seconds": 0.000840357
+        }
+      ],
+      "T_build_seconds": 0.006827759
+    },
+    {
+      "label": "proth-1024-1",
+      "prime_discovery": [
+        {
+          "seed": "semiprime-coordinate-large-fixtures/v1/1024/0/a",
+          "T_build_seconds": 0.003094267
+        },
+        {
+          "seed": "semiprime-coordinate-large-fixtures/v1/1024/0/b",
+          "T_build_seconds": 0.017229149
+        }
+      ],
+      "T_build_seconds": 0.020323416
+    },
+    {
+      "label": "proth-1024-2",
+      "prime_discovery": [
+        {
+          "seed": "semiprime-coordinate-large-fixtures/v1/1024/1/a",
+          "T_build_seconds": 0.014609709
+        },
+        {
+          "seed": "semiprime-coordinate-large-fixtures/v1/1024/1/b",
+          "T_build_seconds": 0.004790335
+        }
+      ],
+      "T_build_seconds": 0.019400043999999998
+    },
+    {
+      "label": "proth-2048-1",
+      "prime_discovery": [
+        {
+          "seed": "semiprime-coordinate-large-fixtures/v1/2048/0/a",
+          "T_build_seconds": 0.096988242
+        },
+        {
+          "seed": "semiprime-coordinate-large-fixtures/v1/2048/0/b",
+          "T_build_seconds": 0.105139758
+        }
+      ],
+      "T_build_seconds": 0.202128
+    },
+    {
+      "label": "proth-2048-2",
+      "prime_discovery": [
+        {
+          "seed": "semiprime-coordinate-large-fixtures/v1/2048/1/a",
+          "T_build_seconds": 0.148268856
+        },
+        {
+          "seed": "semiprime-coordinate-large-fixtures/v1/2048/1/b",
+          "T_build_seconds": 0.125545289
+        }
+      ],
+      "T_build_seconds": 0.273814145
+    },
+    {
+      "label": "proth-4096-1",
+      "prime_discovery": [
+        {
+          "seed": "semiprime-coordinate-large-fixtures/v1/4096/0/a",
+          "T_build_seconds": 0.394091477
+        },
+        {
+          "seed": "semiprime-coordinate-large-fixtures/v1/4096/0/b",
+          "T_build_seconds": 0.897019059
+        }
+      ],
+      "T_build_seconds": 1.2911105360000001
+    },
+    {
+      "label": "proth-4096-2",
+      "prime_discovery": [
+        {
+          "seed": "semiprime-coordinate-large-fixtures/v1/4096/1/a",
+          "T_build_seconds": 1.581589098
+        },
+        {
+          "seed": "semiprime-coordinate-large-fixtures/v1/4096/1/b",
+          "T_build_seconds": 3.293304664
+        }
+      ],
+      "T_build_seconds": 4.874893762
+    }
+  ]
+}

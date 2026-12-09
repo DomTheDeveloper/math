@@ -125,7 +125,7 @@ by Dom the Developer
 
 ## RSA and integer factorization
 
-- [Exact Semiprime Coordinates](problems/rsa/semiprime-coordinates/) · [PDF](problems/rsa/semiprime-coordinates/paper.pdf) · [LaTeX](problems/rsa/semiprime-coordinates/paper.tex) · [Verification](problems/rsa/semiprime-coordinates/verification.md) — Exact N-only index expressions, an integer-pair decoder, prescribed-time trajectories, a stable nonfactor equilibrium, and scoped optical contrast bounds. All 300 small coordinate cases pass; fast general selected-coordinate evaluation remains unresolved.
+- [Exact Semiprime Coordinates](problems/rsa/semiprime-coordinates/) · [PDF](problems/rsa/semiprime-coordinates/paper.pdf) · [LaTeX](problems/rsa/semiprime-coordinates/paper.tex) · [Verification](problems/rsa/semiprime-coordinates/verification.md) — Exact coordinate identities, a coarse-prefix decoder, all-integer symmetry-curvature classification, and scoped optical contrast bounds. The 300 small cases and 12 certified constructed products through 4096 bits pass; fast N-only prefix evaluation remains unresolved.
 
 - [Backward Folding and the Cost of Factor Selection](problems/rsa/backward-folding/) · [PDF](problems/rsa/backward-folding/paper.pdf) · [LaTeX](problems/rsa/backward-folding/paper.tex) · [Code and exact data](problems/rsa/backward-folding/source.zip) — Exact inverses, global displacement, order and selector theorems, and a final fixed-depth audit: 0/10 generated disposable RSA-2048 moduli factored across 18 depths each; a 3.41× speedup concerns evaluation only. Generic inverse arithmetic through 8192 bits remains a separate benchmark. A fast N-only selector is unresolved.
 
