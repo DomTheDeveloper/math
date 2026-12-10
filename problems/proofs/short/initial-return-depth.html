@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Dom the Developer"><title>A lifetime bound from the first two square returns</title><link rel="stylesheet" href="../proofs.css"></head><body class="note"><nav><a href="../">Proofs and formalizations</a></nav><main><header><h1>A lifetime bound from the first two square returns</h1><p>Dom the Developer</p></header>
+<ul class="steps">
+<li><p><strong>Statement.</strong> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">F(0)=0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>1</mn><mo>−</mo><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F(x)=\max(0,4x+1-\sigma(2x))</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x&gt;0</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>
+is the sum of the positive divisors. Suppose an orbit starts
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mn>2</mn></msup><mo>→</mo><msup><mn>2</mn><mi>a</mi></msup><mi>q</mi><mo>→</mo><msup><mi>r</mi><mn>2</mn></msup><mo>→</mo><msup><mn>2</mn><mi>b</mi></msup><mi>s</mi><mo>→</mo><msup><mi>t</mi><mn>2</mn></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">p^2\longrightarrow 2^a q\longrightarrow r^2\longrightarrow 2^b s\longrightarrow t^2,</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo><mi>q</mi><mo>,</mo><mi>r</mi><mo>,</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">p,q,r,s</annotation></semantics></math>
+are odd primes,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t\ge1</annotation></semantics></math>
+is an integer and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a,b\ge0</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H=\max(a,b)</annotation></semantics></math>
+the orbit reaches a value at most two within
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mi>H</mi><mo>+</mo><mn>39</mn></mrow><annotation encoding="application/x-tex">12H+39</annotation></semantics></math>
+steps. The tail after
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>t</mi><mn>2</mn></msup><annotation encoding="application/x-tex">t^2</annotation></semantics></math>
+is unrestricted.</p></li>
+<li><p><strong>Parity and decay.</strong> Suppose the orbit is active
+(exceeds two) at depth
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mi>H</mi><mo>+</mo><mn>39</mn></mrow><annotation encoding="application/x-tex">12H+39</annotation></semantics></math>.
+All its earlier states are active since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+preserves
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{0,1,2\}</annotation></semantics></math>.
+We use two previously proved facts. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>F</mi><mn>3</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">F^3(n)&gt;2</annotation></semantics></math>,
+either
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F(n)</annotation></semantics></math>
+has odd
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>-adic
+valuation. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>F</mi><mrow><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">F^{2k+1}(n)&gt;2</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>k</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>F</mi><mrow><mn>2</mn><mi>k</mi></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>12</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>n</mi><mo>+</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">2^k(F^{2k}(n)+12)\le n+12</annotation></semantics></math>.
+At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>a</mi></msup><mi>q</mi></mrow><annotation encoding="application/x-tex">2^a q</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>b</mi></msup><mi>s</mi></mrow><annotation encoding="application/x-tex">2^b s</annotation></semantics></math>
+the respective successors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>r</mi><mn>2</mn></msup><annotation encoding="application/x-tex">r^2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>t</mi><mn>2</mn></msup><annotation encoding="application/x-tex">t^2</annotation></semantics></math>
+have even valuation. Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>
+are odd and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><msqrt><msup><mn>2</mn><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></msup></msqrt></mrow><annotation encoding="application/x-tex">d=\sqrt{2^{a+b}}</annotation></semantics></math>
+is an integer.</p></li>
+<li><p><strong>Two square equations.</strong> Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><msup><mn>2</mn><mi>a</mi></msup></mrow><annotation encoding="application/x-tex">u=2^a</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><msup><mn>2</mn><mi>b</mi></msup></mrow><annotation encoding="application/x-tex">v=2^b</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><msqrt><mi>u</mi></msqrt></mrow><annotation encoding="application/x-tex">U=\sqrt u</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><msqrt><mi>v</mi></msqrt></mrow><annotation encoding="application/x-tex">V=\sqrt v</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>2</mn><mi>p</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">A=2p-3</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>2</mn><mi>r</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">B=2r-3</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>w</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">C(w)=(4w-1)^2+16</annotation></semantics></math>.
+Multiplicativity of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>p</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>p</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>p</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">F(p^2)=p^2-3p-2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>q</mi><mo>+</mo><mn>2</mn><mo>−</mo><mn>4</mn><mi>u</mi></mrow><annotation encoding="application/x-tex">F(uq)=q+2-4u</annotation></semantics></math>
+at these positive outputs. Eliminating
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+in the second return, gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>=</mo><mi>u</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo>+</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>B</mi><mn>2</mn></msup><mo>=</mo><mn>4</mn><mi>v</mi><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">A^2=u(B+3)^2+C(u),\qquad B^2=4vt^2+C(v).</annotation></semantics></math></p></li>
+<li><p><strong>The integer gap.</strong> Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>A</mi><mo>−</mo><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo>+</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">X=A-U(B+3)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mi>B</mi><mo>−</mo><mn>2</mn><mi>V</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">Y=B-2Vt</annotation></semantics></math>.
+Both are positive by the square equations. Their conjugate factors give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo>+</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>X</mi><mo>=</mo><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(A+U(B+3))X=C(u)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo>+</mo><mn>2</mn><mi>V</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>Y</mi><mo>=</mo><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(B+2Vt)Y=C(v)</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>&gt;</mo><mn>2</mn><mi>V</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">B&gt;2Vt</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>U</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">d=UV</annotation></semantics></math>,
+these imply, for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mi>X</mi><mo>+</mo><mi>U</mi><mi>Y</mi></mrow><annotation encoding="application/x-tex">g=X+UY</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>d</mi><mi>t</mi><mi>g</mi><mo>≤</mo><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>u</mi><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>h</mi><mo>=</mo><mi>A</mi><mo>−</mo><mn>2</mn><mi>d</mi><mi>t</mi><mo>=</mo><mn>3</mn><mi>U</mi><mo>+</mo><mi>g</mi><mo>∈</mo><mi>ℤ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">2dtg\le C(u)+uC(v),\qquad h=A-2dt=3U+g\in\mathbb Z .</annotation></semantics></math>
+The integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>h</mi><mn>2</mn></msup><mo>−</mo><mn>9</mn><mi>u</mi><mo>=</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mi>U</mi><mo>+</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h^2-9u=g(6U+g)</annotation></semantics></math>
+is positive. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">g\le1</annotation></semantics></math>,
+it gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mi>U</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">1\le(6U+1)g</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">g&gt;1</annotation></semantics></math>,
+the same bound holds directly. As
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>,</mo><mi>V</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">U,V\ge1</annotation></semantics></math>,
+we obtain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mn>7</mn><mi>d</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">1\le7dg</annotation></semantics></math>.
+Therefore
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≤</mo><mn>4</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>u</mi><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">t\le4(C(u)+uC(v))</annotation></semantics></math>.</p></li>
+<li><p><strong>Stopping depth.</strong> With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><msup><mn>2</mn><mi>H</mi></msup></mrow><annotation encoding="application/x-tex">M=2^H</annotation></semantics></math>,
+both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C(u)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C(v)</annotation></semantics></math>
+are at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><msup><mi>M</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">32M^2</annotation></semantics></math>.
+Hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≤</mo><mn>256</mn><msup><mi>M</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">t\le256M^3</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>t</mi><mn>2</mn></msup><mo>≤</mo><mi>W</mi><mo>=</mo><msup><mn>2</mn><mrow><mn>6</mn><mi>H</mi><mo>+</mo><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">t^2\le W=2^{6H+16}</annotation></semantics></math>.
+Take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>6</mn><mi>H</mi><mo>+</mo><mn>17</mn></mrow><annotation encoding="application/x-tex">k=6H+17</annotation></semantics></math>.
+The depth in the statement is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>+</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">4+2k+1</annotation></semantics></math>,
+so the decay inequality applied at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>t</mi><mn>2</mn></msup><annotation encoding="application/x-tex">t^2</annotation></semantics></math>
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>24</mn><mi>W</mi><mo>≤</mo><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mn>12</mn><mo>≤</mo><mi>W</mi><mo>+</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">24W\le t^2+12\le W+12</annotation></semantics></math>,
+impossible for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">W\ge1</annotation></semantics></math>.</p></li>
+</ul>
+<p><strong>Sources.</strong> Kevin L. Schwartz and Christian N. K.
+Anderson, <a href="https://oeis.org/A362681">OEIS A362681</a> and <a
+href="https://oeis.org/A362684">A362684</a>. Dom the Developer, <a
+href="https://github.com/DomTheDeveloper/formal-conjectures/tree/5c3a6ddc20845bc03e0c05e68cd1553cbafff761/_research/a362684">parity
+and shifted-size decay lemmas</a>, <a
+href="https://github.com/DomTheDeveloper/math/pull/290">prime-power
+identity</a> and <a
+href="https://github.com/DomTheDeveloper/math/pull/349">rational-slope
+bounds for finite cofactor families</a>. The accompanying Lean file
+includes the dependencies used here.</p>
+
+<footer><a href="initial-return-depth.pdf">PDF</a> · <a href="initial-return-depth.tex">TeX</a> · <a href="../lean/InitialReturnDepth.lean">Lean source</a> · <a href="../verification.json">Verification</a></footer></main></body></html>

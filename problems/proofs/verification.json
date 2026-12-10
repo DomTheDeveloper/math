@@ -1098,6 +1098,55 @@
         }
       ],
       "pinned_replay": "https://github.com/DomTheDeveloper/math/actions/runs/46931788545"
+    },
+    {
+      "title": "A lifetime bound from the first two square returns",
+      "formalizer": "Dom the Developer",
+      "source_authors": [
+        "Kevin L. Schwartz",
+        "Christian N. K. Anderson"
+      ],
+      "source_commit": "6636815faeac893d78cbca4e55f4706e2958d333",
+      "declaration": "A362684Lifetimes.InitialReturns.lifetime_bound",
+      "claim": "For odd primes p,q,r,s and positive t, if the first four steps are p² → 2^a q → r² → 2^b s → t², the lifetime is at most 12 max(a,b) + 39.",
+      "lean": "4.27.0",
+      "mathlib_commit": "a3a10db0e9d66acbebf76c5e6a135066525ac900",
+      "replay": "In the pinned Mathlib environment compile lean/InitialReturnDepth.lean. For the optional active-depth check, place the pinned Unbounded.lean and both PR modules in the same directory, add that directory to LEAN_PATH, compile both imports to .olean files, then run lean InitialReturnDepthActive.lean.",
+      "kernel_output": "'A362684Lifetimes.InitialReturns.lifetime_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "project_status": "Independent local Lean kernel verification.",
+      "files": [
+        {
+          "path": "lean/InitialReturnDepth.lean",
+          "sha256": "e71feb99a5c96b9e146f8f80027d976d3b0863c77b7ef90429022003bfd34a6c"
+        },
+        {
+          "path": "short/initial-return-depth.tex",
+          "sha256": "9db13b1a14f7c2f9d2b5224c2e515a7007923fca130171479612ac43c936aed8"
+        },
+        {
+          "path": "short/initial-return-depth.pdf",
+          "sha256": "76dc2ab21a89ced3a9e3ff4e8fe9d06e7ad134bad3f0f063b0d2d60667fbc142"
+        },
+        {
+          "path": "short/initial-return-depth.html",
+          "sha256": "bad3132dfbba95ab929d7c0c1fe769e40a6a8593d17a12e61ebb60cd762b63d0"
+        },
+        {
+          "path": "lean/checks/InitialReturnDepthActive.lean",
+          "sha256": "248059a8cc682068fa3b1557fbca9a63f043c29c9dc7d6c6708b47db56389b1b"
+        }
+      ],
+      "active_depth_check": {
+        "path": "lean/checks/InitialReturnDepthActive.lean",
+        "dependency": "https://github.com/DomTheDeveloper/formal-conjectures/blob/5c3a6ddc20845bc03e0c05e68cd1553cbafff761/_research/a362684/Unbounded.lean",
+        "dependency_sha256": "e539619906e44029cafede285448f7e9cd20e271525fad26d739ea40a5aef64f",
+        "kernel_output": [
+          "'A362684Lifetimes.TwoSquareReturnOpening.terminal_at_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'A362684Lifetimes.TwoSquareReturnOpening.exists_bounded_lifetime' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'A362684Lifetimes.TwoSquareReturnOpening.active_depth_lt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'A362684Lifetimes.unbounded_has_active_witness_exceeding_opening_cap' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      }
     }
   ],
   "upstream_verdicts": [
