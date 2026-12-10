@@ -18,6 +18,8 @@ by Dom the Developer
 
 Each note gives the statement, the entire argument and its attribution. The two inverse-integrality results share one matrix proof.
 
+- **A lifetime bound from the first two square returns.** Two initial prime-square returns through dyadic multiples of odd primes bound the entire lifetime by 12 max(a,b) + 39, where a and b are the two dyadic exponents. [One-page proof](short/initial-return-depth.html) · [PDF](short/initial-return-depth.pdf) · [TeX](short/initial-return-depth.tex) · [Lean](lean/InitialReturnDepth.lean).
+
 - **Finitely many predecessors at bounded odd rank.** For fixed y > 2 and fixed nonnegative a and r, only finitely many predecessors of y have the form 2ᵃm² with m odd and at most r distinct primes dividing m. [One-page proof](short/bounded-preimages.html) · [PDF](short/bounded-preimages.pdf) · [TeX](short/bounded-preimages.tex) · [Lean](lean/BoundedPreimages.lean)
 - **Values missing from the proper-factor iteration.** For every odd positive integer s, the number 3s² + 1 has no predecessor under the proper-factor step, over all natural inputs. [One-page proof](short/missing-values.html) · [PDF](short/missing-values.pdf) · [TeX](short/missing-values.tex) · [Lean](lean/MissingValues.lean)
 - **A square obstruction for the proper-factor iteration.** For primes p > 8 congruent to 2 modulo 3, no positive power of p times two maps to a square or twice a square. [One-page proof](short/square-exclusion.html) · [PDF](short/square-exclusion.pdf) · [TeX](short/square-exclusion.tex) · [Lean](lean/SquareExclusion.lean)
