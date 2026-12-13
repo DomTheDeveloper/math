@@ -1,0 +1,271 @@
+[
+  {
+    "case": "D60-1",
+    "engine": "archive",
+    "elapsed_ns": 6192504163,
+    "exit_status": 0,
+    "result": "squares",
+    "p": "861282419496393618368655800243",
+    "q": "914430866706657613141413583903"
+  },
+  {
+    "case": "D60-1",
+    "engine": "msiqs",
+    "elapsed_ns": 309401832,
+    "exit_status": 0,
+    "evidence": [],
+    "result": "split",
+    "p": "861282419496393618368655800243",
+    "q": "914430866706657613141413583903"
+  },
+  {
+    "case": "D60-1",
+    "engine": "cado",
+    "elapsed_ns": 25761216069,
+    "exit_status": 0,
+    "evidence": [
+      "params.c60",
+      "Info:Polynomial Selection (size optimized): Total time: 0.54",
+      "Info:Polynomial Selection (root optimized): Total time: 3.81",
+      "Info:Lattice Sieving: Total time: 24.47s",
+      "Info:Filtering - Merging: Total cpu/real time for merge: 3.5/0.811609",
+      "Info:Filtering - Merging: Total cpu/real time for replay: 0.19/0.195421",
+      "Info:Linear Algebra: Total cpu/real time for bwc: 1.09/2.11",
+      "Info:Square Root: Total cpu/real time for sqrt: 0.73/0.277894",
+      "Info:Complete Factorization / Discrete logarithm / Class group: Total cpu/elapsed time for entire Complete Factorization 53.21/25.3041"
+    ],
+    "result": "split",
+    "p": "861282419496393618368655800243",
+    "q": "914430866706657613141413583903"
+  },
+  {
+    "case": "D60-2",
+    "engine": "msiqs",
+    "elapsed_ns": 253633870,
+    "exit_status": 0,
+    "evidence": [],
+    "result": "split",
+    "p": "811751547557284664260505007163",
+    "q": "1208339578191146363380873126829"
+  },
+  {
+    "case": "D60-2",
+    "engine": "cado",
+    "elapsed_ns": 22520725723,
+    "exit_status": 0,
+    "evidence": [
+      "params.c60",
+      "Info:Polynomial Selection (size optimized): Total time: 0.5",
+      "Info:Polynomial Selection (root optimized): Total time: 4.56",
+      "Info:Lattice Sieving: Total time: 21.65s",
+      "Info:Filtering - Merging: Total cpu/real time for merge: 3.23/0.716571",
+      "Info:Filtering - Merging: Total cpu/real time for replay: 0.19/0.18687",
+      "Info:Linear Algebra: Total cpu/real time for bwc: 1.03/2.05",
+      "Info:Square Root: Total cpu/real time for sqrt: 1.03/0.333811",
+      "Info:Complete Factorization / Discrete logarithm / Class group: Total cpu/elapsed time for entire Complete Factorization 50.58/22.0087"
+    ],
+    "result": "split",
+    "p": "811751547557284664260505007163",
+    "q": "1208339578191146363380873126829"
+  },
+  {
+    "case": "D60-2",
+    "engine": "archive",
+    "elapsed_ns": 5597639693,
+    "exit_status": 0,
+    "result": "squares",
+    "p": "811751547557284664260505007163",
+    "q": "1208339578191146363380873126829"
+  },
+  {
+    "case": "D60-3",
+    "engine": "cado",
+    "elapsed_ns": 25670666502,
+    "exit_status": 0,
+    "evidence": [
+      "params.c60",
+      "Info:Polynomial Selection (size optimized): Total time: 0.52",
+      "Info:Polynomial Selection (root optimized): Total time: 3.26",
+      "Info:Lattice Sieving: Total time: 23.87s",
+      "Info:Filtering - Merging: Total cpu/real time for merge: 3.56/0.79158",
+      "Info:Filtering - Merging: Total cpu/real time for replay: 0.2/0.201808",
+      "Info:Linear Algebra: Total cpu/real time for bwc: 1.11/2.31",
+      "Info:Square Root: Total cpu/real time for sqrt: 1.39/0.478348",
+      "Info:Complete Factorization / Discrete logarithm / Class group: Total cpu/elapsed time for entire Complete Factorization 52.39/24.847"
+    ],
+    "result": "split",
+    "p": "934040571800528698440703049123",
+    "q": "982637641095922275017109144373"
+  },
+  {
+    "case": "D60-3",
+    "engine": "archive",
+    "elapsed_ns": 6410959158,
+    "exit_status": 0,
+    "result": "squares",
+    "p": "934040571800528698440703049123",
+    "q": "982637641095922275017109144373"
+  },
+  {
+    "case": "D60-3",
+    "engine": "msiqs",
+    "elapsed_ns": 374830301,
+    "exit_status": 0,
+    "evidence": [],
+    "result": "split",
+    "p": "934040571800528698440703049123",
+    "q": "982637641095922275017109144373"
+  },
+  {
+    "case": "D65-1",
+    "engine": "archive",
+    "elapsed_ns": 18287433321,
+    "exit_status": 0,
+    "result": "squares",
+    "p": "205090767817276767952823679084631",
+    "q": "230284273656239440664581999707971"
+  },
+  {
+    "case": "D65-1",
+    "engine": "msiqs",
+    "elapsed_ns": 819393647,
+    "exit_status": 0,
+    "evidence": [],
+    "result": "split",
+    "p": "205090767817276767952823679084631",
+    "q": "230284273656239440664581999707971"
+  },
+  {
+    "case": "D65-1",
+    "engine": "cado",
+    "elapsed_ns": 33516152507,
+    "exit_status": 0,
+    "evidence": [
+      "params.c65",
+      "Info:Polynomial Selection (size optimized): Total time: 1.72",
+      "Info:Polynomial Selection (root optimized): Total time: 6.84",
+      "Info:Lattice Sieving: Total time: 44.26s",
+      "Info:Filtering - Merging: Total cpu/real time for merge: 4.42/0.9178",
+      "Info:Filtering - Merging: Total cpu/real time for replay: 0.33/0.308757",
+      "Info:Linear Algebra: Total cpu/real time for bwc: 2.07/2.47",
+      "Info:Square Root: Total cpu/real time for sqrt: 1.25/0.464083",
+      "Info:Complete Factorization / Discrete logarithm / Class group: Total cpu/elapsed time for entire Complete Factorization 101.53/32.9956"
+    ],
+    "result": "split",
+    "p": "205090767817276767952823679084631",
+    "q": "230284273656239440664581999707971"
+  },
+  {
+    "case": "D65-2",
+    "engine": "msiqs",
+    "elapsed_ns": 809866209,
+    "exit_status": 0,
+    "evidence": [],
+    "result": "split",
+    "p": "188122105053064013811424330414663",
+    "q": "220594570024847257861733159663609"
+  },
+  {
+    "case": "D65-2",
+    "engine": "cado",
+    "elapsed_ns": 24841167932,
+    "exit_status": 0,
+    "evidence": [
+      "params.c65",
+      "Info:Polynomial Selection (size optimized): Total time: 1.15",
+      "Info:Polynomial Selection (root optimized): Total time: 5.75",
+      "Info:Lattice Sieving: Total time: 29.41s",
+      "Info:Filtering - Merging: Total cpu/real time for merge: 4.01/0.902245",
+      "Info:Filtering - Merging: Total cpu/real time for replay: 0.34/0.310079",
+      "Info:Linear Algebra: Total cpu/real time for bwc: 1.96/2.68",
+      "Info:Square Root: Total cpu/real time for sqrt: 3.75/1.11167",
+      "Info:Complete Factorization / Discrete logarithm / Class group: Total cpu/elapsed time for entire Complete Factorization 75.26/24.2112"
+    ],
+    "result": "split",
+    "p": "188122105053064013811424330414663",
+    "q": "220594570024847257861733159663609"
+  },
+  {
+    "case": "D65-2",
+    "engine": "archive",
+    "elapsed_ns": 25510609762,
+    "exit_status": 0,
+    "result": "squares",
+    "p": "188122105053064013811424330414663",
+    "q": "220594570024847257861733159663609"
+  },
+  {
+    "case": "D70-1",
+    "engine": "cado",
+    "elapsed_ns": 43147157684,
+    "exit_status": 0,
+    "evidence": [
+      "params.c70",
+      "Info:Polynomial Selection (size optimized): Total time: 3.44",
+      "Info:Polynomial Selection (root optimized): Total time: 9.31",
+      "Info:Lattice Sieving: Total time: 62.11s",
+      "Info:Filtering - Merging: Total cpu/real time for merge: 4.95/1.07332",
+      "Info:Filtering - Merging: Total cpu/real time for replay: 0.53/0.487691",
+      "Info:Linear Algebra: Total cpu/real time for bwc: 2.82/3.05",
+      "Info:Square Root: Total cpu/real time for sqrt: 1.57/0.508995",
+      "Info:Complete Factorization / Discrete logarithm / Class group: Total cpu/elapsed time for entire Complete Factorization 143.91/42.3342"
+    ],
+    "result": "split",
+    "p": "61620203305876550414357547525302507",
+    "q": "82806738076858294511573443867971863"
+  },
+  {
+    "case": "D70-1",
+    "engine": "archive",
+    "elapsed_ns": 69197698706,
+    "exit_status": 0,
+    "result": "squares",
+    "p": "61620203305876550414357547525302507",
+    "q": "82806738076858294511573443867971863"
+  },
+  {
+    "case": "D70-1",
+    "engine": "msiqs",
+    "elapsed_ns": 3175638739,
+    "exit_status": 0,
+    "evidence": [],
+    "result": "split",
+    "p": "61620203305876550414357547525302507",
+    "q": "82806738076858294511573443867971863"
+  },
+  {
+    "case": "D86-1",
+    "engine": "msiqs",
+    "elapsed_ns": 57756643373,
+    "exit_status": 0,
+    "evidence": [],
+    "result": "split",
+    "p": "6278840659424992286923576685942671578932407",
+    "q": "6693909322460293397595878843691079487262067"
+  },
+  {
+    "case": "D86-1",
+    "engine": "cado",
+    "elapsed_ns": 322045010063,
+    "exit_status": 0,
+    "evidence": [
+      "params.c85",
+      "Info:Polynomial Selection (size optimized): Total time: 18.58",
+      "Info:Polynomial Selection (root optimized): Total time: 24.86",
+      "Info:Lattice Sieving: Total time: 601.61s",
+      "Info:Lattice Sieving: Total time: 628.26s",
+      "Info:Lattice Sieving: Total time: 695.1s",
+      "Info:Lattice Sieving: Total time: 734.77s",
+      "Info:Lattice Sieving: Total time: 759.11s",
+      "Info:Lattice Sieving: Total time: 779.18s",
+      "Info:Filtering - Merging: Total cpu/real time for merge: 17.74/3.31773",
+      "Info:Filtering - Merging: Total cpu/real time for replay: 2.73/2.54499",
+      "Info:Linear Algebra: Total cpu/real time for bwc: 48.79/19.74",
+      "Info:Square Root: Total cpu/real time for sqrt: 6.67/2.14205",
+      "Info:Complete Factorization / Discrete logarithm / Class group: Total cpu/elapsed time for entire Complete Factorization 1517.26/321.091"
+    ],
+    "result": "split",
+    "p": "6278840659424992286923576685942671578932407",
+    "q": "6693909322460293397595878843691079487262067"
+  }
+]
