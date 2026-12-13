@@ -1,0 +1,11 @@
+{
+  "products": 4096,
+  "cap": 547,
+  "dense_gcds": 1077248,
+  "dense_hits": 3764,
+  "old_retention_gcds": 4922,
+  "zero_products": 826,
+  "one_screen_gcds": 4096,
+  "one_screen_hits": 3764,
+  "exhaustive_triples": 4326399
+}

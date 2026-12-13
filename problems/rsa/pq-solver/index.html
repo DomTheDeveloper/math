@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Dom the Developer">
+<meta name="description" content="Proofs for retaining order checkpoints, certified semiprime recovery, and matched measurements against CADO-NFS on six synthetic products.">
+<link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/pq-solver/">
+<title>Classical semiprime recovery | Dom the Developer</title>
+<style>
+:root{--ink:#163149;--green:#066758;--line:#d2dddc;--soft:#f2f8f6}
+*{box-sizing:border-box}body{margin:0 auto;padding:1.6rem clamp(1rem,4vw,3rem) 3rem;max-width:58rem;background:#fff;color:var(--ink);font:1.1rem/1.55 Georgia,serif}
+a{color:var(--green);text-underline-offset:.2em}a:focus-visible{outline:3px solid #ae7433;outline-offset:4px}nav,footer,.by,.links,table,figcaption,.metric{font-family:system-ui,sans-serif}
+nav,footer{font-size:.91rem}header{padding:1.8rem 0 1.1rem;border-bottom:3px double var(--green)}h1,h2{line-height:1.13;text-wrap:balance}h1{font-size:clamp(2.05rem,5vw,3.1rem);margin:0 0 1rem}h2{font-size:1.55rem;margin:1.8rem 0 .6rem}
+p{margin:.65rem 0}.by{font-size:.83rem;text-transform:uppercase;letter-spacing:.07em;color:var(--green)}.links{display:flex;gap:.65rem 1.15rem;flex-wrap:wrap;align-items:center;font-size:.93rem;margin-top:1.2rem}.primary{background:var(--green);color:white;text-decoration:none;padding:.55rem .9rem;border-radius:.25rem}
+figure{margin:1rem 0}table{width:100%;border-collapse:collapse;font-size:clamp(.77rem,2.8vw,.97rem);font-variant-numeric:tabular-nums}th,td{padding:.5rem .32rem;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}thead,tfoot{background:var(--soft)}tfoot{font-weight:bold}figcaption{margin-top:.6rem;color:#47596c;font-size:.86rem}.note{border-left:3px solid var(--green);padding:.45rem 1rem;background:var(--soft)}footer{margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem}
+</style>
+</head>
+<body>
+<nav aria-label="Breadcrumb"><a href="../../">Mathematics work</a> &nbsp; / &nbsp; <a href="../">Integer factorization</a></nav>
+<main>
+<header><h1>Classical semiprime recovery and the cost of a checkpoint</h1>
+<p class="by">Dom the Developer &nbsp; · &nbsp; 13 December 2026</p>
+<p>When a test finds one prime early and both primes later, the last result can hide a useful split. Keeping the last nonzero residue in each chain preserves every success. A single screening gcd is enough.</p>
+<div class="links"><a class="primary" href="paper.pdf">Read the paper</a><a href="paper.tex">LaTeX</a><a href="source.zip">Original study (ZIP)</a><a href="benchmark.zip">Benchmark and checks (ZIP)</a></div>
+</header>
+<section><h2>Six matched comparisons with CADO-NFS</h2>
+<p>The archived solver finished first against CADO-NFS on four of six inputs. Its total elapsed time was 25.2% lower. Dana Jacobsen’s independent msiqs was fastest on every primary input.</p>
+<figure><table aria-label="Elapsed seconds for six synthetic products">
+<thead><tr><th>Input</th><th>Bits</th><th>Archive</th><th>CADO</th><th>msiqs</th></tr></thead>
+<tbody>
+<tr><td>D60-1</td><td>199</td><td>6.193</td><td>25.761</td><td>0.309</td></tr>
+<tr><td>D60-2</td><td>200</td><td>5.598</td><td>22.521</td><td>0.254</td></tr>
+<tr><td>D60-3</td><td>200</td><td>6.411</td><td>25.671</td><td>0.375</td></tr>
+<tr><td>D65-1</td><td>215</td><td>18.287</td><td>33.516</td><td>0.819</td></tr>
+<tr><td>D65-2</td><td>215</td><td>25.511</td><td>24.841</td><td>0.810</td></tr>
+<tr><td>D70-1</td><td>232</td><td>69.198</td><td>43.147</td><td>3.176</td></tr>
+</tbody><tfoot><tr><td>Total</td><td></td><td>131.197</td><td>175.457</td><td>5.743</td></tr></tfoot></table>
+<figcaption>Wall seconds from process launch through exit. Each program ran once per input with six logical CPUs. Totals use unrounded times. <a href="benchmark/timings.csv">Download the data</a>.</figcaption></figure>
+<p class="note">CADO-NFS documents optimization above 85 digits. These six inputs have 60–70 digits. This small comparison establishes no general speed advantage over GNFS. The separate 86-digit calibration exceeds the archived sieve’s size limit.</p>
+</section>
+<section><h2>What the proofs establish</h2>
+<p>The one-gcd rule retained all 3,764 splits on 4,096 earlier products. It removed 826 redundant screening calls. The paper also derives the limiting benefit of intermediate checkpoints under a random-base model and proves a separate upper bound for the two fixed chains at small cutoffs.</p>
+<p>The original development study recovered 441 ordinary products through 256 bits. At 2,048, 4,096 and 8,192 bits it found all three deliberately structured examples and missed all three comparison products. General fast recovery at those sizes remains open.</p></section>
+<section><h2>Reproduce the work</h2>
+<p><a href="README.md">Verification guide</a> · <a href="benchmark/PROTOCOL.md">Protocol</a> · <a href="benchmark/measurements.json">Stage records</a> · <a href="benchmark/distribution.csv">Probability counts</a> · <a href="SHA256SUMS">Checksums</a></p>
+<p><a href="https://github.com/DomTheDeveloper/math/tree/main/problems/rsa/pq-solver">Browse the public repository</a></p></section>
+</main>
+<footer><a href="https://domthedeveloper.com">Dom the Developer</a> · <a href="../semiprime-coordinates/">Earlier coordinate work</a></footer>
+</body>
+</html>

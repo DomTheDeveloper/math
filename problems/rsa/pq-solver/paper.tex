@@ -1,0 +1,585 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{192E42}
+\definecolor{jade}{HTML}{09665F}
+\hypersetup{colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade,
+pdfauthor={Dom the Developer},pdftitle={Classical semiprime recovery and the cost of a checkpoint},
+pdfsubject={Exact proofs and a matched comparison with CADO-NFS}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{jade}DOM THE DEVELOPER}
+\fancyhead[R]{\sffamily\small\color{ink}CLASSICAL SEMIPRIME RECOVERY}
+\fancyfoot[L]{\sffamily\footnotesize 13 DECEMBER 2026\qquad RESEARCH NOTE}
+\fancyfoot[R]{\sffamily\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\thispagestyle{empty}
+\noindent\textsf{\small\color{jade}NUMBER THEORY\qquad COMPUTATIONAL STUDY\hfill 13 DECEMBER 2026}
+\par\vspace{.55cm}
+\noindent{\color{ink}\LARGE\bfseries Classical semiprime recovery and\\[3pt]the cost of a checkpoint\par}
+\vspace{.3cm}\noindent{\large Dom the Developer}
+\quad\href{https://github.com/DomTheDeveloper/math/tree/main/problems/rsa/pq-solver}{\small Source, certificates and timings}
+\par\medskip\hrule\smallskip
+\begin{abstract}
+We combine weighted square tests, order checkpoints, certified sum
+comparisons and a quadratic sieve. One screening gcd suffices to preserve
+every success of a full checkpoint scan. We prove a limit for the two
+fixed chains on random balanced products, and derive the gain from
+intermediate checkpoints under a prime-predecessor distribution law.
+The archive records 441 ordinary splits through 256 bits. In a separate
+six-input test, the archived solver was faster than CADO-NFS on four
+products. An independent self-initializing quadratic sieve was fastest
+on all six. These results describe the tested programs in a small
+size range. General fast recovery remains open.
+\end{abstract}
+\section{What can be inferred from the product?}
+
+The input is a single integer $N=pq$ with primes $p\le q$. A proper divisor
+$d$ suffices under this promise, since the pair is then $d,N/d$. We check
+the product on every successful path. After treating even inputs and squares
+we may assume $3\le p<q$ and write $S=p+q$. In the earlier sawtooth model,
+a search step asked whether $S>t$. This question has an exact answer from
+$N$ and $t$ alone, but its computational cost matters. One useful check for
+a proposed sum $s$ is
+\[
+ \Delta=s^2-4N,\qquad
+ (p,q)=\left((s-\sqrt{\Delta})/2,\ (s+\sqrt{\Delta})/2\right).
+\]
+We require a nonnegative square, integral roots greater than one and the
+correct product. For instance, $N=2047$ gives $S=112$, so the answers at
+$t=111$ and $112$ differ.
+
+The archived implementation separates two tasks. Its bounded run first
+tests small divisors and squares, then signed square identities and
+multiplicative orders. A miss leads to a sum search through 87 bits or a
+multiple-polynomial quadratic sieve (MPQS) at 88--256 bits. Above 256 bits
+a miss ends the bounded run. Complete mode follows any miss with the
+deterministic weighted search proved below. Neither the generating seeds
+nor the stored answers enter the search.
+
+\subsection{Two nested order tests}
+
+The distribution of factors of $p-1$ motivates the first test
+\cite{predecessors}. Its correctness is pointwise. For each increasing
+integer bound $B$, form
+\[
+ E_B=\operatorname{lcm}(1,\ldots,B),\qquad
+ U_B=6\prod_{\substack{\ell\le B\\\ell\ {\rm prime}}}
+       \ell^{\lfloor\log_\ell(B^2)\rfloor},\qquad
+ z=(1+4\sqrt{-3})/7.
+\]
+At changes of exponent test $2^{E_B}-1$ and
+$z^{U_B}+z^{-U_B}-2$ modulo $N$ in separate chains. The latter is a
+scalar since $\bar z=z^{-1}$. Factors $2,3,7$ are handled first. Over a
+field containing the square root modulo either prime, $u+u^{-1}=2$
+implies $(u-1)^2=0$ and hence $u=1$. Both exponent chains are nested by
+divisibility. Once a test vanishes modulo one prime it continues to do so.
+
+\begin{lemma}
+For these chains, two explicit screening gcds suffice to detect every
+input on which a full checkpoint scan finds a proper divisor.
+\end{lemma}
+\begin{proof}
+In each chain retain the last residue before the first zero modulo $N$,
+or the final residue if there is no zero. Use $1$ if no such residue
+exists. Call the retained values $d,e$. A separating residue persists
+modulo the same prime up to the retained one, and no residue after a zero
+can separate the primes. Thus $\gcd(de,N)=1$ excludes every success.
+A proper gcd gives a split. If the gcd is $N$, neither $d$ nor $e$
+vanishes modulo $N$, so $\gcd(d,N)$ is proper.
+\end{proof}
+
+On 4,096 earlier products at cap 547, retaining residues preserved all
+3,764 successes and reduced explicit screening gcds from 1,077,248 to
+4,922. Checking only endpoints gave 2,796 splits. Median wall times for
+five passes over the sample were 1.976 seconds for the full scan, 1.689
+for retention and 0.433 for stopping at the first proper gcd. The last
+policy used 329,321 gcds. The bounded implementation uses it through
+80 bits and uses retention thereafter. These counts exclude setup.
+
+\section{A certified comparison with a threshold}
+
+Since $f(u)=u+N/u$ decreases up to $\sqrt N$ and increases thereafter,
+\[
+ L=\lceil 2\sqrt N\rceil\le S\le U=3+\lfloor N/3\rfloor .
+\]
+If both primes are known to have $h$ bits, set $a=2^{h-1}+1$ and
+$b=2^h-1$. Then $f(p)=f(q)=S$ gives the stronger upper bound
+$\min(\lfloor f(a)\rfloor,\lfloor f(b)\rfloor)$. The bounded search
+tries this restriction speculatively. The threshold command uses the
+general bound. When $L\le t<U$, search the shorter of $[L,t]$ and
+$[t+1,U]$. Any factor directly answers the comparison. Exhausting the
+interval without one places $S$ on the other side. A skipped search
+gives no exclusion.
+
+Consider an interval $[A,A+W-1]$ with $1\le W\le N$. Choose pairwise
+coprime local moduli $d$ prime to $N$, grouped into products $B,G$ with
+$BG\ge W$. For each $d$ keep all residues $u+Nu^{-1}\pmod d$ as $u$
+runs over the units. The true sum survives by taking $u=p$. The Chinese
+remainder theorem gives lists of $x$ values of $i$ and $y$ values of $j$
+by imposing the local constraints on $A+Gi$ modulo $B$ and on $A+Bj$
+modulo $G$. Every surviving sum has a unique representation
+\[
+ s=A+Gi+Bj-cBG,\qquad 0\le i<B,\quad 0\le j<G,\quad c\in\{0,1\}.
+\]
+Indeed, reduction modulo each group fixes its index, and the interval
+fixes the wrap. For a unit $\alpha$ modulo $N$, Euler's theorem implies
+$\alpha^{N+1-S}=1$. Sort pairs $(\alpha^{Gi}\bmod N,Gi)$ and look up
+$\alpha^{N+1-A-Bj+cBG}$ modulo $N$ for each $j,c$. Binary searches on
+the second coordinate restrict the matches to the interval. Check each
+matched sum by the discriminant.
+
+\begin{proposition}
+After local residue construction, the search needs
+$\widetilde O(T)$ bit operations, where
+$T=\max(x+y,\lceil W^{1/3}\rceil)$, assuming polynomially many moduli
+and polynomial bit lengths in $\log N$. The tilde hides powers of
+$\log N$.
+\end{proposition}
+\begin{proof}
+Put $m=\lceil W/T\rceil\le T^2$. Following the large-order strategy
+of Harvey and Hittmeir \cite{hittmeir}, try successive prime bases,
+taking any shared factor immediately. A sorted baby-step giant-step
+test finds an exact order $r<m$ or certifies order at least $m$ in
+$\widetilde O(\sqrt m)$ time. In the latter case all matched sums are
+congruent modulo the order. At most $\lceil W/m\rceil\le T$ distinct
+sums can match, each with a unique representation.
+
+For a small order $r$, factor it by trial division. For each prime
+$\ell\mid r$ test $\gcd(\alpha^{r/\ell}-1,N)$. Unequal local orders
+differ at some prime valuation, so one test separates the primes.
+Otherwise both orders equal $r$. The least common multiple $D$ of the
+orders accumulated this way divides both $p-1$ and $q-1$. Thus
+$D^2\mid N+1-S$. Once $D^2\ge m$, at most $T$ candidates remain in
+this residue class. For $2047=23\cdot89$, base $2$ has order $11$
+at each prime. The first candidate in $[91,685]$ with stride $121$ is $112$.
+
+To bound the number of bases, let $K=\lfloor(\log N)^5\rfloor$,
+$v=\pi(K)$ and $h=\lfloor\log(N-1)/\log K\rfloor$. If all primes up to
+$K$ yield small orders without a split, their products of at most $h$
+terms with repetition give $\binom{v+h}{h}$ distinct integers below
+$N$, all $D$th roots of unity. The two fields allow at most $D^2$
+such roots. By the prime number theorem
+\[
+ \log\binom{v+h}{h}\ge h\log(v/h)=(4/5+o(1))\log N .
+\]
+For large $N$ this forces $D^2\ge m$, since
+$m\le\lceil N^{2/3}\rceil$. For the finitely many smaller inputs the
+base loop eventually reaches $p$. This proves the bound.
+\end{proof}
+
+Ordinary rectangular offsets $i+j\lceil\sqrt W\rceil$ give a version
+without local moduli in $\widetilde O(\sqrt W)$ time. The general
+comparison can therefore cost up to $\widetilde O(\sqrt N)$ by this
+route. Counting bisections alone omits the interval searches.
+
+\section{A complete deterministic fallback}
+
+\begin{theorem}
+Under the semiprime promise, the weighted reference algorithm recovers
+the factors in $\widetilde O(N^{1/5})$ bit operations with fast integer
+and polynomial arithmetic.
+\end{theorem}
+\begin{proof}
+We specialize Harvey's method \cite{harvey}. Put $R=\lceil N^{1/5}\rceil$.
+Evaluate $\prod_{i=1}^R(X+i)$ at $X=jR$ for $0\le j<R$ modulo $N$.
+The gcds test every block up to $R^2$. If one gcd equals $N$, scan its
+block individually. Otherwise, absent a split, $p>R^2$ and
+\[
+ S=f(p)\le f(R^2)=R^2+N/R^2\le R^2+R^3.
+\]
+Try prime bases $\alpha$ as above, now checking each power
+$\alpha^i-1$ for $1\le i<R$ by gcd. Either a factor appears, the first
+simultaneous identity gives a common order, or both local orders are at
+least $R$. When $D\ge R$ the preceding bound on $S$ leaves $O(R)$
+stride candidates. The same product count forces this alternative or
+a split or a base with both orders at least $R$, since $R^2=O(N^{2/5})$.
+
+For such a base, store the $R$ baby powers $\alpha^i$, $0\le i<R$.
+Set $y=p\sqrt{R/N}>1$. Among the $\lfloor y\rfloor+1$ fractional
+parts of $jq/p$ for $0\le j\le\lfloor y\rfloor$, some circular gap is
+at most $1/(\lfloor y\rfloor+1)$. Thus positive integers $b\le y,a$
+exist with $|a-bq/p|<1/y$. Consequently $ab<b^2q/p+b/y\le R+1$,
+so $ab\le R$. Rationalization gives
+\[
+ 0\le ap+bq-2\sqrt{abN}
+ =\frac{(ap-bq)^2}{ap+bq+2\sqrt{abN}}
+ <\frac{\sqrt N}{4R\sqrt{ab}}.
+\]
+With $L=\lceil2\sqrt{abN}\rceil$, write $ap+bq-L=jR+i$,
+$0\le i<R$. Enumerate all positive $a,b$ with $ab\le R$ and
+$j\ge0$ with $16R^4j^2ab<N$. The true triple occurs and, since
+$N\equiv q\pmod{p-1}$, its giant power satisfies
+\[
+ g=\alpha^{a+bN-L-jR}\equiv\alpha^i\pmod p .
+\]
+For each giant matching a baby modulo $N$, test
+$s=L+jR+i$ for a square $s^2-4abN$. At the true triple, uniqueness of
+$i$ modulo the local order gives $s=ap+bq$, so adding the square root
+to $s$ gives $2ap$ or $2bq$. Its gcd with $N$ is proper since
+$a,b<p$ and $N$ is odd. Remove all full matches after testing them.
+
+Evaluate $\prod_g(X-g)$ over the remaining giants at the babies.
+Unless a factor has been found the true collision survives modulo $p$,
+so a gcd detects it. If that gcd equals $N$, scan the corresponding
+product once. No individual difference vanishes modulo $N$, so some
+term gives a proper gcd. Finally, summing $1+\sqrt{R/(ab)}/4$ over
+$ab\le R$ bounds the giant count by $O(R\log R)$. Fast monic product
+and remainder trees give the stated cost, including both batches of
+evaluations.
+\end{proof}
+
+This bound grows exponentially in the bit length. The reference code
+tests the construction on small examples. The large ordinary recoveries
+below used MPQS.
+
+\section{Certificates and development measurements}
+
+For a multiplier $k$, MPQS takes $A=\ell^2$ and $b^2\equiv kN\pmod A$.
+At $x=At+b$ it sieves $Q=(x^2-kN)/A$. Scores nominate candidates.
+Exact multiplication checks the signed residual. Pairing partial
+relations with identical remaining cofactors makes that cofactor a
+square \cite{flint}. Binary elimination seeks even exponents, including
+the sign. For a dependency the independent checker reconstructs
+\[
+ X=\prod x\bmod N,\qquad Y^2=\prod(x^2-kN),\qquad
+ X^2\equiv Y^2\pmod N .
+\]
+It checks both gcds $\gcd(X\pm Y,N)$ against the reported pair. Some
+dependencies give only trivial gcds and require another attempt.
+
+\paragraph{Ordinary products.}
+Seeded rejection sampling drew distinct equal-bit primes conditional
+on product length. The bounded solver split all 440 initial products
+at 32--240 bits and a separately seeded 256-bit extension. The first
+successful stages were signed squares (77), orders (194), sums (105)
+and MPQS (65). A replay without answer files reproduced all 440 initial
+splits and 64 square witnesses. The extension took 169.62 seconds with
+six sieve workers. Its fourth dependency used 10,775 raw relations.
+Across the 65 square witnesses, the checker recomputed 63,409 raw
+relation occurrences. These are development observations, with only
+one case each at 224, 232, 240 and 256 bits.
+
+\paragraph{Earlier paired comparison.}
+The archived runs shuffled 33 products and alternated the order of
+two MPQS versions. Each used one collection worker and a Python driver.
+Times cover setup through elimination, excluding compilation, imports,
+proof writing and independent checking. Both versions split every input.
+The revised version adjusted multipliers, factor bases and sieve lengths.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Bits & Cases & Earlier (s) & Revised (s) & Revised wins\\
+\midrule
+120 & 8 & 0.515 & 0.321 & 8\\
+128 & 8 & 0.559 & 0.492 & 7\\
+144 & 6 & 0.999 & 0.935 & 3\\
+160 & 4 & 2.512 & 2.171 & 2\\
+176 & 3 & 7.855 & 6.390 & 2\\
+192 & 2 & 17.052 & 13.372 & 2\\
+208 & 2 & 121.970 & 42.873 & 2\\
+\midrule
+Total & 33 & 151.463 & 66.553 & 26\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The ratio of total wall times was $2.28\times$, the median of the
+individual ratios $1.18\times$. Dropping the two 208-bit products gives
+$1.25\times$ in aggregate. This comparison measures changes within MPQS.
+
+\paragraph{Structured products.}
+The signed stage tests $x^2-y^2=\pm wN$ for small odd weights $w$ and
+a bounded number of candidates from square roots modulo powers of two.
+At each of 2,048, 4,096 and 8,192 bits, one pair of $h$-bit primes was
+constructed with $p\equiv q\equiv1\pmod{2^k}$, $k=h/2+1$. Then
+$x=(p+q)/2$ and $y=(q-p)/2$ give $x^2-N=y^2$ with $2^{k-1}\mid y$.
+The four odd roots of $N$ modulo $2^{2k-2}$ reduce to two classes
+modulo $2^{2k-3}=2^{h-1}$. Since $\sqrt N$ and $x$ share the same
+$h$-bit interval, the first integer above $\sqrt N$ in the correct
+class is $x$. The weight-one test found all three. Independently
+constructed controls at the same sizes all remained open under the
+bounded run. Neither family samples general large semiprimes uniformly.
+
+\paragraph{Independent checks.}
+The verifier uses trial division and recursive Lucas or Pocklington
+certificates to check the generating factors of all 447 products,
+including the controls. This establishes the inputs and successful
+splits. The misses describe the recorded runs. Separate tests passed
+both exact searches on all 15,658 semiprimes below $65,536$. Testing
+$t=S-1,S,S+1$ gave 46,974 correct comparisons, including 10,965 by
+interval exclusion. The weighted search also passed 265 development
+products through 80 bits and 500 checks of polynomial arithmetic.
+\section{One screening gcd preserves the full result}
+
+\begin{theorem}[One screening gcd]
+For any finite sequence of residues modulo $N>1$, one explicit gcd
+suffices to recover a proper divisor whenever an individual residue
+would give one. This works for any number of retained chains.
+\end{theorem}
+\begin{proof}
+Start at $A=1$. Skip zero residues. For each nonzero $d$ compute
+$T=Ad\bmod N$. If $T=0$, stop without replacing $A$. Otherwise set
+$A=T$ and continue. Return $\gcd(A,N)$. The accumulator never vanishes.
+If a zero product stopped the procedure, $A$ cannot be a unit since $d$
+is nonzero. Its gcd is therefore proper. If the stream ended normally,
+the product has a common prime factor with $N$ exactly when some
+nonzero input does. This covers an empty stream as well.
+\end{proof}
+
+For the retained values $d,e$, compute $T=de\bmod N$ and call
+$\gcd(T,N)$ if $T\ne0$, or $\gcd(d,N)$ otherwise. At $N=35$,
+$d=10$ and $e=14$, the product vanishes and choosing $d$ returns 5.
+Different policies can return complementary divisors.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Policy on the 4,096 inputs & Splits & Screening gcds & Gcds per input\\
+\midrule
+Every checkpoint & 3,764 & 1,077,248 & 263.000\\
+Original retention & 3,764 & 4,922 & 1.202\\
+One-gcd retention & 3,764 & 4,096 & 1.000\\
+\bottomrule
+\end{tabular}
+\end{center}
+The rule removed 826 redundant gcds, one for each zero product.
+The audit also tested all $4{,}326{,}399$ ordered triples of residues
+over moduli $2$ through $64$, including prime powers. It compared the
+existence of a proper divisor against testing every entry. Exponent
+updates still cost time. The reduction in screening gcds alone does
+not predict elapsed time.
+
+\section{What a prime-predecessor law predicts}
+
+Choose distinct primes $p,q$ uniformly from $[X,2X)$ and a uniform unit
+$a\bmod pq$. Test $a^{E_t}-1$ at integer bounds $1\le t\le B$.
+This section analyzes a randomized scalar test. The archived program
+uses base 2.
+
+\begin{theorem}[Conditional on the prime-predecessor limit]
+Assume the largest-component convergence reported in OpenAI's
+prime-predecessor preprint \cite{predecessors}. For fixed
+$0<\theta<1$, put $B=\lfloor X^\theta\rfloor$ and
+$s=\rho(1/\theta)$, with $\rho$ the Dickman function. Then
+\[
+ \Pr(\text{endpoint splits})\longrightarrow 2s(1-s),\qquad
+ \Pr(\text{retention splits})\longrightarrow 2s-s^2 .
+\]
+The limiting gain in success probability is $s^2$.
+\end{theorem}
+\begin{proof}
+Write $H_p$ for the first $t$ giving $a^{E_t}=1\bmod p$. It equals the
+largest prime power dividing the local order, with $H_p=1$ for the
+identity. Let $R_p$ be the largest prime dividing $p-1$. The assumed
+limit for $\log R_p/\log(p-1)$ on primes up to $X$ holds on $[X,2X)$
+by subtraction and the prime number theorem. Replacing the denominator
+by $\log X$ changes the ratio by $o(1)$ uniformly.
+
+For fixed $0<\epsilon<1$, prime powers $r^j>X^\epsilon$, $j\ge2$,
+dividing $p-1$ occur with probability $o(1)$. Indeed the number of
+integer powers with exponent at least two and base at least two up to
+$y$ is $O(\sqrt y\log y)$. A dyadic sum bounds the sum of their
+reciprocals above $X^\epsilon$ by $O(X^{-\epsilon/2}\log X)$. Count
+multiples up to $2X$ and divide by the prime count in the interval.
+When $R_p>X^\epsilon$, a uniform element of the cyclic group
+$\mathbb F_p^\times$ has order divisible by $R_p$ except with probability
+at most $1/R_p$. Outside these exceptional events, either $H_p=R_p$
+or both are at most $X^\epsilon$. Since $\epsilon$ is arbitrary,
+$\log H_p/\log X$ has the same limiting law.
+
+The largest component of $\mathrm{PD}(1)$ has distribution function
+$F(v)=\rho(1/v)$ for $0<v\le1$. In the uniform stick-breaking
+description, the first piece has length $u$ uniform on $[0,1]$, and the
+remainder is a rescaled independent copy. Hence
+$F(v)=\int_0^v F(v/(1-u))\,du$ with $F(v)=1$ for $v\ge1$.
+Equivalently $w\rho(w)=\int_{w-1}^{w}\rho(t)\,dt$ for $w\ge1$, with
+$\rho=1$ on $[0,1]$. This gives the continuous Dickman law.
+
+The two normalized hit times converge jointly to independent copies.
+The Chinese remainder theorem makes the local bases independent, and
+excluding equal primes changes probabilities by $o(1)$. The diagonal
+has limiting measure zero, so ties have probability $o(1)$. The endpoint
+succeeds when exactly one time is at most $B$. The full sequence succeeds
+when the smaller time is at most $B$ and the times differ. Apply the
+retention lemma to obtain both limits.
+\end{proof}
+
+At $\theta=1/2$, $s=1-\log 2$. The limit rises from $42.54\%$ to
+$51.95\%$. Here the bound itself is on the scale $N^{1/4}$.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Uniform unit} & \multicolumn{2}{c}{Base 2}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+$X$ & Primes & End & Retained & End & Retained\\
+\midrule
+$2^8$ & 43 & .3591 & .4022 & .3654 & .4086\\
+$2^{12}$ & 464 & .4352 & .5314 & .4385 & .5373\\
+$2^{16}$ & 5,709 & .4306 & .5273 & .4316 & .5290\\
+$2^{20}$ & 73,586 & .4372 & .5408 & .4375 & .5413\\
+\bottomrule
+\end{tabular}
+\end{center}
+These finite values use $B=\lfloor\sqrt X\rfloor$. We counted the
+uniform-base distribution using
+$\Pr(H_p\le t)=\gcd(E_t,p-1)/(p-1)$ and subtracted equal-prime pairs.
+For base 2 we computed the local order. The program checks both counting
+rules by direct enumeration at $X=16$. The finite table does not prove
+the same limiting law for base 2.
+
+\paragraph{A sufficient condition for the base-2 conjecture.}
+We conjecture the same two limits for the scalar base 2. A sufficient
+extra hypothesis is that for every $\epsilon>0$ the index
+$(p-1)/\operatorname{ord}_p(2)$ exceeds $X^\epsilon$ with probability
+$o(1)$. A prime divisor $R_p>X^\epsilon$ lost from the order would
+divide this index. This replaces the random-unit step in the proof.
+We do not assume this index bound in the fixed-chain estimate below.
+
+\section{An unconditional limit for the two fixed chains}
+
+\begin{theorem}
+For the same random prime pair and $C=\max(3,B)=X^{o(1)}$, the two
+fixed order chains in the archive satisfy
+\[
+ \Pr(\text{either chain splits }N)\ll
+ X^{-1/3}+\frac{C}{\sqrt X}+\frac{\log C}{\log X}=o(1).
+\]
+This includes any bound polynomial in the input bit length.
+\end{theorem}
+\begin{proof}
+Away from $2,3,7$, the orders of $2$ and $z$ divide $p-1$ and
+$p-(-3/p)$, respectively, where $(-3/p)$ is the Legendre symbol.
+Frobenius sends $z$ to itself or its inverse. If an order is at most
+$M=\lfloor X^{1/3}\rfloor$, then $p$ divides one of the integers
+\[
+ 2^j-1,\qquad
+ \operatorname{Norm}_{\mathbb Q(\sqrt{-3})/\mathbb Q}
+ \big((1+4\sqrt{-3})^j-7^j\big),\qquad 1\le j\le M .
+\]
+All are nonzero since a root of unity would have algebraic-integer
+trace, whereas $z+z^{-1}=2/7$. Their product has logarithmic size
+$O(M^2)$, accounting for $O(M^2/\log X)$ primes in the interval.
+
+For either sign let $L$ be the logarithm of the part of $p\pm1$
+supported on primes $r\le C$. Count each prime power separately.
+Brun--Titchmarsh \cite{bt} and the prime number theorem give
+$\Pr(r^j\mid p\pm1)\ll 1/\varphi(r^j)$ for $r^j\le X^{3/4}$.
+The expected contribution from powers at most $\sqrt X$ is bounded by
+a constant times
+\[
+ \sum_{r\le C,\ r\ {\rm prime}}\log r
+     \sum_{j\ge1}\frac{1}{\varphi(r^j)}
+ =\sum_{r\le C,\ r\ {\rm prime}}\frac{r\log r}{(r-1)^2}
+ =O(\log C)
+\]
+by partial summation. For each $r$ only its first power above $\sqrt X$
+needs to be tested to exclude all higher powers. It is at most
+$C\sqrt X\le X^{3/4}$ for large $X$. The same inequality bounds the
+total exceptional probability by $O(C/\sqrt X)$. Markov's inequality
+on the truncated sum adds $O(\log C/\log X)$ for $L\ge(\log X)/3$.
+
+Every prime dividing either exponent is at most $C$, including those
+in the extra multiplier 6. A local hit requires the order to divide
+the exponent. Apart from the exceptional sets, the order exceeds
+$X^{1/3}$ while the relevant smooth part is smaller. A union bound
+over the two primes, signs and chains proves the estimate.
+\end{proof}
+
+This rules out a high success rate from these two chains alone at small
+bounds. It leaves open other bases, other families and other algorithms.
+\section{A matched comparison with CADO-NFS}
+
+\paragraph{Design.}
+The \href{https://github.com/DomTheDeveloper/math/commit/d89b0a6ed66baf947e98275dee082705bb219951}{public input commitment}
+preceded these timings. We drew balanced, distinct prime pairs with
+a fixed seed, conditioned on the listed decimal length. Each program
+received only the product and its run settings. We invoked the archived
+bounded implementation, CADO-NFS in explicit NFS mode \cite{cado}
+and Dana Jacobsen's independent self-initializing quadratic sieve
+(\texttt{msiqs}) \cite{msiqs}. Every archived run reached MPQS. The
+one-gcd refinement was kept separate from this comparison.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Input & Bits & Archive (s) & CADO (s) & msiqs (s) & CADO / archive\\
+\midrule
+D60-1 & 199 & 6.193 & 25.761 & 0.309 & 4.16\\
+D60-2 & 200 & 5.598 & 22.521 & 0.254 & 4.02\\
+D60-3 & 200 & 6.411 & 25.671 & 0.375 & 4.00\\
+D65-1 & 215 & 18.287 & 33.516 & 0.819 & 1.83\\
+D65-2 & 215 & 25.511 & 24.841 & 0.810 & 0.97\\
+D70-1 & 232 & 69.198 & 43.147 & 3.176 & 0.62\\
+\midrule
+Total & & 131.197 & 175.457 & 5.743 & 1.34\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Interpretation.}
+Across the six products the archived solver used $25.2\%$ less wall
+time. The ratio of sums was $1.337$ and the median paired ratio was
+$2.918$. The largest case accounts for more than half the archive
+time. On the three 60-digit inputs alone the ratio of sums was $4.06$.
+CADO won one 65-digit case and the 70-digit case. The second 65-digit
+margin was only 0.67 seconds. With one run per pair, fluctuations on
+that scale remain unresolved. The independent SIQS program won all
+six comparisons, using $5.743$ seconds in total. Its performance belongs
+to that implementation.
+
+\paragraph{Separate calibration.}
+CADO-NFS documents optimization above 85 decimal digits. All six primary
+inputs fall below this range. The separate 86-digit product (285 bits)
+exceeds the archived sieve's ceiling. It took 322.045 seconds with CADO
+and 57.757 seconds with \texttt{msiqs}. Neither time enters the primary
+totals. One observation cannot locate the crossover between algorithms.
+
+\paragraph{Timing boundary.}
+On one Linux host with an Intel Xeon Platinum 8573C, each method had
+the same six logical CPUs, with method order rotated across inputs.
+Wall time includes process startup through exit. CADO used three local
+clients with two threads each, six server threads and a fresh directory.
+The stage records include polynomial selection, lattice sieving,
+filtering, linear algebra and square root. Generation, compilation
+and subsequent certificate verification are excluded. A separate
+checker verifies both prime factors for each product. These measurements
+establish no asymptotic advantage over GNFS.
+\begin{thebibliography}{9}\small
+\bibitem{harvey} D. Harvey.
+\href{https://arxiv.org/abs/2010.05450}{An exponent one-fifth algorithm for deterministic integer factorisation}.
+arXiv 2010.05450.
+\bibitem{hittmeir} D. Harvey and M. Hittmeir.
+\href{https://arxiv.org/abs/2601.11131}{Deterministic methods for finding elements of large multiplicative order}.
+arXiv 2601.11131, 2026.
+\bibitem{predecessors} OpenAI.
+\href{https://github.com/openai/math/tree/main/preprints/The-Poisson-Dirichlet-Law-for-Prime-Predecessors-September-24-2026}{The Poisson--Dirichlet law for prime predecessors}.
+Preprint, 24 September 2026. The random-unit theorem uses its
+largest-component convergence as a hypothesis.
+\bibitem{bt} H. L. Montgomery and R. C. Vaughan.
+\href{https://doi.org/10.1112/S0025579300004708}{The large sieve}.
+\emph{Mathematika} 20 (1973), 119--134.
+\bibitem{flint} The FLINT team.
+\href{https://flintlib.org/doc/algorithms/number-theory/quadratic-sieve.html}{The quadratic sieve}.
+Implementation notes on multipliers, relations and elimination.
+\bibitem{cado} The CADO-NFS development team.
+\href{https://github.com/cado-nfs/cado-nfs/tree/692ecb7e62f0f3bdab88ee44cc60b8ded0ea1a1b}{CADO-NFS}.
+Revision \texttt{692ecb7e62f0}.
+\bibitem{msiqs} D. Jacobsen.
+\href{https://github.com/danaj/msiqs/tree/a25e9c3b1527f33692cc00872e15b97ac91488e0}{msiqs}.
+Self-initializing quadratic sieve, revision \texttt{a25e9c3b1527}.
+\end{thebibliography}
+\end{document}

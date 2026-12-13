@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## Classical Semiprime Recovery and the Cost of a Checkpoint
+
+[Reading page](pq-solver/) · [Paper](pq-solver/paper.pdf) · [LaTeX](pq-solver/paper.tex) · [Original study](pq-solver/source.zip) · [Benchmark](pq-solver/benchmark.zip)
+
+One screening gcd retains all 3,764 successful inputs. On six synthetic 60–70 digit products, the archived solver beat CADO-NFS in four cases and used 25.2% less total time. Independent msiqs won all six. The comparison does not establish a general advantage over GNFS.
+
 ## From Coordinates to Certificates
 
 [Reading page](certificate-construction/) · [Paper](certificate-construction/paper.pdf) · [LaTeX](certificate-construction/paper.tex) · [Complete package](certificate-construction/source.zip) · [Verification scope](certificate-construction/verification.md)
