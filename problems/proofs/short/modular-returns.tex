@@ -1,0 +1,23 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,lmodern,microtype}
+\usepackage[letterpaper,margin=.83in]{geometry}
+\usepackage[hidelinks,pdfauthor={Dom the Developer},pdftitle={Prime-square returns modulo every integer}]{hyperref}
+\pagestyle{empty}
+\begin{document}
+\noindent{\Large\bfseries Prime-square returns modulo every integer}\par
+\smallskip\noindent Dom the Developer
+\begin{itemize}
+\item \textbf{Theorem.} Let $F(n)=\max(0,4n+1-\sigma(2n))$ for $n>0$. For each modulus $M\ge1$ there is a power $u=2^a$, $a$ positive and odd, with the following property. For every $d,B\ge1$ there are distinct odd primes $p_0,\ldots,p_d,q_0,\ldots,q_{d-1}>B$, all coprime to $M$, such that for $0\le i<d$,
+\[
+ p_i^2>u q_i>p_{i+1}^2,\quad
+ F(p_i^2)\equiv u q_i,\qquad F(u q_i)\equiv p_{i+1}^2\pmod M.
+\]
+All displayed images exceed two. Thus any finite list of fixed moduli, combined by taking their least common multiple, admits arbitrarily long chains of these congruences.
+\item For odd primes $p,q$, multiplicativity gives $\sigma(2p^2)=3(1+p+p^2)$ and $\sigma(2u q)=(4u-1)(q+1)$. The signed images are $f(p)=p^2-3p-2$ and $q+2-4u$, respectively.
+\item Write $M=2^k m$ with $m$ odd. Choose $a+1$ a sufficiently large even multiple of the order of $2$ modulo $m$ (use order one for $m=1$), so $a\ge k$. Modulo $m$, $2u=1$ and $4u=2$. The two congruences therefore reduce to $2f(p_i)=p_{i+1}^2=q_i$. Alternate the residues $-2,4$ for the $p_i$. Indeed $2f(-2)=16=4^2$ and $2f(4)=4=(-2)^2$. These residues and their squares are units modulo every odd $m$.
+\item Modulo $2^k$ we have $u=0$. For $k\ge1$ take an odd root $h$ of $f$ modulo $2^k$. Start with $h=1$ modulo two. At precision $2^j$, $j\ge1$, the two lifts $h,h+2^j$ have $f$-values differing by $2^j(2h-3+2^j)\equiv2^j\pmod{2^{j+1}}$, so one is a root at the next precision. Use $p_i\equiv h$ and $q_i\equiv h^2-2$ modulo $2^k$. Both classes are odd and give the required congruences. For $k=0$ this component is vacuous.
+\item The Chinese remainder theorem combines each pair of classes into a unit modulo $M$. By Dirichlet's theorem, each contains arbitrarily large primes (for $M=1$ use Euclid). Working backwards, choose $p_d>\max(B,5)$, then each $q_i>\max(B,4u+2,p_{i+1}^2)$ and $p_i>\max(B,5,u q_i)$, avoiding all previously chosen primes. These inequalities give strict descent and ensure that clipping changes neither image. This proves the theorem.
+\end{itemize}
+\small\noindent Source sequences: Kevin L. Schwartz and Christian N. K. Anderson, \href{https://oeis.org/A362681}{A362681} and \href{https://oeis.org/A362684}{A362684}. The \href{https://github.com/DomTheDeveloper/formal-conjectures/blob/7771c75ca17fb5a81613b2e8d33d9fc655d2aa9c/_research/a362684/Unbounded.lean}{active-iterate criterion} requires exact transitions. The congruences above leave unbounded lifetimes open. The prime-existence input is \href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/LSeries/PrimesInAP.html}{Dirichlet's theorem on primes in arithmetic progressions}.
+\end{document}
