@@ -84,6 +84,50 @@
   ],
   "written_proofs": [
     {
+      "title": "Prime-square returns modulo every integer",
+      "author": "Dom the Developer",
+      "kind": "written proof with Lean-checked arithmetic lemmas",
+      "source_commit": "63d7cf934289c66ee5beaa265036fb69d9037a97",
+      "source_url": "https://github.com/DomTheDeveloper/math/blob/63d7cf934289c66ee5beaa265036fb69d9037a97/problems/proofs/short/modular-returns.pdf",
+      "verified_claim": "For each fixed modulus there is a single power of two for which strictly decreasing prime-square return congruences have solutions at every finite depth with arbitrarily large odd primes.",
+      "dependencies": [
+        "Kevin L. Schwartz and Christian N. K. Anderson, OEIS A362681 and A362684",
+        "Chinese remainder theorem",
+        "Dirichlet's theorem on primes in arithmetic progressions"
+      ],
+      "arithmetic_replay": "Lean 4.27.0 (db93fe1608548721853390a10cd40580fe7d22ae), lean ModularReturns.lean. All four files retrieved by immutable commit and SHA-256 checked.",
+      "arithmetic_scope": "Lean verifies the two odd-modulus transitions, the existence of an odd root at every binary precision, and both binary congruences. The CRT, prime selection and finite chain are proved in the paper.",
+      "declarations": [
+        "ModularReturns.odd_cycle",
+        "ModularReturns.binary_root",
+        "ModularReturns.binary_arrows"
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_status": "Independent Mathematics publication. The exact-iterate unboundedness question remains open.",
+      "files": [
+        {
+          "path": "lean/ModularReturns.lean",
+          "sha256": "eb94eea2a71e562d77a779c2bd6b3e08ae3c44641b01b9f62de38bc29ef83009"
+        },
+        {
+          "path": "short/modular-returns.tex",
+          "sha256": "6d8f762189474c7e7c3b3fb204b7ad028437c7bd5ba014d3ef9504fe6b3dc766"
+        },
+        {
+          "path": "short/modular-returns.pdf",
+          "sha256": "dbded6a8e2045d56e585cae4655d085570274a82a48c069f527007bf8d2b1439"
+        },
+        {
+          "path": "short/modular-returns.html",
+          "sha256": "001348f81752351a34525df194ac35e378778a56beff0ffb766d0f6e1f52c443"
+        }
+      ]
+    },
+    {
       "title": "Cycles of clocked XOR recurrences",
       "author": "@DomTheDeveloper",
       "formalizer": null,
