@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parity answers from weighted factor congruences | Dom the Developer</title>
+<meta name="author" content="Dom the Developer">
+<meta name="description" content="A restricted semiprime experiment with 136 factor-ratio residues, 39 successful products, 40 misses and complete timing records.">
+<link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/weighted-parity/">
+<style>
+:root{--ink:#172e42;--green:#006659;--rule:#cbd9db;--mute:#486273;color-scheme:light}
+*{box-sizing:border-box}body{margin:auto;padding:clamp(1rem,5vw,3.1rem);max-width:53rem;background:white;color:var(--ink);font:1.11rem/1.55 Georgia,serif}
+a{color:var(--green);text-underline-offset:.18em}a:focus-visible{outline:3px solid #ab512e;outline-offset:.22rem}
+nav,footer,.meta,.files,table,.note,h2{font-family:system-ui,sans-serif}
+nav,footer,.meta,.note{font-size:.9rem;color:var(--mute)}
+nav,footer{display:flex;gap:.7rem 1.1rem;flex-wrap:wrap;justify-content:space-between;padding:.8rem 0}
+nav{border-bottom:1px solid var(--rule)}footer{border-top:1px solid var(--rule);margin-top:2.3rem}
+h1,h2{line-height:1.14;letter-spacing:-.024em}h1{font-size:clamp(2rem,5vw,3.08rem);max-width:22ch;margin:1.7rem 0 .75rem}h2{font-size:1.38rem;margin-top:2rem}
+.files{font-size:.96rem;display:flex;flex-wrap:wrap;gap:.5rem 1.3rem;margin:1.35rem 0}
+.formula{padding:1rem;background:#eaf4f1;border-left:.23rem solid var(--green);font-size:1.1em;text-align:center}
+table{width:100%;border-collapse:collapse;margin:1rem 0 .5rem;font-size:.96rem;font-variant-numeric:tabular-nums}
+td,th{text-align:right;border-bottom:1px solid var(--rule);padding:.62rem .35rem}
+th{color:var(--green);line-height:1.25}td:first-child,th:first-child{text-align:left}
+@media(max-width:530px){table{font-size:.79rem}td,th{padding:.54rem .13rem}body{font-size:1.025rem}.formula{font-size:1rem}}
+</style></head>
+<body>
+<nav><a href="../">RSA and integer factorization</a><a href="https://domthedeveloper.com/">Dom the Developer</a></nav>
+<main>
+<header>
+<h1>Parity answers from weighted factor congruences</h1>
+<div class="meta">Dom the Developer &nbsp; · &nbsp; 13 December 2026</div>
+<p>Can a product reveal all 3,777 requested bits at once? In this experiment a relation between the factors makes that possible for a narrow family. The program recovers the pair first, then calculates the <a href="../parity-coefficients/">original divisor parities</a>.</p>
+<div class="files"><a href="paper.pdf">Read the paper</a><a href="source.zip">Download code and data</a><a href="paper.tex">LaTeX source</a></div>
+</header>
+<h2>The wider condition</h2>
+<p>Write <i>N</i> = <i>pq</i>, with each prime <i>h</i> bits long. The earlier shortcut required the primes to have identical low halves. The new method accepts any relation of the form</p>
+<p class="formula"><i>ap</i> ≡ ±<i>bq</i> (mod 2<sup><i>h</i>/2 − 2</sup>), &nbsp; <i>ab</i> ≤ 15</p>
+<p>The weights are positive odd integers. The program receives only <i>N</i>. At each tested size this covers 136 ratios modulo 2<sup><i>h</i>/2</sup>. Even at the smallest size there are 2<sup>511</sup> odd residues to choose from.</p>
+<h2>What passed</h2>
+<p>The method matched every one of the 85,449 bits on 18 original examples and 21 new ones. It returned no answers on the other 40 products. All inputs were synthetic.</p>
+<table aria-label="Mixed benchmark on eight threads. Timings in microseconds per successful product.">
+<thead><tr><th>Product<br>bits</th><th>Answers</th><th>Matches</th><th>Median<br>µs</th><th>95th pct.<br>µs</th></tr></thead>
+<tbody><tr><td>2,048</td><td>925</td><td>13 / 34</td><td>36.8</td><td>256.3</td></tr>
+<tr><td>4,096</td><td>1,871</td><td>13 / 24</td><td>55.7</td><td>336.3</td></tr>
+<tr><td>8,192</td><td>3,777</td><td>13 / 21</td><td>126.4</td><td>499.1</td></tr></tbody></table>
+<p class="note">Eight threads, 201 measured passes per product. Times include recovery, checking, prime generation and both answer strings in memory. Some calls exceeded one millisecond.</p>
+<h2>How much faster?</h2>
+<p>On just the 18 products both methods solve, six blocks alternated which program ran first. The 8,192-bit median fell from 96.4 to 70.5 µs. Improvements at 2,048 and 4,096 bits were smaller. In the separate mixed run, the 2,048-bit median on the original subset rose from 19.7 to 20.9 µs.</p>
+<p>Reducing the modulus to eight gives a complete scan. It passed 21,426 small cases, but the number of candidate positions grows exponentially. Fast general evaluation remains open.</p>
+<div class="files"><a href="results.csv">Outcomes</a><a href="timings.csv">Mixed timings</a><a href="matched-summary.csv">Paired timings</a><a href="small.csv">Small tests</a></div>
+</main>
+<footer><a href="https://github.com/DomTheDeveloper/math/tree/main/problems/rsa/weighted-parity">Reproduction notes</a><a href="SHA256SUMS">Checksums</a></footer>
+</body></html>

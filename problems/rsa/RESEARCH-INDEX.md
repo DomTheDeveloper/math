@@ -1,5 +1,7 @@
 # Research threads and their outcomes
 
+[Parity answers from weighted factor congruences](weighted-parity/). The weighted test covers 136 low-bit ratios. It recovered 39 constructed products and returned no answer on 40 controls. The complete scan has exponential cost. [Paper](weighted-parity/paper.pdf) · [Code and data](weighted-parity/source.zip)
+
 [Prime sums from parity coefficients](parity-coefficients/) uses collisions between signed residues to constrain the discriminant. For balanced products, 925, 1,871 and 3,777 binary answers suffice at 2,048, 4,096 and 8,192 bits respectively. Efficient evaluation of those answers remains open. [Paper](parity-coefficients/paper.pdf) · [Test scope](parity-coefficients/README.md)
 
 [Classical Semiprime Recovery and the Cost of a Checkpoint](pq-solver/) proves a one-gcd checkpoint rule, a conditional random-base law and an unconditional limit for two fixed order chains. The six matched comparisons cover 60–70 decimal digits. General large-input speed remains unresolved. [Paper](pq-solver/paper.pdf) · [Source](pq-solver/paper.tex) · [Verification](pq-solver/README.md).
