@@ -1,0 +1,133 @@
+% Editable LaTeX edition of the four-page research note.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.92in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{teal}{HTML}{006C65}
+\definecolor{ink}{HTML}{152D46}
+\hypersetup{colorlinks=true,urlcolor=teal,pdfauthor={Dom the Developer},pdftitle={One quadratic for a short HiLo interval}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal} DOM THE DEVELOPER}
+\fancyhead[R]{\small\sffamily NUMBER THEORY / SAWTOOTH SEARCH}
+\fancyfoot[L]{\footnotesize\sffamily RESEARCH NOTE / 14 DECEMBER 2026}
+\fancyfoot[R]{\footnotesize\sffamily\thepage\quad /\quad 4}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\newcommand{\heading}[1]{{\LARGE\bfseries\color{ink}#1}\par\medskip}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\color{teal}#1}\par}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\begin{document}
+\heading{One quadratic for a short interval}
+\textit{Dom the Developer}
+
+Let $N=pq$ with distinct primes $p>q>3$ and let $\sqrt N<L<U<N$ be integers. Write $w=U-L$.
+The question is whether the larger prime belongs to $[L,U]$.
+\sub{Sufficient condition}
+\[
+\boxed{0<w\le 5N^{1/6}\quad\Longrightarrow\quad\text{at most one quadratic to check.}}
+\]
+The coefficients depend only on $N,L,U$. They require two-dimensional lattice reduction. For a singleton check divisibility directly. If 2 or 3 divides $N$, division already settles the pair.
+
+\sub{The only possible height}
+Choose an integer pair $(a,b)\ne(0,0)$ by the rule on page 2 with $b\ge0$. Set
+\[
+ F(x)=ax+\frac{bN}{x},\qquad T=\fl{\max\{F(L),F(U)\}},\qquad
+ z=T-((T-a-bN)\bmod 24).
+\]
+If $p$ lies in the interval, its height $ap+bq$ must equal $z$. Solve
+\[
+ ax^2-zx+bN=0,\qquad x=\frac{z\pm\sqrt{z^2-4abN}}{2a}\quad (a\ne 0).
+\]
+For $a=0$ solve $zx=bN$. For $b=0$ check $x=z/a$. Keep only integer roots in the interval that divide $N$. If none qualify, the interval is empty of factors.
+
+\sub{Example with $N=1{,}537$}
+Test the lower side $[40,55]$ of the split $p\le55$ versus $p>55$. The rule gives $a=5,b=7$. The integer range of $F$ runs from 464 to 470. Only 468 is congruent to $5+7N$ modulo 24.
+\[
+ 5x^2-468x+10{,}759=0,\qquad x=(468\pm62)/10.
+\]
+The sole integer root is 53 and $1{,}537=53\cdot29$. The sum is 82 and the totient is 1,456. With the first vertex at 6, tooth 15 and column 10 give index 115.
+
+\sub{Use in a comparison}
+Check equality at the pivot separately. An empty lower side proves HIGHER. An empty upper side proves LOWER. Excluding part of a side leaves the comparison unresolved. The theorem does not locate the correct short interval.
+\newpage
+\heading{Why one height suffices}
+\sub{A fixed residue}
+Since $p^2\equiv1\pmod{24}$, we have $q\equiv Np\pmod{24}$. Choose coefficients satisfying $a+bN\equiv0\pmod{12}$. Since $p$ is odd,
+\[
+ ap+bq\equiv p(a+bN)\equiv a+bN\pmod{24}.
+\]
+\sub{Choosing the coefficients}
+Define
+\[
+ r=\frac{N}{LU},\qquad X=w(a-br),\qquad Y=\frac{brw^2}{L},\qquad K=\frac{Nw^3}{L^2 U},\qquad B^2=X^2+Y^2/11.
+\]
+Start with $(12,0)$ and $((-N)\bmod 12,1)$. Reduce this basis using the squared length $B^2$. Orient the shorter vector so $b\ge0$. Exact comparisons use the integer multiple
+\[
+ 11L^2(LUa-Nb)^2+(Nwb)^2.
+\]
+In coordinates $(X,Y/\sqrt{11})$ order basis vectors $v,u$ by length. Subtract from $u$ the nearest integer multiple of $v$ by projection. Swap if $u$ becomes shorter and repeat until $\lVert v\rVert\le\lVert u\rVert$ and $2|u\cdot v|\le\lVert v\rVert^2$. This is Gauss reduction. The sine of the angle is at least $\sqrt3/2$.
+
+The coefficient lattice has determinant 12. The map scales area by $K/\sqrt{11}$. Hence the reduced parallelogram has area at least $(\sqrt3/2) B^2$ for the shorter length $B$. Thus
+\[
+ B^2\le\frac{24K}{\sqrt{33}},\qquad K<24\sqrt{33}\quad\Longrightarrow\quad B<24.
+\]
+\sub{Bounding the range}
+The chord of $F$ exceeds $F(x)$ by $br(x-L)(U-x)/x$. The maximum is at an endpoint since $b\ge0$. Parameterize the segment by $t\in[0,1]$ starting at the lower-valued endpoint. Since $x\ge L$, Cauchy--Schwarz gives
+\[
+ \max F-F(x)\le (1-t)(|X|+tY)\le B(1-t)\sqrt{1+11t^2}\le B.
+\]
+For the last inequality the minimum of $(2-t)/(t(1-t)^2)$ on $0<t<1$ is $(11+5\sqrt5)/2>11$. A range shorter than 24 contains at most one integer in the required class. Since $L,U>\sqrt N$,
+\[
+ w\le 5N^{1/6}\quad\Longrightarrow\quad K<w^3/\sqrt N\le125<24\sqrt{33}.
+\]
+The sharper condition $K<24\sqrt{33}$ can cover wider intervals.
+\newpage
+\heading{Why the first split is different}
+\sub{Count the heights}
+Outside the guaranteed width compute the actual minimum. It is the smaller endpoint value unless $a>0$ and $\sqrt{bN/a}$ lies inside. In that case the minimum is $2\sqrt{abN}$. The number of admissible heights is
+\[
+ C=\max\left\{0,1+\fl{\frac{z-\lceil\min F\rceil}{24}}\right\}.
+\]
+Zero heights exclude the interval. One height uses the quadratic. More than one requires abstention under the single-height rule. A larger budget can test $z,z-24,\ldots$ until all $C$ heights are accounted for.
+
+\sub{A lower bound for every slope}
+Suppose $p\le2q$ and put $s=\sqrt N$. Split the integers in $(s,\sqrt2\,s]$ after the lower midpoint. For at least 29 bits, $s\ge16{,}384$ and each half has endpoint difference $w\ge(\sqrt2-1)s/2-2>s/5$.
+For $b\ge1$,
+\begin{align*}
+ \max F-\min F&\ge\frac{F(L)+F(U)}2-F\left(\frac{L+U}2\right)\\
+ &=\frac{bNw^2}{2LU(L+U)}\ge\frac{s}{200\sqrt2}>48.
+\end{align*}
+For $b=0$, $|a|w>48$ as well. Every such range contains at least two values in any fixed class modulo 24. This defeats the one-height criterion on both full halves, even if the slope changes. Further information could still remove values.
+
+\sub{A false positive survives higher prime powers}
+For $N=13{,}343$ and branch $[127,347]$ the half-sums range from 117 through 192. The last candidate gives
+\[
+ 192^2-13{,}343=23{,}521=14\cdot1{,}680+1,\qquad153^2<23{,}521<154^2.
+\]
+The value is 1 modulo 8, 3, 5 and 7. For odd primes a square root lifts one digit at a time by its invertible derivative. At 2, adjusting an odd root by half the current modulus flips the next square bit from modulus 8 onward. Raising all four prime powers cannot reject it. The true pair is 1,213 and 11, so the direction is HIGHER.
+
+These limits concern the stated tests. They give no general lower bound for factorization.
+\newpage
+\heading{What the tests established}
+The interval test received only $N,L,U$. Recorded factors checked the answers.
+\sub{Short intervals}
+For all 13,695 pairs of distinct primes from 5 through 997 the three left endpoints were $\fl{\sqrt N}+1$, the larger of that value and $p-\fl{w/2}$, and $p+1$. Here $w=\fl{5N^{1/6}}$. The last two placements deliberately use the answer.
+\begin{center}
+\begin{tabular}{rrr}\toprule Factor found&No height&No valid root\\\midrule
+15,414&16,424&9,247\\\bottomrule\end{tabular}
+\end{center}
+All 41,085 decisions agreed. These counts do not measure time.
+\sub{Heights at the first split}
+For 256 synthetic trials at each size, the columns count decisions when the entire cheaper side fits the stated limit. Both leading bits of each factor were set. The interval test used only the coarser balanced bracket. The 1,536 draws cover 1,526 distinct products because ten 24-bit draws repeated.
+\begin{center}
+\begin{tabular}{rrrrrr}\toprule
+Bits of $N$&1 height&8 heights&64 heights&512 heights&Minimum count\\\midrule
+24&0&63&256&256&5\\32&0&0&0&256&76\\48&0&0&0&0&18,901\\64&0&0&0&0&4,849,937\\128&0&0&0&0&$2.08\cdot10^{16}$\\256&0&0&0&0&$3.86\cdot10^{35}$\\\bottomrule
+\end{tabular}
+\end{center}
+Counts were calculated exactly. The last two are rounded for display. All intervals with at most 512 heights were checked by testing their admissible levels.
+
+A second run placed each true factor inside a short interval. All 1,536 trials recovered the pair. Among another 1,536 randomly placed short intervals, 7 contained a factor and 1,529 were certified empty. The 256-bit products use probable-prime factors. Every recovery passed exact multiplication.
+\sub{Sources and scope}
+Dom the Developer, \emph{Rotating and Boxing the First Sawtooth Cut}, p. 2, and \emph{Sawtooth Midpoint Certificates}, p. 2.
+
+\href{https://cs-www.cs.yale.edu/homes/kannan/Papers/annualreviews.pdf\#page=12}{\emph{Algorithmic Geometry of Numbers}}, section 2.5, Gauss reduction in two dimensions. The bound is derived on page 2. No priority claim is made.
+\end{document}
