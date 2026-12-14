@@ -1,0 +1,142 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.92in,headheight=15pt]{geometry}
+\usepackage{graphicx,amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{greenink}{HTML}{006955}
+\definecolor{ink}{HTML}{153449}
+\definecolor{tint}{HTML}{EAF5F1}
+\hypersetup{colorlinks=true,linkcolor=greenink,urlcolor=greenink,citecolor=greenink,
+pdfauthor={Dom the Developer},pdftitle={Which products split quickly?}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{greenink} DOM THE DEVELOPER}
+\fancyhead[R]{\small\sffamily\color{ink} SEMIPRIMES\qquad / \qquad COMPUTATIONAL NUMBER THEORY}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink} 13 DECEMBER 2026\qquad RESEARCH DRAFT}
+\fancyfoot[R]{\footnotesize\sffamily\color{greenink}\thepage\quad / \quad 4}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\linespread{1.045}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\qhead}[2]{{\small\sffamily\color{greenink}#1\par}\smallskip{\LARGE\bfseries\color{ink}#2\par}\medskip}
+\begin{document}
+\qhead{01 \quad / \quad ORIGINAL FAMILY}{Which products split quickly?}
+{\large Dom the Developer \hfill 13 December 2026\par}
+\medskip
+A continued-fraction calculation recovers both primes from some products even when several guesses about their sum are wrong. For the first rule, the product of the small primes dividing either $p-1$ or $q-1$ decides exactly when the rule works. We widen the search and prove an explicit limit on its coverage. The complete algorithm still incurs superpolynomial work on general inputs.
+
+\head{An exact test for the original rule}
+Let $p\le q$ be distinct odd primes, $N=pq$, $S=p+q$, and $n$ the bit length of $N$. Multiply $2,3,5,7,\ldots$ in order, stopping at the first product $M$ with at least $\lceil4n/5\rceil$ bits. Define
+\[
+ L=\lceil2\sqrt N\rceil,\quad U=\lfloor\sqrt{9N/2}\rfloor,\quad
+ R=\lceil(U-L)/2\rceil,\qquad G=\gcd(M,(p-1)(q-1)).
+\]
+The original rule with prediction $s=N+1$ succeeds exactly when
+\[
+ \boxed{L\le S\le U\qquad\text{and}\qquad G^2>2RM.}
+\]
+The interval condition is equivalent to $q\le 2p$ because $S/\sqrt N=\sqrt{q/p}+\sqrt{p/q}$. Page 2 proves the denominator condition. The algorithm never receives $G$.
+
+\head{How the large examples were made}
+Split a shuffled selection of odd primes in $M$ into two disjoint sets. Multiply the primes in each set and double each result, obtaining $A,B$ with at least $\lceil0.34n\rceil$ bits each. Choose half-width primes of the form $1+Au$ and $1+Bv$, retaining the desired product length. Then $AB/2$ divides $G$. At 2,048 bits each of $A,B$ has at least 697 bits, so $AB/2$ has at least 1,392 bits.
+
+On four such 2,048-bit products, $G$ had 1,399--1,413 bits. On four controls with no prescribed progression beyond oddness, $G$ had 5--41 bits. The minimum acceptable value $\lfloor\sqrt{2RM}\rfloor+1$ had 1,332 bits on all eight.
+
+\head{Hold one factor fixed and change the other}
+\begin{center}\small
+\begin{tabular}{rrrrl}\toprule
+$N$ & $p\times q$ & Original $G$ & Original rule & Revised solver \\\midrule
+116,213 & $251\times463$ & 2,310 & Hit & Shortcut\\
+115,711 & $251\times461$ & 10 & Miss & Shortcut\\
+114,707 & $251\times457$ & 30 & Miss & Fallback\\\bottomrule
+\end{tabular}
+\end{center}
+Here $M=30{,}030$. For the middle example the revised rule uses $m=2{,}310$ and $s=-(N+1)$. It captures a divisor of $(p+1)(q+1)$ equal to 462.
+\newpage
+\qhead{02 \quad / \quad ALGORITHM}{Removing the coverage restriction}
+\head{Widen the continued-fraction search}
+Handle even products and squares directly. For odd factors, $S\equiv N+1\pmod4$, so test the first such sum at or above $L$. Try the first prime products reaching $55\%,65\%,80\%,100\%$ of the input bit length. For each modulus $m$, try $s=\pm(N+1)$ and both centers
+\[
+ C=L,\qquad C=\lfloor(L+U)/2\rfloor .
+\]
+Write $Y=C+((s-C)\bmod m)$. For each convergent $a/b$ of $(Y-C)/m$ with $b\mid m$, test $S'=Y-a(m/b)$. Check the discriminant $S'^2-4N$ and verify that the integer roots $(S'\pm\sqrt{S'^2-4N})/2$ exceed one and multiply to $N$. The wider search removes the old interval filter and denominator cutoff.
+
+\head{Why the original successes survive}
+Write the following fraction in lowest terms:
+\[
+ g=\gcd(m,s-S),\qquad \frac{Y-S}{m}=\frac{a}{b},\qquad b=\frac{m}{g}.
+\]
+Its distance from $(Y-C)/m$ is $|S-C|/m$. If $2m|S-C|<g^2$, that distance is less than $1/(2b^2)$, so Legendre's theorem [2] gives a convergent. For the original midpoint, $|S-C|\le R$ on the original interval. The original implementation tested only $2Rb^2<m$, equivalent to $g^2>2Rm$. Thus the old condition suffices and is necessary for the old code. For $s=N+1$ and $m=M$, $g=G$.
+
+The prime number theorem bounds the largest prime needed here by a polynomial in $n$. Direct prime generation and Euclid's algorithm therefore cost polynomially many bit operations, including setup. Unsuccessful trials yield no exclusion beyond their stated tests.
+
+\head{Complete the calculation for every positive integer}
+If no shortcut succeeds, cover $2$ through $\lfloor\sqrt N\rfloor$ with blocks of $d$ consecutive integers. At each full block start $x$ compute
+\[
+ P_d(x)=\prod_{i=0}^{d-1}(x+i)\pmod N .
+\]
+A proper gcd splits $N$. A gcd equal to $N$ calls for a scan of that block. Check the short tail directly. Every composite has a prime divisor in the covered range. Repeating on both pieces gives all prime factors. The factor list for 1 is empty.
+
+With $d$ about $N^{1/4}$, Strassen's product and remainder trees [3] take $\widetilde O(N^{1/4})$ bit operations with fast arithmetic. At 2,048 bits, $d$ alone is about $2^{512}$. The reference Python code caps $d$ at 4,096 by default and uses additional batches. The theoretical estimate does not describe this capped version. No large control ran this fallback.
+\newpage
+\qhead{03 \quad / \quad VERIFICATION}{How much the extension buys}
+The small test sets are exhaustive. The same 24 large synthetic products were reused across versions. The verification code checks accepted factors against the generating values after the product-only stage.
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+Input set & Count & Original & Wider & Complete \\\midrule
+Balanced odd pairs &793&58&589&793\\
+All distinct odd pairs &12,093&58&978&12,093\\
+Patterned large pairs &12&12&12&Skipped\\
+Ordinary large pairs &12&0&0&Skipped\\\bottomrule
+\end{tabular}
+\end{center}
+Small cases have product at most 65,536. The first row is a subset of the second. Each large group has four products per width at 2,048, 4,096 and 8,192 bits. The controls use probable primes. The complete column includes both stages.
+
+\head{Separate the improvements}
+On the 793 balanced pairs, testing the first sum with the correct residue modulo 4 succeeds 390 times. The wider continued fractions alone succeed 520 times. The tests overlap in 321 cases, giving 589 distinct successes. These are development results. The revised stage tries more candidates.
+
+The complete routine reproduced the prime factors of every integer from 1 through 65,536, including primes, repeated factors and products of more than two primes. An independent smallest-prime-factor sieve supplied the answers. The polynomial code also passed 120 comparisons against direct evaluation and ten larger block checks.
+
+\head{Could better choices of small primes fix the old rule?}
+Allow any product $m$ of primes through one million with arbitrary powers. Let $D$ be the part of $(p-1)(q-1)$ supported on those primes, with their full multiplicities. With $s=N+1$ and the original interval, the best possible score is exactly
+\[
+ \max_m \frac{\gcd(m,(p-1)(q-1))^2}{m}=D.
+\]
+Indeed, the score is at most the gcd itself, which divides $D$. Setting $m=D$ attains equality. This gives the method the benefit of hindsight. A score above $2R$ is necessary to pass the original cutoff.
+\begin{center}\small
+\begin{tabular}{rrrr}\toprule
+Control bits & Most bits in $D$ & Bits in $2R$ & Possible old hit \\\midrule
+2,048&57&1,021&No\\
+4,096&53&2,045&No\\
+8,192&111&4,093&No\\\bottomrule
+\end{tabular}
+\end{center}
+This retrospective diagnostic used all 78,498 primes up to one million. It covers every modulus supported on those primes, including choices made with the factors in hand.
+\newpage
+\qhead{04 \quad / \quad MATHEMATICAL LIMIT}{A bound for the wider shortcut}
+\small
+Let $X=2^h$ for $h=1{,}024$, $2{,}048$ or $4{,}096$. Sample uniform ordered pairs of distinct $h$-bit primes with $pq\ge X^2/2$. There are at least $X^2/(50h^2)$ such pairs. Indeed, $[3X/4,X)$ contains more than $X/(5h)$ primes by the explicit bounds [1]. Set $e=\lfloor7h/10\rfloor$, $H=2^e$.
+
+\head{Near a tested center}
+If $|S-C|\le H$, then $|S-\lambda\sqrt N|\le2H$ for $\lambda=2$ or $1+3/(2\sqrt2)$, accounting for rounding. The first mod-4 test is also included. For fixed $p$, put $u=\sqrt{q/p}$. The polynomial $u^2-\lambda u+1$ has two real roots counting multiplicity. The product of the two distances is at most $4H/X$. One root $r$ thus satisfies $|u-r|\le2\sqrt{H/X}$.
+
+Since $u,r\le2$, $|q-pr^2|\le8\sqrt{HX}$. For each $p$, at most $17\sqrt{HX}$ integers qualify per root. There are at most four roots across both centers. Dividing by the population gives at most $3{,}400h^2\sqrt{H/X}$.
+
+\head{Far from the centers}
+Every convergent $a/b$ has error less than $1/b^2$. A far hit therefore needs $H<|S-C|<g^2/m\le g$. Allow any modulus supported on primes through one million. Let $D(v)$ retain the full powers of these primes in $v$. For a hit, at least one of $D(p-1)D(q-1)$ and $D(p+1)D(q+1)$ exceeds $H$.
+\[
+ \sum_{v=1}^X D(v)^{1/3}\le X\prod_{\ell\le10^6,\ \ell\ \mathrm{prime}}(1-\ell^{-2/3})^{-1}< X\,2^{45}.
+\]
+Sum $d^{1/3}$ over eligible divisors $d$ of each $v$ and use $\lfloor X/d\rfloor\le X/d$. The code checks the product bound by upward integer rounding. Cubic-root weighting over pairs and a union bound over signs give the second term below.
+\[
+ \Pr(\text{hit})\le3{,}400h^2\,2^{(e-h)/2}+100h^2\,2^{90-e/3}.
+\]
+The bounds for 2,048, 4,096 and 8,192 bits are below $2^{-120},2^{-273},2^{-578}$ respectively. These restrict the specified predictions and centers only.
+
+\head{Some input-dependent moduli}
+For a fixed nonzero integer polynomial $F$ of polynomial degree and coefficient bit length in $h$, allow any $m$ dividing a nonzero $F(N)$. A far hit forces a gcd of $m$ with $p\pm1$ or $q\pm1$ above $\sqrt H$. Fix $q$. The gcd on the $p$ side divides $F(\mp q)$, whose length is polynomial. Except for polynomially many roots this gives at most $h^c$ primes for some $c\ge1$. Use the same divisor sum with exponent $1/(2c)$. The log of its product is $O(\sqrt h)$ by summing $j^{-1+1/(2c)}$ up to $h^c$. The $\sqrt H$ threshold gives an exponentially small tail. Exchange $p$ and $q$ for the other side.
+\par\smallskip
+\href{https://doi.org/10.1215/ijm/1255631807}{[1] Rosser and Schoenfeld (1962), p. 69, (3.3)--(3.4).}\quad
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/DiophantineApproximation/ContinuedFractions.html}{[2] Legendre's theorem.}\\
+\href{https://arxiv.org/pdf/1608.08766}{[3] Hittmeir (2016), Strassen's block evaluation.}
+\end{document}

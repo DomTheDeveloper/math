@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## Which products split quickly?
+
+[Reading page](sum-reconstruction/) · [Paper](sum-reconstruction/paper.pdf) · [LaTeX](sum-reconstruction/paper.tex) · [Reproduction package](sum-reconstruction/source.zip)
+
+The wider continued-fraction shortcut splits 589 of 793 small balanced products, up from 58. It misses all 12 ordinary large controls. The paper proves an explicit coverage bound for the tested predictions and includes a separate complete algorithm.
+
 ## Prime sums from parity coefficients
 
 [Reading page](parity-coefficients/) · [Paper](parity-coefficients/paper.pdf) · [LaTeX](parity-coefficients/paper.tex) · [Exact counts](parity-coefficients/counts.csv)

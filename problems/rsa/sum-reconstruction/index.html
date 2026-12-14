@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which products split quickly? | Dom the Developer</title>
+<meta name="author" content="Dom the Developer">
+<meta name="description" content="Continued fractions for semiprimes, an explicit bound on the share covered and a reproducible complete integer factorization reference.">
+<link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/sum-reconstruction/">
+<style>
+:root{color-scheme:light;--ink:#153449;--green:#006955;--muted:#455c69;--line:#cadad9}
+*{box-sizing:border-box}body{font:1.1rem/1.58 Georgia,serif;color:var(--ink);background:#fff;max-width:52rem;margin:auto;padding:clamp(1rem,5vw,3rem)}nav,table,footer,.by,.links,.aside{font-family:system-ui,sans-serif}
+nav,footer{font-size:.91rem;color:var(--muted)}header{margin:2.2rem 0 1.3rem}a{color:var(--green);text-underline-offset:.18em}a:focus-visible{outline:3px solid #c36832;outline-offset:.22rem}h1,h2{line-height:1.14;letter-spacing:-.02em;text-wrap:balance}h1{font-size:clamp(2rem,6vw,3.2rem);margin:0 0 .8rem}h2{font-size:1.6rem;margin:1.85rem 0 .65rem}p{margin:.7rem 0}.by{color:var(--green);font-size:.85rem;letter-spacing:.05em}.links{display:flex;flex-wrap:wrap;gap:.55rem 1.15rem;font-size:.97rem;border-block:1px solid var(--line);padding:.95rem 0;margin-top:1.4rem}
+.aside{border-left:4px solid var(--green);font-size:1rem;padding:.9rem 1rem;background:#eef7f4;margin:1.25rem 0}table{border-collapse:collapse;width:100%;font-size:clamp(.8rem,2.7vw,1rem);line-height:1.35;font-variant-numeric:tabular-nums}th,td{text-align:right;vertical-align:bottom;border-bottom:1px solid var(--line);padding:.65rem .28rem}th:first-child,td:first-child{text-align:left}thead{color:var(--muted)}td:nth-child(2){color:var(--green);font-weight:650}footer{margin-top:2.2rem;padding-top:1rem;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<nav aria-label="Breadcrumb"><a href="../../../">Mathematics work</a> / <a href="../">Integer factorization</a></nav>
+<main>
+<header>
+<h1>Which products split quickly?</h1>
+<p class="by">Dom the Developer &nbsp; · &nbsp; 13 December 2026 &nbsp; · &nbsp; Research draft</p>
+<p>Hold one prime fixed at 251. The first sum rule splits 251 × 463, a wider rule also splits 251 × 461, and 251 × 457 reaches the full search. What changed when the second prime moved by just a few units?</p>
+<div class="links"><a href="paper.pdf">Read the paper</a><a href="paper.tex">LaTeX</a><a href="source.zip">Download the study</a><a href="results.csv">Large test results</a><a href="checks.txt">Verification record</a></div>
+</header>
+<h2>Small prime divisors explain the first rule</h2>
+<p>The first prediction for the sum is <i>N</i> + 1. Its error is exactly (<i>p</i> − 1)(<i>q</i> − 1). Each small prime dividing this error gives a correct residue. A continued fraction can recover the sum even without knowing which guesses were correct.</p>
+<p>The wider calculation also tries −(<i>N</i> + 1), which picks up divisors of (<i>p</i> + 1)(<i>q</i> + 1). It tries several moduli and two estimates of the sum.</p>
+<h2>What the product alone yielded</h2>
+<table><thead><tr><th>Inputs</th><th>Original</th><th>Wider</th><th>Tested</th></tr></thead><tbody>
+<tr><td>Small balanced pairs</td><td>58</td><td>589</td><td>793</td></tr>
+<tr><td>All small odd pairs</td><td>58</td><td>978</td><td>12,093</td></tr>
+<tr><td>Large patterned pairs</td><td>12</td><td>12</td><td>12</td></tr>
+<tr><td>Large controls</td><td>0</td><td>0</td><td>12</td></tr>
+</tbody></table>
+<p>The first row is a subset of the second. Both use distinct odd primes with product at most 65,536. Each large group includes four synthetic examples at each of 2,048, 4,096 and 8,192 bits.</p>
+<div class="aside"><strong>Scope.</strong> The separate exhaustive fallback covers all positive integers and was verified through 65,536. Its worst-case cost is exponential in bit length. The large runs tested only the shortcut.</div>
+<h2>Reproduce the checks</h2>
+<p>Extract the <a href="source.zip">source archive</a> and run <code>python3 check.py</code> with Python 3.12. The <a href="semiprimes.py">reference calculation</a> receives only the product. A separate <a href="check.py">checker</a> compares its results with the generating factors and an independent sieve.</p>
+</main>
+<footer><a href="../">Integer factorization</a> &nbsp; · &nbsp; <a href="https://domthedeveloper.com/">Dom the Developer</a></footer></body></html>
