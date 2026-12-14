@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime sums from parity coefficients | Dom the Developer</title>
+<meta name="author" content="Dom the Developer">
+<meta name="description" content="A conditional reduction for balanced semiprimes, with exact parity budgets, collision counts and a distinction between reconstruction and coefficient extraction.">
+<link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/parity-coefficients/">
+<style>
+:root{color-scheme:light;--ink:#153449;--green:#006955;--muted:#455c69;--line:#cadad9}
+*{box-sizing:border-box}body{font:1.1rem/1.58 Georgia,serif;color:var(--ink);background:#fff;max-width:52rem;margin:auto;padding:clamp(1rem,5vw,3rem)}nav,table,footer,.by,.links,.aside{font-family:system-ui,sans-serif}
+nav,footer{font-size:.91rem;color:var(--muted)}header{margin:2.2rem 0 1.3rem}a{color:var(--green);text-underline-offset:.18em}a:focus-visible{outline:3px solid #c36832;outline-offset:.22rem}h1,h2{line-height:1.14;letter-spacing:-.02em;text-wrap:balance}h1{font-size:clamp(2rem,6vw,3.2rem);margin:0 0 .8rem}h2{font-size:1.6rem;margin:1.85rem 0 .65rem}p{margin:.7rem 0}.by{color:var(--green);font-size:.85rem;letter-spacing:.05em}.links{display:flex;flex-wrap:wrap;gap:.55rem 1.15rem;font-size:.97rem;border-block:1px solid var(--line);padding:.95rem 0;margin-top:1.4rem}
+.aside{border-left:4px solid var(--green);font-size:1rem;padding:.9rem 1rem;background:#eef7f4;margin:1.25rem 0}table{border-collapse:collapse;width:100%;font-size:clamp(.8rem,2.7vw,1rem);line-height:1.35;font-variant-numeric:tabular-nums}th,td{text-align:right;vertical-align:bottom;border-bottom:1px solid var(--line);padding:.65rem .28rem}th:first-child,td:first-child{text-align:left}thead{color:var(--muted)}td:nth-child(2){color:var(--green);font-weight:650}footer{margin-top:2.2rem;padding-top:1rem;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<nav aria-label="Breadcrumb"><a href="../../../">Mathematics work</a> / <a href="../">Integer factorization</a></nav>
+<main>
+<header>
+<h1>Prime sums from parity coefficients</h1>
+<p class="by">Dom the Developer &nbsp; · &nbsp; 13 December 2026 &nbsp; · &nbsp; Research draft</p>
+<p>For a product of two distinct odd primes of equal bit length, how many yes-or-no answers would determine the two primes? This paper uses parity questions about divisors in residue classes.</p>
+<div class="links"><a href="paper.pdf">Read the paper (PDF)</a><a href="paper.tex">LaTeX</a><a href="counts.csv">Exact prime sets (CSV)</a><a href="README.md">Results and scope</a></div>
+</header>
+<section>
+<h2>How many answers suffice?</h2>
+<p>The construction assumes that an input with 2<i>h</i> bits has two <i>h</i>-bit prime factors. It specifies every question using just the product and its bit length. A parity answer says whether the number of divisors selected by a periodic rule is odd.</p>
+<table aria-label="Sufficient answer counts for the smaller sets">
+<thead><tr><th>Product<br>bits</th><th>Binary<br>answers</th><th>Auxiliary<br>primes</th><th>Largest<br>prime</th></tr></thead>
+<tbody><tr><td>2,048</td><td>925</td><td>111</td><td>4,093</td></tr><tr><td>4,096</td><td>1,871</td><td>198</td><td>8,191</td></tr><tr><td>8,192</td><td>3,777</td><td>357</td><td>16,381</td></tr></tbody>
+</table>
+<p class="aside"><strong>The open step is computing the answers.</strong> The counts describe sufficient information under the stated assumptions. They give no runtime guarantee. General recovery at these widths remains open in this work.</p>
+</section>
+<section>
+<h2>What a collision tells us</h2>
+<p>The construction assigns a sign to each odd divisor so its signed value is one modulo four. When the two signed factors have the same residue at an auxiliary prime, their binary contributions cancel. The prime then divides their difference. Its square divides the discriminant, which constrains the missing part of the signed sum.</p>
+</section>
+<section>
+<h2>What was actually checked</h2>
+<p><strong>Products alone.</strong> All 7,995 cases passed for the even product lengths from 12 through 22 bits. Of those, 5,729 had a collision. Independent enumeration matched 92,274,688 individual coefficients. <a href="small-checks.csv">Small-case counts (CSV)</a></p>
+<p><strong>Supplied answers.</strong> All six deliberately structured controls passed reconstruction. These tests used 984 answers at 2,048 bits and 1,931 at 4,096 bits. The larger sets reduce the lattice dimension. Their answers were calculated using the known factors. <a href="controls.csv">Control results (CSV)</a></p>
+<p><strong>8,192 bits.</strong> Only the information requirements were calculated. There was no recovery trial at this size.</p>
+</section>
+</main>
+<footer><a href="../">RSA and integer factorization</a> &nbsp; · &nbsp; <a href="https://domthedeveloper.com/">Dom the Developer</a> &nbsp; · &nbsp; <a href="SHA256SUMS">Checksums</a></footer>
+</body></html>

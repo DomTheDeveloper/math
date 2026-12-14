@@ -1,0 +1,7 @@
+product_bits,case,mask_bits_supplied,auxiliary_primes,erased_primes,erased_product_bit_length,shift_count_bit_length,lattice_dimension,correct
+2048,baseline,984,117,2,4,1,0,1
+2048,repeated,984,117,29,173,107,3,1
+2048,heavy,984,117,53,389,323,7,1
+4096,baseline,1931,203,1,2,1,0,1
+4096,repeated,1931,203,49,342,276,7,1
+4096,heavy,1931,203,91,763,697,13,1

@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## Prime sums from parity coefficients
+
+[Reading page](parity-coefficients/) · [Paper](parity-coefficients/paper.pdf) · [LaTeX](parity-coefficients/paper.tex) · [Exact counts](parity-coefficients/counts.csv)
+
+For balanced products, 925, 1,871 and 3,777 binary answers suffice at 2,048, 4,096 and 8,192 bits respectively. Efficient evaluation of those answers remains open. The paper separates product-only tests on 7,995 small cases from six large controls using supplied answers.
+
 ## Classical Semiprime Recovery and the Cost of a Checkpoint
 
 [Reading page](pq-solver/) · [Paper](pq-solver/paper.pdf) · [LaTeX](pq-solver/paper.tex) · [Original study](pq-solver/source.zip) · [Benchmark](pq-solver/benchmark.zip)

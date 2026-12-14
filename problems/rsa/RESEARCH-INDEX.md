@@ -1,5 +1,7 @@
 # Research threads and their outcomes
 
+[Prime sums from parity coefficients](parity-coefficients/) uses collisions between signed residues to constrain the discriminant. For balanced products, 925, 1,871 and 3,777 binary answers suffice at 2,048, 4,096 and 8,192 bits respectively. Efficient evaluation of those answers remains open. [Paper](parity-coefficients/paper.pdf) · [Test scope](parity-coefficients/README.md)
+
 [Classical Semiprime Recovery and the Cost of a Checkpoint](pq-solver/) proves a one-gcd checkpoint rule, a conditional random-base law and an unconditional limit for two fixed order chains. The six matched comparisons cover 60–70 decimal digits. General large-input speed remains unresolved. [Paper](pq-solver/paper.pdf) · [Source](pq-solver/paper.tex) · [Verification](pq-solver/README.md).
 
 [Exact Semiprime Coordinates](semiprime-coordinates/) gives exact input-only expressions for the original row index and an alternative integer-pair coordinate, whose evaluation is polynomial-time equivalent to factor retrieval on distinct-prime semiprimes. It proves prescribed-time motion equivalences, a stable false equilibrium at sqrt(221), and a scoped optical contrast bound. The independent 300-pair coordinate audit is distinct from the earlier collision census. [PDF](semiprime-coordinates/paper.pdf) · [LaTeX](semiprime-coordinates/paper.tex) · [Verification scope](semiprime-coordinates/verification.md). Fast selected-coordinate evaluation remains unresolved.
