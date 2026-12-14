@@ -36,7 +36,7 @@ footer{margin-top:2.3rem;padding:1rem 0;border-top:1px solid var(--line)}
 <h1>One bit of a semiprime</h1>
 <p class="by"><a href="https://domthedeveloper.com/">Dom the Developer</a> · December 14, 2026</p>
 <p>For a product <i>N</i> of two distinct odd primes, how much work does it take to determine the first bit of a particular parity code? The answer depends on what we can learn about the two factors.</p>
-<div class="row"><a href="paper.pdf">Read the paper</a><a href="benchmark.pdf">Timing supplement</a><a href="checks.zip">Paper checks</a><a href="paired.zip">Paired experiments</a></div>
+<div class="row"><a href="paper.pdf">Read the paper</a><a href="four-methods.pdf">Latest timings</a><a href="benchmark.pdf">First supplement</a><a href="checks.zip">Paper checks</a><a href="paired.zip">Paired experiments</a><a href="four-methods.zip">Four methods</a></div>
 <div class="eq">
 <p>For <i>N</i> ≡ 5 (mod 32), consider the congruence</p>
 <p class="formula"><i>x</i>⁵ − 4<i>x</i>³ + 2<i>x</i> ≡ 0 (mod <i>N</i>).</p>
@@ -44,7 +44,20 @@ footer{margin-top:2.3rem;padding:1rem 0;border-top:1px solid var(--line)}
 </div>
 <p>The products 2,064,773 and 2,064,869 share their top 14 bits and both satisfy the residue condition. Direct enumeration gives five roots for the first product and only zero for the second. RSA-280 and RSA-2048 share this residue condition too. Their actual root counts remain unknown in this work.</p>
 <p>The paper proves a degree-five threshold for exact root counts in a restricted model using fixed polynomials and limited product data. It also derives a geometric bound for covering divisor candidates by linear bands. Neither result rules out other algorithms that use the whole integer.</p>
-<h2>When both factors are known</h2>
+<h2>Binary answers from two known primes</h2>
+<p>In a second set of 96 balanced products, two independent carry chains and vector shifts brought the median time for 2,043 binary answers to <strong>0.563 µs</strong>. This method, labeled ADX below, beat the earlier packed implementation on all 96 products. Both primes were in memory. All 114,208 answers matched an independent calculation.</p>
+<table>
+<caption>Single-thread ADX results on 32 new pairs at each width</caption>
+<thead><tr><th scope="col">Product bits</th><th scope="col">Bits out</th><th scope="col">Median</th><th scope="col">Under 1 µs</th></tr></thead>
+<tbody>
+<tr><td>2,048</td><td>507</td><td>0.119 µs</td><td>99.94%</td></tr>
+<tr><td>4,096</td><td>1,019</td><td>0.201 µs</td><td>99.89%</td></tr>
+<tr><td>8,192</td><td>2,043</td><td>0.563 µs</td><td>99.27%</td></tr>
+</tbody></table>
+<small>The median summarizes per-pair medians. The last column counts individual calls across all 6,432 measurements per width. The code uses ADX and AVX-512 on a shared Xeon Platinum 8573C. The factors are probable primes of equal width.</small>
+<p>At 8,192 bits, vector arithmetic in base 2<sup>52</sup> gave a lower median of 0.5085 µs. It finished under a microsecond on 71.97% of calls. The 95th percentile was 1.354 µs for that method and 0.667 µs for ADX. The <a href="four-methods.pdf">one-page comparison</a> and <a href="four-methods.zip">reproduction archive</a> include the slower results as well.</p>
+<p>When given only the products, the two structural shortcuts recovered <strong>0 of 192</strong> pairs across the two large sets.</p>
+<h2>First comparison with both factors supplied</h2>
 <p>A new calculation divides one 64-bit word at a time. All 114,208 adjacent bits agreed with the independent reference on 96 fresh products. The two programs received the same factors in memory.</p>
 <table>
 <caption>Median time for a single call, 32 products per width</caption>
@@ -73,6 +86,7 @@ footer{margin-top:2.3rem;padding:1rem 0;border-top:1px solid var(--line)}
 <ul>
 <li><a href="paper.tex">Paper source</a> · <a href="benchmark.tex">Supplement source</a> · <a href="SHA256SUMS">File checksums</a></li>
 <li><a href="Binary_Timings.csv">Paper timings</a> · <a href="Algebraic_Probes.csv">Root conditions for 28 products</a></li>
+<li><a href="Four_Methods.csv">Four implementations</a> · <a href="Call_Distributions.csv">Individual call distributions</a></li>
 <li><a href="Per_Call.csv">Individual calls</a> · <a href="Supplied_Pairs.csv">Warm batches</a> · <a href="Original_Masks.csv">Original parity labels</a></li>
 <li><a href="Search_Timings.csv">Paired searches and tail times</a> · <a href="https://github.com/DomTheDeveloper/math/tree/main/problems/rsa/one-bit">Repository</a></li>
 </ul>

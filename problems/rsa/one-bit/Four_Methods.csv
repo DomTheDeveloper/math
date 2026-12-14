@@ -1,0 +1,4 @@
+bits,pairs,answers,newton_us,packed_us,ifma52_us,adx_us,newton_over_adx,packed_over_adx,adx_pair_wins_vs_packed,adx_calls,adx_under_1us,adx_all_calls_median_us,adx_all_calls_p95_us,adx_all_calls_p99_us,adx_max_us
+2048,32,507,1.7315,0.207,0.198,0.119,14.51058,1.74998,32,6432,6428,0.119,0.166,0.244,93.639
+4096,32,1019,2.5665,0.391,0.289,0.201,12.79802,1.94816,32,6432,6425,0.201,0.251,0.344,4046.952
+8192,32,2043,4.858,0.971,0.5085,0.563,8.63074,1.72566,32,6432,6385,0.564,0.667,0.828,15814.839
