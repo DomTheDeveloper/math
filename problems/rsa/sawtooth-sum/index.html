@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Dom the Developer">
+<meta name="description" content="A verified finite search for the sum of two distinct primes when their ratio is below two and their product fits in 64 bits.">
+<link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/sawtooth-sum/">
+<title>Prime sums in sawtooth order | Dom the Developer</title>
+<style>
+:root{color-scheme:light;--ink:#152d46;--teal:#006c65;--rule:#cddfdd}
+*{box-sizing:border-box}body{font:1.12rem/1.6 Georgia,serif;margin:auto;max-width:48rem;padding:clamp(1.2rem,5vw,3.5rem);color:var(--ink)}
+a{color:var(--teal);text-underline-offset:.17em}a:focus-visible{outline:3px solid currentColor}nav,footer,.links,.by,table{font:.93rem/1.6 system-ui,sans-serif}
+h1,h2{line-height:1.15;text-wrap:balance}h1{font-size:clamp(2rem,6vw,3.2rem);margin:2.25rem 0 .75rem}h2{margin-top:2rem}
+.links{display:flex;gap:.6em 1.3em;flex-wrap:wrap;font-weight:600;padding:1em 0;border-block:1px solid var(--rule)}
+.eq{background:#e9f6f2;color:var(--teal);text-align:center;font-size:1.35em;padding:.6rem .2rem}
+table{width:100%;border-collapse:collapse}th,td{padding:.55em 0;text-align:left;border-bottom:1px solid var(--rule)}td:last-child,th:last-child{text-align:right;padding-left:1em}
+footer{border-top:1px solid var(--rule);margin-top:2.25rem;padding-top:1em}
+table{font-variant-numeric:tabular-nums}td,th{padding-right:.4em}.fig{width:100%;height:auto;display:block}.cap{font:.92rem/1.5 system-ui,sans-serif}figure{margin:1rem 0}td:last-child,th:last-child{padding-left:0;padding-right:0}@media(max-width:420px){table{font-size:.81rem}} </style></head><body>
+<nav><a href="../../../">Mathematics work</a> / <a href="../">RSA and factorization</a></nav>
+<main><h1>Prime sums in sawtooth order</h1>
+<p class="by"><a href="https://domthedeveloper.com/">Dom the Developer</a> · December 14, 2026</p>
+<p>Given only <i>N</i> = <i>pq</i>, how quickly can we find <i>p</i> + <i>q</i>? A finite search covers every product of distinct primes with <i>N</i> &lt; 2<sup>64</sup> and 1 &lt; <i>p/q</i> &lt; 2.</p>
+<div class="links"><a href="paper.pdf">Read the paper</a><a href="paper.tex">LaTeX edition</a><a href="checks.zip">Code and data</a><a href="SHA256SUMS">Checksums</a></div>
+<h2>One tooth at a time</h2>
+<p>Fix the larger prime <i>p</i> and list all smaller primes <i>q</i> in increasing order. The product rises <i>p</i> times as much as the sum at each step. When the next tooth starts, <i>q</i> returns to 2.</p>
+<figure><img class="fig" src="sawtooth.svg" alt="The first 36 pairs. At index 28 the pair (19,17) gives 323 and 36. The next pair (23,2) gives 46 and 25."><figcaption class="cap">The upper panel uses one scale for both quantities. The lower panel magnifies the sum over the same indices.</figcaption></figure>
+<p>Knowing the tooth would reveal <i>p</i>. The search starts from the product alone, using the identity</p>
+<p class="eq"><i>S</i> − 2√<i>N</i> = (√<i>p</i> − √<i>q</i>)².</p>
+<p>The gap shrinks as <i>q</i> increases. The modular step size can also change. From index 48 to 49 the step falls from 24 to 4, so the correct sum moves from the first candidate to the third.</p>
+<h2>How the search widens</h2>
+<p>For each selected pair of weights <i>a</i> and <i>b</i>, the method checks up to 65,536 possible values of <i>ap</i> + <i>bq</i>. The largest plan uses 87 pairs of weights. Integer inequalities certify that these plans cover the promised ratios.</p>
+<table><thead><tr><th>Product bits</th><th>Sums recovered</th><th>Median call</th></tr></thead><tbody>
+<tr><td>48</td><td>2,000 / 2,000</td><td>74 µs</td></tr>
+<tr><td>56</td><td>2,000 / 2,000</td><td>254 µs</td></tr>
+<tr><td>64</td><td>2,000 / 2,000</td><td>1.46 ms</td></tr>
+<tr><td>128</td><td>0 / 100</td><td>No sum</td></tr>
+<tr><td>2,048</td><td>0 / 4</td><td>No sum</td></tr>
+</tbody></table>
+<p>Times exclude setup. The larger trials reused the 64-bit plans beyond their proven range.</p>
+<p><a href="https://github.com/DomTheDeveloper/math/tree/main/problems/rsa/sawtooth-sum">Verification instructions and files on GitHub</a></p>
+</main><footer><a href="../">More factorization research</a> · <a href="https://domthedeveloper.com/">Dom the Developer</a></footer>
+</body></html>

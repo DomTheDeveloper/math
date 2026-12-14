@@ -1,0 +1,257 @@
+\documentclass[letterpaper,11pt]{article}
+\usepackage[margin=.92in,headheight=22pt,headsep=16pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,fancyhdr,tikz}
+\usetikzlibrary{plotmarks}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152D46}
+\definecolor{teal}{HTML}{006C65}
+\definecolor{soft}{HTML}{526678}
+\definecolor{grid}{HTML}{CBD6DD}
+\definecolor{wash}{HTML}{EDF6F5}
+\hypersetup{pdftitle={Prime sums in sawtooth order},pdfauthor={Dom the Developer},
+  pdfsubject={A finite coverage proof for balanced semiprimes below 2 to the power 64},
+  pdfcreator={Dom the Developer},colorlinks=true,urlcolor=teal,linkcolor=teal}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}Dom the Developer}
+\fancyhead[R]{\sffamily\footnotesize\bfseries\color{teal}NUMBER THEORY\enspace/\enspace SAWTOOTH SEARCH}
+\fancyfoot[L]{\sffamily\footnotesize\color{soft}Prime sums in sawtooth order}
+\fancyfoot[R]{\sffamily\footnotesize\color{soft}14 December 2026\qquad\color{ink}\bfseries\thepage\enspace/\enspace 4}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{grid}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.16}
+\newcommand{\hd}[2]{\par\addvspace{10pt}{\color{ink}\sffamily\bfseries\Large{\color{teal}#1}\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhd}[1]{\par\addvspace{8pt}{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\focus}[1]{\par\addvspace{7pt}\begingroup\setlength{\fboxsep}{10pt}\colorbox{wash}{%
+  \begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\color{ink}#1\end{minipage}}\par\endgroup}
+\newcommand{\kw}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\cl}[1]{\left\lceil #1\right\rceil}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont Prime sums in sawtooth order\par}
+{\sffamily\color{soft}Dom the Developer \quad\textbar\quad 14 December 2026\par}
+\medskip
+When the larger prime stays fixed, the product and sum trace the same shape at
+different scales. Can we recover the sum when the product is all we know?
+For a bounded family, a finite collection of weighted sums gives an exact answer.
+\focus{\kw{Theorem.}\enspace Let $N=pq<2^{64}$ for distinct primes $p>q$ with
+$1<p/q<2$. Given only $N$, the search below returns $S=p+q$ using at most
+\textbf{87 weight pairs}, each with a window of \textbf{65,536 positions}.
+The bound follows from a finite interval certificate. Its optimality is unknown.}
+\hd{1}{What the index tells us}
+Write $P_j$ for the $j$th prime, with $P_1=2$, and $T_t=t(t+1)/2$. Starting at
+$i=1$, choose $t$ so that $T_{t-1}<i\le T_t$, then set $j=i-T_{t-1}$.
+Tooth $t$ fixes $p=P_{t+1}$ while $q=P_j$ runs through all smaller primes.
+\[
+ N_i=pq,\qquad S_i=p+q,\qquad N_i=pS_i-p^2 .
+\]
+\begin{center}
+\begin{tikzpicture}[x=12.20pt,y=1pt,yscale=1.32,font=\sffamily\footnotesize]
+\foreach \t in {3.5,6.5,10.5,15.5,21.5,28.5}
+   {\draw[grid,densely dashed] (\t,0)--(\t,157);}
+\foreach \y/\v in {0/0,32/20,64/40,90/0,120/200,150/400}
+   {\draw[grid,line width=.35pt] (1,\y)--(36,\y);
+    \node[left=3pt,soft] at (1,\y) {\v};}
+\node[anchor=west,ink,fill=white,inner sep=3pt] at (1,138) {\bfseries Product\enspace $N=pq$};
+\node[anchor=west,teal,fill=white,inner sep=3pt] at (1,54) {\bfseries Sum\enspace $S=p+q$};
+\begin{scope}[shift={(0,90)},y=.15pt]
+\draw[ink,very thick,line join=round] plot[mark=*,mark size=1.35pt] coordinates
+{(1,6)(2,10)(3,15)(4,14)(5,21)(6,35)(7,22)(8,33)(9,55)(10,77)(11,26)(12,39)(13,65)(14,91)(15,143)(16,34)(17,51)(18,85)(19,119)(20,187)(21,221)(22,38)(23,57)(24,95)(25,133)(26,209)(27,247)(28,323)(29,46)(30,69)(31,115)(32,161)(33,253)(34,299)(35,391)(36,437)};
+\end{scope}
+\begin{scope}[y=1.6pt]
+\draw[teal,very thick,line join=round] plot[mark=square*,mark size=1.35pt] coordinates
+{(1,5)(2,7)(3,8)(4,9)(5,10)(6,12)(7,13)(8,14)(9,16)(10,18)(11,15)(12,16)(13,18)(14,20)(15,24)(16,19)(17,20)(18,22)(19,24)(20,28)(21,30)(22,21)(23,22)(24,24)(25,26)(26,30)(27,32)(28,36)(29,25)(30,26)(31,28)(32,30)(33,34)(34,36)(35,40)(36,42)};
+\end{scope}
+\foreach \i in {1,3,6,10,15,21,28,36} {\node[below=2pt,soft] at (\i,0) {\i};}
+\node[below=0pt,soft] at (18.5,-15) {Prime-pair index $i$};
+\end{tikzpicture}
+\end{center}
+\vspace{-5pt}
+{\small\kw{Figure 1.}\enspace The first 36 pairs share one index axis. Each dashed line marks a
+change of $p$. At $i=15$ and $16$, the pair changes from $(13,11)$ to $(17,2)$.
+The product falls from 143 to 34, and the sum falls from 24 to 19.\par}
+\medskip
+\subhd{From the first product to the sum}
+The first product of a tooth is $H=2p$, so its entire line satisfies
+$S_i=H/2+2N_i/H$. Finding $H$ for an unknown tooth would already give $p$.
+The search takes neither $i$ nor $H$ as input. Once it finds $S$, the roots
+of $z^2-Sz+N=0$ recover the two primes.
+
+\newpage
+\hd{2}{The first candidate and its exact error}
+All three methods assume that $N$ is the product of two distinct primes.
+They check divisibility by 2 and then by 3. If either divides $N$, the
+answer is the divisor plus its quotient. Henceforth assume $p>q>3$.
+
+Because $N+1-S=(p-1)(q-1)$, the sum lies in a known residue class.
+Both factors on the right are even. If $N\equiv3\pmod4$, one prime is
+$1$ modulo 4. Similarly, if $N\equiv2\pmod3$, one prime is $1$ modulo 3.
+Thus $S\equiv N+1\pmod M$, where
+\[
+ M=\begin{cases}8&N\equiv3\pmod4,\\4&\text{otherwise}\end{cases}
+ \quad\times\quad
+ \begin{cases}3&N\equiv2\pmod3,\\1&\text{otherwise}.\end{cases}
+\]
+The strict inequality $S>2\sqrt N$ gives the first candidate in that class.
+With $\bmod$ denoting the least nonnegative residue, set
+\[
+ L=\fl{\sqrt{4N}}+1,\qquad S_0=L+((N+1-L)\bmod M).
+\]
+Since $N$ is nonsquare, $0<S_0-2\sqrt N<M$. Subtract $2\sqrt N$ from
+$S=S_0+Mk$ and use $S-2\sqrt N=(\sqrt p-\sqrt q)^2$ to obtain
+\[
+ \boxed{\displaystyle k=\fl{\frac{(\sqrt p-\sqrt q)^2}{M}}.}
+\]
+The first candidate succeeds precisely when $(\sqrt p-\sqrt q)^2<M$.
+This identity explains the error using the hidden primes. The search
+computes $S_0$ from $N$ alone.
+
+\focus{\kw{A smaller gap can still take more steps.}\enspace For fixed $p$, the gap
+$(\sqrt p-\sqrt q)^2$ decreases as $q$ increases. When $M$ stays fixed,
+$k$ cannot rise. At indices 48 and 49, however, $p=31$ and $q$ changes
+from 5 to 7. The step $M$ falls from 24 to 4, so $k$ rises from 0 to 2.}
+\subhd{Certifying a candidate}
+For a candidate $s\ge S_0$, require $s<N+1$ and $s^2-4N=d^2$ for an integer
+$d$. The square root has the same parity as $s$, so $(s\pm d)/2$ are
+positive integers with product $N$. The strict upper bound excludes the
+trivial pair $(N,1)$. The promised factorization makes the remaining sum unique.
+
+The first miss occurs at $i=39$. Here $N=145$, $M=4$, $L=25$ and $S_0=26$.
+The discriminant is 96. Two steps later, $s=34$ gives $576=24^2$ and
+recovers the pair $(29,5)$.
+\subhd{Testing a full window}
+Let $W=65{,}536$. For $0\le k<W$, the discriminant of $S_0+Mk$ divided
+by $M^2$ is
+\[
+ (k+S_0/M)^2-4N/M^2.
+\]
+For every prime $\ell$ from 5 through 127, division uses inverses modulo
+$\ell$. A periodic bit mask keeps all square residues, including zero.
+Intersecting the masks preserves every true square. An integer square root
+checks each surviving candidate. The recorded masks occupied about 14.4\,MiB.
+Their construction, storage and processing costs grow with $W$.
+
+\newpage
+\hd{3}{A finite proof of coverage}
+For coprime positive weights $a,b$, set $U=ap$, $V=bq$, $X=abN$,
+$T=U+V$ and $x=\sqrt{p/q}$. The weighted gap factors exactly as
+\[
+ T-2\sqrt X=(\sqrt U-\sqrt V)^2
+            =q\bigl(\sqrt a\,x-\sqrt b\bigr)^2.
+\]
+A ratio $b/a$ near $p/q$ brings the weighted sum close to its lower bound
+even if the original sum lies far outside the unweighted window.
+\subhd{The weighted progression}
+For odd $X$, use the step from Section 2 with $X$ in place of $N$. For even
+$X$, exactly one of $U,V$ is even, since $N$ is odd and $\gcd(a,b)=1$.
+Use step 2, multiplied by 3 when $X\equiv2\pmod3$. In both cases the
+step $m$ divides $(U-1)(V-1)$, so $T\equiv X+1\pmod m$. Take
+\[
+ L_X=\cl{\sqrt{4X}}=\fl{\sqrt{4X-1}}+1,\qquad
+ T_0=L_X+((X+1-L_X)\bmod m).
+\]
+This ceiling permits equality when $X$ is square. Test $T_0+mk$ for
+$0\le k<W$ with the same masks. For each square discriminant, try both
+orders of the roots. Divide by the respective weights and accept only
+integral $p>q>1$ with $pq=N$. Return $p+q$.
+\subhd{Covering every admissible ratio}
+Put $h=\cl{\operatorname{bitlength}(N)/2}$. Since $q<\sqrt N<2^h$,
+the weighted gap is strictly less than $Wm$ whenever
+\[
+ (\sqrt a\,x-\sqrt b)^2\le \frac{Wm}{2^h}
+ \quad\Longleftrightarrow\quad
+ \left|x-\sqrt{b/a}\right|\le\sqrt{\frac{Wm}{2^h a}}.
+\]
+Then $T_0\ge2\sqrt X$ and $0\le T-T_0<Wm$, so the true $T$ is in the
+window. It suffices to cover $[1,\sqrt2]$ by these intervals.
+
+For each $h=1,\ldots,32$ and $r=N\bmod12$ in $\{1,5,7,11\}$, enumerate
+all reduced $b/a\in[1,2]$ with $a\le160$. The residue $r$ determines $m$
+for each pair. Round endpoints inward to a grid of spacing $2^{-48}$.
+Starting at 1, repeatedly choose the interval extending farthest right
+among those containing the current endpoint, until reaching $\sqrt2$.
+\focus{\kw{Certificate.}\enspace All 128 covers reach $\sqrt2$ with at most 87 intervals.
+For $h=32$, the four counts in residue order $1,5,7,11$ are
+\textbf{82, 81, 80 and 87}. The plans depend only on $h$ and $r$.}
+\subhd{Verifying the certificate}
+The checker starts with an endpoint of 1. Each saved interval must contain
+that endpoint and advance it strictly. At the end of the list the square
+of the endpoint must be at least 2. These tests rule out gaps.
+
+The checker verifies the congruence for all admissible
+prime residues modulo 24 and tests both ends of each covered segment.
+At an endpoint $y>0$, set $D=ay^2+b-Wm/2^h$. The inequality holds if
+$D\le0$ or $D^2\le4aby^2$. Clearing denominators makes this an integer
+test. Convexity of $(\sqrt a\,x-\sqrt b)^2$ covers the interior.
+This proves the theorem.\hfill$\square$
+
+\newpage
+\hd{4}{Measurements and limits}
+\subhd{One 64-bit product}
+For $N=10{,}400{,}000{,}182{,}200{,}000{,}287$, the first unweighted sum is
+$6{,}449{,}806{,}272$. At step 24, the true sum requires offset
+$6{,}258{,}074$, well beyond a single window. With $(a,b)=(67,103)$,
+the step remains 24 and the offset falls to $1{,}555$.
+\[
+ T=535{,}799{,}967{,}372+24\cdot1{,}555=535{,}800{,}004{,}692.
+\]
+The discriminant has square root $199{,}996{,}246$. Dividing the roots
+by their weights yields $4{,}000{,}000{,}007$ and $2{,}600{,}000{,}041$,
+with sum $6{,}600{,}000{,}048$.
+\subhd{Three searches on the same inputs}
+Each row uses the same deterministic sample stream for all three methods.
+The two distinct primes each have half the listed bit length, and the
+product must have the full length. Samples can repeat. SymPy uses
+probable-prime tests for large integers. Every returned sum matched $p+q$.
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+\kw{Bits}&\kw{Trials}&\kw{First guess}&\kw{One window}&\kw{Weighted}&\kw{Weighted median}\\
+\midrule
+48&2,000&16&1,718&2,000&74.07\,$\mu$s\\
+56&2,000&2&614&2,000&254.20\,$\mu$s\\
+64&2,000&1&162&2,000&1,462.65\,$\mu$s\\
+\midrule
+128&100&0&0&0&5,186.03\,$\mu$s\\
+2,048&4&0&0&0&9,247.85\,$\mu$s\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{-5pt}
+{\small\kw{Table 1.}\enspace The three middle columns count exact sums. For the last two
+rows the 64-bit plans exhausted their budget on every trial. Those medians
+measure time to return \file{None}. The four 2,048-bit trials are illustrative.\par}
+The machine-specific Python timings exclude input generation and setup.
+Masks and plans were warm. Mask initialization took 50.35\,ms in the
+weighted run. In a separate test of the first 100,000 sawtooth indices,
+the first guess succeeded 14,263 times and one window succeeded every time.
+\subhd{Why the guarantee stops at 64 bits}
+For a 1,024-bit $q$, even the generous choices $m=24$ and $a=1$ limit
+each interval's width to $2\sqrt{24W/2^{1023}}$. Covering the full
+continuous ratio range by this sufficient condition would require at least
+\[
+ \frac{\sqrt2-1}{2\sqrt{24W/2^{1023}}}\ \approx\ 2^{498.94}\quad\text{windows}.
+\]
+This bound concerns only that interval construction. It gives no general
+lower bound on factoring or adaptive searches and establishes no speed
+advantage over existing methods.
+
+{\small\kw{Reproduction.}\enspace With assertions enabled, run \file{check\_certificates.py}
+on \file{intervals.csv}. The recorded experiments used Python 3.12.16 and
+SymPy 1.14.0. Run \file{experiment.py}, \file{test\_ratios.py} and
+\file{compare.py} in separate processes.\par}
+{\small\kw{Related work.}\enspace This study applies weighted approximation and modular sieving
+from M.~Hittmeir, \href{https://arxiv.org/abs/2006.16729}{\emph{A time-space tradeoff for Lehman's
+deterministic integer factorization method}} (2020) and
+\href{https://arxiv.org/abs/2205.10074}{\emph{Integer factorization as subset-sum problem}} (2022).\par}
+\end{document}

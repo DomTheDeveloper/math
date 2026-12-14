@@ -1,0 +1,26 @@
+# Prime sums in sawtooth order
+
+Dom the Developer · 14 December 2026
+
+[Reading page](https://domthedeveloper.com/math/problems/rsa/sawtooth-sum/) · [Paper](paper.pdf) · [LaTeX](paper.tex) · [Reproduction package](checks.zip) · [Checksums](SHA256SUMS)
+
+![Product and sum of the first 36 prime pairs in sawtooth order](sawtooth.svg)
+
+A set of 128 interval certificates covers the factor ratios of every product of distinct primes with $N<2^{64}$ and $1<p/q<2$. The largest plan uses 87 weighted sums with up to 65,536 positions each. The solver receives only the product.
+
+All 6,000 draws across 48, 56 and 64 bits were recovered. The same fixed plans missed 100 of 100 ordinary 128-bit samples and four of four 2,048-bit samples. No general speedup is claimed.
+
+## Verify the result
+
+Use Python 3.10 or later with assertions enabled. Only the sampling scripts require SymPy.
+
+```sh
+sha256sum -c SHA256SUMS
+unzip checks.zip -d checks
+cd checks
+python3 check_certificates.py
+```
+
+The checker uses integer arithmetic to verify interval endpoints, coverage and congruences independently of the solver. The archive includes exact sample counts, the first 100 indexed pairs and instructions for regenerating the measurements. Its timings exclude setup.
+
+The raw gap $S-2\sqrt{N}$ decreases with $q$ on each tooth. The offset in modular steps is monotone only when the step is fixed. At indices 48 and 49, the step changes from 24 to 4 and the offset rises from zero to two.

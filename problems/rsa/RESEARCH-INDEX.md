@@ -1,5 +1,7 @@
 # Research threads and their outcomes
 
+[Prime sums in sawtooth order](sawtooth-sum/) proves coverage for $N<2^{64}$ and $1<p/q<2$ with at most 87 weight pairs. The same plans returned no sums on 100 ordinary 128-bit samples. [Paper](sawtooth-sum/paper.pdf) · [Evidence](sawtooth-sum/checks.zip)
+
 [How far does balance take us?](balanced-products/) gives exact coverage counts for a short half-sum search. The complete search recovered 832 independent synthetic products from 32 to 80 bits. At 2,048–8,192 bits, the first sum comparison settled 146 of 192 cases. The bounded tests recovered none of those 192 products. [Paper](balanced-products/paper.pdf) · [Evidence](balanced-products/checks.zip)
 
 [One bit of a semiprime](one-bit/) characterizes the first adjacent answer using quadratic or quintic root counts. On 96 large products, known factors gave 114,208 verified adjacent bits. The large product-only controls returned no factors. [Paper](one-bit/paper.pdf) · [Timings](one-bit/benchmark.pdf) · [Data and code](one-bit/paired.zip)
