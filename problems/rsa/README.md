@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## Prime sums in sawtooth order
+
+[Reading page](sawtooth-sum/) · [Paper](sawtooth-sum/paper.pdf) · [LaTeX](sawtooth-sum/paper.tex) · [Code and data](sawtooth-sum/checks.zip)
+
+The finite search covers every product of distinct primes with $N<2^{64}$ and $1<p/q<2$. Its fixed plans missed all 100 ordinary 128-bit samples.
+
 ## One bit of a semiprime
 
 [Reading page](one-bit/) · [Paper](one-bit/paper.pdf) · [Timing supplement](one-bit/benchmark.pdf) · [Paired experiments](one-bit/paired.zip)

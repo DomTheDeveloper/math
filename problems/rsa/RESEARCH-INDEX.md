@@ -1,5 +1,7 @@
 # Research threads and their outcomes
 
+[Prime sums in sawtooth order](sawtooth-sum/) proves coverage for $N<2^{64}$ and $1<p/q<2$ with at most 87 weight pairs. The same plans returned no sums on 100 ordinary 128-bit samples. [Paper](sawtooth-sum/paper.pdf) · [Evidence](sawtooth-sum/checks.zip)
+
 [One bit of a semiprime](one-bit/) characterizes the first adjacent answer using quadratic or quintic root counts. On 96 large products, known factors gave 114,208 verified adjacent bits. The large product-only controls returned no factors. [Paper](one-bit/paper.pdf) · [Timings](one-bit/benchmark.pdf) · [Data and code](one-bit/paired.zip)
 
 [One quadratic for a short interval](hilo-interval/) uses a congruence modulo 24 to test a supplied interval of width up to $5N^{1/6}$. All 41,085 small checks agreed. The single-height rule decided none of 1,536 broad first splits. [Paper](hilo-interval/paper.pdf) · [Evidence](hilo-interval/checks.zip)
