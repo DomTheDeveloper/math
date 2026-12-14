@@ -1,0 +1,28 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=.76in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfauthor={Dom the Developer},pdftitle={A lifetime bound from the first two square returns}]{hyperref}
+\pagestyle{empty}
+\begin{document}
+\noindent{\LARGE\bfseries A lifetime bound from the first two square returns}\par
+\smallskip\noindent Dom the Developer
+\begin{itemize}
+\item \textbf{Statement.} Let $F(0)=0$ and $F(x)=\max(0,4x+1-\sigma(2x))$ for $x>0$, where $\sigma$ is the sum of the positive divisors. Suppose an orbit starts
+\[
+p^2\longrightarrow 2^a q\longrightarrow r^2\longrightarrow 2^b s\longrightarrow t^2,
+\]
+where $p,q,r,s$ are odd primes, $t\ge1$ is an integer and $a,b\ge0$. For $H=\max(a,b)$ the orbit reaches a value at most two within $12H+39$ steps. The tail after $t^2$ is unrestricted.
+\item \textbf{Parity and decay.} Suppose the orbit is active (exceeds two) at depth $12H+39$. All its earlier states are active since $F$ preserves $\{0,1,2\}$. We use two previously proved facts. If $F^3(n)>2$, either $n$ or $F(n)$ has odd $2$-adic valuation. If $F^{2k+1}(n)>2$, then $2^k(F^{2k}(n)+12)\le n+12$. At $2^a q$ and $2^b s$ the respective successors $r^2$ and $t^2$ have even valuation. Thus $a,b$ are odd and $d=\sqrt{2^{a+b}}$ is an integer.
+\item \textbf{Two square equations.} Write $u=2^a$, $v=2^b$, $U=\sqrt u$, $V=\sqrt v$, $A=2p-3$, $B=2r-3$ and $C(w)=(4w-1)^2+16$. Multiplicativity of $\sigma$ gives $F(p^2)=p^2-3p-2$ and $F(uq)=q+2-4u$ at these positive outputs. Eliminating $q$, then $s$ in the second return, gives
+\[
+ A^2=u(B+3)^2+C(u),\qquad B^2=4vt^2+C(v).
+\]
+\item \textbf{The integer gap.} Put $X=A-U(B+3)$, $Y=B-2Vt$. Both are positive by the square equations. Their conjugate factors give $(A+U(B+3))X=C(u)$ and $(B+2Vt)Y=C(v)$. Since $B>2Vt$ and $d=UV$, these imply, for $g=X+UY$,
+\[
+ 2dtg\le C(u)+uC(v),\qquad h=A-2dt=3U+g\in\mathbb Z .
+\]
+The integer $h^2-9u=g(6U+g)$ is positive. If $g\le1$, it gives $1\le(6U+1)g$. If $g>1$, the same bound holds directly. As $U,V\ge1$, we obtain $1\le7dg$. Therefore $t\le4(C(u)+uC(v))$.
+\item \textbf{Stopping depth.} With $M=2^H$, both $C(u)$ and $C(v)$ are at most $32M^2$. Hence $t\le256M^3$ and $t^2\le W=2^{6H+16}$. Take $k=6H+17$. The depth in the statement is $4+2k+1$, so the decay inequality applied at $t^2$ gives $24W\le t^2+12\le W+12$, impossible for $W\ge1$.
+\end{itemize}
+\small\noindent\textbf{Sources.} Kevin L. Schwartz and Christian N. K. Anderson, \href{https://oeis.org/A362681}{OEIS A362681} and \href{https://oeis.org/A362684}{A362684}. Dom the Developer, \href{https://github.com/DomTheDeveloper/formal-conjectures/tree/5c3a6ddc20845bc03e0c05e68cd1553cbafff761/_research/a362684}{parity and shifted-size decay lemmas}, \href{https://github.com/DomTheDeveloper/math/pull/290}{prime-power identity} and \href{https://github.com/DomTheDeveloper/math/pull/349}{rational-slope bounds for finite cofactor families}. The accompanying Lean file includes the dependencies used here.
+\end{document}
