@@ -10,6 +10,8 @@ A set of 128 interval certificates covers the factor ratios of every product of 
 
 All 6,000 draws across 48, 56 and 64 bits were recovered. The same fixed plans missed 100 of 100 ordinary 128-bit samples and four of four 2,048-bit samples. No general speedup is claimed.
 
+[Follow-up at 256 bits](256/) compares the weighted search and a quadratic sieve on synthetic pairs.
+
 ## Verify the result
 
 Use Python 3.10 or later with assertions enabled. Only the sampling scripts require SymPy.

@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## Prime sums at 256 bits
+
+[Reading page](sawtooth-sum/256/) · [Paper](sawtooth-sum/256/paper.pdf) · [LaTeX](sawtooth-sum/256/paper.tex) · [Code and data](sawtooth-sum/256/checks.zip)
+
+Both weighted searches missed all 32 ordinary products. A quadratic sieve and continued fraction recovered all 32 sums in a median of 8.32 seconds per product.
+
 ## Prime sums in sawtooth order
 
 [Reading page](sawtooth-sum/) · [Paper](sawtooth-sum/paper.pdf) · [LaTeX](sawtooth-sum/paper.tex) · [Code and data](sawtooth-sum/checks.zip)
