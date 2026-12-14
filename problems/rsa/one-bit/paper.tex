@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=0.98in,bottom=0.92in,left=0.96in,right=0.96in,headheight=16pt,headsep=19pt,footskip=30pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/P052-Roman.otf}{\setmainfont{P052-Roman.otf}[BoldFont=P052-Bold.otf,ItalicFont=P052-Italic.otf,BoldItalicFont=P052-BoldItalic.otf,Path=/usr/share/fonts/opentype/urw-base35/]}{\setmainfont{P052}}
+\setsansfont{Lato}
+\definecolor{ink}{HTML}{172E42}
+\definecolor{deep}{HTML}{006659}
+\definecolor{light}{HTML}{E9F4F0}
+\definecolor{muted}{HTML}{486273}
+\hypersetup{colorlinks=true,urlcolor=deep,linkcolor=deep,pdfauthor={Dom the Developer},pdftitle={One bit of a semiprime}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\bfseries\small\color{deep}DOM THE DEVELOPER}
+\rhead{\sffamily\small\color{muted}COMPUTATIONAL NUMBER THEORY}
+\lfoot{\sffamily\small\color{muted}14 DECEMBER 2026\quad / \quad RESEARCH NOTE}
+\rfoot{\sffamily\bfseries\small\color{deep}\thepage\quad / \quad 7}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\linespread{1.04}
+\newcommand{\head}[2]{\noindent{\sffamily\bfseries\small\color{deep}#1}\par\vspace{5pt}{\LARGE\bfseries #2\par}\vspace{5pt}}
+\newcommand{\subh}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{deep}#1}\par\nobreak}
+\newcommand{\boxnote}[1]{\par\vspace{3pt}\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\vspace{2pt}}
+\newcommand{\us}{\ensuremath{\mu\mathrm{s}}}
+\newcommand{\ord}{\mathop{\rm gcd}}
+\begin{document}\color{ink}
+\head{01\quad / \quad RESULTS}{One bit of a semiprime}
+\textbf{Dom the Developer}\hfill 14 December 2026
+
+Can the first binary answer be obtained without computing all the others? Two calculations give different kinds of progress. A geometric search can return a bit by excluding an entire residue class of divisors. An algebraic argument identifies the lowest polynomial degree that suffices if one can count roots exactly.
+
+\boxnote{\textbf{A precise question for RSA-280 and RSA-2048.} The first answer is 1 exactly when the only root of $X^5-4X^3+2X$ modulo the product is zero. Otherwise there are five roots and the answer is 0. Both counts remain unknown for these inputs. The result is a reduction, with no demonstrated fast evaluation at challenge size.}
+
+\subh{Measured times from an ordinary balanced product}
+A fresh set of 1,320 products of equal-width primes was generated independently of the timing code. No special suffix, radix or closeness was imposed. The benchmark returned all 15,544 adjacent bits. Times below are medians in microseconds for the \emph{complete} adjacent word. Blank entries denote unmeasured sizes.
+
+\begin{center}\sffamily\small\renewcommand{\arraystretch}{1.17}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+Bits & Cases & Answers & Midpoint & Farey, 1 & Farey, 4 & Curves, 4\\\midrule
+72 & 128 & 13 & 492.58 & 502.96 & 287.83 & 224.20\\
+76 & 128 & 14 & 1,469.45 & 927.52 & 441.14 & 288.04\\
+80 & 128 & 15 & 9,903.26 & 2,654.92 & 1,028.56 & 385.61\\
+84 & 64 & 16 & & & & 408.32\\
+88 & 48 & 17 & & & & 558.92\\
+92 & 32 & 18 & & & & 770.00\\
+96 & 24 & 19 & & & & 1,093.68\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The numbers 1 and 4 denote CPU threads. The earlier midpoint implementation runs on one thread. On the same 128 products at 80 bits the one-thread elliptic curve implementation took 456.14 \us\ and beat the midpoint on 111 products. It found a factor before computing the answers. These speeds cannot be credited to a direct parity evaluation.
+
+\subh{What the direct test established}
+The first-bit routine passed 1,152 fresh tests through 80 bits. In 566 cases it finished the entire restricted search without an eligible hit, certifying the bit by exclusion under the balance promise. In the other 586 cases it identified an eligible divisor. A rejected candidate can also expose factor information. At 80 bits, requesting just one answer was slower on median than requesting all 15. No public challenge bit was resolved.
+\newpage
+\head{02\quad / \quad THE FIRST ANSWER}{From a binary question to one or five roots}
+Take distinct odd primes $p<q$ and $N=pq$. For odd $d$ write $d^\star=d$ if $d\equiv1\bmod4$ and $-d$ otherwise. Write $T=N^\star$. For the first $b\ge1$ answers use least nonnegative representatives and set
+\[
+ t(d)=\frac{T-d^2}{4}\left(\frac{T+d^2}{2}\right)^{-1}\bmod 2^{b+2},
+ \quad x(d)=\lfloor t(d)/2\rfloor .
+\]
+Write $x_i$ for the bit at position $i$, counting from zero. The answer is
+\[
+ v_i=x_i(p)x_{i+1}(p)\oplus x_i(q)x_{i+1}(q),\qquad 0\le i<b.
+\]
+The inverse exists and $t(q)=-t(p)$ modulo $2^{b+2}$. The measured full length is $b=\lfloor(\operatorname{bits}(N)-1)/4\rfloor-4$.
+
+\subh{The two cases}
+If $T\equiv1\bmod8$, the $x$ values are negatives. Their lowest bit gives $v_0=(T-p^2)/8\bmod2$. Equivalently,
+\[
+ v_0=\operatorname{bit}_3(T)\oplus[p\equiv3,5\bmod8].
+\]
+The two primes agree on the bracket. By the supplementary law for 2 and the Chinese remainder theorem, $X^2-2$ has four roots modulo $N$ when the bracket is zero and none otherwise.
+
+If $T\equiv5\bmod8$, exactly one prime $E$ is $\pm1\bmod8$. The $x$ values are complements. The first answer is 1 for $t(E)\equiv1,7\bmod8$. For odd $t=1,3,5,7$, the values of $(1+2t)/(1-2t)=T/E^2$ are $29,5,13,21$ modulo 32. Since $E^2$ is 1 or 17 modulo 32 this gives
+\[
+ v_0=\operatorname{bit}_4(T)\oplus[E\equiv7,9\bmod16].
+\]
+For a primitive sixteenth root $\zeta$ in an algebraic closure of an odd prime field, the four values $\zeta^a+\zeta^{-a}$ for $a=1,3,5,7$ are the four distinct roots of $X^4-4X^2+2$. The prime-field Frobenius fixes one precisely when the prime is $\pm1\bmod16$, and then fixes all four. Multiplication by $X$ adds one root at each prime. Thus the product count is five when the bracket is zero and one otherwise.
+
+\boxnote{Both RSA-280 and RSA-2048 are $5\bmod32$, so the offset is zero. Every nonzero root in the five-root case vanishes at just one of the two primes. A witness therefore exposes a factor.}
+\newpage
+\head{03\quad / \quad A RESTRICTED LOWER BOUND}{What polynomial tests can distinguish}
+Consider a rule using only the product length, a fixed number of leading bits, $N\bmod M$ for fixed $M$, and a finite collection of fixed nonzero univariate integer polynomials. Each query reports either the existence of a root modulo $N$ or the exact number of distinct roots. No bound is placed on the postprocessing of these replies.
+
+\subh{Claim for $N\equiv3,5\bmod8$}
+Even with arbitrarily large fixed degrees, existence queries cannot always determine $v_0$. Given $N\bmod32$ and exact counts, degree five suffices. Every finite list of polynomials of degree at most four fails on some balanced products. These statements allow extra congruences to be fixed in advance. We restrict to invertible residue classes.
+
+\subh{Proof by matching the prime actions}
+Enlarge $M$ to include 32 as a divisor. Choose a unit $s$ modulo $M$ in the stated class. Let $L$ be the compositum of the splitting fields of the polynomials and $\mathbb Q(\zeta_M)$. Choose $g$ in its Galois group restricting to the action $\zeta_M\mapsto\zeta_M^s$. Write $\operatorname{ord}(g)=2^e u$ with $u$ odd.
+
+For any integer $a\ge0$, choose distinct primes $p_a,q_a$ with Frobenius conjugate to
+\[
+   g^{2ua},\qquad g^{1-2ua},
+\]
+respectively. Then $p_aq_a\equiv s\bmod M$. The second element always generates $\langle g\rangle$. Outside finitely many bad primes, root counts are fixed-point counts on the distinct roots. This follows from the Frobenius factorization theorem after passing to square-free parts.
+
+If $g$ has no fixed root, every product has count zero. If it has a fixed root, each prime has at least one root. Existence replies are therefore constant. In degree at most four, a fixed root leaves at most three roots moving. All remaining cycle lengths divide $2u$ because a cycle of length three forces $3\mid u$. Thus the first element fixes all roots in this case, making the exact product count constant too.
+
+But $p_0\equiv1\bmod16$ and $p_1\equiv s^{2u}\equiv9\bmod16$. They are the respective $E$ factors. The first answers differ. The construction works with common leading bits by the interval argument on page 4. The quintic on page 2 attains the bound.
+
+\boxnote{The restriction to fixed polynomials and fixed product data matters. This lower bound leaves open algorithms using the entire integer, growing query families, or explicit root witnesses. A test asking for a \emph{nonzero} root adds an exclusion condition beyond ordinary root existence.}
+\newpage
+\head{04\quad / \quad HIGHER ANSWERS}{How many positions remain free?}
+Fix $b$, enlarge $M$ to a multiple of $2^{b+4}$ and choose an odd unit representative $s$ with $k=\nu_2(s^\star-1)$ finite and $2\le k\le b+1$. Set $r=k-2$. Rebuild $L,g,u$ for these $M,s$ and take the prime pairs from page 3. The product residue determines the arithmetic of all $b$ requested positions once the residue of one prime is specified.
+
+\subh{A family of indistinguishable words}
+As $a$ ranges from zero to $2^{b-r}-1$, the answers run through all $2^{b-r}$ words with a particular fixed prefix of $r$ low positions. Every existence reply and every exact count in degree at most four remains the same. Restricting to odd $a$ fixes one more low position and leaves $2^{b-r-1}$ words, now with equal exact counts even for arbitrary fixed degrees. Indeed all $g^{2ua}$ for odd $a$ generate the same subgroup.
+
+To see the word claim, calculate locally with $T=s^\star$ and $P_a=T^{2ua}$. For $a\ne a'$ write $j=\nu_2(a-a')$. Repeated squaring of a number congruent to 1 modulo 4 raises its distance valuation from 1 by one at every step. An odd power preserves the valuation. Therefore
+\[
+ \nu_2(P_a^2-P_{a'}^2)=k+2+j,\qquad
+ \nu_2(t(P_a)-t(P_{a'}))=k+j.
+\]
+The second equality follows by subtracting the two fractions, which divides by $(T+P_a^2)(T+P_{a'}^2)$ and multiplies by an odd unit. The first change in $x$ occurs at $k+j-1$.
+
+When $k=2$, $v_i=1\oplus x_i\oplus x_{i+1}$ throughout. When $k\ge3$, $x$ has valuation $k-3$ since $1-4ua$ is odd. Negation preserves its lowest one and complements every higher bit. The answer has zeros below $k-3$, a one there, and the same adjacent recurrence above. In both cases the first changed answer is at $r+j$. This proves injectivity and hence the asserted ranges.
+
+\subh{Getting actual balanced primes}
+By the natural-density form of \href{https://websites.math.leidenuniv.nl/algebra/Lenstra-Chebotarev.pdf}{Chebotarev's theorem and Frobenius factorization (Lenstra, §§2--3)}, each required class occurs among primes in any fixed proportional interval at all sufficiently large scales. Choose two disjoint narrow intervals about $\alpha 2^m,\beta 2^m$ with $1<\alpha<\beta<2$. Choose $\alpha\beta$ away from a leading-bit boundary and narrow the intervals to stay inside it. This gives equal product widths, any fixed number of shared leading bits and $p<q<2p$. The result concerns arbitrarily large products with a fixed requested prefix. It gives no guarantee of prime lifts at a prescribed challenge width.
+\newpage
+\head{05\quad / \quad DIRECT COMPUTATION}{Combining the two counts before summation}
+Under the promise $1<p<q<2p$, the only divisor of $N$ in $(\sqrt{N/2},\sqrt N]$ is $p$. In the first case on page 2 take $R=\{3,5,11,13\}$ modulo 16. In the second take $R=\{7,9,7N,9N\}$ modulo 16. The latter uses the fact that 7 and 9 are self-inverse modulo 16. Thus the unknown bracket on page 2 is
+\[
+ \sum_{\substack{\sqrt{N/2}<d\le\sqrt N\\d\bmod16\in R}}
+ \left(\left\lfloor N/d\right\rfloor-\left\lfloor (N-1)/d\right\rfloor\right).
+\]
+Every term vanishes except at a divisor. We seek the possible exact lattice points directly.
+
+\subh{One integer per block}
+Let $K=\lceil(2N)^{1/3}\rceil$. At left endpoint $s$, set $h=\lfloor s/K\rfloor$, $x=s+h$, and take the next $2h+1$ positions, clipping the final block. For the tested widths $h\ge1$. Take a continued-fraction approximation with $1\le b\le2h$ and $|a-bN/x^2|\le1/(2h)$. Here $a,b$ denote line coefficients. Set $U=ax+bN/x$. At any divisor $d=x+t$ in the block, the integer $u=ad+bN/d$ satisfies
+\[
+ u-U=(a-bN/x^2)t+\frac{bNt^2}{x^2(x+t)}\in(-1/2,3/2).
+\]
+The first term has absolute value at most $1/2$. The second is less than 1 by $h\le s/K$ and is positive for $t\ne0$. Since $u\equiv a+b\bmod2$, at most one candidate survives. Check its permitted residues, then test $u^2-4abN$ for an exact square and check the implied roots in the block. The method uses $O(N^{1/3})$ blocks in the balanced interval.
+
+\subh{Fewer operations per group of lines}
+The second implementation follows \href{https://doi.org/10.1090/S0025-5718-1974-0340163-2}{Lehman's Farey approach}. Partition $1\le y=q/p\le2$ at mediants of neighboring reduced fractions of order $B$. For the cell centered on $a/b$ write $k=b+\min(d_-,d_+)$ using neighboring denominators, taking the sole neighbor at an endpoint. The neighbor determinant is one, hence $|a-by|\le1/k$. Therefore the desired weighted sum $u=ap+bq$ satisfies
+\[
+ 4abN\le u^2\le4abN+\frac{N}{k^2y}.
+\]
+Use $y\ge\max(1,(ak-1)/(bk))$ to bound the top end. Screen whole groups of 512 candidate integers with modular square tests. The implementation rebuilds all product-dependent masks on each call.
+\newpage
+\head{06\quad / \quad GEOMETRIC LIMIT}{A lower bound for linear covers}
+This bound explains why a local straight-line approximation alone cannot make the search polynomial in the input length. It measures the cost of a geometric cover. It does not lower-bound the complexity of factoring.
+
+\subh{Statement}
+Write $J=[\sqrt{N/2},\sqrt N]$. Consider any finite collection of bands
+\[
+ A_i\le a_i x+b_iN/x\le A_i+W_i,\qquad a_i,b_i\in\mathbb Z,\quad b_i\ge1,\quad W_i\ge1.
+\]
+Suppose they cover even just the integers of one fixed residue modulo 16 in $J$. For $N\ge4096$, the total width $S=\sum_i W_i$ obeys
+\[
+ \boxed{S\ge \frac{5}{864\sqrt{2}} N^{1/3}.}
+\]
+\subh{Proof}
+By convexity each preimage in $J$ has at most two interval components. In one such component $[s,t]$ write $L=t-s>0$, $f(x)=ax+bN/x$ and $W$ for its width allowance. Then
+\[
+ f(s)+f(t)-2f((s+t)/2)=\frac{bNL^2}{st(s+t)}\le2W,
+ \qquad b\le4W\sqrt N/L^2.
+\]
+The secant gives $|a-bN/(st)|\le W/L$. The difference between $bN/x^2$ and $bN/(st)$ is at most $bNL/(s^2t)\le 2(1+\sqrt2)W/L$. Thus $|N/x^2-a/b|<6W/(bL)$.
+
+Call a component long if $L\ge6W N^{1/6}$. Such components have $b\le N^{1/6}/9$. In the coordinate $z=N/x^2\in[1,2]$ they lie within $1/(bN^{1/6})$ of $a/b$. For each $b$ at most $2b$ numerators matter, so the long components cover at most $4/9$ of the $z$-interval. The rest has $x$-length at least $5\sqrt N/(36\sqrt2)$ since $|dx/dz|\ge\sqrt N/(4\sqrt2)$.
+
+The short components together have length at most $12N^{1/6}S$. There are at most $2S+1$ uncovered gaps each of length at most 16. Since $S\ge1$ and $N^{1/6}\ge4$, these two contributions total at most $24N^{1/6}S$. Comparing bounds proves the claim.
+
+\boxnote{The lower bound charges each band's width even if a later arithmetic test rejects it. Algorithms using a global relation, nonlinear constraints or different costs fall outside this model.}
+\newpage
+\head{07\quad / \quad EVIDENCE}{Checks, timings and limits}
+\subh{Two small products with opposite answers}
+The products below share their top 14 bits and both equal 5 modulo 32. Direct enumeration over every residue gave the following quintic roots.
+\begin{center}\small\sffamily\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrlr@{}}
+\toprule
+Primes & Product & Roots modulo the product & $v_0$\\\midrule
+1,423 and 1,451 & 2,064,773 & 0, 808207, 886561, 1178212, 1256566 & 0\\
+1,427 and 1,447 & 2,064,869 & 0 & 1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The checker enumerated local roots at all 563 odd primes below 4,096. It verified the two rules on 79,017 quadratic cases and 79,186 quintic cases. The power-family identity on page 4 matched 116,464 local words for $b$ from 1 to 7.
+
+\subh{What the 28 rows mean}
+The target file supplies 28 public product values. Fourteen fall in each branch. The checker produced 9,206 local single-bit changes across 9,228 positions. In 9,178 of them both choices can use the odd-exponent family. These examples preserve product residues modulo $2^{b+4}$. They are local residues with no asserted primality. In particular, all 227 positions for RSA-280 and all 507 for RSA-2048 admit a change when using the existence model. The actual challenge products were used only to set the residue classes. This gives no information about which root count either full product has.
+
+\subh{How the measurements were obtained}
+GCC 14.2 compiled the code on an Intel Xeon Platinum 8573C. The Farey and midpoint scans use AVX-512. The classical elliptic curve comparison runs eight curves per vector using two 52-bit digits, the \href{https://www.hyperelliptic.org/EFD/g1p/auto-montgom-xz.html}{Montgomery formulas} and \href{https://www.lix.polytechnique.fr/~smith/MPRI-2026/2026-10-02-ECM.pdf}{Suyama's parametrization}. The fixed budget was 2,048 curves per product. Every returned factor and bit was checked. A second test compared 97,280 modular multiplications against GMP.
+
+Each run starts with a shuffled warm-up, followed by three trials for first-bit scans, five for full scans and seven for elliptic curves. Tables summarize per-input medians. Timings include per-input setup, search, verification of any recovered divisor and conversion to answers. They exclude file I/O, generating inputs and independent reference checks. At 96 bits the four-thread median was 1,093.68 \us\ and the 95th percentile was 3,846.33 \us. The 96-bit sample has only 24 inputs.
+
+The earlier centered experiment used 656 separate balanced cases and 30 boundary checks. Its single-run median on eight 60-bit inputs was 19,012 \us, against 422,026 \us\ for the archived unrestricted half-range sum on those inputs. It remains slower than the earlier midpoint implementation.
+\end{document}

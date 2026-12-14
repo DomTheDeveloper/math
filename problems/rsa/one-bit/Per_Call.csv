@@ -1,0 +1,4 @@
+bits,products,adjacent_bits,old_median_us,new_median_us,new_p95_us,median_paired_speedup,new_wins
+2048,32,507,1.5885,0.211,0.217,7.58908,32
+4096,32,1019,2.48,0.4,0.409,6.17751,32
+8192,32,2043,4.8915,0.9905,1.018,4.93984,32
