@@ -1,0 +1,15 @@
+Upper bound for Euler product: 33846632390013897192181056502 / 1125899906842624 < 2^45
+Product bits 2048 upper bound below 2^(-120)
+Product bits 4096 upper bound below 2^(-273)
+Product bits 8192 upper bound below 2^(-578)
+120 polynomial evaluations agree with direct Horner evaluation.
+10 larger block tests verified, including capped and uncapped execution.
+Verified 65536/65536 integers by independent smallest-prime-factor sieve.
+Odd distinct semiprimes, all ratios: 978 quick recoveries of 12093
+Balanced subset: 793 old: 58 first parity sum: 390 uncut fractions alone: 520 combined: 589
+control 2048 quick hits: 0 of 4 max smooth bits: 57 2R bits: 1021 1021
+control 4096 quick hits: 0 of 4 max smooth bits: 53 2R bits: 2045 2045
+control 8192 quick hits: 0 of 4 max smooth bits: 111 2R bits: 4093 4093
+planted 2048 quick hits: 4 of 4 max smooth bits: 1469 2R bits: 1021 1021
+planted 4096 quick hits: 4 of 4 max smooth bits: 2844 2R bits: 2045 2045
+planted 8192 quick hits: 4 of 4 max smooth bits: 5607 2R bits: 4093 4093
