@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## How many multipliers find a prime sum?
+
+[Interactive chart](sawtooth-sum/coverage/) · [Companion](sawtooth-sum/coverage/paper.pdf) · [Original paper](sawtooth-sum/coverage/original.pdf) · [LaTeX](sawtooth-sum/coverage/paper.tex) · [Checks](sawtooth-sum/coverage/checks.zip)
+
+For distinct 24-bit primes, a single height per multiplier reaches 90% of pairs by 40,602 and every pair by 4,014,012. The companion derives a limiting coverage curve, proves a bound for fixed lists, and tests unequal windows from the product alone.
+
 ## Prime sums at 256 bits
 
 [Reading page](sawtooth-sum/256/) · [Paper](sawtooth-sum/256/paper.pdf) · [LaTeX](sawtooth-sum/256/paper.tex) · [Code and data](sawtooth-sum/256/checks.zip)

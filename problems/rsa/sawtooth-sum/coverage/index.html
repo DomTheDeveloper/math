@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Dom the Developer">
+<meta name="description" content="Explore exact coverage of a weighted prime-sum search across ten prime bands, compare the limiting law and see how much it takes to find the last pair.">
+<link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/sawtooth-sum/coverage/">
+<title>How many multipliers find a prime sum? | Dom the Developer</title>
+<style>
+:root{--ink:#152d46;--teal:#006c65;--wine:#9e3b4b;--muted:#496073;--line:#c6d5db;--wash:#ebf5f3;--ui:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:white;scroll-padding-top:1rem}
+*{box-sizing:border-box}
+body{font:1.125rem/1.58 Georgia,"Times New Roman",serif;margin:0 auto;max-width:55rem;padding:0 clamp(1.1rem,4vw,3rem) 3rem}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{color:var(--wine)}
+:focus-visible{outline:3px solid #006c65;outline-offset:4px}
+nav,.by,.links,figure,table,footer,.caption{font:.94rem/1.5 var(--ui);font-variant-numeric:tabular-nums}
+nav,.links,footer{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 1.25rem}
+nav{padding:1.35rem 0 .9rem;border-bottom:1px solid var(--line);font-size:.87rem}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+nav a:first-child{font-weight:650}
+nav svg{margin-left:auto}
+h1,h2{font-weight:500;line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(2.15rem,6vw,3.55rem);max-width:23ch;margin:1.9rem 0 .65rem}
+h2{font-size:clamp(1.65rem,4vw,2rem);margin:2.1rem 0 .72rem}
+.by,.caption,figcaption,footer{color:var(--muted)}
+.by{display:flex;flex-wrap:wrap;gap:.2em 1.2em;margin:0;font-size:.9rem}
+.by a{text-decoration:none;font-weight:600}
+p{margin:.65rem 0 .95rem}
+.lead{font-size:1.24rem;line-height:1.5;margin:1.1rem 0}
+.lead b{font-weight:600;color:var(--teal)}
+.links{font-weight:600;gap:.55rem 1.2rem}
+.links a:first-child{background:var(--teal);color:white;padding:.5em .85em;border-radius:.25rem;text-decoration:none}
+.links a:first-child:hover{background:var(--ink)}
+figure{margin:2rem 0;border-block:1px solid var(--line);padding:1.15rem 0 .9rem;break-inside:avoid}
+.controls,.view,.legend{display:flex;align-items:center;flex-wrap:wrap}
+.controls{justify-content:space-between;gap:.7em 1em;margin:0 0 1.2rem}
+label{font-weight:600}
+select,button,input{font:inherit;color:inherit;cursor:pointer}
+select{border-radius:.3em;border:1px solid #9fb4bd;background:white;padding:.4em .5em;margin-left:.25rem}
+.view{background:#f1f4f6;border-radius:.35em;padding:3px;gap:2px}
+button{background:transparent;border:0;color:var(--muted);font-size:.875rem;padding:.44em .8em;border-radius:.25em}
+button[aria-pressed=true]{background:var(--ink);color:white}
+button:not([aria-pressed=true]):hover{color:var(--teal);background:white}
+.legend{gap:.15em 1.2em;font-size:.82rem}
+.legend span{display:flex;align-items:center;gap:.45rem}
+.finite{color:var(--teal)}
+.law{color:var(--wine)}
+.finite::before{content:"";background:currentColor;width:.56rem;height:.56rem;border-radius:100%}
+.law::before{content:"";width:1.25rem;border-top:2px dashed currentColor}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:.7rem 0 1.05rem}
+.metrics>div{display:flex;flex-direction:column;gap:.1rem}
+.metrics>div:nth-child(2){align-items:center;color:var(--wine)}
+.metrics>div:first-child{color:var(--teal)}
+.metrics>div:last-child{align-items:flex-end}
+.metrics strong{font:500 clamp(1.44rem,4.7vw,2.2rem)/1.22 Georgia,serif;letter-spacing:-.03em}
+.metrics small{font-size:.82rem;color:var(--muted)}
+#plot{display:block;width:100%;height:clamp(220px,34vw,290px);cursor:crosshair;touch-action:pan-y;overflow:visible;user-select:none}
+#scale{display:block;accent-color:var(--teal);width:100%;margin:0;height:2.1rem}
+.ranger{padding:0 6px 0 42px}
+.sliderlabel{display:flex;justify-content:space-between;gap:.4rem;flex-wrap:wrap;align-items:center;margin-top:.1rem}
+.sliderlabel span{font-weight:400}
+#readout{padding:.8rem 1rem;background:var(--wash);border-left:3px solid var(--teal);margin:.85rem 0 .65rem;line-height:1.55;font-size:.97rem}
+figcaption,.caption{font-size:.86rem;line-height:1.55}
+table{width:100%;border-collapse:collapse;margin:1rem 0 .5rem;text-align:right}
+th,td{padding:.43rem .48rem;border-bottom:1px solid #dbe5e9}
+th:first-child{text-align:left}
+thead th{font-size:.85em;border-bottom:1px solid #7898a4}
+tbody a{display:inline-block;min-width:2rem;text-underline-offset:.18em}
+.current{background:var(--wash)}
+.details{margin-top:1.3rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.7rem 0}
+summary{cursor:pointer;color:var(--teal);font:600 .96rem/1.5 var(--ui)}
+.eq{display:block;padding:.4rem .3rem;text-align:center;font-size:1.2rem;line-height:1.8}
+footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem;font-size:.87rem}
+@media(max-width:560px){
+  body{font-size:1.06rem}
+  .lead{font-size:1.12rem}
+  nav{font-size:.8rem;gap:.3rem .8rem}
+  nav svg{display:none}
+  figure{margin:1.55rem 0}
+  .controls{gap:.6rem;align-items:stretch;flex-direction:column;margin-bottom:.9rem}
+  .controls label{display:flex;align-items:center;justify-content:space-between}
+  .controls button{flex-grow:1}
+  .metrics small,.legend{font-size:.76rem}
+  .legend{gap:.25rem .8rem}
+  .metrics{margin-bottom:.8rem}
+  .sliderlabel{font-size:.86rem}
+  .metrics strong{font-size:clamp(1.1rem,5.8vw,1.5rem)}
+  .links{display:grid;grid-template-columns:max-content auto;font-size:.88rem;gap:.62rem 1.1rem}.links a:nth-child(3){padding-left:.85em}
+  table{font-size:clamp(.72rem,3.3vw,.92rem)}
+  th,td{padding:.53rem .15rem}
+  tbody a{min-width:1.5rem}
+  #readout{padding:.65rem;font-size:.9rem}
+}
+@media(max-width:350px){body{padding-inline:.7rem}.metrics small,.legend{font-size:.71rem}.metrics strong{font-size:1.06rem}}
+@media print{body{max-width:none;padding:0;color:black}nav,.controls,.ranger{display:none}table{break-inside:avoid}a{color:inherit}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<nav aria-label="Breadcrumb"><a href="../../">RSA and factorization</a><a href="../">Prime sums in sawtooth order</a>
+<svg aria-hidden="true" width="78" height="26" viewBox="0 0 78 26" fill="none" stroke-width="1.5">
+<path stroke="#006c65" d="M1 24L9 20 14 23 30 14 35 22 53 8 58 21 77 2"/><path d="M0 13H78" stroke="#9e3b4b"/></svg></nav>
+<main>
+<header>
+<h1>How many multipliers find a prime sum?</h1>
+<p class="by"><a href="https://domthedeveloper.com/">Dom the Developer</a><time datetime="2026-12-14">14 December 2026</time></p>
+<p class="lead">For two distinct 24-bit primes, testing one candidate per multiplier finds the sum for <b>90% of pairs</b> by multiplier <b>40,602</b>. The last 46 pairs need multiplier <b>4,014,012</b>.</p>
+<div class="links"><a href="paper.pdf">Read the companion</a><a href="original.pdf">Original paper</a><a href="paper.tex">LaTeX</a><a href="checks.zip">Code and data</a></div>
+</header>
+<figure id="figure" aria-label="Prime pair coverage by multiplier budget">
+<div id="interactive" hidden>
+<div class="controls">
+<label for="bits">Bits per prime <select id="bits"><option value="6">6 bits</option><option value="8">8 bits</option><option value="10">10 bits</option><option value="12">12 bits</option><option value="14">14 bits</option><option value="16">16 bits</option><option value="18">18 bits</option><option value="20">20 bits</option><option value="22">22 bits</option><option value="24" selected>24 bits</option></select></label>
+<div class="view" role="group" aria-label="Chart view">
+<button type="button" id="coverage" aria-pressed="true">Coverage</button><button type="button" id="gap" aria-pressed="false">Gap to limit</button>
+</div>
+</div>
+<div class="metrics" aria-live="polite" aria-atomic="true">
+<div><small>Pairs found</small><strong id="rate"></strong></div>
+<div><small>Limit estimate</small><strong id="theory"></strong></div>
+<div><small>Gap in points</small><strong id="difference"></strong></div>
+</div>
+<div class="legend" id="legend"><span class="finite">Exact coverage</span><span class="law">Limiting curve</span></div>
+<svg id="plot" role="img" aria-label="Coverage in percent versus multiplier budget"></svg>
+<div class="ranger"><input id="scale" type="range" min="1" max="64" step="1" value="16" aria-labelledby="budget-label" aria-describedby="readout"></div>
+<label for="scale" class="sliderlabel"><span id="budget-label">Budget scale <b id="factor"></b></span><b id="budget"></b></label>
+<p id="readout" aria-live="polite"></p>
+</div>
+<noscript><p>The 24-bit census finds 119,041,604,325 of 131,947,697,778 pairs at a budget of 41,285. Enable JavaScript to explore the chart, or read the exact thresholds below.</p></noscript>
+<figcaption>Change the prime size and move the slider or tap the plot. At 1×, the budget is <i>U</i> = ⌊<i>X</i><sup>2/3</sup>⌋, where <i>X</i> is the lower end of the prime band. Coverage dots use exact counts. The dashed curve comes from numerical integration of the limiting law. The gap subtracts that estimate from the observed share, in percentage points.</figcaption>
+</figure>
+<section>
+<h2>What counts as a hit?</h2>
+<p>Start with the product <i>N</i> = <i>pq</i>. For each multiplier <i>k</i> from 1 through <i>K</i>, test the first integer <i>h</i> at or above 2√(<i>kN</i>). If <i>h</i>² − 4<i>kN</i> is a square, the two integer roots of <i>z</i>² − <i>hz</i> + <i>kN</i> can expose a factor. Count a hit if the greatest common divisor <i>d</i> of either root and <i>N</i> satisfies 1 &lt; <i>d</i> &lt; <i>N</i>. The sum is then <i>d</i> + <i>N</i>/<i>d</i>.</p>
+<p>The search receives only <i>N</i>. To count its successes, the census uses known primes and groups whole intervals of pairs with the same first hit. The counts cover every pair in each band. They do not measure running time.</p>
+<details class="details">
+<summary>How the chart sets the budget</summary>
+<p>For <i>m</i>-bit primes, set <i>X</i> = 2<sup><i>m</i>−1</sup>. The band contains every pair of primes with <i>X</i> ≤ <i>q</i> &lt; <i>p</i> &lt; 2<i>X</i>. Write <i>U</i> = ⌊<i>X</i><sup>2/3</sup>⌋. At scale <i>s</i>, the chart uses</p>
+<span class="eq"><i>K</i> = max(1, ⌊<i>sU</i>⌋).</span>
+<p>The slider advances in sixteenths. Different settings can give the same integer budget in small bands. The chart stops before <i>K</i> reaches <i>X</i>. Each limiting value uses the same scale <i>s</i> as <i>X</i> grows, so it does not include finite rounding effects.</p>
+</details>
+</section>
+<section>
+<h2>How far apart are 90% and 100%?</h2>
+<p>Each entry is the first multiplier budget that reaches the column’s target with one height per multiplier. Select a bit length to see its curve.</p>
+<table aria-label="Minimum multiplier budget for the target share of pairs">
+<thead><tr><th scope="col">Bits</th><th scope="col">50%</th><th scope="col">90%</th><th scope="col">99%</th><th scope="col">100%</th></tr></thead>
+<tbody>
+<tr data-bits="6"><th scope="row"><a href="#figure">6</a></th><td>1</td><td>6</td><td>6</td><td>6</td></tr>
+<tr data-bits="8"><th scope="row"><a href="#figure">8</a></th><td>6</td><td>20</td><td>30</td><td>30</td></tr>
+<tr data-bits="10"><th scope="row"><a href="#figure">10</a></th><td>15</td><td>56</td><td>132</td><td>156</td></tr>
+<tr data-bits="12"><th scope="row"><a href="#figure">12</a></th><td>42</td><td>176</td><td>462</td><td>702</td></tr>
+<tr data-bits="14"><th scope="row"><a href="#figure">14</a></th><td>110</td><td>420</td><td>1,722</td><td>3,192</td></tr>
+<tr data-bits="16"><th scope="row"><a href="#figure">16</a></th><td>272</td><td>1,044</td><td>5,550</td><td>13,806</td></tr>
+<tr data-bits="18"><th scope="row"><a href="#figure">18</a></th><td>700</td><td>2,585</td><td>14,762</td><td>57,840</td></tr>
+<tr data-bits="20"><th scope="row"><a href="#figure">20</a></th><td>1,763</td><td>6,460</td><td>36,686</td><td>239,610</td></tr>
+<tr data-bits="22"><th scope="row"><a href="#figure">22</a></th><td>4,422</td><td>16,171</td><td>90,300</td><td>985,056</td></tr>
+<tr class="current" data-bits="24"><th scope="row"><a href="#figure">24</a></th><td>11,135</td><td>40,602</td><td>224,202</td><td>4,014,012</td></tr>
+</tbody>
+</table>
+<p class="caption"><a href="bands.csv">Download the exact counts</a>, including a last pair for each band.</p>
+<p>At <i>K</i> ∼ <i>X</i><sup>2/3</sup>, the limiting coverage is about <b>90.25%</b>. The budget needed to reach every pair grows like <b><i>X</i>/2</b>. For 24-bit primes the last threshold is nearly 99 times the 90% threshold. This distinction applies to the specified search. It places no general lower bound on factoring.</p>
+</section>
+<section>
+<h2>One product, two search rules</h2>
+<p>For <i>N</i> = 281,133,345,319,999, the first-height search needs 4,014,012 multipliers. At <i>k</i> = 1, the first candidate 33,534,063 gives 7,973 as its discriminant. The next candidate gives 8,190² and recovers the sum <b>33,534,064</b>. For this odd product the sum must be even, so a parity check would skip the first candidate.</p>
+<p>Section 12 of the companion sets a different number of heights at each multiplier using only <i>N</i>. It recovers all 379,756 sums from pairs of distinct 14-bit primes in at most 516 tests per product. Its general upper bound for prime ratios below two still grows exponentially in the product’s bit length.</p>
+<h2>Reading the two papers</h2>
+<p>The <a href="original.pdf">original 28-page paper</a> introduces the sawtooth graph and its four guides. Page 22 explains the weighted square test. Pages 24 and 25 give coverage bounds and counts through 14-bit primes.</p>
+<p>The <a href="paper.pdf">companion</a> uses neighboring fractions to locate the best weighted approximations to a given prime ratio. It derives the limiting coverage curve, studies the final misses and extends the census through 24-bit primes. Finding the ratio for an unknown product remains a separate problem.</p>
+</section>
+</main>
+<footer><a href="https://github.com/DomTheDeveloper/math/tree/main/problems/rsa/sawtooth-sum/coverage">Project on GitHub</a><a href="checks.zip">Reproduce the results</a><a href="SHA256SUMS">Checksums</a><a href="https://domthedeveloper.com/">Dom the Developer</a></footer>
+<script>
+'use strict';
+const bands={"6":{"prime_bits":6,"X":32,"primes":7,"pairs":21,"U":10,"hits_1":14,"hits_quarter_U":16,"hits_U":21,"hits_2U":21,"K50":1,"K90":6,"K99":6,"K_all":6,"witness_p":53,"witness_q":37,"last_pairs":5,"hits":[14,14,14,16,16,16,16,16,16,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21]},"8":{"prime_bits":8,"X":128,"primes":23,"pairs":253,"U":25,"hits_1":90,"hits_quarter_U":155,"hits_U":246,"hits_2U":253,"K50":6,"K90":20,"K99":30,"K_all":30,"witness_p":211,"witness_q":181,"last_pairs":7,"hits":[90,96,96,155,155,155,155,202,202,215,215,215,246,246,246,246,246,246,246,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253,253]},"10":{"prime_bits":10,"X":512,"primes":75,"pairs":2775,"U":64,"hits_1":546,"hits_quarter_U":1406,"hits_U":2522,"hits_2U":2747,"K50":15,"K90":56,"K99":132,"K_all":156,"witness_p":983,"witness_q":919,"last_pairs":4,"hits":[562,884,1255,1406,1735,1735,1790,2021,2143,2202,2377,2394,2394,2522,2522,2522,2532,2627,2627,2627,2627,2627,2704,2704,2704,2704,2704,2747,2747,2747,2747,2747,2771,2771,2771,2771,2771,2771,2775,2775,2775,2775,2775,2775,2775,2775,2775,2775,2775,2775,2775,2775,2775,2775,2775,2775,2775,2775,2775,2775,2775,2775,2775,2775]},"12":{"prime_bits":12,"X":2048,"primes":255,"pairs":32385,"U":161,"hits_1":3277,"hits_quarter_U":15451,"hits_U":29118,"hits_2U":31242,"K50":42,"K90":176,"K99":462,"K_all":702,"witness_p":3851,"witness_q":3727,"last_pairs":15,"hits":[5161,10430,13129,15451,17720,19253,21608,23288,25242,25874,26833,27331,27845,28497,28513,29118,29136,29266,29822,29822,30253,30253,30276,30635,30635,30635,30635,30970,30970,30970,31242,31242,31250,31508,31508,31508,31508,31721,31721,31721,31721,31913,31913,31913,31913,32081,32081,32081,32081,32081,32183,32183,32183,32183,32272,32272,32272,32272,32272,32341,32341,32341,32341,32341]},"14":{"prime_bits":14,"X":8192,"primes":872,"pairs":379756,"U":406,"hits_1":19805,"hits_quarter_U":182112,"hits_U":339850,"hits_2U":364712,"K50":110,"K90":420,"K99":1722,"K_all":3192,"witness_p":15991,"witness_q":15739,"last_pairs":8,"hits":[61396,105476,146145,182112,205010,230117,253000,269254,289457,302398,314092,320081,325359,333831,338255,339850,343542,345409,348864,351024,351887,355061,355121,356926,356980,359381,359933,361497,361497,362922,363236,364712,364712,364752,365975,365975,367121,367148,367148,368183,368205,369249,369249,369249,370206,370206,371136,371136,371153,371967,371967,371967,372768,372768,372768,373516,373528,373528,374241,374241,374241,374898,374898,374898]},"16":{"prime_bits":16,"X":32768,"primes":3030,"pairs":4588935,"U":1024,"hits_1":121147,"hits_quarter_U":2207272,"hits_U":4114444,"hits_2U":4399320,"K50":272,"K90":1044,"K99":5550,"K_all":13806,"witness_p":65171,"witness_q":64661,"last_pairs":5,"hits":[763048,1256674,1713021,2207272,2480671,2818023,3088919,3324069,3517109,3651675,3804983,3887435,3983846,4025768,4082863,4114444,4159804,4204438,4223716,4251059,4263839,4290107,4298588,4312740,4326574,4347871,4359945,4360102,4377158,4385325,4395981,4399320,4408377,4416999,4416999,4429332,4434917,4435018,4441370,4450713,4451198,4456119,4458126,4464758,4469400,4469400,4473905,4476910,4481217,4485391,4485391,4490452,4491409,4495186,4495245,4499527,4499960,4503543,4503543,4507057,4507180,4510586,4513783,4513783]},"18":{"prime_bits":18,"X":131072,"primes":10749,"pairs":57765126,"U":2580,"hits_1":768984,"hits_quarter_U":27210357,"hits_U":51970608,"hits_2U":55451233,"K50":700,"K90":2585,"K99":14762,"K_all":57840,"witness_p":261223,"witness_q":260201,"last_pairs":14,"hits":[9692941,15903137,22345700,27210357,31872694,35915313,39109995,41936321,44272473,46186586,47709690,49036632,50166095,50871222,51423167,51970608,52417817,52931456,53196980,53520867,53730568,54045776,54252044,54427278,54561180,54752319,54871186,55020575,55164695,55250868,55391556,55451233,55570867,55627181,55712958,55782124,55857535,55907426,55957190,56026315,56071905,56143051,56176830,56229910,56272000,56316216,56353075,56401224,56428810,56477632,56506519,56540229,56555673,56587163,56613760,56650783,56670334,56702632,56727443,56733676,56758040,56786836,56803555,56830730]},"20":{"prime_bits":20,"X":524288,"primes":38635,"pairs":746312295,"U":6501,"hits_1":4989652,"hits_quarter_U":352161802,"hits_U":672579570,"hits_2U":717068397,"K50":1763,"K90":6460,"K99":36686,"K_all":239610,"witness_p":1044737,"witness_q":1042693,"last_pairs":61,"hits":[122951384,210736858,283825178,352161802,411363251,460870131,505081689,543152097,571642085,597338871,617410712,634609511,647695020,656944761,666002244,672579570,678460581,683851451,688111829,691377868,695559017,698925686,701518873,703907968,705784666,707449716,710025331,712097652,713246390,714367558,715872074,717068397,718433251,719455722,720318138,721297834,722371526,723127770,723697649,724454998,725281804,725996520,726373825,727194702,727584705,728212968,728682562,729281541,729567512,730079339,730487050,730800840,731289696,731589570,731886160,732276138,732565314,733031188,733188680,733474232,733715710,734102117,734274414,734531023]},"22":{"prime_bits":22,"X":2097152,"primes":140336,"pairs":9847026280,"U":16384,"hits_1":33001260,"hits_quarter_U":4670470695,"hits_U":8879850074,"hits_2U":9468444038,"K50":4422,"K90":16171,"K99":90300,"K_all":985056,"witness_p":4190167,"witness_q":4186073,"last_pairs":31,"hits":[1637477437,2764399012,3764539490,4670470695,5442402143,6110844375,6685288470,7174167171,7560744041,7886805227,8156203300,8371072458,8544066007,8678788584,8789791108,8879850074,8957671964,9031151586,9086790335,9131329067,9178983410,9224170895,9258747550,9292439982,9316761646,9349320786,9373024728,9393108176,9412356308,9435538469,9452421486,9468444038,9481986781,9496278721,9511576404,9522714256,9534517109,9544196686,9554275868,9564669165,9575591040,9581604739,9591190434,9597912731,9605876520,9611582530,9619564468,9626261273,9631566381,9636939133,9642436269,9647284407,9651966086,9657981880,9661731099,9666078561,9671348566,9674760385,9678614803,9682595306,9685655553,9689552826,9693163218,9695779068]},"24":{"prime_bits":24,"X":8388608,"primes":513708,"pairs":131947697778,"U":41285,"hits_1":221342383,"hits_quarter_U":62487782382,"hits_U":119041604325,"hits_2U":126905599827,"K50":11135,"K90":40602,"K99":224202,"K_all":4014012,"witness_p":16771127,"witness_q":16762937,"last_pairs":46,"hits":[22052181027,37137695753,50356300097,62487782382,72951615208,81955499553,89587815936,95983132476,101259440695,105708028495,109352069519,112216350397,114515623773,116401672958,117849994218,119041604325,120135783407,120985922048,121768260621,122456138888,123108358557,123637623991,124082927199,124528351373,124942465107,125327817094,125627858545,125907964093,126179148657,126443130831,126708122301,126905599827,127092605930,127303446565,127497152505,127637788078,127792288859,127933913747,128091096993,128197385175,128327368301,128433640562,128552245294,128657294251,128750253086,128846848659,128923084008,129016473424,129095393849,129169868015,129242937953,129315470804,129382563982,129440010038,129505358589,129560632577,129621370740,129661818812,129727787118,129776813548,129817824364,129866325284,129914788092,129952537036]}};
+const law=[0.1674605771,0.281633998,0.3817208081,0.4725134897,0.5523903351,0.62072712,0.6785221184,0.7270612172,0.7675458214,0.8010138998,0.8283441835,0.8503365705,0.8678448789,0.8818090347,0.8931243998,0.9025032303,0.9104439787,0.9172698566,0.9232046578,0.9284131057,0.9330204514,0.9371241396,0.9408013649,0.9441141892,0.9471131403,0.9498398104,0.9523287627,0.954608968,0.9567048974,0.9586373675,0.9604241951,0.9620807251,0.9636202384,0.9650542927,0.9663929862,0.9676451865,0.9688187113,0.9699204683,0.9709566034,0.9719325808,0.9728532845,0.9737230974,0.9745459556,0.9753254058,0.9760646519,0.9767665968,0.9774338754,0.9780688847,0.9786738087,0.9792506425,0.9798012136,0.980327196,0.9808301272,0.981311422,0.9817723834,0.9822142163,0.9826380309,0.9830448564,0.983435649,0.9838112889,0.9841726066,0.9845203595,0.9848552667,0.9851779887];
+const el=id=>document.getElementById(id),bits=el('bits'),scale=el('scale'),plot=el('plot');
+const fmt=n=>n.toLocaleString('en-US'),pct=n=>(100*n).toFixed(3)+'%',signed=n=>(n<0?'−':n>0?'+':'')+Math.abs(n).toFixed(3);
+let gap=false,geom,drag=false;
+el('interactive').hidden=false;
+function draw(){
+ const b=bands[bits.value], n=b.hits.length;
+ scale.max=n;
+ const j=+scale.value,k=Math.max(1,Math.floor(j*b.U/16)),found=b.hits[j-1],a=found/b.pairs,expect=law[j-1];
+ el('rate').textContent=pct(a);
+ el('theory').textContent=pct(expect);
+ el('difference').textContent=signed(100*(a-expect));
+ el('factor').textContent=(j/16)+' × U';
+ el('budget').textContent='K = '+fmt(k);
+ scale.setAttribute('aria-valuetext',(j/16)+' times U, '+fmt(k)+' multipliers');
+ el('readout').innerHTML='<strong>'+fmt(found)+'</strong> of <strong>'+fmt(b.pairs)+'</strong> pairs found. '+fmt(b.pairs-found)+' missed. This band contains '+fmt(b.primes)+' primes and has <i>U</i> = '+fmt(b.U)+'.';
+ el('coverage').setAttribute('aria-pressed',!gap);
+ el('gap').setAttribute('aria-pressed',gap);
+ el('legend').innerHTML=gap?'<span class="finite">Difference in percentage points</span><span class="law">Zero</span>':'<span class="finite">Exact coverage</span><span class="law">Limiting curve</span>';
+ for(const row of document.querySelectorAll('tr[data-bits]')) row.classList.toggle('current',row.dataset.bits===bits.value);
+ const w=plot.clientWidth,h=plot.clientHeight,left=50,right=w-14,top=18,bottom=h-26;
+ geom={left,right,n};
+ const data=b.hits.map((v,i)=>100*(v/b.pairs-(gap?law[i]:0)));
+ const size=gap?Math.max(...data.map(Math.abs)):100;
+ const ceil=gap?[.1,.2,.5,1,2,4,6,8,10,20,30,40,50,60].find(d=>d>=size):100;
+ const ymin=gap?-ceil:0, x=i=>left+(right-left)*(i-1)/(n-1),y=v=>bottom-(bottom-top)*(v-ymin)/(ceil-ymin);
+ const ink='#496073',teal='#006c65',wine='#9e3b4b';
+ const path=(pts,color,dash='')=>'<polyline fill="none" stroke="'+color+'" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="'+dash+'" points="'+pts.map((v,i)=>x(i+1)+','+y(v)).join(' ')+'"/>';
+ const line=(x1,y1,x2,y2,stroke,dash='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+stroke+'" stroke-dasharray="'+dash+'"/>';
+ const label=(cx,cy,s,where)=>'<text x="'+cx+'" y="'+cy+'" text-anchor="'+where+'" fill="'+ink+'" font-size="12">'+s+'</text>';
+ let svg='';
+ for(let i=0;i<=4;i++){
+  const v=ymin+(ceil-ymin)*i/4;
+  svg+=line(left,y(v),right,y(v),'#dae3e5')+label(left-8,y(v)+4,gap?Number(v.toFixed(2)):(v+'%'),'end');
+ }
+ for(const i of [1,16,32,48,64]){
+  if(i>n)continue;
+  svg+=label(x(i),bottom+19,i===1?'1/16×':(i/16)+'×','middle');
+ }
+ if(gap)svg+=line(left,y(0),right,y(0),wine,'5 4');
+ else svg+=path(law.slice(0,n).map(v=>100*v),wine,'5 4');
+ svg+=line(x(j),top,x(j),bottom,'#758b9b','3 3');
+ if(!gap)svg+='<circle cx="'+x(j)+'" cy="'+y(expect*100)+'" r="5.4" fill="white" stroke="'+wine+'" stroke-width="1.8"/>';
+ for(let i=0;i<n;i++){
+  svg+='<circle cx="'+x(i+1)+'" cy="'+y(data[i])+'" r="'+(j===i+1?4.5:w<490?1.8:2.5)+'" fill="'+teal+'" stroke="white" stroke-width="'+(j===i+1?1.2:.45)+'"/>';
+ }
+ plot.innerHTML=svg;
+ plot.setAttribute('aria-label',bits.value+'-bit primes. '+(gap?'Gap to the limit in percentage points':'Percent of pairs found')+' by budget scale. At '+(j/16)+' times U, '+pct(a)+' observed and '+pct(expect)+' in the limit.');
+}
+function pick(e){
+ const {left,right,n}=geom,px=e.clientX-plot.getBoundingClientRect().left;
+ scale.value=Math.min(n,Math.max(1,1+Math.round((px-left)*(n-1)/(right-left))));
+ draw();
+}
+plot.addEventListener('pointerdown',e=>{drag=true;plot.setPointerCapture(e.pointerId);pick(e)});
+plot.addEventListener('pointermove',e=>{if(drag)pick(e)});
+plot.addEventListener('lostpointercapture',()=>{drag=false});
+bits.addEventListener('change',draw);
+scale.addEventListener('input',draw);
+el('coverage').onclick=()=>{gap=false;draw()};
+el('gap').onclick=()=>{gap=true;draw()};
+for(const row of document.querySelectorAll('tr[data-bits]'))row.querySelector('a').onclick=()=>{bits.value=row.dataset.bits;draw();bits.focus({preventScroll:true})};
+window.addEventListener('resize',draw);
+draw();
+</script>
+</body>
+</html>
