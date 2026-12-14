@@ -49,7 +49,7 @@ where H_0=0 and H_j is the j-th harmonic sum. Each harmonic sum here is at most 
     |μ(I)−r/M| <= bit_length(M) * B * product_l(1+w_l/l)
                  = bit_length(M) * product_l(b_l+(1−b_l)/l).
 
-The trivial probability-difference bound 1 permits taking the minimum. Every complete period contributes exactly C. Multiplying the residual interval probability enclosure by C, rounding outward to integral survivor bounds, and intersecting with the elementary bounds max(0,C−(M−r)) and min(r,C) proves the result. □
+The trivial probability-difference bound 1 permits taking the minimum. Every complete period contributes exactly C. Multiplying the residual interval probability enclosure by C, taking the ceiling of the lower bound and the floor of the upper bound, and intersecting with the elementary bounds max(0,C−(M−r)) and min(r,C) proves the result. □
 
 The proof also applies to an invertible affine reparameterization of the residue coordinate: a translation changes Fourier phases only and multiplication by a unit permutes nonzero local frequencies. No corresponding assertion is made here for arbitrary noninvertible strides or nonperiodic factor predicates.
 
