@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Dom the Developer">
+<meta name="description" content="Follow sixteen curves from a prime product and see how the precision needed to locate the four sawtooth addresses grows.">
+<link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/sawtooth-sum/sixteen-branches/">
+<title>Sixteen branches from N · Dom the Developer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.48 system-ui,sans-serif;color:#162e45;background:#f6f9fa;font-variant-numeric:tabular-nums}main{max-width:1170px;margin:auto;padding:18px 25px 40px}
+header,footer,.row,.modes,.controls,form{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer,.row{justify-content:space-between}header,footer{color:#016f66;text-transform:uppercase;font-size:11px;font-weight:700;letter-spacing:.14em;padding-bottom:13px;border-bottom:1px solid #d0dce1}
+h1,h2{font:normal clamp(31px,4.5vw,53px)/1.13 Georgia,serif;letter-spacing:-.025em;margin:.44em 0 .16em}h2{font-size:27px}
+p{max-width:78ch;margin:7px 0 14px}.intro,.small{color:#4d6577}.small{font-size:14px}#err{color:#a8374a;margin:0}#err:not(:empty){margin:8px 0}
+button,input,select{font:inherit;accent-color:#066b62;outline-offset:3px;color:inherit}button,input[type=number],select{background:#fff;border:1px solid #c3d0d5;padding:6px 13px;min-height:41px;border-radius:7px}
+select,button,input[type=range]{cursor:pointer}button{font-size:15px;font-weight:600}button:hover{background:#e2efee}button.on,button.primary{background:#036e65;color:white;border-color:#036e65}
+input[type=number]{width:100px}select{font-size:14px;width:125px}
+.modes{background:#e5ebed;border-radius:8px;padding:3px;gap:2px}.modes button{background:transparent;border:0;font-size:14px;min-height:35px;color:#4d6577}.modes button.on{background:white;color:#016f66;box-shadow:0 1px 3px #163c4520}
+canvas{width:100%;height:auto;display:block}#motion{margin-top:12px;background:#0b1d31;border-radius:13px}
+.controls{padding:14px 0 0}.controls input{flex:1;min-width:110px}.controls button{font-size:14px}#play{min-width:81px}#hint{max-width:none}
+.graph{border:1px solid #d0dce1;border-radius:11px;padding:10px 15px 14px;background:#fff}.graph h2{margin:3px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:15px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:8px 5px;text-align:right;border-bottom:1px solid #d0dce1}th{font-size:14px;color:#4d6577}td:first-child,th:first-child{text-align:left}
+details{border-top:1px solid #d0dce1;margin:12px 0;padding:12px 0}summary{color:#036e65;font-weight:650;cursor:pointer}.eq{font:18px/1.65 Georgia,serif;color:#064d46;background:#e7f3ef;padding:11px 14px;border-radius:8px;margin:10px 0 15px;overflow-wrap:anywhere}
+footer{margin-top:22px;border:0;border-top:1px solid #d0dce1;padding:12px 0}
+@media(max-width:760px){main{padding:13px}.grid{grid-template-columns:1fr;gap:0}.controls{gap:7px}.controls input{order:-1;flex:0 0 100%;min-height:21px}.controls button{flex:auto;padding:6px 7px}.controls #play{min-width:58px}header,footer{font-size:10px;letter-spacing:.055em}.graph{padding:10px 8px}h2{font-size:25px}.intro{font-size:15px}input[type=number]{width:86px}form{gap:7px}button,input[type=number],select{padding:6px 9px}.modes{width:100%}.modes button{flex:1}table{font-size:14px}td,th{padding:7px 2px}select{width:115px}#motion{margin-top:9px}}
+#motion{border-radius:12px}.checks{display:flex;align-items:center;gap:6px;font-size:.95em;color:#164d57}input[type=checkbox]{width:18px;height:18px}.badge{display:inline-block;color:#036e65;font-size:.86em;padding:4px 9px;border-radius:7px;background:#d6efea}#results th,#results td{text-align:left}#results td:nth-child(1){font-weight:650;color:#136860}.eq{word-wrap:break-word}h2{font-size:25px}@media(max-width:550px){#results td{font-size:.85em} #results th{font-size:.8em}.checks{font-size:.87em}} .research{display:flex;gap:5px 17px;font-size:.91rem;flex-wrap:wrap;margin:10px 0 15px}.research a,header a{color:#006660;text-underline-offset:3px}.research a{font-weight:600}header a{text-decoration:none}</style></head>
+<body><main>
+<header><a href="../">Prime-pair sawtooth</a><a href="https://domthedeveloper.com/">Dom the Developer</a></header>
+<h1>Sixteen branches from <i>N</i></h1>
+<p class="intro">Four curves approach each blue line from above and below, on the left and right. Every open circle is excluded. The calculation uses the product and the distance from the red line.</p>
+<nav class="research" aria-label="Research files"><a href="paper.pdf">Six-page proof</a><a href="animation.mp4">Animation</a><a href="checks.zip">Source and checks</a><a href="verify.py">Python</a><a href="SHA256SUMS">Checksums</a></nav>
+<div class="row">
+<form id="entry"><label for="n"><b>N</b></label><input type="number" id="n" min="6" max="65535" value="91" required><button>Plot</button>
+<select id="example" aria-label="Example products"><option value="">Examples</option><option>91</option><option>143</option><option>527</option><option>8509</option><option>6</option></select></form>
+<div class="modes"><button id="direct" aria-pressed="true" class="on">Direct</button><button id="cubic" aria-pressed="false">Recoil</button></div></div>
+<p id="err" role="alert"></p>
+<canvas id="motion" width="1120" height="563" role="img" aria-label="Four curves around each of four blue vertical lines. A red horizontal line indicates the product."></canvas>
+<div class="controls"><button id="play" class="primary">Play</button><button id="reset">Reset</button><input aria-label="Approach" type="range" min="0" max="1" value=".1" step=".0001" id="seek"><button id="step">Next scale</button></div>
+<div class="row">
+<label class="checks"><input id="vertical" type="checkbox">Vertical asymptotes at infinity</label>
+<label class="checks"><input id="hide" type="checkbox">Hide reference answers</label></div>
+<p class="small" id="how"></p>
+<div class="graph">
+<div class="row"><h2>Current bounds from N</h2><span id="tag" class="badge"></span></div>
+<p class="small" id="budget"></p>
+<table id="results"><thead><tr><th>Guide</th><th>Left x</th><th>Right x</th><th>Width</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="small">Each row gives four points. Pair either x value with each of the two heights N − w and N + w. Tiny offsets are shown separately to avoid false contact from rounding.</p>
+</div>
+<div class="grid"><section><h2>How the product determines the curves</h2>
+<p>The smaller prime lies between 2 and ⌊√N⌋. Stage m tests possible divisors and counts primes only through the smaller of m² and ⌊N/2⌋. Each untested integer could add at most one to the count. This yields lower and upper bounds on each address.</p>
+<p>As the positive scale z decreases, blend the bounds at two consecutive stages. Subtract z from the lower bound and add z to the upper bound. Both sides stay strict even after the two integer bounds agree.</p>
+<div class="eq">Left &nbsp; (lower − z, N ± w)<br>Right &nbsp; (upper + z, N ± w)</div>
+</section>
+<section><h2>What the plot is showing</h2>
+<p>Each panel has its own origin. Both axes compress distance on a logarithmic scale to display large and small gaps together. The branch formulas take only N and w. A separate calculation supplies the blue reference marks and camera scale.</p>
+<p>In direct mode z = w. Recoil mode uses repeated smooth turns and a positive scale comparable to w³. The vertical-asymptote option replaces w in the horizontal calculation with w/(1 + w²).</p>
+<p>Use a product of two distinct primes, from 6 to 65,535. Coincident labels have separate panels. The display samples a finite range. The proof materials include an exact rational implementation.</p></section></div>
+<section class="graph"><h2>How much precision is enough?</h2><p>For distinct primes p &gt; q with N = pq &gt; 6, the integer bounds first agree at stage ⌈√(p − 1)⌉. All 15,604 products tested through 65,535 matched this rule or its N = 6 exception. Evaluating a point takes polynomial time in the combined lengths of N and the rational parameter. Locating a line can require exponentially many parameter bits in the length of N.</p>
+<nav class="research"><a href="paper.tex">LaTeX</a><a href="panels.tex">Figure source</a><a href="results.json">Census</a><a href="trace.csv">Exact coordinates</a><a href="https://github.com/DomTheDeveloper/math/tree/main/problems/rsa/sawtooth-sum/sixteen-branches">Reproduce the results</a></nav></section>
+<details><summary>Where the work goes</summary>
+<p>For z &gt; 0 let m = max(1, ⌊log₂(1/z)⌋). Set v = min(1, max(0, 2 − 2<sup>m+1</sup>z)). The weight of the next stage is 35v⁴ − 84v⁵ + 70v⁶ − 20v⁷. The point calculation uses only m and m + 1. With rational inputs the work is polynomial in the combined bit lengths of N and w.</p>
+<p>For N greater than 6, these integer bounds first agree at stage ⌈√(p−1)⌉, where p is the larger prime. A very small w can require many bits. The formula does not establish polynomial time in the bit length of N for recovering a line.</p>
+</details>
+<footer><span>Dom the Developer</span><span>Offline mathematics</span></footer>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),labels=['L','V','T','R'],names=['Left cavity','Product vertex','Tooth peak','Right cavity'];
+const bg='#0b1d31',blue='#66aaff',red='#ff6976',mint='#4ce2c5',gold='#ffbd68',faint='#a8bdd1',white='#f2f8ff';
+const boundsCache=new Map();
+function vector(r,s){let b=(r-1)*(r-2)/2,t=r*(r-1)/2;return [b+1,b+s,t,t+1]}
+function stage(N,m){
+ let C=Math.min(m*m,Math.floor(N/2)),key=N+'_'+C;
+ if(boundsCache.has(key))return boundsCache.get(key)
+ let U=Math.floor(Math.sqrt(N)),a=C+1,b=U;
+ for(let d=2;d<=Math.min(C,U);d++)if(N%d===0){a=b=d;break}
+ let tab=new Uint8Array(C+1),counts=new Int32Array(C+1);
+ for(let j=2;j<=C;j++){
+   if(!tab[j])for(let v=j*j;v<=C;v+=j)tab[v]=1;
+   counts[j]=counts[j-1]+1-tab[j];
+ }
+ let lo=x=>counts[Math.min(x,C)],hi=x=>lo(x)+Math.max(x-C,0);
+ let A=vector(Math.max(2,1+lo(Math.floor((N-1)/b))),1+lo(a-1)),B=vector(hi(Math.floor(N/a)),hi(b));
+ let bound={A,B,C};boundsCache.set(key,bound);return bound
+}
+function smooth(t){return t**3*(10+t*(6*t-15))}
+function gate(v){
+ if(v<=0)return 0;if(v>=1)return 1;
+ if(v>.5)return 1-gate(1-v);
+ return v**4*(35+v*(-84+v*(70-20*v)))
+}
+function recoil(h){
+ let k=Math.floor(-Math.log2(h)),u=Math.max(0,Math.min(1,2-2**(k+1)*h));
+ return .4*2**(-3*k)*(u<=.8?1-31/32*smooth(1.25*u):(1+3*smooth(5*u-4))/32)
+}
+// Neither the reference values nor any factors enter this evaluator.
+function arms(N,w,jerk,vertical){
+ let h=vertical?w/(1+w*w):w,z=jerk?recoil(h):h;
+ let m=Math.max(1,Math.floor(-Math.log2(z))),weight=gate(2-2**(m+1)*z);
+ let a=stage(N,m),b=weight===0?a:stage(N,m+1);
+ let low=a.A.map((x,j)=>x+weight*(b.A[j]-x));
+ let high=a.B.map((x,j)=>x+weight*(b.B[j]-x));
+ return {low,high,z,w,m,weight,C:b.C}
+}
+function valid(N){
+ if(!Number.isInteger(N)||N<6||N>65535)return false;
+ for(let d=2;d*d<=N;d++)if(N%d===0){
+  let e=N/d;if(e===d)return false;
+  for(let u=2;u*u<=e;u++)if(e%u===0)return false;
+  return true
+ }
+ return false
+}
+function text(c,s,x,y,size,color,align='center',weight=500){
+ c.fillStyle=color;c.font=weight+' '+size+'px system-ui, sans-serif';c.textAlign=align;c.textBaseline='middle';c.fillText(s,x,y)
+}
+function line(c,x,y,X,Y,col,w=1,dash=[]){
+ c.beginPath();c.setLineDash(dash);c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=col;c.lineWidth=w;c.stroke();c.setLineDash([])
+}
+function disk(c,x,y,r,fill,stroke='',sw=1.5){
+ c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=sw;c.stroke()}
+}
+function configure(canvas,W,H,dpr){
+ const w=Math.round(W*dpr),h=Math.round(H*dpr);
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ let c=canvas.getContext('2d',{alpha:false});c.setTransform(w/W,0,0,h/H,0,0);return c
+}
+let N=91,mode=false,vertical=false,hide=false,clock=.2,playing=false,ref,lo,hi,depth,curve=[],last=0,frame;
+function sample(t){return arms(N,2**(-(lo+t*(hi-lo))),mode,vertical)}
+function distance(d,j,e){return Math.max(0,e<0?ref[j]-d.low[j]:d.high[j]-ref[j])+d.z}
+function width(d,j){return d.high[j]-d.low[j]+2*d.z}
+function prepare(){
+ boundsCache.clear();
+ // One separate reference for plotting only. Independent formula in arms().
+ let M=Math.ceil(Math.sqrt(Math.floor(N/2)));
+ ref=stage(N,M).A;
+ depth=1;while(stage(N,depth).B.some((x,j)=>x!==stage(N,depth).A[j]))depth++;
+ hi=mode?Math.ceil(depth/3)+3:depth+5;
+ lo=vertical?-hi:mode?-4:-10;
+ curve=Array.from({length:Math.min(4000,Math.ceil((hi-lo)*62))},(_,i)=>i).map((i,j,l)=>sample(i/(l.length-1)));
+ $('how').textContent=(vertical?'At both infinite heights the branches also approach the vertical line.':'All four combinations of positive and negative infinity approach the open circle.')+' Distances are compressed. '+(mode?'Watch the brief outward turns.':'The direct approach is monotone.');
+}
+function fmt(x,p=6){
+ if(!x)return '0';
+ if(Math.abs(x)<.0001||Math.abs(x)>1e6)return x.toExponential(3).replace('e+','e');
+ return Number(x.toPrecision(p)).toString()
+}
+function draw(canvas,t,small=false,dpr=1){
+ let W=small?640:1120,H=small?1008:562,c=configure(canvas,W,H,dpr),D=sample(t);
+ c.fillStyle=bg;c.fillRect(0,0,W,H);
+ const col=small?2:4,pw=(W-24)/col,ph=small?406:397;
+ text(c,'N = '+N,26,34,25,red,'left',700);
+ if(!small)text(c,(mode?'RECOIL':'DIRECT')+'   /   '+(vertical?'VERTICAL ASYMPTOTES':'FOUR BRANCHES PER LINE'),W/2-60,34,15,faint,'center',650);
+ text(c,'Left pair',W-239,34,small?23:18,mint,'center',600);text(c,'Right pair',W-96,34,small?23:18,gold,'center',600);
+ line(c,22,61,W-22,61,'#334960');
+ const compress=(v,r)=>.5+Math.atan(Math.log2(v)/r)/Math.PI;
+ let ymap=v=>compress(v,Math.max(2.5,hi/3)),xmap=v=>compress(v,Math.max(2.5,depth/3));
+ for(let j=0;j<4;j++){
+  let left=12+(j%col)*pw,top=66+Math.floor(j/col)*ph,X=left+pw/2,Y=top+ph*.535,rx=pw*.47,ry=ph*.374;
+  let header=hide?labels[j]:labels[j]+' = '+ref[j];
+  text(c,header,X,top+21,small?25:22,blue,'center',700);
+  text(c,names[j],X,top+47,small?18:16,faint);
+  if(j%col!==0)line(c,left,top+8,left,top+ph-5,'#2a4054');
+  for(let n of [-.75,-.5,-.25,.25,.5,.75]){
+   line(c,left+5,Y+ry*n,left+pw-5,Y+ry*n,'#1f394f',1,[3,6]);
+   line(c,X+rx*n,Y-ry,X+rx*n,Y+ry,'#1f394f',1,[3,6])
+  }
+  line(c,X,Y-ry,X,Y+ry,blue,1.7);
+  line(c,left,Y,left+pw,Y,red,1.6);
+  disk(c,X,Y,5.7,bg,white,1.6);
+  for(let e of [-1,1]){
+   let color=e<0?mint:gold;
+   for(let f of [-1,1]){
+    const px=d=>X+e*rx*xmap(distance(d,j,e)),py=d=>Y-f*ry*ymap(d.w);
+    for(let pass of [0,1]){
+     c.beginPath();c.lineWidth=pass?3.15:2.45;c.strokeStyle=color;c.globalAlpha=pass?1:.31;
+     c.lineJoin='round';c.lineCap='round';
+     let end=pass?Math.floor(t*(curve.length-1)):curve.length-1;
+     for(let h=0;h<=end;h++){
+      let d=curve[h];if(h===0)c.moveTo(px(d),py(d));else c.lineTo(px(d),py(d))
+     }
+     if(pass)c.lineTo(px(D),py(D));
+     c.stroke();c.globalAlpha=1
+    }
+    let x=px(D),y=py(D),r=Math.min(5.6,Math.abs(X-x)-1.9,Math.abs(Y-y)-2);
+    if(r>5&&Math.abs(x-X)>11&&Math.abs(y-Y)>11)disk(c,x,y,9.5,color+'25');
+    disk(c,x,y,Math.max(1.1,r),color)
+   }
+  }
+  text(c,'Width   '+fmt(width(D,j),5),X,top+ph-15,small?19:16,white,'center',500)
+ }
+ const foot=small?889:472;line(c,23,foot,W-23,foot,'#34485b');
+ let h=small?[24,205,335,475]:[28,290,536,810];
+ const locked=D.low.every((x,j)=>x===D.high[j]);
+ let values=[['HEIGHT GAP',fmt(D.w,4)],['STAGE',D.m],['SIEVE END',D.C],['BOUNDS',locked?'Agree':'Narrowing']];
+ for(let i=0;i<4;i++){
+  text(c,values[i][0],h[i],foot+(small?28:25),small?15.5:13.5,faint,'left',650);
+  text(c,values[i][1],h[i],foot+(small?66:54),small?21:23,locked&&i===3?mint:white,'left',600)
+ }
+ line(c,24,H-10,W-24,H-10,'#324b62',3);line(c,24,H-10,24+t*(W-48),H-10,mint,3);
+ return D
+}
+function render(){
+ let d=draw($('motion'),clock,innerWidth<=760,Math.min(2,Math.max(1.2,devicePixelRatio||1)));
+ $('seek').value=clock;
+ $('budget').textContent='Vertical gap w = '+fmt(d.w)+'   ·   strict offset z = '+fmt(d.z)+'   ·   stages '+(d.weight===0?d.m:d.m+' and '+(d.m+1))+'.';
+ let tight=d.low.every((v,j)=>v===d.high[j]);
+ $('tag').textContent=tight?'Integer bounds agree':'Bounds still separate';
+ function number(base,sign){
+  if(d.z<1e-5||d.z<Math.abs(base)*.000001)return fmt(base,10)+(sign<0?' − z':' + z');
+  return fmt(base+sign*d.z,8)
+ }
+ $('rows').innerHTML=labels.map((v,j)=>'<tr><td>'+v+'</td><td>'+number(d.low[j],-1)+'</td><td>'+number(d.high[j],1)+'</td><td>'+fmt(width(d,j),5)+'</td></tr>').join('');
+}
+function stop(){playing=false;cancelAnimationFrame(frame);$('play').textContent=clock>=1?'Replay':'Play'}
+function tick(t){if(!playing)return;clock=Math.min(1,clock+Math.min(90,t-last)/13500);last=t;render();if(clock>=1)stop();else frame=requestAnimationFrame(tick)}
+function play(){if(playing){stop();return}if(clock>=1)clock=0;playing=true;last=performance.now();$('play').textContent='Pause';frame=requestAnimationFrame(tick)}
+function set(t){clock=t;stop();render()}
+function reset(a){
+ mode=a;vertical=$('vertical').checked;
+ for(let [id,v] of [['direct',!mode],['cubic',mode]]){$(id).classList.toggle('on',v);$(id).setAttribute('aria-pressed',v)}
+ prepare();set(0);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play()
+}
+function setup(n){
+ if(!valid(n)){$('err').textContent='Please use a product of two different primes such as 91. The preceding plot is unchanged.';return}
+ N=n;$('n').value=n;$('err').textContent='';reset(mode)
+}
+$('entry').onsubmit=e=>{e.preventDefault();setup(+$('n').value)}
+$('example').onchange=e=>{if(e.target.value)setup(+e.target.value);e.target.value=''}
+$('play').onclick=play;$('reset').onclick=()=>set(0);
+$('direct').onclick=()=>reset(false);$('cubic').onclick=()=>reset(true);
+$('vertical').onchange=()=>reset(mode);$('hide').onchange=()=>{hide=$('hide').checked;render()}
+$('step').onclick=()=>set(clock>=1?0:Math.min(1,(Math.floor(lo+clock*(hi-lo)+1e-8)+1-lo)/(hi-lo)));
+$('seek').oninput=e=>set(+e.target.value);window.onresize=render;
+reset(false)
+</script></body></html>

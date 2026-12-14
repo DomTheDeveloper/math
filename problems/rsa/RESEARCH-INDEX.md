@@ -1,5 +1,7 @@
 # Research threads and their outcomes
 
+[Sixteen branches from N](sawtooth-sum/sixteen-branches/) separates the cost of a rational point from guide recovery. The exact first stage of agreement matched all 15,604 distinct-prime products through 65,535. [Proof](sawtooth-sum/sixteen-branches/paper.pdf) · [Verification](sawtooth-sum/sixteen-branches/results.json)
+
 [How many multipliers find a prime sum?](sawtooth-sum/coverage/) gives a limiting law and exact counts for ten prime bands. With one height per multiplier, 24-bit primes require 40,602 multipliers for 90% coverage and 4,014,012 for all pairs. [Companion](sawtooth-sum/coverage/paper.pdf) · [Original](sawtooth-sum/coverage/original.pdf) · [Census](sawtooth-sum/coverage/bands.csv)
 
 [Prime sums at 256 bits](sawtooth-sum/256/) compares two weighted searches (each 0/32) with a quadratic sieve and continued fraction (32/32) on ordinary products. [Paper](sawtooth-sum/256/paper.pdf) · [Evidence](sawtooth-sum/256/checks.zip)

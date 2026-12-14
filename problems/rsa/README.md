@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## Sixteen branches from N
+
+[Interactive curves](sawtooth-sum/sixteen-branches/) · [Proof](sawtooth-sum/sixteen-branches/paper.pdf) · [Animation](sawtooth-sum/sixteen-branches/animation.mp4) · [Reproducible checks](sawtooth-sum/sixteen-branches/checks.zip)
+
+Four curves approach each of four sawtooth guides. The paper derives the exact stage at which these bounds agree and proves a parameter-length lower bound for this construction.
+
 ## How many multipliers find a prime sum?
 
 [Interactive chart](sawtooth-sum/coverage/) · [Companion](sawtooth-sum/coverage/paper.pdf) · [Original paper](sawtooth-sum/coverage/original.pdf) · [LaTeX](sawtooth-sum/coverage/paper.tex) · [Checks](sawtooth-sum/coverage/checks.zip)
