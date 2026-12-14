@@ -1,0 +1,4 @@
+product_bits,products,bits_per_product,first_bit_and_root_count_us,previous_full_us,optimized_full_us,optimized_full_p95_us,median_paired_speedup
+2048,32,507,0.004119,1.436208,0.115427,0.118875,12.474113
+4096,32,1019,0.003899,2.396333,0.29788,0.299958,8.065645
+8192,32,2043,0.004314,4.769187,0.884417,0.932438,5.328268

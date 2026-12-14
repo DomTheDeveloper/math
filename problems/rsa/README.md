@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## One bit of a semiprime
+
+[Reading page](one-bit/) · [Paper](one-bit/paper.pdf) · [Timing supplement](one-bit/benchmark.pdf) · [Paired experiments](one-bit/paired.zip)
+
+A root-count criterion for the first adjacent answer comes with a restricted degree bound. The new comparison recovered 960 ordinary 60–96-bit products. At 2,048–8,192 bits, fast conversion used supplied factors. Neither large structural shortcut recovered a pair in 96 trials.
+
 ## One quadratic for a short interval
 
 [Reading page](hilo-interval/) · [Paper](hilo-interval/paper.pdf) · [LaTeX](hilo-interval/paper.tex) · [Data and checker](hilo-interval/checks.zip)

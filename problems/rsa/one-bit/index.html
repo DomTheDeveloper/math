@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Dom the Developer">
+<meta name="description" content="A first parity bit as a polynomial root count, with a geometric search and paired timing tests that distinguish computing the bits from finding the factors.">
+<link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/one-bit/">
+<title>One bit of a semiprime | Dom the Developer</title>
+<style>
+:root{--ink:#172e42;--teal:#006659;--muted:#486273;--line:#c8dedb;--soft:#edf7f3}
+*{box-sizing:border-box}
+body{margin:auto;padding:clamp(1.1rem,5vw,3.2rem);max-width:50rem;color:var(--ink);background:#fff;font:1.13rem/1.6 Georgia,serif}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover,a:focus-visible{color:#143657}a:focus-visible{outline:2px solid;outline-offset:3px}
+nav,footer,.by,.row,table,small,.tag,summary{font:.94rem/1.52 system-ui,sans-serif}
+nav{color:var(--muted);padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.tag{color:var(--teal);font-weight:700;font-size:.77rem;letter-spacing:.11em;text-transform:uppercase;margin:2rem 0 .4rem}
+h1,h2{line-height:1.14;text-wrap:balance}h1{font-size:clamp(2.15rem,6.5vw,3.45rem);margin:.2em 0;letter-spacing:-.028em}
+h2{font-size:clamp(1.55rem,4vw,2.03rem);margin:2rem 0 .6rem}p{margin:.85rem 0}
+.by,small,footer{color:var(--muted)}
+.row{display:flex;gap:.5em 1.1em;flex-wrap:wrap;font-weight:650;padding:1rem 0;border-block:1px solid var(--line)}
+.eq{background:var(--soft);padding:1.1rem 1rem;border-left:3px solid var(--teal);margin-top:1.25rem}
+.eq p{margin:.3rem 0}.formula{color:var(--teal);font-size:clamp(1.15rem,4vw,1.6rem);text-align:center}
+table{width:100%;border-collapse:collapse;margin:.8rem 0;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:.55em .4em;border-bottom:1px solid var(--line)}th:first-child,td:first-child{padding-left:0;text-align:left}th:last-child,td:last-child{padding-right:0}thead{color:var(--muted)}tbody td:last-child{font-weight:650;color:var(--teal)}
+caption{text-align:left;font-weight:600;margin:.45rem 0}small{display:block}li{margin:.3rem 0}
+footer{margin-top:2.3rem;padding:1rem 0;border-top:1px solid var(--line)}
+@media(max-width:430px){table{font-size:.82rem}th,td{padding:.48em .2em}.row{font-size:.87rem}body{font-size:1.05rem}}
+</style>
+</head>
+<body>
+<nav><a href="../../../">Mathematics work</a> / <a href="../">RSA and factorization</a></nav>
+<main>
+<p class="tag">Computational number theory</p>
+<h1>One bit of a semiprime</h1>
+<p class="by"><a href="https://domthedeveloper.com/">Dom the Developer</a> · December 14, 2026</p>
+<p>For a product <i>N</i> of two distinct odd primes, how much work does it take to determine the first bit of a particular parity code? The answer depends on what we can learn about the two factors.</p>
+<div class="row"><a href="paper.pdf">Read the paper</a><a href="benchmark.pdf">Timing supplement</a><a href="checks.zip">Paper checks</a><a href="paired.zip">Paired experiments</a></div>
+<div class="eq">
+<p>For <i>N</i> ≡ 5 (mod 32), consider the congruence</p>
+<p class="formula"><i>x</i>⁵ − 4<i>x</i>³ + 2<i>x</i> ≡ 0 (mod <i>N</i>).</p>
+<p>One distinct root gives a first bit of <strong>1</strong>. Five distinct roots give a first bit of <strong>0</strong>.</p>
+</div>
+<p>The products 2,064,773 and 2,064,869 share their top 14 bits and both satisfy the residue condition. Direct enumeration gives five roots for the first product and only zero for the second. RSA-280 and RSA-2048 share this residue condition too. Their actual root counts remain unknown in this work.</p>
+<p>The paper proves a degree-five threshold for exact root counts in a restricted model using fixed polynomials and limited product data. It also derives a geometric bound for covering divisor candidates by linear bands. Neither result rules out other algorithms that use the whole integer.</p>
+<h2>When both factors are known</h2>
+<p>A new calculation divides one 64-bit word at a time. All 114,208 adjacent bits agreed with the independent reference on 96 fresh products. The two programs received the same factors in memory.</p>
+<table>
+<caption>Median time for a single call, 32 products per width</caption>
+<thead><tr><th scope="col">Input bits</th><th scope="col">Bits out</th><th scope="col">Previous</th><th scope="col">Updated</th></tr></thead>
+<tbody>
+<tr><td>2,048</td><td>507</td><td>1.589 µs</td><td>0.211 µs</td></tr>
+<tr><td>4,096</td><td>1,019</td><td>2.480 µs</td><td>0.400 µs</td></tr>
+<tr><td>8,192</td><td>2,043</td><td>4.892 µs</td><td>0.991 µs</td></tr>
+</tbody></table>
+<small>These timings cover conversion to the adjacent word. The large factors passed probable-prime tests. Two structural shortcuts given only the products recovered none of the 96 pairs.</small>
+<h2>When only the product is known</h2>
+<p>The second experiment withheld the factors from the search. Both versions recovered all 960 fresh prime pairs and their adjacent words. The updated version uses a short midpoint scan on the smaller widths and speeds up the elliptic curve arithmetic.</p>
+<table>
+<caption>Median search and answer time, four threads and 160 products per width</caption>
+<thead><tr><th scope="col">Input bits</th><th scope="col">Bits out</th><th scope="col">Previous</th><th scope="col">Updated</th></tr></thead>
+<tbody>
+<tr><td>60</td><td>10</td><td>87.79 µs</td><td>6.58 µs</td></tr>
+<tr><td>64</td><td>11</td><td>98.75 µs</td><td>85.95 µs</td></tr>
+<tr><td>72</td><td>13</td><td>165.50 µs</td><td>157.01 µs</td></tr>
+<tr><td>80</td><td>15</td><td>284.10 µs</td><td>241.23 µs</td></tr>
+<tr><td>88</td><td>17</td><td>451.38 µs</td><td>372.44 µs</td></tr>
+<tr><td>96</td><td>19</td><td>838.64 µs</td><td>740.86 µs</td></tr>
+</tbody></table>
+<small>The four-thread update was faster on 697 of 960 individual products. No result establishes general microsecond factorization at large sizes.</small>
+<h2>Reproduce the results</h2>
+<ul>
+<li><a href="paper.tex">Paper source</a> · <a href="benchmark.tex">Supplement source</a> · <a href="SHA256SUMS">File checksums</a></li>
+<li><a href="Binary_Timings.csv">Paper timings</a> · <a href="Algebraic_Probes.csv">Root conditions for 28 products</a></li>
+<li><a href="Per_Call.csv">Individual calls</a> · <a href="Supplied_Pairs.csv">Warm batches</a> · <a href="Original_Masks.csv">Original parity labels</a></li>
+<li><a href="Search_Timings.csv">Paired searches and tail times</a> · <a href="https://github.com/DomTheDeveloper/math/tree/main/problems/rsa/one-bit">Repository</a></li>
+</ul>
+</main><footer>Related work · <a href="../parity-coefficients/">Prime sums from parity coefficients</a> · <a href="../weighted-parity/">Weighted factor congruences</a></footer>
+</body></html>

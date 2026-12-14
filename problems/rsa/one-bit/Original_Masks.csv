@@ -1,0 +1,4 @@
+bits,products,bits_in_each_string,one_thread_us,eight_threads_us,paired_speedup
+2048,32,925,36.92,12.9585,2.8502
+4096,32,1871,85.866,23.1585,3.7206
+8192,32,3777,229.195,49.833,4.5415

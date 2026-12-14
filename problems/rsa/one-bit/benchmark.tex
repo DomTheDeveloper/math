@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=0.98in,bottom=0.92in,left=0.96in,right=0.96in,headheight=16pt,headsep=19pt,footskip=30pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/P052-Roman.otf}{\setmainfont{P052-Roman.otf}[BoldFont=P052-Bold.otf,ItalicFont=P052-Italic.otf,BoldItalicFont=P052-BoldItalic.otf,Path=/usr/share/fonts/opentype/urw-base35/]}{\setmainfont{P052}}
+\setsansfont{Lato}
+\definecolor{ink}{HTML}{172E42}
+\definecolor{deep}{HTML}{006659}
+\definecolor{light}{HTML}{E9F4F0}
+\definecolor{muted}{HTML}{486273}
+\hypersetup{colorlinks=true,urlcolor=deep,linkcolor=deep,pdfauthor={Dom the Developer},pdftitle={Balanced prime pairs, timed both ways}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\bfseries\small\color{deep}DOM THE DEVELOPER}
+\rhead{\sffamily\small\color{muted}COMPUTATIONAL NUMBER THEORY}
+\lfoot{\sffamily\small\color{muted}14 DECEMBER 2026\quad / \quad BENCHMARK SUPPLEMENT}
+\rfoot{\sffamily\bfseries\small\color{deep}\thepage\quad / \quad 2}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\linespread{1.04}
+\newcommand{\head}[2]{\noindent{\sffamily\bfseries\small\color{deep}#1}\par\vspace{5pt}{\LARGE\bfseries #2\par}\vspace{5pt}}
+\newcommand{\subh}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{deep}#1}\par\nobreak}
+\newcommand{\boxnote}[1]{\par\vspace{3pt}\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\vspace{2pt}}
+\newcommand{\us}{\ensuremath{\mu\mathrm{s}}}
+\newcommand{\ord}{\mathop{\rm gcd}}
+\begin{document}\color{ink}
+\head{01\quad / \quad FACTORS SUPPLIED}{Balanced prime pairs, timed both ways}
+\textbf{Dom the Developer}\hfill 14 December 2026
+
+How much of the runtime goes into computing the bits once the two primes are known? This supplement to \emph{One bit of a semiprime} measures that calculation on 96 fresh products. Page 2 measures a separate search that receives only the product.
+
+\boxnote{\textbf{At 8,192 bits, with both factors supplied,} the new implementation produced the full 2,043-bit adjacent word in a median of 0.991 \us\ per individually timed call. With the factors withheld, the two earlier structural shortcuts recovered zero of the same 32 products.}
+
+\subh{The same pairs, two implementations}
+All 114,208 adjacent bits matched a separate calculation. The optimized version was faster on all 96 pairs. The first three time columns are medians in microseconds. The last column is the median of the within-pair speed ratios for individually timed calls.
+\begin{center}\small\sffamily\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+Product & Bits out & Previous call & New call & New in batches & Paired gain\\\midrule
+2,048 & 507 & 1.589 & 0.211 & 0.115 & $7.59\times$\\
+4,096 & 1,019 & 2.480 & 0.400 & 0.298 & $6.18\times$\\
+8,192 & 2,043 & 4.892 & 0.991 & 0.884 & $4.94\times$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Each width has 32 products. Single-call results include clock overhead. Each pair is timed 201 times, varying both input and method order. The separate batch run averages multiple calls on a warm input over each of 41 rounds. It measures throughput. The first bit and the corresponding polynomial root count together took about 0.004 \us\ per call in these warm batches, using only low bits of the supplied primes.
+
+\subh{The arithmetic change}
+Choose $\epsilon=\pm1$ so $\epsilon q\equiv p\bmod4$. Define $A=(\epsilon q-p)/4$ and $D=(\epsilon q+p)/2$. Then $D$ is odd. The adjacent coordinate is $t=A/D\bmod 2^{b+2}$. Its partner is $-t$. Take $R_0=A$, $B=2^{64}$ and compute
+\[
+ u_j=R_jD^{-1}\bmod B,\qquad R_{j+1}=(R_j-u_jD)/B .
+\]
+Each division is exact and needs only one word of inverse. Induction gives $A=D\sum_{j<m}u_jB^j+B^mR_m$, so the first $m$ words determine the required truncated quotient. The code drops high limbs as they become irrelevant and writes packed output directly. It reuses no per-product tables.
+
+For the original 925, 1,871 and 3,777 bit labels, an additional eight-thread test returned both raw and corrected strings in 12.96, 23.16 and 49.83 \us\ respectively. Both formats matched 210,336 reference bits each.
+\newpage
+\head{02\quad / \quad PRODUCT ONLY}{What changes when the factors are withheld?}
+The program received only $N$ for 960 new products of two distinct equal-width primes. An independent checker used the known pairs after timing. Every run recovered the correct smaller prime and the full adjacent word, totaling 13,600 distinct test positions per implementation and thread setting.
+
+\subh{End-to-end comparison}
+Each row covers 160 products. Columns give medians of the input medians in \us. Both versions were timed on the same inputs, with a warm-up and seven shuffled paired rounds. The old columns are the elliptic curve implementation from the paper rerun on this panel.
+\begin{center}\small\sffamily\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+Bits & Bits out & Old, 1 thread & New, 1 thread & Old, 4 threads & New, 4 threads\\\midrule
+60 & 10 & 31.04 & 7.21 & 87.79 & 6.58\\
+64 & 11 & 58.55 & 42.20 & 98.75 & 85.95\\
+72 & 13 & 131.50 & 115.66 & 165.50 & 157.01\\
+80 & 15 & 325.62 & 275.77 & 284.10 & 241.23\\
+88 & 17 & 664.81 & 536.45 & 451.38 & 372.44\\
+96 & 19 & 1,631.74 & 1,348.99 & 838.64 & 740.86\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The new version won on 740 of 960 individual products with one thread and 697 with four. At 64 bits and one thread, it won only 78 of 160 despite the lower overall median. At 96 bits the four-thread 95th percentile fell from 2,373.38 to 1,897.15 \us. Parallel scheduling still adds substantial overhead on some inputs.
+
+\subh{Where the speed came from}
+Through 72 bits a short scan first tests midpoints near $\sqrt N$ using modular square filters. It succeeded on 110, 60 and 14 products at 60, 64 and 72 bits. The curve path uses short differential addition chains derived by Euclidean subtraction. For the larger bounds it uses steps of 210 with four separate product accumulators and reuses coordinate products. Both implementations cap the search at 2,048 curves. The budget can still be exhausted on other inputs.
+
+\subh{Scope of the comparison}
+Products were generated independently of the search with no special shared suffix or prescribed gap. The large factors are GMP probable primes, each retested with parameter 48. The smaller primes were checked using SymPy. The large product-only control tried the radix and common-suffix shortcuts on all 96 large inputs. Both failed throughout. The timings on page 1 assume the factors are already in memory.
+
+All measurements used an Intel Xeon Platinum 8573C with GCC 14.2, GMP 6.3.0 and AVX-512. File parsing, test generation and independent checks were outside the timed region. The archive includes source, seeds, timings, complete output words and replay commands.
+\end{document}

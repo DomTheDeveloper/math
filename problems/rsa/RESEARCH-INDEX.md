@@ -1,5 +1,7 @@
 # Research threads and their outcomes
 
+[One bit of a semiprime](one-bit/) characterizes the first adjacent answer using quadratic or quintic root counts. On 96 large products, known factors gave 114,208 verified adjacent bits. The large product-only controls returned no factors. [Paper](one-bit/paper.pdf) · [Timings](one-bit/benchmark.pdf) · [Data and code](one-bit/paired.zip)
+
 [One quadratic for a short interval](hilo-interval/) uses a congruence modulo 24 to test a supplied interval of width up to $5N^{1/6}$. All 41,085 small checks agreed. The single-height rule decided none of 1,536 broad first splits. [Paper](hilo-interval/paper.pdf) · [Evidence](hilo-interval/checks.zip)
 
 [Parity answers from weighted factor congruences](weighted-parity/). The weighted test covers 136 low-bit ratios. It recovered 39 constructed products and returned no answer on 40 controls. The complete scan has exponential cost. [Paper](weighted-parity/paper.pdf) · [Code and data](weighted-parity/source.zip)
