@@ -1,0 +1,804 @@
+% Compile twice with XeLaTeX. All figures and data needed to typeset the paper are inline.
+\documentclass[letterpaper,11pt]{article}
+\usepackage[left=.89in,right=.89in,top=.93in,bottom=.92in,headheight=23pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,fancyhdr,tikz,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\definecolor{ink}{HTML}{152D46}\definecolor{teal}{HTML}{006C65}
+\definecolor{wine}{HTML}{9E3B4B}\definecolor{muted}{HTML}{4A6074}
+\definecolor{rulec}{HTML}{C5D4D8}\definecolor{pale}{HTML}{EAF5F3}
+\hypersetup{pdftitle={How many multipliers find a prime sum?},pdfauthor={Dom the Developer},pdfsubject={Coverage of a rectangular weighted difference-of-squares search},colorlinks=true,urlcolor=teal,linkcolor=teal}
+\newcommand{\topic}{Coverage of prime pairs}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}PRIME-PAIR SAWTOOTH\quad /\quad RESEARCH NOTE}
+\fancyhead[R]{\sffamily\color{muted}\small\topic}
+\fancyfoot[L]{\sffamily\small\color{muted}Dom the Developer\qquad 14 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\bfseries\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.8em}\renewcommand{\arraystretch}{1.19}
+\newcommand{\hd}[3]{\clearpage\renewcommand{\topic}{#2}\pdfbookmark[1]{#3}{part#1}%
+{\sffamily\bfseries\fontsize{21}{25}\selectfont\color{ink}{\color{teal}#1}\quad #3\par}\smallskip}
+\newcommand{\sub}[1]{\par\addvspace{9pt}{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\kw}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\focus}[1]{\par\addvspace{7pt}\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{%
+\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\color{ink}#1\end{minipage}}\par\endgroup}
+\newcommand{\capline}[1]{\par{\small\color{muted}#1\par}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}\newcommand{\cl}[1]{\left\lceil #1\right\rceil}
+\newcommand{\z}{\zeta(2)}\newcommand{\dd}{\,\mathrm d}
+\newcommand{\prob}{P_X(K,J)}\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\arc}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\linespread{1.085}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\pdfbookmark[1]{Results}{opening}
+{\sffamily\bfseries\fontsize{27}{32}\selectfont How many multipliers find a prime sum?\par}
+{\sffamily\color{muted}Dom the Developer\quad /\quad 14 December 2026\quad /\quad Preprint\par}
+\medskip
+Among all pairs of distinct 24-bit primes, a search testing one height at each
+multiplier needs 40,602 multipliers to find 90\% of the sums. The last 46 pairs
+require the budget to reach 4,014,012. What makes the final cases so different?
+
+\focus{\kw{Main result.} Choose two distinct primes uniformly in $[X,2X)$.
+At each $k\le K$, test the first $J$ integers at or above $2\sqrt{kN}$ for $N=pq$. The
+success fraction has an explicit limiting curve in $T=JK^{3/2}/X$.
+For $J=1$ and $K\sim X^{2/3}$ its limit is about \textbf{90.25\%}.
+Covering \emph{every} pair with $J=1$ requires $K\sim X/2$.}
+
+\sub{Where the curve comes from}
+Each multiplier offers one or more rational approximations to the hidden ratio
+$p/q$. In each gap between consecutive approximations only the two endpoints
+can minimize the error. This gives an exact counting method and, after averaging
+gap lengths, a formula for the entire transition.
+\begin{center}
+\begin{tikzpicture}[x=100pt,y=143pt,font=\footnotesize\sffamily]
+\foreach \y/\lab in {0/0,.25/25,.5/50,.75/75,1/100}{
+\draw[rulec] (0,\y)--(4,\y);\node[left,muted] at (0,\y) {\lab\%};}
+\foreach \xx in {0,1,2,3,4}{\node[below,muted] at (\xx,0) {\xx};}
+\node[below,muted] at (2,-.112) {Multiplier budget divided by $X^{2/3}$};
+\draw[teal,line width=1.6pt,line join=round] plot coordinates { (0,0) (0.0625,0.1674606) (0.125,0.2816340) (0.1875,0.3817208) (0.25,0.4725135) (0.3125,0.5523903) (0.375,0.6207271) (0.4375,0.6785221) (0.5,0.7270612) (0.5625,0.7675458) (0.625,0.8010139) (0.6875,0.8283442) (0.75,0.8503366) (0.8125,0.8678449) (0.875,0.8818090) (0.9375,0.8931244) (1.0,0.9025032) (1.0625,0.9104440) (1.125,0.9172699) (1.1875,0.9232047) (1.25,0.9284131) (1.3125,0.9330205) (1.375,0.9371241) (1.4375,0.9408014) (1.5,0.9441142) (1.5625,0.9471131) (1.625,0.9498398) (1.6875,0.9523288) (1.75,0.9546090) (1.8125,0.9567049) (1.875,0.9586374) (1.9375,0.9604242) (2.0,0.9620807) (2.0625,0.9636202) (2.125,0.9650543) (2.1875,0.9663930) (2.25,0.9676452) (2.3125,0.9688187) (2.375,0.9699205) (2.4375,0.9709566) (2.5,0.9719326) (2.5625,0.9728533) (2.625,0.9737231) (2.6875,0.9745460) (2.75,0.9753254) (2.8125,0.9760647) (2.875,0.9767666) (2.9375,0.9774339) (3.0,0.9780689) (3.0625,0.9786738) (3.125,0.9792506) (3.1875,0.9798012) (3.25,0.9803272) (3.3125,0.9808301) (3.375,0.9813114) (3.4375,0.9817724) (3.5,0.9822142) (3.5625,0.9826380) (3.625,0.9830449) (3.6875,0.9834356) (3.75,0.9838113) (3.8125,0.9841726) (3.875,0.9845204) (3.9375,0.9848553) (4.0,0.9851780) };
+\foreach \x/\y in {0.062492/0.1671282,0.124985/0.2814577,0.187477/0.3816383,0.249993/0.4735799,0.374978/0.6211211,0.499987/0.7274332,0.624996/0.8011358,0.749980/0.8504608,0.999998/0.9021878,1.249991/0.9280657,1.499985/0.9437706,1.749978/0.9542263,1.999995/0.9617871,2.499982/0.9715773,2.999993/0.9777850,3.499980/0.9819090,3.999991/0.9848792}{\draw[wine,line width=1pt,fill=white] (\x,\y) circle (2pt);}
+\draw[teal,line width=1.6pt](2.03,.57)--(2.31,.57);\node[anchor=west] at (2.36,.57){Limiting curve};
+\draw[wine,line width=1pt,fill=white](2.17,.40) circle (2pt);\node[anchor=west] at (2.36,.40){24-bit primes};
+\draw[muted,densely dashed] (1,0)--(1,.90);
+\end{tikzpicture}
+\end{center}
+\vspace{-5pt}
+\capline{\kw{Figure 1.} The curve comes from the integral in Section 4. The circles are exact
+population counts at selected budgets, with $J=1$. No parameter was fitted to the data.}
+
+\sub{What the result measures}
+The main count concerns a fixed rectangular search. The proof uses the factors to
+describe which products it covers. Locating the right gap from the product alone
+remains a separate problem. The result gives no lower bound on other factoring
+methods and no polynomial-time inversion of the sawtooth.
+
+\medskip
+\capline{Companion to \emph{Prime-pair sawteeth, factor sums and products} [1].
+Sections 1--3 give finite counts, Sections 4--9 derive the limiting laws,
+Sections 10--12 cover sparse lists, lattice points and factorial-free recovery.}
+
+\hd{1}{The model}{From a tooth to a weighted sum}
+Write $N=pq$, where $p>q$ are distinct primes, and put $S=p+q$. A tooth
+fixes $p$ and runs through the smaller primes $q$ in order. Its plotted heights
+are $N=pS-p^2$. In the $(S,N)$ plane this line is tangent to $N=S^2/4$ at
+$S=2p$. Each product occurs at just one dot by unique factorization.
+
+\begin{center}
+\begin{tikzpicture}[x=20pt,y=.66pt,font=\sffamily\footnotesize]
+\foreach \y in {0,50,150,200}{\draw[rulec] (1,\y)--(22,\y);\node[left,muted] at (1,\y){\y};}
+\foreach \x/\lab in {11/L,14/V,15/T,16/R}{
+\draw[blue!65!black,line width=.7pt] (\x,0)--(\x,235);
+\node[above,blue!65!black] at (\x,235){$\lab$};}
+\draw[wine,thick] (1,91)--(22,91);\node[left,wine] at (1,91){91};
+\draw[muted,dashed] (1,6)--(2,10) (3,15)--(4,14) (6,35)--(7,22) (10,77)--(11,26) (15,143)--(16,34) (21,221)--(22,38);
+\draw[ink,thick] (2,10)--(3,15) (4,14)--(5,21)--(6,35) (7,22)--(8,33)--(9,55)--(10,77) (11,26)--(12,39)--(13,65)--(14,91)--(15,143) (16,34)--(17,51)--(18,85)--(19,119)--(20,187)--(21,221);
+\foreach \x/\y in {1/6,2/10,3/15,4/14,5/21,6/35,7/22,8/33,9/55,10/77,11/26,12/39,13/65,14/91,15/143,16/34,17/51,18/85,19/119,20/187,21/221,22/38}{
+\fill[ink] (\x,\y) circle(1.7pt);\node[below,muted] at (\x,-2){\x};}
+\fill[wine] (14,91) circle(3pt);
+\node[anchor=west,ink] at (1,223){Product $N$};
+\node[anchor=west,wine] at (1,112){$N=13\cdot7$};
+\end{tikzpicture}
+\end{center}
+\capline{\kw{Figure 2.} The first 22 prime-pair indices. At $N=91$ the four guides
+are $L=11$, $V=14$, $T=15$ and $R=16$. Line crossings away from a dot do not
+count. The symbol $T$ below denotes a search parameter.}
+
+\sub{What counts as a hit}
+Choose an unordered pair uniformly from the primes in $[X,2X)$, then order
+it as $q<p$. Take integers $1\le K<X$ and $1\le J\le X$. The finite counts allow $K=1$. Theorems 1--5 use $K\ge2$. For each
+$1\le k\le K$ test the $J$ consecutive heights starting at $\cl{2\sqrt{kN}}$.
+At height $h$, require $h^2-4kN=z^2$ and a proper gcd of $N$ with one of
+$(h\pm z)/2$. Write $\prob$ for the fraction of pairs with a hit.
+The search knows $N,K,J$. The population analysis may use $p,q$.
+
+\focus{\kw{Exact criterion [1, Theorem 26].} A hit occurs if and only if
+there are positive integers $a,b$ with $ab\le K$ and
+\[
+ D(a,b)=(\sqrt{ap}-\sqrt{bq})^2<J.
+\]}
+Indeed $k<q$ forces the two roots at a hit to be $ap,bq$ in some order.
+Conversely their sum $h$ is an integer and $h-2\sqrt{kN}=D(a,b)$.
+This proves the strict cutoff, including the rounding. A proper divisor $d$
+gives $S=d+N/d$. Conversely $\sqrt{S^2-4N}=p-q$, so finding the sum is
+equivalent to recovering the pair up to polynomial work in the input length.
+
+
+\hd{2}{Exact geometry}{Only the two neighbors matter}
+Put $r=p/q$ and assume $K\ge2$. List in increasing order the reduced fractions
+\[
+  \mathcal F_K=\{b/a: 1\le b/a\le2,\quad a,b\ge1,\quad
+                 (a,b)=1,\quad ab\le K\}.
+\]
+The cutoff is on the product of numerator and denominator. Reduction is safe
+because $D(ta,tb)=tD(a,b)$. The endpoints $1/1$ and $2/1$ are present.
+
+\focus{\kw{Theorem 1.} If $b/a\le r\le d/c$ are consecutive in $\mathcal F_K$,
+then $ad-bc=1$ and
+\[
+  \min_{AB\le K}D(A,B)=\min\{D(a,b),D(c,d)\}.
+\]
+All weights in this paper are positive integers.}
+
+\sub{Proof by subdivision}
+Begin with $1/1,2/1$. Between neighbors $b/a,d/c$ of determinant one insert
+their mediant $(b+d)/(a+c)$ whenever $(a+c)(b+d)\le K$. Both new
+determinants are one. Since the two column vectors $(a,b),(c,d)$ form an
+integer basis, every vector strictly between them is a positive integer
+combination of them. Its coordinate product is at least $(a+c)(b+d)$.
+Thus stopping at that test leaves no eligible fraction out. The construction
+is finite because each inserted fraction is distinct and the list is finite.
+
+Any vector $(A,B)$ on or to the left of $b/a$ has the form
+$m(a,b)-n(c,d)$, where $m\ge1$ and $n\ge0$ are integers. Because
+$ap-bq\ge0$ and $cp-dq\le0$,
+\[
+ Ap-Bq\ge m(ap-bq),\qquad
+ \sqrt{Ap}+\sqrt{Bq}\le\sqrt m\,(\sqrt{ap}+\sqrt{bq}).
+\]
+Squaring the quotient proves $D(A,B)\ge mD(a,b)$. The right side gives
+the same conclusion with the roles reversed. This argument even handles
+ratios outside $[1,2]$. No eligible ratio is strictly inside the gap.\hfill$\square$
+
+\sub{An example of the cutoff}
+For $K=12$ the complete list is
+\[
+    \frac11,\quad\frac43,\quad\frac32,\quad\frac21 .
+\]
+The ratio $1511/1009$ lies between $4/3$ and $3/2$. For weights $(2,3)$,
+the two multiples are 3022 and 3027. The gap is $25/(\sqrt{3022}+
+\sqrt{3027})^2<1$. The sum of the multiples, 6049, is the first height at
+$k=6$. Checking it requires only the product $1{,}524{,}599$ and $k$.
+
+\capline{\kw{Where the difficulty lies.} The theorem identifies the two relevant
+neighbors once the ratio is known. Choosing their gap from $N$ alone would
+supply extra information. The theorem does not provide that choice.}
+
+\hd{3}{Exact population counts}{The cost of the last few pairs}
+At $J=1$ let $K_f$ be the least integer budget covering at least $f$ percent
+of the band. For $m$-bit primes set $X=2^{m-1}$ and $U=\fl{X^{2/3}}$.
+The table counts every distinct pair within each band, with no sampling.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+\kw{Bits}&\kw{Pairs}&\kw{Hit at or by $U$}&\kw{$K_{50}$}&\kw{$K_{90}$}&\kw{$K_{99}$}&\kw{$K_{100}$}\\
+\midrule
+6&21&100.00\%&1&6&6&6\\
+8&253&97.23\%&6&20&30&30\\
+10&2,775&90.88\%&15&56&132&156\\
+12&32,385&89.91\%&42&176&462&702\\
+14&379,756&89.49\%&110&420&1,722&3,192\\
+16&4,588,935&89.66\%&272&1,044&5,550&13,806\\
+18&57,765,126&89.97\%&700&2,585&14,762&57,840\\
+20&746,312,295&90.12\%&1,763&6,460&36,686&239,610\\
+22&9,847,026,280&90.18\%&4,422&16,171&90,300&985,056\\
+24&131,947,697,778&90.22\%&11,135&40,602&224,202&4,014,012\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capline{\kw{Table 1.} All ten bands together contain 142,603,805,604 pairs.
+The last column is the maximum first-hit multiplier. These are exact grouped
+counts, not the number of independent product-only runs.}
+
+\sub{How to count a whole interval}
+At fixed $q$, put $z=bq$ and $M=\fl{\sqrt{4z-1}}$. Squaring
+$\sqrt z-1<\sqrt{ap}<\sqrt z+1$ shows that the eligible integers are
+\[
+       \cl{(z+1-M)/a}\ \le p\le\ \fl{(z+1+M)/a}.
+\]
+Use a sieve and prefix counts of primes. First charge the matches at $1/1$,
+then the remaining matches at $2/1$. In each unfilled gap charge the matches
+at its mediant and repeat on the two residual intervals. Every interior
+fraction costs at least the mediant's product. By Theorem 1, outside fractions
+cannot improve on the two endpoints. Each charged prime therefore receives
+its first possible multiplier. An interval with no primes needs no further work.
+
+\focus{\kw{Last-hit witness.} For $p=16{,}771{,}127$ and $q=16{,}762{,}937$,
+the product is $281{,}133{,}345{,}319{,}999$. A separate direct pass from this
+product missed every $k<4{,}014{,}012$ and succeeded at
+$k=2003\cdot2004$. Here $2003p+2004q=67{,}185{,}493{,}129$ and
+$2003p-2004q=-358{,}367$. The recovered sum is $33{,}534{,}064$.}
+
+
+\hd{4}{The limiting curve}{A formula for every fixed scale}
+Let $x=p/X$ and $y=q/X$. Use the triangle
+$\Delta=\{(u,v):0<u,v\le1,\ u+v>1\}$. Put
+\[
+  W(u,v)=v\sqrt u+u\sqrt v,\qquad Z=\z=\pi^2/6 .
+\]
+The integral of $1/(uv)$ over $\Delta$ is $Z$, by integrating first in $v$
+and expanding $-\log(1-u)$. Thus the following is an average with total
+mass one.
+
+\focus{\kw{Theorem 2.} As $X,K\to\infty$, suppose $T=JK^{3/2}/X\to t$
+with $0<t<\infty$. Then $\prob\to H(t)$, where
+\[
+ H(t)=\frac1Z\int_1^2\!\!\int_1^2\!\int_\Delta
+ \min\!\left(1,\frac{2\sqrt t\,W(u,v)}{(xy)^{1/4}}\right)
+ \frac{\dd u\dd v}{uv}\dd x\dd y .
+\]
+The function is continuous and strictly increasing from zero to one.}
+
+\sub{Why a clipped sum appears}
+Fix $q$ and work in the ratio $r=p/q$. A gap $b/a<d/c$ has length $1/(ac)$.
+By Theorem 1, it fills from its two ends. Write $s=\sqrt{J/q}$. The fractions
+of the gap reached from the left and right, before clipping, are
+\[
+        c(2s\sqrt b+s^2),\qquad a(2s\sqrt d-s^2).
+\]
+Indeed the left endpoint reaches to $(\sqrt b+s)^2/a$ and the right
+endpoint reaches back to $(\sqrt d-s)^2/c$. Here $s\le1$. Only the
+uncovered middle can fail. The total covered fraction is the smaller of
+one and the sum of these reaches.
+
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small\sffamily]
+\fill[teal!14] (10,0) rectangle (173,22);
+\fill[wine!12] (173,0) rectangle (278,22);
+\fill[teal!14] (278,0) rectangle (423,22);
+\draw[teal,thick] (10,0)--(173,0) (278,0)--(423,0);
+\draw[wine,thick] (173,0)--(278,0);
+\foreach \a in {10,173,278,423}{\draw[ink] (\a,-3)--(\a,25);}
+\node[teal] at (91,11){Left reach};\node[wine] at (225,11){Miss};
+\node[teal] at (350,11){Right reach};
+\node[below] at (10,-2){$b/a$};\node[below] at (423,-2){$d/c$};
+\node[below] at (217,-2){Full gap length $1/(ac)$};
+\end{tikzpicture}
+\end{center}
+\capline{\kw{Figure 3.} Schematic gap. The covered intervals can overlap.
+Counting their union avoids any independence assumption about adjacent tests.}
+
+\sub{Which budgets correspond to the curve?}
+For $J=1$ and $K\sim\lambda X^{2/3}$ the argument of $H$ is
+$\lambda^{3/2}$. Numerical integration gives the following values.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+$\lambda$ & $1/4$ & $1/2$ & $1$ & $2$ & $4$\\
+$H(\lambda^{3/2})$ & 47.25\% & 72.71\% & 90.25\% & 96.21\% & 98.52\%\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+
+\hd{5}{Proof of Theorem 2}{From prime pairs to areas}
+The distribution of ratios varies with $X$, and the gaps shrink. The ordinary
+prime number theorem for fixed intervals alone would not justify replacing
+the prime count in every gap by its length. We use two more precise facts.
+
+\sub{Averaging over short intervals}
+Let $h=\lfloor X^{1/4}\rfloor$, $\delta=h/X$ and let $\mu_X$ be the
+uniform measure on the normalized primes in $[X,2X)$. Add an independent
+uniform displacement in $[0,\delta]$ to each coordinate. The resulting
+one-dimensional density $f_X$ satisfies
+\[
+       \|f_X-\mathbf1_{[1,2]}\|_1=o(1),\qquad
+       \|f_X\|_\infty=O(1).
+\]
+To see this, at a real point $z$ the density is $X/(hM)$ times the number
+of band primes in $(Xz-h,Xz]$, where $M\sim X/\log X$ is the band count.
+Except at the edges this interval uses the integer starting point
+$\lfloor Xz\rfloor-h$. Guth and Maynard [6, Corollary 1.4] give the expected
+asymptotic for all but $o(X)$ such integers. The Brun--Titchmarsh bound
+[7] gives $O(h/\log h)$ primes uniformly, also at the edges. This proves
+both estimates. Endpoints of measure zero are immaterial.
+
+\kw{Useful consequence.} If a region has every horizontal and vertical
+section of length $O(B)$, integrating $f_X(x)f_X(y)$ over it differs from
+its area inside the square by $o(B)$. Replace the two density factors in
+turn and use the two norm bounds. To compare with the original discrete
+event, sandwich its displaced points between an inner and outer region,
+shrinking and enlarging by $\delta$ in each coordinate. Removing equal
+primes costs $O(1/M)$ in probability. Sorting doubles the integral on $x>y$.
+
+\sub{Application to the critical range}
+Here $K=O(X^{2/3})$. The event inside the ordered triangle $1<y<x<2$
+is a union of $O(K)$ strips, since $1\le b/a\le2$ and $a\le\sqrt K$.
+The boundary of each strip lies on the two graphs
+\[
+       x=(\sqrt{by}\pm\sqrt{J/X})^2/a .
+\]
+Their slopes are bounded by an absolute constant for $1\le y\le2$.
+The area of a $\delta$-neighborhood of all boundaries, including the edges
+of the triangle, is $O((1+K)\delta)=o(1)$. Taking $B=1$ above proves that
+$\prob$ equals twice the covered area of this triangle up to $o(1)$.
+
+\focus{\kw{Change of variables.} In coordinates $(r,y)$ we have $x=ry$,
+$\dd x\dd y=y\dd r\dd y$, $1\le r\le2$ and $1\le y\le2/r$.
+The remaining task is to average the lengths of the rational gaps in $r$.}
+
+
+\hd{6}{Proof of Theorem 2}{How the gaps are distributed}
+Set $R=\sqrt K$. For each consecutive $b/a<d/c$ write
+$r_0=b/a$, $\alpha=a/R$, $\beta=c/R$, $u=\sqrt{r_0}\,\alpha$,
+$v=\sqrt{r_0}\,\beta$. For every bounded continuous test function $g$ on
+$[1,2]\times[0,1]^2$ we claim
+\[
+  \sum_{\mathrm{gaps}}\frac{g(r_0,u,v)}{ac}
+    \ \longrightarrow\
+    \frac1Z\int_1^2\!\int_\Delta g(r,u,v)\frac{\dd u\dd v}{uv}\dd r .
+    \tag{1}
+\]
+
+\sub{Counting the integer bases}
+Truncate first to $a,c\ge\epsilon R$ for fixed $\epsilon>0$. A gap is
+equivalently a pair in $[1,2]$ with determinant one and
+$ab,cd\le K<(a+c)(b+d)$. This follows from the positive-combination
+argument in Section 2. Given $a,b,c$, the determinant sets $d=(bc+1)/a$,
+so the integrality condition is $bc\equiv-1\pmod a$.
+
+Fix a box in $(r_0,\alpha,\beta)$ with side intervals $I,L,B$.
+For each $a\in RL$ count $b\in aI$ and $c\in RB$. The modular inverse
+estimate [8, Theorem 13] gives
+\[
+  \frac{\varphi(a)}{a^2}\,(a|I|)(R|B|)+O_\epsilon(a^{1/2+o(1)}).
+\]
+Split an interval longer than $a$ into $O_\epsilon(1)$ pieces and absorb
+endpoint rounding in the error. Summing the errors gives $o(R^2)$.
+The identity $\varphi(a)/a=\sum_{j\mid a}\mu(j)/j$ gives
+$\sum_{a\le z}\varphi(a)/a=z/Z+O(\log(2z))$ by counting multiples.
+Thus the box count divided by $R^2$ tends to $|I||L||B|/Z$.
+
+Since $d/c=r_0+1/(ac)$, the scaled cutoff conditions tend to
+$u,v\le1$, $u+v>1$. Their limiting boundaries have zero volume, so
+box approximation applies. The factor $1/(\alpha\beta)$ changes the
+normalized counts to length weights. At fixed $r_0$ it gives precisely
+$\dd u\dd v/(uv)$. Finally, the omitted gaps have total length
+$O(\epsilon)$ for small $\epsilon$. Indeed $a+c>R/\sqrt2$, and for each
+$a<\epsilon R$ there are at most $a+1$ left endpoints with that denominator,
+each with $c\gg R$. Sum $1/(ac)$ and use symmetry for small $c$. This proves (1).
+
+\sub{Finishing the limit}
+The largest gap is $O(1/R)$, so at fixed $y$ a partial gap at $2/y$ is
+negligible. On the truncated region the sum of reaches in Section 4 equals
+$2\sqrt{T}\,W(u,v)/(\sqrt y\,r_0^{1/4})+o(1)$ uniformly, by substitution.
+Apply (1), using the zero-measure boundary at $2/y$, and integrate in $y$
+by bounded convergence. Since $\sqrt y\,r^{1/4}=(xy)^{1/4}$, symmetry
+extends twice the triangle integral to the square. This proves Theorem 2.
+Continuity and the endpoint limits follow by domination. Strict increase
+follows because $W$ is positive but arbitrarily small on sets of positive measure.
+
+
+\capline{\kw{Relation to Farey gaps.} Ordinary Farey fractions have a common
+denominator cutoff [5]. Here the local cutoff varies like $\sqrt{K/r}$.
+The change of variables in (1) absorbs this dependence into the two scaled
+denominators. The resulting law weights gaps by their length.}
+
+\hd{7}{Two constants}{Small budgets and diminishing returns}
+\kw{Theorem 3.} The limiting curve has an exact initial segment and a
+reciprocal tail. With $Z=\pi^2/6$, let
+\[
+ C_0=\frac{8}{3Z}\left(\frac43(2^{3/4}-1)\right)^2=1.3396846\ldots,
+ \qquad
+ C_\infty=\frac{1}{6Z}\left(\frac23(2^{3/2}-1)\right)^2=0.1505473\ldots .
+\]
+Then $H(t)=C_0\sqrt t$ for $0\le t\le1/16$ and
+$1-H(t)\sim C_\infty/t$ as $t\to\infty$.
+
+\sub{The two ends of the integral}
+Since $W\le2$, clipping never occurs for $t\le1/16$. Integrating
+$W/(uv)=1/\sqrt u+1/\sqrt v$ over $\Delta$ gives $4/3$. The two remaining
+integrals give the stated $C_0$.
+
+For the opposite end put $L=2\sqrt t/(xy)^{1/4}$. On $u\le v$ we have
+$v>1/2$. A nonzero miss term $(1-LW)_+$ forces $u<4/L^2$. Set
+$u=z/L^2$, $v=1-us$ with $0\le s\le1$. Then
+$\dd u\dd v/(uv)=\dd z\dd s/(L^2 v)$ and $LW\to\sqrt z$ uniformly for
+$0\le z\le4$. Dominated convergence gives a contribution asymptotic to
+$1/(3L^2)$ before division by $Z$, since
+$\int_0^1(1-\sqrt z)\dd z=1/3$. Double it and average over $x,y$ to
+obtain $C_\infty$.
+
+\sub{A shrinking success fraction}
+Theorem 2 alone gives no relative error when $T$ changes with $X$.
+In fact, for $K\to\infty$ and $T\to0$, $\prob\sim C_0\sqrt T$.
+Here is a direct justification. Put $e=\sqrt{J/X}$ and use the whole
+unsorted square. Only primitive pairs with $a,b\ll R=\sqrt K$ and
+$b\asymp a$ matter. Two different strips cannot overlap for large $X$.
+An overlap would imply
+\[
+ 1\le aa'|b/a-b'/a'|\ll e(a'\sqrt a+a\sqrt{a'})\ll\sqrt T=o(1).
+\]
+For $r=b/a$ one strip has area $eG(r)/\sqrt a+O(e^2/a)$, where
+$G(r)=4\sqrt r\int_{1\le y\le2,\,1\le ry\le2}\sqrt y\dd y$.
+This follows by subtracting the squared endpoints in Section 5. Clipping
+only affects $O(e/\sqrt a)$ of the $y$ range near each boundary.
+Total error is $O(e^2 R)$. The primitive sum divided by $R^{3/2}$ satisfies
+\[
+ R^{-3/2}\!\!\sum_{\substack{ab\le K\\(a,b)=1}}\frac{G(b/a)}{\sqrt a}
+ \longrightarrow \frac{2}{3Z}\int_{1/2}^2 G(r)r^{-3/4}\dd r=C_0.
+\]
+Indeed primitive points have density $1/Z$ by Möbius inversion. Truncate
+$a<\eta R$ at cost $O(\eta^{3/2})$ after normalization and integrate
+$\alpha^{1/2}$ up to $1/\sqrt r$. Substituting $x=ry$ gives the last equality.
+Every section has length $O(eR^{3/2})$. A displacement as in Section 5
+changes $|\sqrt{ax}-\sqrt{by}|$ by $O(\delta\sqrt R)=o(e)$.
+Enlarging and shrinking $e$ by that amount proves the claim for primes.
+
+\hd{8}{Worst-case coverage}{When every pair is found}
+For a fixed band let
+\[
+ M_X(K)=\max_{X\le q<p<2X\ \mathrm{prime}}\ \min_{ab\le K}D(a,b).
+\]
+The smallest successful common height count is $\fl{M_X(K)}+1$.
+The strict test matters when taking an integer threshold.
+
+\focus{\kw{Theorem 4.} Every pair satisfies
+$\min_{ab\le K}D(a,b)<p/(4K)<X/(2K)$.
+As $X,K\to\infty$ with $K<X$,
+\[
+                M_X(K)\sim\frac{X}{2K}.
+\]
+In particular, for each fixed $J\ge1$ the smallest $K$ covering the
+entire band is asymptotic to $X/(2J)$.}
+
+\sub{Upper bound with an adaptive denominator}
+Write $r=p/q$ and $Q=\fl{\sqrt{K/r}}\ge1$. Among the $Q+1$ fractional
+parts of $0,r,\ldots,Qr$ on a circle, some adjacent gap is at most
+$1/(Q+1)$. Subtracting the indices, including the wraparound case,
+gives $1\le a\le Q$ and an integer $b$ with $|ar-b|\le1/(Q+1)$.
+Since $r>1$, $b\ge a$. Moreover
+\[
+ ab\le Q^2r+Q/(Q+1)<K+1,\qquad
+ D(a,b)=\frac{q(ar-b)^2}{(\sqrt{ar}+\sqrt b)^2}
+ \le\frac{q}{4a(Q+1)^2}<\frac{p}{4aK}.
+\]
+The integer product $ab$ is at most $K$. The proof uses $r$ to certify
+existence. The rectangular search visits all $k\le K$ without knowing $r$.
+
+\sub{A pair close to the upper bound}
+Fix $0<\epsilon<1/10$ and put $\beta=1-2\epsilon$. Choose a real $s$ in
+$[(2-\epsilon)X,(2-\epsilon/2)X]$ so that intervals of length
+$\lfloor X^{1/4}\rfloor$ starting at both $s$ and $(1+\beta/\sqrt K)s$
+contain primes $q,p$ respectively. Such choices exist by [6], since the
+exceptional starts occupy $o(X)$ length after either change of scale.
+Both intervals lie in the band for large $K,X$. Then
+$\gamma=\sqrt K(r-1)=\beta+o(1)$, since $K<X$.
+
+For $b\le a$ we have $D(a,b)\ge D(1,1)=q\gamma^2/[K(\sqrt r+1)^2]$.
+If $b>a$, then $a\le\sqrt K$ and $a+1-ar\ge\epsilon$ eventually.
+The smallest gap at that $a$ occurs at $b=a+1$, so it is at least
+$q\epsilon^2/[4(a+1)]\gg_\epsilon X/\sqrt K$. Thus
+$\liminf KM_X(K)/X\ge(2-\epsilon)\beta^2/4$. Let $\epsilon$ decrease
+to zero. The last assertion follows by testing budgets just below and
+above $X/(2J)$ and using monotonicity.\hfill$\square$
+
+
+\capline{\kw{Why the last pairs are close.} Near the top of the band, a separation
+of roughly $q/\sqrt K$ is large enough to defeat the diagonal test. At the
+same time, the ratio can still lie below every eligible fraction strictly
+above one. The last witness in Section 3 lies in this region immediately before its first hit.}
+
+\hd{9}{The remaining misses}{Which pairs escape a large budget?}
+Write $\lambda=JK/X$, so $T=\lambda R$, $R=\sqrt K$. Define
+$\sigma_{ab}=1$ if $a=b$ and $2$ otherwise. For $\lambda>0$ put
+\[
+ F(\lambda)=2\!\!\sum_{\substack{a\le b<2a\\(a,b)=1}}
+ \frac{\sigma_{ab}}{a}\int_1^{2a/b}
+ y\left(\sqrt{b/a}-2\sqrt{b\lambda/y}\right)_+\dd y .
+\]
+Only $a<1/(2\lambda)$ can contribute. For $1/4\le\lambda<1/2$
+only $1/1$ contributes, giving $F=4-(16/3)\sqrt{2\lambda}+(16/3)\lambda^2$.
+
+\focus{\kw{Theorem 5.} Suppose $K\to\infty$, $T\to\infty$ and
+$\lambda\to\lambda_0\in[0,1/2)$. Then
+$1-\prob\sim F(\lambda)/R$. If $\lambda_0=0$, this is
+$1-\prob\sim C_\infty/T$.}
+
+\sub{The two edges of a missed interval}
+Apply the approximation in Section 8 to a miss and reduce the weights.
+It gives $a<1/(2\lambda)$ and $z=R(ar-b)$ with $|z|\le\sqrt r$.
+The absence of a hit at this fraction requires
+\[
+ |z|\ge\sqrt{\lambda/y}\,(\sqrt{ar}+\sqrt b)
+       =(1+o(1))\,2\sqrt{b\lambda/y}.
+\]
+Uniformly on these strips $\sqrt r=\sqrt{b/a}+o(1)$. Conversely impose
+$|z|<(1-\epsilon)\sqrt{b/a}$ and
+$|z|>(1+\epsilon)2\sqrt{b\lambda/y}$ for fixed $\epsilon>0$.
+The fraction and its multiples fail. Any different hit $(A,B)$ would have
+$A\le(1+o(1))R/\sqrt r$ and $|Ar-B|=O(\sqrt{\lambda/R})$ by the hit
+criterion and $AB\le K$. Consequently
+\[
+ 1\le|Ab-aB|\le A|z|/R+a|Ar-B|
+ \le 1-\epsilon+o(1)+O(T^{-1/2}),
+\]
+which is impossible. Here $ab=O(1/\lambda^2)=o(K)$, so the central
+test is eligible. Distinct outer strips are disjoint for large $T$ by
+the same determinant estimate, now $O(1/T)$.
+
+\sub{Counting and taking the limit}
+Use $\dd x=y\dd z/(aR)$. The diagonal has only one side, and the endpoint
+$2/1$ has area $O(R^{-2})$. Clipping at $x=2$ costs
+$O(\log(2/\lambda)/R^2)$ in total, by summing $O(1/(aR)^2)$ per strip.
+Each horizontal or vertical section has length $O(1/T)$.
+The displacement of Section 5 changes $z$ by $O(aR\delta)=o(1)$
+since $R/\lambda=X/(JR)=O(X^{2/3})$ when $T\ge1$.
+The bounded inner thresholds also change by $o(1)$. Thus using additive
+margins $O(\epsilon)$ on both edges, then letting $\epsilon\to0$,
+gives $1-\prob=F(\lambda)/R+o(1/T)$. For $\lambda_0>0$ the
+diagonal term stays positive. The limit at zero is evaluated next.
+
+\hd{9a}{Consequences}{What a budget can buy}
+\sub{Completing the tail calculation}
+Let $\lambda\downarrow0$. In $\lambda F(\lambda)$ the one-sided diagonal
+term vanishes. With $w=\lambda a$ and $r=b/a$, primitive point density
+$1/Z$ gives
+\[
+ \lim_{\lambda\downarrow0}\lambda F(\lambda)
+ =\frac4Z\int_1^2\sqrt r\int_1^{2/r}\!y
+           \int_0^{y/4}(1-2\sqrt{w/y})\dd w\dd y\dd r .
+\]
+For justification first discard $w<\eta$ at cost $O(\eta)$, since
+there are $O(a)$ numerators per denominator. On the remaining compact
+region apply Möbius inversion to the Riemann sum in
+$(\lambda a,\lambda b)$. The change to $(w,r)$ has Jacobian $w$,
+canceling the denominator, and the tail of the divisor sum is bounded
+by a constant times $\sum_{d>D}d^{-2}$. The inner integral is $y/12$.
+Substituting $x=ry$ leaves $(1/(3Z))\int_{1<y<x<2}\sqrt{xy}\dd x\dd y
+=C_\infty$. This proves Theorem 5.\hfill$\square$
+
+\sub{Should a fixed rectangle be wider or taller?}
+Let $B$ be the total number of candidate heights available, with $KJ\le B$.
+For rectangles,
+\[
+             T=\frac{(KJ)\sqrt K}{X}\le\frac{B^{3/2}}X.
+\]
+For $B\sim sX^{2/3}$, $s>0$, taking $J=1$ and $K=\lfloor B\rfloor$
+therefore attains the largest limiting coverage $H(s^{3/2})$. Indeed,
+pass to a subsequence on which $T$ tends to a limit. Positive limits
+force $K\to\infty$ and use Theorem 2. A zero limit gives zero coverage
+by [1, Theorem 28]. This says nothing about the speed of distinct
+implementations or the optimal order for a single product.
+
+\focus{\kw{A different guarantee with unequal heights.}
+In Section 8 the chosen weights satisfy $a\le b\le2a$, hence
+$a\ge\sqrt{k/2}$ at $k=ab$. It suffices to take
+\[
+    J_k=\cl{\frac{X}{K\sqrt{2k}}},\qquad
+    \sum_{k=1}^K J_k\le K+\frac{\sqrt2 X}{\sqrt K}.
+\]
+With $K\asymp X^{2/3}$ this covers every pair in $O(X^{2/3})$ candidate
+heights. This is the familiar variable-width idea of Lehman [2,4].}
+
+\sub{Reading the exponents}
+Here $X^2\le N<4X^2$. Thus $X^{2/3}$ is of order $N^{1/3}$ and
+$X$ is of order $\sqrt N$. Both grow exponentially with the bit length
+of $N$. A polynomial number of heights in a rectangle covers a vanishing
+fraction of the band. These statements impose no bound on a different
+selection rule, batched evaluation, or other factoring algorithms.
+
+
+\hd{10}{Beyond rectangles}{Can a sparse list do better?}
+A rectangle uses the same number of heights for every consecutive multiplier.
+Allow any subset of integers $1\le k<X$ and any positive integer height
+count $J_k$ at each selected $k$, starting at $\cl{2\sqrt{kN}}$. Write
+$B=\sum J_k$. The list may depend on the band but must be fixed before
+seeing the pair.
+
+\focus{\kw{Theorem 6.} For every $0<\epsilon<1/4$, the fraction of the band
+covered by any such list satisfies
+\[
+       P_{\rm list}\ll_\epsilon X^{-1/2} B^{3/4+\epsilon}.
+\]
+Consequently a fixed list with $B\le X^{2/3-\eta}$ for any fixed $\eta>0$
+covers a vanishing fraction. Together with Section 9a this determines the
+optimal exponent for positive coverage in this model.}
+
+\sub{Proof}
+Assume $B<X$, as the other case is trivial. At a hit with $ab=k$, the
+numbers $\sqrt{ap},\sqrt{bq}$ are both at least $\sqrt X$ and differ by less
+than $\sqrt{J_k}\le\sqrt X$. Each is less than twice the other. Hence
+$1/8<a/b<8$ and $a,b\asymp\sqrt k$. For fixed $a,b,q$ the possible $p$
+are in an interval of length
+\[
+       \frac{4\sqrt{J_k bq}}{a}\asymp
+       \sqrt{J_kX}\,k^{-1/4}\gg X^{1/4}.
+\]
+Apply [7] to a full interval of this length, translating a left endpoint below one to one if necessary (and allowing unit rounding). Summing over $q$
+and dividing by the pair count gives a fraction $O(\sqrt{J_k/X}\,k^{-1/4})$
+per decomposition. With $\tau(k)$ the divisor count and $C$ an absolute constant,
+\[
+  P_{\rm list}\le \frac{C}{\sqrt X}\sum_k\tau(k) k^{-1/4}\sqrt{J_k}
+  \le C\sqrt{\frac BX}
+        \left(\sum_{k\ \mathrm{selected}}\tau(k)^2k^{-1/2}\right)^{1/2}.
+\]
+For every prime $l\ge2^{1/\epsilon}$ and exponent $e\ge1$,
+$e+1\le2^e\le l^{\epsilon e}$. The finitely many smaller primes contribute
+a constant, since each $\sup_{e\ge0}(e+1)l^{-\epsilon e}$ is finite.
+Thus $\tau(k)\ll_\epsilon k^\epsilon$. There are at most $B$ selected
+indices, and $k^{-1/2+2\epsilon}$ decreases, so the sum under the square root
+is $O_\epsilon(B^{1/2+2\epsilon})$. This proves the bound.\hfill$\square$
+
+\sub{What if the product chooses a list?}
+If the choice is among $L$ fixed lists, merge them by taking the largest height
+count at each multiplier. The merged budget is at most $LB$ when each list
+costs at most $B$. In particular, polynomially many lists of polynomial
+size in $\log X$ still miss almost every pair. The argument does not cover
+an unrestricted product-dependent choice or count the bit cost of a batch.
+\hd{11}{A geometric extension}{When rotation admits a lattice point}
+Return to [1, Theorems 20 and 22]. Identify the plane with $\mathbb C$,
+put the vertex at an integer point $C$, and write
+\[
+      Z(t)=C+e^{i\theta}(\rho t^2+it),\qquad t\in\mathbb R.
+\]
+Let $\rho>0$ be rational and $\theta/(2\pi)$ rational. A cardinal direction
+is an integer multiple of $90^\circ$.
+
+\focus{\kw{Theorem 7.} For a noncardinal direction there is another
+lattice point exactly when $\ell=2/(3\rho)$ is an integer and
+$\theta$ is a cardinal direction plus or minus $60^\circ$. In this case
+there is exactly one other lattice point. It lies $\ell$ units from the
+vertex in that cardinal direction. Cardinal parabolas always have infinitely
+many lattice points.}
+
+\sub{Proof}
+Suppose the displacement is $u+iw\ne0$ with $u,w$ integers. Scale it to
+$z=\rho(u+iw)=\xi(A+iB)$, where $\xi=e^{i\theta}$, $B=\rho t$ and
+$A=B^2>0$. Then $D=|z|^2=A^2+A$ is rational. Choose even $m>0$
+with $\xi^m=1$. The rational number $\Re z^m$ equals
+\[
+             P(A)=\sum_{j=0}^{m/2}(-1)^j\binom{m}{2j}A^{m-j}.
+\]
+If $A$ were irrational its quadratic conjugate $-1-A$ would give the
+same value. Yet all terms at this conjugate are positive, giving
+$P(-1-A)\ge(1+A)^m>D^{m/2}$. This contradicts $|\Re z^m|\le D^{m/2}$.
+
+Hence $A$ is rational. A root of unity in $\mathbb Q(i)$ is cardinal,
+since twice each coordinate is a rational algebraic integer and the squares
+of the doubled coordinates sum to four. If $B$ were rational this would apply to $\xi$.
+Otherwise $\Im(A+iB)^m$ is both rational and $B$ times a rational,
+so is zero. Thus $\eta=(A+iB)/(A-iB)$ is a root of unity and
+\[
+             \eta+\eta^{-1}=2-4/(A+1)\in\mathbb Z .
+\]
+The only possibilities are $A=1/3,1,3$. The middle forces rational
+$B$. The last gives $D=12$, impossible for a sum of two rational squares.
+Indeed $s^2+t^2=12h^2$ for coprime integers as a triple forces $3\mid s,t$
+and then $3\mid h$. At $A=1/3$ we get
+$A+iB=(2/3)e^{\pm i\pi/3}$. Hence $3z/2$ is a cardinal root of unity.
+The stated distance and angle follow. Conversely either matching sign
+works, and only one can work since $120^\circ$ is not a quarter-turn
+multiple. In cardinal directions take $t$ a multiple of the denominator
+of $\rho$.\hfill$\square$
+
+\capline{\kw{Back on a tooth.} Every other dot has two nonzero offsets, so the
+noncardinal exceptions cannot be other dots of that tooth. For cardinal
+directions, $p$ divides the vertical offset exactly once and never divides
+the horizontal offset. Hence another dot requires the exponent of $p$ in
+$\rho$ to be $1$ for a vertical opening or $-2$ for a horizontal opening.}
+
+\hd{12}{Recovery from the product}{Can the factorial be removed?}
+The original comparison at $h=\lceil 2\sqrt N\rceil$ uses a modular
+factorial. For a promised ratio $1<p/q<2$ we can instead set every window
+directly from $N$. The following count specializes Lehman's method [2,4].
+It gives an explicit bound on candidate heights, with no claim of a new
+general factoring exponent.
+
+\focus{\kw{Proposition 8.} Let $p>q>2$ be primes, $p<2q$, and $N=pq$.
+For $1\le k\le K$ choose
+\[
+ K=\cl{(N/5)^{1/3}},\qquad
+ J_k=\cl{\frac{\sqrt N}{4K\sqrt k}}
+     =1+\fl{\sqrt{\frac{N-1}{16K^2k}}}.
+\]
+The first $J_k$ heights at each $k$ suffice to recover $S$ from $N$.
+The total number of candidate heights is at most
+$(1+5\pi^2/96)K<1.515K$.}
+
+\sub{Proof}
+We have $2\le K<q$, since $N/5<2q^2/5\le(q-1)^3$ for $q\ge3$.
+Use the approximation in Section 8 with $r=p/q$ and $k=ab$.
+The sharper denominator bound $(\sqrt{ar}+\sqrt b)^2\ge4\sqrt{rk}$
+gives
+\[
+    D(a,b)<\frac{qr}{4K\sqrt{rk}}
+    =\frac{\sqrt N}{4K\sqrt k}\le J_k .
+\]
+The exact criterion from Section 1 supplies the sum. The integer form of
+$J_k$ counts the positive integers $j$ with $16K^2k j^2<N$, plus the
+first height. Count these extra heights in the other order. Since
+$N\le5K^3$,
+\[
+   \sum_{k=1}^K J_k
+   =K+\sum_{j\ge1}\fl{\frac{N-1}{16K^2j^2}}
+   \le K+\frac{N\pi^2}{96K^2}
+   \le (1+5\pi^2/96)K .
+\]
+No truncation at $k=K$ is needed in the floor because its argument is
+at most $5K/16$. The only even product in the promised ratio range is
+$N=6$, which gives $S=5$ immediately.\hfill$\square$
+
+\sub{What the count means}
+For the last-hit witness in Section 3, $K=38{,}311$ and $J_1=110$.
+The very first height $33{,}534{,}063$ gives discriminant $7973$.
+The next gives $67{,}076{,}100=8190^2$. This example takes two
+consecutive tests at $k=1$ instead of 4,014,012 first heights.
+Its first height is odd, so parity alone would skip it.
+
+A direct product-only pass recovered all 379,756 sums in the 14-bit
+prime band, including 118,700 hits above the first height at the winning
+multiplier. With increasing $k$ and then increasing height, the maximum
+was 516 tests and the total was 56,436,310.
+
+In bit length $n$, this bound is $O(2^{n/3}\operatorname{poly}(n))$
+bit operations. It removes the factorial while retaining exponential
+growth. The block method in [1, Theorem 30] has a smaller exponent
+$1/4$ [9]. Harvey and Hittmeir [10] give a deterministic bound with
+exponent $1/5$. Neither comparison of exponents predicts short-input timings.
+\hd{13}{Reproducibility}{Checks and prior work}
+\sub{Which statements were checked?}
+\kw{Original manuscript.} The archived 28 pages are unchanged. In Theorem 3
+use $U(0)=0$ for the endpoint $N=1$. The geometry checker tests 65,535
+heights, the four labeled guides on 15,604 products, and 12,334,726 other
+same-row dots. Its rational-coefficient test uses exact arithmetic at both
+signs of $60^\circ$ for 52,416 offsets, with 12 hits.
+
+The direct checker reproduces all five original band rows, the 15,604
+complete searches and 62,141 sum comparisons. The original set of 120,500
+weighted-window cases was unspecified. The replacement grid checks 3,015,800
+cases with $N\le65{,}535$, $1\le k<q$ and $1\le J\le8$.
+The block identity is checked against the factorial directly. This gives
+no timing measurement of fast polynomial arithmetic.
+
+\kw{Large examples.} The four primality witnesses in [1, p.~26] check.
+Both products have 2,048 bits. The constructed near-ratio example succeeds
+at $k=6$. The second example misses all 2,048 first heights. These
+deliberately specified inputs cannot estimate a random success rate.
+
+\kw{Companion.} The census uses known factors implicitly through the band
+and prime counts. A separate product-only sweep verifies a last-hit
+witness in each band. For Figure 1 the integral uses $u=w^2v$ on $u\le v$,
+integrates $v$ exactly, then uses Gauss--Legendre quadrature in $x,y,w$.
+The two resolutions $(32,32,320)$ and $(20,20,160)$ agree to within
+$10^{-5}$ at the 64 reported scales. This is a numerical check, not an
+error bound. The proofs have not been formally verified.
+
+\sub{References and scope}
+{\small
+[1] Dom the Developer, \href{https://github.com/DomTheDeveloper/math/blob/main/problems/rsa/sawtooth-sum/coverage/original.pdf}{\emph{Prime-pair sawteeth, factor sums and products}},
+14 December 2026. Theorems 22, 26 and 28 are the starting points.\par
+[2] R. Sherman Lehman, \href{https://doi.org/10.1090/S0025-5718-1974-0340163-2}{\emph{Factoring large integers}},
+Math. Comp. 28 (1974), 637--646. Weighted sums and variable windows.\par
+[3] W. B. Hart, \href{https://doi.org/10.1017/S1446788712000146}{\emph{A one line factoring algorithm}},
+J. Aust. Math. Soc. 92 (2012), 61--69. Related single-test method with a different square test.\par
+[4] M. Hittmeir, \arc{2006.16729}{\emph{A time-space tradeoff for Lehman's deterministic integer
+factorization method}} (2020), Theorem 2.1. See also J. Hales and G. Hiary,
+\href{https://doi.org/10.1007/s11139-024-00959-7}{\emph{A generalization of Lehman's method}},
+Ramanujan J. 65 (2024), Proposition 2.1, for Farey approximation.\par
+[5] V. Augustin, F. P. Boca, C. Cobeli and A. Zaharescu,
+\href{https://doi.org/10.1017/S0305004101005187}{\emph{The $h$-spacing distribution between Farey points}},
+Math. Proc. Cambridge Philos. Soc. 131 (2001), 23--38. Background on ordinary Farey gaps.\par
+[6] L. Guth and J. Maynard, \arc{2405.20552}{\emph{New large value estimates for Dirichlet polynomials}},
+Corollary 1.4. The prime-count estimate for almost all short intervals.\par
+[7] A. V. Sutherland, \href{https://math.mit.edu/~drew/PrimeGapsOberwolfach3.pdf}{\emph{Sieve theory and gaps between primes, narrow admissible tuples}},
+slide 4. Montgomery--Vaughan form of the Brun--Titchmarsh bound.\par
+[8] I. E. Shparlinski, \arc{1103.2879}{\emph{Modular hyperbolas}}, Theorem 13, equation (10).
+We use the fixed rectangular estimate for modular inverses.\par
+[9] E. Costa and D. Harvey, \arc{1201.2116}{\emph{Faster deterministic integer factorization}} (2012), Section 1. Pollard--Strassen and fast polynomial evaluation.\par
+[10] D. Harvey and M. Hittmeir, \arc{2105.11105}{\emph{A log-log speedup for exponent one-fifth deterministic integer factorisation}} (2021), main theorem.\par
+}
+\end{document}
