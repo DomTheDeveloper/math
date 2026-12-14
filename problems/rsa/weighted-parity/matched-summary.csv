@@ -1,0 +1,4 @@
+bits,baseline_us,wider_us,speed_ratio,faster_blocks,blocks
+2048,19.567,17.692,1.106,6,6
+4096,38.338,32.924,1.164,6,6
+8192,96.397,70.514,1.367,6,6

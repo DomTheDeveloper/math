@@ -6,6 +6,12 @@
 
 The wider continued-fraction shortcut splits 589 of 793 small balanced products, up from 58. It misses all 12 ordinary large controls. The paper proves an explicit coverage bound for the tested predictions and includes a separate complete algorithm.
 
+## Parity answers from weighted factor congruences
+
+[Reading page](weighted-parity/) · [Paper](weighted-parity/paper.pdf) · [Code and data](weighted-parity/source.zip) · [Paired measurements](weighted-parity/matched-summary.csv)
+
+The weighted test covers 136 low-bit ratios. It recovered 39 constructed products and returned no answer on 40 controls. The complete scan has exponential cost.
+
 ## Prime sums from parity coefficients
 
 [Reading page](parity-coefficients/) · [Paper](parity-coefficients/paper.pdf) · [LaTeX](parity-coefficients/paper.tex) · [Exact counts](parity-coefficients/counts.csv)

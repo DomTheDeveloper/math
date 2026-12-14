@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=0.98in,bottom=0.92in,left=0.96in,right=0.96in,headheight=16pt,headsep=19pt,footskip=30pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\setmainfont{P052}
+\setsansfont{Lato}
+\definecolor{ink}{HTML}{172E42}
+\definecolor{deep}{HTML}{006659}
+\definecolor{light}{HTML}{E9F4F0}
+\definecolor{muted}{HTML}{486273}
+\hypersetup{colorlinks=true,urlcolor=deep,linkcolor=deep,pdfauthor={Dom the Developer},pdftitle={Parity answers from weighted factor congruences}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\bfseries\small\color{deep}DOM THE DEVELOPER}
+\rhead{\sffamily\small\color{muted}COMPUTATIONAL NUMBER THEORY}
+\lfoot{\sffamily\small\color{muted}13 DECEMBER 2026\quad / \quad RESEARCH NOTE}
+\rfoot{\sffamily\bfseries\small\color{deep}\thepage\quad / \quad 4}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\linespread{1.124}
+\newcommand{\head}[2]{\noindent{\sffamily\bfseries\small\color{deep}#1}\par\vspace{5pt}{\LARGE\bfseries #2\par}\vspace{5pt}}
+\newcommand{\subh}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{deep}#1}\par\nobreak}
+\newcommand{\boxnote}[1]{\par\vspace{3pt}\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\vspace{2pt}}
+\newcommand{\us}{\ensuremath{\mu\mathrm{s}}}
+\newcommand{\ord}{\mathop{\rm gcd}}
+\begin{document}\color{ink}
+\head{01\quad / \quad FINDING}{Parity answers from weighted factor congruences}
+Suppose \(N=pq\) has \(2h\) bits and \(p<q\) are odd primes of \(h\) bits each. The earlier parity study [1] gives a fixed list of binary questions sufficient for recovery. Here we compute the entire list on a restricted family. A special congruence first recovers the factors. We then evaluate the original questions by counting selected divisors among \(1,p,q,N\).
+
+\boxnote{\textbf{The extension.} The original shortcut required \(p\equiv q\pmod{2^{h/2}}\). The new test permits
+\[
+ap\equiv s bq\pmod{2^{h/2-2}},\qquad a,b>0\ \text{odd},\quad ab\le 15,\quad s\in\{1,-1\}.
+\]
+The algorithm takes only \(N\). It needs no clue about which relation holds. At the three tested sizes it covers exactly 136 possible values of \(q/p\) modulo \(2^{h/2}\), up from one.}
+
+\subh{A test with 79 synthetic products}
+Eighteen examples have matching low halves. Another 21 use the wider condition and fail the earlier one. The remaining 40 are nine crossed pairs and 31 examples from a separate study. The new routine matched all 85,449 requested bits across the 39 supported cases. It returned no answer for the remaining 40.
+\begin{center}\sffamily\small\renewcommand{\arraystretch}{1.21}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+Product bits & Answers & Recovered & Median, \us & 95th percentile, \us\\\midrule
+2,048 & 925 & 13 of 34 & 36.8 & 256.3\\
+4,096 & 1,871 & 13 of 24 & 55.7 & 336.3\\
+8,192 & 3,777 & 13 of 21 & 126.4 & 499.1\\\bottomrule
+\end{tabular*}
+\end{center}
+{\small\color{muted}Each time covers one successful product, including pair recovery and both parity strings. The mixed run used eight threads and 201 measured passes. Section 4 gives the separate comparison on identical inputs.}
+
+\subh{What is still open}
+For 2,048-bit products the 136 covered residues sit among \(2^{511}\) odd residues. This is a count of congruence classes. The constructed sample gives no estimate of the success rate on ordinary products. A complete version works at low precision, where the candidate count grows exponentially in the bit length.
+
+\newpage
+\head{02\quad / \quad PROOF}{One search for every split of a multiplier}
+Let \(B=2^h\), \(3\le k\le h/2\), and \(m\) be a positive odd integer less than \(p\). For a split \(m=ab\) and a sign \(s=\pm1\), define
+\[
+ X=\frac{ap+s bq}{2},\qquad D=\frac{ap-s bq}{2},\qquad V=s mN.
+\]
+If \(ap\equiv s bq\pmod{2^k}\), then \(2^{k-1}\mid D\) and \(X\) is odd. Put \(e=2k-2\). Since \(X^2-D^2=V\), the desired \(x=|X|\) satisfies
+\[
+ x^2\equiv V\pmod{2^e},\qquad
+ 0\le x<(m+1)B/2,\qquad
+ z=\frac{x^2-V}{2^e}\ \text{is an integer square}.
+\]
+The bound follows from \(a+b\le ab+1\). All these tests depend only on \(m,s,N,k\). They apply to every split \(m=ab\) at once.
+\subh{Two progressions of possible midpoints}
+An odd square is 1 modulo 8. For each \(m\) this forces the sign or rejects both signs. When \(V\equiv1\pmod8\), start with \(w=1\) and iterate \(w\gets w(3-Vw^2)/2\). If \(\epsilon=1-Vw^2\), the new error equals \(\epsilon^2(3+\epsilon)/4\). Starting at three correct bits, \(j\) correct bits therefore become at least \(2j-2\). Reduce after each lift. At precision \(e\), \(r=Vw\) is a square root modulo \(2^e\).
+
+Write \(J=2^{e-1}\). All roots lie in \(x\equiv\pm r\pmod J\). Indeed, \(2^e\mid(x-r)(x+r)\), and exactly one of the two even factors is divisible by 2 but not 4. Conversely both progressions consist of roots. For each least positive start \(x_0\), the trial \(x=x_0+tJ\) gives
+\[
+ z(t)=z(0)+t x_0+2^{e-2}t^2 .
+\]
+\subh{Verification and converse}
+For any square \(z(t)\ge0\), set \(y=2^{k-1}\sqrt{z(t)}\). Test \(g=\ord(N,x+y)\) and check the exact product and widths. At a true midpoint, \(x+y\) is one of \(ap,bq\), so \(g\) is a prime factor. Conversely, if the gcd is proper, \((x+y)(x-y)=s mN\) separates the primes because \(m<p\). The larger term \(x+y\) is a positive multiple of one prime and \(x-y\) is a signed multiple of the other. Their multipliers have absolute product \(m\). Their difference \(2y\) is divisible by \(2^k\). Swapping the names of the multipliers if necessary gives the required relation.
+
+\boxnote{\textbf{A 32-bit example.} Take \(N=2{,}211{,}017{,}927\), \(k=6\), \(m=15\) and \(s=1\). From the progression \(x=115+512t\), the term \(t=374\) gives \(x=191{,}603\) and \(z=1{,}861^2\). Thus \(x+y=251{,}155\), whose gcd with \(N\) is \(50{,}231\). The other prime is \(44{,}017\). Here \(3p\equiv5q\pmod{64}\), although \(p\not\equiv q\pmod{256}\).}
+
+\newpage
+\head{03\quad / \quad COVERAGE}{Where speed gives way to completeness}
+\subh{Counting 136 low-bit ratios}
+In the large tests take \(K=h/2\), \(k=K-2\), and odd \(1\le m\le15\). Dividing the promised congruence by the invertible \(bp\) gives
+\[
+ q p^{-1}\equiv s a b^{-1}\pmod{2^k}.
+\]
+After cancellation there are 17 ordered pairs of coprime positive odd integers with product at most 15. Eight have \(a=1\), seven more have \(b=1\), and the two others are \((3,5)\) and \((5,3)\). The signed fractions are distinct when \(2^k>450\). A congruence between two would force the signed cross-product difference, of magnitude at most 450, to vanish. Each of these 34 residues has four lifts modulo \(2^K\). This proves the exact count \(34\cdot4=136\) for the ratio test, with no assumption about how primes distribute among the classes.
+
+\subh{Cost of the bounded test}
+Each progression has \((m+1)2^{h-e}\) entries because its length bound is an exact multiple of the stride. The four admissible weights are either \(1,7,9,15\) or \(3,5,11,13\), according to \(N\bmod8\). Both sets have \(\sum(m+1)=36\). Here \(e=h-6\), giving at most
+\[
+ 2\cdot36\cdot 2^6=4{,}608
+\]
+candidate positions in the weighted pass. This count excludes the initial equal-suffix shortcut. A finite-difference recurrence tests \(z(t)\) modulo \(64,63,55,13,17\) before constructing a large integer. Each test uses one machine word of square residues. Every surviving square is verified exactly. The four weights run independently.
+
+\subh{A complete scan with an explicit cost}
+Set \(k=3\). Every odd residue modulo 8 is one of \(\pm1,\pm3\), so weights 1 and 3 suffice for every balanced pair with \(h\ge6\). Exactly one weight and sign survive. Now \(e=4\) and the two progressions together contain \(2(m+1)2^{h-4}\) positions. This grows exponentially in \(h\).
+\boxnote{\textbf{Small check.} The complete scan recovered all 21,426 pairs at factor widths 6, 8, 10 and 12. At width 12 the original equal-suffix rule covered 560 of 19,546 pairs. The full-precision weighted rule covered 15,842. Reducing precision by two bits covered all 19,546 at this width. This saturation disappears at larger widths.}
+
+\newpage
+\head{04\quad / \quad MEASUREMENTS}{Timing the same products twice}
+The earlier implementation and the wider one both recover the same 18 equal-suffix products. To compare them, six blocks alternated which executable ran first. Each block measured 51 passes over all 18 products after warm-up. At each width the wider routine had the lower median in every block.
+\begin{center}\small\sffamily\renewcommand{\arraystretch}{1.17}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+Product bits & Earlier, \us & Wider, \us & Speed ratio & New cases alone, \us\\\midrule
+2,048 & 19.567 & 17.692 & \(1.106\times\) & 43.987\\
+4,096 & 38.338 & 32.924 & \(1.164\times\) & 69.173\\
+8,192 & 96.397 & 70.514 & \(1.367\times\) & 158.350\\\bottomrule
+\end{tabular*}
+\end{center}
+{\small\color{muted}The first two timing columns use 1,836 samples per implementation and width. The last column covers the seven new products per width in the separate mixed run. The earlier routine could not answer them.}
+
+Workload matters. In the mixed run on the same equal-suffix subset, the 2,048-bit median rose from 19.7 to 20.9\,\us. The other two fell from 40.4 to 37.5 and from 114.5 to 81.7\,\us. Some calls exceeded one millisecond. The timing records include every miss separately.
+
+\subh{Which bits were checked?}
+For each selected prime \(r\), use the signed divisors of [1]. Write \(t=N^\star\bmod r\). If the two signed prime residues differ, the corrected label is the rank of their pair under \(x\mapsto t/x\), with one leading slot when fixed points exist. A collision returns zero. The raw label also includes the known contributions from \(1\) and \(N\). The implementation overlaps four vector product chains and uses one shared inversion per group of lanes. It builds no reusable orbit or coefficient tables.
+
+A scalar version and an independent Python orbit enumeration checked the strings. The original study includes nine pairs with modular primality certificates. Other large synthetic pairs use probable primes. The three earlier pairs of products agreeing modulo \(16M\), with \(M\) the product of the selected primes, still differ in 466, 895 and 1,881 parity bits. These examples test methods using only the small remainders.
+
+\subh{Reproduction}
+{\small Eight threads on an Intel Xeon Platinum 8573C, AVX-512BW, GCC 14.2 and GMP 6.3. The timer includes recovery, verification, construction of the prime list and both output strings in memory. It excludes startup, parsing, generation of fixtures and independent checks. The \href{https://github.com/DomTheDeveloper/math/tree/main/problems/rsa/weighted-parity}{companion archive} includes C++, Python, all test products and the raw timings.
+
+[1] Dom the Developer. \href{https://domthedeveloper.com/math/problems/rsa/parity-coefficients/}{\emph{Prime sums from parity coefficients}}. Research draft, 2026.}
+\end{document}
+
