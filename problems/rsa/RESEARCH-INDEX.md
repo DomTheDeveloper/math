@@ -1,5 +1,7 @@
 # Research threads and their outcomes
 
+[One quadratic for a short interval](hilo-interval/) uses a congruence modulo 24 to test a supplied interval of width up to $5N^{1/6}$. All 41,085 small checks agreed. The single-height rule decided none of 1,536 broad first splits. [Paper](hilo-interval/paper.pdf) · [Evidence](hilo-interval/checks.zip)
+
 [Parity answers from weighted factor congruences](weighted-parity/). The weighted test covers 136 low-bit ratios. It recovered 39 constructed products and returned no answer on 40 controls. The complete scan has exponential cost. [Paper](weighted-parity/paper.pdf) · [Code and data](weighted-parity/source.zip)
 
 [Prime sums from parity coefficients](parity-coefficients/) uses collisions between signed residues to constrain the discriminant. For balanced products, 925, 1,871 and 3,777 binary answers suffice at 2,048, 4,096 and 8,192 bits respectively. Efficient evaluation of those answers remains open. [Paper](parity-coefficients/paper.pdf) · [Test scope](parity-coefficients/README.md)

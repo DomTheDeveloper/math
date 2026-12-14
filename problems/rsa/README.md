@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## One quadratic for a short interval
+
+[Reading page](hilo-interval/) · [Paper](hilo-interval/paper.pdf) · [LaTeX](hilo-interval/paper.tex) · [Data and checker](hilo-interval/checks.zip)
+
+A supplied interval of width up to $5N^{1/6}$ can be decided with at most one quadratic. The single-height rule decided none of the 1,536 broad first splits.
+
 ## Which products split quickly?
 
 [Reading page](sum-reconstruction/) · [Paper](sum-reconstruction/paper.pdf) · [LaTeX](sum-reconstruction/paper.tex) · [Reproduction package](sum-reconstruction/source.zip)
