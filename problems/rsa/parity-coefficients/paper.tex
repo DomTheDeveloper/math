@@ -1,0 +1,209 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.92in,headheight=15pt]{geometry}
+\usepackage{graphicx,amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{greenink}{HTML}{006955}
+\definecolor{ink}{HTML}{153449}
+\definecolor{tint}{HTML}{EAF5F1}
+\hypersetup{colorlinks=true,linkcolor=greenink,urlcolor=greenink,citecolor=greenink,
+pdfauthor={Dom the Developer},pdftitle={Prime sums from parity coefficients}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{greenink} DOM THE DEVELOPER}
+\fancyhead[R]{\small\sffamily\color{ink} SEMIPRIMES\qquad / \qquad COMPUTATIONAL NUMBER THEORY}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink} 13 DECEMBER 2026\qquad RESEARCH DRAFT}
+\fancyfoot[R]{\footnotesize\sffamily\color{greenink}\thepage\quad / \quad 6}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\linespread{1.075}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\topic}[2]{\newpage{\small\sffamily\color{greenink}#1\par}\smallskip{\LARGE\bfseries\color{ink}#2\par}\medskip}
+\newcommand{\emphg}[1]{\textbf{\color{greenink}#1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Log}{\log_2}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-18pt\relax}{\color{ink}#1}}\endgroup\par\smallskip}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\renewcommand{\arraystretch}{1.16}
+\newcommand{\tech}[2]{\par\smallskip{\sffamily\bfseries\color{greenink}#1\hfill #2\par}\nopagebreak}
+\newcommand{\Next}{\operatorname{Next}}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\begin{document}
+{\small\sffamily\color{greenink} 01\quad / \quad RESEARCH NOTE\qquad\quad DOM THE DEVELOPER\par}
+\medskip
+{\huge\bfseries\color{ink} Prime sums from parity coefficients\par}
+\smallskip
+{\large\color{greenink} A reduction with a single batch of small residue tests\par}
+\medskip
+
+Let $N=pq$ have $2h$ bits, where $p<q$ are odd $h$-bit primes. The earlier sum search constructed two lists of possibilities and checked their matches. Can we replace the lists with a small number of questions about the product? This note gives an exact way to do that. The main unresolved cost is answering the questions.
+
+\focus{\textbf{Conditional result.} For $2h=2048$, a batch of 925 binary coefficients determines both factors. Each bit is the parity of a divisor count selected by a periodic mask. The underlying odd prime moduli are at most 4,093. For $2h=4096$, 1,871 bits suffice with primes at most 8,191. The masks depend only on $N$ and the width. The queries can all be specified before seeing any answer.}
+
+\head{Why a collision helps}
+When the two residues coincide, binary addition erases them. The label distinguishes this event. Every prime at which it happens divides a particular signed difference. Its \emph{square} therefore divides a known quadratic expression in the unknown signed sum. This lets the decoder recover the missing information without guessing every missing sign.
+
+\head{What was tested}
+\begin{center}\small
+\begin{tabular}{@{}lp{2.25in}r@{}}
+\toprule
+Calculation & Information supplied & Verified\\
+\midrule
+12 through 22 product bits & Products alone & $7{,}995/7{,}995$\\
+2,048 and 4,096 product bits & Products and parity data from known pairs & $6/6$\\
+Individual coefficient checks & Direct divisor enumeration & $92{,}274{,}688$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{The practical conclusion}
+The large examples isolate reconstruction. They use a slightly larger batch to limit lattice dimension. There was no large product-only recovery. The reduction does not establish an instant classical method, a polynomial runtime for the whole task, or an advantage over GNFS. Page 4 identifies a precise obstacle to one possible shortcut. This is a research draft without a priority claim.
+
+\topic{02\quad / \quad THE BINARY QUESTIONS}{Encoding an unordered pair by its orbit}
+For any odd integer $d$, let $d^\star=d$ if $d\equiv1\bmod4$ and $d^\star=-d$ otherwise. This map is multiplicative. Write
+\[
+ P=p^\star,\quad Q=q^\star,\quad T=N^\star=PQ,\quad S=P+Q,\quad B=2^h .
+\]
+Both signed factors are $1\bmod4$. It follows that $S\equiv T+1\bmod16$ and $-2B\le S<2B$. The signs will be removed at the end.
+
+\head{A binary label for a prime modulus}
+Let $r$ be an odd prime smaller than $p$. On nonzero residues consider the involution $x\mapsto T/x\bmod r$. The two true residues form a two-element orbit or coincide at a fixed point. There are either zero or two fixed points.
+
+When there are none, number the two-element orbits from zero. When there are two, give both fixed points label zero and number the two-element orbits from one. In either case there are $(r-1)/2$ labels. For each ordinary pair put its binary label on its larger residue representative and put zero on the smaller. Fixed points carry zero. Denote the resulting vector by $c_r(x)$. Its length is
+\[
+ b_r=\lceil\log_2((r-1)/2)\rceil .
+\]
+The XOR of the two true codes gives the orbit label. A zero label signals a collision exactly when fixed points exist. In particular $r=3$ needs no answer bits. The known value $T\bmod3$ resolves the two possibilities.
+
+\head{A coefficient for each bit}
+For a set $A$ of nonzero residues define the series over $\F_2$
+\[
+ H_{r,A}(z)=\sum_{\substack{d\ge1,\ d\ \mathrm{odd}\\d^\star\bmod r\in A}}
+                  \frac{z^d}{1-z^d}.
+\]
+The coefficient of $z^N$ counts selected divisors modulo two. To get bit $j$, choose $A=\{x:c_r(x)_j=1\}$. XOR the known contributions from $1$ and $N$ out of the coefficient. The remaining bit belongs to $c_r(P)\oplus c_r(Q)$ since the only other divisors are $p$ and $q$. The mask on $d$ has period dividing $4r$.
+
+For every ordinary orbit we learn $S\bmod r$. For a collision we learn $r\mid P-Q$. The procedure never assumes that $p,q$ can be distinguished at every modulus.
+
+\topic{03\quad / \quad RECONSTRUCTION}{Putting erased residues back to work}
+Choose distinct odd primes with product $M\ge B/2$. Let $G$ be the product at collisions and $R=M/G$. Combine the surviving residues and the known class modulo 16. Write $A=16R$ and let $C$ be the first member of the resulting class at or above $-2B$. Then
+\[
+ S=C+Ax,\qquad 0\le x<4B/A=BG/(4M)\le G/2 .
+\]
+If $G=1$, this fixes $x=0$. Otherwise $G\mid P-Q$ gives
+\[
+ (C+Ax)^2-4T=(P-Q)^2\equiv0\pmod{G^2}.
+\]
+As $\gcd(A,G)=1$, divide the polynomial by $A^2$ modulo $G^2$ to make it monic. This is a univariate small-root problem in an \emph{auxiliary} modulus. The range above gives a constant-factor margin below $\sqrt{G^2}$. The small-root theorem [2] applies. Here is an explicit lattice argument.
+
+\head{A sufficient bound on the lattice}
+For $G<8$ enumerate the short interval. Otherwise split it into a bounded number of blocks of length $X=\lfloor G/8\rfloor$, translating the monic polynomial to $f(u)$ on $0\le u<X$. Put $V=G^2$, $t=\lceil\log_2 G\rceil$ and $d=2t+1$. Use coefficient vectors of
+\[
+ u^i V^{t-j}f(u)^j\quad(0\le j<t,\ i=0,1),\qquad f(u)^t ,
+\]
+scaling column $k$ by $X^k$. Every polynomial vanishes modulo $V^t$ at the target. The triangular determinant is $V^{t(t+1)}X^{td}$. The standard LLL bound and Cauchy--Schwarz bound the absolute value of the resulting polynomial there, divided by $V^t$, by
+\[
+ \sqrt d\,2^{t/2}G^{t/d}(X/G)^t
+ \le\sqrt{2t+1}\,2^{-2t}<1 .
+\]
+The multiple of $V^t$ is therefore zero over the integers. List the integer roots of this nonzero polynomial and verify each. All dimensions and coefficient bit lengths are polynomial in $h$. Smaller dimensions suffice when the actual interval is shorter.
+
+For a proposed $S$, check $S^2-4T$ is a square and both signed roots are integers congruent to one modulo four, with absolute values in $[B/2,B)$. Verify the product. Unique factorization gives the required pair after taking absolute values.
+
+\topic{04\quad / \quad EVALUATION}{Where an attempted shortcut runs into trouble}
+\textbf{A sparse series.} For one nonzero class $a$, take $0<c<4r$ with $c\equiv1\bmod4$ and $c\equiv a\bmod r$. Over $\F_2$ define
+\[
+ J_c(z)=\sum_{j\in\Z}z^{2rj(j-1)+cj}.
+\]
+Jacobi's triple product [1] writes $J_c$ as the product, over $m\ge1$, of the factors with exponents $4rm$, $4r(m-1)+c$ and $4rm-c$, each of the form $1+z^e$. Logarithmic differentiation kills the even exponents and retains the two odd progressions. These are exactly the classes $\pm c\bmod4r$, so
+\[
+ H_{r,\{a\}}(z)=zJ_c'(z)/J_c(z),\qquad
+ 1/J_c(z)=\prod_{i\ge0}J_c(z^{2^i}).
+\]
+The second identity follows from squaring in characteristic two and $J_c(0)=1$. Through degree $N$ only $\bits(N)$ dilated factors can matter. Their lengths still grow very quickly. Even at $r=4093$ $J_c$ contains at least $2^{1015}$ distinct terms up to any 2,048-bit $N$, by taking $1\le j\le2^{1015}$.
+
+\head{A lower bound for a linear evaluation model}
+For one fixed class let $F(n)=[z^n]H_{r,\{a\}}$. Form a matrix with entries $F(v+2^k w)$ for $2h$-bit indices, split into low $k$ bits and all remaining bits. Take $k=h-\lceil\log_2(4r)\rceil\ge3$. The binary rank is at least $\lceil 2^{k-3}/r\rceil$.
+
+Choose all low rows $v=1,1+8r,\ldots<2^k$. Each has an odd square root modulo $2^k$ since it is one modulo eight. This follows by lifting one bit at a time, adding $2^{j-1}$ to a root modulo $2^j$ when a flip is needed. Pick a representative $u$ of that root in $[3B/4,B)$ with $u^\star\equiv a\bmod r$. The interval contains $r$ consecutive lifts and the sign stays fixed. Set $w=(u^2-v)/2^k$.
+
+On the chosen rows $v'$, each index $n=v'+2^kw$ satisfies $n\equiv1\bmod4$ and $n\equiv a^2\bmod r$. Pairing divisors with their complements cancels the selected divisors unless the input is a square. Adjacent squares are more than $2^k$ apart here. Thus the column singles out $v$, proving the rank bound. This restricts linear states separated at this bit cut on \emph{all} inputs. The witness uses squares. A joint evaluator specialized to semiprimes is outside this bound.
+
+\topic{05\quad / \quad EXPERIMENTS}{Keeping coefficient extraction separate from decoding}
+\textbf{Products alone.} For each even bit length shown, the inputs exhaust distinct odd prime pairs of half that width whose product has the indicated bit length. The evaluation directory contained the products and the arithmetic programs. The code formed the theta series in packed binary arithmetic through degree $2^{22}-1$. It used the consecutive odd primes starting at 3 until the product exceeded $B/2$. The finite decoder simply checked the short list of shifts.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Bits & Correct & At least one collision & More than one shift & Most shifts\\
+\midrule
+12&14/14&11&1&3\\
+14&42/42&30&11&5\\
+16&148/148&106&14&6\\
+18&543/543&393&101&26\\
+20&1,718/1,718&1,227&575&86\\
+22&5,530/5,530&3,962&3,193&171\\
+\bottomrule
+\end{tabular}
+\end{center}
+The output digest was recorded before comparison with the answers. A separate C++ program directly counted divisors for the 22 nonzero classes at $r=3,5,7,11$. It matched every coefficient at all $2^{22}$ indices per class. The Python run took about 34 seconds for the entire batch, including table construction. No advantage over the previous small-input method follows.
+
+\head{Known pairs at large widths}
+We generated two distinct primes of the form $c\,2^{h/2}+1$ for each control, with $c<2^{h/2}$. A modular power certificate checks primality. The repeated and heavy controls deliberately share divisibility in the two coefficients $c$. The code took the labels directly from those prime pairs to test reconstruction with 64 extra bits of modulus product. It checked the integer lattice transform and a strict norm inequality before integer root extraction.
+
+\begin{center}\small
+\begin{tabular}{@{}rlrrr@{}}
+\toprule
+Bits & Control & Erased primes & Bits in shift count & Lattice dimension\\
+\midrule
+2,048 & Baseline &2&1&Direct\\
+2,048 & Repeated &29&107&3\\
+2,048 & Heavy &53&323&7\\
+4,096 & Baseline &1&1&Direct\\
+4,096 & Repeated &49&276&7\\
+4,096 & Heavy &91&697&13\\
+\bottomrule
+\end{tabular}
+\end{center}
+All six controls passed. The last row describes a range with a 697-bit number of possible shifts before the quadratic constraint was applied. None of these six checks computed the required parity information from the product alone.
+
+\topic{06\quad / \quad WHAT IS LEFT}{The cost of one batch}
+The prime sets below come from exact integer optimization. For prime $r$ the cost is $b_r$ binary outputs. For each cost retain the largest attainable product of distinct primes up to $4h$. When adding a prime, update costs in descending order so a prime can be selected only once. Take the smallest cost giving $M\ge 2^{h-1+s}$, where $s$ denotes extra precision for reconstruction. This is optimal within that menu and cost rule. It does not bound every possible description of the pair.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Product bits & Extra precision & Prime count & Largest prime & Binary outputs\\
+\midrule
+2,048&0&111&4,093&925\\
+2,048&64&117&4,093&984\\
+4,096&0&198&8,191&1,871\\
+4,096&64&203&8,191&1,931\\
+8,192&0&357&16,381&3,777\\
+8,192&64&362&16,381&3,837\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 8,192-bit rows are integer budget calculations only. Each individual mask has a period dividing $4r$, where $r\le4093$ at 2,048 bits and $r\le8191$ at 4,096 bits. The rank argument on page 4 gives lower bounds of $2^{995}$ and $2^{2017}$ respectively for the individual fixed-class all-input matrices at these largest primes. It does not cover a joint evaluator specialized to the two-prime promise.
+
+\focus{\textbf{A test for a future advance.} Compute the combined parity answers in polynomial time in $h$, accounting for all preprocessing and memory. The decoder would then give polynomial-time balanced recovery. Conversely, knowing the factors gives all these answers by adding the contributions of just four divisors. The reduction isolates a task of equivalent difficulty under the promise.}
+
+\head{Research context}
+OpenAI's catalog [3] distinguishes polynomial factorization over a prime field from exact quantum integer factoring. Google's preprint [4] reports expected classical time $L_N[1/3,105]$. That expression grows faster than a polynomial in the bit length. None of these results supplies the required coefficient evaluator.
+
+{\small\setlength{\parskip}{2pt}
+[1] NIST Digital Library of Mathematical Functions. \href{https://dlmf.nist.gov/20.5\#E9}{Jacobi's triple product, 20.5.9}.
+
+[2] N. Howgrave-Graham. \href{https://cr.yp.to/bib/1998/howgrave-graham.pdf\#page=75}{Thesis, Chapter 4, Theorem 4.0.1 on univariate small roots}, 1998.
+
+[3] OpenAI. \href{https://github.com/openai/math/blob/main/overview.tex}{Mathematics research overview}, entries 142 and 279, 2026.
+
+[4] Google Research. \href{https://github.com/google-research/google-research/blob/master/cogentic_research_papers/integer_factorization/README.md}{Unconditional integer factorization in subexponential time}, preprint, 2026.
+}
+\end{document}

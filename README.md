@@ -127,6 +127,8 @@ by Dom the Developer
 
 ## RSA and integer factorization
 
+- [Prime sums from parity coefficients](problems/rsa/parity-coefficients/) · [PDF](problems/rsa/parity-coefficients/paper.pdf) · [Exact counts](problems/rsa/parity-coefficients/counts.csv). For balanced products, 925, 1,871 and 3,777 binary answers suffice at 2,048, 4,096 and 8,192 bits respectively. Efficient evaluation of those answers remains open.
+
 - [Classical Semiprime Recovery and the Cost of a Checkpoint](problems/rsa/pq-solver/) · [PDF](problems/rsa/pq-solver/paper.pdf) · [LaTeX](problems/rsa/pq-solver/paper.tex) · [Timings](problems/rsa/pq-solver/benchmark/timings.csv) — One screening gcd retains all 3,764 successful inputs. On six synthetic 60–70 digit products, the archived solver beat CADO-NFS in four cases and used 25.2% less total time. Independent msiqs won all six. The comparison does not establish a general advantage over GNFS.
 
 - [From Coordinates to Certificates](problems/rsa/certificate-construction/) · [PDF](problems/rsa/certificate-construction/paper.pdf) · [LaTeX](problems/rsa/certificate-construction/paper.tex) · [Verification](problems/rsa/certificate-construction/verification.md) — Exact N-only recovery for the explicitly structured public family through 4096 bits, a robust controlled root flow, and a binary multiplier formation with a proved acceptance certificate. General fast certificate construction and state preparation remain unresolved.
