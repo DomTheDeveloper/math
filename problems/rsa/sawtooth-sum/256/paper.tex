@@ -1,0 +1,264 @@
+\documentclass[letterpaper,11pt]{article}
+\usepackage[margin=.92in,headheight=22pt,headsep=16pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,fancyhdr,tikz}
+\usetikzlibrary{plotmarks}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152D46}
+\definecolor{teal}{HTML}{006C65}
+\definecolor{soft}{HTML}{526678}
+\definecolor{grid}{HTML}{CBD6DD}
+\definecolor{wash}{HTML}{EDF6F5}
+\hypersetup{pdftitle={Prime sums at 256 bits},pdfauthor={Dom the Developer},
+  pdfsubject={Verified trials on synthetic prime pairs},
+  pdfcreator={Dom the Developer},colorlinks=true,urlcolor=teal,linkcolor=teal}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}Dom the Developer}
+\fancyhead[R]{\sffamily\footnotesize\bfseries\color{teal}NUMBER THEORY\enspace/\enspace SAWTOOTH SEARCH}
+\fancyfoot[L]{\sffamily\footnotesize\color{soft}Prime sums at 256 bits}
+\fancyfoot[R]{\sffamily\footnotesize\color{soft}14 December 2026\qquad\color{ink}\bfseries\thepage\enspace/\enspace 3}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{grid}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.16}
+\newcommand{\hd}[2]{\par\addvspace{10pt}{\color{ink}\sffamily\bfseries\Large{\color{teal}#1}\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhd}[1]{\par\addvspace{8pt}{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\focus}[1]{\par\addvspace{7pt}\begingroup\setlength{\fboxsep}{10pt}\colorbox{wash}{%
+  \begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\color{ink}#1\end{minipage}}\par\endgroup}
+\newcommand{\kw}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\cl}[1]{\left\lceil #1\right\rceil}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\wins}{32}
+\newcommand{\fast}{5.43}
+\newcommand{\slow}{12.22}
+\newcommand{\med}{8.32}
+\newcommand{\pctl}{11.07}
+\newcommand{\dec}{93.76}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont Prime sums at 256 bits\par}
+{\sffamily\color{soft}Dom the Developer \quad\textbar\quad 14 December 2026\par}
+\medskip
+Given a 256-bit integer $N=pq$ made from two distinct 128-bit primes, can
+we recover $S=p+q$ using only the product? We tested two weighted searches,
+then applied a self-initializing quadratic sieve (SIQS) and a continued
+fraction to the ordinary sample.
+
+\focus{\kw{Main result.}\enspace The sieve and decoder recovered
+\textbf{\wins{} of 32} ordinary sums. The median elapsed time was
+\textbf{\med{} seconds} with eight requested sieve workers. Both
+weighted searches missed all 32 ordinary inputs.}
+\hd{1}{Separate ordinary products from controls}
+For the ordinary group, each prime came from independent random odd
+candidates of the required length. Pairs were accepted only if distinct
+and their product filled 256 bits. The two control groups deliberately
+placed the primes near a chosen ratio. All 96 primes have exact, independently
+checkable Lucas certificates.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\kw{Input group}&\kw{Trials}&\kw{Fixed}&\kw{Wider}&\kw{SIQS + decoder}\\
+\midrule
+Ordinary balanced pairs&32&0&0&\wins\\
+Near-equal primes&8&8&8&Not tested\\
+Close to $p/q=43/31$&8&6&8&Not tested\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{-4pt}
+{\small The last three columns count correct sums. The wider search used
+423 to 427 weight pairs on a miss, compared with 80 to 87 for the fixed plan.
+Each pair had a budget of 65,536 positions.\par}
+\subhd{Elapsed time for each ordinary product}
+\begin{center}
+\begin{tikzpicture}[x=12.1pt,y=8.5pt,font=\sffamily\footnotesize]
+\draw[grid,thin] (.4,0)--(32.6,0);\node[left,soft] at (.4,0){0};
+\draw[grid,thin] (.4,2)--(32.6,2);\node[left,soft] at (.4,2){2};
+\draw[grid,thin] (.4,4)--(32.6,4);\node[left,soft] at (.4,4){4};
+\draw[grid,thin] (.4,6)--(32.6,6);\node[left,soft] at (.4,6){6};
+\draw[grid,thin] (.4,8)--(32.6,8);\node[left,soft] at (.4,8){8};
+\draw[grid,thin] (.4,10)--(32.6,10);\node[left,soft] at (.4,10){10};
+\draw[grid,thin] (.4,12)--(32.6,12);\node[left,soft] at (.4,12){12};
+\draw[grid,thin] (.4,14)--(32.6,14);\node[left,soft] at (.4,14){14};
+\fill[teal] (0.69,0) rectangle (1.31,9.1929);
+\fill[teal] (1.69,0) rectangle (2.31,7.7678);
+\fill[teal] (2.69,0) rectangle (3.31,8.4663);
+\fill[teal] (3.69,0) rectangle (4.31,8.2612);
+\fill[teal] (4.69,0) rectangle (5.31,9.3728);
+\fill[teal] (5.69,0) rectangle (6.31,8.7966);
+\fill[teal] (6.69,0) rectangle (7.31,6.9377);
+\fill[teal] (7.69,0) rectangle (8.31,7.7976);
+\fill[teal] (8.69,0) rectangle (9.31,10.6074);
+\fill[teal] (9.69,0) rectangle (10.31,11.0666);
+\fill[teal] (10.69,0) rectangle (11.31,9.0519);
+\fill[teal] (11.69,0) rectangle (12.31,7.6641);
+\fill[teal] (12.69,0) rectangle (13.31,6.9548);
+\fill[teal] (13.69,0) rectangle (14.31,10.3664);
+\fill[teal] (14.69,0) rectangle (15.31,8.8354);
+\fill[teal] (15.69,0) rectangle (16.31,12.2242);
+\fill[teal] (16.69,0) rectangle (17.31,6.5588);
+\fill[teal] (17.69,0) rectangle (18.31,8.5078);
+\fill[teal] (18.69,0) rectangle (19.31,5.4292);
+\fill[teal] (19.69,0) rectangle (20.31,5.9428);
+\fill[teal] (20.69,0) rectangle (21.31,7.4502);
+\fill[teal] (21.69,0) rectangle (22.31,8.0447);
+\fill[teal] (22.69,0) rectangle (23.31,9.5401);
+\fill[teal] (23.69,0) rectangle (24.31,6.7538);
+\fill[teal] (24.69,0) rectangle (25.31,7.9368);
+\fill[teal] (25.69,0) rectangle (26.31,8.3260);
+\fill[teal] (26.69,0) rectangle (27.31,7.5680);
+\fill[teal] (27.69,0) rectangle (28.31,8.3112);
+\fill[teal] (28.69,0) rectangle (29.31,7.7842);
+\fill[teal] (29.69,0) rectangle (30.31,8.4796);
+\fill[teal] (30.69,0) rectangle (31.31,9.7712);
+\fill[teal] (31.69,0) rectangle (32.31,8.3473);
+\draw[ink,very thick,dashed] (.4,8.32)--(32.6,8.32);
+\node[below,soft] at (1,0){1};
+\node[below,soft] at (4,0){4};
+\node[below,soft] at (8,0){8};
+\node[below,soft] at (12,0){12};
+\node[below,soft] at (16,0){16};
+\node[below,soft] at (20,0){20};
+\node[below,soft] at (24,0){24};
+\node[below,soft] at (28,0){28};
+\node[below,soft] at (32,0){32};
+\node[below=12pt,soft] at (16.5,0){Product number};
+\node[rotate=90,soft] at (-2.0,7.0){Seconds};
+\end{tikzpicture}
+\end{center}
+\vspace{-5pt}
+{\small\kw{Figure 1.}\enspace Inputs appear in generation order.
+The dashed line marks the median. The fastest call took \fast{} s,
+the slowest \slow{} s and the nearest-rank 95th percentile was \pctl{} s.\par}
+\medskip
+The timer includes process startup, sieving, linear algebra, witness
+verification, continued fractions and the final square check. It excludes
+compilation, sample generation and answer-key verification.
+The decoder alone took a median of \dec{} microseconds. That figure
+assumes the hard intermediate result has already been obtained.
+
+\newpage
+\hd{2}{What actually determines the sum}
+For a fixed larger prime $p$, the sawtooth graph has $N=pS-p^2$. An
+index that identifies this tooth would already identify $p$. The weighted
+search tries to avoid needing the index. The successful ordinary runs
+used a different source of information.
+
+\subhd{A square congruence from the product}
+A modified build of Dana Jacobsen's \file{msiqs} emitted the first verified
+nontrivial square congruence before the usual dependency-stage divisor
+extraction. The test retained $X,Y,z$ satisfying
+\[
+ X^2\equiv Y^2 \pmod N,\qquad \gcd(Y,N)=1,\qquad
+ z\equiv XY^{-1}\pmod N,\qquad 1<z<N-1.
+\]
+Now $z^2\equiv1\pmod N$. The two primes divide opposite signs of
+$z\pm1$, so $\gcd(N,z-1)$ and $\gcd(N,z+1)$ already give the factors.
+This explains where the computational difficulty lies.
+
+\subhd{Why the middle of the continued fraction works}
+Set $v=\min(z,N-z)$ and expand $N/v$ in a canonical simple continued
+fraction. For each quotient $t$, write $A(t)=
+\left(\begin{smallmatrix}t&1\\1&0\end{smallmatrix}\right)$.
+The product of these matrices is
+$\left(\begin{smallmatrix}N&u\\v&w\end{smallmatrix}\right)$.
+Its determinant is $(-1)^\ell$, where $\ell$ is the number of quotients.
+Since both end quotients are at least two, $0<u,v<N/2$. The determinant
+gives $uv\equiv(-1)^{\ell+1}\pmod N$. But $v$ is its own inverse,
+so $u=v$ and $\ell$ is odd. Transposition reverses the sequence. Uniqueness
+of the canonical expansion makes it a palindrome.
+
+Let $b$ be the middle quotient. The prefix before it has first row $(Q,R)$
+with $Q>R\ge1$. Multiplying the prefix by $A(b)$ and its transposed prefix
+gives $N=Q(bQ+2R)$. Therefore $Q=q$ and $p=bQ+2R$. For odd primes
+$b$ is odd, and $1<p/q<2$ forces $b=1$.
+\[
+ \boxed{S=(b+1)Q+2R=2(Q+R)\quad\text{for balanced inputs}.}
+\]
+\subhd{The first product in the sample}
+\begingroup\small
+\noindent\texttt{N = 60619062200750609252465475834188048824896343884027010482698009186187778130353}\par
+\endgroup
+The sieve produced the following root of unity.
+\par{\small\texttt{z = 1237785196941060151211622726554499377119018755997396582337298867728097569705}\par}
+There are 159 quotients. The middle one is $b=1$. The prefix gives
+\[
+ \begin{aligned}
+ Q&=209825146203735064017372898651951914371,\\
+ R&=39538802954582319230660815304029035036.
+ \end{aligned}
+\]
+\focus{\kw{Recovered sum.}\enspace $S = 498727898316634766496067427911961898814$.}
+The roots of $x^2-Sx+N=0$ recover both primes.
+\[
+ \begin{aligned}
+ p&=288902752112899702478694529260009984443,\\
+ q&=209825146203735064017372898651951914371.
+ \end{aligned}
+\]
+The recorded run took 9.193 seconds. The supplied verifier checks every
+square congruence, product, sum and primality certificate.
+
+\newpage
+\hd{3}{The cost of extending the weighted search}
+Set $U=2^{128}$, $W=65{,}536$, and $x=\sqrt{p/q}$. For a reduced weight
+ratio $b/a$ between 1 and 2, put $T=ap+bq$ and $F=abN$. Then
+\[
+ T-2\sqrt F=q(\sqrt a\,x-\sqrt b)^2.
+\]
+Use step 2 for even $F$, step 4 for $F\equiv1\pmod4$ and step 8 for
+$F\equiv3\pmod4$. Multiply the step by 3 when $F\equiv2\pmod3$.
+The resulting $m$ divides $(ap-1)(bq-1)$, so $T\equiv F+1\pmod m$.
+A window checks $W$ consecutive terms of this progression.
+
+\subhd{Why the wider search missed the ordinary sample}
+A hit in the first window forces $T-2\sqrt F<mW$. Since $q\ge2^{127}$,
+the possible $x$ must lie within $\sqrt{mW/(2^{127}a)}$ of $\sqrt{b/a}$.
+For each of the four plans selected by $N\bmod12$, adding those interval
+lengths and dividing by $\sqrt2-1$ gives a fraction below
+$1.91\times10^{-14}$. This measures length on the continuous $x$ axis.
+It is not a probability for sampled prime pairs.
+\subhd{How many windows would uniform coverage require?}
+Allocate $J$ consecutive windows from the first admissible term above
+or equal to $2\sqrt F$. Because $q<U$, a sufficient condition is
+\[
+ \left|x-\sqrt{b/a}\right|\le\sqrt{\frac{JmW}{aU}}.
+\]
+Suppose such intervals cover all of $[1,\sqrt2]$ with $K=\sum J$
+windows, combining repeated ratios. By $m\le24$ and Cauchy--Schwarz,
+\[
+ (\sqrt2-1)^2\le\frac{96W}{U}\,K\sum_{a,b}\frac1a.
+\]
+For a cutoff $H$, charge $1/H$ to each selected ratio, then count all
+positive excesses $1/a-1/H$. At most $a$ reduced fractions occur at
+denominator $a$, except for one extra at $a=1$. Thus
+$\sum 1/a\le K/H+(H+1)/2$. With $H=2^{35}$, exact integer comparison gives
+$K>3.42\times10^{20}$. This bound applies only to this uniform interval
+certificate. Adaptive methods and other factoring algorithms are outside
+its scope.
+
+\subhd{A finite schedule}
+Take $D=2^{36}$. The $D+1$ fractional parts of $jp/q$, $0\le j\le D$,
+have a circular gap at most $1/(D+1)$. Subtracting the indices and
+reducing gives $1\le a\le D$ and $|ap/q-b|\le1/(D+1)$.
+Since $\sqrt{ap/q}+\sqrt b\ge2\sqrt a$, it suffices to allocate
+\[
+ J=\left\lceil\frac{U}{4amW(D+1)^2}\right\rceil
+ \quad\text{to each reduced ratio.}
+\]
+Summing with $m\ge2$ gives at most $D(D+1)/2+1+U/(8W(D+1))$
+windows, less than $1.181\times10^{22}$. The full schedule was not run.
+A diagnostic using the known primes located one valid window in all 48
+cases. These checks are excluded from the product-only results.
+
+{\footnotesize\kw{Sources.}\enspace
+\href{https://github.com/danaj/msiqs/tree/a25e9c3b1527f33692cc00872e15b97ac91488e0}{D. Jacobsen, msiqs, revision a25e9c3}.
+\href{https://arxiv.org/abs/1406.7571}{B. R. Smith, End-symmetric continued fractions and quadratic congruences}.
+\href{https://arxiv.org/abs/2006.16729}{M. Hittmeir, A time-space tradeoff for Lehman's deterministic integer factorization method}.\par}
+\end{document}

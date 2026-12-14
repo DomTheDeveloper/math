@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Dom the Developer">
+<meta name="description" content="Three methods for recovering the sum of two primes from a 256-bit product, with timings and independent checks.">
+<link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/sawtooth-sum/256/">
+<title>Prime sums at 256 bits | Dom the Developer</title>
+<style>
+:root{color-scheme:light;--ink:#152d46;--teal:#006c65;--rule:#cddfdd}
+*{box-sizing:border-box}body{font:1.12rem/1.6 Georgia,serif;margin:auto;max-width:48rem;padding:clamp(1.2rem,5vw,3.5rem);color:var(--ink)}
+a{color:var(--teal);text-underline-offset:.17em}a:focus-visible{outline:3px solid currentColor}nav,footer,.links,.by,table{font:.93rem/1.6 system-ui,sans-serif}
+h1,h2{line-height:1.15;text-wrap:balance}h1{font-size:clamp(2rem,6vw,3.2rem);margin:2.25rem 0 .75rem}h2{margin-top:2rem}
+.links{display:flex;gap:.6em 1.3em;flex-wrap:wrap;font-weight:600;padding:1em 0;border-block:1px solid var(--rule)}
+.eq{background:#e9f6f2;color:var(--teal);text-align:center;font-size:1.35em;padding:.6rem .2rem}
+table{width:100%;border-collapse:collapse}th,td{padding:.55em 0;text-align:left;border-bottom:1px solid var(--rule)}td:last-child,th:last-child{text-align:right;padding-left:1em}
+footer{border-top:1px solid var(--rule);margin-top:2.25rem;padding-top:1em}
+table{font-variant-numeric:tabular-nums}td,th{padding-right:.4em}.fig{width:100%;height:auto;display:block}.cap{font:.92rem/1.5 system-ui,sans-serif}figure{margin:1rem 0}td:last-child,th:last-child{padding-left:0;padding-right:0}@media(max-width:420px){table{font-size:.81rem}} </style></head><body>
+<nav><a href="../../">Factorization</a> / <a href="../">Sawtooth order</a></nav>
+<main><h1>Prime sums at 256 bits</h1>
+<p class="by"><a href="https://domthedeveloper.com/">Dom the Developer</a> · December 14, 2026</p>
+<p>Can the <a href="../">64-bit search</a> recover the sum of two 128-bit primes from their product alone? We tried the original weights, a wider set and a self-initializing quadratic sieve.</p>
+<div class="links"><a href="paper.pdf">Read the paper</a><a href="paper.tex">LaTeX edition</a><a href="checks.zip">Code and data</a><a href="SHA256SUMS">Checksums</a></div>
+<h2>Exact sums recovered</h2>
+<table><thead><tr><th scope="col">Prime pairs</th><th scope="col">Fixed</th><th scope="col">Wider</th><th scope="col">Sieve</th></tr></thead>
+<tbody><tr><td>Ordinary</td><td>0/32</td><td>0/32</td><td>32/32</td></tr>
+<tr><td>Near equal</td><td>8/8</td><td>8/8</td><td>Untested</td></tr>
+<tr><td>Near 43/31</td><td>6/8</td><td>8/8</td><td>Untested</td></tr></tbody></table>
+<p>We sampled the first group independently, keeping distinct primes whose product filled 256 bits. The other two groups deliberately favor the weighted search.</p>
+<h2>Where the time went</h2>
+<p>With eight sieve workers the median elapsed time was <strong>8.32 seconds</strong> per ordinary product. Individual runs took 5.43 to 12.22 seconds.</p>
+<p>The continued fraction took a median of 93.76 µs once the sieve found a nontrivial square root of unity modulo the product. That root already determines the primes. Finding it accounts for nearly all the work.</p>
+<p><a href="https://github.com/DomTheDeveloper/math/tree/main/problems/rsa/sawtooth-sum/256">Check the results and all 96 primes on GitHub</a></p>
+</main><footer><a href="../">Prime sums in sawtooth order</a> · <a href="https://domthedeveloper.com/">Dom the Developer</a></footer></body></html>
