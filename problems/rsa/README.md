@@ -6,6 +6,12 @@
 
 The finite search covers every product of distinct primes with $N<2^{64}$ and $1<p/q<2$. Its fixed plans missed all 100 ordinary 128-bit samples.
 
+## How far does balance take us?
+
+[Reading page](balanced-products/) · [Paper](balanced-products/paper.pdf) · [LaTeX](balanced-products/paper.tex) · [Measurements and checks](balanced-products/checks.zip)
+
+The complete search recovered 832 independent synthetic products from 32 to 80 bits. At 2,048–8,192 bits, the first sum comparison settled 146 of 192 cases. The bounded tests recovered none of those 192 products.
+
 ## One bit of a semiprime
 
 [Reading page](one-bit/) · [Paper](one-bit/paper.pdf) · [Timing supplement](one-bit/benchmark.pdf) · [Paired experiments](one-bit/paired.zip)

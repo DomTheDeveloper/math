@@ -1,0 +1,183 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.9in,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{teal}{HTML}{006C65}
+\definecolor{ink}{HTML}{152D46}
+\definecolor{tint}{HTML}{EAF5F1}
+\definecolor{muted}{HTML}{405670}
+\hypersetup{colorlinks=true,urlcolor=teal,pdfauthor={Dom the Developer},pdftitle={How far does balance take us?}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}DOM THE DEVELOPER}
+\fancyhead[R]{\footnotesize\sffamily\color{ink} NUMBER THEORY\qquad /\qquad BALANCED PRODUCTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}14 DECEMBER 2026\qquad RESEARCH NOTE}
+\fancyfoot[R]{\footnotesize\sffamily\color{teal}\thepage\qquad /\qquad 5}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\newcommand{\heading}[1]{{\LARGE\bfseries\color{ink}#1}\par\medskip}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\color{teal}#1}\par}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\band}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\barhit}[1]{\textcolor{teal}{\rule{#1pt}{6pt}}}
+\begin{document}
+\color{ink}
+\heading{How far does balance take us?}
+{\sffamily Dom the Developer \quad / \quad 1,084 synthetic products and an exact pair count}
+
+\band{\textbf{Equal bit lengths give useful bounds on the sum.} On 192 independently sampled large balanced products, the bounds decided 146 first comparisons. Neither of the two short tests recovered a pair from these 192. A complete search over the bounds recovered all 832 smaller products tested, through 80 bits.}
+
+\sub{What balance means here}
+Let $N=pq$ with distinct odd primes $p>q$, each of $k$ bits. For these experiments the product has exactly $2k$ bits. Write $H=2^k$ and $h=(p+q)/2$. Then $H/2\le q<p<H$. The first comparison splits the original half-sum range $[H/2,H)$ at $3H/4$. This is a comparison in sum order. It makes no assumption about a separate indexing of prime pairs.
+
+\sub{One comparison using the product alone}
+Since $h>\sqrt N$, one integer comparison suffices in many cases.
+\[
+ \boxed{\quad16N>9H^2\quad\Longrightarrow\quad p+q>3H/2.\quad}
+\]
+All 146 certificates pointed to the upper half. The other 46 cases were left open. Seven of those actually fell in the upper half and 39 in the lower half. Treating every undecided comparison as a lower answer would have introduced seven wrong turns.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Product bits & Observed $p/q$ & Certified high & Open & Recovered\\
+\midrule
+2,048 & 1.002--1.735 & 47/64 & 17 & 0/64\\
+4,096 & 1.016--1.751 & 47/64 & 17 & 0/64\\
+8,192 & 1.003--1.908 & 52/64 & 12 & 0/64\\
+\bottomrule
+\end{tabular}
+\end{center}
+The recovered column covers the previous 84 predictions and the new 16,384-position test. Ratios are rounded to three decimals. All numerical tests received $N$ alone. The equal-length and full-product-size conditions were design assumptions.
+
+\sub{How much did the bounds settle?}
+The endpoints of the interval on page 2 shared a median of three more binary digits beyond the leading bit of $h$ at each size. The largest shared prefix beyond that bit was 11 digits. Once the search was recentered inside the refined interval, both halves retained many candidates even after the local tests on page 4.
+
+\sub{Why the close cases are separate}
+The short test recovered all 48 deliberately constructed cases inside its range and missed all 12 immediately outside. On the 8,192-bit hits its median was $15.873\,\mu$s. The complete search was only timed through 80 bits.
+\newpage
+\heading{An exact equation for the offset}
+The half-sum of a valid pair satisfies $h^2-N=((p-q)/2)^2$. The starting point and an upper bound can both be computed from $N$. Set
+\[
+ A=\lfloor\sqrt N\rfloor+1,\qquad
+ C=\left\lfloor\frac{H-1+\lfloor N/(H-1)\rfloor}{2}\right\rfloor.
+\]
+The function $(x+N/x)/2$ increases for $x>\sqrt N$, so $A\le h\le C$. For $0\le j\le C-A$, set $D_j=(A+j)^2-N$. Take the first $j$ satisfying $D_j=\lfloor\sqrt{D_j}\rfloor^2$. Then
+\[
+ \boxed{\qquad (p,q)=\left(A+j+\sqrt{D_j},\ A+j-\sqrt{D_j}\right).\qquad}
+\]
+Integrality and exact multiplication are checked. Only one nontrivial pair exists. The search for $j$ is the cost of this formula.
+
+\sub{Small example}
+With $N=34{,}387$ and $H=256$, the interval runs from $A=186$ through $C=194$. The first square occurs at $j=8$. Then $194^2-34{,}387=3{,}249=57^2$, so the sum is $388$ and the pair is $(251,137)$. The first eight positions miss. The ninth succeeds.
+
+\sub{Exactly when a short search works}
+For evaluation only, the reference factors give the true offset
+\[
+ j_*=\left\lfloor\frac{(\sqrt p-\sqrt q)^2}{2}\right\rfloor.
+\]
+Indeed $h$ is integral and $\sqrt N$ is nonintegral. A window of $K$ positions succeeds precisely when $j_*<K$, equivalently when $p<q+2K+\sqrt{8Kq}$. This explains the sharp boundary in the tests. A convenient sufficient condition follows from $h-\sqrt N=(p-q)^2/[4(h+\sqrt N)]$.
+\[
+ p-q\le\sqrt{8K}\,N^{1/4}\quad\Longrightarrow\quad j_*<K.
+\]
+
+\band{\textbf{Uniform coverage through 36 bits.} In the full-size balanced range,
+$h-\sqrt N\le (H-\sqrt N)^2/(2H)\le(3/4-1/\sqrt2)H$.
+For $k\le18$ this is below $16{,}384$. Hence the short test covers every pair in the stated range up through $2k=36$ bits.}
+\sub{Exact counts without timing billions of searches}
+Fix $q$. Count primes $p$ above $q$, below $H$ and satisfying $pq\ge H^2/2$. Intersect this range with the strict upper limit above. A second calculation fixed $p$ and used $(h-K)^2<N$ when $h>K$, accepting all $h\le K$. Both counts agreed for every even product length from 10 to 48 bits.
+\newpage
+\heading{Coverage and measured time}
+\sub{A fixed window of 16,384 positions}
+The two counts cover 110,131,836,496 distinct prime pairs across 20 lengths. Of these, 48,585,141 pairs are in the 10--36 bit groups. Every pair in those groups falls inside the window.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+Bits & Pairs & Inside window & Share & Coverage\\
+\midrule
+36 & 34,893,133 & 34,893,133 & 100.00\% & \barhit{107}\\
+38 & 125,808,597 & 123,214,165 & 97.94\% & \barhit{104.79}\\
+40 & 452,073,928 & 383,351,995 & 84.80\% & \barhit{90.73}\\
+42 & 1,640,336,073 & 1,112,778,081 & 67.84\% & \barhit{72.59}\\
+44 & 5,971,288,812 & 3,103,383,866 & 51.97\% & \barhit{55.61}\\
+46 & 21,820,755,719 & 8,466,445,645 & 38.80\% & \barhit{41.51}\\
+48 & 80,072,988,226 & 22,773,331,113 & 28.44\% & \barhit{30.43}\\
+\bottomrule\end{tabular}
+\end{center}
+\sub{Expanding the search to cover the entire interval}
+A separate experiment timed 64 new independent products at each size. Both the baseline and the optimized implementation stop at the first exact match. The optimized version processes eight blocks of 64 positions together for wider intervals. Each row gives the median of per-product medians. The last column counts per-product medians under one millisecond.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.11}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Bits & Recovered & Baseline ($\mu$s) & Optimized ($\mu$s) & Under 1 ms\\
+\midrule
+32 &64/64&3.04&2.80&64/64\\
+36 &64/64&3.35&2.89&64/64\\
+40 &64/64&4.36&3.12&64/64\\
+44 &64/64&6.70&4.60&64/64\\
+48 &64/64&13.33&5.24&64/64\\
+52 &64/64&75.58&7.99&64/64\\
+56 &64/64&320.38&20.57&64/64\\
+60 &64/64&1,251.07&58.52&64/64\\
+64 &64/64&9,567.42&436.03&49/64\\
+68 &64/64&---&1,454.41&26/64\\
+72 &64/64&---&6,697.23&15/64\\
+76 &64/64&---&34,397.36&12/64\\
+80 &64/64&---&141,288.55&3/64\\
+\bottomrule\end{tabular}
+\end{center}
+At 64 bits the ratio of the two medians was $21.9\times$. At 80 bits the median offset was 5,033,362,945 positions, and the slowest per-product median was 2.009 seconds. Dashes indicate sizes where only the optimized version ran.
+\newpage
+\heading{Why the next comparison stays open}
+Let $W=C-A+1$. Split $[A,C]$ into two contiguous halves differing in length by at most one. Could modular square tests empty one half and decide which direction to take?
+
+\band{\textbf{For these 192 independent samples, both halves survive.} Even allowing every positive power of every prime up to the recorded cutoff, the smaller half contains at least the number of locally admissible half-sums shown below. The bound applies to each half separately.}
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Bits & Prime cutoff & Lower bound per half & Smallest observed $j_*$ in bits\\
+\midrule
+2,048 & 719 & $2^{875}$ & 1,003\\
+4,096 & 1,451 & $2^{1798}$ & 2,033\\
+8,192 & 2,857--2,861 & $2^{3659}$ & 4,077\\
+\bottomrule\end{tabular}
+\end{center}
+
+\sub{Counting candidates that survive every power}
+Write $D=h^2-N$. Use the period $M=64\cdot27\prod_{5\le \ell\le L}\ell$ over primes $\ell$. Increase $L$ through consecutive primes while $4096M\le W$. The cutoff is calculated per input. All these primes are smaller than the two factors.
+
+For $\ell\ge5$ write $\chi=(N/\ell)$ for the Legendre symbol. The $\ell-1$ ordered pairs with product $N$ modulo $\ell$ are paired by exchange, except for $1+\chi$ diagonal pairs. A half-sum determines the unordered pair by its quadratic [1]. Dropping the diagonal leaves $(\ell-2-\chi)/2$ different classes with $D$ a nonzero square. Each remains a square at every higher power since a root $y$ lifts one digit at a time using the nonzero derivative $2y$.
+
+At 3 count $h$ modulo 27 with $D\equiv1\pmod3$ or $D\equiv9\pmod{27}$. At 2 count $h$ modulo 64 with $D\equiv1\pmod8$, $4\pmod{32}$ or $16\pmod{128}$. The last test is well defined since $(h+64)^2\equiv h^2\pmod{128}$. After removing an even power of 2 the unit is 1 modulo 8. Its odd root modulo $2^e$ can be adjusted by $2^{e-1}$ to toggle the next square bit for $e\ge3$. The analogous odd-prime argument applies at 3.
+
+\sub{The bound}
+Multiply the retained class counts to obtain $R$. The Chinese remainder theorem gives $R$ classes modulo $M$. Each half contains at least $R\lfloor\lfloor W/2\rfloor/M\rfloor$ survivors. The table rounds down to powers of two and takes the minimum over each group. Local square roots can differ across primes. A survivor need not give an integer square. This result rules out deciding the comparison by emptiness under these filters alone.
+
+\sub{A check on the 46 undecided first comparisons}
+The same calculation can be applied to the two unequal pieces cut at $3H/4$ when that threshold lies inside the refined interval. Both pieces retained at least $2^{873}$ locally admissible half-sums on each of those 46 inputs. No additional first comparison followed from this test.
+\newpage
+\heading{Experimental record}
+\sub{Independent balanced products}
+For each length $2k$, draw two independent integer starts uniformly from $[H/2,H)$. Reject the draw if their product is below $H^2/2$. Take the next probable prime above each accepted start and order the pair, rejecting equality or a factor reaching $H$. Conditioning on length restricts the joint distribution. This procedure weights prime gaps and gives no uniform distribution on prime pairs. Ratios were unrestricted within those conditions.
+
+The code read the product alone during recovery. Distinct reference factors were retained for validation on all 252 large cases. The entire collection has 1,084 distinct products. Each recovery was verified by multiplication and comparison with the reference pair.
+
+\sub{Designed cases near the window boundary}
+At each large length, 12 products used a gap just above $c\,2^{k/2}$, where $c$ ran through 1, 2, 4, 8, 10, 16, 36, 64, 96, 128, 192 and 256. Eight more used four distinct pairs at each of offsets 16,383 and 16,384. The previous 84 predictions recovered four per size. The new test recovered 16 per size. These are different tests with different coverage.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Bits & Inside & Outside & Median on hits & Median independent miss\\
+\midrule
+2,048 &16/16&0/4&$5.922\,\mu$s&$6.641\,\mu$s\\
+4,096 &16/16&0/4&$8.863\,\mu$s&$8.166\,\mu$s\\
+8,192 &16/16&0/4&$15.873\,\mu$s&$11.693\,\mu$s\\
+\bottomrule\end{tabular}
+\end{center}
+\sub{Timing and implementation}
+C++17, GMP 6.3.0 and an Intel Xeon Platinum 8573C virtual CPU were used. The short test checks $j=0$ directly, then filters blocks of 64 positions by square residues modulo $64,27,25,49$ and the primes from 11 to 61. It checks remaining positions exactly. The expanded test rounds the interval up to a full block and stops at the true pair. For rounded lengths above 65,536, the optimized build uses AVX-512 and reuses periodic masks. The two builds were timed separately.
+
+Each input had one warm-up. Timed repetitions per method were 31 for large products, seven through 64 bits and three at 68--80 bits. Timings include numerical setup and multiplication on hits. They exclude input generation, file access and external validation. They depend on hardware and scheduling.
+
+\sub{Source and verification}
+{\small [1] M. Hittmeir, \href{https://arxiv.org/abs/1608.08766}{A babystep-giantstep method for faster deterministic integer factorization}, section 5, Lemmas 5.3--5.4. The local counts use the same modular hyperbola argument. The accompanying archive includes the measurements, census, exact checks and paper source.}
+\end{document}
