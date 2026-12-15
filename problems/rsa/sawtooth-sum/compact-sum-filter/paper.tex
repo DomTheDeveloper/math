@@ -1,0 +1,336 @@
+% Build with pdfLaTeX twice. No project-specific classes or fonts are needed.
+\documentclass[letterpaper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[margin=.8in,top=.97in,bottom=.91in,headheight=16pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{112D3D}
+\definecolor{teal}{HTML}{006D63}
+\definecolor{mist}{HTML}{E6F4EF}
+\definecolor{cool}{HTML}{EBF0F4}
+\definecolor{muted}{HTML}{506570}
+\definecolor{rust}{HTML}{AF4027}
+\hypersetup{pdftitle={A compact filter for prime sums},pdfauthor={Dom the Developer},
+  pdfsubject={Polynomial updates, membership and a restricted extraction theorem},
+  colorlinks=true,urlcolor=teal,linkcolor=teal}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.35}
+\renewcommand{\familydefault}{\sfdefault}
+\newcommand{\topic}{Representation}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\bfseries\color{teal}DOM THE DEVELOPER\quad /\quad NUMBER THEORY}
+\fancyhead[R]{\footnotesize\bfseries\color{muted}\topic}
+\fancyfoot[L]{\footnotesize\color{muted}A compact filter for prime sums}
+\fancyfoot[R]{\footnotesize\bfseries 0\thepage\quad /\quad 06}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\footrulewidth}{.4pt}
+\newcommand{\chapterpage}[2]{%
+  \renewcommand{\topic}{#1}%
+  \pdfbookmark[1]{#2}{page-\thepage}%
+  {\rmfamily\bfseries\fontsize{22}{25}\selectfont #2\par}\smallskip}
+\newcommand{\heading}[1]{\par\medskip{\rmfamily\bfseries\Large #1\par}}
+\newcommand{\tagline}[1]{{\color{teal}\bfseries\footnotesize #1\par}}
+\newcommand{\panel}[2]{\par\smallskip\begingroup\setlength{\fboxsep}{11pt}%
+  \noindent\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}%
+  \setlength{\parskip}{4pt}#2\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\formula}[1]{\[\color{teal} #1\]}
+\newcommand{\slot}[3]{\colorbox{#1}{\parbox[c][40pt][c]{.144\linewidth}{%
+   \centering\texttt{#2}\\[4pt]{\large\bfseries #3}}}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\begin{document}
+\color{ink}
+\raggedbottom
+\chapterpage{01\quad /\quad REPRESENTATION}{A compact filter for prime sums}
+
+For a $b$-bit product $N=pq$ of two primes $p>q$, can we store the surviving
+sums, update them as bits arrive, and recover $S=p+q$? The representation
+below solves the storage and update problems. The extraction theorem on
+page~3 has a precise restriction.
+
+\panel{mist}{
+  \tagline{RESULTS\quad /\quad CLASSICAL INTEGER ARITHMETIC}
+  \textbf{Every input.} Linear space, polynomial updates and polynomial
+  tests of a proposed sum. The final set contains exactly $S$.\par
+  \textbf{Restricted family.} Polynomial extraction from $N$ alone, including
+  examples through 8,192 bits. General extraction remains open.
+}
+\vfill
+\heading{Read the product from both ends}
+If $N$ is even, the answer is $N/2+2$. Otherwise both factors are odd. Store
+the top $h$ bits as $H$ and the bottom $k$ bits as $R$, with $h+k\le b$.
+The allowed products $n$ lie in an interval $[L,U]$ and one residue class.
+\formula{L=H\,2^{b-h},\qquad U=L+2^{b-h}-1,\qquad n\equiv R\pmod{2^k}.}
+
+Start with the two known endpoint ones. A new high bit $e$ changes $H$ to
+$2H+e$. A new low bit $e$ changes $R$ to $R+e\cdot2^k$. Increment the
+corresponding length. The state uses $O(b)$ bits, needs no lookup table
+and costs $O(b)$ bit operations per update.
+
+\vfill
+\heading{Keep integer pairs until the last bit}
+Let $G$ be the sums $a+c$ for integers $a>c\ge 2$ whose product satisfies
+the constraints. This relaxation permits composite factors. Every genuine
+prime sum stays in $G$, every update can only remove values, and unique
+factorization forces $G=\{p+q\}$ at the last bit.
+
+\vfill
+\tagline{EXAMPLE\quad /\quad $N=91$, ALTERNATING HIGH AND LOW BITS}
+\begingroup\setlength{\fboxsep}{3pt}
+\slot{cool}{1.....1}{14}\hfill
+\slot{cool}{10....1}{9}\hfill
+\slot{cool}{10...11}{4}\hfill
+\slot{cool}{101..11}{3}\hfill
+\slot{mist}{101.011}{1}\hfill
+\slot{mist}{1011011}{1}\par
+\endgroup
+Each box shows the visible bits and the number of distinct integer-pair
+sums. The fourth reveal after the endpoints leaves only 20. Counting every
+value here was done for illustration. The state itself never needs to
+enumerate the set.
+
+\clearpage
+\chapterpage{02\quad /\quad MEMBERSHIP}{Testing a sum without enumerating pairs}
+
+Write $a=x+y$ and $c=x-y$. Their sum is $2x$ and their product is $x^2-y^2$.
+A proposed odd sum is impossible. For an even sum $s$, fix $x=s/2$ and solve
+only for $y$.
+
+\vfill
+\heading{Step 1. Bound the difference}
+\textbf{Reject} if $x^2\le L$. Otherwise, the product interval, strict
+ordering and $c\ge 2$ give exactly the following bounds on $y$. An empty
+interval means the proposed sum is impossible.
+\formula{A=\max\{1,\ceil{\sqrt{\max(0,x^2-U)}}\},\qquad
+B=\min\{x-2,\floor{\sqrt{x^2-L}}\}.}
+
+\vfill
+\heading{Step 2. Compute at most four progressions}
+Let $w$ be the least nonnegative residue of $x^2-R$ modulo $2^k$. We need
+$y^2\equiv w\pmod{2^k}$. If $w=0$, $y$ must be a multiple of
+$2^{\lceil k/2\rceil}$. Otherwise write $w=2^v u$ with $u$ odd. An odd $v$
+rules out a solution. If $v=2t$, use
+\formula{z^2\equiv u\pmod{2^{k-2t}},\qquad y\equiv 2^t z\pmod{2^{k-t}}.}
+
+For an odd radicand there are at most four roots. Indeed, for any two odd
+roots $z$ and $z'$ modulo $2^m$ with $m\ge3$, the product $(z-z')(z+z')$
+is divisible by $2^m$. One factor is 2 modulo 4, so the other vanishes
+modulo $2^{m-1}$. The cases $m\le2$ are immediate.
+
+To lift a class modulo $2^i$, test its representative and that representative
+plus $2^i$ modulo $2^{i+1}$. Each of the $O(b)$ rounds processes at most
+eight candidates. All integers have $O(b)$ bits.
+
+\vfill
+\heading{Step 3. Count the witnesses}
+For each residue $r$ with common period $d$ from Step 2, count representatives
+in $[A,B]$. The total equals the number of compatible integer pairs of sum $s$.
+\formula{c_s=\sum_r\left(\floor{\frac{B-r}{d}}-\floor{\frac{A-1-r}{d}}\right).}
+\textbf{Membership is equivalent to $c_s>0$.} The query takes polynomial time.
+It checks one possible sum without finding the location of a nonzero coefficient.
+
+\clearpage
+\chapterpage{03\quad /\quad EXTRACTION}{When the sum can be read efficiently}
+
+For odd $N$, write $x=(p+q)/2$ and $y=(p-q)/2$. Put $a=\ceil{\sqrt N}$ and
+let $v$ be the largest exponent such that $2^v$ divides $y$. The algorithm
+receives only $N$ and a positive integer budget $K$. The hidden values
+$x,y$ and $v$ appear in the proof.
+
+\panel{mist}{
+  \tagline{THEOREM\quad /\quad EXACT SUCCESS CONDITION}
+  The search below returns $S$ if and only if
+  \formula{x-a<K\,4^v.}
+  It tests at most $4bK$ candidates. For $K$ polynomial in $b$, its total cost is polynomial.
+}
+\vfill
+\heading{Search equally spaced candidates}
+For $j=0$ through $b-1$, put $W=4^j$. Find the at most four square roots of
+$N$ modulo $W$. For each root $r$, test the $K$ numbers below, skipping
+values above $\floor{(N+9)/6}$.
+\formula{X=a+((r-a)\bmod W)+iW,\qquad 0\le i<K.}
+Accept if $X^2-N=Y^2$ for an integer $Y\ge1$ with $X-Y\ge2$. Return $S=2X$.
+The factors are $X+Y$ and $X-Y$. If the list ends, report a miss.
+
+\textbf{Proof.} The true $x$ is a root at level $j$ exactly when $4^j$
+divides $y^2$, or $j\le v$. The tested intervals $[a,a+K4^j)$ grow with $j$.
+The largest usable level is $v<b$, which gives exactly the stated condition.
+The upper cut is safe since $q\ge3$ and $q+N/q$ decreases up to $\sqrt N$.
+Unique factorization rules out a different nontrivial answer.\hfill$\square$
+
+\vfill
+\heading{A four-candidate shortcut}
+Try $J=\ceil{b/4}$ first. If $p<2q$ and $2^{J+1}$ divides $p-q$, then
+$J\le v$. Also $x<2\sqrt N$, so $x-a<\sqrt N<4^J$. Thus $K=1$ needs at most
+four square tests at this level. Otherwise the search can continue through
+the remaining levels.
+
+For faster lifting, given an odd root $r$ modulo $2^m$ with $m\ge3$, take
+$m<m'\le2m-2$. Set $u\equiv ((N-r^2)/2^m)r^{-1}\pmod{2^{m'-m}}$.
+Expanding the square shows $r+2^{m-1}u$ is a root modulo $2^{m'}$.
+The other roots follow by negation and adding $2^{m'-1}$.
+
+{\small\color{muted}\textbf{Example.} For $119=17\times7$, $x=12$, $a=11$
+and $v=0$. Thus $K=1$ misses, while $K=2$ finds $S=24$.\par}
+
+\clearpage
+\chapterpage{04\quad /\quad REPRODUCIBLE EVIDENCE}{What the extractor recovered}
+
+The verifier checked 5,368,612 coefficient queries over 7,180 states through
+ten bits against direct integer-pair enumeration. It then tested every
+product of two distinct primes below $2^{20}$. For both budgets, every
+odd-input outcome matched the theorem on page~3.
+
+\vfill
+\heading{Exhaustive small inputs}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+\toprule
+\textbf{Input population} & \textbf{Products} & \textbf{$K=1$ hits} & \textbf{$K=8$ hits}\\
+\midrule
+Odd products through 20 bits & 176,198 & 5,978 & 13,919\\
+Of those with $p<2q$ & 8,411 & 3,199 & 6,039\\
+Exactly 20 bits, odd & 86,018 & 2,166 & 5,182\\
+Exactly 20 bits, odd and $p<2q$ & 3,792 & 1,211 & 2,413\\
+\bottomrule
+\end{tabular*}
+
+{\small\color{muted}Rows overlap. The 43,389 even products use the separate
+formula on page~1. Exhaustive counts describe these finite populations only.\par}
+
+\vfill
+\heading{Matched large examples}
+At each size we constructed one pair with $v=b/4$ and one control with
+$v=0$. Each control keeps the larger prime, and both ratios $p/q$ are
+about 1.4118. With $K=1$ the shortcut tested four values for each structured
+input. Every control returned a miss.
+
+\begin{tabular*}{\linewidth}{@{}r@{\extracolsep{\fill}}rrrc@{}}
+\toprule
+\textbf{Bits} & \textbf{Read bits (ms)} & \textbf{Extract (ms)} & \textbf{Candidate tests} & \textbf{Control}\\
+\midrule
+2,048 & 3.110 & \textcolor{teal}{\textbf{0.037}} & 4 & \textcolor{rust}{Miss}\\
+4,096 & 5.704 & \textcolor{teal}{\textbf{0.095}} & 4 & \textcolor{rust}{Miss}\\
+8,192 & 13.476 & \textcolor{teal}{\textbf{0.360}} & 4 & \textcolor{rust}{Miss}\\
+\bottomrule
+\end{tabular*}
+
+{\small\color{muted}Medians on one x86-64 host under CPython 3.12.16,
+with 9 trials for ingestion and 31 for extraction. Times exclude sample
+generation and primality certification. The program receives $N$ and $K$
+only. The examples were purpose-built and do not estimate success on
+random products.\par}
+
+\vfill
+\panel{cool}{
+  \tagline{INDEPENDENT CHECKS ON ALL TWELVE LARGE INPUTS}
+  Each factor $n$ has $r^e$ dividing $n-1$ with $r=2$ or $3$ and
+  $r^e>\sqrt n$. A witness $a$ satisfies $a^{n-1}\equiv1\pmod n$ and
+  $\gcd(a^{(n-1)/r}-1,n)=1$. Its order modulo each prime divisor of $n$
+  is divisible by $r^e$. Every prime divisor then exceeds $\sqrt n$,
+  proving $n$ prime.
+}
+
+\clearpage
+\chapterpage{05\quad /\quad COVERAGE}{How large is the successful family?}
+
+Let $h\ge20$ be even and $X=2^h$. Take all primes in $(X,2X]$ and form
+every distinct pair $p>q$. The products have $2h+1$ or $2h+2$ bits.
+Write $M$ for the prime count and $T_K$ for the number of pairs recovered
+at budget $K\ge1$.
+
+\panel{mist}{\centering\color{teal}$\displaystyle
+ \frac{X^{3/2}}{16(h+1)^2}\ \le\ T_1\ \le\ T_K\ \le\
+ 2h\sqrt{K+1}\,X^{3/2}.$}
+
+\vfill
+\heading{Lower bound from equal residues}
+Put $d=\sqrt X$. Group the primes by their residue modulo $d$. If two
+primes agree, their difference is divisible by $d$. Writing
+$y=(p-q)/2=2^v z$ with $z$ odd gives $z\le(p-q)/d<\sqrt X$. Thus
+\formula{x-\sqrt N=\frac{4^v z^2}{x+\sqrt N}<4^v.}
+These pairs all succeed for $K=1$. If the class sizes are $m_i$,
+Cauchy--Schwarz gives at least $(M^2/d-M)/2$ such pairs. Since
+$M\ge X/(2(h+1))\ge2d$, the count is at least $M^2/(4d)$, proving the
+lower bound.
+
+\vfill
+\heading{Upper bound from the odd part of the gap}
+Success implies $x-\sqrt N<(K+1)4^v$. Since $x+\sqrt N<4X$, we obtain
+$z^2<4(K+1)X$. For each $q$, the equation $p=q+2^{v+1}z$ gives fewer than
+$2h\sqrt{(K+1)X}$ choices, using $0\le v<h$. There are at most $X$ choices
+of $q$.
+
+The total population is $M(M-1)/2$. Using the $M$ possible $q$ values, the
+fraction recovered is at most $16h(h+1)\sqrt{K+1}/\sqrt X$.
+\textbf{For polynomial $K$ this fraction decreases exponentially in $h$.}
+
+\vfill
+\panel{cool}{
+  \tagline{PRIME COUNT USED ABOVE\quad /\quad LOGARITHMS BASE 2}
+  \small
+  For $n\ge2^{16}$, write $R$ for the prime count in $(n,2n]$.
+  The product of primes $\le t$ is at most $4^t$ by induction.
+  At odd $t=2m+1$ the primes above $m+1$ through $t$ divide
+  $\binom{2m+1}{m}\le4^m$. Even $t>2$ adds none.
+  In $\binom{2n}{n}$, each small prime contributes at most $2n$ by
+  counting prime powers, primes above $\sqrt{2n}$ occur at most once,
+  and none in $(2n/3,n]$ occur. Hence
+  \[
+    4^n/(2n+1)\le (2n)^{\sqrt{2n}}4^{2n/3}(2n)^R.
+  \]
+  The two log errors $\sqrt{2n}\log(2n)+\log(2n+1)$ total less than
+  $n/6$ at the threshold and decrease relative to $n$.
+  Thus $R\ge n/(2\log(2n))$.
+}
+
+\clearpage
+\chapterpage{06\quad /\quad GENERAL EXTRACTION}{What a general extractor must compute}
+
+Let $c_s$ be the coefficient computed on page~2 and set
+$P(z)=\sum_s c_s z^s$. The compact state provides a polynomial-time query
+for each coefficient. After the last bit, only the true prime pair remains,
+so $P(z)=z^S$.
+
+\panel{mist}{\centering\color{teal}\large
+  $P(1+\varepsilon)=1+S\varepsilon\qquad (\varepsilon^2=0).$}
+
+This identity would yield $S$ from a polynomial-time evaluation using pairs
+of integers. Multiply $(u,v)$ and $(r,t)$ as $(ur,ut+vr)$. Working modulo
+$2^b$ suffices because $S<2^b$. A uniformly constructed polynomial-size
+arithmetic circuit using addition and multiplication for the final $P$
+would be enough. The coefficient routine does not provide such a circuit.
+
+\vfill
+\heading{A limitation on linear representations}
+Suppose that for all promised odd $b$-bit $N$, the final polynomials were
+linear combinations of $r$ fixed polynomials $B_i(z)$ over the rationals,
+with coefficients that depend on $N$. For $b\ge20$, fix $q=3$ and
+$m=\floor{2^{b-1}/3}$. Every prime $p$ in $(m,2m]$ gives a valid $b$-bit
+product.
+\formula{P_{3p}(z)=z^{p+3},\qquad
+  r\ge\frac{m}{2\log_2(2m)}\ge\frac{2^{b-4}}{b}.}
+Indeed the monomials have distinct exponents and are linearly independent.
+The bound follows from the prime count on page~5. Thus a polynomial number
+of fixed basis polynomials cannot work for this model. General arithmetic
+circuits are still possible in principle.
+
+\vfill
+\heading{Why the unrestricted case remains open}
+Polynomial setup, polynomial time per bit and polynomial extraction on
+every input would give a polynomial-time classical semiprime factoring
+algorithm. Recover the primes as the two roots of $t^2-St+N=0$. Conversely,
+a polynomial factoring algorithm would produce $S$ by addition.
+
+\vfill
+\hrule\medskip
+\tagline{RELATED WORK}
+{\small\color{muted}
+Ron Steinfeld and Yuliang Zheng,
+\href{https://users.monash.edu.au/~rste/LSBSRSA.pdf}{\emph{On the Security
+of RSA with Primes Sharing Least-Significant Bits}}, \S3.3, Lemma~3.1 and
+Corollary~3.1. Their shared-low-bit method is a precedent for the modular
+shortcut. The restriction on the tested inputs is essential.\par}
+\end{document}

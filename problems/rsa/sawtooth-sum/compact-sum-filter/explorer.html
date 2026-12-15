@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can one bit halve the sums? · A semiprime experiment</title>
+<style>
+:root{--paper:#f8f7f2;--card:#fffefa;--ink:#152d3d;--muted:#526574;--line:#d8dedb;--teal:#006f67;--mint:#e2f2ed;--brick:#a03c23;--clay:#fcebe4;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1150px;margin:auto;padding:32px 36px 42px}
+header,footer,.line,.actions,.toolbar,.selects,.chips,.numbers{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.line{justify-content:space-between}
+header{padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.kicker,th,label>span,.smallcaps{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.kicker{color:var(--teal)}
+.math,h1,h2,.big,footer strong{font-family:var(--serif);font-weight:400}
+.math{font-size:1.12em}
+h1{font-size:clamp(36px,5vw,60px);letter-spacing:-.04em;margin:22px 0 8px;line-height:1.06}
+h2{font-size:26px;letter-spacing:-.022em;margin:0 0 8px;line-height:1.15}
+p{margin:0}
+.lede{font-size:17px;max-width:860px;color:var(--muted);margin:0 0 22px}
+.toolbar{justify-content:space-between;gap:14px 22px;margin-bottom:18px}
+.selects{gap:10px 20px}
+label{display:flex;align-items:center;gap:8px}
+label>span,.smallcaps,th{color:var(--muted)}
+input{accent-color:var(--teal);height:17px;width:17px;margin:0}
+.check{cursor:pointer;font-size:14px;min-height:36px}
+select,button{font:inherit;font-weight:600;background:var(--card);color:var(--ink);border:1px solid #bbc9c9;border-radius:7px;min-height:40px;padding:7px 13px;cursor:pointer;touch-action:manipulation}
+select{min-width:76px;padding:7px 10px}
+#target{min-width:96px}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bf822d;outline-offset:3px}
+button:disabled{cursor:default;opacity:.45}
+button:hover:enabled,select:hover{border-color:var(--teal);background:var(--mint);color:var(--teal)}
+.primary{background:var(--teal);color:white;border-color:var(--teal)}
+.primary:hover:enabled{background:#00524d;color:#fff}
+.actions{gap:7px;font-size:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:22px 24px;min-width:0}
+.stage{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
+.bits{display:grid;gap:6px;width:100%;max-width:600px;grid-template-columns:repeat(var(--b),minmax(0,1fr));margin:15px 0 8px}
+.bit{font:500 25px/1.1 ui-monospace,Consolas,monospace;min-width:0;min-height:65px;padding:9px 0;color:var(--teal);background:#f5faf8;border-style:dashed;border-color:#84ada3}
+.bit small{display:block;font:500 11px/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;margin-top:6px}
+.bit:disabled{background:var(--ink);color:white;border-style:solid;border-color:var(--ink);opacity:1}
+.bit:disabled small{color:#cfdee7}
+.bit.last:disabled{background:var(--teal);border-color:var(--teal)}
+.caption{font-size:13px;color:var(--muted);line-height:1.45}
+.numbers{gap:0;align-items:flex-start}
+.numbers>div{flex:1;min-width:0;text-align:center;border-left:1px solid var(--line)}
+.numbers>div:first-child{border:0}
+.big{font-size:40px;line-height:1;margin-bottom:5px;display:block}
+.good{color:var(--teal)}.bad{color:var(--brick)}
+.status{padding:11px 14px;border-radius:7px;background:var(--mint);font-size:14px;margin-top:16px;color:#074941}
+.status.fail{background:var(--clay);color:#84321f}
+.result{padding:16px 24px;background:var(--ink);color:white;border-radius:10px;margin-top:15px}
+.result .math{font-size:21px;display:block;margin-top:5px}
+.grid{display:grid;grid-template-columns:1.14fr 1fr;gap:16px;margin-top:16px;align-items:start}
+.column{display:grid;gap:16px;min-width:0}
+table{margin:12px 0 0;border-collapse:collapse;width:100%;font-size:14px;line-height:1.2}
+th,td{padding:9px 4px;text-align:right;border-bottom:1px solid var(--line)}
+th{letter-spacing:.045em;font-size:10px;padding-top:5px}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+tr:last-child td{border:0}
+#branches td{padding-top:5px;padding-bottom:5px}
+.pick{font-size:14px;padding:5px 6px;min-height:34px;min-width:54px;color:var(--teal);background:#f6faf8;border-color:#bdd4cc}
+.bar{display:flex;align-items:center;gap:5px;justify-content:flex-end}
+.track{background:#eef1ef;width:50%;height:7px;border-radius:4px;overflow:hidden}
+.track span{display:block;height:100%;background:#28938a;border-radius:4px}
+.bad .track span{background:#c75839}
+.bar b{min-width:2.1em;font-weight:600}
+.verdict{font-size:15px;margin-top:11px;padding:12px 0 0;border-top:1px solid var(--line)}
+.sub{margin-top:16px}
+.chips{gap:6px;margin:9px 0;overflow-y:auto;max-height:164px;padding:1px}
+.chips button,.chip{padding:6px 9px;font-size:14px;border-radius:5px;min-height:34px;min-width:35px;font-weight:500;text-align:center}
+.chips button{border-color:#cae1da;color:#155a52;background:#f0f8f4}
+.chips button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+.chips button:hover{border-color:var(--teal)}
+.chips button:focus-visible{outline-offset:-3px}
+.chip{background:#edf0f2}
+.chip.linked{background:#f9e6bb;color:#643400}
+#linkinfo{min-height:20px;font-size:13px;color:var(--muted)}
+#trace td:first-child{font-family:ui-monospace,Consolas,monospace;letter-spacing:.04em}
+#trace tr:last-child td{font-weight:bold}
+details{margin-top:16px}
+#optimal th,#optimal td{padding:7px 2px}
+#optimal th{letter-spacing:.02em}
+#optimal td:last-child{font-size:12px;color:var(--brick)}
+#optimal td:nth-child(3){font-weight:600;color:var(--teal)}
+#extra {overflow-wrap:anywhere;max-height:110px;overflow-y:auto}
+#exactInfo{padding-top:10px;border-top:1px solid var(--line);font-size:14px}
+#exactInfo p{margin:7px 0}
+
+summary{cursor:pointer;font-weight:600}
+details p{max-width:880px;font-size:15px;margin-top:12px}
+footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer strong{font-size:18px;color:var(--ink)}
+[hidden]{display:none!important}
+@media(max-width:980px){
+main{padding:25px 22px}.stage{grid-template-columns:1.15fr 1fr;gap:22px}.panel{padding:19px 17px}.grid{grid-template-columns:1fr 1fr}.numbers .caption{font-size:12px}
+.toolbar{gap:10px}.bits.many{grid-template-columns:repeat(var(--split),1fr)}
+}
+@media(max-width:790px){
+.grid,.stage{grid-template-columns:minmax(0,1fr)}.stage{gap:20px}.bits{max-width:none}.big{font-size:34px}
+.selects{gap:7px 13px}.toolbar{margin-bottom:12px}.actions{width:100%}.actions .primary{flex-grow:1}.grid,.column{gap:12px}.grid{margin-top:12px}
+}
+@media(max-width:520px){
+main{padding:15px 13px 32px}header{font-size:14px;padding-bottom:8px}.kicker,label>span,.smallcaps{font-size:10px;letter-spacing:.08em}h1{margin-top:16px;font-size:35px}h2{font-size:24px}.lede{font-size:15px;margin-bottom:13px}
+select{padding:5px 6px;min-width:56px;min-height:38px}#target{min-width:78px}label{gap:5px}.check{font-size:13px;min-height:28px}
+.actions button{font-size:14px;padding:7px 11px}.panel{padding:16px 13px}.status{margin-top:12px;padding:10px 11px}.bits{gap:4px;margin:10px 0 7px}.bit{font-size:22px;min-height:56px}.bit small{font-size:10px}.stage{gap:16px}.caption{font-size:13px}.numbers .caption{font-size:12px}.big{font-size:32px}
+th{letter-spacing:0}td,th{padding-left:2px;padding-right:2px}.pick{min-width:44px}.bar{gap:0}.track{width:46%}.bar b{min-width:1.9em}.result{padding:13px}.result .math{font-size:18px}#trace{font-size:13px}#trace td:first-child{letter-spacing:0}
+}
+@media(max-width:360px){.track{display:none}main{padding-left:9px;padding-right:9px}.numbers .caption{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="kicker">Number theory &nbsp; / &nbsp; Experiment 01</span><span class="math"><i>N</i> = <i>pq</i> &nbsp; · &nbsp; <i>S</i> = <i>p</i> + <i>q</i></span></header>
+<h1>Can one bit halve the sums?</h1>
+<p class="lede">Choose a product of two distinct primes <i>p</i> &gt; <i>q</i>. Reveal one bit at a time. A sum survives if at least one product matching the visible bits has that sum.</p>
+<div class="toolbar">
+<div class="selects">
+<label><span>Bits</span><select id="size" aria-label="Product bit length"></select></label>
+<label><span>Target <i>N</i></span><select id="target" aria-label="Target product"></select></label>
+<label class="check"><input type="checkbox" id="odd"> Odd primes only</label>
+</div>
+<div class="actions">
+<button id="reset">Reset</button><button id="undo">Undo</button><button class="primary" id="next">Next bit &nbsp;→</button>
+</div>
+</div>
+<section class="panel stage">
+<div>
+<div class="line"><span id="read" class="smallcaps"></span><span id="product" class="math"></span></div>
+<div class="bits" id="bits"></div>
+<p class="caption" id="guide"></p>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<div class="numbers">
+<div><strong class="big" id="countN"></strong><span class="caption">Products</span></div>
+<div><strong class="big good" id="countS"></strong><span class="caption">Distinct sums</span></div>
+<div><strong class="big" id="half"></strong><span class="caption">Next limit</span></div>
+</div>
+<p class="status" id="status"></p>
+</div>
+</section>
+<div id="result" class="result" aria-live="polite" hidden></div>
+<div class="grid">
+<div class="column">
+<section class="panel" id="testpanel">
+<h2>Which bit would you read?</h2>
+<p class="caption">Each row tries one hidden bit. The next limit is half the current sum count, rounded up. Select a weight to reveal the bit.</p>
+<table id="branches">
+<thead><tr><th>Weight</th><th>Bit = 0</th><th>Bit = 1</th><th>Shared</th><th>Worst</th></tr></thead>
+<tbody></tbody>
+</table>
+<p id="verdict" class="verdict"></p>
+<p class="caption" style="margin-top:8px">A shared sum appears in both branches. The worst case is the larger count. Rust marks counts above the rounded half.</p>
+</section>
+<section class="panel">
+<h2>The trail so far</h2>
+<p class="caption">A dot marks an unread bit. Compare each sum count with half the previous count, rounded up.</p>
+<table id="trace"><thead><tr><th>Visible bits</th><th>Products</th><th>Sums</th><th>Limit</th><th>Slots</th></tr></thead><tbody></tbody></table>
+<p class="caption sub">Slots count all binary completions, including invalid products. Each new bit halves the slots exactly.</p>
+<details id="exactInfo"><summary>See an exactly halving list</summary><p id="exactCount"></p><p class="caption">Keep every surviving sum above. Fill the remaining places with the smallest unused values from the previous list. This list can include impossible sums.</p><p id="extra" class="caption"></p></details>
+</section>
+</div>
+<div class="column">
+<section class="panel">
+<h2>Surviving candidates</h2>
+<p class="caption">Select a sum to highlight every product that gives it. A repeated sum counts only once.</p>
+<div class="line sub"><span class="smallcaps" id="sumtitle"></span></div>
+<div class="chips" id="sums"></div>
+<p id="linkinfo" aria-live="polite"></p>
+<div class="line sub"><span class="smallcaps" id="ntitle"></span></div>
+<div class="chips" id="products"></div>
+</section>
+<section class="panel">
+<h2>Try a collision</h2>
+<p style="font-size:15px">Both 65 = 13 × 5 and 77 = 11 × 7 give <i>S</i> = 18. With odd primes and seven bits, the prefix <b>100</b> leaves 65, 69 and 77. Reading a 0 next drops 77. Both sums 18 and 26 still survive.</p>
+<button class="sub" id="collision">Load prefix 100 &nbsp;→</button>
+</section>
+</div>
+</div>
+<section id="adaptive" class="panel sub">
+<h2>How four extra entries help</h2>
+<p id="adaptiveLead" style="font-size:15px"></p>
+<table id="optimal"><thead><tr><th>Weight</th><th>Bit</th><th>Sums</th><th>List size</th><th>Extra entries</th></tr></thead><tbody></tbody></table>
+<p class="caption sub">The next bit depends only on earlier replies. At each step the list shrinks to half its size rounded up. Each row retains all genuine sums plus the extra entries shown. This demonstration enumerates all seven-bit products to choose the order.</p>
+<button id="applyOrder" class="sub">Apply this order to the trial</button>
+</section>
+<details class="panel">
+<summary>Why the final sum is unique, and what this experiment costs</summary>
+<p>The bit length fixes the leading 1. Restricting both primes to odd values also fixes the final 1. The target controls the answer when you reveal a bit. Candidate counts use only the visible bits and these assumptions.</p>
+<p>Full knowledge of a promised product determines its prime pair uniquely. Given the sum as well, the two primes are the roots of <i>x</i>² − <i>Sx</i> + <i>N</i> = 0. The square root of <i>S</i>² − 4<i>N</i> is the positive difference <i>p</i> − <i>q</i>.</p>
+<p>This experiment enumerates the prime pairs in advance with a sieve and counts their distinct sums. The sieve uses space proportional to 2<sup><i>b</i></sup> for a <i>b</i>-bit product. Step counts omit that work. A short path through the bits gives no fast general method for obtaining the sum.</p>
+<p>The slot count gives an existence proof for a filter allowed to keep extra integers. Start with enough distinct labels to include every genuine sum and fill the initial slots. At each reveal, retain every compatible sum, then fill the remaining slots from the previous list. There is room because each product completion contributes at most one sum. The final slot contains the true sum. Different answers to the same bit may retain overlapping labels.</p>
+</details>
+<footer><strong>Dom the Developer</strong><span>Exact enumeration from 3 to 12 bits &nbsp; · &nbsp; Runs offline</span></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-US');
+const plural=(n,word)=>fmt(n)+' '+word+(n===1?'':'s');
+let b=7, rows=[], target=91, preset=[], history=[], selected=null;
+const primes=[];
+const marked=new Uint8Array(1<<12);
+for(let p=2;p<marked.length;p++)if(!marked[p]){
+  primes.push(p);
+  for(let j=p*p;j<marked.length;j+=p)marked[j]=1;
+}
+for(let i=3;i<=12;i++)$('size').add(new Option(i,i));
+$('size').value='7';
+function load(choose){
+ b=+$('size').value;
+ $('odd').disabled=b===3;
+ if(b===3)$('odd').checked=false;
+ const odd=$('odd').checked;
+ preset=odd?[1<<(b-1),1]:[1<<(b-1)];
+ rows=[];
+ for(const q of primes){
+  if(q*q>=(1<<b))break;
+  if(odd&&q===2)continue;
+  for(const p of primes){
+   const n=p*q;
+   if(n>=(1<<b))break;
+   if(p>q&&n>=(1<<(b-1)))rows.push({n,s:p+q});
+  }
+ }
+ rows.sort((a,c)=>a.n-c.n);
+ target=rows.some(r=>r.n===choose)?choose:rows[Math.floor(rows.length/2)].n;
+ $('target').replaceChildren(...rows.map(r=>new Option(r.n,r.n)));
+ $('target').value=String(target);
+ reset();
+}
+function state(path){
+ const mask=[...preset,...path].reduce((a,w)=>a|w,0);
+ const matches=rows.filter(r=>((r.n^target)&mask)===0);
+ const sums=new Set(matches.map(r=>r.s)), free=[];
+ let bits='';
+ for(let w=1<<(b-1);w;w>>=1){
+  if(mask&w)bits+=(target&w)?'1':'0';
+  else{free.push(w);bits+='·'}
+ }
+ return {matches,sums,free,bits,mask,half:Math.ceil(sums.size/2)};
+}
+function reset(){history=[];selected=null;render()}
+function reveal(w){if(state(history).free.includes(w)){history.push(w);selected=null;render()}}
+function describe(current){
+ const {matches,sums}=current;
+ $('sumtitle').textContent=plural(sums.size,'sum')+' · S';
+ $('ntitle').textContent=plural(matches.length,'product')+' · N';
+ const choices=Array.from(sums).sort((a,c)=>a-c);
+ $('sums').innerHTML=choices.map(s=>'<button data-sum="'+s+'" aria-pressed="false">'+s+'</button>').join('');
+ $('products').innerHTML=matches.map(r=>'<span class="chip" data-result="'+r.s+'">'+r.n+'</span>').join('');
+ $('sums').scrollTop=$('products').scrollTop=0;
+ highlight();
+}
+function highlight(){
+ document.querySelectorAll('[data-sum]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.sum===selected)));
+ let hit=[];
+ document.querySelectorAll('[data-result]').forEach(el=>{
+  const test=+el.dataset.result===selected;
+  el.classList.toggle('linked',test); if(test)hit.push(el.textContent);
+ });
+ $('linkinfo').textContent=hit.length?'S = '+selected+' comes from '+hit.join(', ')+'. Select again to clear.':'';
+ $('linkinfo').hidden=!hit.length;
+}
+function branchTable(c){
+ $('testpanel').hidden=!c.free.length;
+ if(!c.free.length)return;
+ let best=Infinity;
+ const cell=n=>'<td class="'+(n>c.half?'bad':'good')+'"><div class="bar"><span class="track"><span style="width:'+100*n/c.sums.size+'%"></span></span><b>'+n+'</b></div></td>';
+ document.querySelector('#branches tbody').innerHTML=c.free.map(w=>{
+  const pair=[new Set(),new Set()];
+  c.matches.forEach(r=>pair[(r.n&w)?1:0].add(r.s));
+  const x=pair[0].size,y=pair[1].size,m=Math.max(x,y);
+  best=Math.min(best,m);
+  return '<tr><td><button class="pick" data-w="'+w+'" aria-label="Reveal bit of weight '+w+'">'+w+'</button></td>'+cell(x)+cell(y)+'<td>'+(x+y-c.sums.size)+'</td><td class="'+(m>c.half?'bad':'good')+'"><b>'+m+'</b></td></tr>';
+ }).join('');
+ $('verdict').innerHTML=c.sums.size===1?'<b class="good">One sum remains.</b> Further bits can still distinguish products with the same sum.':
+ best>c.half?'<b class="bad">No bit guarantees a cut to '+c.half+'.</b> Even the best choice can leave '+best+' of the '+c.sums.size+' sums.':
+ '<b class="good">A bit can meet the target.</b> The best choice leaves at most '+plural(best,'sum')+' for either answer.';
+}
+function filled(parent,real,k){
+ const add=parent.filter(s=>!real.has(s)).slice(0,k-real.size);
+ const kept=[...real,...add].sort((a,b)=>a-b);
+ if(kept.length!==k||![...real].every(s=>parent.includes(s)))throw Error('Inconsistent list');
+ return {kept,add};
+}
+function exactList(trace){
+ const odd=preset.length===2;
+ let kept=Array.from({length:2**trace[0].free.length},(_,i)=>odd?2*i+2:i+2),add;
+ for(const r of trace)({kept,add}=filled(kept,r.sums,2**r.free.length));
+ $('exactCount').textContent=fmt(kept.length)+(kept.length===1?' entry':' entries')+' = '+plural(trace.at(-1).sums.size,'sum')+' + '+fmt(add.length)+' extra.';
+ $('extra').textContent=add.length?'Extra entries  ·  '+add.join(', '):'Every entry is a surviving sum.';
+}
+const decisions=new Map();
+function optimal(V){
+ const key=V.map(r=>r.n).join(',');
+ if(decisions.has(key))return decisions.get(key);
+ const m=new Set(V.map(r=>r.s)).size;
+ if(m===1)return {size:1,weight:0};
+ let best={size:Infinity,weight:0};
+ for(let w=1;w<64;w*=2){
+  const a=V.filter(r=>!(w&r.n)),z=V.filter(r=>w&r.n);
+  if(!a.length||!z.length)continue;
+  const size=Math.max(m,2*Math.max(optimal(a).size,optimal(z).size)-1);
+  if(size<best.size)best={size,weight:w};
+ }
+ decisions.set(key,best);return best;
+}
+function adaptiveDemo(){
+ $('adaptive').hidden=b!==7||preset.length!==1;
+ if($('adaptive').hidden)return;
+ let path=[],k=optimal(rows).size,kept=[...new Set([...rows.map(r=>r.s),30,36,38,42])].sort((a,b)=>a-b);
+ if(k!==21)throw Error('Initial size');
+ let html='';
+ while(true){
+  const st=state(path),w=path.at(-1),f=filled(kept,st.sums,k);
+  kept=f.kept;
+  html+='<tr><td>'+(w||'Start')+'</td><td>'+(w?Number(!!(target&w)):'—')+'</td><td>'+st.sums.size+'</td><td>'+k+'</td><td>'+(f.add.join(', ')||'—')+'</td></tr>';
+  if(!st.free.length)break;
+  path.push(optimal(st.matches).weight||st.free.at(-1));
+  k=Math.ceil(k/2);
+ }
+ $('adaptiveLead').textContent='For seven-bit products, 21 is the smallest starting list that guarantees rounded halving when the bit order can adapt. This separate run for '+target+' starts with 17 genuine sums and four extras.';
+ document.querySelector('#optimal tbody').innerHTML=html;
+ $('applyOrder').onclick=()=>{history=path.slice();selected=null;render();$('result').scrollIntoView({block:'center'});};
+}
+function render(){
+ const trace=Array.from({length:history.length+1},(_,i)=>state(history.slice(0,i)));
+ const cur=trace[trace.length-1], prev=trace[trace.length-2], last=history[history.length-1], count=cur.sums.size;
+ $('read').textContent=(b-cur.free.length)+' of '+b+' bits visible';
+ $('product').textContent='N = '+target;
+ $('bits').style.setProperty('--b',b);
+ $('bits').style.setProperty('--split',Math.ceil(b/2));
+ $('bits').classList.toggle('many',b>8);
+ $('bits').innerHTML=[...cur.bits].map((v,i)=>{
+  const w=1<<(b-1-i), fixed=v!=='·';
+  return '<button class="bit '+(w===last?'last':'')+'" '+(fixed?'disabled':'data-w="'+w+'"')+' aria-label="'+(fixed?'Weight '+w+' has value '+v:'Reveal bit of weight '+w)+'">'+(fixed?v:'?')+'<small>'+w+'</small></button>';
+ }).join('');
+ $('guide').textContent=cur.free.length?(preset.length===2?'Both endpoint bits are fixed. ':'The leading 1 is fixed. ')+'Tap any ? or read left to right. Small numbers show bit weights.':'All bits are visible. Undo a step or reset to try another order.';
+ $('countN').textContent=fmt(cur.matches.length);$('countS').textContent=fmt(count);
+ $('half').textContent=cur.free.length?fmt(cur.half):'—';
+ $('status').classList.toggle('fail',!!prev&&count>prev.half);
+ if(!prev)$('status').innerHTML=count===1?'The current assumptions already determine the sum.':'<b>First test</b> &nbsp; Can any bit leave at most '+cur.half+' sums for both possible answers?';
+ else $('status').innerHTML='<b>'+(count>prev.half?'Above half':prev.sums.size===1?'Sum fixed':'Within half')+'</b> &nbsp; Weight '+last+' gave '+(target&last?1:0)+'. '+prev.sums.size+' → '+plural(count,'sum')+' against a limit of '+prev.half+'.';
+ $('next').disabled=!cur.free.length;$('undo').disabled=$('reset').disabled=!history.length;
+ $('result').hidden=cur.free.length>0;
+ if(!cur.free.length){
+  const s=cur.matches[0].s,d=Math.sqrt(s*s-4*target);
+  $('result').innerHTML='<b>Recovered the prime pair</b><span class="math"><i>S</i> = '+s+' &nbsp; · &nbsp; √('+s+'² − 4 × '+target+') = '+d+'</span><span class="math"><i>p</i> = ('+s+' + '+d+') / 2 = '+(s+d)/2+' &nbsp; · &nbsp; <i>q</i> = ('+s+' − '+d+') / 2 = '+(s-d)/2+'</span>';
+ }
+ document.querySelector('#trace tbody').innerHTML=trace.map((r,i)=>'<tr><td>'+r.bits+'</td><td>'+r.matches.length+'</td><td class="'+(i?(r.sums.size>trace[i-1].half?'bad':'good'):'')+'">'+r.sums.size+'</td><td>'+(i?trace[i-1].half:'—')+'</td><td>'+fmt(2**r.free.length)+'</td></tr>').join('');
+ describe(cur);branchTable(cur);exactList(trace);adaptiveDemo();
+}
+$('size').onchange=()=>load(b===+$('size').value?target:(+$('size').value===7?91:null));
+$('odd').onchange=()=>load(target);
+$('target').onchange=()=>{target=+$('target').value;reset()};
+$('reset').onclick=reset;
+$('undo').onclick=()=>{history.pop();selected=null;render()};
+$('next').onclick=()=>reveal(state(history).free[0]);
+$('collision').onclick=()=>{
+ $('size').value='7';$('odd').checked=true;load(65);history=[32,16];render();
+ document.querySelector('.toolbar').scrollIntoView({block:'start'});
+};
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('button[data-w],button[data-sum]');
+ if(!btn)return;
+ if(btn.dataset.w)reveal(+btn.dataset.w);
+ else {selected=selected===+btn.dataset.sum?null:+btn.dataset.sum;highlight()}
+});
+load(91);
+</script>
+</body>
+</html>

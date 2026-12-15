@@ -1,0 +1,219 @@
+% Build with pdfLaTeX twice. No project-specific classes or fonts are needed.
+\documentclass[letterpaper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[margin=.8in,top=.97in,bottom=.91in,headheight=16pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{112D3D}
+\definecolor{teal}{HTML}{006D63}
+\definecolor{mist}{HTML}{E6F4EF}
+\definecolor{cool}{HTML}{EBF0F4}
+\definecolor{muted}{HTML}{506570}
+\definecolor{rust}{HTML}{AF4027}
+\hypersetup{pdftitle={Mixed congruences for prime sums},pdfauthor={Dom the Developer},
+  pdfsubject={A mixed residue criterion and a complete classical search},
+  colorlinks=true,urlcolor=teal,linkcolor=teal}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.35}
+\renewcommand{\familydefault}{\sfdefault}
+\newcommand{\topic}{Representation}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\bfseries\color{teal}DOM THE DEVELOPER\quad /\quad NUMBER THEORY}
+\fancyhead[R]{\footnotesize\bfseries\color{muted}\topic}
+\fancyfoot[L]{\footnotesize\color{muted}Mixed congruences for prime sums}
+\fancyfoot[R]{\footnotesize\bfseries 0\thepage\quad /\quad 06}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\footrulewidth}{.4pt}
+\newcommand{\chapterpage}[2]{%
+  \renewcommand{\topic}{#1}%
+  \pdfbookmark[1]{#2}{page-\thepage}%
+  {\rmfamily\bfseries\fontsize{22}{25}\selectfont #2\par}\smallskip}
+\newcommand{\heading}[1]{\par\medskip{\rmfamily\bfseries\Large #1\par}}
+\newcommand{\tagline}[1]{{\color{teal}\bfseries\footnotesize #1\par}}
+\newcommand{\panel}[2]{\par\smallskip\begingroup\setlength{\fboxsep}{11pt}%
+  \noindent\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}%
+  \setlength{\parskip}{4pt}#2\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\formula}[1]{\[\color{teal} #1\]}
+\newcommand{\slot}[3]{\colorbox{#1}{\parbox[c][40pt][c]{.144\linewidth}{%
+   \centering\texttt{#2}\\[4pt]{\large\bfseries #3}}}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\begin{document}
+\color{ink}
+\raggedbottom
+\chapterpage{01\quad /\quad MAIN RESULT}{Mixed congruences for prime sums}
+
+{\color{muted}Dom the Developer \enspace / \enspace 14 December 2026}
+
+Given $N=pq$ with primes $p>q$, we seek $S=p+q$ using only $N$. We give an exact success condition for a restricted search that combines two identities, then use a classical completion step for the remaining inputs.
+
+\panel{mist}{
+\tagline{TWO DIFFERENT GUARANTEES}
+The mixed search has polynomial cost in the bit length for a polynomial budget. It can fail. A subsequent Lehman search supplies unconditional recovery for every promised product at a worst-case cost exponential in bit length.}
+
+\heading{Two ways to constrain the same sum}
+First handle $2\mid N$ or $3\mid N$ by division. Otherwise
+\formula{S^2-4N=(p-q)^2,\qquad N+1-S=(p-1)(q-1).}
+For a positive integer $m$ let $[m]_{2,3}$ denote its largest divisor with all prime factors in $\{2,3\}$. Introduce the hidden quantity
+\formula{L=\big[\operatorname{lcm}\big((p-q)^2,(p-1)(q-1)\big)\big]_{2,3}.}
+The algorithm never receives or computes $L$. It is used to characterize the inputs on which the method works.
+
+\heading{Choose an interval}
+Let $A=\ceil{2\sqrt N}$, $W$ be a positive integer and $K\ge1$ an integer budget. Put $T=\ceil{W/K}$. The intended sum window is $[A,A+W)$. By default $W=\ceil{\sqrt N/8}$. This covers all $p<2q$ because
+\[
+0\le S-2\sqrt N=\sqrt N\left(\sqrt{p/q}+\sqrt{q/p}-2\right)
+ <(3/\sqrt2-2)\sqrt N<\sqrt N/8.
+\]
+An answer outside this ratio promise is also accepted whenever verified.
+
+\vfill
+\panel{cool}{
+\tagline{THEOREM 1\quad /\quad MIXED SEARCH FOR $N$ COPRIME TO 6}
+The search on page 2 returns $S$ exactly when $S<A+W$ and $L\ge T$. It tests at most $27K(1+\ceil{\log_2 T})$ sums. In particular the default window and polynomial $K$ give polynomial cost without a table of prime pairs.}
+
+\clearpage
+\chapterpage{02\quad /\quad PROOF}{Combining residues one prime at a time}
+
+For $0\le i\le I=\ceil{\log_2 T}$, let $j$ be the least nonnegative integer with $d=2^i3^j\ge T$. For each $m\in\{2^i,3^j\}$, independently form
+\formula{R_m=\{N+1\bmod m\}\ \cup\ \{r\bmod m:r^2\equiv4N\pmod m\}.}
+Use the unique class modulo 1 when an exponent is zero. For every pair of residues, use the Chinese remainder theorem to obtain a class $c\bmod d$. Test the members of that class in $[A,A+W)$, beginning at $A+((c-A)\bmod d)$.
+
+\heading{Exact acceptance}
+For a trial $s$, require $s^2-4N=z^2>0$ and require $(s\pm z)/2$ to be integers at least 2. Under the distinct-prime promise this is equivalent to $s=S$. If the search succeeds, each chosen prime power divides at least one of the two quantities in the definition of $L$. Hence $d\mid L$ and $L\ge T$.
+
+Conversely, suppose $L=2^u3^v\ge T$ and the true sum lies in the window. Choose $i=\min(u,I)$. If $i=I$, then $j=0$. Otherwise $j\le v$ by minimality. In both cases $d\mid L$. Each prime power divides one of the two quantities, so $S$ belongs to a tested class. This proves both directions.
+
+\heading{Cost of finding the residues}
+There are at most two quadratic roots modulo $3^j$ since $3\nmid N$. Each root modulo 3 lifts uniquely because its derivative is a unit. Modulo $2^i$ with $i\ge5$, a root is even, and writing $r=2x$ reduces the problem to $x^2\equiv N\pmod{2^{i-2}}$. There are at most four odd roots, each with two lifts for $x$ modulo $2^{i-1}$. The smaller exponents are checked directly.
+
+The linear classes add at most one per prime, giving at most $9\cdot3=27$ combined classes. Each has at most $K$ representatives since $Kd\ge W$. Lifting and combining residues use only polynomial-size arithmetic. The implementation tries $i=I$ and then $i=\min(I,\floor{b/4}+1)$ first for $b$-bit $N$. This ordering affects the cost of early success only.
+
+\vfill
+\panel{mist}{\textbf{Example.} For $N=36{,}557=263\cdot139$ we have $A=383$, $W=24$ and $S=402$. The separate smooth divisors are 16 and 12, both below $T=24$ at $K=1$. Together they give $L=48$. Modulo 8 use the quadratic rule and modulo 3 use the linear rule. The class $18\bmod24$ contains 402.}
+
+\clearpage
+\chapterpage{03\quad /\quad EXTENSION}{Let the modulus set the window}
+
+The previous method fixes $W$ and then constructs a short list of moduli. We can remove the choice of $W$ entirely by letting each modulus determine its own interval. Write $H=S-A$.
+
+\panel{mist}{\tagline{THEOREM 2\quad /\quad VARIABLE WINDOW FOR $N$ COPRIME TO 6}
+For every $N=pq$ in the stated domain and every integer $K\ge1$, the variable search succeeds exactly when
+\[
+\boxed{H<KL.}
+\]
+It uses at most $27Kb^2$ candidate tests in its main loop. No bound on $p/q$ or precomputed table is required.}
+
+\heading{Search and proof}
+Loop over all $d=2^i3^j\le N$ with nonnegative $i,j$. Use the same residues as on page 2, testing the first $K$ members of each combined class at or above $A$. Stop each class above $\floor{N/5}+5$ because $S\le N/5+5$ for $q\ge5$. Indeed $N/5+5-S=(p-5)(q-5)/5$. Each exponent is smaller than $b$, proving the count.
+
+A hit requires $H<Kd$ and $d\mid L$, hence $H<KL$. Conversely if $H<KL$ and $L\le N$, take $d=L$. If $L>N$, divide it repeatedly by 2 or 3 until first reaching a divisor $d\le N$. Then $d>N/3$ and $H<N/5$ since $A>5$. In both cases $H<Kd$ and the true sum belongs to one of the combined classes. All numbers used have polynomial bit length for polynomial $K$.
+
+\heading{Why both earlier tests are included}
+A fixed-window hit has $H<W\le KL$. For the original gap test write $x=S/2$, $v=\nu_2((p-q)/2)$, where $\nu_2$ is the exponent of 2. A hit implies $x-\ceil{\sqrt N}<K4^v$. Since $2\ceil{\sqrt N}-A$ equals 0 or 1, we get
+\[
+H<2K4^v\le K4^{v+1}\le KL.
+\]
+The implementation can therefore try both cheaper tests first.
+
+\vfill
+\panel{cool}{\textbf{Strict improvement.} Take $N=665{,}407=1{,}019\cdot653$ and $K=1$. Here $A=1{,}632$, $H=40$ and $W=102$. The two smooth parts are 36 and 8, with least common multiple 72. The fixed window and gap tests both miss. The variable search at $d=72$ returns $S=1{,}672$.}
+
+\clearpage
+
+\chapterpage{04\quad /\quad COVERAGE}{Why the fast rule still misses families}
+
+The variable window covers both earlier tests. We can bound all three together without assuming independent prime residues.
+
+\heading{Count pairs of similar size}
+Take $X=2^h$ with $h\ge20$ and primes $X<q<p\le 2X$. Let $K$ be a common budget or an upper bound on all budgets in the band. A hit has $H<KL$. Since $H$ and $KL$ are integers, $S-2\sqrt N < H+1\le KL$. Therefore
+\[
+(p-q)^2=(S-2\sqrt N)(S+2\sqrt N)<8XKL.
+\]
+For each base prime 2 or 3, assign its exponent in $L$ to whichever of the two identities gives the larger valuation, breaking ties consistently. This yields
+\formula{L=d_p d_q g^2,\qquad d_p\mid p-1,\quad d_q\mid q-1,\quad g\mid p-q,}
+with $\gcd(g,d_pd_q)=1$. For prime powers assigned to the linear identity, split their exponents according to their actual multiplicities in $p-1$ and $q-1$.
+
+\heading{A single progression bounds each choice}
+Fix the triple $(d_p,d_q,g)$, and fix the prime with the smaller attached modulus among $d_p,d_q$. For the other prime, two conditions hold. It equals 1 modulo $D=\max(d_p,d_q)$ and equals the fixed prime modulo $g$. This gives one class modulo $gD$. Its distance from the fixed prime is less than $g\sqrt{8KXd_pd_q}$. Its side of the fixed prime is determined by $p>q$.
+
+There are at most $1+\sqrt{8KX}$ possible values since $\sqrt{d_pd_q}\le D$. There are at most $X$ choices for the fixed prime and at most $(h+2)^6$ triples, as each component is a product of powers of 2 and 3 and at most $2X$.
+
+\vfill
+\panel{cool}{\tagline{UPPER BOUND ON THE RECOVERED FRACTION}
+The elementary prime-count bound on page 5 of the companion paper gives at least $X/[2(h+1)]$ primes and thus at least $X^2/[16(h+1)^2]$ pairs. The fraction recovered by the variable test is at most
+\[
+\frac{16(h+1)^2(h+2)^6(1+\sqrt{8KX})}{X}.
+\]
+For polynomial $K$ this tends to zero exponentially in $h$. The bound concerns this particular rule. It gives no lower bound on arbitrary factoring algorithms.}
+
+\clearpage
+\chapterpage{05\quad /\quad COMPLETION}{A complete search for every prime pair}
+
+The default solver tries the fixed window and then the companion paper's gap test. On a miss it proceeds directly to Lehman's method. The variable window is available separately.
+
+\heading{Search weighted sums}
+Let $B=\ceil{N^{1/3}}$. Test 2 and the odd divisors through $B$. If none divides $N$, then $p>q>B$. For $k=1,\ldots,B$, search the integer interval
+\formula{\ceil{\sqrt{4kN}}\le t\le\floor{\sqrt{4kN+(B-1)^2}}.}
+If $t^2-4kN=z^2$, test $g=\gcd(t+z,N)$. A proper divisor gives $S=g+N/g$. The algorithm uses integer square roots and an integer cube root bound.
+
+\heading{Proof of completeness}
+Put $J=\floor{q/B}$. The $J+1$ distinct residues $0,p,\ldots,Jp$ modulo $q$ lie on a circle of circumference $q$. A shortest adjacent arc yields integers $1\le a\le J$ and $c\ge1$ with
+\[
+|ap-cq|\le q/(J+1)<B.
+\]
+Here $c$ is positive since $ap\ge p>B$. We have $a\le q/B$ and $c<p/B+B/q$, hence $ac<N/B^2+1\le B+1$. Divide both weights by their common divisor if necessary, preserving these bounds. With $k=ac$ the witness $t=ap+cq$ satisfies $t^2-4kN=(ap-cq)^2$.
+
+Both weights are at most $B<q$. Thus $t+z$ is $2ap$ or $2cq$, and the gcd returns precisely one prime. The parity restrictions in the code retain this witness. For even $k$ exactly one weight is even, so $t$ is odd. For odd $k$ both products are odd and $(ap-1)(cq-1)\equiv0\pmod4$, giving $t\equiv kN+1\pmod4$.
+
+\vfill
+\panel{mist}{\tagline{COST OF THE COMPLETE STEP}
+Before parity pruning, the number of weighted integers tested is at most
+\[
+ B+\frac{(B-1)^2}{4\sqrt N}\sum_{k=1}^B k^{-1/2}<\tfrac32 B
+\]
+by $\sum k^{-1/2}\le2\sqrt B$ and $(B-1)^3<N$. With trial division, the bound is $O(N^{1/3}\operatorname{poly}(b))$ bit operations. At 2,048 bits $B$ alone exceeds $10^{205}$.}
+
+\clearpage
+\chapterpage{06\quad /\quad VALIDATION}{What ran and what remains open}
+
+All counts use $K=1$. Bounded means the fixed window, including division by 2 and 3, followed on a miss by the gap test. Complete adds the search on page 5. The variable search is a separate option. Every returned pair was checked.
+
+\heading{Exhaustive verification below $2^{20}$}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+Population & Original & Fixed & Bounded & Variable & Complete \\
+\midrule
+All products & 49,367 & 79,980 & 82,954 & 105,885 & 219,587 \\
+Odd products & 5,978 & 36,591 & 39,565 & 62,496 & 176,198 \\
+Odd, $p<2q$ & 3,199 & 6,523 & 6,869 & 7,893 & 8,411 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+Rows overlap. The complete stage also passed on its own for every product. The default solver recovered 19 further examples from 24 through 72 bits. The last took 7,742,067 odd trial divisions and weighted square tests, excluding setup.
+
+\heading{Large inputs with certified factors}
+The original positive examples have both primes congruent to 1 modulo a large power of 2. The controls replace one factor with a prime congruent to 1 modulo a large power of 3. Thus $(p-1)(q-1)$ has a large smooth divisor in both groups. The new order of tests exploits these known design choices.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+\toprule
+Population & Widths & Original & Bounded\\
+\midrule
+Original structured & 256--8,192 & 6/6 & 6/6 \\
+Former controls & 256--8,192 & 0/6 & 6/6 \\
+Independent holdouts & 2,048--8,192 & 0/6 & 0/6 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+Each structured example took one sum test and each original control took two, excluding modular setup. The six fresh samples were drawn by a separate deterministic generator using large prime divisors of each factor minus one. Their certificates are verified independently. They are synthetic, with no claim of uniform sampling.
+
+\panel{cool}{The variable search recovered the twelve designed examples. Theorem 2 predicts six misses on the fresh cases using certified factors. We skipped the full variable loop and the complete search on those six. Fast general recovery remains open.}
+
+\vfill
+\hrule\medskip
+{\small\color{muted}\textbf{Reference.} R. Sherman Lehman, \href{https://doi.org/10.1090/S0025-5718-1974-0340163-2}{\emph{Factoring large integers}}, Mathematics of Computation 28 (1974), 637--646. The proof above uses an integer-endpoint form of the classical weighted-square search.}
+\end{document}

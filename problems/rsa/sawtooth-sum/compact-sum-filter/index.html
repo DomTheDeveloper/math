@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Dom the Developer">
+<meta name="description" content="Two papers on prime sums with a bit explorer, exact recovery criteria and a reproducible classical search.">
+<link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/sawtooth-sum/compact-sum-filter/">
+<title>A compact filter for prime sums | Dom the Developer</title>
+<style>
+:root{color-scheme:light;--ink:#152d46;--green:#00685e;--line:#ccdcda;--soft:#eaf6f1;--gray:#486072}
+*{box-sizing:border-box}body{max-width:51rem;padding:1.4rem clamp(1rem,5vw,3rem) 3rem;margin:auto;color:var(--ink);font:1.11rem/1.57 Georgia,serif}
+a{color:var(--green);text-underline-offset:.18em}a:hover{text-decoration-thickness:2px}a:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+nav,.by,.links,figcaption,table,footer,.key{font:.93rem/1.55 system-ui,sans-serif}nav,footer,.links{display:flex;gap:.45rem 1.1rem;flex-wrap:wrap}
+nav{border-bottom:1px solid var(--line);padding-bottom:1.1rem}h1,h2{line-height:1.12;text-wrap:balance}h1{font-size:clamp(2.25rem,6vw,3.25rem);letter-spacing:-.03em;margin:1.8rem 0 .65rem}h2{margin:2.1rem 0 .7rem;font-size:1.6rem}p{margin:.85rem 0}.by,figcaption{color:var(--gray)}.links{margin:1.1rem 0}.links a{font-weight:600}.key{color:var(--green);text-transform:uppercase;letter-spacing:.08em;font-size:.75rem;font-weight:700;margin-bottom:.6rem}
+figure{margin:1.5rem 0;background:var(--soft);padding:1.1rem clamp(.8rem,4vw,1.6rem)}.bars{display:grid;grid-template-columns:5rem auto 4.6rem;gap:.5rem .65rem;align-items:center;font:.88rem system-ui,sans-serif;font-variant-numeric:tabular-nums}.bars span:nth-child(3n){text-align:right}.track{background:#d1e3df;height:.86rem}.track i{display:block;background:var(--green);height:100%}.track:last-of-type i{background:var(--ink)}figcaption{margin:.95rem 0 0;font-size:.85rem}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:.62rem .25rem;border-bottom:1px solid var(--line);text-align:left}th:last-child,td:last-child{text-align:right}code{font-size:.84rem;overflow-wrap:anywhere}footer{padding-top:1rem;margin-top:2.2rem;border-top:1px solid var(--line)}
+@media(max-width:420px){.bars{font-size:.8rem;grid-template-columns:4.15rem auto 3.6rem;gap:.5rem .35rem}table{font-size:.82rem}nav{font-size:.83rem}}
+</style></head>
+<body>
+<nav aria-label="Breadcrumb"><a href="../../../../">Mathematics work</a><a href="../../">Factorization</a><a href="../">Prime sums</a></nav>
+<main>
+<h1>A compact filter for prime sums</h1>
+<p class="by">Dom the Developer &nbsp;·&nbsp; 14 December 2026</p>
+<p>Given <i>N</i> = <i>pq</i> for two distinct primes, how can we find <i>S</i> = <i>p</i> + <i>q</i>? Once we know the sum, the difference is √(<i>S</i>² − 4<i>N</i>). Adding and subtracting that difference gives twice each prime.</p>
+<div class="links"><a href="paper.pdf">Original paper</a><a href="extension.pdf">Mixed congruences</a><a href="explorer.html">Try the bit explorer →</a></div>
+<figure>
+<div class="key">Products recovered below 2<sup>20</sup></div>
+<div class="bars">
+<span>Original</span><div class="track"><i style="width:22.48%"></i></div><span>49,367</span>
+<span>Combined</span><div class="track"><i style="width:37.78%"></i></div><span>82,954</span>
+<span>Variable</span><div class="track"><i style="width:48.22%"></i></div><span>105,885</span>
+<span>Complete</span><div class="track"><i style="width:100%"></i></div><span>219,587</span>
+</div>
+<figcaption>Each row uses the same 219,587 products. Combined uses a fixed window and the original gap test. Variable changes the window with the modulus. Complete uses Lehman’s search after the combined test misses.</figcaption>
+</figure>
+<h2>What one bit removes</h2>
+<p>Each bit halves the number of binary completions. Two different products can share a sum. For example, 65 = 13 × 5 and 77 = 11 × 7 both give 18. Eliminating one product may leave every sum in play.</p>
+<p>The <a href="explorer.html">3–12 bit experiment</a> enumerates prime pairs. The <a href="paper.pdf">compact representation</a> instead stores only the known high and low bits, allowing composite factors in intermediate states. It supports polynomial-time updates and tests of a proposed sum. The final set has one element.</p>
+<h2>Finding that element</h2>
+<p>The second paper combines the identities <i>S</i>² − 4<i>N</i> = (<i>p</i> − <i>q</i>)² and <i>N</i> + 1 − <i>S</i> = (<i>p</i> − 1)(<i>q</i> − 1). It can use a different identity for each prime power.</p>
+<p>For example, take <strong>665,407</strong>. The first integer at or above twice the square root is 1,632. With budget one, the fixed window misses. The variable window finds 1,672 using modulus 72, giving the prime pair 1,019 and 653.</p>
+<p>The variable search has polynomial cost for a polynomial budget. Its recovery fraction among primes of the same bit length tends to zero as that length grows. The complete method covers every promised input and has exponential worst-case cost in the bit length.</p>
+<h2>Large synthetic examples</h2>
+<table><thead><tr><th>Sample</th><th>Product bits</th><th>Combined hits</th></tr></thead><tbody>
+<tr><td>Original family</td><td>256–8,192</td><td>6 / 6</td></tr>
+<tr><td>Former controls</td><td>256–8,192</td><td>6 / 6</td></tr>
+<tr><td>Fresh examples</td><td>2,048–8,192</td><td>0 / 6</td></tr>
+</tbody></table>
+<p>The first two groups have deliberately chosen congruences. For the six fresh examples, their certified factors also rule out variable-window success by Theorem 2. We skipped the full variable loop and the expensive complete search on those six.</p>
+<h2>Reproduce both studies</h2>
+<p>Run <code>python3 -B all_families.py --variable 665407</code> in the extracted extension package. The default mode, without a flag, includes the expensive fallback. Use <code>--bounded</code> for the two cheaper tests alone.</p>
+<div class="links"><a href="extension.zip">Extension code and data</a><a href="checks.zip">Original checks</a><a href="extension.tex">Extension TeX</a><a href="paper.tex">Original TeX edition</a></div>
+</main>
+<footer><a href="https://github.com/DomTheDeveloper/math/tree/main/problems/rsa/sawtooth-sum/compact-sum-filter">Source on GitHub</a><a href="SHA256SUMS">Checksums</a><a href="https://domthedeveloper.com/">Dom the Developer</a></footer>
+</body></html>
