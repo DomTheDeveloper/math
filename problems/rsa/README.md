@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## How much of the product is enough?
+
+[Reading page](sawtooth-sum/fast-sawtooth/) · [Paper](sawtooth-sum/fast-sawtooth/paper.pdf) · [LaTeX](sawtooth-sum/fast-sawtooth/paper.tex) · [Checks](sawtooth-sum/fast-sawtooth/checks.zip)
+
+A 36-bit prefix identifies the exact row in one restricted family. Two consecutive 2,048-bit products have disjoint guide sets. The paper distinguishes exact results under promises from general enclosures.
+
 ## From coarse estimates to the exact jump
 
 [Precision calculator](sawtooth-sum/jump-amplification/) · [Paper](sawtooth-sum/jump-amplification/paper.pdf) · [LaTeX](sawtooth-sum/jump-amplification/paper.tex) · [Checks](sawtooth-sum/jump-amplification/checks.zip)

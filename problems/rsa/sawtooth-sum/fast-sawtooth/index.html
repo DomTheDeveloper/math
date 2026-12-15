@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Dom the Developer">
+<meta name="description" content="A prefix theorem for sawtooth coordinates, a pair of consecutive products and reproducible data.">
+<link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/sawtooth-sum/fast-sawtooth/">
+<title>How much of the product is enough? | Dom the Developer</title>
+<style>
+:root{color-scheme:light;--ink:#152d46;--teal:#006c65;--rule:#cddfdd}
+*{box-sizing:border-box}body{font:1.12rem/1.6 Georgia,serif;margin:auto;max-width:48rem;padding:clamp(1.2rem,5vw,3.5rem);color:var(--ink)}
+a{color:var(--teal);text-underline-offset:.17em}a:focus-visible{outline:3px solid currentColor}nav,footer,.links,.by,table{font:.93rem/1.6 system-ui,sans-serif}
+h1,h2{line-height:1.15;text-wrap:balance}h1{font-size:clamp(2rem,6vw,3.2rem);margin:2.25rem 0 .75rem}h2{margin-top:2rem}
+.links{display:flex;gap:.6em 1.3em;flex-wrap:wrap;font-weight:600;padding:1em 0;border-block:1px solid var(--rule)}
+.eq{background:#e9f6f2;color:var(--teal);text-align:center;font-size:1.35em;padding:.6rem .2rem}
+table{width:100%;border-collapse:collapse}th,td{padding:.55em 0;text-align:left;border-bottom:1px solid var(--rule)}td:last-child,th:last-child{text-align:right;padding-left:1em}
+footer{border-top:1px solid var(--rule);margin-top:2.25rem;padding-top:1em}
+.lab{background:#eef6f5;padding:1em;border-left:3px solid var(--teal);font:1rem/1.5 system-ui,sans-serif}
+.lab p{margin:0 0 .65em}.lab button{color:white;background:var(--teal);border:0;border-radius:.3em;font:inherit;padding:.55em 1em;cursor:pointer}
+#binary{font:1.05rem/1.6 monospace;overflow-wrap:anywhere}#digits{overflow-wrap:anywhere;font-size:.8rem;display:block;padding-top:.8rem}
+#bit{font-weight:bold;background:#fff1b8;padding:.25rem;color:#4d3922}details{margin-top:.7rem}summary{cursor:pointer}
+caption{font-weight:600;text-align:left}td:last-child{white-space:nowrap}td{padding-right:.3em}th{vertical-align:bottom}@media(max-width:430px){table{font-size:.86rem}}
+</style></head><body>
+<nav><a href="../../../../">Mathematics work</a> / <a href="../../">RSA and factorization</a> / <a href="../">Sawtooth</a></nav>
+<main>
+<h1>How much of the product is enough?</h1>
+<p class="by"><a href="https://domthedeveloper.com/">Dom the Developer</a> · December 14, 2026</p>
+<p>For one family of 2,048-bit products, 36 leading bits tell us exactly which row to draw. Over all pairs of distinct primes, even 2,047 leading bits can leave every vertical line in doubt.</p>
+<p class="links"><a href="paper.pdf">Read the paper</a><a href="paper.tex">LaTeX</a><a href="checks.zip">Checks and data</a><a href="SHA256SUMS">Checksums</a></p>
+<h2>Two neighbors with the same prefix</h2>
+<p>Take <i>t</i> = (2<sup>1021</sup> + 763677) 2<sup>1024</sup>. Set <i>A</i> = 2(3<i>t</i> + 1) and <i>B</i> = 3(2<i>t</i> + 1). Page 4 certifies both products and proves that every guide of <i>A</i> is more than 2.2 times as far from zero as every guide of <i>B</i>.</p>
+<div class="lab">
+<p>Last 32 binary digits of the product</p>
+<p id="binary"><span id="shared">0000000000000000000000000000001</span><span id="bit">0</span></p>
+<p id="state" aria-live="polite">Product A is even. Its smaller prime is 2.</p>
+<button type="button" id="flip" hidden>Flip the last bit</button>
+<details id="expand" hidden><summary>Full product in decimal</summary><code id="digits"></code></details>
+</div>
+<p>Only the highlighted bit changes. An algorithm that reads the entire integer can see the difference immediately. The result rules out a universal rule that ignores the final bit.</p>
+<h2>When a short prefix works</h2>
+<p>Let <i>r</i> and <i>s</i> be the ranks of the larger and smaller primes. At this scale, put <i>H</i> = 2<sup>977</sup>. The variable-ratio family assumes <i>r</i> = <i>mH</i> and <i>s</i> = (5<i>m</i> − 805 billion)<i>H</i> + δ for integer <i>m</i> from 183 billion through 197 billion.</p>
+<table><caption>What a prefix guarantees for this family</caption><thead><tr><th>Prefix</th><th>Largest |δ|</th><th>Guides recovered</th></tr></thead>
+<tbody><tr><td>36 bits</td><td>13<i>H</i>/16</td><td>L, T, R</td></tr>
+<tr><td>37 bits</td><td>25<i>H</i>/16</td><td>L, T, R</td></tr>
+<tr><td>38 bits</td><td>2<i>H</i></td><td>L, T, R</td></tr></tbody></table>
+<p>Knowing δ = 0 also determines the fourth guide, V. The proof shows that 35 bits cannot suffice even in this central case. The formulas assume membership in the family. The timing inputs enclose the unknown products.</p>
+<h2>Where exact recovery stops</h2>
+<p>All 219,587 distinct-prime products through 2<sup>20</sup> passed the finite check. On 276 fresh 2,048-bit products, the separate 44-bit fixed-ratio formula returned 213 certified misses and declined 63 times. The fast unrestricted calculation supplies intervals. Exact recovery in polynomial time for arbitrary prime pairs remains open.</p>
+</main>
+<footer><a href="../jump-amplification/">Previous note · From coarse estimates to the exact jump</a> · <a href="https://domthedeveloper.com/">Dom the Developer</a></footer>
+<script>
+const byId=id=>document.getElementById(id);
+const t=((1n<<1021n)+763677n)<<1024n;
+const a=2n*(3n*t+1n),b=3n*(2n*t+1n);
+let right=false;
+function render(){
+  const value=right?b:a,tail=value.toString(2).slice(-32);
+  byId('shared').textContent=tail.slice(0,31);
+  byId('bit').textContent=tail[31];
+  byId('state').textContent=right?'Product B is odd. Its smaller prime is 3.':'Product A is even. Its smaller prime is 2.';
+  byId('digits').textContent=value.toString();
+}
+byId('flip').addEventListener('click',()=>{right=!right;render()});
+byId('flip').hidden=byId('expand').hidden=false;render();
+</script></body></html>
