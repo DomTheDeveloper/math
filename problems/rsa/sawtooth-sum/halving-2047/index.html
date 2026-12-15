@@ -25,6 +25,10 @@ sup{line-height:0}a:focus-visible{outline:3px solid currentColor;outline-offset:
 <h1>What 2,047 halvings can guarantee</h1>
 <p>Start with a 2,048-bit product of two distinct primes. Can one more bit of the product eliminate exactly half the possible sums?</p>
 <div class="links"><a href="paper.pdf">Read the paper</a><a href="paper.tex">LaTeX</a><a href="checks.zip">Code and data</a><a href="SHA256SUMS">Checksums</a></div>
+<h2>Timings and 10,016 modular tests</h2>
+<p>The simple counter took 729 nanoseconds per update in the first quarter and 392 in the last. The comparison decoder took longest in the middle. The new study shows when a decoder can stop after 553 replies, and how to test 65,536 consecutive sums at once.</p>
+<p>The first block recovered 15 deliberately close pairs through 8,192 bits. It missed all 32 independent controls. The complete route still costs exponential time in the worst case.</p>
+<div class="links"><a href="explorer.html">Explore all 2,047 rounds</a><a href="update.pdf">Follow-up paper</a><a href="update.tex">LaTeX</a><a href="update.zip">Experiments</a></div>
 <h2>Three meanings of a step</h2>
 <table><thead><tr><th>Operation</th><th>What follows</th></tr></thead>
 <tbody>
