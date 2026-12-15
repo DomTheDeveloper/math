@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Dom the Developer">
+<meta name="description" content="How much of a vertical sawtooth position would suffice? A precision calculator, proof, data and checks.">
+<link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/sawtooth-sum/jump-amplification/">
+<title>From coarse estimates to the exact jump | Dom the Developer</title>
+<style>
+:root{color-scheme:light;--ink:#152d46;--teal:#006c65;--rule:#cddfdd}
+*{box-sizing:border-box}body{font:1.12rem/1.6 Georgia,serif;margin:auto;max-width:48rem;padding:clamp(1.2rem,5vw,3.5rem);color:var(--ink)}
+a{color:var(--teal);text-underline-offset:.17em}a:focus-visible{outline:3px solid currentColor}nav,footer,.links,.by,table{font:.93rem/1.6 system-ui,sans-serif}
+h1,h2{line-height:1.15;text-wrap:balance}h1{font-size:clamp(2rem,6vw,3.2rem);margin:2.25rem 0 .75rem}h2{margin-top:2rem}
+.links{display:flex;gap:.6em 1.3em;flex-wrap:wrap;font-weight:600;padding:1em 0;border-block:1px solid var(--rule)}
+.eq{background:#e9f6f2;color:var(--teal);text-align:center;font-size:1.35em;padding:.6rem .2rem}
+table{width:100%;border-collapse:collapse}th,td{padding:.55em 0;text-align:left;border-bottom:1px solid var(--rule)}td:last-child,th:last-child{text-align:right;padding-left:1em}
+footer{border-top:1px solid var(--rule);margin-top:2.25rem;padding-top:1em}
+table{font-variant-numeric:tabular-nums}td,th{padding-right:.4em}.fig{width:100%;height:auto;display:block}.cap{font:.92rem/1.5 system-ui,sans-serif}figure{margin:1rem 0}td:last-child,th:last-child{padding-left:0;padding-right:0}@media(max-width:420px){table{font-size:.81rem}} .lab{background:#edf6f5;padding:1rem;font:1rem/1.5 system-ui,sans-serif}.lab strong{color:var(--teal);font-size:1.5rem}select{font:inherit}output{display:block;margin-top:.75rem}td:last-child{white-space:nowrap}</style></head><body>
+<nav><a href="../../../../">Mathematics work</a> / <a href="../../">RSA and factorization</a></nav>
+<main><h1>From coarse estimates to the exact jump</h1>
+<p class="by"><a href="https://domthedeveloper.com/">Dom the Developer</a> · December 14, 2026</p>
+<p>How much of one vertical line would we need to locate all four? The answer depends on whether we can ask the same question about two more products.</p>
+<p class="links"><a href="paper.pdf">Read the paper</a><a href="paper.tex">LaTeX</a><a href="checks.zip">Checks and data</a><a href="SHA256SUMS">Checksums</a></p>
+<h2>Three estimates under an explicit bound</h2>
+<p>Fix one sawtooth position <i>L</i>, <i>V</i>, <i>T</i> or <i>R</i>. Suppose a routine estimates it to absolute error at most <i>M</i><sup>3/4</sup>/8 on every product <i>M</i> of two distinct primes. Under the prime-count bound on page 2, the first estimate locates a short interval. Two further calls at 2<i>p</i> and 2<i>q</i> determine both prime ranks exactly.</p>
+<p>The extra work is polynomial in the bit length. The missing step is a general polynomial-time routine that produces those estimates, including the two unbalanced calls.</p>
+<h2>How many low bits can we drop?</h2>
+<div class="lab">
+<label for="n">Product length in bits &nbsp;</label><select id="n"><option>64</option><option>128</option><option>256</option><option>512</option><option>1024</option><option selected>2048</option><option>4096</option><option>8192</option></select>
+<output id="bits" aria-live="polite">At 2,048 bits discard 1,533 low bits and retain at most 496.</output>
+<p>Assume two primes of equal bit length. This calculation uses the upper bound for the prime count in Rosser and Schoenfeld, Corollary 1. It describes the precision of the first answer, without predicting it.</p>
+</div>
+<h2>What the experiments measure</h2>
+<table><thead><tr><th>Check</th><th>Passed</th></tr></thead><tbody>
+<tr><td>Original cases and one-rank neighbors</td><td>585 / 585</td></tr>
+<tr><td>Intervals from supplied leading bits</td><td>2,340 / 2,340</td></tr>
+<tr><td>Subsequent calls from supplied bits</td><td>4,680 / 4,680</td></tr>
+<tr><td>Alternate spacing at small scales</td><td>474 / 697</td></tr>
+</tbody></table>
+<p>The 585 products have 36 to 66 bits. The checks use finite scans and counting routines. The last row records failures of a separate asymptotic construction at small sizes. The archive includes the input tables, source, proofs and failed cases.</p>
+</main>
+<footer><a href="../sixteen-branches/">Previous study · Sixteen branches from N</a> &nbsp;·&nbsp; <a href="https://domthedeveloper.com/">Dom the Developer</a></footer>
+<script>
+const size=document.querySelector('#n'),bits=document.querySelector('#bits');
+function show(){
+ const n=Number(size.value),d=Math.max(0,Math.floor(3*(n-1)/4)-2);
+ const hi=Math.ceil(n-1+2*Math.log2(1.25506/((n-1)*Math.LN2/2)));
+ const format=x=>x.toLocaleString('en-US');
+ bits.innerHTML='Discard <strong>'+format(d)+'</strong> low bits. Keep at most <strong>'+format(Math.max(0,hi-d))+'</strong> leading bits.';
+}
+size.addEventListener('change',show);show();
+</script></body></html>

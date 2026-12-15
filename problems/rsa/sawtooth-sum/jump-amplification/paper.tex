@@ -1,0 +1,365 @@
+\documentclass[letterpaper,11pt]{article}
+\usepackage[left=.86in,right=.86in,top=.94in,bottom=.92in,headheight=22pt,headsep=15pt,footskip=28pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,tikz,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\definecolor{ink}{HTML}{152D46}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{wine}{HTML}{9C4240}
+\definecolor{amber}{HTML}{AD5307}
+\definecolor{muted}{HTML}{465D72}
+\definecolor{edge}{HTML}{B7CDD1}
+\definecolor{pale}{HTML}{E8F5F2}
+\definecolor{blue}{HTML}{1A60AC}
+\hypersetup{pdftitle={From coarse estimates to the exact jump},pdfauthor={Dom the Developer},pdfsubject={Prime ranks and precision},colorlinks=true,urlcolor=teal,linkcolor=teal}
+\newcommand{\topic}{Overview}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}PRIME-PAIR SAWTOOTH\quad /\quad RESEARCH NOTE}
+\fancyhead[R]{\sffamily\color{muted}\small\topic}
+\fancyfoot[L]{\sffamily\small\color{muted}Dom the Developer\qquad 14 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\bfseries\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{edge}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{1.8em}
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\hd}[3]{\clearpage\renewcommand{\topic}{#2}\pdfbookmark[1]{#3}{part#1}%
+{\sffamily\bfseries\fontsize{21}{25}\selectfont\color{ink}{\color{teal}#1}\quad #3\par}\smallskip}
+\newcommand{\sub}[1]{\par\addvspace{9pt}{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\kw}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\focus}[1]{\par\addvspace{7pt}\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{%
+\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\color{ink}#1\end{minipage}}\par\endgroup}
+\newcommand{\capline}[1]{\par{\small\color{muted}#1\par}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\bit}{\operatorname{bits}}
+\newcommand{\li}{\operatorname{li}}
+\newcommand{\isq}{\operatorname{isqrt}}
+\newcommand{\soft}{\widetilde O}
+\newcommand{\ind}{\mathbf 1}
+\linespread{1.06}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\pdfbookmark[1]{Overview}{start}
+{\sffamily\bfseries\fontsize{23}{28}\selectfont From coarse estimates to the exact jump\par}
+{\sffamily\color{muted}Dom the Developer\quad / \quad 14 December 2026\quad / \quad Research note\par}
+\medskip
+
+Can an estimate that misses the vertex by many positions still locate a vertical line? Yes, if estimates of the same quality are available on two further inputs. The cost of producing the estimates is still an open part of the calculation.
+
+\sub{The four positions}
+For $N=pq$ with distinct primes $p>q$, write $n=\bit(N)$, $r=\pi(p)$, $s=\pi(q)$ and $\tau(k)=k(k-1)/2$. In increasing order of the larger prime, row $r$ has $r-1$ positions. The left boundary, occupied position, peak and next boundary are
+\[
+ L=\tau(r-1)+1,\quad V=\tau(r-1)+s,\quad T=\tau(r),\quad R=T+1.
+\]
+Define $J(N)=NV+(T-V)$. These are integer addresses. When $q=2$ the first two coincide, and consecutive prime ranks give $V=T$.
+
+\focus{\kw{Conditional theorem.} Assume the prime-count estimate on page 2. Let $A$ be a single integer-valued routine on all products $M$ of two distinct primes with
+\[
+                 |A(M)-J(M)|\le M^{7/4}/8.
+\]
+Then at most three calls to $A$ and polynomial additional bit work recover all four positions and $J$ exactly. The calls are adaptive. No hypothesis on the prime ratio or the two ranks is needed.}
+
+\sub{What changed}
+The old sufficient error allowance for direct rounding was $N/4$. The new allowance on the first call is larger by $N^{3/4}/2$. It buys room to locate a short interval first. Once the two primes are known, the extra calls on products with 2 separate the exact ranks. A routine guaranteed only on balanced inputs does not meet this theorem.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Calculation & Scope & Outcome\\
+\midrule
+One parity correction & Original sample and neighbors & 585/585 rows\\
+Two rank corrections & Same sample & 585/585 jumps\\
+Wider rank family & All eligible cases at scales 13--33 & 424/424 jumps\\
+General coprime identity & All qualifying $N\le8192$ & 2,162/2,162 pairs\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capline{The samples overlap. The rank family has a polynomial-time decoder. The correction and counting experiments use more expensive finite algorithms. No general polynomial-time estimator is supplied. Page 5 gives the direct coordinate theorem and a sufficient number of leading bits.}
+
+\hd{1}{Locating the larger prime}{What one coarse value determines}
+Use natural logarithms. We keep the following hypothesis explicit for the all-size theorem,
+\[
+ (\mathcal H)\qquad |\pi(y)-\li(y)|\le \frac{\sqrt y\log y}{8\pi}
+                         \qquad(y\ge2657).
+\]
+Schoenfeld obtained this estimate under the Riemann hypothesis. Johnston [1] verifies the needed bound unconditionally through $1.101\cdot10^{26}$. Only the inequality at the true larger prime is required. The other arguments use the smooth function $\li$ itself.
+
+\sub{Convert jump error into rank error}
+Let $Z=A(N)$ and put $h=\left\lfloor\sqrt{\max(0,2Z/N)}\right\rfloor$. Since $L\le V\le J/N\le T$, we have
+\[
+          0\le r^2/2-J/N\le 3r/2.
+\]
+Clipping a negative square estimate at zero cannot increase its distance from $r^2$. The difference of two squares, followed by flooring, gives
+\[
+ |h-r|\le 1+\frac{3r+2|Z-J|/N}{r}
+        \le 4+\frac{N^{3/4}}{4r}
+        \le 4+\frac{\sqrt p\log p}{4}\qquad(p\ge17).
+\]
+The last inequality uses $N<p^2$ and $r>p/\log p$ from [2]. Consequently
+\[
+                  |h-\li(p)|\le4+0.29\sqrt p\log p\quad(p\ge2657).
+\]
+Smaller candidates can be tested up to the fixed bound 2656.
+
+\sub{Compute the intervals using integers}
+Partition the integers in $(\sqrt N,N/2]$ above 2656 into blocks by bit length $k$. For a nonempty block with greatest element $w$, define
+\[
+       B=4+k+\left\lceil 21k\lceil\sqrt w\rceil/100\right\rceil.
+\]
+Use the nondecreasing approximation $F_k(y)$ from page 3, with $|F_k(y)-\li(y)|<k$. Keep the interval of integers satisfying
+\[
+                  h-B\le F_k(y)< h+B+1 .
+\]
+Two binary searches find its endpoints. Because $0.29\log 2<0.21$, the block containing $p$ retains it. For endpoints $a,c$ of any retained interval, the derivative $1/\log y$ of $\li$ gives
+\[
+  c-a\le(\li(c)-\li(a))\log w\le(2B+1+2k)\log w=O(\sqrt w\,k^2).
+\]
+The count of integers can still be exponentially large in the input length.
+
+\hd{2}{Cost and precision}{A polynomial bound for the extra work}
+\sub{Why interval enumeration can be avoided}
+Harvey and Hittmeir [3, Proposition 3.2], with their exponent parameter set to 1, list all divisors of $N$ in $[a,c]$ for $4^{\sqrt{\log_2 N}}\le a<c\le N$. Using $\theta(1-\theta)\le1/4$ in their bound gives a bit cost at most
+\[
+        O_\epsilon\!\left(\left(1+\frac{c-a}{a}N^{1/4}\right)
+                    (\log N)^{9+\epsilon}\right).
+\]
+For $\log_2 N\ge16$ we have $a>\sqrt N\ge4^{\sqrt{\log_2 N}}$. Within one block $w<2a$, so
+\[
+              \frac{\sqrt w\,N^{1/4}}a\le \sqrt 2 .
+\]
+Thus the coefficient in parentheses is $O(n^2)$. There are at most $n$ blocks. Singletons use division and the finitely many smaller inputs can use direct testing. The unique proper divisor above $\sqrt N$ is $p$, so the output determines $q=N/p$ too. The total bound for this stage is $O_\epsilon(n^{12+\epsilon})$. This is a theoretical bound. The finite tests scan intervals directly.
+
+\sub{A monotone approximation with $3k$ fractional bits}
+Take $D=2^{3k}$. For $1\le z\le2$ approximate $\log z$ by the first $k$ terms of $2\sum_{i\ge0} t^{2i+1}/(2i+1)$ where $t=(z-1)/(z+1)$. Store powers scaled by $D$, flooring the initial power, multiplication by $t^2$ and division by the odd index. Evaluate at $2$ and $y/2^{k-1}$ to approximate $\log y$ by $\ell$. Since $t^2\le1/9$, the error in each power is below $2/D$ and
+\[
+           0\le\log y-\ell\le k9^{-k}+6k^2/D.
+\]
+Set $Y_0=D$, $Y_j=\lfloor Y_{j-1}\ell/j\rfloor$, and $F_k(y)=D^{-1}\sum_{j=1}^{4k}\lfloor Y_j/j\rfloor$. All operations preserve monotonicity on the block.
+
+Use $\li(y)=\operatorname{Ei}(\log y)$ and the series in [4]. Omitting $\gamma+\log\log y$ costs less than $1+\log k$. The tail is below 1 by $j!\ge(j/\mathrm e)^j$ and the geometric ratio beyond $4k$. The log perturbation costs at most $2^k(k9^{-k}+6k^2/D)<1$. Rounding costs at most $4k(2^k+1)/D<1$, since the propagation from any one step is bounded by the exponential series. Thus the total is below $k$ for $k\ge12$.
+
+\focus{Every term uses $O(k)$ bits. Evaluation costs $O(k^3)$ bit operations with schoolbook arithmetic. The binary searches together cost $O(n^5)$, already covered by the listing bound.}
+
+\hd{3}{Amplification}{Two more estimates determine both ranks}
+\sub{Why the second and third calls work}
+For each $P\in\{p,q\}$ with $P\ge17$, query $A(2P)$. The smaller rank of this input is 1. If $k=\pi(P)$, the jump is
+\[
+ C_P(k)=2P\left(\frac{(k-1)(k-2)}2+1\right)+k-2.
+\]
+Its forward difference is $2P(k-1)+1$. The closer neighboring value at the true rank is therefore separated by $2P(k-2)+1$. By [2] and the minimum of $x^{1/4}/\log x$ at $x=\mathrm e^4$,
+\[
+ \frac{k-2}{P^{3/4}}>
+ \frac{P^{1/4}}{\log P}-\frac{2}{P^{3/4}}
+ \ge \frac{\mathrm e}4-\frac{2}{17^{3/4}}
+ >0.44>\frac{2^{3/4}}{4}.
+\]
+The smaller gap exceeds $(2P)^{7/4}/4$, twice the allowed error. Binary search on $2\le k\le P$, followed by comparison with the preceding value, returns the unique nearest rank. For $P<17$ use the six primes $2,3,5,7,11,13$ directly. This also avoids ever asking about $2\cdot2$.
+
+\sub{Equivalences and their limits}
+Every call has input at most $N$. The explicit rank and precision calculations use $O(n)$-bit integers. The listing subroutine has the bit cost on page 3. The exact error radius is $\lfloor M^{7/4}/8\rfloor$, obtainable with two integer square roots of $M^7$ and division by 8. Under $(\mathcal H)$, the following tasks admit deterministic polynomial-time algorithms if any one of them does.
+
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Approximate $J$ to the allowance on page 1 for all distinct-prime products.
+\item Return the exact jump, or all four positions, on the same domain.
+\item Return any one specified exact position $L,V,T$ or $R$ on that domain.
+\item Split every product on that domain and compute $\pi(P)$ on arbitrary prime inputs.
+\end{enumerate}
+
+Pages 2--4 prove the first implication. From $J$ one gets $V=\lfloor J/N\rfloor$ since $0\le T-V=r-1-s<N$. The least $k\ge2$ with $\tau(k)\ge V$ is $r$. From $L,T,R$ the same rank follows by inverting the appropriate triangular number. Given $r$, pages 2--3 work with $h=r$. Applying a position routine to $2P$ yields $\pi(P)$ for every odd prime. Conversely, the two operations in item 4 give $r,s$ and hence the exact jump.
+
+\focus{Equivalence allows a direct shortcut. It says what else the shortcut would compute if found. It gives no lower bound against such an algorithm.}
+
+\hd{4}{Direct coordinates}{How many bits of one line suffice?}
+\focus{\kw{Direct form of the theorem.} Fix one of $L,V,T,R$ and denote its coordinate by $X(M)$. Under $(\mathcal H)$, a routine with integer output $Z_X(M)$ satisfying
+\[
+                  |Z_X(M)-X(M)|\le M^{3/4}/8
+\]
+for every distinct-prime product suffices for exact recovery in at most three calls with polynomial additional work. This version never asks for a jump estimate.}
+
+\sub{Proof}
+All four addresses lie in $[\tau(r-1)+1,\tau(r)+1]$, so $0\le r^2/2-X(N)\le3r/2$. Replace $h$ on page 2 by $\lfloor\sqrt{\max(0,2Z_X(N))}\rfloor$. The same error bound follows, with $2|Z_X-X|/r$ in place of $2|Z-J|/(Nr)$. Even the label of this first estimate is unnecessary.
+
+For the calls at $2P$, the label is needed. At rank $k$, the possible formulas are $\tau(k-1)+1$ for $L,V$, $\tau(k)$ for $T$, and $\tau(k)+1$ for $R$. In any fixed formula the smaller adjacent gap at $k=\pi(P)$ is at least $k-2>(2P)^{3/4}/4$ for $P\ge17$ by page 4. Nearest-value search works.
+
+\sub{A sufficient prefix length}
+For $m=\bit(M)$, discard
+\[
+              d=\max\{0,\lfloor3(m-1)/4\rfloor-2\}
+\]
+low bits of the coordinate. If $d>0$, the midpoint of the indicated bin has error at most $2^{d-1}\le M^{3/4}/8$. If $d=0$ keep the integer itself. With $p/q\le2$ we have $R\le p^2/2\le N$. At 2,048 input bits one could therefore discard 1,533 bits and keep at most 515 on the first call.
+
+A sharper count uses [2, Eq. (3.6)]. Since $p>\sqrt N$ implies $\log p>709$, we have $R\le r^2/2<(1.25506/709)^2p^2/2$. Here $(1.25506/709)^2<2^{-18}$. Hence $R<2^{2030}$ under $p/q\le2$, or $R<2^{2029}$ if both primes have 1,024 bits. After dropping 1,533 bits, at most 497 or 496 bits remain, respectively. This is sufficient precision for the first call only. The two other calls are on unbalanced products. We have not predicted these bits in general.
+
+\sub{When the first estimate can be computed directly}
+Put $x=\sqrt N$. Assume $(\mathcal H)$ and $p-q\le\sqrt x(\log x)^2/16$. For all sufficiently large $x$, the single estimate $\tau(\lfloor F_k(\lfloor x\rfloor)\rfloor)$ works for any of the four coordinates, with $k=\bit(\lfloor x\rfloor)$. Indeed $p/x\to1$ and $p-x\le p-q$. Integration and page 3 give rank error at most
+\[
+        (1/16+1/(8\pi)+o(1))\sqrt x\log x .
+\]
+Since $r\sim x/\log x$, passing to the triangular number and allowing $O(r)$ for any other line costs at most $(1/16+1/(8\pi)+o(1))x^{3/2}<N^{3/4}/8$. This first estimate has no rank-spacing condition. The two further inputs need not satisfy the gap condition.
+
+\hd{5}{A smaller correction}{One bit determines three lines}
+Suppose a calculation on $N$ returns ranks $(r_0,s_0)$ with a guarantee that the true pair belongs to
+\[
+       (r_0,s_0),\qquad (r_0+1,s_0),\qquad(r_0,s_0+1).
+\]
+This is the three-candidate guarantee in the neighboring experiment. Put $J_0=(N-1)(\tau(r_0-1)+s_0)+\tau(r_0)$. The correction is evaluated at the same $N$ throughout.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+True pair & $V-V_0$ & $J-J_0$ & $(r+2s-r_0-2s_0)\bmod3$\\
+\midrule
+$(r_0,s_0)$ & 0 & 0 & 0\\
+$(r_0+1,s_0)$ & $r_0-1$ & $N(r_0-1)+1$ & 1\\
+$(r_0,s_0+1)$ & 1 & $N-1$ & 2\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Thus a single residue modulo 3 selects the exact jump. To obtain $L,T,R$, it suffices to know
+\[
+        \delta=(r-r_0)\bmod2,\qquad T=\tau(r_0+\delta),
+        \qquad L=T-r_0-\delta+2,\qquad R=T+1 .
+\]
+Even if both ranks may independently increase by 1, the two parity corrections recover all four lines. None of these identities tests whether the promised list is valid.
+
+\sub{An exact expression for the bit from $N$}
+Write $\mu$ for the Möbius function. Define
+\[
+ H(y)=\sum_{j=1}^{\lfloor\sqrt y\rfloor}(\lfloor y/j\rfloor-j),\qquad
+ B(x)=\sum_{\substack{k\ge1\\2^k\le x}}\mu(k)
+   \sum_{d^2\le x^{1/k}}\mu(d)\,
+          H\big(\lfloor x^{1/k}/d^2\rfloor\big).
+\]
+Then $\delta$ is the residue modulo 2 of
+\[
+               \sum_{\substack{2\le u<v\\ uv=N}} B(v)-r_0 .
+\]
+Here $H$ counts positive pairs $a>b$ with $ab\le y$. Inclusion and exclusion over common divisors makes the inner sum count only coprime pairs. Page 7 proves that the remaining sum gives prime-count parity. Modulo 2, the only needed information about either Möbius value is whether its argument is squarefree.
+
+\focus{The finite implementation takes $O(\sqrt x\log x)$ arithmetic steps for the leading term by summing $\sqrt x/d$ over $d$. Higher roots fit the same bound. This is still exponential in the endpoint bit length. The one-bit result describes the information needed.}
+
+\hd{6}{All input sizes}{A formula for any modulus}
+Let $c\ge2$ be an integer. Count tuples of positive integers with product between 2 and $y$, pairwise coprime entries and the first entry strictly largest. Denote their number for tuples of length $c$ by $U_c(y)$.
+
+\sub{Why the congruence is exact}
+For fixed product $m>1$, assign each of its $\omega(m)$ distinct prime-power components in full to one of $c$ bins. This gives every ordered tuple exactly once, by unique factorization. The maximum exceeds 1 and is unique by coprimality. Symmetry gives exactly $c^{\omega(m)-1}$ assignments whose maximum is in the first bin. Hence
+\[
+ U_c(y)\equiv \#\{m\le y:m\text{ is a positive power of a prime}\}
+                         \pmod c.
+\]
+Put
+\[
+             D_c(x)=\sum_{1\le k\le\lfloor\log_2 x\rfloor}
+                     \mu(k)\,U_c(\lfloor x^{1/k}\rfloor).
+\]
+Modulo $c$ the coefficient on each $\pi(\lfloor x^{1/j}\rfloor)$ is $\sum_{k\mid j}\mu(k)$. This is 1 at $j=1$ and 0 otherwise. Thus $D_c(x)\equiv\pi(x)\pmod c$ with no analytic hypothesis.
+
+\sub{Directly from the product}
+Define two sums with only $N$ and the chosen modulus as inputs,
+\[
+        D_c^+(N)=\sum_{\substack{2\le u<v\\uv=N}}D_c(v),\qquad
+        D_c^-(N)=\sum_{\substack{2\le u<v\\uv=N}}D_c(u).
+\]
+The pair of residues gives $(r,s)\bmod c$. Taking $c=2$ proves the parity formula, and $c=3$ supplies the single digit on page 6. Taking $c=2^n$ yields the exact ranks for arbitrary distinct-prime products. Literal enumeration for $2^n$ bins would be very expensive.
+
+\sub{Avoiding an exponentially long tuple}
+For $c=2^n$, a label is an $n$-bit string. Equivalently choose $n$ independent ordered coprime factorizations $a_i b_i=m$, allowing 1. Each prime-power component is on exactly one side in each split, giving its label. There are $2^{n\omega(m)}$ lists. Divide their count by $2^n$ before reducing modulo $2^n$. This represents $U_c$ with $O(n^2)$ witness bits per list.
+
+\focus{The representation is short. Summing over those witnesses remains expensive. The finite code counts the possible single splits, uses their power-of-two multiplicity, and still iterates over $m$. No efficient general counting algorithm follows from the congruence.}
+
+\hd{7}{Polynomial subfamilies}{Two ways to relax the earlier assumptions}
+\sub{Allow ranks between the old multiples}
+Put $X=\lfloor\sqrt N\rfloor$, $b=\bit(X)$ and $Y=2^b$. For the first extension take $b\ge13$ and the old spacing $H$ defined in \texttt{extra/grid.md}. Keep the size conditions $2p\le3q$ and $2(p-q)^2\le XbH$. The previous family required $H\mid r$ and $H\mid s$.
+
+For positive $z,\ell$ of the same parity, take any $0\le j\le\ell$ and set
+\[
+ m=\ell^2+4j,\qquad S=Hz+j,\qquad
+ D=\text{nearest integer to }H\sqrt m\text{ of parity }S .
+\]
+Break ties upward. Also allow $m=0$, $S=Hz+1$, $D=1$ for even $z$. The new promise is $r=(S+D)/2,\ s=(S-D)/2$ for one such choice. It includes the previous family by taking $j=0$.
+
+With $F_b$ and the log approximation $\lambda$ of page 3 at $X$, compute
+\[
+ z=\operatorname{round}(2F_b(X)/H),\qquad
+ Q=\frac{4X(Hz-2F_b(X))}{(\lambda-1)H^2}.
+\]
+The supplement proves $|Q-m|<1.85$ by combining the signed prime-count errors before taking absolute values. Eligible values of $m$ at fixed $z$ are spaced by four, making rounding unique. The algorithm uses $O(n^3)$ bit operations including precision. It does not check the promise.
+
+\sub{Remove the separate gap and ratio bounds}
+A different theorem in \texttt{gap/gap.md} takes $H_*=\lceil Y/b^{3/2}\rceil$ and requires $H_*\mid r,s$. It works for all sufficiently large $b$ without a separate gap or ratio bound. The new spacing eventually exceeds $H$. The ranks themselves imply $p/q=O(b)$, and examples attain an unbounded ratio of order $b$.
+
+In this family $K=rs/H_*^2=\Theta(b)$. The curvature of $\log\li(e^t)$ is $O(b^{-2})$ in the relevant range. Symmetric expansion gives
+\[
+   |K-\li(\sqrt N)^2/H_*^2|=O((\log b)^2/b)=o(1).
+\]
+After rounding, test the divisor pairs of the small integer $K$. Inverting the smooth count predicts log products separated by $\gg b^{-3}$, while the true pair has smaller error. The cost is $O(b^{7/2}\log b)$ bit operations. The proof provides no explicit threshold.
+
+\focus{These theorems use different assumptions. The first widens the rank choices, and the second drops the gap condition. Combining their conclusions for arbitrary inputs would require another argument.}
+
+\hd{8}{Measurements}{What the checks established}
+\sub{Repairing the original counterexamples}
+The previous census contains 195 products of 36 to 66 bits. Each has two controls, formed by moving either prime up one rank. For all 390 controls the old estimate missed $J$ by more than $N/4$. We passed those estimates unchanged to the first stage. The maximum fraction of the new allowance used by any of the 585 estimates was below $0.001626$.
+
+\begin{center}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Input group & Old jumps exact & Three-call test & Parity repair\\
+\midrule
+Original cases & 195/195 & 195/195 & 195/195\\
+Larger rank increased & 0/195 & 195/195 & 195/195\\
+Smaller rank increased & 0/195 & 195/195 & 195/195\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The three-call test uses a direct interval scan followed by exact quotient sieves at the two primes. To imitate coarse estimates on $M=2P$, it rounds the resulting jump to the nearest multiple of $2\lfloor M^{7/4}/8\rfloor+1$. Both extremes of the allowed error also passed 1,170 interval inclusion checks and 2,340 rank checks. The scans covered candidate intervals containing between 67,485 and 42,953,251 integers per input.
+
+The independent parity repair uses the same interval locator, followed by squarefree flags and coprime-pair counts. A separate residue sieve, keeping its updates modulo 3, confirmed the three-way correction. No reference rank was passed to a decoder.
+
+The separate prefix test discarded 24 to 46 bits from supplied coordinates. All 2,340 first intervals contained the true $p$ and all 4,680 endpoint decodings were exact. For the example below, each of the four coordinates has prefix 19 after discarding 24 bits.
+
+\sub{An example where the original answer failed}
+For $N=62{,}849{,}192{,}839$ the initial ranks were $(25508,19131)$. The coprime sum returns odd parity at both endpoints, so only the upper rank increases. The correction gives
+\[
+ \begin{aligned}
+ (L,V,T,R)&=(325316279,\ 325335409,\ 325341786,\ 325341787),\\
+ J_0&=20{,}445{,}464{,}763{,}234{,}198{,}154,\\
+ J-J_0&=N\cdot25507+1=1{,}603{,}094{,}361{,}744{,}374,\\
+ J&=20{,}447{,}067{,}857{,}595{,}942{,}528.
+ \end{aligned}
+\]
+
+\sub{Independent family tests}
+The first extension gave 424/424 at $13\le b\le33$, with 229 additions, 137 cases where neither rank is a multiple of $H$, and 92 consecutive pairs. The gap experiment gave 778/778 on recombinations of earlier sampled ranks, including 583 outside the old size bounds. The correction order was chosen on that sample. On the separate exhaustive census at $H_*$ for $13\le b\le22$, only 474/697 succeeded. Trying $K-1,K,K+1$ raised this to 643/697. All 54 remaining failures are recorded.
+
+\hd{9}{Verification and sources}{A second identity and a reproducible record}
+\sub{An independent check using real sums}
+The supplement \texttt{real/real.md} gives a second unrestricted formula. Define
+\[
+ C(m)=\frac1m\sum_{\substack{1\le t\le m\\(t,m)=1}}
+                 (6t^2-6mt+m^2)=\prod_{\ell\mid m,\ \ell\ {\rm prime}}(1-\ell).
+\]
+The equality follows by inclusion and exclusion. For Euler's totient $\varphi$ and the von Mangoldt function $\Lambda$, the Dirichlet convolution identity
+\[
+        \sum_{de=m}C(d)\varphi(e)\log e=(m-1)\Lambda(m)
+\]
+follows by differentiating the convolution factors of $\varphi$. Divide the left side by $(m-1)\log m$, multiply by $C(m)^2/(m-1)^2$ and sum for $2\le m\le x$. Primes contribute 1, and only higher prime powers can add a positive excess. Their entire contribution is bounded above by
+\[
+       \sum_{\ell\ \rm prime}\sum_{k\ge2}
+       \frac1k\left(\frac{\ell-1}{\ell^k-1}\right)^2
+       <\frac12\sum_{j\ge2}\frac{1}{j^2-1}=\frac38 .
+\]
+Thus absolute numerical error $1/16$ still permits exact rounding. The supplement reduces the two endpoint sums to $O(n)$ nonadaptive counts of bounded integer solutions of nonlinear equations and inequalities. The cost per count remains unresolved here. The code checks the identity itself, separately from the theoretical reduction.
+
+\sub{Reproducing the record}
+In \texttt{transfer/}, run \texttt{check.py} for the three-call and residue tests. Run \texttt{check\_parity.py} for the independent parity computation and \texttt{colors.py} for the general congruence. Both unrestricted identities passed all 2,162 qualifying products through 8,192, a numerical bound on $N$. The included README covers the other proofs, reference tables, finite failures and exact commands.
+
+\sub{References}
+{\small
+[1] D. R. Johnston. \href{https://arxiv.org/abs/2109.02249}{\emph{Improving bounds on prime counting functions by partial verification of the Riemann hypothesis}}, 2022 revision, Eq. (1.1) and Corollary 3.3.\par
+[2] J. B. Rosser and L. Schoenfeld. \href{https://doi.org/10.1215/ijm/1255631807}{\emph{Approximate formulas for some functions of prime numbers}}, Illinois J. Math. 6 (1962), Corollary 1, Eqs. (3.5)--(3.6).\par
+[3] D. Harvey and M. Hittmeir. \href{https://arxiv.org/abs/2202.12401}{\emph{A deterministic algorithm for finding $r$-power divisors}}, Proposition 3.2, pp. 8--9.\par
+[4] NIST Digital Library of Mathematical Functions. \href{https://dlmf.nist.gov/6.2.E8}{Eq. 6.2.8} and \href{https://dlmf.nist.gov/6.6.E1}{Eq. 6.6.1}.\par
+[5] T. Trudgian. \href{https://arxiv.org/abs/1401.2689}{\emph{Updating the error term in the prime number theorem}}, Theorem 2. Used in the two family proofs.\par
+[6] J. Ni. \href{https://hexagonmath.org/2612.00123v1}{\emph{Exact prime counting and deterministic prime finding in time $N^{o(1)}$}}, preprint, December 2026. Context for the counting approach in the real-sum supplement.\par}
+\end{document}
