@@ -10,6 +10,8 @@ A set of 128 interval certificates covers the factor ratios of every product of 
 
 All 6,000 draws across 48, 56 and 64 bits were recovered. The same fixed plans missed 100 of 100 ordinary 128-bit samples and four of four 2,048-bit samples. No general speedup is claimed.
 
+[What 2,047 halvings can guarantee](halving-2047/) distinguishes exact counts, product prefixes and adaptive comparisons with errors. [Paper](halving-2047/paper.pdf) · [Checks](halving-2047/checks.zip)
+
 [A compact filter for prime sums](compact-sum-filter/) gives a polynomial-time membership test and an exact criterion for a variable search window. Complete recovery uses a separate classical step with exponential worst-case cost. [First paper](compact-sum-filter/paper.pdf) · [Extension](compact-sum-filter/extension.pdf) · [Bit explorer](compact-sum-filter/explorer.html) · [Code and data](compact-sum-filter/extension.zip)
 
 [How much of the product is enough?](fast-sawtooth/) proves a 36-bit threshold for a restricted family and a last-bit obstruction for arbitrary products. [Paper](fast-sawtooth/paper.pdf) · [Checks](fast-sawtooth/checks.zip)
