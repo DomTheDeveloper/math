@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## From coarse estimates to the exact jump
+
+[Precision calculator](sawtooth-sum/jump-amplification/) · [Paper](sawtooth-sum/jump-amplification/paper.pdf) · [LaTeX](sawtooth-sum/jump-amplification/paper.tex) · [Checks](sawtooth-sum/jump-amplification/checks.zip)
+
+Under a stated prime-counting bound, three estimates of a single guide suffice to recover the exact jump with polynomial additional work. Computing those estimates for all products remains open.
+
 ## Sixteen branches from N
 
 [Interactive curves](sawtooth-sum/sixteen-branches/) · [Proof](sawtooth-sum/sixteen-branches/paper.pdf) · [Animation](sawtooth-sum/sixteen-branches/animation.mp4) · [Reproducible checks](sawtooth-sum/sixteen-branches/checks.zip)

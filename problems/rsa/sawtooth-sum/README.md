@@ -10,6 +10,8 @@ A set of 128 interval certificates covers the factor ratios of every product of 
 
 All 6,000 draws across 48, 56 and 64 bits were recovered. The same fixed plans missed 100 of 100 ordinary 128-bit samples and four of four 2,048-bit samples. No general speedup is claimed.
 
+[From coarse estimates to the exact jump](jump-amplification/) gives a conditional precision theorem for all four positions. [Paper](jump-amplification/paper.pdf) · [Checks](jump-amplification/checks.zip)
+
 [Sixteen branches from N](sixteen-branches/) constructs all sixteen curves from the product and the vertical distance. The paper proves the exact stage where the bounds first agree. [Proof](sixteen-branches/paper.pdf) · [Checks](sixteen-branches/checks.zip)
 
 [How many multipliers find a prime sum?](coverage/) gives the original sawtooth manuscript, a proof of the limiting coverage curve and an interactive chart of ten prime bands. [Companion](coverage/paper.pdf) · [Original](coverage/original.pdf)
