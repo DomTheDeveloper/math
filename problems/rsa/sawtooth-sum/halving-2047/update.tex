@@ -1,0 +1,237 @@
+% Build twice with pdfLaTeX. The proofs use no numerical floating point assumptions.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[margin=.81in,top=.95in,bottom=.9in,headheight=16pt,headsep=21pt,footskip=32pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{102841}
+\definecolor{teal}{HTML}{006E63}
+\definecolor{mist}{HTML}{E7F5F1}
+\definecolor{grayblue}{HTML}{4D687E}
+\definecolor{cool}{HTML}{EBF1F6}
+\definecolor{warm}{HTML}{FCF1E3}
+\hypersetup{pdftitle={Timing and testing the prime-sum filter},pdfauthor={Dom the Developer},colorlinks=true,urlcolor=teal,linkcolor=teal}
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.31}
+\newcommand{\topic}{Prime sums}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\bfseries\color{teal}DOM THE DEVELOPER\quad /\quad NUMBER THEORY}
+\fancyhead[R]{\footnotesize\bfseries\color{grayblue}\topic}
+\fancyfoot[L]{\footnotesize\color{grayblue}Timing and testing the prime-sum filter}
+\fancyfoot[R]{\footnotesize\bfseries \thepage\quad /\quad 6}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\footrulewidth}{.4pt}
+\newcommand{\chapterpage}[2]{\renewcommand{\topic}{#1}\pdfbookmark[1]{#2}{page-\thepage}%
+{\rmfamily\bfseries\fontsize{22}{25}\selectfont #2\par}\smallskip}
+\newcommand{\heading}[1]{\par\medskip{\rmfamily\bfseries\Large #1\par}}
+\newcommand{\tagline}[1]{{\color{teal}\bfseries\footnotesize #1\par}}
+\newcommand{\panel}[2]{\par\smallskip\begingroup\setlength{\fboxsep}{11pt}%
+\noindent\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}%
+\setlength{\parskip}{4pt}#2\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\R}{\mathcal R}
+\newcommand{\one}{\mathbf1}
+\begin{document}
+\color{ink}
+\raggedbottom
+\newcommand{\barcost}[2]{\hbox to 1.85cm{\color{#1}\rule{#2cm}{5pt}\hfil}}
+\chapterpage{01\quad /\quad MEASUREMENTS}{Timing and testing the prime-sum filter}
+{\color{grayblue}Dom the Developer \enspace / \enspace 14 December 2026 \enspace / \enspace Follow-up study}
+
+For a product $N=pq$ of two distinct primes $p>q$, our target is $S=p+q$. We timed two procedures. The first maintains the size of a set. The second processes comparison replies supplied from outside. Neither timing includes finding useful replies from $N$.
+
+\heading{How long does a round take at 2,048 bits?}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rlrl@{}}
+\toprule
+Rounds & Counter & & Weighted decoder &\\
+\midrule
+1--512 &729 ns&\barcost{teal}{1.76}&0.766 ms&\barcost{grayblue}{0.80}\\
+513--1,024 &665 ns&\barcost{teal}{1.60}&1.685 ms&\barcost{grayblue}{1.76}\\
+1,025--1,536 &479 ns&\barcost{teal}{1.16}&1.092 ms&\barcost{grayblue}{1.14}\\
+1,537--2,047 &392 ns&\barcost{teal}{0.95}&0.303 ms&\barcost{grayblue}{0.32}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+{\small\color{grayblue}Bars compare quarters within each column. Each column uses its own scale.}
+
+The counter became cheaper as the integers shrank. The decoder carried a changing list of intervals with equal error counts. The four paths peaked at 841--843 intervals around rounds 842--855. It spent the most time in the second quarter.
+
+\heading{Skipping the counter entirely}
+Let $M$ be the initial number of positions. Since a cut maps $m$ to $\ceil{m/2}$, induction gives
+\[
+ m_k=1+\floor{(M-1)/2^k},\qquad k_{\rm last}=\ceil{\log_2 M}.
+\]
+A shift selects any round. At the end set the size to one and the round to the bit length of $M-1$. The original membership rule depends only on these values and the initial window. The shortcut gives the identical state.
+
+\panel{mist}{\tagline{MEDIAN TIME INCLUDING INITIALIZATION}
+A serial pass took 1,100.9 microseconds. Using a right shift took 969.4, storing the exponent took 492.6, and jumping directly took 3.671. This roughly $300$-fold improvement removes bookkeeping. The remaining sum is still implicit.}
+
+\vfill
+{\small CPython 3.12.16 on Linux x86-64, AMD EPYC 7763. Counter profile uses 15 batches of 256 prebuilt states from 32 products. Each quarter reports the median of batch means. Separate serial runs include setup. Decoder results use the median of four path means after taking the median over three repetitions per path. Each path had 421 simulated errors. The lattice stage was excluded.}
+
+\clearpage
+\chapterpage{02\quad /\quad REPLY BUDGET}{When can we skip questions?}
+An unasked question supplies no evidence. A wrong answer is a claim to be reconciled with other claims. Only the latter consumes the stated error budget. With $n$ actual replies and at most $T$ wrong, the following bounds quantify the tradeoff.
+
+\heading{An exact test for the original decoder}
+Use the original paper's dimension-16 partition into $M$ ordered bins. Its count occupies 551 bits. The source answers questions of the form $q\le c$. Define
+\[
+ V(n,T)=\sum_{j=0}^{T}\binom nj,\quad
+ D(r,T)=\binom{r-1}{\min(T,\floor{(r-1)/2})}.
+\]
+With $r$ replies left and $e$ disagreements so far, assign each bin weight $2^{-r}V(r,T-e)$, taking $V$ as zero for negative budgets. The two possible successor weights average to the current weight. A cut at the nearest cumulative midpoint of the differences makes the larger successor total exceed that average by at most $2^{-r}D(r,T)$. This follows from Pascal's identity. At the deadline each surviving bin weighs one. Thus the list size is at most
+\[
+ B=\floor{M\,2^{-n}V(n,T)+\sum_{r=1}^{n}2^{-r}D(r,T)}.
+\]
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{}r@{\extracolsep{\fill}}rrr@{}}
+\toprule
+Replies & Omitted from 2,047 & Allowed errors & Certified max.\ bins\\
+\midrule
+547&1,500&0&14\\
+551&1,496&0&1\\
+1,014&1,033&100&22\\
+1,364&683&200&20\\
+1,626&421&282&22\\
+1,984&63&400&23\\
+2,047&0&421&23\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\heading{Why deleting 421 questions can fail}
+In the abstract model where any bin is possible and only replies identify it, every bin admits $V(n,T)$ distinct transcripts. Two error sets differing first at step $i$ give opposite answers to the same $i$th question. Thus at least one transcript is compatible with $\ceil{MV(n,T)/2^n}$ bins or more. With 1,626 replies and 421 errors this exceeds $5.54\cdot10^{78}$ bins. The argument does not restrict other arithmetic on $N$.
+
+\vfill
+\panel{cool}{The reply counts are sufficient examples for separately planned searches. A missing response can be ignored by waiting for a real one. Retries still cost time.}
+
+\clearpage
+\chapterpage{03\quad /\quad EARLY STOPPING}{One search with two stopping points}
+A decoder can check an early answer and continue if it fails. We combine deadlines in one search so earlier replies still count toward the final guarantee.
+
+\panel{mist}{\tagline{CONDITIONAL GUARANTEE}
+On the dimension-16 partition, use weights 7 and 8 for deadlines $(553,0)$ and $(2047,421)$. With 553 correct opening replies, at most one bin needs checking and it contains the true factor. Otherwise, if no answer has been verified, continue. With at most 421 errors overall, the last list has at most 24 bins and contains the true one.}
+
+\heading{Proof}
+At step $s$, give a bin with $e$ disagreements combined weight
+\[
+ \sum_{i:\ s\le n_i}a_i\,2^{-(n_i-s)}V(n_i-s,T_i-e).
+\]
+Use the nearest midpoint of the combined cut differences. At a deadline read the list with $e\le T_i$, then remove that weight only. Keep all bins eligible for a later deadline. The individual rounding bounds on page 2 add, and removing a nonnegative weight cannot increase the total. At deadline $m=n_j$, each bin in list $j$ contributes at least $a_j$. Its list size is thus at most
+\[
+ \floor{\frac1{a_j}\sum_i a_i\left[
+ \frac{M V(n_i,T_i)}{2^{n_i}}+
+ \sum_{r=\max(1,n_i-m+1)}^{n_i}\frac{D(r,T_i)}{2^r}
+ \right]}.
+\]
+The two expressions before flooring are about 1.977422 and 24.903265. The program uses integers for both floors. Each question splits at most one ordered run. This preserves the original polynomial local cost for these two deadlines. Candidate bins are checked with the lattice method on page 6 of the companion paper, then by multiplication. $\square$
+
+\heading{A shorter path can take longer}
+On one synthetic product with simulated honest replies, an alternative schedule with weights 1 and 28 stopped at 549. It had 22 bins and needed 14 lattice checks. Total search and verification took 53.12 seconds. The 553 schedule reached one bin and took 2.98 seconds. With the first 421 answers reversed, its early list was empty and recovery finished at 2,047 in 4.53 seconds. These are single runs.
+
+\vfill
+\panel{warm}{The simulator used the known smaller prime. A product-only source of the needed replies remains unresolved. The early decision is accepted only after exact verification.}
+
+\clearpage
+\chapterpage{04\quad /\quad CONGRUENCES}{How much do 10,016 filters remove?}
+For a proposed sum $s$, an odd prime $\ell$ allows it if $s^2-4N$ is zero or a square modulo $\ell$. This is exactly the condition for $z^2-sz+N$ to have a root in that field. For odd $N$, first require $s$ even. Modulo $2^k$, test if $(s/2)^2-N$ is a square modulo $2^k$ by completing the square. The sixteen powers of two are nested. For the other 10,000 tests use distinct odd primes, 3 through 104,743. These are instances of two rules.
+
+\heading{Sample rejection}
+For each of 32 inputs we sampled 65,536 false sums uniformly with replacement from $[\ceil{2\sqrt N},X+\floor{N/X}]$, excluding $S$, where $X=2^{1024}$. Both factors lie in $[X/2,X)$. All 320,512 individual tests of true sums passed.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rr@{}}
+\toprule
+Cumulative condition & False sums left & Removed\\
+\midrule
+Even &1,049,006&49.98\%\\
+$s\equiv N+1\bmod 4$ &524,607&74.98\%\\
+Root modulo 16 &262,805&87.47\%\\
+Root modulo 256 &152,134&92.75\%\\
+Root modulo 65,536 &143,952&93.14\%\\
+Then first 4 odd primes &9,133&99.56\%\\
+Then first 8 odd primes total &505&99.976\%\\
+Then first 16 odd primes total &2&99.99990\%\\
+Then first 18 odd primes total &0&100\% of sample\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\heading{An unconditional count inside a different, wider window}
+For every odd 2,048-bit semiprime with no prime factor through 1,459, consider
+\[
+ I=[\ceil{2\sqrt N},\,\floor{N/3}+3].
+\]
+Testing modulo 16 and just the first 231 odd primes leaves strictly between $2^{1808}$ and $2^{1815}$ integer sums in $I$. Against the original padded $2^{2047}$ positions this guarantees at least 232 bits of count reduction. If a tested prime divides $N$, division already gives the answer.
+
+\vfill
+\panel{cool}{The lower bound applies to exactly this filter subset. The full 10,016-filter period occupies 150,638 bits. Its density over whole periods cannot simply be applied to a much shorter interval.}
+
+\clearpage
+\chapterpage{05\quad /\quad FINITE INTERVALS}{Counting and testing whole blocks}
+\heading{Proof of the count on page 4}
+For a prime $\ell\nmid N$, the map $x\mapsto x+N/x$ pairs the units under $x\leftrightarrow N/x$. There are zero or two fixed points. Thus the number of possible sums is $(\ell-1)/2$ or $(\ell+1)/2$. Modulo 16 there are exactly two sums for each odd product, by checking the eight units.
+
+For the first $j$ odd primes put $L=16\prod\ell$ and $R_\pm=2\prod((\ell\pm1)/2)$. Each period has between $R_-$ and $R_+$ surviving residues by the Chinese remainder theorem. If the interval contains $W$ integers and $C$ survive, then
+\[
+ \floor{W/L}R_-\le C\le\ceil{W/L}R_+.
+\]
+Use $W_{\min}=\floor{2^{b-1}/3}-2^{\ceil{b/2}+1}$ and $W_{\max}=\floor{(2^b-1)/3}+3$. For $b=2048$ and $j=231$ the logarithms of the bounding integers are approximately 1808.702 and 1814.818. The script \texttt{uniform.py} verifies the strict inequalities by integer arithmetic.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{}r@{\extracolsep{\fill}}rrr@{}}
+\toprule
+Bits $b$ & Odd primes $j$ & Bounds on $\log_2 C$ & Bits removed vs.\ $2^{b-1}$\\
+\midrule
+1,024&129&886 to 893&at least 130\\
+2,048&231&1,808 to 1,815&at least 232\\
+4,096&416&3,671 to 3,678&at least 417\\
+8,192&756&7,427 to 7,435&at least 756\\
+16,384&1,384&14,991 to 14,999&at least 1,384\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Each row assumes an odd product with no factor among the tested primes. The number of survivors is different from the work needed to index them.
+
+\heading{Packing the search}
+For odd $N$, $N+1-S=(p-1)(q-1)$ is divisible by four. Begin at the first integer $s_0\ge\ceil{2\sqrt N}$ in the required residue class. One block of 65,536 sums needs only 16,384 bits for $s_0+4i$. The mod-256 test repeats every 64 indices, and each odd-prime mask repeats every $\ell$. Build repeated bit patterns once, shift them by the starting offset of each block and intersect them. Test the remaining positions by an exact square root and multiplication.
+
+\vfill
+\panel{mist}{The masks preserve every true sum. Work on one fixed-width block is polynomial in the bit length. The location of a successful block is a separate search problem.}
+
+\clearpage
+\chapterpage{06\quad /\quad RECOVERY}{How far the speedup goes}
+We timed consecutive 65,536-sum blocks starting at $\ceil{2\sqrt N}$ on the 32 independent 2,048-bit products. None of these first 17 blocks contained the solution. Medians across five repetitions per input measure the cost to exclude a block.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rr@{}}
+\toprule
+Method & First block ($\mu$s) & Later blocks ($\mu$s)\\
+\midrule
+Test each sum with incremental discriminants &10,357.4& --\\
+Use parity &5,467.8& --\\
+Use the residue modulo four &2,758.3& --\\
+Unpacked mod 256 plus 10 odd primes &96.1& --\\
+Packed plus 8 odd primes &250.9&42.9\\
+Packed plus 12 odd primes &323.9&18.7\\
+Packed plus 24 odd primes &986.7&15.1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The unpacked experiment permits cached residue tables. The packed first block includes constructing the product-specific patterns. Each later observation averages 16 consecutive blocks with the same patterns. Measurement noise and set-up costs matter. An unpacked cap of 10,000 used a median of 13 odd primes before the mask emptied.
+
+\heading{Which products actually yielded a sum?}
+With 12 odd primes the first packed block found all 15 deliberately close pairs using only $N$. Median times across per-input medians were 377 microseconds for twelve 2,048-bit products, 414 for two 4,096-bit products and 617 for one 8,192-bit product. Each input was tried 15 times. The generator selected $128\le S-\ceil{2\sqrt N}<65{,}536$ and $\gcd(p-1,q-1)<1000$. The same block missed all 32 independent controls.
+
+\heading{A complete route with exponential cost}
+Use a version of \href{https://doi.org/10.1090/S0025-5718-1974-0340163-2}{Lehman's multiplier method (1974)}. Test divisors through $H=\ceil{N^{1/3}}$. If none work, let $m=\floor{q/H}$. Among the $m+1$ fractional parts of $jp/q$, $0\le j\le m$, two have circular distance at most $1/(m+1)$. Hence $1\le a\le m$ and an integer $c$ satisfy $|ap-cq|<H$. We have $1\le c<q$ since $ap\le N/H\le H^2$ and $q>H$. Also $ac\le N/H^2+a/(m+1)<H+1$.
+
+For $k=ac$, $t=ap+cq$ satisfies $0<t^2-4kN<H^2$. Search these intervals for $1\le k\le H$, check squares and take gcds of the recovered roots with $N$. Since $a,c<q$, this finds both factors. Each interval contains at most $1+H^2/(4\sqrt{kN})$ integers. Summing gives $O(H)$ positions. All 219,587 promised products below $2^{20}$ passed. The cost grows exponentially in $b$. No general polynomial-time recovery is established.
+\end{document}
