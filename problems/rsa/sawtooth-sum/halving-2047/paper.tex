@@ -1,0 +1,353 @@
+% Build twice with pdfLaTeX. The proofs use no numerical floating point assumptions.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[margin=.81in,top=.95in,bottom=.9in,headheight=16pt,headsep=21pt,footskip=32pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{102841}
+\definecolor{teal}{HTML}{006E63}
+\definecolor{mist}{HTML}{E7F5F1}
+\definecolor{grayblue}{HTML}{4D687E}
+\definecolor{cool}{HTML}{EBF1F6}
+\definecolor{warm}{HTML}{FCF1E3}
+\hypersetup{pdftitle={What 2,047 halvings can guarantee},pdfauthor={Dom the Developer},colorlinks=true,urlcolor=teal,linkcolor=teal}
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.31}
+\newcommand{\topic}{Prime sums}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\bfseries\color{teal}DOM THE DEVELOPER\quad /\quad NUMBER THEORY}
+\fancyhead[R]{\footnotesize\bfseries\color{grayblue}\topic}
+\fancyfoot[L]{\footnotesize\color{grayblue}What 2,047 halvings can guarantee}
+\fancyfoot[R]{\footnotesize\bfseries \thepage\quad /\quad 11}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\footrulewidth}{.4pt}
+\newcommand{\chapterpage}[2]{\renewcommand{\topic}{#1}\pdfbookmark[1]{#2}{page-\thepage}%
+{\rmfamily\bfseries\fontsize{22}{25}\selectfont #2\par}\smallskip}
+\newcommand{\heading}[1]{\par\medskip{\rmfamily\bfseries\Large #1\par}}
+\newcommand{\tagline}[1]{{\color{teal}\bfseries\footnotesize #1\par}}
+\newcommand{\panel}[2]{\par\smallskip\begingroup\setlength{\fboxsep}{11pt}%
+\noindent\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}%
+\setlength{\parskip}{4pt}#2\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\R}{\mathcal R}
+\newcommand{\one}{\mathbf1}
+\begin{document}
+\color{ink}
+\raggedbottom
+\chapterpage{01\quad /\quad FINDINGS}{What 2,047 halvings can guarantee}
+{\color{grayblue}Dom the Developer \enspace / \enspace 14 December 2026}
+
+Given the $b$-bit product $N=pq$ of distinct primes $p>q$, we seek $S=p+q$ by classical computation. A candidate can be checked by a square root. The challenge is finding a candidate that passes.
+
+\panel{mist}{\tagline{UNCONDITIONAL RESULT}
+There is a deterministic representation whose set size falls from $2^{2047}$ to 1 in exactly 2,047 updates on every 2,048-bit input in the stated domain. Every update and point-membership test takes polynomial time. Membership uses the whole product. The identity of the final member is implicit.}
+
+\heading{Three different operations}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{}p{.25\linewidth}@{\extracolsep{\fill}}p{.32\linewidth}p{.35\linewidth}@{}}
+\toprule
+Operation & Result & Assumption or cost \\
+\midrule
+Halve a set & Exact size after each cut & One unique solution and a fast verifier \\
+Find the hidden member & Up to 421 incorrect replies tolerated in a tested decoder & 2,047 adaptive comparison replies plus polynomial local work \\
+Compute from $N$ alone & 4,194,304 structured products recovered & Known divisibility pattern. The shortcut missed 32 independent controls.\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The three experiments answer different questions. The first stores a set. The second decodes information about a factor. The third obtains enough information from a special arithmetic property of the product.
+
+\heading{Precise remaining target}
+A fast way to evaluate the largest member of the implicit set after even one cut would solve the original problem. Another sufficient target is a product-only procedure that answers the decoder's particular questions with a worst-case limit on the number of errors. Pages 5--7 give certified sufficient bounds, including a theoretical option allowing 436 errors.
+
+Page 4 shows why a product bit can remove either zero or many possible sums. Pages 8--10 examine two restricted approaches to the missing computation. They bound the power of fixed congruence conditions and of linear summaries for certain character tests.
+
+\vfill
+\panel{warm}{\textbf{Status.} This note gives no unconditional polynomial-time algorithm for recovering the factors of every input. A round counts a set update or a comparison as specified. Neither represents a single processor instruction.}
+\clearpage
+\chapterpage{02\quad /\quad THE HALVER}{Exactly one half at every round}
+For $N=pq$ with $p>q\ge2$, one has $S\le N/2+2$ by $(p-2)(q-2)\ge0$. As $N<2^b$, the $2^{b-1}$ consecutive integer positions $s=2,\ldots,2^{b-1}+1$ cover every answer. This is a numerical search window. Some entries are impossible before inspecting $N$.
+
+Number the positions from 1, so $s=i+1$. Use $V(i)=1$ when $s^2-4N$ is a positive square $y^2$ and $(s\pm y)/2$ are integers at least 2 multiplying to $N$. Unique factorization gives precisely one accepting index $w=S-1$. The algorithm never receives $w$.
+
+\panel{mist}{\tagline{THEOREM 1 \quad / \quad NESTED SETS OF EXACTLY KNOWN SIZE}
+Start with every rank in $[1,M]$. For each cut replace the old size $m$ by $t=\ceil{m/2}$. The following rule tests a proposed rank $i$ for membership, using at most two calls to $V$.
+\[
+ i<t \quad\text{or}\quad V(i)=1\quad\text{or}\quad
+ (t\le i\le2t-2\ \text{and}\ V(i-t+1)=1).
+\]
+Restrict $i$ to $[1,M]$. For $M=2^{b-1}$ the represented set is a singleton after exactly $b-1$ cuts.}
+
+\heading{Proof}
+The first $t-1$ ranks survive. Above them there is exactly one further member,
+\[
+ h_t=\begin{cases}
+ w & w\ge t,\\
+ w+t-1 & w<t.
+ \end{cases}
+\]
+In the second case $w$ is already in the first $t-1$ ranks. The extra member keeps the size exactly $t$. It lies between $t$ and $2t-2$, hence strictly below $m$. All ranks below $m$ survived the prior round, and $w$ always survives. This proves nesting, including the first cut. At $t=1$, only $w$ remains. $\square$
+
+\heading{A complete example}
+For $N=91$ the nontrivial factors are 13 and 7, so $w=19$. The table gives the survivor counts and largest ranks. Add 1 to convert ranks to sums.
+\begin{center}\small
+\begin{tabular*}{.96\linewidth}{@{}l@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+Round&0&1&2&3&4&5&6\\
+Size &64&32&16&8&4&2&1\\
+Largest rank&64&50&19&19&19&19&19\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The stored state keeps $N$, the initial window and the current size. Each update touches $O(b)$ bits. Its simplicity comes from postponing the determination of $h_t$.
+
+\clearpage
+\chapterpage{03\quad /\quad EXTRACTION}{Which information is still missing?}
+\heading{The largest member is enough}
+At any noninitial stage, knowing $h_t$ gives at most two possibilities for $w$, namely $h_t$ and $h_t-t+1$. The verifier distinguishes them. Likewise the sum of the surviving ranks equals $t(t-1)/2+h_t$. Computing that first moment would solve the problem. The total count is just $t$ and gives no information about $w$.
+
+This construction works for every unique-witness verifier. Replace $V$ by a black box that accepts just one of $M$ ranks. An adversary answering no on every new rank remains consistent with all unqueried ranks. A deterministic solver needs $M-1$ verifier queries in the worst case even when given all sizes. This lower bound concerns point queries only. Arithmetic on the actual input $N$ may offer additional information.
+
+\heading{Optional acceleration by parity and congruences}
+For odd $N$ the sum is even and $S\equiv N+1\bmod4$. The implementation first checks divisibility by $2,3,5,7,11$. If none divides $N$, then $q\ge13$. Monotonicity of $x+N/x$ up to $\sqrt N$ gives
+\[
+ \ceil{2\sqrt N}\le S\le\floor{N/13}+13.
+\]
+Set $m=16\cdot3\cdot5\cdot7\cdot11$. Keep the residues
+\[
+ \R=\{a+Na^{-1}\bmod m:\gcd(a,m)=1\}.
+\]
+The true sum passes by taking $a=q$. Compute the local residue sets and combine them by the Chinese remainder theorem. Counting whole periods and a partial period gives the rank of any allowed value. Division by $|\R|$ similarly recovers a value from its initial rank. Apply Theorem 1 to these ranks with the new starting size $M$. Initial rank access does not provide rank access after a cut.
+
+\heading{What was timed}
+On 64 synthetic 2,048-bit products the median time to construct the state and perform all 2,047 size updates was about 1.00 ms. With the modular window the runs took 2,036--2,039 updates and a median 1.21 ms including setup. These are state-update timings. They exclude testing the supplied sum and do not measure extraction.
+
+\vfill
+\panel{cool}{The modular window saved 8--11 updates on these cases. The setup cost exceeded the savings in this implementation. The unaccelerated halver works unchanged without it.}
+
+\clearpage
+\chapterpage{04\quad /\quad PRODUCT BITS}{What reading one more bit actually does}
+Theorem 1 can consult the whole product in its membership test. Its counter can jump straight to 1. A filter that sees only a leading prefix of $N$ has a different task.
+
+\heading{An exact filter for integer pairs}
+Let $u$ be the known prefix, with $k$ unread bits. The products still possible as bit strings form $[L,U]=[2^ku,2^k(u+1)-1]$. Let $C(u)$ contain every sum $s$ for which $L\le a(s-a)\le U$ for some integer $2\le a<s/2$. The two factors need not be prime here.
+
+For a proposed sum reject $s<5$ or $s^2<4L$. Otherwise compute
+\[
+ a_0=\max\left(2,\left\lceil\frac{s-\lfloor\sqrt{s^2-4L}\rfloor}{2}\right\rceil\right).
+\]
+Since $a(s-a)$ increases up to $s/2$, this is the smallest allowed integer reaching $L$ if it is below $s/2$. It suffices to test $2a_0<s$ and $L\le a_0(s-a_0)\le U$. Membership and prefix updates cost polynomial time. The last prefix gives precisely $\{S\}$ under the promise. For $91=(1011011)_2$, the successive counts are
+\[
+ 49,\quad33,\quad23,\quad13,\quad8,\quad6,\quad1.
+\]
+
+\heading{Three certified 2,048-bit examples}
+Each row uses a different $N=pq$ with $N\equiv1\bmod 2^{21}$. The second product $N+h$ shares the stated prefix. Both primes are 1,024 bits.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{}r@{\extracolsep{\fill}}rrl@{}}
+\toprule
+Known bits & $h$ & Lower bound for $|C(u)|$ & Extra constraint retained\\
+\midrule
+2,047 & $-1$ & $22\cdot2^{127}$ & Same leading bits\\
+2,046 & $2$ & $2^{127}$ & Odd factors\\
+2,033 & $18{,}480$ & $2^{124}$ & Same product residue mod $18{,}480$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The certificate supplies $D\mid N+h$ with $(N+h)/D>S$. For each divisor $a>1$ of $D$, the sum $a+(N+h)/a$ exceeds $S$ and decreases strictly with $a$ since $D<\sqrt{N+h}$. Including $S$ gives at least $\tau(D)$ sums. In the first row $D$ is $2^{21}$ times a product of 127 distinct odd primes. In the other rows it is a product of 127 or 124 distinct odd primes. For the last row all except possibly the sum from $a=13$ also pass the initial window on page 3.
+
+\panel{cool}{\textbf{Prime pairs give a different obstruction.} At 2,047 known bits the two possible products are $N-1$ and $N$. The former is divisible by 4, so it cannot be the product of two distinct primes. The final bit therefore takes the true prime-sum count from 1 to 1. For integer pairs the first row takes at least $22\cdot2^{127}$ sums to 1. Neither rule halves the count.}
+
+\clearpage
+\chapterpage{05\quad /\quad ROBUST SEARCH}{A halver that tolerates wrong answers}
+We now study a different model. An external source answers whether $q\le c$ for thresholds chosen adaptively. If $0<c\le\sqrt N$, the correct answer is equivalent to $cS\ge N+c^2$. For $c>\sqrt N$ the answer is yes. The restriction on $c$ follows by factoring $c^2-cS+N=(c-p)(c-q)$.
+
+\heading{Weighted cuts}
+Partition the possible odd values of $q$ into $M$ ordered bins. Solve even inputs directly. With $n$ questions and at most $T$ incorrect replies, give a bin with $e$ contradictions and $r$ questions left the weight
+\[
+ W(r,e)=\sum_{j=0}^{T-e}\binom rj,\qquad
+ \Delta(r,e)=\binom{r-1}{T-e}.
+\]
+Take out-of-range coefficients and empty sums as zero. The weights of a bin after a consistent and an inconsistent reply add to its old weight by Pascal's identity. Their difference is $\Delta(r,e)$. Thus moving a cut past a bin increases the total weight for the left reply by that bin's $\Delta$ and decreases the other by the same amount.
+
+Choose the bin boundary nearest half the total $\Delta$ in cumulative $\Delta$ weight. Since a boundary lies within half a crossing weight of the target, the heavier successor weighs at most half the previous total plus
+\[
+ \tfrac12 D_r,\qquad D_r=\binom{r-1}{\min(T,\floor{(r-1)/2})}.
+\]
+Increment the contradiction count on the side inconsistent with the reply. Discard bins above budget. The true bin can never be discarded under the assumption.
+
+\panel{mist}{\tagline{THEOREM 2 \quad / \quad FINAL LIST SIZE}
+At $r=0$ every live bin weighs 1. Unrolling the preceding recurrence bounds the number of remaining bins by
+\[
+ B=\floor{\frac{M\sum_{j=0}^T\binom nj+\sum_{r=1}^n2^{n-r}D_r}{2^n}} .
+\]
+The guarantee permits adversarial placement of the errors. No independence is needed.}
+
+\heading{A compact implementation}
+Store consecutive bins with the same contradiction count as a run, with their endpoints. Each question splits at most one run. Only $n+1$ runs are needed, even if $M$ is exponential. A cut inside a run follows from integer division by its common positive weight. The binomial table, run updates and all endpoints have polynomial cost in $b$ when $n=b-1$. This uses the classical search-with-errors framework [1].
+
+\clearpage
+\chapterpage{06\quad /\quad BIN RECOVERY}{Recovering a factor from a short interval}
+The purpose of a bin is to stop asking questions while several possible integers remain. Use the small-root idea of Coppersmith [2] and the lattice reduction bound of Lenstra, Lenstra and Lovász [3].
+
+\heading{Bin widths from public information}
+For each $1\le h<\ceil{b/2}$, split $[2^h,2^{h+1})$ into bins of width $2^{w_h}$. Width 2 is always allowed since it contains one odd integer. For a chosen dimension $d\ge2$, admit $2\le w\le h$ if some $k\in\{1,\ldots,d-1\}$ satisfies
+\[
+ \frac{\ceil{\log_2 d}}2+\frac{d-1}{4}
+ +\frac{b k(k+1)}{2d}+\frac{(w-1)(d-1)}2 < hk. \tag{1}
+\]
+Take the largest admitted width, retaining one such $k$. From
+\[
+ M=\sum_{h=1}^{\ceil{b/2}-1}2^{h-w_h}
+\]
+and its partial sums, compute bin endpoints without listing the bins. Comparing (1) after multiplication by $4d$ avoids all floating-point error.
+
+\heading{A lattice with a provable root}
+Let $A$ be the center of a bin of width $2^w>2$, and put $X=2^{w-1}$. Build the lattice of coefficient rows for
+\[
+ N^{\max(k-j,0)}(A+Xz)^j,\qquad 0\le j<d.
+\]
+It is triangular with determinant $N^{k(k+1)/2}X^{d(d-1)/2}$. For the bin containing $q$, substitution of $z_0=(q-A)/X$ gives an integer multiple of $q^k$ in every row. The same is true for every lattice vector.
+
+LLL with classical parameter $3/4$ returns a nonzero coefficient vector $g$ of Euclidean length at most $2^{(d-1)/4}$ times the determinant to power $1/d$. Since $|z_0|\le1$, Cauchy--Schwarz and (1) yield
+\[
+ |g(z_0)|\le\sqrt d\,\lVert g\rVert_2<2^{hk}\le q^k .
+\]
+Consequently $g(z_0)=0$. The coefficients of $g(u/X)$ are integers because column $i$ is divisible by $X^i$. Find its integer roots, add $A$ and verify divisibility and the sum.
+
+\vfill
+\panel{cool}{The implementation checks the basis transformation and $d\lVert g\rVert_2^2<2^{2hk}$ exactly. For $d=16$ and $h=1023$, it uses $k=7$, $w=477$. A bin then contains $2^{476}$ odd integers, yet a successful polynomial has at most 15 distinct integer roots.}
+\clearpage
+\chapterpage{07\quad /\quad 2,047 REPLIES}{How many errors can the decoder handle?}
+\panel{mist}{\tagline{THEOREM 3 \quad / \quad CONDITIONAL RECOVERY}
+For every odd 2,048-bit product of distinct primes, 2,047 adaptive threshold replies with at most 421 errors suffice for the dimension-16 decoder. There are at most 23 surviving bins. At dimension 128, the proof allows 436 errors and at most 24 bins. The input to this theorem includes the replies.}
+
+\heading{An integer certificate}
+Choose $T$ as the largest integer satisfying $M\sum_{j=0}^T\binom nj\le 2^n$, for $n=2047$. Evaluate the exact bound on page 5. The two contributions shown here are rounded only for display. Their sum is rounded down using integer arithmetic in the verifier.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{}r@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+Dimension & Bits of $M$ & Errors $T$ & Volume & Cut rounding & Max.\ bins\\
+\midrule
+1 &1,023&227&0.9157&17.0288&17\\
+4 &686&357&0.9776&21.3425&22\\
+8 &589&402&0.7488&22.6450&23\\
+16 &551&421&0.6642&23.1730&23\\
+32 &534&430&0.9321&23.4190&24\\
+64 &526&434&0.6252&23.5275&24\\
+128&522&436&0.5239&23.5815&24\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Dimension 1 uses width 2 throughout. Theorem 2 keeps the true bin and bounds the list. Page 6 then recovers $q$ and verifies $p=N/q$. The choice of $T$ gives a sufficient guarantee. No optimality claim is made.
+
+\heading{Uniform cost and direct tests}
+For general bit lengths take $n=b-1$ and the same volume rule. Since $D_r\le2^{r-1}$, the final bound is at most $1+n/2$. All lattice dimensions and entry lengths are polynomial when $d$ is polynomial in $b$. Lattice reduction and integer root finding have polynomial bit complexity [3]. The work to produce each threshold reply must be charged separately.
+
+We ran four schedules at dimensions 1, 4, 8 and 16. The harness used the known smaller prime to give replies, flipping exactly $T$ answers at the beginning, at the end, evenly throughout or at seeded positions. All 16 runs succeeded. The four dimension-16 runs had a median of 7.60 seconds for the two timed phases combined. The dimension-128 result is an integer bound only.
+
+\vfill
+\panel{warm}{The actual task still requires a comparison source using $N$ alone. For this guarantee, 1,626 correct answers among the 2,047 specific adaptive replies suffice. A claim about average accuracy over unrelated inputs is insufficient.}
+
+\clearpage
+\chapterpage{08\quad /\quad MODULAR TESTS}{A limit on universal congruences}
+Let $X=2^{1024}$, $H=2048$ and let $\mathcal P$ be exactly the set of primes through 109. The following result concerns a fixed polynomial test valid on every pair in a size class. The degree means total degree in the two variables.
+
+\panel{mist}{\tagline{THEOREM 4 \quad / \quad INTERPOLATION ON UNITS}
+Suppose $F\in\mathbb Z[U,V]$ has degree at most 2,047 and
+\[
+ F(pq,p+q)\equiv0\bmod \ell^a
+\]
+for every pair of distinct 1,024-bit primes with a 2,048-bit product. Here $\ell\in\mathcal P$ and $a\ge1$ is arbitrary. The congruence then holds for every pair of integers $x,y$ coprime to $\ell$, with arguments $(xy,x+y)$.}
+
+\heading{A certified grid}
+For each $\ell$, let $m_\ell$ be the smallest power of $\ell$ with at least $H$ unit residues. Let $u_i=i+1+\floor{i/(\ell-1)}$ for $0\le i<H$. These are the first $H$ positive integers coprime to $\ell$. We constructed two sets of $H$ primes, one in $[3X/4,7X/8)$ and one in $[7X/8,X)$. In each set the prime at index $i$ is congruent to $u_i\bmod m_\ell$ for every $\ell$ simultaneously. Their 4,194,304 cross-products all satisfy the hypothesis. Page 9 gives the certificates.
+
+\heading{Proof by interpolation}
+Fix $\ell$. For every $j$ up through the exponent of $m_\ell$, these primes distribute among the unit classes modulo $\ell^j$ with counts differing by at most 1. This follows by cycling through the units. At higher powers all $H$ residues remain distinct.
+
+For a list $z_1,\ldots,z_H$, the $\ell$-adic valuation of $\prod_{i<j}(z_j-z_i)$ counts equal-residue pairs summed over all positive powers of $\ell$. At a fixed power it is minimized by balanced counts, by convexity of $\binom{k}{2}$. Each grid list therefore minimizes this valuation over all lists of units.
+
+In a Lagrange interpolation weight, replacing one node by another unit divides the new Vandermonde product by the old one. Its denominator after cancellation is prime to $\ell$. A repeated node gives weight zero or one as appropriate. The polynomial $F(xy,x+y)$ has degree below $H$ in each variable. Interpolating on the two lists expresses every unit-pair value as a linear combination of grid values with such denominators. All the values are consequently divisible by $\ell^a$. $\square$
+
+\clearpage
+\chapterpage{09\quad /\quad OBSTRUCTION}{More than \texorpdfstring{$2^{974}$}{2 to the power 974} sums survive}
+Take an odd product from the preceding population with $X^2/2\le N<7X^2/8$. Every grid product meets these bounds. Consider the entire feasible interval for the sum of two real factors in $[X/2,X]$,
+\[
+ I=[2\sqrt N,\ X+N/X].
+\]
+Its length is $(X-\sqrt N)^2/X>X/256=2^{1016}$ since $\sqrt{7/8}<15/16$. Thus $I$ contains at least $2^{1016}$ integers.
+
+\heading{Enough compatible residues}
+For each prime $\ell\ge5$ in $\mathcal P$, the map $x\mapsto x+N/x$ on units modulo $\ell$ has at most two preimages per sum. Remove the at most two $x$ with $x^2=N$. At least $(\ell-3)/2$ sums with simple roots remain. They lift to every power by Hensel's lemma applied to $z^2-sz+N$.
+
+At 2 there are at least two usable classes modulo 128, and at 3 at least two modulo 27. The finite check in \texttt{tests.py} visits every unit $N$ in these two rings. For every unit $z$ it takes $s=z+N/z$ and keeps $s$ when $\gcd(2z-s,m)^2<m$, with $m=128$ or 27 respectively. The residual is divisible by $m$, so its valuation exceeds twice the derivative valuation. This guarantees a root at every precision for any lift of $s$ in that class.
+
+\heading{Combining the tests}
+Put $P=\mathcal P\setminus\{2,3\}$. By the Chinese remainder theorem each complete period of length $L=128\cdot27\prod_{\ell\in P}\ell$ has at least $K=4\prod_{\ell\in P}\big((\ell-3)/2\big)$ admissible sums, where each factor in the product is $(\ell-3)/2$. Theorem 4 applied at the local roots shows that all such sums pass every congruence of the stated type. Exact integer arithmetic gives
+\[
+ \floor{2^{1016}/L} K>2^{974}.
+\]
+The argument permits arbitrarily many simultaneous tests. It does not address different moduli, arbitrary Boolean decisions or higher-degree polynomials.
+
+\vfill
+\panel{cool}{\tagline{HOW THE 4,096 PRIMES ARE CERTIFIED}
+Each grid prime has the form $z=1+kR$, $R=2^{521}-1$. The verifier checks $R$ by Lucas--Lehmer, then $R^2>z$, $2^{z-1}\equiv1\bmod z$ and $\gcd(2^k-1,z)=1$. For every prime divisor of $z$ the order of 2 must contain a factor $R$. Such a divisor exceeds $\sqrt z$, so $z$ is prime. The grid is test evidence, separate from the halver's input.}
+
+\clearpage
+\chapterpage{10\quad /\quad LINEAR UPDATES}{A limit on linear summaries}
+Consider the earlier filters $Z_m(D)=(D/r)$, a Jacobi symbol with $r$ the largest divisor of $m$ coprime to $2D$. A mask accepts when $Z_m=1$. Here $D=x^2-N$ and $x$ is a candidate half-sum. We analyze exact interval queries after arbitrary sequences of 2,047 such masks.
+
+\heading{A short interval and distinct squarefree parts}
+For any odd 2,048-bit product of two distinct primes, $(\sqrt N,3\sqrt{N/8}]$ contains more than $2^{1019}+2$ and fewer than $2^{1020}$ integers. Split these as evenly as possible. Take a half $J$ containing no true half-sum, so $2^{1018}<|J|\le2^{1019}$. This is an existence proof. All $D$ in $J$ are nonsquares.
+
+Write $x^2-N=dy^2$ with $d$ squarefree and $y>0$. Then $y$ is a unit modulo $N$, as a common prime would also divide $x$ and its square would divide $N$. The root $x/y$ of $d$ modulo $N$ has at most four possibilities. Let $\alpha=(x+y\sqrt d)/\sqrt N\in(1,\sqrt2]$. For two solutions with the same root set $U=\alpha/\alpha'>1$ after ordering. For opposite roots use $U=\alpha\alpha'>1$. In both cases $U+1/U=2(xx'\mp dyy')/N$ is an even integer above 2. This contradicts $U\le2$. Thus each $d$ occurs at most twice. There are more than $2^{1017}$ classes.
+
+\heading{An identity matrix across the middle cut}
+For uniform $1\le m\le2^{12b+16}$, individual sign bias and pair-product bias for distinct classes are at most $\delta=2^{-2b-4}$ by page 11. Condition a mask on keeping one chosen representative. The chance it also keeps a candidate of another class is at most $(1+3\delta)/(2(1-\delta))$, by expanding the two indicators. With 1,023 independent conditioned masks, the union bound over $J$ is below $2^{1019}2^{-1022}=1/8$.
+
+Thus for each class $i$ there is a prefix $L_i$ of length 1,023 keeping its representative alone among classes, and likewise a suffix $R_i$ of length 1,024 keeping the same representative. For $L_iR_j$ the nonemptiness matrix is the identity. The count matrix is diagonal with entries 1 or 2.
+
+\vfill
+\panel{mist}{\tagline{THEOREM 5 \quad / \quad EXACT LINEAR SUMMARIES}
+An affine state update with $D_0$ real coordinates and affine output for these counts or indicators requires $D_0+1>2^{1017}$. Appending the constant 1 makes every suffix output a linear form on the prefix state, so the matrix has rank at most $D_0+1$. This assumes exact answers on every mask sequence. It leaves nonlinear methods and success on most random sequences open.}
+\clearpage
+\chapterpage{11\quad /\quad EVIDENCE}{What the product alone recovered}
+If $g$ divides both $p-1$ and $q-1$, then $g^2$ divides $(p-1)(q-1)=N+1-S$. For $g^2>S$ the least residue of $N+1$ modulo $g^2$ gives the answer. Every proposed sum is checked. This is a separate shortcut. The fixed test uses the known grid parameter $R=2^{521}-1$, so $R^2>S$ for every grid pair.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+\toprule
+Synthetic population & Products & Fixed $R$ & Wider search\\
+\midrule
+Full grid &4,194,304&4,194,304&not run\\
+Grid subset &16&16&16\\
+Shared power of 5 &16&0&16\\
+Independent chains &32&0&0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The grid subset belongs to the first row. The full run checked each cross-product directly, with shared factors across rows and columns. The wider search tries powers of $2,3,5,7,11$ and $\gcd(N-1,2^j-1)$ for $b/4<j\le\floor{b/2}+1$. These choices include the designed patterns. Both routines receive only $N$ and use constants chosen from the construction. The independent group used 64 different certified primes from independent seeded streams. Success on the grid does not predict success elsewhere.
+
+\heading{Bias estimate used on page 10}
+Take a nonsquare $D$ or a nonsquare product $DE$ of two discriminants, and set $A=2D$ or $2DE$ respectively. Write $m=uv$ with $u$ supported on the primes of $A$ and $v$ coprime to $A$. For fixed $u$ the sign or sign product is a constant sign times $(D/v)$ or $(DE/v)$. By quadratic reciprocity the latter is nonprincipal on units modulo $4A$. For an odd prime with odd exponent choose a nonresidue there and 1 at the other odd primes and modulo 8. If the only odd exponent is at 2, use 5 modulo 8 and 1 at all odd primes. Thus each period sums to zero on units. With $T=2^{12b+16}$ the absolute bias is bounded by
+\[
+ T^{-1}\sum_u \min(T/u,4A)
+ \le \sqrt{4A/T}\prod_{\ell\mid A,\ \ell\text{ prime}}(1-\ell^{-1/2})^{-1}
+ \le 8A/\sqrt T <2^{-2b-4}.
+\]
+After division by $\sqrt\ell$, only the factors at 2 and 3 exceed 1 and together they are below 4. Also $A<2^{4b+1}$.
+
+\vfill
+\panel{cool}{\tagline{BACKGROUND AND REPRODUCTION}
+\small
+[1] Rivest et al., \href{https://people.csail.mit.edu/rivest/pubs/RMSKW80.pdf}{\emph{Coping with Errors in Binary Search}} (1980).\\
+{}[2] Coppersmith, \href{https://cr.yp.to/bib/2001/coppersmith.pdf}{\emph{Finding Small Solutions to Small Degree Polynomials}} (2001).\\
+{}[3] Lenstra, Lenstra and Lovász, \href{https://www.math.cmu.edu/users/af1p/Teaching/AdditiveCombinatorics/LLLL.pdf}{\emph{Factoring Polynomials with Rational Coefficients}} (1982).\\
+The companion archive includes code, integer bounds, witnesses and measurements.}
+\end{document}

@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## What 2,047 halvings can guarantee
+
+[Research and experiments](sawtooth-sum/halving-2047/) · [Paper](sawtooth-sum/halving-2047/paper.pdf) · [Reproduce the tests](sawtooth-sum/halving-2047/checks.zip)
+
+A counter can reach one position without revealing the surviving prime sum. The decoder needs additional comparison answers, and the paper gives explicit error budgets.
+
 ## A compact filter for prime sums
 
 [Reading page](sawtooth-sum/compact-sum-filter/) · [Original paper](sawtooth-sum/compact-sum-filter/paper.pdf) · [Mixed congruences](sawtooth-sum/compact-sum-filter/extension.pdf) · [Bit explorer](sawtooth-sum/compact-sum-filter/explorer.html) · [Code and data](sawtooth-sum/compact-sum-filter/extension.zip)

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Dom the Developer">
+<link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/sawtooth-sum/halving-2047/">
+<title>What 2,047 halvings can guarantee | Dom the Developer</title>
+<style>
+:root{--ink:#142c43;--teal:#006b61;--rule:#cbd9dc}
+*{box-sizing:border-box}
+body{max-width:49rem;margin:auto;padding:clamp(1.1rem,5vw,3rem);font:1.12rem/1.65 Georgia,serif;color:var(--ink);background:#fff}
+a{color:var(--teal);text-underline-offset:.15em}
+nav,footer,.tag,table,.links,small{font:.94rem/1.55 system-ui,sans-serif}
+.tag{color:var(--teal);font-weight:650;margin:3rem 0 .6rem}
+h1,h2{line-height:1.1;text-wrap:balance}h1{font-size:clamp(2.2rem,6vw,3.7rem);margin:.5rem 0 1rem}h2{margin-top:2.2rem}
+aside{background:#ecf5f3;padding:.7em 1em;border-left:3px solid var(--teal)}
+.links{border-block:1px solid var(--rule);padding:1rem 0;display:flex;flex-wrap:wrap;gap:.6rem 1.3rem;font-weight:600}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.48rem;border-bottom:1px solid var(--rule);vertical-align:top}
+footer{margin:3rem 0 1rem;border-top:1px solid var(--rule);padding-top:1rem}
+sup{line-height:0}a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+</style></head>
+<body>
+<nav><a href="../../">Factorization</a> &nbsp; / &nbsp; <a href="../">Prime sums</a></nav>
+<main>
+<p class="tag">Dom the Developer &nbsp; / &nbsp; 14 December 2026</p>
+<h1>What 2,047 halvings can guarantee</h1>
+<p>Start with a 2,048-bit product of two distinct primes. Can one more bit of the product eliminate exactly half the possible sums?</p>
+<div class="links"><a href="paper.pdf">Read the paper</a><a href="paper.tex">LaTeX</a><a href="checks.zip">Code and data</a><a href="SHA256SUMS">Checksums</a></div>
+<h2>Three meanings of a step</h2>
+<table><thead><tr><th>Operation</th><th>What follows</th></tr></thead>
+<tbody>
+<tr><td>Update a count</td><td>The implicit set goes from 2<sup>2047</sup> positions to one. Testing membership uses the entire input.</td></tr>
+<tr><td>Read a product bit</td><td>The number of compatible prime sums can stay at one. For integer pairs the same final bit can remove more than 2<sup>127</sup> sums.</td></tr>
+<tr><td>Obtain a comparison</td><td>With 2,047 specific adaptive replies, up to 421 errors are allowed by the tested decoder. Its simulator knows a factor.</td></tr>
+</tbody></table>
+<h2>A small example</h2>
+<p>For 91 = 13 × 7, the true sum is 20. As the leading bits of 1011011 are disclosed, the counts of distinct sums from integer pairs are 49, 33, 23, 13, 8, 6 and 1. The artificially sized sets instead have 64, 32, 16, 8, 4, 2 and 1 positions.</p>
+<aside>A membership test can check a proposed sum at the end. Computing the surviving sum from the product alone in polynomial time remains unresolved here.</aside>
+<h2>What the tests establish</h2>
+<p>A known divisibility pattern gave the sum for all 4,194,304 products in a deliberately structured grid of 4,096 primes. The same shortcut missed all 32 separately generated controls. The reproduction package includes prime certificates and the separate comparison simulator.</p>
+</main>
+<footer><a href="https://domthedeveloper.com/">Dom the Developer</a> · <a href="https://github.com/DomTheDeveloper/math/tree/main/problems/rsa/sawtooth-sum/halving-2047">Source on GitHub</a></footer>
+</body></html>
