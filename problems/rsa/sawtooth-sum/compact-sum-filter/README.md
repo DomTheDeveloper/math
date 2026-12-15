@@ -15,7 +15,7 @@ For a promised product $N=pq$ of two distinct primes with $p>q$, the goal is to 
 
 The prefix and suffix of the product fit in linear space. The first paper gives polynomial-time updates and a polynomial-time membership test for a set that allows intermediate composite factors. Its final set contains one sum. Finding that sum efficiently is a separate problem. The small explorer enumerates exact prime pairs for 3 to 12 bits to show why genuine sums need not halve at each bit. Only the explorer and the verification scripts use such enumeration.
 
-For $N$ coprime to 6, let $A=\lceil2\sqrt N\rceil$. Let $L$ be the largest divisor of $\operatorname{lcm}((p-q)^2,(p-1)(q-1))$ having no prime factors except 2 and 3. For positive integer budget $K$, the variable window succeeds exactly when
+For $N$ coprime to 6, let $A=\lceil2\sqrt N\rceil$. Let $L$ be the largest divisor of the least common multiple of $(p-q)^2$ and $(p-1)(q-1)$ that has no prime factors except 2 and 3. For positive integer budget $K$, the variable window succeeds exactly when
 
 $$p+q-A < KL.$$
 
@@ -31,7 +31,7 @@ python3 -B all_families.py --variable 665407
 python3 -B all_families.py 119
 ```
 
-The sums are 402, 1,672 and 24, respectively. Both bounded modes stop when they exhaust their search. Default mode tries the fixed window and the gap test and then uses [Lehman's method](https://doi.org/10.1090/S0025-5718-1974-0340163-2). This guarantees recovery for all promised products with worst-case bit cost $O(N^{1/3}\operatorname{poly}(b))$ for a $b$-bit input. Large unrestricted cases can be infeasible.
+The sums are 402, 1,672 and 24, respectively. Both bounded modes stop when they exhaust their search. Default mode tries the fixed window and the gap test and then uses [Lehman's method](https://doi.org/10.1090/S0025-5718-1974-0340163-2). This guarantees recovery for all promised products with worst-case bit cost bounded by $N^{1/3}$ times a polynomial in the input bit length $b$. Large unrestricted cases can be infeasible.
 
 ## Tests at budget one
 
