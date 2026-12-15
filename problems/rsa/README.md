@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## A compact filter for prime sums
+
+[Reading page](sawtooth-sum/compact-sum-filter/) · [Original paper](sawtooth-sum/compact-sum-filter/paper.pdf) · [Mixed congruences](sawtooth-sum/compact-sum-filter/extension.pdf) · [Bit explorer](sawtooth-sum/compact-sum-filter/explorer.html) · [Code and data](sawtooth-sum/compact-sum-filter/extension.zip)
+
+The variable window recovers 105,885 of 219,587 distinct-prime products below 2²⁰ at budget one. A separate classical completion step covers every promised input with exponential worst-case cost in bit length.
+
 ## How much of the product is enough?
 
 [Reading page](sawtooth-sum/fast-sawtooth/) · [Paper](sawtooth-sum/fast-sawtooth/paper.pdf) · [LaTeX](sawtooth-sum/fast-sawtooth/paper.tex) · [Checks](sawtooth-sum/fast-sawtooth/checks.zip)
