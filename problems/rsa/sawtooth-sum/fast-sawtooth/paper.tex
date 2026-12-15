@@ -1,0 +1,286 @@
+\documentclass[letterpaper,11pt]{article}
+\usepackage[left=.86in,right=.86in,top=.94in,bottom=.92in,headheight=22pt,headsep=15pt,footskip=28pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,tikz,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\definecolor{ink}{HTML}{152D46}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{wine}{HTML}{9C4240}
+\definecolor{amber}{HTML}{AD5307}
+\definecolor{muted}{HTML}{465D72}
+\definecolor{edge}{HTML}{B7CDD1}
+\definecolor{pale}{HTML}{E8F5F2}
+\definecolor{blue}{HTML}{1A60AC}
+\hypersetup{pdftitle={Fast sawtooth coordinates},pdfauthor={Dom the Developer},pdfsubject={Short prefixes, unrestricted counts and measured costs},colorlinks=true,urlcolor=teal,linkcolor=teal}
+\newcommand{\topic}{Overview}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}PRIME-PAIR SAWTOOTH\quad /\quad RESEARCH NOTE}
+\fancyhead[R]{\sffamily\color{muted}\small\topic}
+\fancyfoot[L]{\sffamily\small\color{muted}Dom the Developer\qquad 14 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\bfseries\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{edge}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{1.8em}
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\hd}[3]{\clearpage\renewcommand{\topic}{#2}\pdfbookmark[1]{#3}{part#1}%
+{\sffamily\bfseries\fontsize{21}{25}\selectfont\color{ink}{\color{teal}#1}\quad #3\par}\smallskip}
+\newcommand{\sub}[1]{\par\addvspace{9pt}{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\kw}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\focus}[1]{\par\addvspace{7pt}\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{%
+\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\color{ink}#1\end{minipage}}\par\endgroup}
+\newcommand{\capline}[1]{\par{\small\color{muted}#1\par}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\bit}{\operatorname{bits}}
+\newcommand{\li}{\operatorname{li}}
+\newcommand{\isq}{\operatorname{isqrt}}
+\newcommand{\soft}{\widetilde O}
+\newcommand{\ind}{\mathbf 1}
+\linespread{1.06}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\hd{1}{Main results}{How much of the product is enough?}
+{\sffamily\large Fast sawtooth coordinates for restricted and unrestricted prime pairs\par}
+\smallskip
+Let $N=pq$ with primes $p>q$. Write $r=\pi(p)$ and $s=\pi(q)$ for their ranks among the primes, and $\tau(j)=j(j-1)/2$. In the row for $p$, the four vertical lines have horizontal coordinates
+\[
+ L=\tau(r-1)+1,\quad V=\tau(r-1)+s,\quad T=\tau(r),\quad R=T+1.
+\]
+The row determines $L,T,R$. The location $V$ inside it also needs $s$. The earlier jump $J=(N-1)V+T$ packages the two positions in one integer.
+
+\focus{\kw{Sharp distinction at 2,048 bits.} On one explicit family, 36 leading bits suffice to recover the row, and 35 cannot suffice. Across all distinct-prime products, two inputs sharing 2,047 leading bits have disjoint sets of guides. A fast method using the full input remains possible. This work does not establish one for exact unrestricted recovery.}
+
+\sub{What was measured}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Input and condition & Result & Time per call\\ \midrule
+2,048 bits, fixed ratio band & Exact row under the promise & $11.81\,\mu$s\\
+2,048 bits, varying ratio band & Exact row under the promise & $26.55$--$30.01\,\mu$s\\
+2,048 bits, both primes 1,024 bits & $rs$ within $1.20\cdot10^{-7}$ relative & $25.71\,\mu$s\\
+2,048 bits, any prime sizes & Bounds for $rs$ and all guides & $1.43\,\mu$s\\
+48 bits, two 24-bit primes & Exact four guides and jump & $1.30$ ms\\
+\bottomrule
+\end{tabular*}
+\capline{Medians of warm batches on x86-64. The first two rows time integers bounding the unknown promised products. Those inputs include some full-jump tasks. They do not demonstrate recovery on a numerical 2,048-bit product with known exact ranks. The next three rows use actual products.}
+
+\sub{Reading the claims}
+A prefix means the leading bits of $N$, including its first 1. This differs from receiving leading bits of an unknown answer. Each restricted theorem takes only $N$ as numerical input, with the family known in advance. No membership test is assumed or provided. The prime estimates used here are unconditional.
+
+The accompanying archive contains the detailed inequalities, source code, individual integer certificates, timing samples and reproduction instructions. The next pages give the formulas and the main proofs, including where exact evaluation still costs too much.
+
+\begin{center}
+\begin{tikzpicture}[x=1.13cm,y=.0137cm]
+\draw[edge] (0,0)--(6,0);
+\foreach \a/\b in {1/L,4/V,5/T,6/R}{
+  \draw[blue,line width=.68pt] (\a,0)--(\a,156);
+  \node[below,blue,font=\footnotesize] at (\a,-1) {$\b$};
+}
+\draw[wine,line width=.95pt] (0,91)--(6.15,91);
+\draw[ink,line width=.95pt] (0,77)--(1,26)--(2,39)--(3,65)--(4,91)--(5,143)--(6,34);
+\foreach \a/\b in {0/77,1/26,2/39,3/65,4/91,5/143,6/34}
+    \fill[ink] (\a,\b) circle (1.5pt);
+\fill[wine] (4,91) circle (2.4pt);
+\node[anchor=west,align=left,text width=5.05cm,ink,font=\small] at (6.42,76)
+  {\kw{A visible row at $N=91$}\\[3pt]The prime 13 has rank 6. Its row starts at 11 and peaks at 15. The prime 7 picks out position 14, on the red line.};
+\end{tikzpicture}
+\end{center}
+\hd{2}{Restricted families}{A row in one calculation}
+Set $b\ge1024$, $Y=2^b$ and $H=32\lfloor 2^{b-42}/b\rfloor$. At $b=1024$ this spacing is $2^{977}$. Let $P_i$ denote prime number $i$. In this section
+\[
+ r=mH,\quad s=3r/4+\delta,\quad N=P_rP_s
+\]
+for integer $m,\delta$. Both primes have $b$ bits and their product has $2b$ bits by the bounds below. The initial version of this family used bisection.
+
+\sub{A direct formula}
+Read $k$ leading bits, and let $u=(\lfloor 2^kN/Y^2\rfloor+1/2)2^{-k}$ be the midpoint of the resulting bin. With natural logarithms, set
+\[
+ K(v)=\sum_{i=0}^{7}\frac{i!}{v^{i+1}},\qquad
+ x=b\log 2+\tfrac12\log u,\qquad
+ w=\frac{\log(4/3)}{2(1-1/x-1/x^2)}.
+\]
+\focus{Recover $m$ by rounding $M=2^{37}\sqrt{\tfrac43 u\, b^2 K(x+w)K(x-w)}$ to the nearest integer. Multiply by $H$ to get $r$ and evaluate the three row coordinates. If $\delta=0$ is known, this also gives $s$ and the fourth guide.}
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Range of $m$ in billions & Maximum $|\delta|$ & Prefix & Error in $M$\\ \midrule
+168 through 196 & $H/32$ & 39 bits & $<0.484$\\
+164 through 198 & $H/4$ & 44 bits & $<0.495$\\
+\bottomrule
+\end{tabular*}
+
+\sub{Why the rounding works}
+Write $t=b/1024$. Rosser and Schoenfeld [1] give $707tr<p<710tr$ and the corresponding bounds for $q,s$. By eight integrations by parts and [2], the absolute log error of $v K(\log v)$ as an approximation to $\pi(v)$ is below $1.614\cdot10^{-12}$ on this block. The parameter $w$ estimates $\tfrac12\log(p/q)$ within $4\cdot10^{-9}$. The two factors in the radical respond in opposite directions to a small change in $w$. The residual effect is controlled by $(\log K)''(v)<2/v^2$.
+
+With 80 fractional bits and integer square root, the total error is at most
+\[
+ .667|\delta|/H+1.001\left(1.63\cdot10^{-12}m_{\max}
+ +\frac{1.001\cdot 2^{94-k}}{3\cdot707^2m_{\min}}\right).
+\]
+Both bounds include truncation. The complete derivation is in \texttt{fastband/proof.md}. The 44-bit method took $11.806$ versus $8{,}488.270$ microseconds per call on the same 48 older enclosure endpoints, a factor of $719$ after rounding.
+
+\hd{3}{Restricted families}{An optimal 36-bit prefix}
+The ratio of the ranks can vary considerably. Retain $r=mH$ and put
+\[
+ A=805\cdot10^9,\quad h(m)=5m-A,\quad
+ s=h(m)H+\delta,\qquad 183\cdot10^9\le m\le197\cdot10^9 .
+\]
+Here $s/r$ ranges from about $0.601$ to $0.914$. Three versions trade leading bits for the allowed displacement of the smaller rank.
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Leading bits & Maximum $|\delta|$ & Enclosure checks & Time per call\\ \midrule
+36 & $13H/16$ & 80 of 80 & $30.01\,\mu$s\\
+37 & $25H/16$ & 80 of 80 & $27.40\,\mu$s\\
+38 & $2H$ & 80 of 80 & $26.55\,\mu$s\\
+\bottomrule
+\end{tabular*}
+
+\sub{Invert a quadratic, then correct twice}
+Use $u,x,K$ from page 2. Begin with $w=0$. In each of three passes set
+\[
+ C=2^{74}u\,b^2K(x+w)K(x-w),\qquad
+ j=\left\lfloor\frac{A+\sqrt{A^2+20C}+5}{10}\right\rfloor .
+\]
+After passes one and two replace $w$ by
+$\tfrac12\log(j/h(j))/(1-1/x-1/x^2)$.
+The final $j$ equals $m$. The code uses fixed-point arithmetic. Forming all outputs, including the optional jump, takes $O(b^2)$ bit operations with ordinary multiplication.
+
+\sub{Separation proof}
+Write $f(m)=mh(m)$. The initial error in $j$ is below 12,000. One correction brings it below 2. After the second, the absolute error in $C$ relative to the target $f(m)$ is bounded by
+\[
+ |C-f(m)|\le c_k f(m)+m|\delta|/H+72.1\cdot10^9\,2^{38-k}+2,
+\]
+where $c_{38}=3.27\cdot10^{-12}$ and $c_{36}=c_{37}=3.31\cdot10^{-12}$. Subtract the nearer midpoint gap $(10m-A)/2-5/4$. The result is convex and negative at both endpoints. Thus rounding is correct everywhere. The initial estimates and rational endpoint checks are in \texttt{slope/proof.md} and \texttt{slope/verify.py}.
+
+\focus{\kw{Why 35 bits fail.} At $b=1024$, $707^2 m(h(m)-2)/2^{94}<N/Y^2<710^2m(h(m)+2)/2^{94}$. The entire interval meets fewer than 13.56 billion bins of width $2^{-35}$. Even $\delta=0$ gives 14,000,000,001 disjoint rows. Two must share a bin.}
+\hd{4}{Unrestricted products}{The last bit can change every line}
+\sub{A pair that differs by exactly one}
+Define
+\[
+ t=(2^{1021}+763677)2^{1024},\quad P=3t+1,\quad Q=2t+1,
+ \qquad A=2P,\quad B=3Q .
+\]
+Then $B=A+1$ and $A$ is even. Both are 2,048-bit numbers and they differ only in their last bit. The two modular equalities
+\[
+ 5^{(P-1)/2}\equiv-1\pmod P,\qquad
+ 3^{(Q-1)/2}\equiv-1\pmod Q
+\]
+are verified in \texttt{collision/verify.py}. For either candidate $x$, the order of its witness modulo every prime divisor of $x$ divides $x-1$ but does not divide $(x-1)/2$. It therefore contains the full power of two dividing $x-1$. Every prime divisor is at least $2^{1024}+1>\sqrt{x}$. This proves both candidates prime.
+
+By [1], $\pi(P)>P/1420$ and $\pi(Q)<Q/1415$ since $2^{2046}<Q<P<2^{2047}$. Set $a=\lfloor P/1420\rfloor$ and $b=\lfloor Q/1415\rfloor+1$. Exact integer comparisons give
+\[
+ \min X_A\ \ge\ \tau(a-1)+1\ >\ \tfrac{11}{5}(\tau(b)+1)\ \ge\ \tfrac{11}{5}\max X_B ,
+\]
+where $X_N=\{L,V,T,R\}$ for input $N$. The separation also exceeds $2^{1536}/4$.
+
+\focus{\kw{Consequence.} A decoder using only the first 2,047 bits cannot always return even one guide of its choice. Allowing absolute error $N^{3/4}/8$ still leaves disjoint acceptable sets. A randomized decoder with the same prefix restriction succeeds with probability at most $1/2$ on at least one of the two inputs.}
+
+\sub{What if both primes have 1,024 bits?}
+With $Y=2^{1024}$ take $3Y/4<p<Y$ and $Y^2/(2p)<q\le11Y^2/(20p)$. Each interval of length $d\ge Y/20$ in this block has more than $d/711$ primes by [2]. Thus there are more than $Y^2/(80\cdot711^2)$ products in $(Y^2/2,11Y^2/20]$, exceeding the number $2^{2027}/20+2$ bounding their possible 2,027-bit prefixes.
+
+A collision must involve different $p$ since at fixed $p$ the product spacing exceeds the bin width $2^{21}$. Every fixed label then differs. At least 2,028 leading bits are necessary for any one fixed label on the balanced domain. These are input restrictions. They give no time lower bound for algorithms using all bits.
+
+\sub{Why this does not settle the full-input question}
+A parity check distinguishes $A$ from $B$ immediately. The obstacle is the loss of the final bit, even for a decoder with unlimited time. Conversely, reading every bit costs only linear time. This example cannot disprove a polynomial-time shortcut that mixes high and low bits of $N$.
+\hd{5}{Unrestricted products}{What can be bounded quickly?}
+\sub{Integer bounds for every 2,048-bit product}
+Let $a=2^{2000}\lfloor N/2^{2000}\rfloor$ and $b=a+2^{2000}$. For every $X\in\{L,V,T,R\}$,
+\[
+ \frac{a}{2\cdot711^2}\le X\le\frac{b^2}{8\cdot1415^2},\qquad
+ \frac{4a}{1419^2}\le rs\le\frac{2b}{3\cdot1412}.
+\]
+For the first interval use $\sqrt N<p\le N/2$, the monotone prime bounds [1] and $(r-2)^2/2\le X\le r^2/2$. For the second, apply the same prime bounds to both factors when $q\ge67$. The denominator product in the lower estimate is maximal at equality. In the upper estimate it is minimal at $q=67$. For smaller $q$ use $1\le s\le2q/3$. The outward rounding is detailed in \texttt{invariant/README.md}.
+
+\sub{How much information is lost?}
+The table brackets the best achievable worst-case relative error $|\widehat x/x-1|$ when the estimator may read between 48 and 1,310 leading bits. Lower bounds use examples with the same 1,310-bit prefix. Upper bounds use just 48 bits.
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Prime sizes & Target & Lower bound & Upper bound\\ \midrule
+Any & $rs$ & $0.991566$ & $0.991621$\\
+Both 1,024 bits & One fixed guide & $0.33263$ & $0.33290$\\
+Both 1,024 bits & $rs$ & $1.19575\cdot10^{-7}$ & $1.20\cdot10^{-7}$\\
+\bottomrule
+\end{tabular*}
+
+Two certified balanced examples have every corresponding guide separated by a ratio above $1.99685$. If two true values have ratio $D>1$, their best common estimate is their harmonic mean and the unavoidable relative error is $(D-1)/(D+1)$. A third example with smaller prime 3 supplies the first row.
+
+For balanced products, write $\ell=\tfrac12\log a$. The estimate
+\[
+ \widehat{rs}=(1+1.1983\cdot10^{-7})\,a K(\ell)^2
+\]
+uses the cancellation of the first derivatives on opposite sides of the midpoint. The second derivative and the explicit remainder control the last row. A further correction in the archive bounds an expression involving the unknown rank ratio.
+
+\focus{The unrestricted interval computation took $1.43\,\mu$s per call on 279 inputs. The balanced estimate took $25.71\,\mu$s on the two balanced certificate examples. Estimating a product of ranks leaves their ratio undetermined.}
+\hd{6}{Exact computation}{Skip the two cumulative sums}
+The discrete jump can be evaluated locally. For $d\ge2$ write
+$\Delta_d=\lfloor N/d\rfloor-\lfloor(N-1)/d\rfloor$. For every product of two distinct primes,
+\[
+ (r,s)=\sum_{2\le d\le\sqrt N}\Delta_d
+    \left(\pi(\lfloor N/d\rfloor),\pi(d)\right).
+\]
+Only $d=q$ contributes. The finite implementation locates the pair with a classical square search [3] and evaluates both prime counts. This avoids computing either cumulative sum. It still pays for finding the contributing term.
+
+\sub{The work behind a call}
+Put $B=\lceil N^{1/3}\rceil$ and test divisors through $B$. If $q>B$, take $m=\lfloor q/B\rfloor$. The pigeonhole approximation theorem applied to $p/q$ gives $1\le i\le m$ and $j\ge1$ with $|ip-jq|\le q/(m+1)<B$. Thus $ij\le N/B^2+m/(m+1)< B+1$. The square $(ip+jq)^2$ lies between $4ijN$ and $4ijN+B^2$. Its difference from $4ijN$ is the square $(ip-jq)^2$. Since $i,j\le B<q$, the associated gcd separates the primes. The search uses $O(B)$ trials by summing the square-root interval lengths.
+
+For $\pi(x)$, store odd counts $S(v)=\lfloor(v-1)/2\rfloor$ at distinct floor quotients of $x$. At each odd prime $l\le\sqrt{x}$ subtract $S(\lfloor v/l\rfloor)-S(l-1)$ in decreasing $v\ge l^2$. This removes exactly those composites with smallest prime $l$. Add the omitted prime 2. Splitting the update count at $l=x^{1/4}$ bounds work by $O(x^{3/4})$ and storage by $O(\sqrt x)$ words. These costs are exponential in input bit length.
+
+\sub{Finite checks against an independent sieve}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Product bits & Prime bits & Matches & Time per call\\ \midrule
+32 & $16+16$ & 64/64 & $29.45\,\mu$s\\
+32 & $24+8$ & 64/64 & $209.05\,\mu$s\\
+40 & $20+20$ & 64/64 & $200.86\,\mu$s\\
+48 & $24+24$ & 64/64 & $1{,}299.10\,\mu$s\\
+\bottomrule
+\end{tabular*}
+\capline{All 219,587 distinct-prime products through $2^{20}$ passed, as did 640 sample trials in ten groups. Times include the Python wrapper, pair search, prime counts, coordinates and jump. Compilation, sample generation and reference checks are excluded. The implementation is capped at 48 bits.}
+
+\begin{center}
+\begin{tikzpicture}[x=.135cm,y=.0116cm]
+\foreach \p in {10,100,1000}{
+  \pgfmathsetmacro{\yy}{100*ln(\p)/ln(10)}
+  \draw[edge] (16,\yy)--(48,\yy);
+  \node[anchor=east,muted,font=\scriptsize] at (15.7,\yy){\p};
+}
+\draw[teal,line width=1.1pt] plot coordinates {(16,26.41) (20,42.49) (24,81.20) (32,146.91) (36,187.82) (40,230.29) (44,267.71) (48,311.36)};
+\foreach \x/\y in {16/26.41,20/42.49,24/81.20,32/146.91,36/187.82,40/230.29,44/267.71,48/311.36}
+  \fill[teal] (\x,\y) circle (1.6pt);
+\draw[edge] (16,0)--(48,0);
+\foreach \x in {16,24,32,40,48} \node[below,muted,font=\scriptsize] at (\x,0){\x};
+\node[anchor=west,text width=7.4cm,align=left,ink,font=\small] at (52,147)
+  {\kw{Exact time by product length}\\[3pt]The horizontal axis gives input bits. Each vertical step is a tenfold increase in microseconds. All eight groups use primes of equal bit length.};
+\end{tikzpicture}
+\end{center}
+\hd{7}{Validation and open work}{Where the shortcut still fails}
+\sub{Fresh products outside the restricted tests}
+Twenty-four certified 1,024-bit primes yield 276 distinct 2,048-bit products. They share primes, so the cases are dependent. The predictor receives only $N$. Verification uses the constructed primes and rigorous intervals for their ranks. No exact prime rank at this size was assumed.
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Rule applied without a promise & Declined & Certified miss & Success\\ \midrule
+Earlier $\sqrt2$ prime-ratio estimate & 97 & 179 & 0\\
+44-bit fixed ratio band & 63 & 213 & 0\\
+\bottomrule
+\end{tabular*}
+
+For each returned estimate the distance to the entire certified guide interval exceeded $N^{3/4}/8$. The checker verifies the integer fourth-power inequality. These outcomes test generalization. They are consistent with the restricted theorem.
+
+\sub{One exact count for both ranks}
+For $n=\bit(N)$ put $D=2^n$, $Q=D^{10}$ and $B=D^{19}$. The file \texttt{identity2/identity.md} gives a fixed system of integer additions, multiplications and comparisons with $O(n)$-bit variables. Its number of solutions $C<D^{38}$ gives
+\[
+ r=\fl{(C\bmod B)/Q}\bmod D,\qquad
+ s=\fl{\fl{C/B}/Q}\bmod D.
+\]
+A coprime second moment separates prime supports. Congruences cancel mixed terms, and higher powers contribute less than the rounding margin. The system includes a pair of unknowns with product $N$. It moves the search inside the count. The rational identity passed 2,162 products through 8,191. The expanded count passed 37 through 127. Its efficient evaluation remains open.
+
+\focus{\kw{What would complete the result?} A full-input algorithm with a proved polynomial bit cost for the count, or a different direct estimator with a narrow enough certified error, would change the unrestricted conclusion. The supplied noisy-bit decoder additionally requires a predictor. Its simulations only test decoding.}
+
+\sub{Sources}
+{\small
+[1] J. B. Rosser and L. Schoenfeld (1962). \href{https://doi.org/10.1215/ijm/1255631807}{Approximate formulas for some functions of prime numbers}, Theorem 2 and its corollaries.\par
+[2] A. Fiori, H. Kadiri and J. Swidinsky. \href{https://arxiv.org/pdf/2206.12557}{Sharper bounds for the error term in the Prime Number Theorem}, Eq. (1), Theorem 6 and Table 4, $\log x_1=700$.\par
+[3] R. Sherman Lehman (1974). \href{https://doi.org/10.1090/S0025-5718-1974-0340163-2}{Factoring large integers}, Math. Comp. 28, 637--646.\par}
+\end{document}
