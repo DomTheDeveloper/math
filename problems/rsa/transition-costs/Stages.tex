@@ -1,0 +1,140 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,geometry}
+\usepackage{graphicx,xcolor}
+\geometry{top=0.86in,bottom=0.86in,left=0.88in,right=0.88in}
+\linespread{1.16}
+\setlength\parindent{0pt}
+\setlength\parskip{7.4pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\definecolor{navy}{HTML}{102B45}
+\definecolor{sea}{HTML}{006E62}
+\definecolor{rust}{HTML}{AC401C}
+\newcommand{\navy}[1]{{\color{navy}#1}}
+\newcommand{\sea}[1]{{\color{sea}#1}}
+\newcommand{\rust}[1]{{\color{rust}#1}}
+\newcommand{\topline}[2]{\noindent\sea{\small\sffamily\bfseries DOM THE DEVELOPER \hfill #1}\par\vspace{6pt}
+\navy{\hrule height 0.8pt}\vspace{9pt}
+\navy{\Large\sffamily\bfseries #2}\par\vspace{1pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}\sea{\large\sffamily\bfseries #1}\par\nopagebreak}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\pl}{\operatorname{polylog} N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\f}[1]{\mathbb F_{#1}}
+\newcommand{\claim}[1]{\navy{\textbf{#1}}}
+\newcommand{\abc}{\log(4/3)}
+\newcommand{\barplot}[3]{\makebox[125pt][l]{\small\sffamily #1}\sea{\rule{#2pt}{8pt}}\ {\small #3}\par}
+\makeatletter
+\def\ps@plain{\let\@mkboth\@gobbletwo\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\navy{\footnotesize\sffamily FACTOR RECOVERY \enspace / \enspace TRANSITION COSTS \hfill 16 DEC 2026 \enspace / \enspace \thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\begin{document}
+\newcommand{\soft}{\widetilde O}
+\newcommand{\newpg}[3]{\newpage\topline{#1 \enspace / \enspace #2}{#3}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ph}{\varphi}
+\newcommand{\Cmin}{C_*}
+\newcommand{\Mmin}{M_*}
+\newcommand{\rt}{R_{489}}
+\newcommand{\tr}{\tau}
+\newcommand{\Lpart}{\mathcal{R}}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\height}{H_{\rm all}}
+\topline{01 \enspace / \enspace DEFINITIONS}{Which intermediate value is worth finding?}
+\claim{Minimize the total time to a verified pair of factors.} Track the size of the intermediate value separately. A short value can take a long time to find, and a long value can be cheap to use. There is no measured end-to-end winner here for arbitrary balanced inputs.
+
+\sub{Two transitions}
+Let $N=pq$ with $p>q$ distinct odd primes, and let $n=\lfloor\log_2 N\rfloor+1$. In the two-stage version the original input stays available throughout.
+\[
+ \boxed{X=T_1(N)}\qquad\qquad\boxed{(p,q)=T_2(N,X)}
+\]
+$T_1$ is acquisition. Its cost includes finding the right candidate, all failed attempts, and the precision needed to identify it. $T_2$ is recovery. It may compute the pair directly. If a stage returns only one factor, append the exact division to the work measured. Verify the final pair by checking that the factors are nontrivial and multiply to $N$.
+
+\sub{Any number of transitions}
+Use $m$ for the number of transitions so $N$ always denotes the product. Write $X_0=\varnothing$ and
+\[
+             X_i=T_i(N,X_{i-1}),\qquad i=1,\ldots,m.
+\]
+Each state includes all information retained between stages. Stop as soon as the ordered pair is available. Charge a final division only when necessary. For elapsed times $t_i$ the main measures are
+\[
+ C(N)=\sum_{i=1}^{m} t_i(N)+t_{\rm verify}(N),\qquad
+ B(N)=\max_{1\le i<m}\operatorname{bits}(X_i).
+\]
+For a direct answer take $B=0$. This is the width of the retained intermediate state. Temporary working memory within a stage is a separate resource. The sum of all messages and the maximum size of one state can also differ.
+
+\sub{A fair comparison}
+On a specified family of $n$-bit inputs require correct recovery for every input, then minimize worst-case $C$ under a cap on $B$. Also report measurements on a fixed test set. If method A takes no more time and uses no more bits than method B, with at least one strict improvement, A dominates B. The undominated methods form the Pareto frontier. A timeout or abstention is a failed recovery under the universal requirement.
+
+\newpg{02}{MEASUREMENTS}{Six ways to finish when the input is supplied}
+These are measurements of $T_2$ alone. Each formula returned both reference factors on all 82 synthetic 2,048-bit products. The inputs used to time each formula were made from the known factors. No time here measures the cost of finding those inputs from $N$.
+
+\begin{center}\includegraphics[width=.98\linewidth]{timings.pdf}\end{center}
+{\small The dot is the median of 42 batch means. The bar spans the middle 50\% of those means. The half-sum has the lowest measured median among the five alternatives to supplying a factor. Several timing ranges overlap.}
+
+\begin{center}\renewcommand{\arraystretch}{1.14}\small
+\begin{tabular}{@{}lrrrr@{}}\hline
+Supplied value & Min bits & Median bits & Max bits & Median $\mu$s \\\hline
+One factor $p$ &1,024&1,024&1,024&2.056\\
+Sum $S=p+q$ &1,025&1,025&1,025&4.060\\
+Half-sum $A=S/2$ &1,024&1,024&1,024&3.659\\
+Half-gap $G=(p-q)/2$ &1,013&1,020&1,022&4.070\\
+Upper index $K$ &1,013&1,017&1,019&4.679\\
+Lower index $J$ &999&1,014&1,019&8.293\\\hline
+\end{tabular}\end{center}
+For the half-sum, set $G=\sqrt{A^2-N}$. For the half-gap, set $A=\sqrt{N+G^2}$. Both routes return $(A+G,A-G)$ without a division. The sum and the indices on page 3 use the quadratic formula.
+
+\sub{Timing protocol}
+Python 3.12.16, integer arithmetic, AMD EPYC 9V74 host. Each timed batch repeated all 82 cases 24 times after warm-up. Method order rotated. Validation took place outside the timer. Widths count unpadded unsigned bits. The first 66 products share 12 primes. The other 16 use 32 separate primes.
+
+\claim{A decision rule.} $K$ saves five bits of maximum width. Its median recovery cost exceeded that of $A$ by $1.020\,\mu$s. With these costs held fixed, $K$ wins on total time if finding it saves more than that amount. Confirm any predicted gain by timing the full sequence.
+
+\newpg{03}{A SMALLER EXACT VARIABLE}{The missing high part of a product}
+Let $B=2^{1024}$ and $B/2<q<p<B$ with $N\ge B^2/2$. The product of the two distances from the upper endpoint is
+\[
+ D=(B-p)(B-q)=B^2-BS+N,\qquad S=p+q.
+\]
+Since $(p-1)(q-1)$ is divisible by four, $S\equiv N+1\pmod4$. Therefore $N$ alone fixes the low part $D\bmod4B$. Define the remaining integer by
+\[
+       \boxed{K=\left\lfloor D/(4B)\right\rfloor .}
+\]
+\sub{Recovering both factors from the index}
+Compute $U=B+\lfloor N/B\rfloor$ and $U_4=U-((U-N-1)\bmod4)$. Then $U-S=\lfloor D/B\rfloor$. Rounding $U$ down to the congruence class of $S$ gives $U_4-S=4K$. Consequently
+\[
+ S=U_4-4K,\qquad
+ (p,q)=\left(\frac{S+\sqrt{S^2-4N}}2,\frac{S-\sqrt{S^2-4N}}2\right).
+\]
+For the opposite endpoint let $L_4$ be the least integer at least $2\sqrt N$ congruent to $N+1$ modulo four. The lower index is $J=(S-L_4)/4$. The two satisfy $J+K=(U_4-L_4)/4$, a quantity available directly from $N$.
+
+\sub{A uniform width bound}
+By $S\ge 2\sqrt N$ we have $D\le(B-\sqrt N)^2$. It follows that
+\[
+ 0\le J,K\le\frac{U_4-L_4}4
+ \le \frac{B}{4}(1-1/\sqrt2)^2<2^{1019}.
+\]
+The two indices share a worst-case bound. Their unpadded lengths can differ considerably on a particular product. Computing either index exactly still suffices to solve the original problem.
+
+\sub{A worked example}
+Take $N=33823$, $B=256$. Here $L_4=368$ and $U_4=388$, so there are six candidate sums in this grid. A supplied $K=3$ gives $S=376$ and $\sqrt{S^2-4N}=78$. The pair is $(227,149)$. A binary search of the grid would need at most three correct comparisons. Computing the comparisons is the missing step.
+
+\newpg{04}{TIME VERSUS SIZE}{What is the smallest useful message?}
+\claim{One bit can be useful immediately.} For odd primes, the parity of $A=(p+q)/2$ equals the parity of $(N+1)/2$. This bit is available from $N\bmod4$. It eliminates every other even sum. The following comparisons require additional work.
+
+\sub{One bit at a time}
+At the middle candidate sum $s$ ask for the bit $\mathbf 1[S\le s]$. A correct reply leaves at most half the current candidates, rounded up. Page 3 gives at most $2^{1019}$ initial candidates on this grid. At most 1,019 comparisons suffice. The computation retains the search interval, so the state can be much larger than one bit.
+
+For a growing input size, a polynomial number of polynomial-time comparison calls would give a polynomial-time recovery method. Conversely a fast factoring method can answer the comparison. The equivalence permits a direct shortcut if one exists.
+
+\sub{A bound that applies to every choice of variable}
+Suppose every $n$-bit input has at least one valid $b(n)$-bit message that a fixed decoder turns into a verifiable factor pair in $D(n)$ steps. Assume the time limit is available. Try every message with that timeout and verify each output in $V(n)$ steps. Some message succeeds, proving the bound
+\[
+        C_{\rm direct}(n)\le O\!\left(2^{b(n)}[D(n)+V(n)+b(n)+1]\right).
+\]
+A total message length $O(\log n)$ with polynomial-time recovery is therefore sufficient for direct polynomial-time factoring. At $n=2048$, 11 bits mean 2,048 candidates. The same claim for one bit per round would require counting the entire sequence of replies.
+
+\sub{Why 489 bits is not a universal threshold}
+Coppersmith's result, as summarized by Boneh [1, Theorem 10], gives polynomial-time recovery from roughly $n/4$ specified high or low bits of a balanced prime factor. At 2,048 bits this is about 512 bits of a specific kind. The earlier 489-bit code describes a different residue. Its packing time does not establish either acquisition or recovery time. The previous product-only trial returned no label on the 82 inputs.
+
+{\small [1] D. Boneh, \emph{Twenty Years of Attacks on the RSA Cryptosystem}, Notices of the AMS 46(2), 1999, Theorem 10. \par\noindent\texttt{https://crypto.stanford.edu/\string~dabo/pubs/papers/RSA-survey.pdf}}
+\end{document}
