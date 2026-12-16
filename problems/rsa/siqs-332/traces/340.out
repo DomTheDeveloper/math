@@ -1,0 +1,12 @@
+# psiqs 8 workers, asynchronous family collection
+# siqs trying 1683103909979377440796652501957749544850333286688502605222217977405575214574578528084871939231775695841 (340 bits)
+# siqs 2-LP, policy [331-360], q 12, FB 93873, M 279808
+# siqs mult 1, d 2, LP 749979574, R 2242894114879898, pmin 419, pmax 2554729
+# siqs block sieve 31090 bytes (max 32768)
+#
+# siqs 1m of est 11m. 2178/93970 LP-free, 137719 orig, 806912 polys. 36.2 LP-free/s, 2289.9 orig/s, 13416.5 polys/s
+# siqs 2m of est 11m. 4390/93970 LP-free, 255018 orig, 1.5M polys. 36.8 LP-free/s, 1951.8 orig/s, 11449.9 polys/s
+# siqs 3m of est 12m. 6562/93970 LP-free, 358667 orig, 2.1M polys. 36.2 LP-free/s, 1725.6 orig/s, 10092.4 polys/s
+# siqs 4m 1s of est 13m. 8904/93970 LP-free, 449287 orig, 2.6M polys. 38.9 LP-free/s, 1504.4 orig/s, 8771.9 polys/s
+# siqs 5m 1s of est 14m. 11074/93970 LP-free, 523872 orig, 3.1M polys. 36.0 LP-free/s, 1238.1 orig/s, 7241.2 polys/s
+# siqs 6m 1s of est 16m. 13681/93970 LP-free, 600911 orig, 3.5M polys. 43.4 LP-free/s, 1283.9 orig/s, 7542.8 polys/s

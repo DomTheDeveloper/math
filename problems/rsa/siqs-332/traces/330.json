@@ -1,0 +1,11 @@
+{
+  "bits": 330,
+  "elapsed": 376.354397,
+  "status": 0,
+  "limit": 840,
+  "workers": 8,
+  "digest": "b19edc1aef94eb12129e72f602b014beaf108e5ee01305dae934da1beee7de46",
+  "row_count": 8192,
+  "raw_count": 64,
+  "squares": 7
+}

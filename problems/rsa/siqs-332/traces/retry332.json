@@ -1,0 +1,14 @@
+{
+  "bits": 332,
+  "elapsed": 356.833465,
+  "status": 0,
+  "limit": 390,
+  "workers": 9,
+  "digest": "de8c6aa4f77cced9114b28034a08030487b498316dc2fdb51d9828f8a53a9a1e",
+  "row_count": 8252,
+  "raw_count": 124,
+  "squares": 4,
+  "cpu_s": 2815.407161,
+  "peak_kib": 523812,
+  "mode": 2
+}

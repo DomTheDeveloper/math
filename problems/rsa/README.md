@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## A 332-bit semiprime in 356.83 seconds
+
+[Benchmark](siqs-332/) · [Paper](siqs-332/SIQS_332.pdf) · [Witnesses](siqs-332/results/Witnesses.csv) · [Verifier](siqs-332/verify.py)
+
+A nine-worker SIQS run split a synthetic 100-digit product from the product alone. The release includes recursive primality certificates, 7,113 checkpoints and comparisons with published CPU and GPU results. Relation collection took 98.8% of the fastest run.
+
 ## The fastest route to both factors
 
 [Interactive lab](transition-costs/) · [Paper](transition-costs/Factor_Routes.pdf) · [Original note](transition-costs/Factor_Transitions.pdf) · [Checks](transition-costs/checks.py)

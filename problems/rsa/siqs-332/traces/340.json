@@ -1,0 +1,12 @@
+{
+  "bits": 340,
+  "elapsed": "",
+  "last_report_seconds": 361,
+  "status": "interrupted",
+  "workers": 8,
+  "limit": 720,
+  "digest": "2cfed18faee35c54d9e06dbf3ee8cb2d042b9beffb3bd9c27e621ed25b854cd4",
+  "row_count": 8192,
+  "raw_count": 63,
+  "squares": 0
+}

@@ -1,0 +1,25 @@
+# psiqs 9 workers, asynchronous family collection
+# siqs trying 4493271950639673060174549234437379689670307661673256160535757341829269111755272324857091823826904969 (332 bits)
+# siqs 2-LP, policy [331-360], q 12, FB 75678, M 228864
+# siqs mult 1, d 2, LP 433431147, R 4839383942032196, pmin 433, pmax 2052907
+# siqs block sieve 32695 bytes (max 32768)
+#
+# siqs 1m of est 4m 23s. 3151/75775 LP-free, 258687 orig, 1.3M polys. 52.3 LP-free/s, 4292.4 orig/s, 20967.3 polys/s
+# siqs 2m 1s of est 4m 26s. 7688/75775 LP-free, 511751 orig, 2.5M polys. 75.3 LP-free/s, 4197.9 orig/s, 20383.8 polys/s
+# siqs 3m 1s of est 4m 26s. 14968/75775 LP-free, 767038 orig, 3.7M polys. 121.3 LP-free/s, 4254.7 orig/s, 20718.6 polys/s
+# siqs 4m 1s of est 4m 27s. 27463/75775 LP-free, 1.0M orig, 5.0M polys. 207.6 LP-free/s, 4173.5 orig/s, 20317.1 polys/s
+# siqs 5m 1s of est 5m 40s. 47570/75775 LP-free, 1.3M orig, 6.2M polys. 334.5 LP-free/s, 4059.1 orig/s, 19863.9 polys/s
+# siqs collection 5m 52.5s (target reached), 4237.9 rels/s
+# siqs relations 76109/75775 LP-free, 1493971 originals
+#
+# siqs building matrix from 76109 LP-free relations
+# siqs matrix: 74957 rows x 75021 columns, 6037822 nonzeros
+# siqs Lanczos using 9 threads
+# siqs solve: matrix 0.383s, Lanczos 3.487s, dependencies 0.128s, 1186 iterations
+# siqs 1/63 dependencies tested, split found
+# siqs used 3558 families, 7281568 polynomials, 655787558 candidates, 76109 LP-free relations
+# siqs accepted 16149 smooth, 285189 one-LP, 1192633 two-LP
+# siqs cofactor splits: 1369455 tried, 1 usable via SIQS, 1192632 usable via ECM, 0 unsplit, 176822 rejected splits
+# siqs LP combination rank 1417862 across 1650926 labels
+# siqs wall time 5m 56.6s
+4493271950639673060174549234437379689670307661673256160535757341829269111755272324857091823826904969: 49137883924402293689849182956389184021430346499067 91442113330571725231771019934290698168185790834507
