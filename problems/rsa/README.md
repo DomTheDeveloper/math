@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## How much does one halving cost?
+
+[Cost model](interval-cuts/) · [Paper](interval-cuts/Interval_Cuts.pdf) · [Interactive timings](interval-cuts/Cut_Timings.html) · [Code and evidence](interval-cuts/README.md)
+
+The study covers 6,300 measured decisions and an interval certificate for the final step. A separate 2,048-bit analysis distinguishes supplied comparisons from product-only recovery and asks when more comparisons save time.
+
 ## Matching 1,494,108 recorded relations
 
 [Interactive report](relation-matcher/) · [Paper](relation-matcher/Relation_Matcher.pdf) · [Source and evidence](https://github.com/DomTheDeveloper/math/tree/main/problems/rsa/relation-matcher)

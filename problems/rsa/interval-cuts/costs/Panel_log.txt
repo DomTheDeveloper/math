@@ -1,0 +1,6 @@
+t 2 82 max questions 690 ms 0.892
+t 4 82 max questions 620 ms 14.5366
+t 6 82 max questions 590 ms 100.5907
+t 8 82 max questions 573 ms 449.6036
+t 10 16 max questions 562 ms 1318.0381
+t 12 16 max questions 555 ms 3678.1547

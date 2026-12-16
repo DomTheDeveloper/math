@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much does one halving cost? · Dom the Developer</title>
+<meta name="description" content="A budget calculator for interval tests on semiprime sums. Measured finishing times and the conditional 500-answer bound.">
+<style>
+*{box-sizing:border-box}body{--dark:#132d42;--faint:#4d636f;--line:#cbdad9;--teal:#00695c;--gold:#a24a18;margin:0;background:#f8faf7;color:var(--dark);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}a{color:var(--teal);text-underline-offset:3px}main{width:min(1010px,93vw);margin:auto;padding:32px 18px 40px}nav,footer,.run{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}nav,footer{font-size:14px;color:var(--faint)}nav{padding-bottom:14px;border-bottom:1px solid var(--line)}h1,h2{font:400 clamp(36px,5.7vw,64px)/1.07 Georgia,serif;letter-spacing:-.034em;margin:.4em 0 .28em}h2{font-size:clamp(29px,4vw,39px)}h3{font-size:19px;margin:1rem 0 .4rem}p{margin:.55em 0 1em;max-width:49em}.lead{font-family:Georgia,serif;font-size:clamp(19px,2.4vw,23px);max-width:42em}.kicker,dt{font-weight:700;color:var(--teal);font-size:12px;text-transform:uppercase;letter-spacing:.1em}header{margin:35px 0 28px}header .run{justify-content:flex-start;gap:10px 19px;font-size:15px}header .run a:first-child{color:white;background:var(--teal);padding:.54em 1em;border-radius:6px;text-decoration:none}section{border-top:1px solid var(--line);padding:25px 0 26px}.panel{border:1px solid #bfd4ce;background:white;border-radius:16px;padding:24px;margin:1.35rem 0 1rem}.run output,.run strong{font-size:22px;color:var(--teal);font-weight:700}.labels{display:flex;justify-content:space-between;color:var(--faint);font-size:12px}input{width:100%;margin:14px 0 0;accent-color:var(--teal);cursor:pointer}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:19px 0;border-top:1px solid var(--line);margin-top:20px}dl{margin-bottom:0}dt{font-size:11px}dd{margin:3px 0 0;font:400 29px/1.15 Georgia,serif}#result,.shade{padding:14px 17px;margin:0;background:#e8f5ef;border-left:3px solid var(--teal);border-radius:4px;max-width:none}.hint,small,footer{color:var(--faint);font-size:14px}table{width:100%;border-collapse:collapse;text-align:right;font-size:15px}tr{border-bottom:1px solid #dfe8e6}thead{color:var(--faint);font-size:13px}td,th{padding:9px 11px}td:first-child,th:first-child{text-align:left}tr.pick{background:#e6f5ee;font-weight:700}td.cost{width:27%}.track{height:7px;background:#e8eeed;border-radius:6px;overflow:hidden;display:flex;margin-top:5px}.q{background:#09695e}.f{background:#bd5e24}.key{display:inline-block;width:10px;height:10px;margin:0 5px 0 13px;border-radius:2px}.rows{display:grid;grid-template-columns:1.15fr 1fr;gap:30px}.mono{font-family:Georgia,serif;color:var(--teal);font-size:21px}p:last-child{margin-bottom:0}.shade strong{color:var(--teal)}footer{padding-top:18px;border-top:1px solid var(--line)}.scroll{overflow:auto}#grid{min-width:430px}a:focus-visible,input:focus-visible{outline:3px solid #82b7cc;outline-offset:3px}
+@media(max-width:700px){main{padding:18px 4px 30px}.stats{grid-template-columns:1fr 1fr;gap:16px}.rows{grid-template-columns:1fr;gap:5px}.panel{padding:15px}td,th{padding:8px 5px}.run output{font-size:19px}header{margin-top:25px}nav{font-size:12px}section{padding:18px 0}.hint{font-size:13px}#grid{min-width:0;font-size:13px}#grid th{font-size:11px}.shownwide{display:none}}
+</style></head>
+<body><main>
+<nav><a href="https://domthedeveloper.com/math/problems/rsa/">Mathematics work / Semiprimes</a><span>Dom the Developer · 16 December 2026</span></nav>
+<header><div class="kicker">Research note 07 &nbsp; / &nbsp; Timing supplement</div>
+<h1>How much does one halving cost?</h1>
+<p class="lead">A cheap comparison can save hundreds of local tests. An expensive one can consume the entire budget. Here is how the stopping point changes.</p>
+<div class="run"><a href="Interval_Cuts.pdf">Read the proof</a><a href="Cut_Timings.html">Explore 6,300 cuts</a><a href="Interval_Cuts_Lab.zip">Original lab ZIP</a><a href="https://github.com/DomTheDeveloper/math/tree/main/problems/rsa/interval-cuts">Source and new data</a></div>
+</header>
+<section><div class="kicker">01 &nbsp; / &nbsp; Conditional model</div><h2>When should we stop asking?</h2>
+<p>Choose the cost of one correct yes-or-no answer. The model compares six ways to finish a 2,048-bit problem. Each uses a measured local finishing time on the same 16 synthetic products. We supplied the correct answers from known factors. <strong>We have no way to obtain them at the prices shown.</strong></p>
+<div class="panel">
+<div class="run"><label for="price"><b>Assumed time per answer</b></label><output id="show" for="price"></output></div>
+<input id="price" type="range" min="-5" max="1" step="0.01" value="0" aria-describedby="explain"><div class="labels"><span>10 µs</span><span>1 ms</span><span>100 ms</span><span>10 s</span></div>
+<dl class="stats" aria-live="polite"><div><dt>Questions</dt><dd id="k"></dd></div><div><dt>Dimension</dt><dd id="dim"></dd></div><div><dt>Cells to test</dt><dd id="r"></dd></div><div><dt>Model total</dt><dd id="time"></dd></div></dl>
+<div id="result"></div>
+<p class="hint" id="explain">The model assigns the same cost to every question and prices all remaining cells at the median cost of a containing interval. It assumes serial work, no setup time and no reuse. Colored bars show the modeled contributions to the total.</p>
+<div class="run"><h3>Best stop by dimension</h3><div class="hint"><span class="key q"></span>Answers<span class="key f"></span>Local work</div></div>
+<div class="scroll"><table id="grid"><thead><tr><th>Dim.</th><th>One cell</th><th>Cuts</th><th>Cells</th><th class="cost">Total</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="hint">One cell is the measured median for a supplied interval containing the answer. The other columns are calculated. Real empty cells or other prime ratios can have different costs.</p>
+</div></section>
+<section><div class="kicker">02 &nbsp; / &nbsp; The 500-answer bound</div><h2>Why 500?</h2>
+<div class="rows"><div><p>Five hundred is a test budget near one quarter of the product width. The mathematical guarantee depends on which local test we choose. In dimension 513 the cover has about 2<sup>509.821</sup> cells.</p>
+<p>After <i>k</i> balanced questions, at most <i>R</i> = ⌈<i>C</i>/2<sup><i>k</i></sup>⌉ cells remain. Another question eliminates ⌊<i>R</i>/2⌋ of them in the worst case.</p>
+<p class="mono">Ask again when the answer costs less than the tests it saves.</p></div>
+<div class="panel"><div class="run"><label for="cuts"><b>Dimension 513</b></label><output id="cn"></output></div>
+<input id="cuts" type="range" min="490" max="510" value="500"><div class="labels"><span>490</span><span>500</span><span>510</span></div>
+<p id="ratio" aria-live="polite"></p><small>We have no timing measurement for a dimension-513 reduction.</small></div></div>
+<p class="shade">At 500 answers, 905 cells remain in this cover. For that stop to minimize worst-case time, the price of one answer must be between <strong>452 and 905 times</strong> the price of a cell test, including ties. At equal prices, 509 and 510 tie.</p></section>
+<section><div class="kicker">03 &nbsp; / &nbsp; Measurements</div><h2>Setup dominates the measured search</h2>
+<p>We timed eight products per width. In this comparison the index was already available at the handoff. On all 48 products, the remaining timed cuts cost less than starting the degree-six lattice finish. Durations are medians in microseconds.</p>
+<div class="scroll"><table><thead><tr><th>Product bits</th><th>Remaining indexed cuts</th><th>Local finish</th></tr></thead><tbody>
+<tr><td>28</td><td>5.26</td><td>279.52</td></tr><tr><td>36</td><td>11.10</td><td>338.58</td></tr><tr><td>44</td><td>14.81</td><td>554.65</td></tr><tr><td>52</td><td>21.55</td><td>684.64</td></tr><tr><td>60</td><td>49.63</td><td>1,212.15</td></tr><tr><td>64</td><td>56.94</td><td>964.98</td></tr></tbody></table></div>
+<p class="hint">Matched inputs in separate runs. The remaining cut timers exclude controller updates. The local measurement excludes independent certificate replay. At 64 bits the first factor-index decision took a median 1.623 s and consumed a median 99.897% of the decision time.</p>
+</section>
+<section><div class="kicker">04 &nbsp; / &nbsp; The hour test</div><h2>Could it finish in an hour?</h2>
+<p><b>For a general balanced product, the current method has no plausible one-hour path.</b> With 555 questions and one 3.678-second finish, 3,600 seconds permits an average of at most 6.48 seconds per answer, before setup. The cost of computing those answers is the unsolved part.</p>
+<p>At 2,048 bits, the first nontrivial request to our full factor index would require at least 9.48 × 10<sup>153</sup> block evaluations. Even a hypothetical 10<sup>18</sup> evaluations every second would take over 3 × 10<sup>128</sup> years. This calculation only describes this index design. The lab limits actual full index construction to small products.</p>
+<p class="shade"><b>Special case.</b> We built a separate 2,048-bit product from two 1,024-bit primes spaced exactly 2<sup>512</sup> apart. The first square above the product gave both factors in a median 4.456 µs over 101 repetitions. Construction took 1.52 s separately. The same one-square check succeeded on 0 of 82 ordinary synthetic controls.</p>
+<p>The original 82 controls contain 66 pairings of 12 primes and 16 independent products. The timing calculator uses the latter 16. Full results for all 82 are available for dimensions 3, 5, 7 and 9. The timed local tests were given a short interval containing a factor. We did not solve those inputs from the product alone.</p>
+</section>
+<footer><a href="https://github.com/DomTheDeveloper/math/tree/main/problems/rsa/interval-cuts/costs">Model, proofs and measurements</a><a href="https://github.com/DomTheDeveloper/math/blob/main/problems/rsa/interval-cuts/costs/Close_case.json">Special-case certificate</a><a href="Cut_Timings.html">Per-cut explorer</a></footer>
+</main>
+<script>
+const data=[{"C": "3888990718684468474764461777041808254676306055321382025007712307955092226791721150924164913147655169671028521668704334828288109935347477612331070821667315908868022238322925085360420201455678030510650876397197", "m": 3, "a": 0.0008764215, "limit": 690}, {"C": "4082102316311881906983737808963925352522734799822179850389407685118086470566179635935386553340041714350760535613516835487160526756615943118752705211925024887316284341496565251031650211651", "m": 5, "a": 0.014483489, "limit": 620}, {"C": "3339363322743074598496841635117673873521981861199859083788799432250368560922420773257773256263688341754618380146042174288068617801581371640101469109886911944822209098362520294214", "m": 7, "a": 0.1111560905, "limit": 590}, {"C": "26594679423610537450133383338063963586826240495398178592387097769423757605838518538059803600549471831159317602953739449768915821230900111290821994178310198456605321326907426", "m": 9, "a": 0.436606014, "limit": 573}, {"C": "14123182954566151214599502802969574802575369743115513410495703048309324168812053517058225972461871890627806169108667061530096517994674057167620123967371033062094254837141", "m": 11, "a": 1.3180380525, "limit": 562}, {"C": "73093398880256848896670905261378607681164193252925185113927476725193639283787856294365472409132664905593981154143237694203559097685386410024429367965022918514464709008", "m": 13, "a": 3.678154691, "limit": 555}], C=BigInt('2961279077001686389937284607810077464855884406055469277706551606619562603523347473558982006609803353580669383198713756018257117857631058564789384805753746'), $=x=>document.getElementById(x),put=(id,x)=>$(id).textContent=x;
+const cells=(c,k)=>Number(((c-1n)>>BigInt(k))+1n);
+const duration=v=>v<.001? +(v*1e6).toPrecision(4)+' µs': v<1? +(v*1000).toPrecision(4)+' ms': v<60? +v.toPrecision(4)+' s': Math.floor(v/60)+'m '+(v%60).toFixed(1)+'s';
+function score(d,b){
+ let cost=Infinity,best;const c=BigInt(d.C);
+ for(let k=0;k<=d.limit;k++){let r=cells(c,k),x=k*b+d.a*r;if(x<cost){cost=x;best={k,r,dim:d.m,a:d.a,t:x,q:k*b,f:d.a*r}}}return best
+}
+function render(){
+ const b=10**Number($('price').value),rs=data.map(d=>score(d,b)),winner=rs.reduce((a,v)=>v.t<a.t?v:a),max=Math.max(...rs.map(v=>v.t));
+ put('show',duration(b));$('price').setAttribute('aria-valuetext',duration(b));
+ put('k',winner.k);put('r',winner.r);put('dim',winner.dim);put('time',duration(winner.t));
+ put('result','The fastest modeled choice spends '+duration(winner.q)+' on answers and '+duration(winner.f)+' on local tests. '+(winner.t<=3600?'The model leaves '+duration(3600-winner.t)+' within an hour.':'The model exceeds an hour by '+duration(winner.t-3600)+'.'));
+ $('rows').innerHTML=rs.map(v=>'<tr class="'+(v===winner?'pick':'')+'"><td>'+v.dim+'</td><td>'+duration(v.a)+'</td><td>'+v.k+'</td><td>'+v.r+'</td><td class="cost">'+duration(v.t)+'<div class="track"><span class="q" style="width:'+100*v.q/max+'%"></span><span class="f" style="width:'+100*v.f/max+'%"></span></div></td></tr>').join('')
+}
+function ratios(){
+ const k=Number($('cuts').value),r=cells(C,k),lo=Math.floor(r/2),hi=Math.floor(cells(C,k-1)/2);put('cn',k+' cuts');
+ put('ratio',r.toLocaleString('en-US')+(r===1?' cell remains. ':' cells remain. ')+'This stop is optimal when one answer costs '+lo.toLocaleString('en-US')+' to '+hi.toLocaleString('en-US')+' times as much as one cell test.')
+}
+$('price').oninput=render;$('cuts').oninput=ratios;render();ratios();
+</script></body></html>

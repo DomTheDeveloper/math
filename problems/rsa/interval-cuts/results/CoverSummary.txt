@@ -1,0 +1,19 @@
+2048 512 -2.178781 relative to quarter 510 cuts. Cells after 500: 905
+2048 1024 -3.677163 relative to quarter 509 cuts. Cells after 500: 321
+2048 2048 -4.926545 relative to quarter 508 cuts. Cells after 500: 135
+2048 4096 -6.051328 relative to quarter 506 cuts. Cells after 500: 62
+2048 16384 -8.144925 relative to quarter 504 cuts. Cells after 500: 15
+2048 65536 -10.168336 relative to quarter 502 cuts. Cells after 500: 4
+2048 262144 -12.174156 relative to quarter 500 cuts. Cells after 500: 1
+2048 524288 -13.175082 relative to quarter 499 cuts. Cells after 500: 1
+4096 512 -0.679254 relative to quarter 1024 cuts. Cells after 500: 
+4096 1024 -2.67685 relative to quarter 1022 cuts. Cells after 500: 
+4096 2048 -4.175992 relative to quarter 1020 cuts. Cells after 500: 
+4096 4096 -5.425716 relative to quarter 1019 cuts. Cells after 500: 
+4096 8192 -6.55058 relative to quarter 1018 cuts. Cells after 500: 
+8192 512 1.818675 relative to quarter 2050 cuts. Cells after 500: 
+8192 1024 -1.176993 relative to quarter 2047 cuts. Cells after 500: 
+8192 2048 -3.175708 relative to quarter 2045 cuts. Cells after 500: 
+8192 4096 -4.675298 relative to quarter 2044 cuts. Cells after 500: 
+8192 8192 -5.925137 relative to quarter 2043 cuts. Cells after 500: 
+16384 16384 -6.424754 relative to quarter 4090 cuts. Cells after 500: 
