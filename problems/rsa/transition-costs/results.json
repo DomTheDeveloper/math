@@ -1,0 +1,37 @@
+{
+  "panel_seconds": {
+    "archive_s+cado_s": {
+      "bits": 105.146303781,
+      "case": 104.476861951,
+      "digits": 105.146303781,
+      "fixed": 131.196844803
+    },
+    "archive_s+cado_s+msiqs_s": {
+      "bits": 5.742764598,
+      "case": 5.742764598,
+      "digits": 5.742764598,
+      "fixed": 5.742764598
+    }
+  },
+  "routing": {
+    "clean_and_single_flip_deliveries": 245640,
+    "configurations": 165,
+    "worker_tests": 1980
+  },
+  "siqs320": {
+    "collection_pct": 98.96780842898856,
+    "double_collection_s": 140.878561,
+    "tenfold_target_minimum_collection_speedup": 11.035896809422665,
+    "zero_tail_s": 276.155561
+  },
+  "supplied": {
+    "mean_difference_us": 1.731265,
+    "nonfactor_wins": {
+      "half_gap": 14,
+      "half_sum": 26,
+      "sum": 2
+    },
+    "paired_median_us": 0.925962,
+    "positive_differences": 36
+  }
+}

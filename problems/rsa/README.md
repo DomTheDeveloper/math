@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## The fastest route to both factors
+
+[Interactive lab](transition-costs/) · [Paper](transition-costs/Factor_Routes.pdf) · [Original note](transition-costs/Factor_Transitions.pdf) · [Checks](transition-costs/checks.py)
+
+An exact result for choosing among isolated routes with a short, possibly corrupted hint. Six matched solver runs per method, one detailed SIQS timing breakdown and 82 supplied-value controls illustrate why the cost of finding an intermediate value matters.
+
 ## What 2,047 halvings can guarantee
 
 [Research and experiments](sawtooth-sum/halving-2047/) · [Paper](sawtooth-sum/halving-2047/paper.pdf) · [Reproduce the tests](sawtooth-sum/halving-2047/checks.zip)

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://domthedeveloper.com/math/problems/rsa/transition-costs/"><title>The fastest route to both factors | Transition lab</title>
+<meta name="author" content="Dom the Developer">
+<style>
+*{box-sizing:border-box}html{font-size:17px;color:#123048;background:#f7f8f5;--teal:#006e61;--rust:#ae471f;--line:#d5dfde}body{margin:0;font:1rem/1.58 Arial,sans-serif}main,header>div,footer{width:min(96%,1024px);margin:auto;padding:0 22px}header{background:#102e45;color:white;padding:26px 0 45px}nav, .links{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}nav a{color:white}nav,small,.label,.legend{font-size:.83rem}a{text-underline-offset:.2em;color:var(--teal)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f59e41;outline-offset:3px}h1,h2{font:normal clamp(2.1rem,5.8vw,4rem)/1.05 Georgia,serif;letter-spacing:-.037em;margin:.72em 0 .4em;text-wrap:balance}h2{font-size:clamp(1.67rem,4.4vw,2.43rem);margin:.35em 0 .55em}p{max-width:42rem;margin:.6em 0 1em}header p{color:#d0e7ed;max-width:35rem;font-size:1.07rem;margin:0}b{color:var(--teal)}header b{color:#91e2ca}.label{letter-spacing:.12em;color:var(--teal);font-weight:750;text-transform:uppercase}section{padding:2.2rem 0;border-bottom:1px solid #bdccce}.frame{display:grid;grid-template-columns:1fr 1.3fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin:1.4rem 0 1rem}.control,.results{padding:clamp(17px,3vw,30px)}.control{background:#edf3f0}.results{display:flex;flex-direction:column;justify-content:center;min-width:0}.results p{font-size:.91rem;margin-bottom:0}label{display:block;font-weight:580;font-size:.92rem}output{float:right;font-weight:750;color:var(--teal)}input,select{accent-color:var(--teal);font:inherit}input[type=range]{display:block;width:100%;margin:.65em 0 1.2em}input[type=checkbox]{height:1.1rem;width:1.1rem;vertical-align:text-bottom;margin:0 .3em 0 0}select,button{border:1px solid #98b5b7;border-radius:6px;padding:.45rem .85rem;background:white;color:#153953;cursor:pointer;max-width:100%}select{width:100%;min-height:46px;line-height:1.35;margin:.4em 0 .85em}button{font:600 .85rem Arial,sans-serif}button:hover{background:#e6f5f2}strong.val{font-size:clamp(1.9rem,4vw,3rem);display:block;letter-spacing:-.04em;color:var(--teal);font-variant-numeric:tabular-nums;line-height:1.2;margin:.12em 0 .25em}.bar{height:14px;background:#ebf0f1;border-radius:3px;overflow:hidden;margin:5px 0 13px}.bar i{height:100%;background:var(--teal);display:block}.rust{color:var(--rust)}.bar i.rust{background:var(--rust)}.legend{display:flex;justify-content:space-between;gap:.5em}small{display:block;color:#466070}.hint{display:flex;align-items:flex-end;gap:4px;height:132px;margin:10px 0 3px}.hint>div{flex:1;text-align:center;min-width:0;font-size:.78rem;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}.hint i{display:block;width:80%;background:#b4c8d2;border-radius:3px 3px 0 0}.hint .pick i{background:var(--teal)}.hint span{color:#446277}.hint .pick{font-weight:750}.note{max-width:46rem;color:#435b67;font-size:.92rem}.dot{height:9px;width:9px;border-radius:50%;display:inline-block;background:#89e4cc;margin-right:.55rem}.wide{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}th,td{padding:.55rem .4rem;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}.winner{color:#006e61;font-weight:700}.scroll{overflow-x:auto}footer{padding-block:2rem 3rem}.refs{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 2rem;margin-top:1rem;font-size:.9rem}summary{color:var(--teal);cursor:pointer}code{font-size:.94em}article{border-left:3px solid var(--teal);padding:.15rem 1rem;margin:1.1rem 0;background:#edf3f0}
+@media(max-width:720px){html{font-size:16px}.frame,.refs{grid-template-columns:1fr}main,header>div,footer{padding-inline:13px}section{padding:1.6rem 0}th,td{padding:.45rem .23rem;font-size:.78rem}.hint>div{font-size:.7rem}header{padding-bottom:29px}.label{font-size:.73rem}}
+</style></head><body>
+<header><div><nav><span><i class="dot"></i><b>Mathematics work</b> &nbsp; / &nbsp; Dom the Developer</span><a href="Factor_Routes.pdf">Read the paper ›</a></nav>
+<h1>The fastest route<br>to both factors</h1>
+<p>Which step is worth speeding up? Explore recorded times, the value of choosing a method, and the cost of imperfect information.</p><nav style="margin-top:23px;justify-content:flex-start"><a href="Factor_Routes.pdf">14-page paper</a><a href="Factor_Transitions.pdf">Original note</a><a href="https://github.com/DomTheDeveloper/math/tree/main/problems/rsa/transition-costs">Data and proofs</a><a href="../">All research</a></nav></div></header>
+<main><noscript>Enable JavaScript to explore the controls, or use the linked paper for the tables and proofs.</noscript>
+<section><div class="label">01 &nbsp; / &nbsp; Measured stages</div><h2>Where did the time go?</h2>
+<p>A 320-bit SIQS run took 278.88 seconds. Relation collection occupied about 276 seconds. Change one stage at a time to see what that permits.</p>
+<div class="frame"><div class="control">
+<label for="c">Collection speed <output id="cv"></output></label><input type="range" id="c" min="1" max="30" step=".5" value="2">
+<label for="m">Matrix and solve speed <output id="mv"></output></label><input type="range" id="m" min="1" max="30" step=".5" value="1">
+<label><input id="free" type="checkbox">Remove all matrix and solve time</label><br><button id="reset">Restore measured times</button>
+</div><div class="results" aria-live="polite"><small>Modelled total time</small><strong class="val" id="wall"></strong>
+<div class="legend">Original <span>278.88 s</span></div><div class="bar"><i class="rust" style="width:100%"></i></div>
+<div class="legend">Model <span id="speed"></span></div><div class="bar"><i id="bar"></i></div><p id="saved"></p></div></div>
+<p class="note">This is a sensitivity calculation on one archived run. It holds 0.156 seconds of residual time fixed, with stage times rounded in the source. No 2,048-bit runtime follows from this chart.</p></section>
+<section><div class="label">02 &nbsp; / &nbsp; Six matched products</div><h2>How much could a perfect choice save?</h2>
+<p>Compare a single method used on every case with the fastest method on each case. The gap is the most that any one-time selector could save on these measurements before its own cost.</p>
+<div class="frame"><div class="control">
+<label for="pool">Available programs</label><select id="pool"><option value="3">All three</option><option value="2">Archive and CADO-NFS</option></select>
+<label for="fee">Selection cost per case <output id="feev"></output></label><input type="range" min="0" max="6" step=".05" value="0" id="fee">
+<small>One native run per cell. Independent result checks took place after timing.</small>
+</div><div class="results" aria-live="polite"><small>Best possible net saving across six cases</small><strong class="val" id="net"></strong><span class="legend" id="fixed"></span><span class="legend" id="oracle"></span><p id="verdict"></p></div></div>
+<div class="scroll"><table class="wide"><thead><tr><th>Case</th><th>Bits</th><th>Archive</th><th>CADO</th><th id="mh">msiqs</th></tr></thead><tbody id="cells"></tbody></table></div>
+<p class="note">Elapsed seconds from the archived comparison. The winning time is marked with an asterisk. The archive reached MPQS on all six inputs. The study provides no general crossover size.</p></section>
+<section><div class="label">03 &nbsp; / &nbsp; Theorem 1</div><h2>When one hint bit can be wrong</h2>
+<p>Each route can pause and resume freely. No progress is visible until a route finishes. An adviser knows which one is fastest and sends a short binary message. How much slower can a best possible schedule be than starting on the right route?</p>
+<div class="frame"><div class="control">
+<label for="d">Routes <output id="dv"></output></label><input id="d" type="range" min="1" max="8" step="1" value="3">
+<label for="b">Hint bits <output id="bv"></output></label><input id="b" type="range" min="0" max="12" value="3">
+<label for="w">Workers <output id="wv"></output></label><input id="w" type="range" min="1" max="16" value="1">
+<label><input id="flip" type="checkbox" checked>Allow one adversarial bit flip</label>
+</div><div class="results" aria-live="polite"><small>Optimal worst-case time multiplier</small><strong class="val" id="mult"></strong>
+<div class="hint" id="hint"></div><small>Hint length in bits · selected column in green</small><p id="list"></p></div></div>
+<p class="note">Each worker advances a distinct route by one step per tick. There is no shared work. With k routes, b bits and c workers the exact bound is ⌈k / (c · 2ᵇ)⌉ for perfect advice. Multiply the numerator by b + 1 if one flip is possible and k is a power of two. Charge separately for obtaining the hint.</p>
+<article><p><b>Selection and recovery are different tasks.</b> The message chooses a route. It does not supply the factors or show how to predict which route wins from N.</p></article></section>
+<section><div class="label">04 &nbsp; / &nbsp; Evidence</div><h2>What the 82 controls tell us</h2>
+<p>With the half-sum supplied, recovery took a median of 3.659 microseconds. The upper index used five fewer bits of maximum width and took 4.679 microseconds. These 2,048-bit runs began with the intermediate values available. The cost of finding either value from the product is missing.</p>
+<p class="note">The controls include 66 products sharing 12 primes and 16 products using separate pairs. Their recovery times do not belong on the same scale as the product-only runs above.</p>
+<details><summary>Sources and recorded experiments</summary><div class="refs"><a href="https://docs.lib.purdue.edu/cstech/99/">Rice · The Algorithm Selection Problem</a>
+<a href="https://www.mit.edu/~jnt/Papers/J034-91-berts-SSP.pdf">Bertsekas and Tsitsiklis · Stochastic shortest paths</a>
+<a href="https://www.cs.cornell.edu/gomes/pdf/2001_gomes_ai_portfolios.pdf">Gomes and Selman · Algorithm portfolios</a>
+<a href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf">Shannon · A Mathematical Theory of Communication</a>
+<a href="https://www.stat.yale.edu/~yw562/teaching/598/lec05.pdf">Wu · Pinsker’s inequality</a>
+<a href="https://doi.org/10.1002/j.1538-7305.1950.tb00463.x">Hamming · Error correcting codes</a>
+<a href="https://math.dartmouth.edu/~carlp/implementing.pdf">Alford and Pomerance · SIQS</a>
+<a href="https://pub.math.leidenuniv.nl/~stevenhagenp/ANTproc/03carl.pdf">Pomerance · Smooth numbers and the quadratic sieve</a>
+<a href="https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1993e/art.pdf">Buhler, Lenstra and Pomerance · Number field sieve</a>
+<a href="https://math.mit.edu/~goemans/18310S15/factoring-notes.pdf">MIT · Factoring</a>
+<a href="https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec_s_01.pdf">MIT · Elliptic curves</a>
+<a href="https://arxiv.org/abs/quant-ph/9508027">Shor · Quantum computation</a>
+<a href="https://www.cs.cmu.edu/~18742/papers/Amdahl1967.pdf">Amdahl · Speedup limits</a>
+<a href="https://github.com/DomTheDeveloper/math/blob/26c5a1d4020d2facfcb4a3e9e47a3eebc62cd063/problems/rsa/pq-solver/benchmark/timings.csv">Dom the Developer · Six matched timings</a>
+<a href="https://github.com/DomTheDeveloper/math/blob/main/problems/rsa/transition-costs/data/siqs.csv">Dom the Developer · SIQS observations</a>
+<a href="https://github.com/DomTheDeveloper/math/blob/main/problems/rsa/transition-costs/Factor_Transitions.pdf">Dom the Developer · Original transition note</a></div></details>
+</section></main>
+<footer><div class="links"><a href="https://github.com/DomTheDeveloper/math/tree/main/problems/rsa/transition-costs">Proofs, tables and checks ›</a><small>Dom the Developer &nbsp; / &nbsp; 16 December 2026</small></div></footer>
+<script>
+const $=id=>document.getElementById(id), number=id=>Number($(id).value), say=(id,t)=>$(id).textContent=t
+const data=[["D60-1",199,6.192504163,25.761216069,0.309401832],["D60-2",200,5.597639693,22.520725723,0.25363387],["D60-3",200,6.410959158,25.670666502,0.374830301],["D65-1",215,18.287433321,33.516152507,0.819393647],["D65-2",215,25.510609762,24.841167932,0.809866209],["D70-1",232,69.197698706,43.147157684,3.175638739]]
+function timing(){
+ const C=278.878561, a=number('c'), b=number('m'), free=$('free').checked
+ $('m').disabled=free
+ const next=C-276*(1-1/a)-2.723*(free?1:1-1/b)
+ say('cv',a+'×');say('mv',free?'Free':b+'×');say('wall',next.toFixed(2)+' s');say('speed',(C/next).toFixed(3)+'× overall')
+ $('bar').style.width=100*next/C+'%'
+ say('saved',(C-next).toFixed(2)+' seconds saved, or '+(100*(C-next)/C).toFixed(2)+'% of the original time.')
+}
+function matched(){
+ const n=number('pool'), fee=number('fee'), totals=Array(n).fill(0)
+ let best=0
+ $('mh').hidden=n===2
+ $('cells').innerHTML=data.map(row=>{
+ const vals=row.slice(2,2+n), win=Math.min(...vals)
+ best+=win
+ const cells=vals.map((x,j)=>{totals[j]+=x;return '<td class="'+(x===win?'winner':'')+'">'+(x===win?'* ':'')+x.toFixed(3)+'</td>'}).join('')
+ return '<tr><td>'+row[0]+'</td><td>'+row[1]+'</td>'+cells+'</tr>'
+ }).join('')
+ const fixed=Math.min(...totals), gap=fixed-best-6*fee
+ say('feev',fee.toFixed(2)+' s');say('net',gap.toFixed(3)+' s');say('fixed','Best fixed total  ·  '+fixed.toFixed(3)+' s')
+ say('oracle','Perfect choice before fee  ·  '+best.toFixed(3)+' s')
+ say('verdict', gap<0?'The fee exceeds all potential savings.':n===3?'One program already wins every case.':'This is an upper bound using hindsight. The choice rule must still be learned and tested.')
+}
+function hints(){
+ const k=2**number('d'), b=number('b'), c=number('w'), flip=$('flip').checked
+ say('dv',k);say('bv',b);say('wv',c)
+ const loads=Array.from({length:13},(_,j)=>Math.ceil(k*(flip?j+1:1)/2**j))
+ const factors=loads.map(v=>Math.ceil(v/c))
+ say('mult',factors[b]+'×')
+ $('hint').innerHTML=factors.map((v,i)=>'<div class="'+(i===b?'pick':'')+'"><span>'+v+'</span><i style="height:'+Math.max(4,72*v/factors[0])+'%"></i><span>'+i+'</span></div>').join('')
+ say('list','At most '+loads[b]+' possible '+(loads[b]===1?'route remains':'routes remain')+' in the largest group. '+(factors[b]===1?'All can advance each tick.':'They need '+factors[b]+' groups of workers per cycle.'))
+}
+$('reset').onclick=()=>{$('c').value=1;$('m').value=1;$('free').checked=false;timing()}
+for (const [ids,fn] of [[['c','m','free'],timing],[['pool','fee'],matched],[['d','b','w','flip'],hints]]){ids.forEach(id=>$(id).addEventListener('input',fn));fn()}
+</script>
+</body></html>

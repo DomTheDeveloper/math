@@ -1,0 +1,359 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,geometry}
+\usepackage{graphicx,xcolor}
+\geometry{top=0.86in,bottom=0.86in,left=0.88in,right=0.88in}
+\linespread{1.13}
+\setlength\parindent{0pt}
+\setlength\parskip{6.6pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\definecolor{navy}{HTML}{102B45}
+\definecolor{sea}{HTML}{006E62}
+\definecolor{rust}{HTML}{AC401C}
+\newcommand{\navy}[1]{{\color{navy}#1}}
+\newcommand{\sea}[1]{{\color{sea}#1}}
+\newcommand{\rust}[1]{{\color{rust}#1}}
+\newcommand{\topline}[2]{\noindent\sea{\small\sffamily\bfseries DOM THE DEVELOPER \hfill #1}\par\vspace{6pt}
+\navy{\hrule height 0.8pt}\vspace{9pt}
+\navy{\Large\sffamily\bfseries #2}\par\vspace{1pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}\sea{\large\sffamily\bfseries #1}\par\nopagebreak}
+\makeatletter
+\def\ps@plain{\let\@mkboth\@gobbletwo\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\navy{\footnotesize\sffamily RESEARCH NOTE \enspace / \enspace TRANSITION COSTS \hfill 16 DEC 2026 \enspace / \enspace \thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plain}
+\begin{document}
+\newcommand{\claim}[1]{\navy{\textbf{#1}}}
+\newcommand{\newpg}[3]{\newpage\topline{#1 \enspace / \enspace #2}{#3}}
+\newcommand{\pic}[2]{\par\begingroup\centering\includegraphics[width=#1\linewidth]{#2.pdf}\par\endgroup}
+\newcommand{\E}{\mathbb E}
+\newcommand{\captext}[1]{\par{\small\noindent\textsf{#1}\par}}
+\newcommand{\ce}[1]{\left\lceil#1\right\rceil}
+\newcommand{\FF}{\mathbb F_2}
+\topline{01 \enspace / \enspace OVERVIEW}{The fastest route to both factors}
+
+\claim{Which intermediate value should we seek first?} The answer depends on what can be computed from the input, the cost of reaching that value, and which work can be reused if a route fails. We study these questions for a promised product $N=pq$ of distinct odd primes, ordered $p>q$.
+
+\pic{.945}{routes}
+\captext{Figure 1. Three paths to the same terminal state. The dashed step has no general fast acquisition method in this study. A failed family test must return control to another route.}
+
+\sub{What the evidence says}
+On six matched synthetic products of 199--232 bits, one program, \texttt{msiqs}, won every race. Even a perfect per-input selector among the three measured programs could save \emph{zero} additional solver time there. On a separate 320-bit example, relation collection consumed about 99\% of the native SIQS time. Those observations favor improving the expensive stage on that workload.
+
+On 82 synthetic 2,048-bit controls, a supplied half-sum led to both factors in a median $3.659\,\mu$s. The measurement begins after the missing value is known. No route in these tests gives general fast classical recovery at that size.
+
+\sub{What the mathematics adds}
+For $k$ isolated choices in a precisely specified scheduling model, a $b$-bit hint can reduce the worst-case slowdown to $\ce{k/2^b}$ on one processor. For $k$ a power of two, we also prove the exact answer with one adversarial bit flip. The result prices route selection separately from computing the hint.
+
+\newpg{02}{TRANSITION SYSTEMS}{What counts as a step?}
+Keep $N$ available. Let $n=\lfloor\log_2 N\rfloor+1$, let $X_0$ be empty, and let $X_i$ contain everything retained across the next boundary. One execution has the form
+\[
+ X_i=T_i(N,X_{i-1}),\quad 1\le i\le m,\qquad
+ X_m=(p,q)\ \text{verified}.
+\]
+The transition chosen at step $i$ may depend on the state, observations and internal randomness. If only $p$ is returned, append exact division to obtain $q$. If a pair arrives together, only verification remains. Under the promise, checking $1<q<p$ and $pq=N$ suffices. An unrestricted input specification would need a separate primality or complete-factorization policy.
+
+\sub{A cost model that survives regrouping}
+For one processor, add all costs, including failed trials, input-dependent preparation, precision, selection and final checking. Measure clock time directly when work overlaps. Keep three separate quantities
+\[
+ C=\sum_i t_i,\qquad B=\max_{0<i<m}|X_i|,\qquad
+ W=\max_{\text{all instants}}\text{live working bits}.
+\]
+Here $|X_i|$ counts encoded bits. The empty maximum is zero. Also report total advice length, preprocessing, memory limits, hardware and core-seconds. A parallel schedule pays for its peak concurrent storage even when only one route wins.
+
+\claim{Boundary lemma.} Combining two consecutive transitions into one preserves their composite input-output map. With their internal computations unchanged, it preserves work up to call overhead, yet removes one candidate from the maximum defining $B$. Combining every stage gives $B=0$. Therefore minimizing boundary width or transition count alone can be vacuous. Fix the permitted interfaces or constrain $W$.
+
+\sub{Two optimization questions}
+For a declared family $\mathcal F_n$ and memory budget $w$, a worst-case objective is
+\[
+ \inf_{\pi\in\Pi_w}\ \sup_{N\in\mathcal F_n} C_\pi(N).
+\]
+Use uniform policies that return a verified pair on the promised domain. A distributional study instead minimizes $\E[C_\pi]$ under a stated law. For capped trials report the fraction completed, failures and the mean time spent up to the cap. A fast abstention never counts as a completed run.
+
+\newpg{03}{GRAPH THEORY}{The vertices must remember useful work}
+A vertex represents an observable computational state. An edge records an available action with a measured or bounded cost. For deterministic finite graphs with nonnegative costs and a reachable goal $g$, the shortest distance satisfies
+\[
+ d(g)=0,\qquad d(s)=\min_{a\in A(s)}\{c(s,a)+d(f(s,a))\}.
+\]
+A shortest-path algorithm can optimize a fully specified graph. Constructing the graph, discovering which edges exist and determining their costs may require substantial work. A label such as \emph{correct residue} carries no free edge from $N$.
+
+\sub{Why a single progress counter can fail}
+Suppose three collected rows over $\FF$ are $100,010,110$. Their rank is two, so the three rows have a nonzero dependency. Replace the final row by $001$ and the rank becomes three. Both states report three rows. Only the first contains a dependency. Even equal rank and row counts can mask different spans, so the same next row can have different effects.
+
+\claim{Safe merging criterion.} Two states in a finite-horizon model can share a label if they agree on terminal status, available actions, expected one-step costs and the probability of reaching each next label under every action. At horizon zero their values agree. If values agree at horizon $h$, the weighted sums of future values agree for each action at $h+1$. Taking minima proves the claim by induction.
+
+\sub{Shared work and conditional paths}
+When an action requires several objects, represent it by a directed hyperedge or use a state containing all of them. If two branches each use the same 10-second computation plus 2 and 3 seconds respectively, obtaining both costs 15 seconds with reuse. Adding the two independent path costs gives 25 seconds and counts the shared computation twice.
+
+For random outcomes the finite-horizon version with failure penalty $F$ is [2]
+\[
+ V_0(s)=F\,\mathbf 1_{s\ne g},\qquad
+ V_{h+1}(s)=\min_a\left(c(s,a)+\sum_{s'}P(s'|s,a)V_h(s')\right).
+\]
+Make $g$ absorbing at zero cost. Infinite-horizon claims need termination and cost assumptions. An observation with hidden history may require a posterior over states.
+
+\claim{A pruning rule.} At the same sufficient state, discard any partial path with both higher elapsed cost and no smaller peak memory, provided future actions and resources are identical. Every continuation of that path can be appended to the cheaper path with no greater final cost or peak memory.
+
+\newpg{04}{ALGORITHM FAMILIES}{Which routes belong in the comparison?}
+Choose the permitted portfolio before comparing performance [1,3]. These routes use different evidence and have different cost drivers. The list separates arithmetic structure, statistical models and machine models.
+
+\sub{Routes that depend on factor structure}
+\claim{Short gap.} Writing $A=(p+q)/2$ and $G=(p-q)/2$ gives $A^2-N=G^2$. Starting at $\ce{\sqrt N}$, the number of unit increments to $A$ is exactly
+\[
+ A-\ce{\sqrt N}=\left\lfloor\frac{G^2}{A+\sqrt N}\right\rfloor.
+\]
+This follows by multiplying $A-\sqrt N$ by $A+\sqrt N$. Equal bit lengths allow a large $G$. Only a known bound on the count gives a bounded search guarantee.
+
+\claim{Factor-sensitive methods.} Trial division depends on the smallest divisor. Pollard's rho is analyzed through collision heuristics. Smoothness-based methods such as $p-1$ are sensitive to arithmetic properties of the factors. Lenstra's elliptic curve method (ECM) varies the group and is especially sensitive to the size of a factor sought [10]. A size-only selector discards such distinctions.
+
+\sub{General-purpose classical sieve families}
+Write $L_N[a,c]=\exp((c+o(1))(\ln N)^a(\ln\ln N)^{1-a})$.
+\[
+ \underbrace{L_N[1/2,1]}_{\text{quadratic sieve family}}\qquad
+ \underbrace{L_N[1/3,(64/9)^{1/3}]}_{\text{general number field sieve}}.
+\]
+These are heuristic leading scales [7--9]. MPQS uses multiple polynomials. SIQS is the self-initializing quadratic sieve, designed to reduce the cost of moving between related polynomials. GNFS introduces polynomial selection and a different relation collection process. Both families use filtering, linear algebra and a final arithmetic extraction. Neither displayed scale predicts the winner on a specific finite input.
+
+\sub{Different resources change the question}
+A supplied half-sum, a promise of close factors and a general $N$-only input describe three different problems. Shor's polynomial-time algorithm [11] uses a quantum computation model. Its existence does not supply a classical stage time for the table on the next page.
+
+\newpg{05}{MATCHED MEASUREMENTS}{When can a selector earn its cost?}
+Take the real-valued time $t_{ij}$ of route $j$ on case $i$. For a fixed set of measured routes, let $F$ be the best fixed total and $O$ the total achieved by an oracle that knows the winning route on each case.
+\[
+ F=\min_j\sum_i t_{ij},\qquad O=\sum_i\min_j t_{ij},\qquad H=F-O\ge0.
+\]
+Any selector that commits to one unchanged route per case incurs at least $O$ before paying its own costs. Its maximum possible saving over the best fixed method is $H$. A hybrid that shares work changes the underlying times and needs its own measurement.
+
+\pic{.98}{matched}
+\captext{Figure 2. Six archived product-only cases, one run per cell, Intel Xeon Platinum 8573C, six logical CPUs. Lines connect cases for readability. They do not fit a scaling curve [13].}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrrrr@{}}\hline
+Portfolio & Fixed & By digits & Oracle & Room to save\\\hline
+Archive and CADO & 131.197 s & 105.146 s & 104.477 s & 26.720 s\\
+Add \texttt{msiqs} & 5.743 s & 5.743 s & 5.743 s & 0.000 s\\\hline
+\end{tabular}\end{center}
+\claim{The choice set changes the question.} With just two methods, a policy fitted to decimal lengths leaves $0.669$ seconds of the oracle advantage unrealized. That policy used the test data to choose its routes. With the third method, a fixed choice already achieves the oracle total.
+
+The archive reached MPQS on every case. CADO ran in NFS mode. All six cases are below its documented tuning range in the original comparison. Recorded time runs from process startup through exit, with independent verification outside the clock. These data cannot identify a general crossover or price a 2,048-bit run.
+
+\newpg{06}{SIQS}{Which transition actually consumed the time?}
+In a separate study [14], a native SIQS run collected relations, combined partial results, formed a parity matrix, tested dependencies and produced a verified split. The nine recorded successful certificates from 80 through 320 bits were rechecked for congruence, divisor, product, sum and primality. No native wall time was remeasured here.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lrrrl@{}}\hline
+Bits & Wall time & Collection & Matrix + solve & Outcome\\\hline
+310 & 178.034 s & 170.5 s & 7.299 s & Verified\\
+320 & 278.879 s & 276.0 s & 2.723 s & Verified\\
+512 & 120.026 s & --- & --- & Stopped at cap\\\hline
+\end{tabular}\end{center}
+\captext{One case per width. The two completed runs used eight workers. The capped trial used two. The native program had a 596-bit limit. A separate 2,048-bit small sieve trial gave no split.}
+
+\pic{.96}{bottleneck}
+\captext{Figure 3. One stage changes while other costs stay fixed. The curves describe a counterfactual model of the recorded 320-bit run.}
+
+\sub{A quantitative target}
+If a stage of duration $t$ is accelerated by $a$, the model gives $C'=C-t+t/a$ [12]. For $C=278.878561$ s and $t\approx276$ s, doubling collection throughput predicts $140.88$ s. Removing the entire $2.723$ s matrix and solve stage saves just $0.98\%$. Achieving a tenfold overall speedup through collection alone would require
+\[
+ a\ge \frac{276}{C/10-(C-276)}\approx11.04.
+\]
+The small residual includes rounded timing and overhead. Additional constraints can change the number and quality of usable relations, invalidating a fixed-stage model.
+
+\newpg{07}{ARITHMETIC STATES}{Different coordinates can encode the same progress}
+Put $S=p+q$, $A=S/2$, $G=(p-q)/2$. Both $A$ and $G$ determine the pair using a single integer square root. From $A$, recover $G=\sqrt{A^2-N}$. From $G$, recover $A=\sqrt{N+G^2}$. The factors are $A+G$ and $A-G$.
+
+\sub{The two endpoint indices}
+For two 1,024-bit factors with 2,048-bit product take $B=2^{1024}$. Since $(p-1)(q-1)$ is divisible by four, $S\equiv N+1\bmod4$. The inequality $(B-p)(B-q)\ge0$ and the arithmetic-geometric mean bound give
+\[
+ 2\sqrt N\le S\le B+\lfloor N/B\rfloor.
+\]
+Let $L_4,U_4$ be the first and last integers in this interval congruent to $N+1$ modulo four. Then
+\[
+ J=\frac{S-L_4}{4},\qquad K=\frac{U_4-S}{4},\qquad
+ J+K=\frac{U_4-L_4}{4}=M(N).
+\]
+Both range in $[0,M]$. Since $M\le(B-\sqrt N)^2/(4B)\le B(1-1/\sqrt 2)^2/4<2^{1019}$, the whole grid fits in 1,019 bits. Reflecting its labels maps $J$ to $K$. They have identical optimal fixed width for this grid even if their unpadded medians differ. This bound applies to grid positions, not to all possible encodings of a solution.
+
+\sub{Conditional measurements on 82 products}
+\begin{center}\small\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}lrrr@{}}\hline
+Supplied value & Median bits & Median $\mu$s & Fastest rounds$^*$\\\hline
+One factor & 1,024 & 2.056 & ---\\
+Half-sum $A$ & 1,024 & 3.659 & 26\\
+Sum $S$ & 1,025 & 4.060 & 2\\
+Half-gap $G$ & 1,020 & 4.070 & 14\\
+Upper index $K$ & 1,017 & 4.679 & 0\\
+Lower index $J$ & 1,014 & 8.293 & 0\\\hline
+\end{tabular}\end{center}
+\captext{$^*$Excludes supplying a factor. Each of 42 rounds timed 24 repeats of 82 cases per method. Methods used supplied labels, with verification outside the clock. The cases include all pairs of 12 primes and 16 separate pairs [15].}
+
+\claim{Which difference matters?} The upper index took longer than the half-sum in 36 of 42 paired rounds. The median paired gap was $0.926\,\mu$s, the difference of medians $1.020\,\mu$s and the mean gap $1.731\,\mu$s. For expected time, the last number is the relevant planning estimate if recovery costs remain unchanged. Medians need not add. Benchmark the full route before choosing.
+
+\newpg{08}{INFORMATION THEORY}{A short message and a cheap computation}
+Let the product be random under any distribution on the promised family. Unique factorization and the order $p>q$ imply
+\[
+ H((p,q)\mid N)=0.
+\]
+In Shannon's sense the input already determines the answer [4]. The computing time can still be substantial. Asking how many bits remain requires specifying which observations a decision maker may use, or which operations a decoder may perform.
+
+\sub{Three kinds of bits}
+\claim{Coordinate bits} describe a particular intermediate integer. The 489-bit code in the preceding residue study represents a restricted residue alphabet. Its product-only trial abstained on all 82 original controls. No general acquisition and recovery pair follows from this code width.
+
+\claim{Reply bits} answer questions along a computation. A binary comparison tree separating $M+1$ arbitrary grid positions needs at least $\ce{\log_2(M+1)}$ replies in the worst case since depth $h$ gives at most $2^h$ leaves. Bisection attains that depth given a reliable comparator. This is a bound in a comparison model. It assumes the positions must be distinguished by those replies.
+
+\claim{Selection bits} name a route or a group of routes. A correct index among eight routes needs only three bits in a fixed-length code. None of the three bits directly specifies the prime pair. Pages 9--10 quantify their possible scheduling value.
+
+\sub{What would eleven total witness bits imply?}
+Suppose a uniform decoder on $n$-bit products is guaranteed to accept at least one $b(n)$-bit string and return a verifiable pair within a known $D(n)$-step limit. Bound every unsuccessful trial by that same limit. Enumerating the strings and verifying each result costs
+\[
+ O\left(2^{b(n)}\big[D(n)+V(n)+b(n)+1\big]\right).
+\]
+Here $V$ bounds verification. Thus $O(\log n)$ total advice bits with polynomial decoding would imply classical polynomial recovery. Conversely, a uniform polynomial solver can ignore an empty message. Under unrestricted polynomial decoding these existence questions are equivalent. At $n=2048$, eleven bits merely give 2,048 candidate strings. The decoder and its guarantee are still required.
+
+\claim{Where a halving argument can break.} A rank-$h$ consistent binary linear system retains a fraction $2^{-h}$ of a full uniform assignment space. In [14], 8,190 projected constraints described a complete modular period of 549,606 bits, while the weighted sum occupied fewer than 169 bits. Complete-period counts alone cannot identify the survivors in that short interval.
+
+\newpg{09}{SCHEDULING}{How much can a routing hint buy?}
+Consider $k$ black-box routes. Route $i$ needs an unknown positive integer $t_i$ of its own steps to finish and verify. At least one finishes. The scheduler has $c\ge1$ workers. At each tick it may advance at most $c$ different routes by one step each. Switching and suspension are free. The routes share no work and report nothing until completion.
+
+An adviser knows a fastest route and sends $b$ bits before scheduling starts. Up to $e$ bits may flip adversarially. Let $\rho_e$ be the smallest worst-case ratio of elapsed ticks to $T=\min_i t_i$ over deterministic schedules and encodings. This model puts a price on \emph{using} a hint. We charge for computing it separately.
+
+\sub{Theorem 1. Exact competitive factors}
+With perfect advice, for any $k$, and with up to one flip, for $k=2^d$, respectively,
+\[
+ \boxed{\rho_0=\ce{\frac{k}{c\,2^b}}}
+ \qquad
+ \boxed{\rho_1=\ce{\frac{k(b+1)}{c\,2^b}}}.
+\]
+In the one-flip case the sender can protect a group identity even if individual identities cannot all be protected. The next page proves both statements.
+
+\pic{.96}{advice}
+\captext{Figure 4. Eight independent routes and one worker. Three exact bits or six bits with a one-flip guarantee suffice for the best route's running time, before advice cost.}
+
+\sub{How to use the theorem}
+If reliable advice costs $a_b$ ticks, the bound becomes $a_b+\rho_e T$. For eight routes and one worker, moving from two to three exact bits reduces the multiplier from two to one. The tighter bound helps when the extra acquisition cost is less than $T$. An ordinary predictor may be entirely wrong. A one-bit error guarantee is much stronger than a high average classification accuracy.
+
+\newpg{10}{PROOF}{A matching lower bound and construction}
+\claim{Lower bound.} Let $v=\sum_{j=0}^{\min(e,b)}\binom{b}{j}$ be the size of a Hamming ball. Give each possible fastest route its own instance with completion time $T$ and all other completion times greater than $kT$. Write $D=\ce{kv/(c2^b)}$. For each instance mark every message that can arrive after corrupting its intended advice. There are $kv$ marked route-message pairs. Some received word has at least $\ce{kv/2^b}$ possible fastest routes.
+
+Until a completion, the schedule for that word is the same on a silent run. By tick $DT-1$ it has capacity $c(DT-1)$, which alone need not give the desired rounded bound for arbitrary $T$. Take $T=1$. Since $c(D-1)<kv/2^b$, at least one marked route has received no step. Its instance takes at least $D$ ticks. This proves the worst-case ratio lower bound. It also explains why integral ticks matter.
+
+\claim{Upper bound.} Assign the $k$ routes to transmitted words. On receiving $y$, list every route whose word lies within $e$ flips of $y$. If the maximum list length is $L$, partition that list into groups of at most $c$ and cycle over the groups. A fastest route receives $T$ steps by time $\ce{L/c}T$. For zero flips distribute the labels evenly, so $L=\ce{k/2^b}$.
+
+\sub{One flip with a power of two routes}
+If $b\le d$, give each word $2^{d-b}$ routes. Each received word lists $(b+1)2^{d-b}$ routes. Otherwise let $r=b-d$. Choose a binary $r\times b$ matrix $H$ so that the multiset consisting of zero and its $b$ columns is as evenly distributed as possible over the $2^r$ syndromes.
+
+If $b+1\ge2^r$, cycle through all syndromes starting with the reserved zero. Every basis vector occurs. Otherwise choose $b$ distinct nonzero columns including a basis, possible since $r\le b$. In both cases $H$ has rank $r$. Label the routes by the $2^d$ words in $\ker H$.
+
+For any received $y$, the possible corrections are zero and the $b$ unit vectors. A correction $u$ leads to a codeword precisely when $Hu=Hy$. Thus the largest list has length $\ce{(b+1)/2^r}$. Cycling gives $D$, using $\ce{\ce{x}/c}=\ce{x/c}$. This proves Theorem 1. The argument uses the classical syndrome construction [6].
+
+\sub{A check by hand}
+For eight routes and four transmitted bits use $H=(1,0,1,0)$. There are eight codewords. The received word with syndrome zero could be correct or have flipped at coordinate two or four. Syndrome one allows a flip at coordinate one or three. The largest list has size three, matching $\ce{8\cdot5/16}$. With two workers the exact worst-case multiplier is two. The general volume bound alone need not be tight for larger error budgets.
+
+\newpg{11}{VALUE OF INFORMATION}{When should we pay for another observation?}
+Assume a distribution over cases. Let $B$ be the currently visible features, $Z$ a proposed extra observation, and $L_i$ the loss of choosing method $i$, including a common timeout policy. Define regret $R_i=L_i-\min_j L_j$ and assume $0\le R_i\le M$. A policy selects a single method once. With $R=(R_1,\ldots,R_k)$, define
+\[
+ V(B)=\E\!\left[\min_i\E[R_i\mid B]\right],\qquad
+ \Delta=V(B)-V(B,Z).
+\]
+The ideal reduction in expected loss is $\Delta$, since the oracle loss cancels. For these policies, an observation with expected cost higher than $\Delta$ cannot pay. This assumes the observation leaves the later costs unchanged.
+
+\sub{Theorem 2. A ceiling from mutual information}
+With conditional mutual information measured in bits,
+\[
+ \boxed{0\le\Delta\le
+ M\sqrt{\frac{\ln2}{2}\, I(R;Z\mid B)}}.
+\]
+\claim{Proof.} Ignoring $Z$ is allowed, so the gain is nonnegative. Fix $B=b,Z=z$. Let $i$ minimize the posterior mean after observing both. The difference of the two minima is bounded above by the difference between the two means for this same $i$. For laws $P=P_{R|b,z}$ and $Q=P_{R|b}$, this difference is at most $M\,\mathrm{TV}(P,Q)$ because the loss lies in $[0,M]$. Pinsker's inequality bounds this distance by $\sqrt{D_{\rm KL}(P\Vert Q)/2}$ in natural units [5]. Average, use concavity of the square root and convert bits to natural units. This proves the bound.
+
+\sub{A concrete rejection rule}
+Suppose the maximum regret is 10 seconds and a valid upper bound on conditional information is 0.01 bits. The most a one-shot chooser can save is $10\sqrt{0.01\ln(2)/2}\approx0.589$ s. Paying 0.7 s is already too expensive. A measured point estimate of information alone is insufficient for that conclusion.
+
+If $B$ contains every bit of $N$, any deterministic feature $Z(N)$ has zero conditional information. An unbounded decision maker already has that feature implicitly. Apply the bound to a restricted observation set and measure the computational cost separately.
+
+\claim{Another ceiling.} On a fixed replay table with nonnegative losses and one decision per case, the expected advantage under uniform sampling is at most the oracle gap per case from page 5. When both bounds apply, use the smaller. The regret bound also recognizes that reducing uncertainty between two equally fast routes has no time value.
+
+\newpg{12}{SEQUENTIAL DECISIONS}{When should a route stop or continue?}
+Let a preliminary test cost $a$ on average, complete successfully with probability $s$, and otherwise return control to a fallback route. Let $L$ be the time the fallback would have taken from the start, $U$ the remaining work on success, and $L'$ the remaining fallback time after failure. With $E$ the success event, the composite expected cost is
+\[
+ a+s\,\E[U\mid E]+(1-s)\E[L'\mid E^c].
+\]
+By conditioning the baseline on the same event, the preliminary test improves expected time precisely when
+\[
+ a<s\,\E[L-U\mid E]+(1-s)\E[L-L'\mid E^c].
+\]
+Zero-probability terms are omitted. Reusable work improves the second term. Memory pressure or restart overhead can make it negative. With an unchanged fallback, the value depends on the time saved \emph{on the cases the test solves}.
+
+\sub{A counterexample to choosing the highest hit rate}
+Consider 100 cases, of which 90 cost one second each and ten cost 100 seconds each. The mean baseline cost is 10.9 s. Two probes each cost two seconds and finish their successful cases without further work. Failures start the original route unchanged.
+\begin{center}\small\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{@{}lrrr@{}}\hline
+Probe & Success rate & Mean cost & Change from baseline\\\hline
+Solves only the short cases & 90\% & 12.0 s & $+1.1$ s\\
+Solves only the long cases & 10\% & 2.9 s & $-8.0$ s\\\hline
+\end{tabular}\end{center}
+These numbers form a constructed example. They demonstrate why recording only the number of successful inputs can reverse a decision.
+
+\sub{A stopping rule for a fresh restart}
+For independently restarted runs of the same randomized method, let $T$ be its completion time. Restart at time $\tau$ and pay reset cost $h$ only after a failure. The expected total solves $V=\E[\min(T,\tau)]+\Pr(T>\tau)(h+V)$. Hence
+\[
+ V=\frac{\E[\min(T,\tau)]+h\Pr(T>\tau)}{\Pr(T\le\tau)}
+\]
+when the denominator is positive. The identity requires fresh independent trials. A retained matrix or a shared relation pool changes the state and the calculation.
+
+\newpg{13}{EXPERIMENT DESIGN}{How to search for a faster complete route}
+\claim{1. Declare the family.} Keep independent balanced products, deliberately short gaps, other structured inputs and correlated controls in distinct strata. Split data by underlying prime pool before learning a policy. The 66 combinations of twelve primes cannot serve as 66 independent holdout tests. Each worker sees a single product and the same permitted public settings.
+
+\claim{2. Record the whole run.} For each input and route record the machine, worker count, wall time, CPU time, memory, preparation, selection, transitions, retries, verification and stop reason. Record an abstention, an unsupported width and a timeout separately. For a shared deadline $D$, report $\Pr(T\le D)$ and $\E[\min(T,D)]$ together. A censored time gives no exact uncapped mean.
+
+\claim{3. Establish the room to improve.} Evaluate the best fixed method and the oracle total from page 5 on a development set. If the difference is negligible, focus on reducing a stage cost or introducing a genuinely different route. If it is substantial, estimate how much of the difference observable features capture after charging their acquisition.
+
+\claim{4. Measure reuse explicitly.} Compare the baseline, the proposed probe followed by a cold fallback, and the same probe with its useful state passed on. Use matched inputs with rotated execution order. The contrast between the two fallbacks isolates the value of reuse, subject to measurement noise. Repeat until host variability is visible. Test a frozen policy on a separate holdout.
+
+\claim{5. Use the right objective.} For a hard memory limit, discard infeasible policies, then minimize total time. For a time limit, maximize verified completion probability and report the time spent. Retain a Pareto frontier if no single tradeoff has been specified. Universal polynomial time needs a size-dependent proof bounding every stage and the number of visits.
+
+\sub{What is established here}
+The supplied half-sum is a fast endpoint. On the six matched products the best fixed method matched the oracle. On the distinct 320-bit observation the clearest measured opportunity is reducing collection time. The exact scheduling theorem limits what routing advice can buy in its model. Finding a universally fast path from the product remains unresolved.
+
+\captext{Verification. The included checker tested 165 pairs of parameters with $0\le d\le10$ and $0\le b\le14$, covering 245,640 clean or singly corrupted label deliveries and 1,980 worker-count checks. These finite tests supplement the proof.}
+
+\newpg{14}{SOURCES AND DATA}{Reading and reproducibility}
+\small
+\claim{Theory and decision models}
+
+[1] J. R. Rice. \emph{The Algorithm Selection Problem}. Purdue technical report 75-152, 1975. Purdue Computer Science Technical Reports, paper 99.
+
+[2] D. P. Bertsekas and J. N. Tsitsiklis. An analysis of stochastic shortest path problems. \emph{Mathematics of Operations Research} 16, 1991, 580--595.
+
+[3] C. P. Gomes and B. Selman. Algorithm portfolios. \emph{Artificial Intelligence} 126, 2001, 43--62.
+
+[4] C. E. Shannon. A mathematical theory of communication. \emph{Bell System Technical Journal} 27, 1948, 379--423 and 623--656.
+
+[5] Y. Wu. ECE598, lecture 5, \emph{Inequalities between $f$-divergences via their joint range}. Notes by P. Yang, 2016. Pinsker's inequality in natural units.
+
+[6] R. W. Hamming. Error detecting and error correcting codes. \emph{Bell System Technical Journal} 29, 1950, 147--160. The scheduling proof here uses a balanced choice of syndrome columns.
+
+\claim{Algorithms and cost models}
+
+[7] W. R. Alford and C. Pomerance. \emph{Implementing the self initializing quadratic sieve on a distributed network}. Author copy at Dartmouth.
+
+[8] C. Pomerance. Smooth numbers and the quadratic sieve. \emph{Algorithmic Number Theory}, MSRI Publications 44, 2008.
+
+[9] J. P. Buhler, H. W. Lenstra Jr. and C. Pomerance. Factoring integers with the number field sieve. \emph{The Development of the Number Field Sieve}, LNCS 1554, 1993, 50--94.
+
+[10] MIT, 18.310, \emph{Factoring} lecture notes, April 2015. A. V. Sutherland, MIT 18.783, lecture 1 on elliptic curves, 2025.
+
+[11] P. W. Shor. Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer. \emph{SIAM Journal on Computing} 26, 1997, 1484--1509.
+
+[12] G. M. Amdahl. Validity of the single processor approach to achieving large scale computing capabilities. \emph{AFIPS Spring Joint Computer Conference}, 1967, 483--485.
+
+\claim{Prior experiments by Dom the Developer}
+
+[13] \emph{Classical Semiprime Recovery and the Cost of a Checkpoint}, 13 December 2026. Six matched cases. The 285-bit calibration lacks the third route and is excluded.
+
+[14] \emph{SIQS and halving the sum candidates}, 16 December 2026. Stage times and nine recorded splits. The included table omits the factors and records solver times.
+
+[15] \emph{Which intermediate value is worth finding?} and \emph{Recovering the residue from one product}, 16 December 2026. Conditional timing data and residue evaluation.
+
+\captext{The reading page links to the sources, exact input tables for this analysis and a standalone arithmetic checker. The checker reproduces the comparisons without running the solvers.}
+\end{document}
