@@ -1,0 +1,9 @@
+loop distinct=1 edges=16152 repeated_pairs=1 edges_in_repeated_pairs=16152 excess=16151 max_mult=16152
+single distinct=273864 edges=285213 repeated_pairs=10606 edges_in_repeated_pairs=21955 excess=11349 max_mult=5
+double distinct=1192741 edges=1192743 repeated_pairs=2 edges_in_repeated_pairs=4 excess=2 max_mult=2
+checked=7113 vertices=1651037 edges=1494108 components=233058 rank=76129 target75775_at=1491523
+online_loops=16152 online_parallel_nonloops=11351 online_longer=48626
+peeled=1278072 core_edges=216036 core_vertices=139908 bridges=1278072 core_bridges=0 supported=216036 forest_supported=139907
+supported_at_target=215058
+first-cycle delay of supported forest edges in arriving edges (nearest rank)
+10%=105486 25%=264542 50%=543668 75%=854041 90%=1100456 95%=1218323 99%=1372590 100%=1490805 

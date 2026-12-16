@@ -1,5 +1,11 @@
 # RSA, factorization and cryptography
 
+## Matching 1,494,108 recorded relations
+
+[Interactive report](relation-matcher/) · [Paper](relation-matcher/Relation_Matcher.pdf) · [Source and evidence](https://github.com/DomTheDeveloper/math/tree/main/problems/rsa/relation-matcher)
+
+A packed graph matcher reproduced all 76,129 cycle closures. It took 46.36 ms in the first timing session, 11.63 times faster than a reserved hash map on this replay. A separate chronological test evaluates which pending rows to keep in cache. The effect on the complete solver remains unmeasured.
+
 ## A 332-bit semiprime in 356.83 seconds
 
 [Benchmark](siqs-332/) · [Paper](siqs-332/SIQS_332.pdf) · [Witnesses](siqs-332/results/Witnesses.csv) · [Verifier](siqs-332/verify.py)

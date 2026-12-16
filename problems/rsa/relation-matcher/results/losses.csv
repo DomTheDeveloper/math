@@ -1,0 +1,12 @@
+rule_using_full_stream,retained,rank,lost_rank
+All nonbridges,216036,76129,0
+Only immediate closures,76129,18054,58075
+Both labels previously seen,265204,27476,48653
+At least one label previously seen,1071975,58606,17523
+Never drop the first link to label 1 or edges with both labels known,472245,40235,35894
+Loops and single-label edges,301365,27501,48628
+First covered within 10000 edges,77445,18280,57849
+First covered within 100000 edges,89377,20251,55878
+First covered within 500000 edges,140834,33370,42759
+First covered within 1000000 edges,194441,59718,16411
+First covered within 1490805 edges,216036,76129,0

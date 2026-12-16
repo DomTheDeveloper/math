@@ -1,0 +1,9 @@
+type,multiplicity,unique_pairs,number_of_edges
+loop,16152,1,16152
+single,1,263258,263258
+single,2,9918,19836
+single,3,637,1911
+single,4,47,188
+single,5,4,20
+double,1,1192739,1192739
+double,2,2,4
