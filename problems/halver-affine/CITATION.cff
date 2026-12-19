@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite this expository note and reproducibility release; its underlying linear-algebra results are classical."
+title: "Halver: Exact Candidate Reduction in Affine Binary Systems"
+type: software
+version: 1.0.0
+date-released: 2026-12-19
+authors:
+  - family-names: Dabish
+    given-names: Dominic Aziz
+repository-code: "https://github.com/DomTheDeveloper/math/tree/main/problems/halver-affine"
+url: "https://github.com/DomTheDeveloper/math/tree/main/problems/halver-affine"
+abstract: >-
+  An expository formulation and reference implementation of exact candidate
+  halving for affine binary systems using standard Gaussian elimination.
+  Includes optional nullspace pairing certificates, exhaustive small-domain
+  validation, and reproducible dense-system measurements through 8192 variables.
+  It is not an integer-factorization implementation or a new elimination method.
+keywords:
+  - linear algebra
+  - GF(2)
+  - Gaussian elimination
+  - reproducibility
+  - candidate reduction

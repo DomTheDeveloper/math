@@ -1,0 +1,251 @@
+{
+  "core_sha256": "9904e9343c969aa5ddae5c13890f5d4dd88d1b24eef6ee0069940ab9828fc86a",
+  "coverage": "All distinct nonempty affine candidate sets through max_width, and every next linear equation, from one canonical construction of each set. Not all syntactic equation sequences. Separately, every permutation of the disclosed seven-row fixture.",
+  "elapsed_seconds": 0.9576953369978582,
+  "input_validation": {
+    "exception_checks": 24,
+    "passed": true
+  },
+  "max_width": 5,
+  "passed": true,
+  "per_width": [
+    {
+      "absorbing_updates_checked": 1,
+      "elapsed_seconds": 0.00010396400102763437,
+      "equations_per_state": 2,
+      "nonempty_affine_states": 1,
+      "pairing_witnesses_checked": 0,
+      "passed": true,
+      "reference_transition_sha256": "7fe5463a293bad1a562e15a890ddafed2b5f63983a7787832c5278ade9f71c65",
+      "solutions_checked": 1,
+      "state_equation_transitions": 2,
+      "states_by_rank": {
+        "0": 1
+      },
+      "statuses": {
+        "inconsistent": 1,
+        "redundant": 1
+      },
+      "width": 0,
+      "witness_candidate_checks": 0
+    },
+    {
+      "absorbing_updates_checked": 5,
+      "elapsed_seconds": 0.0001095020015782211,
+      "equations_per_state": 4,
+      "nonempty_affine_states": 3,
+      "pairing_witnesses_checked": 2,
+      "passed": true,
+      "reference_transition_sha256": "26db6fb302232e96370a2ecbd9e3e6a6cc016a5cc89650982466d6da167ba562",
+      "solutions_checked": 7,
+      "state_equation_transitions": 12,
+      "states_by_rank": {
+        "0": 1,
+        "1": 2
+      },
+      "statuses": {
+        "inconsistent": 5,
+        "independent": 2,
+        "redundant": 5
+      },
+      "width": 1,
+      "witness_candidate_checks": 4
+    },
+    {
+      "absorbing_updates_checked": 29,
+      "elapsed_seconds": 0.00044940400039195083,
+      "equations_per_state": 8,
+      "nonempty_affine_states": 11,
+      "pairing_witnesses_checked": 30,
+      "passed": true,
+      "reference_transition_sha256": "2fa4a7e19b5e786f7b58c447a986c093ea40a7f50a126b0ee55ca17fba51746c",
+      "solutions_checked": 59,
+      "state_equation_transitions": 88,
+      "states_by_rank": {
+        "0": 1,
+        "1": 6,
+        "2": 4
+      },
+      "statuses": {
+        "inconsistent": 29,
+        "independent": 30,
+        "redundant": 29
+      },
+      "width": 2,
+      "witness_candidate_checks": 72
+    },
+    {
+      "absorbing_updates_checked": 205,
+      "elapsed_seconds": 0.0038361039987648837,
+      "equations_per_state": 16,
+      "nonempty_affine_states": 51,
+      "pairing_witnesses_checked": 406,
+      "passed": true,
+      "reference_transition_sha256": "e5ddae130f8f0d6dfe291bbbf00e659334982bc4e2c7fc9f8cf85a63f510c653",
+      "solutions_checked": 611,
+      "state_equation_transitions": 816,
+      "states_by_rank": {
+        "0": 1,
+        "1": 14,
+        "2": 28,
+        "3": 8
+      },
+      "statuses": {
+        "inconsistent": 205,
+        "independent": 406,
+        "redundant": 205
+      },
+      "width": 3,
+      "witness_candidate_checks": 1232
+    },
+    {
+      "absorbing_updates_checked": 1837,
+      "elapsed_seconds": 0.047730308997415705,
+      "equations_per_state": 32,
+      "nonempty_affine_states": 307,
+      "pairing_witnesses_checked": 6150,
+      "passed": true,
+      "reference_transition_sha256": "9134bdae6b4825487ae34bc2cc0049647fff7dfa94ba439a32031dfdf47f02f9",
+      "solutions_checked": 7987,
+      "state_equation_transitions": 9824,
+      "states_by_rank": {
+        "0": 1,
+        "1": 30,
+        "2": 140,
+        "3": 120,
+        "4": 16
+      },
+      "statuses": {
+        "inconsistent": 1837,
+        "independent": 6150,
+        "redundant": 1837
+      },
+      "width": 4,
+      "witness_candidate_checks": 24480
+    },
+    {
+      "absorbing_updates_checked": 21485,
+      "elapsed_seconds": 0.8538669309964462,
+      "equations_per_state": 64,
+      "nonempty_affine_states": 2451,
+      "pairing_witnesses_checked": 113894,
+      "passed": true,
+      "reference_transition_sha256": "f2bb1fa84285f5ca5d295fe1d0150f4bef973e78ed063fc9e8fa298ad6fdd29a",
+      "solutions_checked": 135379,
+      "state_equation_transitions": 156864,
+      "states_by_rank": {
+        "0": 1,
+        "1": 62,
+        "2": 620,
+        "3": 1240,
+        "4": 496,
+        "5": 32
+      },
+      "statuses": {
+        "inconsistent": 21485,
+        "independent": 113894,
+        "redundant": 21485
+      },
+      "width": 5,
+      "witness_candidate_checks": 609088
+    }
+  ],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python_version": "3.12.16",
+  "reference_method": "Enumerated truth-table intersections, independent of elimination.",
+  "schema_version": 1,
+  "scope": "Generic affine binary systems only; no integer factorization inputs.",
+  "six_bit_fixture": {
+    "candidate_counts": [
+      64,
+      32,
+      16,
+      16,
+      8,
+      4,
+      2,
+      1
+    ],
+    "individual_filter_counts": [
+      32,
+      32,
+      32
+    ],
+    "pairwise_intersection_counts": [
+      16,
+      16,
+      16
+    ],
+    "passed": true,
+    "ranks": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "row_permutations_checked": 5040,
+    "rows": [
+      {
+        "mask": 3,
+        "rhs": 1
+      },
+      {
+        "mask": 6,
+        "rhs": 0
+      },
+      {
+        "mask": 5,
+        "rhs": 1
+      },
+      {
+        "mask": 12,
+        "rhs": 1
+      },
+      {
+        "mask": 24,
+        "rhs": 0
+      },
+      {
+        "mask": 48,
+        "rhs": 1
+      },
+      {
+        "mask": 1,
+        "rhs": 1
+      }
+    ],
+    "solution_bits_x0_first": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "solution_integer": 25,
+    "statuses": [
+      "independent",
+      "independent",
+      "redundant",
+      "independent",
+      "independent",
+      "independent",
+      "independent"
+    ],
+    "three_way_intersection_count": 16,
+    "width": 6
+  },
+  "totals": {
+    "absorbing_updates_checked": 23562,
+    "nonempty_affine_states": 2824,
+    "pairing_witnesses_checked": 120482,
+    "solutions_checked": 144044,
+    "state_equation_transitions": 167606,
+    "witness_candidate_checks": 634876
+  },
+  "validator_sha256": "d2911b52fa68dba8042419af9035fcb21aeb14ecb3962c4d8e736c1148904f1e"
+}

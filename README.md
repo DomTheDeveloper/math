@@ -6,6 +6,8 @@ by Dom the Developer
 
 ## Featured work
 
+- [Halver: Exact Candidate Reduction in Affine Binary Systems](problems/halver-affine/) · [PDF](problems/halver-affine/Halver_Affine.pdf) · [Source and data](problems/halver-affine/Halver_Affine_Source.zip) — Expository Gaussian elimination with pairing certificates: 167,606 small-domain state/equation checks and 33 dense linear-system trials through 8,192 binary variables.
+
 - [Master Lean research project](lean/) · [Checked result map](lean/RESULTS.md) · [Better-algorithm conjectures](lean/better.lean) — ATLAS, recurrences, generalized sieves, sawtooth/Hilo, bitmaps, graphs and reverse multiplication, with explicit cost models and proof status.
 
 - [Main RSA papers: seven PDF and LaTeX editions](problems/rsa/main/) · [Complete download](problems/rsa/main/rsa-main-papers.zip)
