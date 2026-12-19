@@ -1,0 +1,129 @@
+{
+  "collection": "Pending research manuscripts",
+  "author": "Dom the Developer",
+  "edition_date": "2026-12-19",
+  "repository": "DomTheDeveloper/math",
+  "source_repository_commit": "b0e6dd0a3f024d1cb62040f901aed722db0ac03c",
+  "build_engine": "Tectonic 0.17.0",
+  "validation": {
+    "latex_builds": "All four manuscripts compiled successfully.",
+    "pdf_review": "Title pages and selected theorem, figure, formal-scope, and reference pages visually inspected.",
+    "author_check": "Visible bylines and PDF author metadata checked against Dom the Developer.",
+    "new_factorization_runs": false,
+    "lean_rebuild": false,
+    "peer_review_completed": false
+  },
+  "papers": [
+    {
+      "directory": "binary-restoration",
+      "title": "Binary Multiplication with Missing Digits Is NP-Complete",
+      "author": "Dom the Developer",
+      "status": "Preprint, pending review",
+      "pages": 25,
+      "latex": {
+        "path": "binary-restoration/paper.tex",
+        "bytes": 62189,
+        "sha256": "de2ac807546ba0ca28cc6fd963735c07dc9aea832bc52741f6a6ea33c9de2b62",
+        "git_blob_sha": "82fcd37c31f55bb8339bf101dc73dd88e5e7ef4a"
+      },
+      "pdf": {
+        "path": "binary-restoration/paper.pdf",
+        "bytes": 166534,
+        "sha256": "fcbaa1eba68cdd7054bd21a5dc92f46d69ce86eb23e88c9adaab105634d90061",
+        "git_blob_sha": "43b82434fae216ea86ca3b59f959b81abc3495fa"
+      },
+      "sources": [
+        {
+          "repository_path": "problems/rsa/main/missing-digits/paper.tex",
+          "git_blob_sha": "9d41ae7f74c02ebbe6a00f472b82165e812b09da",
+          "url": "https://github.com/DomTheDeveloper/math/blob/b0e6dd0a3f024d1cb62040f901aed722db0ac03c/problems/rsa/main/missing-digits/paper.tex"
+        }
+      ]
+    },
+    {
+      "directory": "parity-hyperbola-hulls",
+      "title": "Parity Classes and Vertex Deletion in Integer Hulls Above a Hyperbola",
+      "author": "Dom the Developer",
+      "status": "Preprint, pending review",
+      "pages": 9,
+      "latex": {
+        "path": "parity-hyperbola-hulls/paper.tex",
+        "bytes": 23827,
+        "sha256": "a46e757d46584c8ee2217f361731fed034b7d52b4f36d585d3ed4386c48cdf27",
+        "git_blob_sha": "c7819799338065f6bbd049210e88af8c882166e9"
+      },
+      "pdf": {
+        "path": "parity-hyperbola-hulls/paper.pdf",
+        "bytes": 97784,
+        "sha256": "ae05da2449cb0e255b4bf2a4115b18c67c5cad6fa3565d02ce9cc7a1dd970af7",
+        "git_blob_sha": "0936085e890d04b558d4a5507a01d69915c42d18"
+      },
+      "sources": [
+        {
+          "filename": "Ray_graph.pdf",
+          "title": "Ray and Graph",
+          "source_date": "2026-12-13",
+          "sha256": "8f8da2d7dff89982a147c066905005737ca5ba48808648019b90d191d495e791",
+          "preparation": "LaTeX reconstruction of the original written arguments; see the directory README."
+        }
+      ]
+    },
+    {
+      "directory": "prime-product-polytopes",
+      "title": "Correlation Faces in Prime Multiplication Polytopes",
+      "author": "Dom the Developer",
+      "status": "Preprint, pending review",
+      "pages": 8,
+      "latex": {
+        "path": "prime-product-polytopes/paper.tex",
+        "bytes": 23657,
+        "sha256": "c2bb239db7e1b17b2fbc4054981d4cac1679333d937f77fadd80b8333911ccb0",
+        "git_blob_sha": "31a2d913dffe12db8cf576a5c79d689719c8179e"
+      },
+      "pdf": {
+        "path": "prime-product-polytopes/paper.pdf",
+        "bytes": 101224,
+        "sha256": "6b683caa72d7f851588dd164ded288a425f4d252cce0f60812c3ee8b96c5438b",
+        "git_blob_sha": "35cf6f8065737c34242bf873c94d7d0d02d379bb"
+      },
+      "sources": [
+        {
+          "repository_path": "problems/rsa/main/product-hulls/paper.tex",
+          "git_blob_sha": "00fed4cee08bb9974bb60b032384dd769c077a41",
+          "url": "https://github.com/DomTheDeveloper/math/blob/b0e6dd0a3f024d1cb62040f901aed722db0ac03c/problems/rsa/main/product-hulls/paper.tex"
+        }
+      ]
+    },
+    {
+      "directory": "restricted-product-observations",
+      "title": "Restricted Product Observations and Baselines for Factor-Prefix Prediction",
+      "author": "Dom the Developer",
+      "status": "Preprint, pending review",
+      "pages": 11,
+      "latex": {
+        "path": "restricted-product-observations/paper.tex",
+        "bytes": 27999,
+        "sha256": "81a206736ccc564187de91f9012d561e06f23783f683e4de03e918b8741e6856",
+        "git_blob_sha": "a14b851cd54fecab99276d355b9ca826c755d51b"
+      },
+      "pdf": {
+        "path": "restricted-product-observations/paper.pdf",
+        "bytes": 212655,
+        "sha256": "ed09a8d93054a6ea614e34a2808fe4d77b9bd08a1bedaf5aff74f480702e1690",
+        "git_blob_sha": "0408babe5138f1f0a2e69f29d135e42e5f0e48b0"
+      },
+      "sources": [
+        {
+          "repository_path": "problems/rsa/middle-bits/paper.tex",
+          "git_blob_sha": "bed1e1bda7abb29d6cbc59b9dd286502b0269fab",
+          "url": "https://github.com/DomTheDeveloper/math/blob/b0e6dd0a3f024d1cb62040f901aed722db0ac03c/problems/rsa/middle-bits/paper.tex"
+        },
+        {
+          "repository_path": "problems/rsa/prefix-baselines/paper.tex",
+          "git_blob_sha": "4a739bf643d100e02cfb355ba3964ca2d554cec6",
+          "url": "https://github.com/DomTheDeveloper/math/blob/b0e6dd0a3f024d1cb62040f901aed722db0ac03c/problems/rsa/prefix-baselines/paper.tex"
+        }
+      ]
+    }
+  ]
+}

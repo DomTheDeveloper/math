@@ -1,0 +1,581 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Parity Classes and Vertex Deletion in Integer Hulls Above a Hyperbola},pdfauthor={Dom the Developer},pdfsubject={Research preprint pending review; prescribed parity classes in hyperbola integer hulls}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vertset}{\operatorname{vert}}
+\newcommand{\Next}{\operatorname{Next}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\setlength{\emergencystretch}{2em}
+\title{Parity Classes and Vertex Deletion\\in Integer Hulls Above a Hyperbola}
+\author{Dom the Developer}
+\date{December 19, 2026\\\small Preprint pending review}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $H_n$ be the convex hull of the positive integer points satisfying
+$xy\ge n$. We give a construction of exposed vertices with any prescribed
+pair of coordinate parities. In the half-plane $1<x<y$, each of the four
+parity classes contains $\Theta(n^{1/3}\log n)$ vertices; in the balanced
+region $1<x<y<2x$, each contains $\Omega(n^{1/3})$ vertices. The construction
+combines a nine-value rounding lemma with unimodular changes of coordinates
+and a count of primitive directions. For odd thresholds we also prove a
+deletion identity: after forming the full hulls, the odd--odd vertices at
+threshold $N+1$ form a subset of those at threshold $N$, with difference
+exactly the ordered divisor pairs of $N$. Weighted and XOR identities follow.
+We retain two related geometric propositions concerning vertex lifetimes
+and the centroid of a deleted region. These results give exact identities
+and bounds for explicit vertex lists; they do not establish an efficient
+algorithm for evaluating a hull aggregate.
+\end{abstract}
+
+\paragraph{Status and provenance.}
+This is a focused LaTeX edition of the written arguments in the author's
+\emph{Ray and Graph} research draft of December 13, 2026. The proofs are
+conventional written mathematics, pending independent review; no claim of
+complete formal verification or priority is made. Historical experimental
+counts are attributed to that draft and were not rerun for this edition.
+
+\section{Setting and relation to earlier work}
+For an integer $n\ge1$, define
+\[
+ H_n=\conv\{(x,y)\in\Z_{>0}^2:xy\ge n\},\qquad V_n=\vertset(H_n).
+\]
+For $a,b\in\{0,1\}$ put
+\[
+ K_n^{a,b}=\{(x,y)\in V_n:1<x<y,\ x\equiv a\pmod2,\ y\equiv b\pmod2\}.
+\]
+The full hull is formed before the parity restriction is applied. Taking
+the hull of the points in a single parity sublattice defines a different
+object and does not establish a statement about $K_n^{a,b}$.
+
+Alc\'antara, Blanco, Criado, and Santos study the integer hull above the
+hyperbola, its size, and local navigation between vertices
+\cite{alcantara}. Balog and B\'ar\'any prove that the total number of
+vertices has order $\Theta(n^{1/3}\log n)$ \cite[Theorem~1.1]{balog}.
+Their total-vertex estimate supplies the upper bound used here. It does
+not by itself give a lower bound for a specified parity class. The
+construction below addresses that refinement, with a separate lower bound
+inside a balanced window. It establishes an order of growth for each
+class, not a limiting proportion of one quarter.
+
+\begin{theorem}\label{thm:main}
+For each $(a,b)\in\{0,1\}^2$,
+\[
+ |K_n^{a,b}|=\Theta(n^{1/3}\log n)\qquad(n\longrightarrow\infty).
+\]
+For each such parity pair, the vertices additionally satisfying $y<2x$
+number $\Omega(n^{1/3})$.
+\end{theorem}
+
+An explicit preliminary estimate will also be useful.
+\begin{proposition}\label{prop:explicit-band}
+For $n\ge10^6$,
+\[
+ |K_n^{1,1}|\ge\floor{\frac{n^{1/3}}{2400}}.
+\]
+\end{proposition}
+
+We first prove a rounding lemma and the explicit estimate, then establish
+Theorem~\ref{thm:main} by placing the rounding construction in many lattice
+directions. The deletion identity and its consequences follow in
+Section~\ref{sec:deletion}. Appendices preserve the two related geometric
+arguments from the original draft.
+
+\section{A rounding lemma and an explicit exposed band}
+\begin{lemma}[Nine rounded values]\label{lem:nine}
+Suppose $f_0,\ldots,f_8\in\R$ satisfy
+\[
+ f_{i+1}-2f_i+f_{i-1}=8+\delta_i,
+ \qquad \frac18<\delta_i<\frac13\quad(1\le i\le7).
+\]
+Then the integers $\ceil{f_0},\ldots,\ceil{f_8}$ include both parities.
+\end{lemma}
+\begin{proof}
+Suppose all ceilings have the same parity. Write
+\[
+ e_j=f_j-\ceil{f_j}\in(-1,0],\qquad
+ u_j=e_{j+1}-e_j\in(-1,1)\quad(0\le j\le7).
+\]
+The second difference of the ceilings is an even integer. Consequently
+$u_i-u_{i-1}$ equals $\delta_i$ or $\delta_i-2$.
+In the latter case $u_{i-1}>2/3$ and $u_i<-2/3$. If $i\ge2$, each
+increment is less than $1/3$, so $u_{i-2}>1/3$. If $i=1$, instead
+$u_2<-1/3$. In either case two consecutive $u$ values sum to a number
+outside $(-1,1)$, impossible because their sum is the difference of two
+errors in $(-1,0]$.
+
+Thus every increment is $\delta_i$. Summing the increments with their
+triangular weights gives
+\[
+ e_0+e_8-2e_4
+ =\sum_{i=1}^7\min(i,8-i)\delta_i
+ >\frac{16}{8}=2.
+\]
+The left side is less than two, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:explicit-band}]
+Let $U=n^{1/3}\ge100$, $\alpha=0.987$, and $\beta=0.9945$.
+For every integer $x\in[\alpha U,\beta U]$, the point
+$(x,\ceil{n/x})$ is exposed. To see this, compare the hyperbola with its
+tangent at $x$. At any other positive integer $x+h$ the vertical gap is
+\[
+ \frac{nh^2}{x^2(x+h)}
+ \ge\frac{n}{x^2(x+1)}>1,
+\]
+where the last inequality follows from
+$\beta^2(\beta+0.01)<1$. Moving that tangent upward to the rounded point
+therefore leaves all other integer columns strictly above it. The rounded
+point is the unique minimizer of the resulting supporting functional.
+
+At columns spaced by two, the second difference of $n/x$ is
+\[
+ \frac{n}{x+2}-\frac{2n}{x}+\frac{n}{x-2}
+ =\frac{8n}{x(x^2-4)}.
+\]
+For the internal columns of the band it lies between
+\[
+ \frac{8}{\beta^3}
+ \quad\hbox{and}\quad
+ \frac{8}{\alpha^3-4\alpha/100^2},
+\]
+strictly inside $(8+1/8,8+1/3)$. Partition the odd columns into consecutive
+blocks of nine. Lemma~\ref{lem:nine} gives at least one odd height per
+block. The interval length is $0.0075U$, so there are at least
+\[
+ \floor{\frac{0.0075U}{18}}=\floor{\frac U{2400}}
+\]
+such points. Throughout this band $1<x<y$.
+\end{proof}
+
+\section{Unimodular coordinates and prescribed parity}\label{sec:directions}
+The preceding band has $x$ near $n^{1/3}$ and $y$ near $n^{2/3}$. To
+obtain many vertices in other directions, including the balanced region,
+set
+\[
+ T=n^{1/6},\qquad M=\floor{T/10^5},
+\]
+and assume $M\ge1000$. For each integer
+\[
+ 0\le j\le\floor{\tfrac12\log_2 M}
+\]
+put $A=2^jM$, $B=2^{-j}M$. Choose coprime positive integers in the box
+\begin{equation}\label{eq:box}
+ 6A\le a<7A,\qquad 4B\le b<5B.
+\end{equation}
+Write $g=ab$, $w=\sqrt g<6M$, and choose integers $c,d$ with
+$ad-bc=1$. The coordinates
+\[
+ s=ax+by,\qquad r=cx+dy
+\]
+give a bijection on the integer lattice. Since
+\[
+ ax-by=(ad+bc)s-2gr,
+\]
+the feasible interval of $r$ at a real $s\ge2wT^3$ has lower endpoint
+\begin{equation}\label{eq:f}
+ f(s)=\frac{(ad+bc)s-\sqrt{s^2-4gn}}{2g}
+\end{equation}
+and width $\sqrt{s^2-4gn}/g$. The product inequality and $s>0$ ensure
+that both original coordinates are positive.
+
+For prescribed residues $(x_0,y_0)$ modulo two, the required parities in
+the new coordinates are
+\begin{equation}\label{eq:parity}
+ s\equiv ax_0+by_0\pmod2,
+ \qquad r\equiv cx_0+dy_0\pmod2.
+\end{equation}
+The determinant-one condition makes this equivalence exact.
+
+\subsection{A strip with controlled curvature}
+Consider
+\[
+ s=2wT^3+zT/w,\qquad 0.244\le z\le0.247.
+\]
+This interval has length $0.003T/w>50$, so it contains nine consecutive
+integers of either selected parity, spaced by two. Moving $s$ by at most
+two in either direction keeps $0.2438\le z\le0.2472$ because
+$w/T<6/10^5$.
+
+Throughout this enlarged interval,
+\begin{align}
+ \frac{s^2-4gn}{T^4}&=4z+\frac{z^2}{gT^2},\label{eq:discriminant}\\
+ f''(s)&=\frac{2n}{(s^2-4gn)^{3/2}},\label{eq:curvature}\\
+ 8+\frac18&<4f''(s)<8+\frac13.\label{eq:curvature-bounds}
+\end{align}
+The inequalities follow by substituting $T\ge10^8$ and $g\ge1$.
+The feasible width exceeds $0.98T^2/g>1$, so $r=\ceil{f(s)}$ is a
+feasible integer point.
+
+Since $f''>2$ in the enlarged interval, the tangent gap at either
+adjacent integer is greater than one. Convexity extends the gap to all
+more distant feasible columns. Thus every rounded lower endpoint under
+consideration is exposed in the full hull. The second difference at
+spacing two is
+\[
+ f(s+2)-2f(s)+f(s-2)
+ =\int_{-2}^2(2-|h|)f''(s+h)\,dh.
+\]
+The kernel is nonnegative and has mass four. Applying
+\eqref{eq:curvature-bounds} and Lemma~\ref{lem:nine} supplies either
+required parity of $r$ among the nine values.
+
+Each coprime pair in \eqref{eq:box} therefore supplies a vertex of the
+full integer hull with the prescribed coordinate parities and
+\begin{equation}\label{eq:eta}
+ |ax-by|\le\sqrt{s^2-4gn}<T^2.
+\end{equation}
+
+\subsection{Location of the selected vertices}
+Write $\eta=ax-by$. Then
+\[
+ \frac yx=\frac ab\,\frac{s-\eta}{s+\eta},
+ \qquad
+ \frac{0.999}{1.001}<\frac{s-\eta}{s+\eta}
+ <\frac{1.001}{0.999},
+\]
+using $s\ge2T^3$, $|\eta|<T^2$, and $T\ge10^8$.
+It follows that $x<y$ for every box. In the $j=0$ box,
+$6/5<a/b<7/4$, giving the stronger condition $y<2x$.
+Also
+\[
+ x=\frac{s+\eta}{2a}>1
+\]
+because $a<7M^{3/2}$ and $T\ge10^8$.
+
+\subsection{Distinctness of the selected vertices}
+For every chosen pair,
+\[
+ by\le\frac{s+T^2}{2}<\frac{2T^4}{10^4},
+\]
+where $w<6T/10^5$ was used. If a second pair $(a',b')$ selected the
+same vertex, then
+\begin{align*}
+ |ab'-a'b|xy
+ &=|(ax-by)b'y-(a'x-b'y)by|\\
+ &<T^2(b'y+by)<T^6=n.
+\end{align*}
+Since $xy\ge n$, the integer determinant must vanish. Coprimality and
+positivity make the pairs identical. The boxes are disjoint in the $a$
+coordinate, so this argument also prevents double counting across boxes.
+
+\subsection{Counting the coprime directions}
+There are at least $M^2-A-B$ integer pairs in each box. For
+$2\le e\le5B$, the number divisible by $e$ in both coordinates is at
+most $(A/e+1)(B/e+1)$. A union bound, together with
+\[
+ \sum_{e\ge2}e^{-2}<0.65,
+ \qquad \sum_{2\le e\le5B}\frac1e\le\log(5B),
+\]
+leaves at least
+\begin{equation}\label{eq:coprime}
+ 0.35M^2-(A+B)(1+\log(5B))-5B
+\end{equation}
+coprime pairs in the box. Since $A\le M^{3/2}$ and $B\le M$, the
+subtracted error is $o(M^2)$ uniformly over the chosen boxes. There are
+$\Theta(\log M)$ boxes, and $M^2=\Theta(n^{1/3})$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The construction and distinctness argument give
+$\Omega(n^{1/3}\log n)$ vertices in each prescribed parity class in
+$1<x<y$. Restricting to $j=0$ gives $\Omega(n^{1/3})$ vertices with
+$y<2x$. The upper bound for each class follows from the total-hull
+$O(n^{1/3}\log n)$ bound in \cite{balog}.
+\end{proof}
+
+\subsection{An explicit large-width consequence}
+For $j=0$, both intervals in \eqref{eq:box} have integer length $M$.
+The bound \eqref{eq:coprime} exceeds $M^2/4$ for $M\ge1000$, since
+\[
+ \frac{2(1+\log(5M))+5}{M}
+\]
+decreases there and is less than $0.1$. For $n\ge2^{2047}$, direct
+integer comparison gives $M^2>2^{649}$. Thus each prescribed parity class
+has more than $2^{647}$ vertices even in the balanced region. Independently,
+Proposition~\ref{prop:explicit-band} gives more than $2^{671}$ odd--odd
+vertices in the unrestricted half.
+
+These are statements about the sizes of explicit lists. They do not
+bound the complexity of computing an aggregate without listing its terms,
+or exclude a method that skips most vertices when comparing related hulls.
+
+\section{Odd--odd vertex deletion}\label{sec:deletion}
+Let $O_t\subseteq V_t$ denote the vertices whose two coordinates are odd.
+The hull is the convex hull of the finite list
+\[
+ (x,\ceil{t/x}),\qquad 1\le x\le t,
+\]
+plus the nonnegative orthant. Every vertex can therefore be uniquely
+exposed by minimizing a linear functional with positive coefficients.
+
+\begin{theorem}\label{thm:deletion}
+For every odd positive integer $N$,
+\[
+ O_{N+1}\subseteq O_N,
+ \qquad O_N\setminus O_{N+1}
+ =\{(d,N/d):d\mid N,\ d>0\}.
+\]
+\end{theorem}
+\begin{proof}
+Every point $v=(a,b)$ with $ab=N$ uniquely minimizes $bx+ay$ on $H_N$.
+Indeed, on its generating points,
+\[
+ bx+ay\ge2\sqrt{abxy}\ge2N,
+\]
+with equality only at $v$. Such a point leaves at the next threshold by
+convexity of the real region $xy\ge N+1$ in the positive quadrant.
+Every other old vertex remains feasible and stays extreme in the smaller
+hull.
+
+Suppose a new vertex $w$ has two odd coordinates. Choose a linear
+functional $L$ uniquely minimized at $w$ on $H_{N+1}$, and a vertex $v$
+minimizing $L$ on $H_N$. Then $v\ne w$ and $L(v)\le L(w)$.
+Uniqueness on the smaller hull forces $v$ to have disappeared. Hence
+$v_xv_y=N$, so both its coordinates are odd.
+
+The midpoint $m=(v+w)/2$ is integral. The arithmetic--geometric mean
+inequality gives
+\[
+ m_xm_y\ge\frac14
+ \left(\sqrt{v_xv_y}+\sqrt{w_xw_y}\right)^2>N.
+\]
+Its integer product is thus at least $N+1$. But
+$L(m)\le L(w)$ and $m\ne w$, contradicting unique minimization.
+\end{proof}
+
+The midpoint method is related to standard parity arguments for lattices;
+see the discussion of Doignon's theorem in \cite{rothvoss}. Its application
+here requires the full hull before the parity restriction.
+
+\subsection{Fixed weights and a semiprime example}
+For a fixed weight $F$ in an abelian group, define
+\[
+ A_F(t)=\sum_{(x,y)\in O_t}F(x,y).
+\]
+Theorem~\ref{thm:deletion} gives
+\begin{equation}\label{eq:weighted}
+ A_F(N)-A_F(N+1)=\sum_{d\mid N}F(d,N/d).
+\end{equation}
+For $N=pq$ with distinct odd primes $p<q$, set the weight to zero outside
+$1<x<y$. Only $(p,q)$ contributes. Integer-additive weights $x$ and $x+y$
+then give $p$ and $p+q$, respectively. With bitwise XOR as the group
+operation, the weight $x\bmod2^k$ gives the corresponding low bits.
+The weight $\mathbf1_{x\le R}$ gives the exact comparison $[p\le R]$.
+These are identities conditional on evaluating the aggregates.
+
+For example, the selected odd--odd vertices at thresholds $85$ and $86$
+are respectively
+\[
+ \{(3,29),(5,17)\}\quad\hbox{and}\quad\{(3,29)\}.
+\]
+Writing $X(t)$ for the XOR of selected $x$ coordinates gives
+\[
+ X(85)=3\mathbin\oplus5=6,\qquad X(86)=3,\qquad
+ X(85)\mathbin\oplus X(86)=5.
+\]
+The new corners $(5,18)$ and $(6,15)$ each pass one oddness test but fail
+the two-coordinate test. Square inputs have a diagonal point, excluded
+by the restriction $x<y$.
+
+\section{Historical finite checks and their scope}\label{sec:evidence}
+This section transcribes the experimental results reported in the
+December 13 draft \cite{original}. They were not rerun for this edition.
+The original experimental programs and full certificates are not included
+in this manuscript-only release, so these counts are historical evidence
+rather than a newly reproduced experiment.
+
+For every odd $N$ from $3$ through $2^{20}-1$, the original study reports
+constructing both full hulls. Across $524,287$ thresholds and
+$422,660,983$ vertex appearances, it records $4,037,987$ deleted vertices,
+all on $xy=N$, and $4,038,076$ newly exposed vertices, none with both
+coordinates odd. The checksum was evaluated before consulting separate
+sieve-generated validation labels in the same process.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Filter after $1<x<y$ & Correct smaller prime & Fraction correct\\
+\midrule
+No parity test & 12,978 & 7.37\%\\
+Only $x$ odd & 41,118 & 23.34\%\\
+Only $y$ odd & 156,450 & 88.79\%\\
+Both odd & 176,198 & 100.00\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+All rows concern the same $176,198$ distinct odd semiprimes. The study
+excluded $171$ odd prime squares. It also reports that the difference of
+integer sums of $x$ and the XOR of $x+y$ returned $p$ and $p+q$ in all
+applicable cases.
+
+Independent integer or rational geometry checks in that study covered
+$48^2$ points at every threshold from $1$ to $2,304$, totaling
+$5,308,416$ membership comparisons for the reflection criterion in
+Appendix~\ref{app:lifetime}. The centroid statement in
+Appendix~\ref{app:centroid} was tested on every distinct odd semiprime
+below $2^{16}$: $10,856$ first candidates and $1,237$ second candidates
+succeeded, for $12,093$ cases. Another check sampled $125,052$ odd
+columns in the explicit band.
+
+For the direction construction, the original study used eight thresholds
+of the form $t^6$ and $t^6+t^3$ with
+$t\in\{10^8,10^9,10^{12},10^{18}\}$. Across $4,600$ primitive directions,
+the $41,400$ rounded points included $20,713$ odd--odd points. Those
+checks concerned interval, rounding, parity, ratio, and distinctness
+conditions; the written proof establishes exposure without enumerating
+the enormous hulls.
+
+On $86,018$ products with exactly twenty bits, the two full hulls together
+averaged $991.79$ vertices, of which the filter retained $123.21$.
+The number of integers from $2$ through $\floor{\sqrt N}$ averaged
+$880.55$. These are different work units. The experiment measured
+correctness and list lengths, not wall-clock performance against a
+general-purpose factorization algorithm.
+
+\section{Computational interpretation and open question}
+For a fixed interval $I$, define
+\[
+ B_t(I)=\bigoplus_{\substack{(x,y)\in K_t^{1,1}\\x\in I}}x.
+\]
+Under the distinct odd semiprime promise, the deletion identity gives
+$B_N(I)\oplus B_{N+1}(I)=p$ when $p\in I$, and zero otherwise.
+The theorem is an exact identity. It supplies no efficient evaluator for
+the difference. The output width of a checksum is not its computation
+cost.
+
+The centroid proposition likewise identifies a sufficient geometric
+measurement, while leaving the cost of obtaining that measurement open.
+The explicit vertex bounds show why a method that constructs the entire
+selected list is expensive at large input widths. They do not establish
+a lower bound on every possible compressed representation, aggregate
+evaluation, or factorization algorithm.
+
+\appendix
+\section{An exact vertex-lifetime criterion}\label{app:lifetime}
+This appendix retains the reflection argument from \cite[p.~5]{original}.
+For $w=(x,y)\ne(1,1)$ in $\Z_{>0}^2$, define
+\[
+ \lambda(w)=\min_{\substack{0\le a<x,\ 0\le b<y\\a,b\in\Z,\ a+b>0}}
+ \{ab+|ay-bx|\},\qquad \lambda(1,1)=1.
+\]
+\begin{proposition}\label{prop:lifetime}
+The point $w$ belongs to $V_t$ exactly when
+\[
+ xy-\lambda(w)<t\le xy.
+\]
+\end{proposition}
+\begin{proof}
+For opposite displacements $(a,-b)$ and $(-a,b)$, the smaller of the two
+products is $xy-ab-|ay-bx|$. A feasible pair makes $w$ its midpoint,
+excluding extremality. If both components of a displacement have the
+same sign, upward closure permits an axis displacement instead.
+
+Conversely, suppose $w$ is feasible but not extreme. If the point below
+it is feasible, use vertical neighbors; if the point to its left is
+feasible, use horizontal neighbors. Otherwise the lower hull has a chord
+through or below $w$ with integer endpoints
+\[
+ (x-a,y+b),\qquad (x+c,y-d),
+ \qquad a,c>0,\quad 0\le b/a\le d/c.
+\]
+When $a\le c$, the segment from $w$ to the right endpoint reaches
+coordinate $x+a$ at height at most $y-b$. Upward closure makes the
+reflection $(x+a,y-b)$ feasible. When $a>c$, the segment on the left
+similarly gives $(x-c,y+d)$. This supplies a feasible opposite pair and
+establishes the criterion. The case $(1,1)$ is immediate.
+\end{proof}
+
+A minimizing displacement is primitive: dividing out a common factor
+reduces its cost. For odd $x,y$, its cost has parity
+$ab+a+b\equiv1\pmod2$, since a primitive pair is not both even.
+The first threshold $xy-\lambda(w)+1$ is therefore odd. This gives a
+second explanation for the absence of an odd--odd birth at $N+1$ when
+$N$ is odd.
+
+\section{A centroid locating two neighboring vertices}\label{app:centroid}
+The following argument, retained from \cite[p.~6]{original}, uses the
+next-vertex query of Alc\'antara et al.\ \cite{alcantara}. It is a
+conditional localization statement, not a cheap method of obtaining the
+centroid.
+
+Let $N=pq$ for distinct odd primes $p<q$ and $m=\floor{\sqrt N}$.
+At both thresholds, restrict the generating lattice points to the fixed
+box $2\le x\le m$, $1\le y\le N$ before taking their convex hulls.
+Call the old and new polygons $P$ and $Q$. This clipping is used for the
+area calculation; the next-vertex query concerns the full old hull.
+
+The only removed lattice point in the box is $v=(p,q)$, exposed by the
+argument in Theorem~\ref{thm:deletion}. Hence $Q\subset P$ and the
+removed region has positive area. Define
+\[
+ D=2\bigl(\operatorname{area}(P)-\operatorname{area}(Q)\bigr),\qquad
+ J=6\int_{P\setminus Q}x\,dA,\qquad c=\frac{J}{3D}.
+\]
+Both $D$ and $J$ are integers: triangulate using integer vertices,
+observe that twice each triangle's area is integral, and use the average
+of its three horizontal coordinates for its horizontal centroid.
+
+\begin{proposition}\label{prop:centroid}
+Let $w=\Next_N(\ceil c)$ be the first full-hull vertex whose horizontal
+coordinate is at least $\ceil c$. Either $w$ or its immediate predecessor
+equals $(p,q)$.
+\end{proposition}
+\begin{proof}
+On the lower chain of $P$, let $L,R$ be the horizontal coordinates of
+the neighbors of $v$, using $R=p$ if $p=m$. Every other old vertex
+survives. The polygons coincide outside $[L,R]$, because the lower edges
+outside that strip and the upper boundary remain intact. The removed
+region has positive area, so $L<c<R$.
+
+Every full lower vertex lying in the box remains a vertex after
+clipping. Thus the full hull has no vertex strictly between $L$ and $p$,
+or between $p$ and $R$. The vertex $v$ itself belongs to the full hull.
+If $c\le p$, the query returns $v$; if $c>p$, it returns the next vertex
+after $v$. For $w=(u,y)$, the previous vertex is the coordinate swap of
+$\Next_N(y+1)$ by reflection across the diagonal.
+\end{proof}
+
+The local-navigation procedure from an arbitrary starting coordinate
+uses $O(\log^2 N)$ arithmetic operations
+\cite[Proposition~1.7]{alcantara}. The historical centroid experiment
+computed the moments by constructing the chains. Obtaining $c$ cheaply
+remains an open step. A certified approximation in the same open interval
+$(L,R)$ would suffice for this proposition.
+
+\begin{thebibliography}{9}
+\bibitem{balog}
+A.~Balog and I.~B\'ar\'any,
+\emph{The integer hull of the set $\{(x,y)\in\R^2:xy\ge N\}$},
+Acta Scientiarum Mathematicarum, published online November 28, 2026.
+\href{https://doi.org/10.1007/s44146-026-00287-w}{doi:10.1007/s44146-026-00287-w}.
+Preprint: \href{https://arxiv.org/abs/2602.06897}{arXiv:2602.06897}.
+
+\bibitem{alcantara}
+D.~Alc\'antara, M.~Blanco, F.~Criado, and F.~Santos,
+\emph{On the convex hull of integer points above the hyperbola}, 2025.
+\href{https://arxiv.org/abs/2501.19193}{arXiv:2501.19193}.
+
+\bibitem{rothvoss}
+T.~Rothvoss, \emph{Integer Optimization and Lattices}, lecture notes.
+See the proof of Doignon's theorem for background on midpoint arguments
+using lattice parity.
+
+\bibitem{original}
+Dom the Developer, \emph{Ray and Graph: Parity and the Integer Hull},
+research draft, December 13, 2026, 11 pages. Source PDF:
+\texttt{Ray\_graph.pdf}. The mathematical arguments and historical
+experimental counts in the present edition are reconstructed from that
+draft; source-file provenance is recorded in the accompanying README.
+\end{thebibliography}
+\end{document}
