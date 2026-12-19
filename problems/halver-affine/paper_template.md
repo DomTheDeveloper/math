@@ -1,6 +1,6 @@
 # Halver: Exact Candidate Reduction in Affine Binary Systems
 
-**Dominic Aziz Dabish**  
+**dom the developer**  
 **December 19, 2026**
 
 ## Abstract

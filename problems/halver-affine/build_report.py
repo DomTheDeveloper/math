@@ -173,7 +173,7 @@ def main() -> None:
 \usepackage{fancyhdr}
 \usepackage{hyperref}
 \definecolor{inkblue}{HTML}{185773}
-\hypersetup{colorlinks=true,urlcolor=inkblue,linkcolor=inkblue,pdftitle={Halver: Exact Candidate Reduction in Affine Binary Systems},pdfauthor={Dominic Aziz Dabish}}
+\hypersetup{colorlinks=true,urlcolor=inkblue,linkcolor=inkblue,pdftitle={Halver: Exact Candidate Reduction in Affine Binary Systems},pdfauthor={dom the developer}}
 \setcounter{secnumdepth}{0}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.4em}
@@ -186,7 +186,7 @@ def main() -> None:
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \title{\LARGE\bfseries Halver\\[0.25em]\Large Exact Candidate Reduction\\in Affine Binary Systems}
-\author{Dominic Aziz Dabish\\\small Dom the Developer}
+\author{dom the developer}
 \date{December 19, 2026}
 \begin{document}
 \maketitle
